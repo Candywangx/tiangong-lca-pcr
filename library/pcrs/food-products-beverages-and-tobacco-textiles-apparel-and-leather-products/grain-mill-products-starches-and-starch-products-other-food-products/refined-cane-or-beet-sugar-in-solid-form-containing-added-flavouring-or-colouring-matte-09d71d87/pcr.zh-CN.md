@@ -36,7 +36,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含包装 |
 | How well | 满足声明的配方、物态、可溶性固形物或水分规格、食品安全放行标准及市场规格 |
 | How long or cycle | 一个完整生产批次或生产期，归一化为 1 kg 放行产品 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `packaged_maple_syrup` |
+
+仅 B 类枫糖浆取 `packaged_maple_syrup`。B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。放行净质量扣除包装。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
@@ -93,7 +97,6 @@ sync_with: pcr.en-US.md
 | `onsite_heat_generation` | 现场固定供热或产汽 | conditional | 选定路线任一操作在现场燃烧燃料时纳入。 | 支持能源生产与直接排放 | 输送的有用热 MJ 或蒸汽 kg |
 | `equipment_cleaning` | 设备清洗与消毒 | required | 纳入归属于选定路线和报告期的清洗。 | 共享前景支持过程 | 放行选定路线产品 kg |
 | `packaging` | 路线特定最终包装 | required | 只纳入单一声明产品实际使用的包装。 | 最终前景包装与放行 | 1 kg 净放行产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：产品族 A 配方、混合/包衣及条件性干燥（`route_a_formulation`）
 
@@ -1203,9 +1206,13 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+计量依据　计量净放行产品；仅适用于产品族 B 糖浆。
+
+B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。仅计量放行产品的净含量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：枫糖浆
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量净放行产品；仅适用于产品族 B 糖浆
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1400,44 +1407,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_waste_and_release`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量 |
 | How well | 满足所声明的牌号或合金成分、几何尺寸或粒径分布、状态或热处理状态、表面光洁度和质量验收要求 |
 | How long or cycle | 工厂厂门状态；不设使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `mf_titanium_plate` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -48,7 +50,7 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。已确认的参考流仅代表钛板；其他纳入范围的产品必须使用其准确产品流，不得在语义上复用该 UUID。
 
-产品及交付条件　`reference_product_mass`
+产品及交付条件　合格钛板取 `mf_titanium_plate`，镁粉取 `mp_magnesium_powder`。其他范围内制品须先确定自身的合格产出，不得用钛板代替。
 
 ## 4. 计量与单位规则
 
@@ -88,7 +90,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `metal_forming_fabrication` | 金属成形、加工与精整 | required | 锻轧产品或制品始终纳入；仅生产镁粉的数据包不使用 | 将明确金属原料转化为合格锻轧产品的前景过程 | 1 kg 合格产品 |
 | `magnesium_powder_production` | 机械法镁粉生产与调质 | conditional | 仅当参考产品为镁粉时纳入 | 机械研磨、磨蚀或雾化及粉末最终调质 | 1 kg 合格镁粉 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：金属成形、加工与精整（`metal_forming_fabrication`）
 
@@ -219,9 +220,13 @@ sync_with: pcr.en-US.md
 
 仅记录通过所声明产品验收要求的板材。本输出为代表性参考流。
 
+计量依据　计量合格产品净质量；将清单归一化为恰好 1 kg。
+
+合格钛板取 `mf_titanium_plate`，镁粉取 `mp_magnesium_powder`。其他范围内制品须先确定自身的合格产出，不得用钛板代替。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：钛板 `f32fc628-252f-40fe-8f8d-fd0efb955e92`
 - 流属性/单位：Mass / kg
-- 数量规则：计量合格产品净质量；将清单归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -424,44 +429,6 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
 - 来源：
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

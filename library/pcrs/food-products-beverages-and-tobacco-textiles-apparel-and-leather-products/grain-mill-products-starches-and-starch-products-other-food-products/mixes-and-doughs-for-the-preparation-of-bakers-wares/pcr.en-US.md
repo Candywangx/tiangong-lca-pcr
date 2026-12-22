@@ -35,7 +35,9 @@ Included products are retail, food-service, or industrial dry bakery premixes; u
 | How much | 1 kg net product, excluding packaging |
 | How well | Conforming to the declared `route_code`, formulation, leavening mode, moisture, make-up state, storage temperature, shelf-life, and quality specification |
 | How long or cycle | One production campaign normalized to 1 kg of released product after route-specific storage to the declared factory gate |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -105,7 +107,6 @@ Product and gate — 0252f353-8398-4eab-9e26-6a13e4b4f06b
 | `ambient_finished_storage` | Ambient finished-product storage | conditional | Include only when route_code = dry_mix_ambient or wet_dough_ambient | Foreground storage | Per 1,000 kg released product and declared storage duration |
 | `cleaning_and_sanitation` | Cleaning and sanitation | required | Include actual dry and wet cleaning attributable to included production | Foreground hygiene support | Per 1,000 kg released reference product |
 | `onsite_thermal_utility` | Onsite steam or hot-water generation | conditional | Include only when an onsite fuelled utility supplies an included process; otherwise record purchased steam or hot water directly | Foreground utility supply | Per MJ useful steam or hot water supplied to included processes |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Ingredient receiving, storage, and dosing (`ingredient_receiving_and_dosing`)
 
@@ -1383,9 +1384,13 @@ Record net released product mass; packaging remains separate.
 
 Source basis — per 1,000 kg released reference product.
 
+Measurement basis — Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting.
+
+Use `reference_product_output` for ambient release and `cold_reference_product_output` for chilled or frozen release. Use the declared temperature and the corresponding storage records. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1966,44 +1971,6 @@ Source basis — per MJ useful steam or hot water supplied.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 - Sources:
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

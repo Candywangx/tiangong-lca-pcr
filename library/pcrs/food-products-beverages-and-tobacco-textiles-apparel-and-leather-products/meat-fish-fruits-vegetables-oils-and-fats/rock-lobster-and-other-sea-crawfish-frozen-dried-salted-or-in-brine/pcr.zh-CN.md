@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 目标产品净质量 |
 | How well | 符合声明的物种、形态、保藏路线、食品安全控制和发运状态 |
 | How long or cycle | 一个生产批次直至生产者发运门口；冷冻路线须声明冷冻储存时长 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `packaged_preserved_product` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -88,7 +90,6 @@ sync_with: pcr.en-US.md
 | `route_specific_preservation` | 路线特定保藏 | required | 恰好执行一条声明路线：冷冻、卫生干燥、干盐腌或盐水/湿盐腌 | 前景保藏 | 每 1 kg 净参考产品 |
 | `packaging` | 包装 | required | 纳入声明市场状态实际使用的包装 | 前景包装 | 每 1 kg 净参考产品 |
 | `frozen_storage` | 发运前冷冻储存 | conditional | 仅冷冻路线纳入，且只计至声明的生产者门口发运点 | 前景冷藏 | 每 1 kg 净冷冻参考产品及声明储存时长 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：接收和预处理（`receipt_and_preparation`）
 
@@ -464,9 +465,13 @@ sync_with: pcr.en-US.md
 
 对于干制、干盐腌和盐水路线，本行为生产者门口参考产品；对于冷冻路线，本产品转入冷冻储存。
 
+计量依据　适用门口的 1 kg 目标产品净质量。
+
+包装后出厂取 `packaged_preserved_product`。冷冻品经边界内冷藏库发运时取 `frozen_product_at_dispatch`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：冷冻的、干的、盐腌的或盐水中的岩龙虾和其他海螯虾 `7b3eb43f-1808-43ec-963b-40e088052194`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：适用门口的 1 kg 目标产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
 - 归一化基准：每 1 kg 参考流
@@ -608,44 +613,6 @@ sync_with: pcr.en-US.md
   - 基准：每 kg 净冷冻产品分配的制冷剂损失
   - 基准类型：储存时长（`storage_duration`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：冷冻的、干的、盐腌的或盐水中的岩龙虾和其他海螯虾 `7b3eb43f-1808-43ec-963b-40e088052194`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：冷冻的、干的、盐腌的或盐水中的岩龙虾和其他海螯虾 `7b3eb43f-1808-43ec-963b-40e088052194`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

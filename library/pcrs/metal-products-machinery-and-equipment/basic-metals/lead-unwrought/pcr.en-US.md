@@ -33,7 +33,11 @@ The boundary ends at the producer gate after refining, alloy adjustment when app
 | How much | 1 kg net saleable unwrought lead at the producer gate |
 | How well | Declared lead content, impurity or alloy composition, grade specification, primary/secondary route, casting form, and conformance status |
 | How long or cycle | One production batch or reporting-period output; no use-stage service life is represented |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `primary_lead_product` |
+
+Choose `primary_lead_product` when concentrate is the principal feed and `secondary_lead_product` when lead waste or scrap is the principal feed. Retain the declared feed mix.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
@@ -88,7 +92,6 @@ Product and gate — `primary_lead_product` or `secondary_lead_product`, accordi
 | --- | --- | --- | --- | --- | --- |
 | `primary_unwrought_lead` | Primary unwrought lead production | `conditional` | Include when lead-bearing concentrate is the principal feed; declare sinter/blast, direct-smelting, or other verified furnace configuration. | Foreground primary smelting, refining, and casting | kg net saleable unwrought lead |
 | `secondary_unwrought_lead` | Secondary unwrought lead production | `conditional` | Include when waste and scrap of lead is the principal feed; declare scrap preparation and furnace configuration. | Foreground secondary recovery, smelting, refining, and casting | kg net saleable unwrought lead |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Exactly one route is normally selected. A producer operating both routes may report a measured site-specific mix only when separate route outputs and shared operations are documented and no exchange is double counted.
 
@@ -249,9 +252,13 @@ No elementary input is prescribed at the facility boundary; air used for combust
 
 This is the quantitative-reference output for a primary-route data package.
 
+Measurement basis — 1 kg after normalization of measured net saleable output.
+
+Select `primary_lead_product` for concentrate-based production or `secondary_lead_product` for secondary smelting, according to the principal input specified in Section 3. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: 1 kg after normalization of measured net saleable output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -675,44 +682,6 @@ Record total particulate matter of unspecified particle size released after cont
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_emissions`
 - Sources: `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

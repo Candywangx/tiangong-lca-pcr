@@ -33,7 +33,9 @@ It excludes primary and secondary lead production upstream of refined lead, dist
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Conforming to the producer's declared composition, dimensions or particle-size specification, surface condition, and acceptance criteria |
 | How long or cycle | At the factory gate after the applicable production batch |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `out_lead_plate` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -88,7 +90,6 @@ The foreground includes refined-lead receipt and handling, applicable melting an
 | `flat_forming` | Rolling and flat-product finishing | conditional | Include for declared plate, sheet, strip, or foil | foreground production | kg saleable flat product |
 | `powder_atomization` | Lead-powder atomization and classification | conditional | Include for declared elemental metallic lead powder | foreground production | kg saleable lead powder |
 | `flake_making` | Lead-flake formation and classification | conditional | Include for declared elemental metallic lead flakes | foreground production | kg saleable lead flakes |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Refined-lead melting and casting (`melt_cast`)
 
@@ -245,9 +246,13 @@ Use this output only when plate is the single declared reference product form.
 
 Source basis — per production batch.
 
+Measurement basis — measured net mass of saleable lead plate.
+
+Use `out_lead_plate` only for plate. Match other declared forms to `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder` or `out_lead_flakes` respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Lead plate
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of saleable lead plate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -482,44 +487,6 @@ Source basis — per 1 kg saleable lead flakes.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-12-17-background`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

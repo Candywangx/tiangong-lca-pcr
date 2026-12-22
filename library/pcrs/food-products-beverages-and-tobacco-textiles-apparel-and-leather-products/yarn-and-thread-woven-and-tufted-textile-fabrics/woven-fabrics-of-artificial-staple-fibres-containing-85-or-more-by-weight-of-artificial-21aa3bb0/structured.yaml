@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of saleable fabric at the factory gate"
   how_well: "Meets the declared fibre composition, weave, width, mass per unit area, colour or finish, quality grade, and moisture condition"
   how_long_or_cycle: "Not applicable to a mass-based intermediate product; one declared production lot is the reporting cycle"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "greige_fabric_output"
 system_boundary:
   rules:
     - rule_id: boundary_starting_condition
@@ -134,12 +134,6 @@ process_map:
     inclusion_condition: "Include each operation performed on-site or under operational control to reach the declared market state"
     role: "Foreground finishing"
     quantitative_reference: "kg saleable finished fabric"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: yarn_preparation_and_warping
     label: "Yarn acceptance, preparation, and warping"
@@ -583,9 +577,9 @@ process_inventory:
           flow_ref:
             uuid: "7037e578-630a-4ba2-8768-7858df8a46aa"
           property_unit: "Mass / kg"
-          description: "Record conditioned saleable greige mass after inspection. This row is the reference output only when no later finishing process is included. Source basis — 1 kg reference fabric when weaving is the last included process."
+          description: "Record conditioned saleable greige mass after inspection. This row is the reference output only when no later finishing process is included. Source basis — 1 kg reference fabric when weaving is the last included process. Measurement basis — measured net saleable greige fabric mass. Choose greige_fabric_output for greige fabric, or finished_fabric_output when wet pretreatment or finishing sets the delivered state. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "measured net saleable greige fabric mass"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -940,58 +934,6 @@ process_inventory:
               source_ids:
                 - eu-jrc-textiles-bref-2023
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Woven fabrics of artificial staple fibres, containing 85% or more by weight of artificial staple fibres"
-          flow_type: "product"
-          flow_ref:
-            uuid: "7037e578-630a-4ba2-8768-7858df8a46aa"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Woven fabrics of artificial staple fibres, containing 85% or more by weight of artificial staple fibres"
-          flow_type: "product"
-          flow_ref:
-            uuid: "7037e578-630a-4ba2-8768-7858df8a46aa"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_subdivision_first
     applies_to: "Shared processes and utilities"
@@ -1267,19 +1209,19 @@ data_sources:
     used_for: "Peer-reviewed full-text evidence for treating pretreatment, dyeing, washing, and finishing as distinct wet-processing contributors and for collecting primary energy, water, chemical, wastewater, and direct-emission inventories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d356d4d1ca778688655ab8d3123f6c043cc0d50abed41a634c9379883d165d57"
+  source_sha256: "sha256:2b49b9b5eb1548fe29421c72418556d987b643b9c439940da67fb7da98873233"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6028"
+    - unit_id: "normative_6195"
       family: "system_boundary"
       span:
         start:
-          offset: 6028
-          line: 61
+          offset: 6195
+          line: 63
           column: 1
         end:
-          offset: 8476
-          line: 81
+          offset: 8643
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted artificial staple-fibre yarn and any minor-fibre yarns at the weaving facility gate, with composition, mass, moisture condition, and supplier identity documented |\n| starting_condition_role | Upstream product input to the foreground weaving route |\n| product_classification_scope | Woven fabric with at least 85% artificial staple fibres by total fibre mass; classification is a scope check and not the canonical PCR identity |\n| recursive_input_rule | Purchased greige or partly finished fabric within the same category is recorded once as an upstream product input with a separate upstream dataset; its earlier production is not recursively rebuilt inside the receiving process |\n| upstream_dataset_requirement | Link representative upstream datasets for fibre, yarn, sizing chemicals, water, electricity, fuels, other process chemicals, packaging, transport where included, and waste treatment |\n| disclosure | Declare fibre type and composition, yarn origin, included unit operations, greige or finished state, wet-processing route, allocation choices, excluded operations, cut-offs, recycled-content claims, and whether utilities or treatment are on-site or supplied externally |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_starting_condition` | Foreground start | Begin at documented receipt of spun yarn; model fibre and yarn manufacture as upstream datasets rather than silently omitting them. | `eu-pef-method-2021` |\n| `boundary_process_completeness` | Foreground operations | Include yarn preparation, warping, weaving, inspection, and every conditional sizing or finishing operation actually required to reach the declared saleable fabric state. | `eu-jrc-textiles-bref-2023`; `zhang-et-al-2023-wet-processing` |\n| `boundary_recursive_input` | Same-category intermediate fabric | Stop recursive foreground expansion at a purchased same-category fabric input and require a distinct upstream dataset and supplier-state disclosure. | `eu-pef-method-2021` |\n| `boundary_environmental_flows` | Inputs and outputs | Inventory material, water, energy, chemical, wastewater, waste-gas, and solid-waste flows at process level where relevant; disclose any excluded flow and its justification. | `eu-jrc-textiles-bref-2023`; `eu-textiles-bat-conclusions-2022`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -1298,12 +1240,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6028
-              line: 61
+              offset: 6195
+              line: 63
               column: 1
             end:
-              offset: 6049
-              line: 61
+              offset: 6216
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1318,16 +1260,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43897"
+    - unit_id: "normative_42729"
       family: "allocation"
       span:
         start:
-          offset: 43897
-          line: 860
+          offset: 42729
+          line: 827
           column: 1
         end:
-          offset: 45239
-          line: 869
+          offset: 44071
+          line: 836
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared processes and utilities | Avoid allocation where possible by submetering, lot tracking, temporal subdivision, or physical separation of processes and utility systems. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_physical_relation` | Unavoidable multifunctionality | When subdivision or system expansion is not practicable, allocate inputs and outputs using a documented causal physical relationship, such as machine time, metered energy, bath volume, or mass throughput, that represents resource use. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_other_relation` | No defensible physical relation | Use another documented relationship, including economic allocation only as a last resort, and report the factor, prices, period, currency, and sensitivity to the choice. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_recycling_and_waste` | Internal reuse and saleable textile residues | Do not double count internally reused yarn, size, water, or fabric. Record recovered material once, disclose whether it remains waste or becomes a co-product, and link any off-site recycling or treatment dataset. | `eu-jrc-textiles-bref-2023`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -1346,12 +1288,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43897
-              line: 860
+              offset: 42729
+              line: 827
               column: 1
             end:
-              offset: 43937
-              line: 860
+              offset: 42769
+              line: 827
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1366,16 +1308,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55816"
+    - unit_id: "normative_54648"
       family: "validation"
       span:
         start:
-          offset: 55816
-          line: 908
+          offset: 54648
+          line: 875
           column: 1
         end:
-          offset: 57686
-          line: 920
+          offset: 56518
+          line: 887
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product flow UUID `7037e578-630a-4ba2-8768-7858df8a46aa`, Mass flow property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_composition_threshold` | Category scope | Fail category conformance when artificial staple fibres are less than 85% of total fibre mass or the fibre denominator and applicable ISO 1833 test basis are not documented. | `un-cpc-3-0-2025`; `iso-1833-1-2020` |\n| `validate_required_qualifiers` | Dataset metadata | Require all section 3 qualifiers, including fibre type, composition, construction, finished state, mass per unit area, moisture state, geography, and period. |  |\n| `validate_mass_balance` | Foreground processes | Require a documented mass balance for every included process and investigate any unexplained residual before accepting the dataset. | `eu-jrc-textiles-bref-2023` |\n| `validate_process_coverage` | Process map | Require both required processes and every conditional process actually used to reach the declared market state; reject a finished-fabric claim that omits performed finishing operations. | `eu-jrc-textiles-bref-2023` |\n| `validate_inventory_and_quality` | Foreground inventory | Require process-level water, energy, material, chemical, wastewater, waste-gas, and solid-waste coverage where relevant, with temporal, technological, geographical, completeness, and precision evidence. | `eu-jrc-textiles-bref-2023`; `eu-pef-method-2021` |\n| `validate_quantitative_reference` | Final output | Exactly one output row, `greige_fabric_output` or `finished_fabric_output`, must be selected as the 1 kg quantitative reference according to the declared final market state. |  |\n\n"
       headings:
@@ -1394,12 +1336,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55816
-              line: 908
+              offset: 54648
+              line: 875
               column: 1
             end:
-              offset: 55838
-              line: 908
+              offset: 54670
+              line: 875
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1418,246 +1360,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 7407
-          line: 76
+          offset: 7574
+          line: 78
           column: 1
         end:
-          offset: 7616
-          line: 76
+          offset: 7783
+          line: 78
           column: 210
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 7617
-          line: 77
+          offset: 7784
+          line: 79
           column: 1
         end:
-          offset: 7914
-          line: 77
+          offset: 8081
+          line: 79
           column: 298
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 7915
-          line: 78
+          offset: 8082
+          line: 80
           column: 1
         end:
-          offset: 8155
-          line: 78
+          offset: 8322
+          line: 80
           column: 241
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_environmental_flows"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 8156
-          line: 79
+          offset: 8323
+          line: 81
           column: 1
         end:
-          offset: 8474
-          line: 79
+          offset: 8641
+          line: 81
           column: 319
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_43897"
+      unit_id: "normative_42729"
       source_span:
         start:
-          offset: 44010
-          line: 864
+          offset: 42842
+          line: 831
           column: 1
         end:
-          offset: 44261
-          line: 864
+          offset: 43093
+          line: 831
           column: 252
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_43897"
+      unit_id: "normative_42729"
       source_span:
         start:
-          offset: 44262
-          line: 865
+          offset: 43094
+          line: 832
           column: 1
         end:
-          offset: 44607
-          line: 865
+          offset: 43439
+          line: 832
           column: 346
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_43897"
+      unit_id: "normative_42729"
       source_span:
         start:
-          offset: 44608
-          line: 866
+          offset: 43440
+          line: 833
           column: 1
         end:
-          offset: 44886
-          line: 866
+          offset: 43718
+          line: 833
           column: 279
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_43897"
+      unit_id: "normative_42729"
       source_span:
         start:
-          offset: 44887
-          line: 867
+          offset: 43719
+          line: 834
           column: 1
         end:
-          offset: 45237
-          line: 867
+          offset: 44069
+          line: 834
           column: 351
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 55911
-          line: 912
+          offset: 54743
+          line: 879
           column: 1
         end:
-          offset: 56170
-          line: 912
+          offset: 55002
+          line: 879
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validate_composition_threshold"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 56171
-          line: 913
+          offset: 55003
+          line: 880
           column: 1
         end:
-          offset: 56439
-          line: 913
+          offset: 55271
+          line: 880
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 56440
-          line: 914
+          offset: 55272
+          line: 881
           column: 1
         end:
-          offset: 56656
-          line: 914
+          offset: 55488
+          line: 881
           column: 217
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 56657
-          line: 915
+          offset: 55489
+          line: 882
           column: 1
         end:
-          offset: 56871
-          line: 915
+          offset: 55703
+          line: 882
           column: 215
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 56872
-          line: 916
+          offset: 55704
+          line: 883
           column: 1
         end:
-          offset: 57135
-          line: 916
+          offset: 55967
+          line: 883
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 57136
-          line: 917
+          offset: 55968
+          line: 884
           column: 1
         end:
-          offset: 57452
-          line: 917
+          offset: 56284
+          line: 884
           column: 317
     - pointer: "/validation_rules/6"
       rule_id: "validate_quantitative_reference"
       identity_kind: "explicit"
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 57453
-          line: 918
+          offset: 56285
+          line: 885
           column: 1
         end:
-          offset: 57684
-          line: 918
+          offset: 56516
+          line: 885
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 6028
-          line: 61
+          offset: 6195
+          line: 63
           column: 1
         end:
-          offset: 6049
-          line: 61
+          offset: 6216
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6028"
+      unit_id: "normative_6195"
       source_span:
         start:
-          offset: 6077
-          line: 65
+          offset: 6244
+          line: 67
           column: 1
         end:
-          offset: 7334
-          line: 72
+          offset: 7501
+          line: 74
           column: 286
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43897"
+      unit_id: "normative_42729"
       source_span:
         start:
-          offset: 43897
-          line: 860
+          offset: 42729
+          line: 827
           column: 1
         end:
-          offset: 43937
-          line: 860
+          offset: 42769
+          line: 827
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55816"
+      unit_id: "normative_54648"
       source_span:
         start:
-          offset: 55816
-          line: 908
+          offset: 54648
+          line: 875
           column: 1
         end:
-          offset: 55838
-          line: 908
+          offset: 54670
+          line: 875
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1666,5 +1608,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d356d4d1ca778688655ab8d3123f6c043cc0d50abed41a634c9379883d165d57"
-  generated_content_sha256: "sha256:78fec8fcd85cd5f577c9f39cd678f267cfcf75e7ad9aec320129ef1f41d877f4"
+    sha256: "sha256:2b49b9b5eb1548fe29421c72418556d987b643b9c439940da67fb7da98873233"
+  generated_content_sha256: "sha256:01a456f212bbd823fff8a618f3e9e2f4545729eede81e2b861d1835dafa936b5"

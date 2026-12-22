@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 符合所声明的粗制、精炼或调和橄榄渣油等级及其适用的组成、质量、残留溶剂、水分、杂质和包装要求 |
 | How long or cycle | 在所声明工厂门口交付的一个生产批次；不赋予使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `storage_oil_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -85,7 +87,6 @@ sync_with: pcr.en-US.md
 | grade_specific_blending | 精炼橄榄渣油与初榨橄榄油调和 | conditional | 仅在声明橄榄渣油调和等级时纳入。 | 前景配方 | 1 kg 调和橄榄渣油 |
 | bulk_storage_and_loading | 散装储存与装载 | required |  | 前景储存与发运 | 在所声明散装或包装门口交付的 1 kg 油 |
 | consumer_packaging | 消费包装 | conditional | 当声明门口为包装产品而非散装油时纳入。 | 前景包装 | 1 kg 净包装油 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：橄榄果渣干燥、油萃取、溶剂回收与等级特定精炼一体化生产（`integrated_pomace_oil_production`）
 
@@ -572,9 +573,13 @@ sync_with: pcr.en-US.md
 
 原始记录基准　1 kg 从储存交付的油。
 
+计量依据　实测发运净油质量。
+
+散装油取 `storage_oil_output`。包装油取扣除包装的 `packaging_oil_output`。按放行油品等级核对一体化生产和调和环节的转入量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
-- 数量规则：实测发运净油质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -912,44 +917,6 @@ sync_with: pcr.en-US.md
 - 来源：
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

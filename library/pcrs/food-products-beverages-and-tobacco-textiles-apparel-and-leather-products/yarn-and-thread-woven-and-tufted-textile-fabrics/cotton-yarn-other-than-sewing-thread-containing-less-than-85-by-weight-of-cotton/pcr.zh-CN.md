@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 制造厂门处 1 kg 净合格可销售纱线 |
 | How well | 棉质量分数大于 0% 且低于 85%；纱线满足已声明混纺成分、细度、捻度、强力或质量等级、颜色状态、水分约定、纺纱技术和包装规格 |
 | How long or cycle | 工厂门处一次中间纱线交付；不适用使用时长功能 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_yarn_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | `carding_drawing_preparation` | 梳理、并条和纺纱准备 | required | 始终 | 使纤维平行并均匀；使用时包括精梳和粗纱 | 转出的条子或粗纱 kg |
 | `spinning_winding_packaging` | 纺纱、并捻、络筒、质量控制和包装 | required | 始终 | 形成并包装合格可销售纱线 | 1 kg 净合格纱线 |
 | `onsite_wet_processing` | 场内纤维或纱线湿法加工 | conditional | 出售前实施漂白、染色、洗涤、煮练或其他湿处理时纳入 | 施用和去除处理化学品并管理水、能源及废液 | 处理纱线输出 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：纤维接收、开松、清洁和混棉（`fibre_opening_blending`）
 
@@ -514,9 +515,13 @@ sync_with: pcr.en-US.md
 
 该输出为剔除不合格纱并排除包装质量后的净参考产品。
 
+计量依据　1 kg 净合格纱线的固定参考数量。
+
+络筒后交付成纱时取 `reference_yarn_output`，包括仅在纤维阶段进行湿处理的情况。若成纱湿处理为最终工序，则按声明的含水基准取 `treated_yarn_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：含棉重量少于85%的棉纱（缝纫线除外） `c18d2185-7f88-431e-8bfe-8180bb29e192`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 净合格纱线的固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -708,44 +713,6 @@ sync_with: pcr.en-US.md
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wet_processing`
 - 来源：`eu-jrc-textiles-bref-2023`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

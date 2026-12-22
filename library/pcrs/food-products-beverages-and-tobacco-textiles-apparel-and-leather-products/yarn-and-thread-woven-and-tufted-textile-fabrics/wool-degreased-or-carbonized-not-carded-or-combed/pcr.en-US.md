@@ -39,7 +39,9 @@ All `reasoned_estimate` ranges below are deliberately broad candidate-stage QA s
 | How much | 1 kg net dry mass of saleable output at the preparation-facility gate |
 | How well | Meets the producer's declared moisture, residual grease, vegetable-matter and quality specifications; route and wool-fineness class are stated; no carding or combing is included |
 | How long or cycle | One completed production batch or campaign; no use-life duration applies |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `scoured_wool_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +96,6 @@ Quantity basis — 1 kg net dry mass
 | --- | --- | --- | --- | --- | --- |
 | `aqueous_scouring_and_drying` | Opening, aqueous scouring, recovery, dewatering and drying | conditional | Required for `degreased_route` and for an integrated `carbonized_route` starting from greasy/raw wool; excluded from a carbonizing-only facility dataset that starts with purchased scoured wool | Foreground degreasing and conditioning | 1 kg net dry saleable scoured-wool output from this process |
 | `loose_fibre_carbonising` | Loose-fibre carbonizing, neutralization, rinsing and drying | conditional | Required only for `carbonized_route`; excluded for `degreased_route` | Foreground removal of vegetable matter from scoured loose wool | 1 kg net dry saleable carbonized-wool output from this process |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Opening, aqueous scouring, recovery, dewatering and drying (`aqueous_scouring_and_drying`)
 
@@ -326,13 +327,17 @@ Record the net dry saleable output after final mechanical dewatering and drying,
 
 Source basis — 1 kg net dry saleable scoured-wool process output.
 
+Measurement basis — fixed reference output after dry-mass normalization.
+
+Use `scoured_wool_output` for degreased wool and `carbonized_wool_output` after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Scoured Wool `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Direction: outputs
 - Flow type: product
 - UUID status: verified Tiangong product flow; version intentionally omitted
 - Applicability: Reference output of `aqueous_scouring_and_drying`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output after dry-mass normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -1453,44 +1458,6 @@ Source basis — per 1 kg net dry saleable carbonized-wool process output.
   - Basis: per 1 kg net dry saleable carbonized-wool process output
   - Basis kind: Fuel inventory (`fuel_inventory`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

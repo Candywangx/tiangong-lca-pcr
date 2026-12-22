@@ -35,7 +35,9 @@ The category is heterogeneous. The inventory cards are a minimum route-specific 
 | How much | 1 kg net mass of accepted finished product at the factory gate |
 | How well | Meets the declared optical function, architecture, wavelength or spectral range where relevant, performance grade, dimensional configuration, safety class where relevant, and acceptance-test criteria |
 | How long or cycle | One factory-gate delivery; no use-life equivalence is asserted |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `lcd_reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ The foreground boundary begins when purchased materials, components, chemicals, 
 | `lcd_device_manufacturing` | Liquid-crystal-device manufacturing | `conditional` | Include only when the reference product is a liquid-crystal device within CPC 48315 | Foreground panel/device fabrication, cleaning, assembly, testing, rework, and reject handling | 1 kg accepted finished liquid-crystal device |
 | `non_diode_laser_manufacturing` | Non-diode-laser manufacturing | `conditional` | Include only when the reference product is a laser other than a laser diode | Foreground laser-head/system assembly, alignment, cooling integration, testing, rework, and reject handling | 1 kg accepted finished non-diode laser |
 | `other_optical_instrument_manufacturing` | Other optical-instrument manufacturing | `conditional` | Include only when the reference product is another optical appliance or instrument n.e.c. | Foreground optical-component preparation, electronics integration, assembly, alignment, testing, rework, and reject handling | 1 kg accepted finished other optical instrument |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Exactly one process in the Process Map applies to a conforming foreground data package.
 
@@ -219,9 +220,13 @@ No default elementary input is prescribed. Add each directly withdrawn resource 
 
 Record the net mass of acceptance-tested finished liquid-crystal devices leaving the process.
 
+Measurement basis — measured accepted net product mass before normalization.
+
+Use `lcd_reference_product` for a liquid-crystal device, `laser_reference_product` for a non-diode laser or `optical_reference_product` for another covered optical instrument. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted net product mass before normalization
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -549,44 +554,6 @@ Record aqueous wastewater from polishing and cleaning before off-site treatment,
 ##### Elementary flows
 
 Add each measured direct emission from polishing, coating, cleaning, combustion, or testing as a separate elementary-flow card. Upstream electricity emissions are not foreground outputs.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

@@ -33,7 +33,9 @@ The PCR excludes virgin olive oil and refined olive oil produced directly from o
 | How much | 1 kg |
 | How well | Conforming to the declared crude, refined, or blended olive-pomace-oil grade and its applicable composition, quality, residual-solvent, moisture, impurity, and packaging requirements |
 | How long or cycle | One production batch delivered at the declared factory gate; no service life is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `storage_oil_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -87,7 +89,6 @@ Product and gate — Reference amount and Tiangong product flow below
 | grade_specific_blending | Blending refined olive-pomace oil with virgin olive oil | conditional | Include only for a declared olive-pomace-oil blend grade. | foreground formulation | 1 kg blended olive-pomace oil |
 | bulk_storage_and_loading | Bulk storage and loading | required |  | foreground storage and dispatch | 1 kg oil delivered at the declared bulk or packaging gate |
 | consumer_packaging | Consumer packaging | conditional | Include when the declared gate is packaged product rather than bulk oil. | foreground packaging | 1 kg net packaged oil |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Integrated pomace drying, oil extraction, solvent recovery, and grade-specific refining (`integrated_pomace_oil_production`)
 
@@ -574,9 +575,13 @@ Record the net oil mass dispatched to bulk delivery or the packaging process.
 
 Source basis — 1 kg oil delivered from storage.
 
+Measurement basis — measured dispatched net oil mass.
+
+Bulk oil uses `storage_oil_output`. For packaged oil use `packaging_oil_output` net of packaging. Reconcile integrated and blended oil transfers to the grade released. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
-- Amount rule: measured dispatched net oil mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -914,44 +919,6 @@ Source basis — per 1 kg accepted packaged oil output.
 - Sources:
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

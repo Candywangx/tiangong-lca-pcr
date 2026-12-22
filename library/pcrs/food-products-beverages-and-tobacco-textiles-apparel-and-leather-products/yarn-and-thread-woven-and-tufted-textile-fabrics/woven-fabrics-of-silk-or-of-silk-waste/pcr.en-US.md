@@ -33,7 +33,9 @@ It excludes cocoon production, reeling and yarn manufacture unless they are phys
 | How much | 1 kg |
 | How well | Saleable output meeting the declared yarn composition, weave, areal mass, width, finish, quality grade, and moisture condition |
 | How long or cycle | One production batch or reporting-period output at the plant gate; no use-stage duration is represented |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `woven_silk_fabric_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -85,7 +87,6 @@ Product and gate — `woven_silk_fabric_output` or `finished_woven_silk_fabric_o
 | --- | --- | --- | --- | --- | --- |
 | `warp_weave` | Warping, conditional sizing, and weaving | `required` | Always included for fabric manufactured from yarn within the foreground mill | Foreground fabric production | kg saleable woven silk fabric leaving this process |
 | `wet_processing` | Silk pretreatment, dyeing, printing, and finishing | `conditional` | Include only operations performed within the reporting site or explicitly claimed product system | Foreground wet processing | kg saleable finished woven silk fabric leaving this process |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Warping, conditional sizing, and weaving (`warp_weave`)
 
@@ -195,9 +196,13 @@ Record fresh lubricating oil added to looms and directly associated equipment. K
 
 Record the measured saleable fabric output when `warp_weave` is the last foreground process. When integrated wet processing follows, treat this flow as an internal transfer and use `finished_woven_silk_fabric_output` as the reference-flow link.
 
+Measurement basis — measured conditioned mass accepted as saleable output after inspection.
+
+Use `woven_silk_fabric_output` for fabric released after weaving and `finished_woven_silk_fabric_output` for fabric released after the included wet processing. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - Flow property / unit: Mass / kg
-- Amount rule: measured conditioned mass accepted as saleable output after inspection
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -342,44 +347,6 @@ Source basis — per 1 kg saleable finished woven silk fabric from `wet_processi
 - Sources: `eu-textiles-bat-2022`
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

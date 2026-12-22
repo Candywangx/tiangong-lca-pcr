@@ -37,7 +37,11 @@ This PCR does not treat mass-equivalent products as nutritionally or functionall
 | How much | 1 kg net edible product, excluding packaging mass |
 | How well | Conforms to the declared product specification, composition, moisture content, food-safety release status, storage condition and intended culinary use |
 | How long or cycle | One production campaign normalized to the 1 kg factory-gate reference; no service duration is assigned to the food product |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `pack_reference_product` |
+
+Use `pack_reference_product` at release from packaging and storage. Reconcile `finish_reference_product` to the released edible mass after any preservation and storage losses.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
@@ -100,7 +104,6 @@ The following rules define the default factory-gate foreground boundary:
 | `finishing_and_preservation` | Product formulation, forming, cooking and preservation | required | Include all operations actually used; individual substeps may be not applicable for products released directly after conversion | Produces the conforming edible product and applies route-specific forming, thermal or non-thermal preservation | kg conforming net edible product before packaging |
 | `packaging_and_storage` | Packaging and on-site storage | required | Always; storage technology follows the declared chilled, frozen, shelf-stable, dry or wet market state | Applies packaging and maintains the declared state through the factory gate | 1 kg net edible product at the factory gate, with packaging reported separately |
 | `facility_support` | Utilities, cleaning and residuals management | required | Always for directly controlled operations; allocate only after submetering or physical assignment is exhausted | Captures cleaning, line changeover, common utilities, wastewater, waste handling and direct emissions | Support consumption assigned to the campaign and normalized to 1 kg net product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Material receipt and preparation (`material_preparation`)
 
@@ -2570,10 +2573,14 @@ This card records only the atomic Meatless meat and meat substitutes exchange; i
 
 Source basis — per 1 kg net edible product at the factory gate.
 
+Measurement basis — exactly 1 kg conforming net edible product.
+
+Use `pack_reference_product` at final release from storage. Reconcile `finish_reference_product` with the released edible mass after any preservation and storage losses. Count the released product once.
+
 - Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to released net edible product conforming to the declared recipe, route, format and market state; packaging mass is separate.
-- Amount rule: exactly 1 kg conforming net edible product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -3341,44 +3348,6 @@ Source basis — per 1 kg net edible product after causal assignment and documen
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

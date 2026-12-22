@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net conforming product, excluding every packaging material."
   how_well: "Meets the locked species identity, product-form definition, composition, moisture, particle-size or pellet-size, hygiene, and release specification."
   how_long_or_cycle: "One released production batch; facility storage duration through release is disclosed."
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "final_common_wheat_groats"
 system_boundary:
   rules:
     - rule_id: boundary_start
@@ -253,12 +253,6 @@ process_map:
     inclusion_condition: "Include only when wastewater treatment is physically operated within the foreground facility boundary."
     role: "Foreground treatment of each named wastewater stream and recording of residual pollutants."
     quantitative_reference: "volume and pollutant load of each treated stream"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: grain_receiving_storage
     label: "Grain receiving and storage"
@@ -5334,9 +5328,9 @@ process_inventory:
           name: "Common wheat groats"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission."
+          description: "Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission. Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch. Use final_common_wheat_groats only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "Record the measured foreground amount crossing this process boundary for the locked batch."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -8320,54 +8314,6 @@ process_inventory:
                 - eu-fdm-bat-2019-2031
                 - eu-pef-2021-2279
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: avoid_allocation
     applies_to: "all processes"
@@ -8976,19 +8922,19 @@ data_sources:
     used_for: "Wheat and durum wheat identity, moisture and extraneous-matter records, cleaning and sorting, hygiene, lot identity, and packaging."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c712544b560d4f656c255a9fe81f447acd8ca789c5aec32f1866849c1f3ba81b"
+  source_sha256: "sha256:52fd8f1bf42da0e836d670a525dad0ffd93bbfc2378d32d27562ed1f3fe0a73f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7129"
+    - unit_id: "normative_7301"
       family: "system_boundary"
       span:
         start:
-          offset: 7129
-          line: 70
+          offset: 7301
+          line: 72
           column: 1
         end:
-          offset: 11049
-          line: 98
+          offset: 11221
+          line: 100
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Exact cereal species, supplier lot, moisture condition, contamination or screening status, mass, and storage state at the manufacturing facility gate. |\n| starting_condition_role | Foreground receipt of one identified cereal grain; upstream cultivation, prior drying, and inbound transport remain separate datasets. |\n| product_classification_scope | CPC 3.0 code 23130 only; each package represents one species and one of groats, meal, or pellets. |\n| recursive_input_rule | A purchased CPC 23130 intermediate is recorded once as an upstream product input with its exact species and form; do not recursively reproduce its manufacturing inventory. |\n| upstream_dataset_requirement | Use separate upstream datasets for cereal cultivation, prior post-harvest operations, inbound transport, purchased energy, water, chemicals, packaging, and waste treatment outside the facility. |\n| disclosure | Declare geography, technology, batch period, species, form, grain condition, route, packaging, co-products, waste destinations, dust controls, onsite utilities, and wastewater boundary. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_start` | foreground system | Begin at the manufacturing facility gate when the exact cereal grain and purchased utilities are received. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `boundary_end` | foreground system | End after one exact conforming product is stored, released, and measured at the facility gate. | `eu-pef-2021-2279` |\n| `scope_lock` | product identity | Lock one botanical species, one groats or meal or pellets form, and one actual route; cross-species and cross-form averages are non-conforming. | `un-cpc-3-2025`, `codex-cxs-155-1985`, `codex-cxs-178-1991` |\n| `upstream_exclusion` | upstream stages | Keep cultivation, pre-receipt post-harvest operations, and inbound transport outside the foreground boundary and link separate upstream datasets. | `eu-pef-2021-2279` |\n| `cleaning_inclusion` | grain preparation | Include the actual screening, aspiration, magnetic separation, de-stoning, scouring, washing, and grading steps used by the locked route. | `fao-grain-milling-quality-1995`, `us-epa-ap42-grain-2003` |\n| `conditioning_inclusion` | conditioning | Include water, purchased steam, purchased hot water, holding time, and moisture change only when physically applied. | `fao-grain-milling-quality-1995`, `us-epa-ap42-grain-2003` |\n| `pellet_route` | pellet products | Include meal conditioning, die pressing, cooling, screening, fines handling, and storage only for a pellet product. | `us-epa-ap42-grain-2003` |\n| `dust_boundary` | air emissions | Include captured dust, spent control media, dust-control utilities, and residual PM releases for every applicable source and control device. | `us-epa-ap42-grain-2003`, `eu-fdm-bat-2019-2031` |\n| `heat_boundary` | heat supply | Record purchased steam or hot water when heat crosses the facility boundary; record fuel and feedwater when heat is generated onsite; never count both for the same heat quantity. | `ec-jrc-fdm-bref-2019`, `eu-pef-2021-2279` |\n| `wastewater_boundary` | wastewater | Include onsite treatment only when physically operated in the foreground facility; otherwise record each named untreated wastewater stream at the facility boundary. | `ec-jrc-fdm-bref-2019`, `eu-fdm-bat-2019-2031` |\n| `downstream_exclusion` | downstream stages | Exclude distribution beyond the facility gate, retail, use, and end-of-life from the foreground boundary. | `eu-pef-2021-2279` |\n| `unlisted_species_rule` | unlisted valid cereal | Before validation, add one exact atomic row for every in-scope cereal species, material, package, waste, pollutant, or emission not already listed; never use an “other cereal” selector. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n\n"
       headings:
@@ -9007,12 +8953,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7129
-              line: 70
+              offset: 7301
+              line: 72
               column: 1
             end:
-              offset: 7150
-              line: 70
+              offset: 7322
+              line: 72
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -9027,16 +8973,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_496047"
+    - unit_id: "normative_495070"
       family: "allocation"
       span:
         start:
-          offset: 496047
-          line: 7142
+          offset: 495070
+          line: 7109
           column: 1
         end:
-          offset: 497998
-          line: 7156
+          offset: 497021
+          line: 7123
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation` | all processes | Use product-specific recipes, batch mass records, submeters, production time, and equipment state to avoid allocation wherever possible. | `eu-pef-2021-2279` |\n| `no_species_average` | all outputs | Never allocate or average one cereal species to another species or one product form to another form. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `internal_transfer` | internal intermediates | Record an internal intermediate once as an output and once as the matching downstream input; do not add an upstream burden twice. | `eu-pef-2021-2279` |\n| `fines_rework` | pellet fines | Keep fines returned within the same locked batch inside its mass balance; record exported fines as a separate species-specific product output. | `us-epa-ap42-grain-2003`, `eu-pef-2021-2279` |\n| `co_product_identity` | bran, hulls, and germ | Keep every named species-specific bran, hull, and germ output separate with measured mass, destination, and economic or physical function. | `codex-cxs-155-1985`, `codex-cxs-178-1991`, `eu-pef-2021-2279` |\n| `physical_relation` | co-products | If allocation cannot be avoided, use a documented physical relationship only when it represents the causal production relationship. | `eu-pef-2021-2279` |\n| `economic_fallback` | co-products | Use economic allocation only when the study method requires it and a physical relation is not representative; retain prices, period, currency, and sensitivity. | `eu-pef-2021-2279` |\n| `waste_treatment` | wastes | Do not assign avoided burdens or credits without an explicit downstream treatment model and disclosed method. | `eu-pef-2021-2279` |\n| `allocation_disclosure` | published dataset | Disclose the allocation hierarchy, quantities, factors, co-product destinations, internal recycling, and unresolved choices. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -9055,12 +9001,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 496047
-              line: 7142
+              offset: 495070
+              line: 7109
               column: 1
             end:
-              offset: 496087
-              line: 7142
+              offset: 495110
+              line: 7109
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -9075,16 +9021,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_521297"
+    - unit_id: "normative_520320"
       family: "validation"
       span:
         start:
-          offset: 521297
-          line: 7218
+          offset: 520320
+          line: 7185
           column: 1
         end:
-          offset: 525200
-          line: 7244
+          offset: 524223
+          line: 7211
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Reference flow shall match the verified CPC 23130 Product flow, Mass property, Units of mass group, and kg unit declared in section 3. | `un-cpc-3-2025` |\n| `val_reference_mass` | reference amount | Reference amount shall be 1 kg net conforming product and exclude packaging. | `eu-pef-2021-2279` |\n| `val_species` | product identity | Botanical cereal species shall be explicit; “other cereal” is not a valid species identity. | `un-cpc-3-2025` |\n| `val_form` | product identity | Exactly one of groats, meal, or pellets shall be declared for the reference product. | `un-cpc-3-2025` |\n| `val_one_final_row` | final product | Exactly one `final_<species>_<form>` row shall carry the normalized 1 kg reference amount. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `val_process_map` | process inventory | Every process section shall match one process-map id and every required process-map row shall have one process section. | `us-epa-ap42-grain-2003` |\n| `val_atomic_flow` | inventory cards | Every selected flow shall be one concrete exchange; plural categories, carrier lists, and selector instructions are invalid. | `eu-pef-2021-2279` |\n| `val_unlisted_flow` | valid unlisted exchange | Add an exact atomic row before validation when an in-scope species, input, package, co-product, waste, pollutant, or emission is absent. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `val_uuid_policy` | non-reference UUIDs | Keep a non-reference UUID blank unless exact atomic semantics are confirmed by flow-hybrid-search and public state-100 direct read. | `eu-pef-2021-2279` |\n| `val_modes` | inventory amounts | Use only `foreground_record` or `calculated_value`; no fixed default, modelled estimate, or reasoned range is permitted here. | `eu-pef-2021-2279` |\n| `val_protocols` | inventory cards | Every collected or calculated card shall link to an existing collection protocol. | `eu-pef-2021-2279` |\n| `val_mass_balance` | every process | Complete a species-specific and form-specific process mass balance and disclose the reconciliation difference. | `eu-pef-2021-2279` |\n| `val_conditioning` | conditioning | Conditioning water, steam, hot water, and holding shall appear only when physically used and measured. | `fao-grain-milling-quality-1995`, `us-epa-ap42-grain-2003` |\n| `val_pellet_route` | pellets | Pellet data shall include conditioning, die pressing, cooling, screening, fines, and off-spec pellet routing. | `us-epa-ap42-grain-2003` |\n| `val_packaging` | packaging | Each physical packaging material shall be separate and excluded from reference mass. | `codex-cxs-155-1985`, `codex-cxs-178-1991`, `eu-pef-2021-2279` |\n| `val_heat_double_count` | heat | Purchased heat and onsite fuel shall not represent the same heat quantity. | `ec-jrc-fdm-bref-2019`, `eu-pef-2021-2279` |\n| `val_dust` | dust | Record source-specific captured dust, control inputs, spent media, and residual PM releases without netting different species. | `us-epa-ap42-grain-2003`, `eu-fdm-bat-2019-2031` |\n| `val_wastewater` | wastewater | Keep each wastewater stream and each discharged pollutant separate; treatment inputs and sludge shall be explicit when onsite treatment applies. | `ec-jrc-fdm-bref-2019`, `eu-fdm-bat-2019-2031` |\n| `val_allocation` | co-products | Disclose allocation avoidance, internal recycling, co-product quantities, allocation basis, and sensitivity without a default factor. | `eu-pef-2021-2279` |\n| `val_bilingual` | bilingual PCR | English and Chinese process ids, row ids, controlled tokens, protocol ids, rule ids, source ids, UUIDs, and order shall match. | `eu-pef-2021-2279` |\n| `val_completeness` | published dataset | No applicable card, data source, calculation, uncertainty note, or destination evidence may be omitted. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -9103,12 +9049,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 521297
-              line: 7218
+              offset: 520320
+              line: 7185
               column: 1
             end:
-              offset: 521319
-              line: 7218
+              offset: 520342
+              line: 7185
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -9127,597 +9073,597 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 8396
-          line: 85
+          offset: 8568
+          line: 87
           column: 1
         end:
-          offset: 8583
-          line: 85
+          offset: 8755
+          line: 87
           column: 188
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_end"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 8584
-          line: 86
+          offset: 8756
+          line: 88
           column: 1
         end:
-          offset: 8740
-          line: 86
+          offset: 8912
+          line: 88
           column: 157
     - pointer: "/system_boundary/rules/2"
       rule_id: "scope_lock"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 8741
-          line: 87
+          offset: 8913
+          line: 89
           column: 1
         end:
-          offset: 8984
-          line: 87
+          offset: 9156
+          line: 89
           column: 244
     - pointer: "/system_boundary/rules/3"
       rule_id: "upstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 8985
-          line: 88
+          offset: 9157
+          line: 90
           column: 1
         end:
-          offset: 9196
-          line: 88
+          offset: 9368
+          line: 90
           column: 212
     - pointer: "/system_boundary/rules/4"
       rule_id: "cleaning_inclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 9197
-          line: 89
+          offset: 9369
+          line: 91
           column: 1
         end:
-          offset: 9442
-          line: 89
+          offset: 9614
+          line: 91
           column: 246
     - pointer: "/system_boundary/rules/5"
       rule_id: "conditioning_inclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 9443
-          line: 90
+          offset: 9615
+          line: 92
           column: 1
         end:
-          offset: 9666
-          line: 90
+          offset: 9838
+          line: 92
           column: 224
     - pointer: "/system_boundary/rules/6"
       rule_id: "pellet_route"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 9667
-          line: 91
+          offset: 9839
+          line: 93
           column: 1
         end:
-          offset: 9848
-          line: 91
+          offset: 10020
+          line: 93
           column: 182
     - pointer: "/system_boundary/rules/7"
       rule_id: "dust_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 9849
-          line: 92
+          offset: 10021
+          line: 94
           column: 1
         end:
-          offset: 10078
-          line: 92
+          offset: 10250
+          line: 94
           column: 230
     - pointer: "/system_boundary/rules/8"
       rule_id: "heat_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 10079
-          line: 93
+          offset: 10251
+          line: 95
           column: 1
         end:
-          offset: 10338
-          line: 93
+          offset: 10510
+          line: 95
           column: 260
     - pointer: "/system_boundary/rules/9"
       rule_id: "wastewater_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 10339
-          line: 94
+          offset: 10511
+          line: 96
           column: 1
         end:
-          offset: 10593
-          line: 94
+          offset: 10765
+          line: 96
           column: 255
     - pointer: "/system_boundary/rules/10"
       rule_id: "downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 10594
-          line: 95
+          offset: 10766
+          line: 97
           column: 1
         end:
-          offset: 10769
-          line: 95
+          offset: 10941
+          line: 97
           column: 176
     - pointer: "/system_boundary/rules/11"
       rule_id: "unlisted_species_rule"
       identity_kind: "explicit"
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 10770
-          line: 96
+          offset: 10942
+          line: 98
           column: 1
         end:
-          offset: 11047
-          line: 96
+          offset: 11219
+          line: 98
           column: 278
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496160
-          line: 7146
+          offset: 495183
+          line: 7113
           column: 1
         end:
-          offset: 496358
-          line: 7146
+          offset: 495381
+          line: 7113
           column: 199
     - pointer: "/allocation_rules/1"
       rule_id: "no_species_average"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496359
-          line: 7147
+          offset: 495382
+          line: 7114
           column: 1
         end:
-          offset: 496538
-          line: 7147
+          offset: 495561
+          line: 7114
           column: 180
     - pointer: "/allocation_rules/2"
       rule_id: "internal_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496539
-          line: 7148
+          offset: 495562
+          line: 7115
           column: 1
         end:
-          offset: 496740
-          line: 7148
+          offset: 495763
+          line: 7115
           column: 202
     - pointer: "/allocation_rules/3"
       rule_id: "fines_rework"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496741
-          line: 7149
+          offset: 495764
+          line: 7116
           column: 1
         end:
-          offset: 496966
-          line: 7149
+          offset: 495989
+          line: 7116
           column: 226
     - pointer: "/allocation_rules/4"
       rule_id: "co_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496967
-          line: 7150
+          offset: 495990
+          line: 7117
           column: 1
         end:
-          offset: 497222
-          line: 7150
+          offset: 496245
+          line: 7117
           column: 256
     - pointer: "/allocation_rules/5"
       rule_id: "physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 497223
-          line: 7151
+          offset: 496246
+          line: 7118
           column: 1
         end:
-          offset: 497415
-          line: 7151
+          offset: 496438
+          line: 7118
           column: 193
     - pointer: "/allocation_rules/6"
       rule_id: "economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 497416
-          line: 7152
+          offset: 496439
+          line: 7119
           column: 1
         end:
-          offset: 497636
-          line: 7152
+          offset: 496659
+          line: 7119
           column: 221
     - pointer: "/allocation_rules/7"
       rule_id: "waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 497637
-          line: 7153
+          offset: 496660
+          line: 7120
           column: 1
         end:
-          offset: 497800
-          line: 7153
+          offset: 496823
+          line: 7120
           column: 164
     - pointer: "/allocation_rules/8"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 497801
-          line: 7154
+          offset: 496824
+          line: 7121
           column: 1
         end:
-          offset: 497996
-          line: 7154
+          offset: 497019
+          line: 7121
           column: 196
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 521392
-          line: 7222
+          offset: 520415
+          line: 7189
           column: 1
         end:
-          offset: 521592
-          line: 7222
+          offset: 520615
+          line: 7189
           column: 201
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 521593
-          line: 7223
+          offset: 520616
+          line: 7190
           column: 1
         end:
-          offset: 521736
-          line: 7223
+          offset: 520759
+          line: 7190
           column: 144
     - pointer: "/validation_rules/2"
       rule_id: "val_species"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 521737
-          line: 7224
+          offset: 520760
+          line: 7191
           column: 1
         end:
-          offset: 521885
-          line: 7224
+          offset: 520908
+          line: 7191
           column: 149
     - pointer: "/validation_rules/3"
       rule_id: "val_form"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 521886
-          line: 7225
+          offset: 520909
+          line: 7192
           column: 1
         end:
-          offset: 522024
-          line: 7225
+          offset: 521047
+          line: 7192
           column: 139
     - pointer: "/validation_rules/4"
       rule_id: "val_one_final_row"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 522025
-          line: 7226
+          offset: 521048
+          line: 7193
           column: 1
         end:
-          offset: 522195
-          line: 7226
+          offset: 521218
+          line: 7193
           column: 171
     - pointer: "/validation_rules/5"
       rule_id: "val_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 522196
-          line: 7227
+          offset: 521219
+          line: 7194
           column: 1
         end:
-          offset: 522386
-          line: 7227
+          offset: 521409
+          line: 7194
           column: 191
     - pointer: "/validation_rules/6"
       rule_id: "val_atomic_flow"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 522387
-          line: 7228
+          offset: 521410
+          line: 7195
           column: 1
         end:
-          offset: 522574
-          line: 7228
+          offset: 521597
+          line: 7195
           column: 188
     - pointer: "/validation_rules/7"
       rule_id: "val_unlisted_flow"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 522575
-          line: 7229
+          offset: 521598
+          line: 7196
           column: 1
         end:
-          offset: 522801
-          line: 7229
+          offset: 521824
+          line: 7196
           column: 227
     - pointer: "/validation_rules/8"
       rule_id: "val_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 522802
-          line: 7230
+          offset: 521825
+          line: 7197
           column: 1
         end:
-          offset: 523000
-          line: 7230
+          offset: 522023
+          line: 7197
           column: 199
     - pointer: "/validation_rules/9"
       rule_id: "val_modes"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523001
-          line: 7231
+          offset: 522024
+          line: 7198
           column: 1
         end:
-          offset: 523185
-          line: 7231
+          offset: 522208
+          line: 7198
           column: 185
     - pointer: "/validation_rules/10"
       rule_id: "val_protocols"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523186
-          line: 7232
+          offset: 522209
+          line: 7199
           column: 1
         end:
-          offset: 523328
-          line: 7232
+          offset: 522351
+          line: 7199
           column: 143
     - pointer: "/validation_rules/11"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523329
-          line: 7233
+          offset: 522352
+          line: 7200
           column: 1
         end:
-          offset: 523501
-          line: 7233
+          offset: 522524
+          line: 7200
           column: 173
     - pointer: "/validation_rules/12"
       rule_id: "val_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523502
-          line: 7234
+          offset: 522525
+          line: 7201
           column: 1
         end:
-          offset: 523705
-          line: 7234
+          offset: 522728
+          line: 7201
           column: 204
     - pointer: "/validation_rules/13"
       rule_id: "val_pellet_route"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523706
-          line: 7235
+          offset: 522729
+          line: 7202
           column: 1
         end:
-          offset: 523877
-          line: 7235
+          offset: 522900
+          line: 7202
           column: 172
     - pointer: "/validation_rules/14"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 523878
-          line: 7236
+          offset: 522901
+          line: 7203
           column: 1
         end:
-          offset: 524061
-          line: 7236
+          offset: 523084
+          line: 7203
           column: 184
     - pointer: "/validation_rules/15"
       rule_id: "val_heat_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 524062
-          line: 7237
+          offset: 523085
+          line: 7204
           column: 1
         end:
-          offset: 524218
-          line: 7237
+          offset: 523241
+          line: 7204
           column: 157
     - pointer: "/validation_rules/16"
       rule_id: "val_dust"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 524219
-          line: 7238
+          offset: 523242
+          line: 7205
           column: 1
         end:
-          offset: 524420
-          line: 7238
+          offset: 523443
+          line: 7205
           column: 202
     - pointer: "/validation_rules/17"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 524421
-          line: 7239
+          offset: 523444
+          line: 7206
           column: 1
         end:
-          offset: 524650
-          line: 7239
+          offset: 523673
+          line: 7206
           column: 230
     - pointer: "/validation_rules/18"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 524651
-          line: 7240
+          offset: 523674
+          line: 7207
           column: 1
         end:
-          offset: 524842
-          line: 7240
+          offset: 523865
+          line: 7207
           column: 192
     - pointer: "/validation_rules/19"
       rule_id: "val_bilingual"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 524843
-          line: 7241
+          offset: 523866
+          line: 7208
           column: 1
         end:
-          offset: 525028
-          line: 7241
+          offset: 524051
+          line: 7208
           column: 186
     - pointer: "/validation_rules/20"
       rule_id: "val_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 525029
-          line: 7242
+          offset: 524052
+          line: 7209
           column: 1
         end:
-          offset: 525198
-          line: 7242
+          offset: 524221
+          line: 7209
           column: 170
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 7129
-          line: 70
+          offset: 7301
+          line: 72
           column: 1
         end:
-          offset: 7150
-          line: 70
+          offset: 7322
+          line: 72
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7129"
+      unit_id: "normative_7301"
       source_span:
         start:
-          offset: 7178
-          line: 74
+          offset: 7350
+          line: 76
           column: 1
         end:
-          offset: 8323
-          line: 81
+          offset: 8495
+          line: 83
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_496047"
+      unit_id: "normative_495070"
       source_span:
         start:
-          offset: 496047
-          line: 7142
+          offset: 495070
+          line: 7109
           column: 1
         end:
-          offset: 496087
-          line: 7142
+          offset: 495110
+          line: 7109
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_521297"
+      unit_id: "normative_520320"
       source_span:
         start:
-          offset: 521297
-          line: 7218
+          offset: 520320
+          line: 7185
           column: 1
         end:
-          offset: 521319
-          line: 7218
+          offset: 520342
+          line: 7185
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -9726,5 +9672,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c712544b560d4f656c255a9fe81f447acd8ca789c5aec32f1866849c1f3ba81b"
-  generated_content_sha256: "sha256:b8c1793696728d21d9f3d07212b08ce61b1b37706f93cc559facf3e2c8c248f7"
+    sha256: "sha256:52fd8f1bf42da0e836d670a525dad0ffd93bbfc2378d32d27562ed1f3fe0a73f"
+  generated_content_sha256: "sha256:c42f93f263f05f15c3c5ae35be0671fc307e8416f45c51f7d9006a5fa71db1f7"

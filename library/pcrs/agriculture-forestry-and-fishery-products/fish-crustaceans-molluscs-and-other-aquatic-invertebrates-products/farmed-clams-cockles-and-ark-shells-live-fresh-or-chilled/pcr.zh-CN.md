@@ -34,7 +34,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 带壳沥水活体重量 |
 | How well | 可上市规格等级；按声明的活、鲜或冷藏状态；死亡率和拒收比例在声明限值内 |
 | How long or cycle | 从投苗到发货的一个养成生产周期，包含上岸点处理 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+按链接行说明的路线条件选取唯一实际产出。参考数量仅适用于所选产出。
 
 | 字段 | 值 |
 | --- | --- |
@@ -89,7 +91,6 @@ sync_with: pcr.en-US.md
 | `grow_out_culture` | 滩涂、池塘或悬浮系统养成 | required |  | 前景核心 | 每周期转入采收的可上市活蛤 kg 数 |
 | `harvesting` | 可上市规格蛤蜊的采收 | required |  | 前景 | 每周期采收上岸的活蛤 kg 数 |
 | `landing_site_handling` | 上岸点清洗、净化、分级与冷藏 | conditional | 当声明的路线在上岸设施进行清洗、净化、分级或冷藏时纳入；产品声明为冷藏或经净化时为必需 | 前景 | 上岸点大门 1 kg 活、鲜或冷藏蛤蜊 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：滩涂、池塘或悬浮系统养成（`grow_out_culture`）
 
@@ -693,9 +694,13 @@ sync_with: pcr.en-US.md
 
 参考产品以活、鲜或冷藏状态离开上岸点大门进入首次销售。数量取自发货称重记录，在归一化数据包中等于 1 kg 参考流量。
 
+计量依据　每处理季节的发货活体重量；归一化为 1 kg 参考流。
+
+按上岸点实际发运批次取 `reference_product_output`。上岸直接放行时用 `harvested_clams` 核对沥水后的带壳发运质量，记录剔除量及损耗。放行产品只计一次。
+
 - 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - 流属性/单位：Mass / kg
-- 数量规则：每处理季节的发货活体重量；归一化为 1 kg 参考流
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -788,44 +793,6 @@ sync_with: pcr.en-US.md
   - 基准：每 kg 发货的活、鲜或冷藏蛤蜊对应的悬浮物 kg 数
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

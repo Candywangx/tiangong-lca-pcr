@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 产品净质量 1 kg，不含包装 |
 | How well | 符合生产商声明的成分、尺寸或粒度规格、表面状态和验收准则 |
 | How long or cycle | 适用生产批次完成后的工厂大门处 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `out_lead_plate` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -88,7 +90,6 @@ sync_with: pcr.en-US.md
 | `flat_forming` | 轧制与扁平材精整 | conditional | 已声明产品为铅板、片、带或箔时纳入 | 前景生产 | 可销售扁平材 kg |
 | `powder_atomization` | 铅粉雾化与分级 | conditional | 已声明产品为元素态金属铅粉时纳入 | 前景生产 | 可销售铅粉 kg |
 | `flake_making` | 片状铅粉制造与分级 | conditional | 已声明产品为元素态片状铅粉时纳入 | 前景生产 | 可销售片状铅粉 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：精炼铅熔化与铸造（`melt_cast`）
 
@@ -245,9 +246,13 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每个生产批次。
 
+计量依据　可销售铅板净质量实测值。
+
+仅厚铅板取 `out_lead_plate`。薄板、带材、箔、粉末、片状产品分别取 `out_lead_sheet`、`out_lead_strip`、`out_lead_foil`、`out_lead_powder` 或 `out_lead_flakes`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：铅板
 - 流属性/单位：Mass / kg
-- 数量规则：可销售铅板净质量实测值
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -482,44 +487,6 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-ap42-12-17-background`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

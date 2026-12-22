@@ -37,7 +37,9 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | How much | 1 kg 合格成品；包装质量不计入这 1 kg，但存在包装时须将包装投入计入清单 |
 | How well | 符合已声明的产品子类、配方或组成、尺寸或份量形式、水分基准、保藏条件及适用商业质量规范 |
 | How long or cycle | 一个生产批次在声明的保质期或储存期条件下交付至烘焙厂工厂大门；不隐含使用阶段服务 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,7 +96,6 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | `baking_and_cooling` | 成型、条件适用时的发酵或醒发、烘烤或热定型及冷却 | `required` | 始终纳入；不采用发酵和醒发时相应数量为零 | 前景转换 | kg 冷却后的合格中间产品 |
 | `finishing_packaging_and_storage` | 切片、其他后处理、包装及受控储存 | `conditional` | 纳入声明工厂大门之前实施的每项操作；否则记录产品从烘烤冷却直接转为参考产品 | 前景后处理 | 1 kg 成品参考产品 |
 | `site_utilities_and_cleaning` | 共享公用工程、卫生及清洗 | `required` | 始终纳入；未消耗相关共享服务时以记录支持零值 | 前景支持 | 每 1 kg 成品参考产品的可归属份额 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：配料处理、计量、混合及面团制备（`ingredient_and_dough_preparation`）
 
@@ -511,9 +512,13 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 此项为定量参考输出。记录所有纳入后处理完成后、工厂大门发运前的合格净产品质量。
 
+计量依据　恰为 1 kg 净成品；不含包装质量。
+
+后加工、包装或受控储存后放行取 `reference_product_output`。烘焙冷却后直接出售取 `cooled_bakers_ware`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰为 1 kg 净成品；不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -766,44 +771,6 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
   - 基准：每 1 kg 成品参考产品的每种单独识别处理水排放
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

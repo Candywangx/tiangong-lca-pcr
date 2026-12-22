@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg"
   how_well: "Product is not seed or sweet sorghum; moisture content, foreign matter or grade, and included conditioning are declared"
   how_long_or_cycle: "One declared crop cycle; the data period shall include the full rotation cycle when rotation materially affects inputs, yield, residues, or soil emissions"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "farm_gate_sorghum"
 system_boundary:
   rules:
     - rule_id: include_cultivation_operations
@@ -141,12 +141,6 @@ process_map:
     inclusion_condition: "Include when any operation occurs before the declared farm-gate reference point or changes product moisture, mass, cleanliness, or losses"
     role: "Foreground conditioning and storage before delivery"
     quantitative_reference: "Measured input-output and energy balance normalized to 1,000 kg final reference product"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1000 kg"
 process_inventory:
   - id: field_cultivation
     label: "Sorghum field cultivation and harvest"
@@ -483,9 +477,9 @@ process_inventory:
           flow_ref:
             uuid: "ff8b6c96-9f97-4952-8832-abfbc4295b65"
           property_unit: "Mass / kg"
-          description: "This is the reference product when on-farm post-harvest conditioning is included. Source basis — 1,000 kg final reference product."
+          description: "This is the reference product when on-farm post-harvest conditioning is included. Source basis — 1,000 kg final reference product. Measurement basis — Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade. With postharvest handling use farm_gate_sorghum. When the boundary ends at harvest use harvested_sorghum on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
@@ -541,58 +535,6 @@ process_inventory:
               collection_protocol_id: cp_postharvest_balance
               source_ids: []
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Sorghum, other"
-          flow_type: "product"
-          flow_ref:
-            uuid: "ff8b6c96-9f97-4952-8832-abfbc4295b65"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Sorghum, other"
-          flow_type: "product"
-          flow_ref:
-            uuid: "ff8b6c96-9f97-4952-8832-abfbc4295b65"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: avoid_allocation_by_subdivision
     applies_to: "separable fields, operations, lots, and products"
@@ -848,19 +790,19 @@ data_sources:
     used_for: "Geography- and year-matched harvested-area, production, and yield plausibility context; not a foreground replacement or conformance threshold"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e6624005e6c824c8a7030898e0e1876cfdfbefa05331dd7796eaa8dcb202177d"
+  source_sha256: "sha256:c9edaa6a06f65a89537070c32ad619b846a6f58145afdbc3a26f93d6c1e20178"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5245"
+    - unit_id: "normative_5409"
       family: "system_boundary"
       span:
         start:
-          offset: 5245
-          line: 64
+          offset: 5409
+          line: 66
           column: 1
         end:
-          offset: 8586
-          line: 86
+          offset: 8750
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `include_cultivation_operations` | foreground field cultivation | Include land preparation, sowing, stand establishment, nutrient and soil-amendment application, crop protection, irrigation, field energy, harvest, and directly controlled field operations. | `fao-leap-feed-2016`; `icrisat-sorghum-handbook-2020` |\n| `include_upstream_inputs` | purchased inputs | Record each purchased input crossing the foreground boundary and link it to a representative upstream dataset; do not replace a foreground quantity with a generic background amount. | `fao-leap-feed-2016` |\n| `include_field_emissions` | managed field | Include applicable direct and indirect soil emissions, emissions from fertilizer and residue management, land-use or soil-carbon changes required by the study method, and direct on-farm combustion emissions not already represented elsewhere. | `fao-leap-feed-2016`; `ipcc-2019-managed-soils` |\n| `conditional_postharvest` | on-farm post-harvest activities | Include cleaning, drying, handling, and storage only when performed before the declared farm-gate reference point, and reconcile incoming grain, outgoing grain, water loss, screenings, rejects, and other outputs. | `fao-leap-feed-2016`; `icrisat-sorghum-handbook-2020` |\n| `exclude_downstream_processing` | downstream systems | Exclude transport after the declared farm gate and all milling, feed manufacture, food or beverage processing, biofuel conversion, use, and end-of-life unless the study explicitly adds those systems outside this PCR. | `fao-leap-feed-2016` |\n| `justify_exclusions` | cut-off and omissions | Identify, quantify where practicable, and justify every excluded material, energy, emission, and process; exclusions shall not be used to hide a known material contributor. | `fao-leap-feed-2016` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Managed field at the start of the declared crop or rotation accounting period, with prior land use, soil condition, and standing crop-residue condition declared |\n| starting_condition_role | Foreground starting condition for data collection; it does not erase prior land-use, soil-carbon, or rotation effects required by the chosen LCA method |\n| product_classification_scope | CPC 3.0 01142 non-seed sorghum grain; seed sorghum, sweet sorghum, forage-only routes, and processed sorghum products remain outside this PCR |\n| recursive_input_rule | Externally sourced non-seed sorghum grain used within the foreground system remains a visible product input with its own upstream dataset and shall not be treated as an origin-free instance of this PCR |\n| upstream_dataset_requirement | Seed, fertilizers, manure or amendments carrying upstream burdens, crop-protection products, water supply, fuels, electricity, heat, machinery services, packaging, and transport to the farm shall use representative upstream datasets when they cross the system boundary |\n| disclosure | Declare geography, field or farm coverage, crop year and rotation, cultivar or species, prior land use, rainfed or irrigated status, harvested area, yield, harvest and reference moisture, residue fate, included post-harvest operations, allocation, exclusions, and method or factor versions |\n\n"
       headings:
@@ -879,12 +821,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5245
-              line: 64
+              offset: 5409
+              line: 66
               column: 1
             end:
-              offset: 5266
-              line: 64
+              offset: 5430
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -899,16 +841,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27840"
+    - unit_id: "normative_26838"
       family: "allocation"
       span:
         start:
-          offset: 27840
-          line: 483
+          offset: 26838
+          line: 450
           column: 1
         end:
-          offset: 29325
-          line: 493
+          offset: 28323
+          line: 460
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation_by_subdivision` | separable fields, operations, lots, and products | Subdivide field, harvest, and post-harvest records wherever the relevant inputs and outputs can be separately measured. | `fao-leap-feed-2016` |\n| `apply_biophysical_causality` | inseparable joint production | When subdivision is not feasible, prefer a documented biophysical causal relationship that reflects how inputs and emissions change with the joint products. | `fao-leap-feed-2016` |\n| `fallback_economic_allocation` | inseparable co-products without defensible biophysical causality | Use representative economic allocation only when a causal basis is unavailable; declare price source, geography, averaging period, moisture and quality basis, and sensitivity. | `fao-leap-feed-2016` |\n| `residue_status_decision` | sorghum straw, stover, screenings, and other residues | Classify each residue as retained biomass, waste, or co-product according to actual management and market function before allocation; a residue left on the field is not a zero-burden exported product. | `fao-leap-feed-2016`; `ipcc-2019-managed-soils` |\n| `allocation_mass_balance` | allocated output set | Apply one allocation rule to a complete, moisture-consistent output set and verify that allocated shares sum to one; report unallocated results when required for review. | `fao-leap-feed-2016` |\n\n"
       headings:
@@ -927,12 +869,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27840
-              line: 483
+              offset: 26838
+              line: 450
               column: 1
             end:
-              offset: 27880
-              line: 483
+              offset: 26878
+              line: 450
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -947,16 +889,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37821"
+    - unit_id: "normative_36819"
       family: "validation"
       span:
         start:
-          offset: 37821
-          line: 530
+          offset: 36819
+          line: 497
           column: 1
         end:
-          offset: 40524
-          line: 545
+          offset: 39522
+          line: 512
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | final reference flow | Require product flow `ff8b6c96-9f97-4952-8832-abfbc4295b65`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, kg, and exactly 1,000 kg from one final included foreground process. | `unsd-cpc-3-01142` |\n| `validate_product_scope` | product classification | Reject seed sorghum, sweet sorghum, forage-only routes, and processed sorghum products as the reference product for this PCR. | `unsd-cpc-3-01142` |\n| `validate_required_qualifiers` | dataset metadata | Fail conformance when any required reference-flow qualifier is missing or when harvest and reference moisture are ambiguous. | `fao-leap-feed-2016`; `icrisat-sorghum-handbook-2020` |\n| `validate_process_completeness` | process inventory | Require field cultivation and harvest; require post-harvest records when conditioning or storage occurs before farm gate; require upstream links for purchased inputs and justified exclusions. | `fao-leap-feed-2016` |\n| `validate_mass_moisture_balance` | field and post-harvest outputs | Reconcile dry matter across grain, residues, co-products, wastes, screenings, and water removal; unexplained imbalance shall be investigated and disclosed. | `icrisat-sorghum-handbook-2020` |\n| `validate_allocation` | co-product systems | Require subdivision or a declared allocation basis, a complete output set, shares summing to one, and sensitivity when economic allocation is used. | `fao-leap-feed-2016` |\n| `validate_emission_method` | managed-soil and amendment emissions | Require complete activity data, one non-overlapping declared method, explicit factor versions, correct N and chemical-species conversions, and 44/28 conversion from N2O-N to N2O. | `ipcc-2019-managed-soils` |\n| `validate_no_double_counting` | energy and field emissions | Reject double counting between product-input background datasets, direct combustion, managed-soil pathways, and post-harvest operations. | `fao-leap-feed-2016`; `ipcc-2019-managed-soils` |\n| `validate_data_quality` | foreground package | Require evidence for representativeness, completeness, consistency, precision or uncertainty, methodological appropriateness, source coverage, and every proxy. | `fao-leap-feed-2016` |\n| `validate_screening_values` | QA ranges and statistical comparisons | Treat ranges and external yield comparisons as QA flags only; they shall not overwrite foreground values or become conformance thresholds unless a reviewed geography-specific rule explicitly says so. | `faostat-crops-livestock`; `ipcc-2019-managed-soils` |\n\n"
       headings:
@@ -975,12 +917,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37821
-              line: 530
+              offset: 36819
+              line: 497
               column: 1
             end:
-              offset: 37843
-              line: 530
+              offset: 36841
+              line: 497
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -999,324 +941,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "include_cultivation_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 5339
-          line: 68
+          offset: 5503
+          line: 70
           column: 1
         end:
-          offset: 5654
-          line: 68
+          offset: 5818
+          line: 70
           column: 316
     - pointer: "/system_boundary/rules/1"
       rule_id: "include_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 5655
-          line: 69
+          offset: 5819
+          line: 71
           column: 1
         end:
-          offset: 5910
-          line: 69
+          offset: 6074
+          line: 71
           column: 256
     - pointer: "/system_boundary/rules/2"
       rule_id: "include_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 5911
-          line: 70
+          offset: 6075
+          line: 72
           column: 1
         end:
-          offset: 6250
-          line: 70
+          offset: 6414
+          line: 72
           column: 340
     - pointer: "/system_boundary/rules/3"
       rule_id: "conditional_postharvest"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 6251
-          line: 71
+          offset: 6415
+          line: 73
           column: 1
         end:
-          offset: 6585
-          line: 71
+          offset: 6749
+          line: 73
           column: 335
     - pointer: "/system_boundary/rules/4"
       rule_id: "exclude_downstream_processing"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 6586
-          line: 72
+          offset: 6750
+          line: 74
           column: 1
         end:
-          offset: 6884
-          line: 72
+          offset: 7048
+          line: 74
           column: 299
     - pointer: "/system_boundary/rules/5"
       rule_id: "justify_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 6885
-          line: 73
+          offset: 7049
+          line: 75
           column: 1
         end:
-          offset: 7131
-          line: 73
+          offset: 7295
+          line: 75
           column: 247
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 27953
-          line: 487
+          offset: 26951
+          line: 454
           column: 1
         end:
-          offset: 28186
-          line: 487
+          offset: 27184
+          line: 454
           column: 234
     - pointer: "/allocation_rules/1"
       rule_id: "apply_biophysical_causality"
       identity_kind: "explicit"
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 28187
-          line: 488
+          offset: 27185
+          line: 455
           column: 1
         end:
-          offset: 28433
-          line: 488
+          offset: 27431
+          line: 455
           column: 247
     - pointer: "/allocation_rules/2"
       rule_id: "fallback_economic_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 28434
-          line: 489
+          offset: 27432
+          line: 456
           column: 1
         end:
-          offset: 28736
-          line: 489
+          offset: 27734
+          line: 456
           column: 303
     - pointer: "/allocation_rules/3"
       rule_id: "residue_status_decision"
       identity_kind: "explicit"
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 28737
-          line: 490
+          offset: 27735
+          line: 457
           column: 1
         end:
-          offset: 29075
-          line: 490
+          offset: 28073
+          line: 457
           column: 339
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 29076
-          line: 491
+          offset: 28074
+          line: 458
           column: 1
         end:
-          offset: 29323
-          line: 491
+          offset: 28321
+          line: 458
           column: 248
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 37916
-          line: 534
+          offset: 36914
+          line: 501
           column: 1
         end:
-          offset: 38233
-          line: 534
+          offset: 37231
+          line: 501
           column: 318
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 38234
-          line: 535
+          offset: 37232
+          line: 502
           column: 1
         end:
-          offset: 38436
-          line: 535
+          offset: 37434
+          line: 502
           column: 203
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 38437
-          line: 536
+          offset: 37435
+          line: 503
           column: 1
         end:
-          offset: 38673
-          line: 536
+          offset: 37671
+          line: 503
           column: 237
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 38674
-          line: 537
+          offset: 37672
+          line: 504
           column: 1
         end:
-          offset: 38946
-          line: 537
+          offset: 37944
+          line: 504
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_moisture_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 38947
-          line: 538
+          offset: 37945
+          line: 505
           column: 1
         end:
-          offset: 39208
-          line: 538
+          offset: 38206
+          line: 505
           column: 262
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 39209
-          line: 539
+          offset: 38207
+          line: 506
           column: 1
         end:
-          offset: 39428
-          line: 539
+          offset: 38426
+          line: 506
           column: 220
     - pointer: "/validation_rules/6"
       rule_id: "validate_emission_method"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 39429
-          line: 540
+          offset: 38427
+          line: 507
           column: 1
         end:
-          offset: 39707
-          line: 540
+          offset: 38705
+          line: 507
           column: 279
     - pointer: "/validation_rules/7"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 39708
-          line: 541
+          offset: 38706
+          line: 508
           column: 1
         end:
-          offset: 39959
-          line: 541
+          offset: 38957
+          line: 508
           column: 252
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 39960
-          line: 542
+          offset: 38958
+          line: 509
           column: 1
         end:
-          offset: 40193
-          line: 542
+          offset: 39191
+          line: 509
           column: 234
     - pointer: "/validation_rules/9"
       rule_id: "validate_screening_values"
       identity_kind: "explicit"
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 40194
-          line: 543
+          offset: 39192
+          line: 510
           column: 1
         end:
-          offset: 40522
-          line: 543
+          offset: 39520
+          line: 510
           column: 329
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 5245
-          line: 64
+          offset: 5409
+          line: 66
           column: 1
         end:
-          offset: 5266
-          line: 64
+          offset: 5430
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5245"
+      unit_id: "normative_5409"
       source_span:
         start:
-          offset: 7159
-          line: 77
+          offset: 7323
+          line: 79
           column: 1
         end:
-          offset: 8584
-          line: 84
+          offset: 8748
+          line: 86
           column: 307
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27840"
+      unit_id: "normative_26838"
       source_span:
         start:
-          offset: 27840
-          line: 483
+          offset: 26838
+          line: 450
           column: 1
         end:
-          offset: 27880
-          line: 483
+          offset: 26878
+          line: 450
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37821"
+      unit_id: "normative_36819"
       source_span:
         start:
-          offset: 37821
-          line: 530
+          offset: 36819
+          line: 497
           column: 1
         end:
-          offset: 37843
-          line: 530
+          offset: 36841
+          line: 497
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1325,5 +1267,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e6624005e6c824c8a7030898e0e1876cfdfbefa05331dd7796eaa8dcb202177d"
-  generated_content_sha256: "sha256:7a70f0882c77033e0f71d7d25f02732a0450d9837ebf570f891890545eac666c"
+    sha256: "sha256:c9edaa6a06f65a89537070c32ad619b846a6f58145afdbc3a26f93d6c1e20178"
+  generated_content_sha256: "sha256:321fbc6228eb37b0854523e8cd78ce83aa3a14ccdfc1be2d0c214375e3ffd102"

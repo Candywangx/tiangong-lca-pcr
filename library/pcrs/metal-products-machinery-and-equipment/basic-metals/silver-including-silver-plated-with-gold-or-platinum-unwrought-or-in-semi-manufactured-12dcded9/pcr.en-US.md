@@ -37,7 +37,9 @@ The foreground boundary starts with receipt of the declared silver-bearing feed 
 | How much | 1 kg net saleable product at the factory gate |
 | How well | Meets the declared physical form, silver purity or grade, dimensions or particle-size specification, and gold/platinum plating specification where applicable |
 | How long or cycle | One production lot; no use-stage duration is assigned |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `dr_refined_silver` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -50,7 +52,7 @@ The foreground boundary starts with receipt of the declared silver-bearing feed 
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The generic Tiangong flow identity does not replace those qualifiers.
 
-Product and gate — `silver_product_reference`
+Product and gate — Use `dr_refined_silver` for refined silver sold directly. Match the final form to `mc_cast_silver` for cast metal, `sm_silver_product` for semi-manufactures, `pw_silver_powder` for powder or `pl_plated_silver` for plated silver.
 
 Quantity basis — 1 kg net saleable product
 
@@ -96,7 +98,6 @@ Quantity basis — 1 kg net saleable product
 | `semi_manufacturing` | Silver forming | conditional | Include for rolling, extrusion, drawing, or other declared semi-manufacturing. | Foreground shape conversion | kg saleable semi-manufactured silver |
 | `powder_manufacturing` | Silver powder manufacture | conditional | Include for gas-atomization or wet-chemical powder production; declare one actual technology. | Foreground powder conversion | kg saleable silver powder |
 | `precious_metal_plating` | Gold or platinum plating of silver | conditional | Include only when the saleable silver product is gold-plated or platinum-plated. | Foreground surface treatment | kg saleable plated silver |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Silver-bearing feed refining (`silver_refining`)
 
@@ -254,9 +255,13 @@ Record net refined silver leaving this process for sale or downstream foreground
 
 Source basis — per kg refined silver output.
 
+Measurement basis — measured dry saleable or transferred mass after deducting internal returns.
+
+Use `dr_refined_silver` for refined silver sold directly. Match the final form to `mc_cast_silver` for cast metal, `sm_silver_product` for semi-manufactures, `pw_silver_powder` for powder or `pl_plated_silver` for plated silver. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
-- Amount rule: measured dry saleable or transferred mass after deducting internal returns
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -924,44 +929,6 @@ Source basis — per kg cast silver output.
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_casting_records`
 - Sources: eu-jrc-nfm-bref-2017
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

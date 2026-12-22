@@ -37,7 +37,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品，不含任何包装材料。 |
 | How well | 满足锁定的物种身份、产品形态定义、组成、水分、粒径或团粒尺寸、卫生和放行规范。 |
 | How long or cycle | 一个已放行生产批次；披露设施内储存至放行的持续时间。 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_common_wheat_groats` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -111,7 +113,6 @@ sync_with: pcr.en-US.md
 | `hygiene_cleaning` | 卫生与设备清洁 | required | 始终纳入可归属于生产活动的干式清洁及实际执行的任何湿式清洁或消毒。 | 食品接触设备和生产区域的前景卫生作业。 | 可归属于生产活动的清洁记录 |
 | `onsite_heat_generation` | 场内供热 | conditional | 仅在前景设施边界内产生蒸汽或热水时纳入。 | 将一种已记录燃料转化为蒸汽或热水。 | 燃料清单与有用热输出 |
 | `onsite_wastewater_treatment` | 场内废水处理 | conditional | 仅在前景设施边界内实际运行废水处理时纳入。 | 处理每股已命名废水并记录残余污染物。 | 各处理水流的体积和污染物负荷 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：谷物接收与储存（`grain_receiving_storage`）
 
@@ -4480,11 +4481,15 @@ Propane refrigerant R290 makeup 在本过程中作为一个原子输入产品流
 
 ###### 输出 Common wheat groats（`final_common_wheat_groats`）
 
-Common wheat groats 在本过程中作为一个原子输出产品流交换单独记录；它不代表任何其他谷物、材料、载体、废物、污染物或排放。
+普通小麦粗粒作为单独产品流记录，不得代替其他谷物、材料、载体、废物、污染物或排放。
+
+计量依据　记录锁定批次中跨越本过程边界的实测前景数量。
+
+仅普通小麦粗粒取 `final_common_wheat_groats`。按谷物种类和交付形态（粗粒、粗粉或颗粒）在 packaging_storage_release 中匹配唯一的 final_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
 
 - 选定流：Common wheat groats
 - 流属性/单位：Mass / kg
-- 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -7064,44 +7069,6 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 - 适用性：仅当 Nitrous oxide to air 对锁定的谷物物种、产品形态和实际路线确实跨越本过程边界时记录；否则将此原子行标记为不适用。
 - 不确定性：保留仪器分辨率、校准状态、采样基准、时间覆盖以及批次核对差异。
 
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

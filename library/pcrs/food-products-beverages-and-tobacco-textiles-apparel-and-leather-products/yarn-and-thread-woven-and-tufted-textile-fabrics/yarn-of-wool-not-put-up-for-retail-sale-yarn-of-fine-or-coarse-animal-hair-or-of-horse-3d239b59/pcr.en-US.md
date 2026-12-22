@@ -33,7 +33,9 @@ The PCR does not cover sewing thread; retail-packaged hand-knitting yarn classif
 | How much | 1 kg net dry-conditioned yarn at the declared mill gate |
 | How well | conforms to the declared fibre composition, spinning system, yarn count, twist or gimp construction, moisture or conditioning basis, colour state, and winding form |
 | How long or cycle | one completed production batch through the declared yarn-manufacturing gate |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `saleable_yarn_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -89,7 +91,6 @@ The foreground boundary starts at receipt of the declared prepared fibre or wool
 | `raw_wool_scouring` | Raw-wool scouring | conditional | include when greasy shorn wool is scoured within the foreground system | foreground fibre preparation | kg scoured wool output |
 | `fibre_preparation_spinning_winding` | Fibre preparation, spinning, and winding | required | always included for the reference yarn | foreground yarn manufacture | kg net saleable yarn output |
 | `yarn_wet_finishing` | Yarn wet finishing | conditional | include when washing, dyeing, or finishing is required for the declared saleable yarn and is controlled within the foreground system | foreground wet processing | kg net finished yarn output |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Raw-wool scouring (`raw_wool_scouring`)
 
@@ -378,9 +379,13 @@ Record each measured direct resource extraction or emission as a separate elemen
 
 The output is the net yarn mass that satisfies the reference-flow qualifiers at the declared mill gate.
 
+Measurement basis — measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output.
+
+Use `saleable_yarn_output` at spinning and winding release. If yarn is wet-finished before sale use `finished_yarn_output` at the declared moisture condition. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -540,44 +545,6 @@ Untreated wastewater leaving the wet-finishing process for treatment is recorded
 ##### Elementary flows
 
 Record each measured direct emission not carried in wastewater as a separate elementary-flow row.
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

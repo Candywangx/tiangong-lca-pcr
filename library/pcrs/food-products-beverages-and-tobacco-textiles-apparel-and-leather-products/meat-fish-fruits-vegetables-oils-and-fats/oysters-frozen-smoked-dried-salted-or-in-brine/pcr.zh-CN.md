@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 按申报呈现形态和路线计量基准计的 1 kg 产品净重 |
 | How well | 符合适用产品规格和食品安全放行要求，并按适用情况申报路线、呈现形态、含水率/含盐量/冰衣/沥干质量条件 |
 | How long or cycle | 加工厂门口的一个生产批次；不包含储存时长服务 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `frozen_product` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -89,7 +91,6 @@ sync_with: pcr.en-US.md
 | `freeze_and_pack` | 冷冻和包装 | conditional | 仅当路线为 `frozen` 时纳入 | 前景保藏与包装 | 1 kg 冷冻合格可销售产品 |
 | `smoke_or_dry_and_pack` | 烟熏或干制并包装 | conditional | 仅当路线为 `smoked` 或 `dried` 时纳入；只能选择一个子路线 | 前景保藏与包装 | 1 kg 烟熏或干制合格可销售产品 |
 | `salt_or_brine_and_pack` | 盐渍或盐水浸泡并包装 | conditional | 仅当路线为 `salted` 或 `brine` 时纳入；只能选择一个子路线 | 前景保藏与包装 | 1 kg 盐渍或沥干盐水浸泡合格可销售产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：接收、分级、清洗和预处理牡蛎（`prepare_oysters`）
 
@@ -288,9 +289,13 @@ sync_with: pcr.en-US.md
 
 仅在选择冷冻路线时，该输出才是参考产品。
 
+计量依据　1 kg 合格产品，不含包装并采用申报的冰衣基准。
+
+牡蛎冷冻取 `frozen_product`，熏制或干制取 `smoke_dry_product`，盐渍或盐水浸渍取 `salt_brine_product`。按相应交付形态的质量口径计量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：牡蛎，冷冻、烟熏、干制、盐渍或盐水浸泡 `73760e72-9a22-4226-a17f-a591a61d5170`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 合格产品，不含包装并采用申报的冰衣基准
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：路线特定（`route_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -526,44 +531,6 @@ sync_with: pcr.en-US.md
   - 证据类型：推理估算（`reasoned_estimate`）
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：牡蛎，冷冻、烟熏、干制、盐渍或盐水浸泡 `73760e72-9a22-4226-a17f-a591a61d5170`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：牡蛎，冷冻、烟熏、干制、盐渍或盐水浸泡 `73760e72-9a22-4226-a17f-a591a61d5170`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

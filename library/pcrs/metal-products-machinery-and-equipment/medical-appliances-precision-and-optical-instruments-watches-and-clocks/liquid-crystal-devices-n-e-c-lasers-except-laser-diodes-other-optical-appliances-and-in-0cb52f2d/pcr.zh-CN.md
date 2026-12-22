@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 验收合格成品净质量 |
 | How well | 满足所声明的光学功能、架构、适用时的波长或光谱范围、性能等级、尺寸配置、适用时的安全等级及验收测试准则 |
 | How long or cycle | 一次工厂大门交付；不主张使用寿命等效性 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `lcd_reference_product` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | `lcd_device_manufacturing` | 液晶装置制造 | `conditional` | 仅当参考产品是 CPC 48315 范围内液晶装置时纳入 | 前景面板/装置制造、清洗、装配、测试、返工及废品处理 | 1 kg 验收合格液晶装置成品 |
 | `non_diode_laser_manufacturing` | 非二极管激光器制造 | `conditional` | 仅当参考产品是非激光二极管的激光器时纳入 | 前景激光头/系统装配、对准、冷却集成、测试、返工及废品处理 | 1 kg 验收合格非二极管激光器成品 |
 | `other_optical_instrument_manufacturing` | 其他光学仪器制造 | `conditional` | 仅当参考产品是未另列明的其他光学器械或仪器时纳入 | 前景光学部件制备、电子集成、装配、对准、测试、返工及废品处理 | 1 kg 验收合格其他光学仪器成品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 合规前景数据包在过程图中恰好只有一个适用过程。
 
@@ -219,9 +220,13 @@ sync_with: pcr.en-US.md
 
 记录离开过程且通过验收测试的液晶装置成品净质量。
 
+计量依据　归一化前实测验收合格产品净质量。
+
+液晶器件取 `lcd_reference_product`，非激光二极管类激光器取 `laser_reference_product`，其他适用的光学仪器取 `optical_reference_product`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
 - 流属性/单位：Mass / kg
-- 数量规则：归一化前实测验收合格产品净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -549,44 +554,6 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 抛光、镀膜、清洗、燃烧或测试产生的每种实测直接排放均须建立独立基本流卡片。不得把上游电力排放作为前景输出。
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

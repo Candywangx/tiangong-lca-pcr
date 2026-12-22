@@ -37,7 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净可食用产品，不含包装质量 |
 | How well | 符合所声明的产品规格、组成、水分含量、食品安全放行状态、储存条件和预期烹饪用途 |
 | How long or cycle | 一个生产批次，归一化到 1 kg 工厂门参考；食品产品不赋予服务期限 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `pack_reference_product` |
+
+在包装和储存后放行时取 `pack_reference_product`。按保藏和储存损耗核对 `finish_reference_product` 与放行可食部分的净质量。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
@@ -100,7 +104,6 @@ sync_with: pcr.en-US.md
 | `finishing_and_preservation` | 产品配方、成型、熟制与保藏 | required | 纳入实际使用的全部操作；直接在转化后放行的产品，其个别子步骤可不适用 | 生产合格可食用产品并实施路线特定的成型、热或非热保藏 | 包装前合格净可食用产品 kg |
 | `packaging_and_storage` | 包装与场内储存 | required | 始终纳入；储存技术遵循所声明的冷藏、冷冻、常温稳定、干态或湿态市场状态 | 施加包装并维持所声明状态直至工厂门 | 工厂门处 1 kg 净可食用产品，包装单独报告 |
 | `facility_support` | 公用工程、清洗与残余物管理 | required | 对直接控制的操作始终纳入；只有穷尽分表或物理归属后才进行分配 | 捕捉清洗、换线、共用公用工程、废水、废物处理和直接排放 | 归属于批次并归一化到 1 kg 净产品的辅助消耗 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：物料接收与制备（`material_preparation`）
 
@@ -2570,10 +2573,14 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每1千克工厂门净可食产品。
 
+计量依据　恰好1 kg合格净可食产品。
+
+按储存后最终放行的 `pack_reference_product` 申报。根据保藏和储存损耗核对 `finish_reference_product` 与放行可食部分的净质量。放行产品只计一次。
+
 - 选定流: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于符合声明配方、路线、形态和市场状态的放行净可食产品；包装质量另计。
-- 数量规则: 恰好1 kg合格净可食产品
+- 数量规则: 1 kg
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
 - 归一化基准: 每 1 kg 参考流
@@ -3341,44 +3348,6 @@ sync_with: pcr.en-US.md
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：无肉肉类和肉类替代品 `f072db26-a3e4-4979-b9ad-d883d280bfe6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：无肉肉类和肉类替代品 `f072db26-a3e4-4979-b9ad-d883d280bfe6`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

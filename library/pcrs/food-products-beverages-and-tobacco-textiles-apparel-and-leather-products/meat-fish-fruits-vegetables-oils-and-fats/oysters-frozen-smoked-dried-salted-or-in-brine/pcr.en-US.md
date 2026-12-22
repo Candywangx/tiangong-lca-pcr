@@ -35,7 +35,9 @@ All ranges labelled `reasoned_estimate` are provisional screening guardrails, no
 | How much | 1 kg net product on the declared presentation and route measurement basis |
 | How well | Meets the applicable product specification and food-safety release criteria, with route, presentation, moisture/salt/glaze/drained-mass conditions declared as applicable |
 | How long or cycle | One production lot at the processing-facility gate; no storage-duration service is included |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `frozen_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -89,7 +91,6 @@ Quantity basis — 1 kg qualified saleable product, excluding packaging and free
 | `freeze_and_pack` | Freeze and pack | conditional | Include only when route is `frozen` | Foreground preservation and packaging | 1 kg frozen qualified saleable product |
 | `smoke_or_dry_and_pack` | Smoke or dry and pack | conditional | Include only when route is `smoked` or `dried`; select exactly one subroute | Foreground preservation and packaging | 1 kg smoked or dried qualified saleable product |
 | `salt_or_brine_and_pack` | Salt or brine and pack | conditional | Include only when route is `salted` or `brine`; select exactly one subroute | Foreground preservation and packaging | 1 kg salted or drained brined qualified saleable product |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Receive, grade, clean, and prepare oysters (`prepare_oysters`)
 
@@ -288,9 +289,13 @@ Record primary, secondary, and route-specific protective packaging by material; 
 
 The output is the reference product only when the frozen route is selected.
 
+Measurement basis — 1 kg qualified product excluding packaging and on the declared glaze basis.
+
+For oysters select `frozen_product` for freezing, `smoke_dry_product` for smoking or drying, or `salt_brine_product` for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg qualified product excluding packaging and on the declared glaze basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -526,44 +531,6 @@ Record discharged or treated spent brine and solids; do not subtract reused brin
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

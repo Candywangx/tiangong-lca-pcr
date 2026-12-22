@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable product at the producing mill dispatch gate"
   how_well: "Conforms to the declared alloy family, grade/composition specification, section designation, dimensional tolerances, mechanical-property condition, heat treatment and surface condition"
   how_long_or_cycle: "One production lot through dispatch; service life is not represented"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "hot_formed_alloy_steel_section_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_gate
@@ -124,12 +124,6 @@ process_map:
     inclusion_condition: "Include when a hot-formed section is cold-formed, cold-finished or otherwise further worked before dispatch."
     role: "Convert hot-formed section to the final cold-finished reference product."
     quantitative_reference: "kg cold-finished alloy-steel section output"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1000 kg"
 process_inventory:
   - id: hot_section_forming
     label: "Hot section forming and finishing"
@@ -267,9 +261,9 @@ process_inventory:
           name: "Angles, shapes and sections, of alloy steel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the reference product if no cold stage follows; otherwise it is the linked intermediate."
+          description: "This is the reference product if no cold stage follows; otherwise it is the linked intermediate. Measurement basis — measured conforming output, normalized to 1,000 kg when final. Select hot_formed_alloy_steel_section_output for sections sold after hot forming. After cold finishing select reference_product_cold_route and reconcile hot feed with cold process losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "measured conforming output, normalized to 1,000 kg when final"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
@@ -526,54 +520,6 @@ process_inventory:
             ranges: []
       elementary:
         []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1000 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1000 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_subdivision_first
     applies_to: "Shared operations"
@@ -813,19 +759,19 @@ data_sources:
     used_for: "Chinese terminology for HS 72224000 and 72287090 alloy-steel angles, shapes and sections"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1facd8244a3809ed6d3cc98b8d618f70f7f1ba14880cb3181431bf66a9811d50"
+  source_sha256: "sha256:6b2ecff02cc335ada0cd1da35391299935496b87c757c80bcbfac10d3036da0a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4915"
+    - unit_id: "normative_5099"
       family: "system_boundary"
       span:
         start:
-          offset: 4915
-          line: 64
+          offset: 5099
+          line: 66
           column: 1
         end:
-          offset: 7203
-          line: 84
+          offset: 7387
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_gate` | Foreground system boundary | Include all on-site operations from the declared alloy-steel feedstock through surface rectification, reheating, descaling, forming, cooling, straightening, cutting, cold finishing, inspection and dispatch when each operation is performed. | `eu-jrc-fmp-bref-2022` |\n| `boundary_upstream_link` | Upstream steel supply | Represent billet, bloom or received hot-formed section with a representative upstream dataset; do not absorb upstream steelmaking into unreported foreground assumptions. | `eu-jrc-fmp-bref-2022` |\n| `boundary_route_disclosure` | Conditional process selection | Include `hot_section_forming` and `cold_section_finishing` only when their stated inclusion conditions apply, and declare whether they are linked on-site or through an upstream dataset. | `unsd-cpc-3-0-structure-2025`, `eu-jrc-fmp-bref-2022` |\n| `boundary_completeness` | Foreground inventory | Collect company-specific data and include all environmentally relevant material, energy, waste and elementary flows crossing the boundary; disclose exclusions and significance. | `ec-pef-method-2021` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Alloy-steel billet or bloom received by an integrated hot-forming mill; hot-formed alloy-steel section received by a stand-alone cold-finishing site |\n| starting_condition_role | Product input whose upstream production is represented by a linked dataset |\n| product_classification_scope | Solid alloy-steel angles, shapes and sections corresponding to CPC 3.0 41266, excluding welded, hollow, non-alloy and structure-prepared products |\n| recursive_input_rule | Record a received same-category section as a product input with its own upstream dataset; do not recursively reproduce an unbounded foreground chain |\n| upstream_dataset_requirement | Declare alloy family/grade, route, geography, recycled-content accounting, product state and delivery boundary without overlap with foreground operations |\n| disclosure | Declare feedstock form, grade, mass basis, supplier geography, hot-charge condition, site configuration, included stages and final dispatch condition |\n\n"
       headings:
@@ -844,12 +790,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4915
-              line: 64
+              offset: 5099
+              line: 66
               column: 1
             end:
-              offset: 4936
-              line: 64
+              offset: 5120
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -864,16 +810,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23933"
+    - unit_id: "normative_22984"
       family: "allocation"
       span:
         start:
-          offset: 23933
-          line: 491
+          offset: 22984
+          line: 458
           column: 1
         end:
-          offset: 24806
-          line: 499
+          offset: 23857
+          line: 466
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared operations | Avoid allocation by sub-metering or subdividing processes and collect data directly attributable to the declared product where practicable. | `ec-pef-method-2021` |\n| `allocation_physical_fallback` | Unsubdividable multifunctional processes | If subdivision or system expansion is impracticable, use a documented causal physical relationship; use mass only when it is demonstrated to drive shared inputs and outputs. | `ec-pef-method-2021` |\n| `allocation_scrap_disclosure` | Recovered outputs | Record scrap and scale as measured outputs without an avoided-burden credit inside this gate-to-gate dataset; a downstream study may apply and disclose a consistent recycling method. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -892,12 +838,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23933
-              line: 491
+              offset: 22984
+              line: 458
               column: 1
             end:
-              offset: 23973
-              line: 491
+              offset: 23024
+              line: 458
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -912,16 +858,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30912"
+    - unit_id: "normative_29963"
       family: "validation"
       span:
         start:
-          offset: 30912
-          line: 537
+          offset: 29963
+          line: 504
           column: 1
         end:
-          offset: 31997
-          line: 547
+          offset: 31048
+          line: 514
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Product conformance | Reject missing grade, section, route, condition, site, geography, period or gate metadata, and reject welded, hollow, non-alloy or structure-prepared products. | `unsd-cpc-3-0-structure-2025`, `china-mof-tariff-terminology-2024` |\n| `validation_reference_mass` | Reference flow | Confirm exactly one applicable final output is normalized to 1,000 kg net saleable mass. | `ec-pef-method-2021` |\n| `validation_route_link` | Process map | Confirm at least one conditional route applies and linked hot-to-cold product is counted once. | `eu-jrc-fmp-bref-2022` |\n| `validation_inventory_balance` | Inventory | Confirm mass reconciliation, meter coverage, waste destinations, emission-point coverage and explanations for residuals or exclusions. | `ec-pef-method-2021`, `eu-jrc-fmp-bref-2022` |\n| `validation_allocation` | Shared operations | Confirm subdivision evidence or a documented causal physical allocation basis. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -940,12 +886,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30912
-              line: 537
+              offset: 29963
+              line: 504
               column: 1
             end:
-              offset: 30934
-              line: 537
+              offset: 29985
+              line: 504
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -964,207 +910,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 5009
-          line: 68
+          offset: 5193
+          line: 70
           column: 1
         end:
-          offset: 5330
-          line: 68
+          offset: 5514
+          line: 70
           column: 322
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_link"
       identity_kind: "explicit"
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 5331
-          line: 69
+          offset: 5515
+          line: 71
           column: 1
         end:
-          offset: 5580
-          line: 69
+          offset: 5764
+          line: 71
           column: 250
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 5581
-          line: 70
+          offset: 5765
+          line: 72
           column: 1
         end:
-          offset: 5888
-          line: 70
+          offset: 6072
+          line: 72
           column: 308
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 5889
-          line: 71
+          offset: 6073
+          line: 73
           column: 1
         end:
-          offset: 6141
-          line: 71
+          offset: 6325
+          line: 73
           column: 253
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_23933"
+      unit_id: "normative_22984"
       source_span:
         start:
-          offset: 24046
-          line: 495
+          offset: 23097
+          line: 462
           column: 1
         end:
-          offset: 24265
-          line: 495
+          offset: 23316
+          line: 462
           column: 220
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_23933"
+      unit_id: "normative_22984"
       source_span:
         start:
-          offset: 24266
-          line: 496
+          offset: 23317
+          line: 463
           column: 1
         end:
-          offset: 24542
-          line: 496
+          offset: 23593
+          line: 463
           column: 277
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_23933"
+      unit_id: "normative_22984"
       source_span:
         start:
-          offset: 24543
-          line: 497
+          offset: 23594
+          line: 464
           column: 1
         end:
-          offset: 24804
-          line: 497
+          offset: 23855
+          line: 464
           column: 262
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 31007
-          line: 541
+          offset: 30058
+          line: 508
           column: 1
         end:
-          offset: 31285
-          line: 541
+          offset: 30336
+          line: 508
           column: 279
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 31286
-          line: 542
+          offset: 30337
+          line: 509
           column: 1
         end:
-          offset: 31448
-          line: 542
+          offset: 30499
+          line: 509
           column: 163
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_link"
       identity_kind: "explicit"
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 31449
-          line: 543
+          offset: 30500
+          line: 510
           column: 1
         end:
-          offset: 31612
-          line: 543
+          offset: 30663
+          line: 510
           column: 164
     - pointer: "/validation_rules/3"
       rule_id: "validation_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 31613
-          line: 544
+          offset: 30664
+          line: 511
           column: 1
         end:
-          offset: 31843
-          line: 544
+          offset: 30894
+          line: 511
           column: 231
     - pointer: "/validation_rules/4"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 31844
-          line: 545
+          offset: 30895
+          line: 512
           column: 1
         end:
-          offset: 31995
-          line: 545
+          offset: 31046
+          line: 512
           column: 152
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 4915
-          line: 64
+          offset: 5099
+          line: 66
           column: 1
         end:
-          offset: 4936
-          line: 64
+          offset: 5120
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4915"
+      unit_id: "normative_5099"
       source_span:
         start:
-          offset: 6169
-          line: 75
+          offset: 6353
+          line: 77
           column: 1
         end:
-          offset: 7201
-          line: 82
+          offset: 7385
+          line: 84
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23933"
+      unit_id: "normative_22984"
       source_span:
         start:
-          offset: 23933
-          line: 491
+          offset: 22984
+          line: 458
           column: 1
         end:
-          offset: 23973
-          line: 491
+          offset: 23024
+          line: 458
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30912"
+      unit_id: "normative_29963"
       source_span:
         start:
-          offset: 30912
-          line: 537
+          offset: 29963
+          line: 504
           column: 1
         end:
-          offset: 30934
-          line: 537
+          offset: 29985
+          line: 504
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1173,5 +1119,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1facd8244a3809ed6d3cc98b8d618f70f7f1ba14880cb3181431bf66a9811d50"
-  generated_content_sha256: "sha256:73d8be5c65ca3c0d27925d093ab2b06eddec23dacf27e03cbc32e73e795b61c2"
+    sha256: "sha256:6b2ecff02cc335ada0cd1da35391299935496b87c757c80bcbfac10d3036da0a"
+  generated_content_sha256: "sha256:814792dcc62782cefde79289ea48ae51ecf048c12cbe5b2f135f199946a0b295"

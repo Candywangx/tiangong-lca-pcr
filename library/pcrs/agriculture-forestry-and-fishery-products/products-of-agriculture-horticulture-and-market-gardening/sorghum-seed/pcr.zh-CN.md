@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 可销售净种子，不含包装 |
 | How well | 声明物种和品种、杂交/开放授粉状态、种子类别、发芽率、分析纯度、品种纯度、水分、处理/包衣以及认证体系或无声明状态 |
 | How long or cycle | 一个制种作物周期，加上直至生产者门口发运的收获后处理和储存 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_sorghum_seed` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -48,7 +50,7 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，`必需限定信息` 中的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
-产品及交付条件　rf_sorghum_seed_mass
+产品及交付条件　经种子处理、包装或储存后放行取 `final_sorghum_seed`。精选后直接放行且符合播种要求的批次取 `conditioned_seed_output`。
 
 ## 4. 计量与单位规则
 
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | `postharvest_drying` | 收获后干燥和处理 | required | 纳入实测处理；仅在无主动干燥时才可报告零干燥能耗 | 水分调整和处理 | 每 kg 干燥未清理种子，并归一化至 1 kg 最终可销售种子 |
 | `seed_cleaning_conditioning` | 种子清理和调理 | required | 始终纳入 | 去除杂质、不合粒径种子和不合格组分 | 每 1 kg 调理种子输出 |
 | `treatment_packaging_storage` | 种子处理、包装和储存 | conditional | 纳入生产者门口发运前实际发生的每项作业；未处理、散装或无储存情况须声明 | 最终市场状态准备 | 每 1 kg 最终可销售种子 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：高粱制种田栽培和收获（`seed_crop_cultivation`）
 
@@ -519,9 +520,13 @@ sync_with: pcr.en-US.md
 
 这是参考产品。报告 1 kg 净种子质量和全部必需限定信息；包装质量单独记录。
 
+计量依据　固定参考数量 1 kg 可销售净种子。
+
+经种子处理、包装或储存后放行取 `final_sorghum_seed`。精选后直接放行且符合播种要求的批次取 `conditioned_seed_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：高粱，种子 `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考数量 1 kg 可销售净种子
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -547,44 +552,6 @@ sync_with: pcr.en-US.md
 ##### 基本流
 
 不规定默认基本流输出。
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：高粱，种子 `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：高粱，种子 `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -33,7 +33,9 @@ status: candidate
 | How much | 1 kg |
 | How well | 满足已声明纱线组成、织法、平方米质量、幅宽、整理、质量等级和水分状态的可销售产出 |
 | How long or cycle | 工厂门口一个生产批次或一个报告期的产出；不表示使用阶段持续时间 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `woven_silk_fabric_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -85,7 +87,6 @@ status: candidate
 | --- | --- | --- | --- | --- | --- |
 | `warp_weave` | 整经、条件性上浆和织造 | `required` | 前景工厂以纱线制造织物时始终纳入 | 前景织物生产 | 离开本过程的可销售丝绸机织物 kg |
 | `wet_processing` | 丝绸前处理、染色、印花和整理 | `conditional` | 仅纳入报告场址内进行或产品系统明确声称的操作 | 前景湿法处理 | 离开本过程的可销售成品丝绸机织物 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：整经、条件性上浆和织造（`warp_weave`）
 
@@ -195,9 +196,13 @@ status: candidate
 
 当 `warp_weave` 是最后一个前景过程时，记录实测可销售织物产出。一体化湿法处理随后进行时，将本流作为内部转移，并以 `finished_woven_silk_fabric_output` 链接参考流。
 
+计量依据　检验后接收为可销售产出的实测调湿质量。
+
+织造后放行取 `woven_silk_fabric_output`，经过边界内湿处理后放行取 `finished_woven_silk_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：丝或废丝机织织物 `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - 流属性/单位：Mass / kg
-- 数量规则：检验后接收为可销售产出的实测调湿质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -342,44 +347,6 @@ status: candidate
 - 来源：`eu-textiles-bat-2022`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：丝或废丝机织织物 `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：丝或废丝机织织物 `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

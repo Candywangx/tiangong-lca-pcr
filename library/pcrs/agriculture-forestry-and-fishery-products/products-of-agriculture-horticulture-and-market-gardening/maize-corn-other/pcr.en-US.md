@@ -33,7 +33,9 @@ The PCR covers field crop production, harvest, shelling or threshing where neede
 | How much | 1 kg |
 | How well | declared moisture basis, grain class or variety where relevant, grade or quality specification, intended use category, and declared gate |
 | How long or cycle | one maize crop cycle; drying, storage, and delivery duration declared separately when included |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `saleable_maize_grain` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -87,7 +89,6 @@ The foreground data package covers maize grain production to the declared gate. 
 | `field_maize_production` | Field Maize Production | required | include for all datasets producing maize grain from planted crop | foreground | kg harvested maize grain at field moisture basis |
 | `harvest_and_postharvest_handling` | Harvest and Post-harvest Handling | required | include harvest, shelling or threshing, drying, cleaning, grading, and storage when they occur before the declared gate | foreground | kg saleable maize grain at declared moisture basis |
 | `storage_and_delivery` | Storage and Delivery | conditional | include when the declared gate is after storage, elevator handling, packaging, or regional delivery | foreground/downstream | kg delivered maize grain |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Field Maize Production (`field_maize_production`)
 
@@ -537,9 +538,13 @@ Include direct dust emissions, combustion emissions, and water use when plant re
 
 Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis.
 
+Measurement basis — measured saleable grain mass at declared moisture basis.
+
+At farm release use `saleable_maize_grain`. For delivered grain use `declared_delivered_maize_grain`, reconciling storage losses and the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - Flow property / unit: Mass / kg
-- Amount rule: measured saleable grain mass at declared moisture basis
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -741,44 +746,6 @@ Source basis — per process inventory.
   - Basis: broad first-pass fossil carbon dioxide from storage and delivery energy per kg delivered grain
   - Basis kind: Fuel inventory (`fuel_inventory`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

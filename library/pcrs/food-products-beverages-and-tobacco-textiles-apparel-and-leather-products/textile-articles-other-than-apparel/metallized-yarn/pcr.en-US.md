@@ -33,7 +33,9 @@ The PCR excludes uncombined textile yarn, bare metal wire sold as wire, woven fa
 | How much | 1 kg net dry mass of saleable metallized yarn at the factory gate. |
 | How well | Conforms to the producer's declared substrate, metal species, metal mass fraction, yarn construction, linear density, coating state, and acceptance specification. |
 | How long or cycle | One completed production batch; no service duration is assigned to the intermediate product. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `metallized_yarn_output_coating` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -90,7 +92,6 @@ The foreground boundary begins when declared textile yarn, metallic feedstock or
 | --- | --- | --- | --- | --- | --- |
 | `metal_coating` | Direct metal coating, inspection, and winding | conditional | Include when metal is deposited or plated directly onto the textile yarn. | Creates accepted metal-coated yarn from one declared textile substrate and one declared metal species. | 1 kg accepted metallized yarn from this route |
 | `metal_filament_combination` | Metal monofilament combination, inspection, and winding | conditional | Include when a metal monofilament is twisted or wrapped with a base textile yarn. | Creates accepted combined metallic yarn from one declared base yarn and one declared metal monofilament. | 1 kg accepted metallized yarn from this route |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Direct metal coating, inspection, and winding (`metal_coating`)
 
@@ -161,9 +162,13 @@ Source basis — per 1 kg accepted metallized yarn from `metal_coating`.
 
 Accepted coated yarn is the route-specific reference product after in-line inspection, rework accounting, and winding. Its net dry mass excludes the cone, spool, carrier, and transport packaging.
 
+Measurement basis — exactly 1 kg accepted net dry yarn by reference-flow definition.
+
+Use `metallized_yarn_output_coating` for direct metal deposition or plating and `metallized_yarn_output_combination` when metal filament is twisted or wrapped with the base yarn. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg accepted net dry yarn by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -291,44 +296,6 @@ Source basis — per 1 kg accepted metallized yarn from `metal_filament_combinat
 - Sources:
 
 ##### Elementary flows
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

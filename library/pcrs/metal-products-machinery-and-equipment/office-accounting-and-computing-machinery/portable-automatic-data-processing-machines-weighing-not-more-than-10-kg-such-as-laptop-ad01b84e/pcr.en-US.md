@@ -37,7 +37,9 @@ Standalone tablets or slates without an integrated physical keyboard, desktop co
 | How much | 1 kg net mass of finished portable computer equipment at the manufacturer's last logistics platform, excluding distribution and consumer packaging |
 | How well | Complete, functional, tested and market-ready equipment not exceeding 10 kg; component-only, bare-board and non-portable proxies are not conforming |
 | How long or cycle | One declared reference service life and use profile; the RSL, annual operating-mode hours, market electricity mix, maintenance and end-of-life scenario shall be stated |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `finished_portable_computer` |
+
+Select one physical output for the declared route using the conditions on the linked card. The reference quantity applies to that output alone.
 
 | Field | Value |
 | --- | --- |
@@ -97,7 +99,6 @@ Quantity basis — 1 kg net finished equipment
 | `packaging_distribution` | Packaging and distribution | required | Always | Packaging production and delivery to declared market | Per 1 kg net finished equipment delivered |
 | `use_maintenance` | Use, maintenance, repair and replacement | required | Always; repair, reuse and refurbishment sub-activities may be zero only with explicit scenario evidence | Operational energy and service-life scenario | Per declared RSL and use profile, normalized to 1 kg equipment |
 | `end_of_life` | Collection and end-of-life treatment | required | Always | WEEE transport, depollution, dismantling, recovery and disposal | Per 1 kg equipment reaching the declared end-of-life scenario |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Material and component supply (`component_supply`)
 
@@ -248,9 +249,13 @@ Source basis — per 1 kg conforming finished equipment.
 
 This is the only reference product output. It is a complete, tested and market-ready portable computer and not a single model proxy for the category unless the dataset explicitly declares a model-specific scope.
 
+Measurement basis — 1 kg net conforming finished equipment after assembly rejects.
+
+Use `finished_portable_computer` for the complete tested equipment. Track the same equipment in `delivered_portable_computer` through distribution and retain the downstream use and end-of-life stages. Count the released product once.
+
 - Selected flow: Portable automatic data processing machines weighing not more than 10 kg, such as laptops, notebooks and sub-notebooks `c4cb6070-944d-41be-a231-a0a2b9477174`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net conforming finished equipment after assembly rejects
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
 - Normalization basis: per 1 kg reference flow
@@ -568,44 +573,6 @@ Source basis — per 1 kg WEEE entering treatment.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_scenario`
 - Sources: `eu-weee-2012-19`
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Portable automatic data processing machines weighing not more than 10 kg, such as laptops, notebooks and sub-notebooks `c4cb6070-944d-41be-a231-a0a2b9477174`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Portable automatic data processing machines weighing not more than 10 kg, such as laptops, notebooks and sub-notebooks `c4cb6070-944d-41be-a231-a0a2b9477174`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

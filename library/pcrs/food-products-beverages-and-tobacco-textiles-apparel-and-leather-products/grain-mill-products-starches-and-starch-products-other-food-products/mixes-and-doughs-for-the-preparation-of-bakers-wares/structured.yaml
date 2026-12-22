@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product, excluding packaging"
   how_well: "Conforming to the declared route_code, formulation, leavening mode, moisture, make-up state, storage temperature, shelf-life, and quality specification"
   how_long_or_cycle: "One production campaign normalized to 1 kg of released product after route-specific storage to the declared factory gate"
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: sb_route_lock
@@ -214,12 +214,6 @@ process_map:
     inclusion_condition: "Include only when an onsite fuelled utility supplies an included process; otherwise record purchased steam or hot water directly"
     role: "Foreground utility supply"
     quantitative_reference: "Per MJ useful steam or hot water supplied to included processes"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: ingredient_receiving_and_dosing
     label: "Ingredient receiving, storage, and dosing"
@@ -1612,9 +1606,9 @@ process_inventory:
           flow_ref:
             uuid: "0252f353-8398-4eab-9e26-6a13e4b4f06b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record net released product mass; packaging remains separate. Source basis — per 1,000 kg released reference product."
+          description: "Record net released product mass; packaging remains separate. Source basis — per 1,000 kg released reference product. Measurement basis — Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting. Use reference_product_output for ambient release and cold_reference_product_output for chilled or frozen release. Use the declared temperature and the corresponding storage records. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
           amount:
-            expression: "Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
@@ -2246,58 +2240,6 @@ process_inventory:
               collection_protocol_id: cp_combustion_emissions
               source_ids: []
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Mixes and doughs for the preparation of bakers' wares"
-          flow_type: "product"
-          flow_ref:
-            uuid: "0252f353-8398-4eab-9e26-6a13e4b4f06b"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Mixes and doughs for the preparation of bakers' wares"
-          flow_type: "product"
-          flow_ref:
-            uuid: "0252f353-8398-4eab-9e26-6a13e4b4f06b"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: al_avoid_allocation
     applies_to: "All multi-output or shared processes"
@@ -2773,19 +2715,19 @@ data_sources:
     used_for: "Process maps, primary data, data-quality assessment, allocation hierarchy, subdivision, disclosure, and sensitivity expectations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:84815f79848aecf2b4ceb7165347315b5c41e8ffc49657081134048f99265235"
+  source_sha256: "sha256:34f696927a0164b0090a2f056e3f7e38d57e6f8db68e7b283e1b9af078b8397f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7489"
+    - unit_id: "normative_7660"
       family: "system_boundary"
       span:
         start:
-          offset: 7489
-          line: 70
+          offset: 7660
+          line: 72
           column: 1
         end:
-          offset: 11153
-          line: 93
+          offset: 11324
+          line: 95
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Individually identified ingredients, packaging, purchased energy, water, and cleaning chemicals received at the manufacturing site boundary with quantity, supplier geography, and upstream dataset reference declared |\n| starting_condition_role | Foreground gate-to-gate production starts at receipt; upstream production and inbound transport remain linked product systems rather than omitted burdens |\n| product_classification_scope | Unbaked bakery mixes and doughs within the reviewed CPC 3.0 23180 semantic boundary; classification is context, not canonical identity |\n| recursive_input_rule | A purchased mix or dough already within this PCR category is an individual technosphere input with its own upstream dataset and declared route; do not recursively reopen or silently absorb its production inventory |\n| upstream_dataset_requirement | Link representative upstream datasets for every ingredient, packaging material, energy carrier, water supply, cleaning chemical, refrigerant, transport service, and waste treatment used by the selected route |\n| disclosure | Declare route_code, formulation_id, leavening_mode, make_up_state, site, geography, campaign period, product temperature, storage duration, packaging, cut-offs, allocation, rework, and all deviations from this boundary |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_route_lock` | All foreground datasets | Select exactly one route_code and one formulation_id. Do not average dry mix, ambient wet dough, chilled wet dough, or frozen wet dough, and do not combine different leavening or preservation routes. | `un-cpc-v3-explanatory-notes-2025` |\n| `sb_included_operations` | Selected route | Include every listed process whose gate is satisfied, from ingredient receipt through factory-gate storage, together with directly attributable sanitation, refrigerant loss, wastewater, waste, and onsite utility burdens. | `us-epa-bakery-oven-act-1992`; `eu-emas-food-beverage-2017`; `eu-fdm-bref-2019` |\n| `sb_upstream_links` | Purchased inputs | Keep upstream production and inbound transport outside the foreground process but link representative datasets; disclose any missing upstream coverage. | `ghg-protocol-product-standard-2011` |\n| `sb_excluded_downstream` | Downstream preparation | Exclude proofing, thawing, baking, retail storage, consumption, and end-of-life after the declared factory gate unless the dataset explicitly expands its boundary; never import finished-bakery-product oven burdens into this product route. | `un-cpc-v3-explanatory-notes-2025`; `us-epa-bakery-oven-act-1992` |\n| `sb_cold_route` | wet_dough_chilled and wet_dough_frozen | Include actual conditioning and cold-storage electricity, temperature records, refrigerant additions and releases, cold losses, and storage duration. Apply the Codex quick-frozen temperature rules only when the product is declared quick frozen. | `codex-cxc-8-1976`; `eu-emas-food-beverage-2017` |\n| `sb_shared_services` | Shared utility, cleaning, warehouse, and refrigeration systems | Prefer process subdivision and sub-metering. If shared services remain, allocate by a documented causal driver and retain the unallocated facility total and reconciliation. | `ghg-protocol-product-standard-2011` |\n| `sb_direct_emissions` | Site emissions | Include separate elementary flows for each direct emission actually occurring; do not hide combustion, refrigerant, dust, fermentation, or direct-water releases inside generic emissions cards. | `eu-emas-food-beverage-2017`; `eu-fdm-bref-2019` |\n\n"
       headings:
@@ -2804,12 +2746,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7489
-              line: 70
+              offset: 7660
+              line: 72
               column: 1
             end:
-              offset: 7510
-              line: 70
+              offset: 7681
+              line: 72
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2824,16 +2766,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_89639"
+    - unit_id: "normative_88622"
       family: "allocation"
       span:
         start:
-          offset: 89639
-          line: 2008
+          offset: 88622
+          line: 1975
           column: 1
         end:
-          offset: 91812
-          line: 2020
+          offset: 90795
+          line: 1987
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_avoid_allocation` | All multi-output or shared processes | Avoid allocation first through route-specific datasets, process subdivision, separate batch records, and sub-metering. | `ghg-protocol-product-standard-2011` |\n| `al_no_route_average` | Facilities producing multiple product states | Never allocate by first averaging dry, ambient, chilled, and frozen routes. Establish separate route inventories before treating genuinely shared services. | `ghg-protocol-product-standard-2011`; `codex-cxc-8-1976` |\n| `al_rework` | Same-product rework | Return same-formulation rework to the originating route as an internal loop and disclose gross generation and returned mass; do not count returned mass as waste or a co-product. | `ghg-protocol-product-standard-2011` |\n| `al_shared_service_physical` | Shared electricity, cleaning, storage, refrigeration, and utilities | If subdivision is unavailable, use a causal physical driver: metered operating time for equipment, cleaned surface or cleaning cycle for sanitation, tonne-day and temperature lift for storage, or delivered useful heat for thermal utilities. | `ghg-protocol-product-standard-2011`; `eu-emas-food-beverage-2017` |\n| `al_economic_fallback` | Residual shared burdens | Use economic allocation only when no defensible physical relationship exists; disclose prices, period, geography, volatility, and a physical-versus-economic sensitivity result. | `ghg-protocol-product-standard-2011` |\n| `al_waste_and_saleable_output` | Residues and off-specification product | Treat an output with no economic value and a required treatment route as waste. If sold or used as a functionally valuable output, classify it as a co-product and apply the allocation hierarchy. | `ghg-protocol-product-standard-2011` |\n| `al_recycling` | Packaging and other recyclable wastes | Report the selected recycling convention and keep collection, sorting, treatment, recycled-content credit, and any avoided-burden claim explicit; do not mix conventions within one dataset. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -2852,12 +2794,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 89639
-              line: 2008
+              offset: 88622
+              line: 1975
               column: 1
             end:
-              offset: 89679
-              line: 2008
+              offset: 88662
+              line: 1975
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2872,16 +2814,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_109556"
+    - unit_id: "normative_108539"
       family: "validation"
       span:
         start:
-          offset: 109556
-          line: 2073
+          offset: 108539
+          line: 2040
           column: 1
         end:
-          offset: 113674
-          line: 2094
+          offset: 112657
+          line: 2061
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Require UUID 0252f353-8398-4eab-9e26-6a13e4b4f06b, exact product name, CPC 23180 classification leaf, Product flow type, and Mass property; flag the CPC 232 generalComment defect without using it as evidence. |  |\n| `val_route_exclusive` | Dataset route | Fail if route_code is missing, outside the four allowed values, or if records from more than one route_code are averaged. | `un-cpc-v3-explanatory-notes-2025` |\n| `val_process_gates` | Process map | Require every process whose condition is true and reject dry blending on wet routes, wet mixing on dry routes, cold conditioning on ambient routes, or fermentation where the operation is not performed. | `us-epa-bakery-oven-act-1992`; `codex-cxc-8-1976` |\n| `val_atomic_inputs` | Product inputs | Fail any aggregate materials, ingredients, chemicals, cleaning agents, packaging, energy carriers, fuels, thermal energy, or refrigerants row; require one named flow per actual substance or product. | `eu-emas-food-beverage-2017`; `eu-fdm-bref-2019` |\n| `val_atomic_outputs` | Waste and elementary outputs | Fail any aggregate wastes or emissions row; require separate treatment flows and separate substances for air and water releases. | `eu-fdm-bref-2019` |\n| `val_uuid_scope` | UUID-bearing inventory | Permit the verified UUIDs only on the reference product and its Mass reference property; all other flow UUIDs remain blank until individually mapped by the foreground author. |  |\n| `val_mass_balance` | Each process and whole system | Require a reported mass-balance gap and investigation of unexplained differences; never close the balance with an unnamed other material, waste, or emission. | `ghg-protocol-product-standard-2011` |\n| `val_cold_records` | Chilled and frozen routes | Require conditioning method, product temperature, storage setpoint, duration, electricity, named refrigerant reconciliation, and product loss. | `codex-cxc-8-1976`; `eu-emas-food-beverage-2017` |\n| `val_quick_frozen_claim` | Quick-frozen product | When freezing_claim = quick_frozen, require evidence that the thermal centre reached -18 °C or colder after stabilization and that subsequent storage was maintained at -18 °C or colder, subject to declared permitted tolerances. | `codex-cxc-8-1976` |\n| `val_energy_carriers` | Thermal utility | Fail combined fuel or thermal-energy inputs; natural gas, LPG, diesel, purchased steam, and purchased hot water shall remain separate and reconcile to useful heat. | `eu-emas-food-beverage-2017`; `eu-fdm-bref-2019` |\n| `val_refrigerants` | Cold systems | Fail generic refrigerant entries or combined refrigerant losses; require actual chemical identity and a non-negative reconciled mass balance. | `eu-emas-food-beverage-2017`; `codex-cxc-8-1976` |\n| `val_effluent_double_count` | Wastewater and water emissions | If wastewater is sent to external treatment, do not also report treatment-plant releases as direct site emissions; if discharge is onsite final, require measured individual loads and discharge destination. | `eu-fdm-bref-2019` |\n| `val_allocation` | Shared processes | Require documented subdivision attempt, causal driver, unallocated total, allocated total, and reconciliation; require sensitivity when economic allocation is used. | `ghg-protocol-product-standard-2011` |\n| `val_reasoned_estimates` | Amount ranges | Prohibit a reasoned_estimate from silently becoming the foreground amount. Require collection protocol values and disclose any sensitivity use of provisional bounds. | `ghg-protocol-product-standard-2011` |\n| `val_source_applicability` | Method evidence | Reject bakery-oven emission factors for this unbaked product boundary and reject the erroneous Tiangong generalComment as a source. | `us-epa-bakery-oven-act-1992` |\n| `val_bilingual_machine_semantics` | Bilingual PCR | Require identical ordered process_id, row_id, rule_id, protocol_id, controlled tokens, formulas, numerical values, UUIDs, source_ids, and source URLs across en-US and zh-CN. |  |\n\n"
       headings:
@@ -2900,12 +2842,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 109556
-              line: 2073
+              offset: 108539
+              line: 2040
               column: 1
             end:
-              offset: 109578
-              line: 2073
+              offset: 108561
+              line: 2040
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2924,441 +2866,441 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 8965
-          line: 85
+          offset: 9136
+          line: 87
           column: 1
         end:
-          offset: 9249
-          line: 85
+          offset: 9420
+          line: 87
           column: 285
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_included_operations"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 9250
-          line: 86
+          offset: 9421
+          line: 88
           column: 1
         end:
-          offset: 9600
-          line: 86
+          offset: 9771
+          line: 88
           column: 351
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 9601
-          line: 87
+          offset: 9772
+          line: 89
           column: 1
         end:
-          offset: 9836
-          line: 87
+          offset: 10007
+          line: 89
           column: 236
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_excluded_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 9837
-          line: 88
+          offset: 10008
+          line: 90
           column: 1
         end:
-          offset: 10199
-          line: 88
+          offset: 10370
+          line: 90
           column: 363
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_cold_route"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 10200
-          line: 89
+          offset: 10371
+          line: 91
           column: 1
         end:
-          offset: 10558
-          line: 89
+          offset: 10729
+          line: 91
           column: 359
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 10559
-          line: 90
+          offset: 10730
+          line: 92
           column: 1
         end:
-          offset: 10862
-          line: 90
+          offset: 11033
+          line: 92
           column: 304
     - pointer: "/system_boundary/rules/6"
       rule_id: "sb_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 10863
-          line: 91
+          offset: 11034
+          line: 93
           column: 1
         end:
-          offset: 11151
-          line: 91
+          offset: 11322
+          line: 93
           column: 289
     - pointer: "/allocation_rules/0"
       rule_id: "al_avoid_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 89752
-          line: 2012
+          offset: 88735
+          line: 1979
           column: 1
         end:
-          offset: 89976
-          line: 2012
+          offset: 88959
+          line: 1979
           column: 225
     - pointer: "/allocation_rules/1"
       rule_id: "al_no_route_average"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 89977
-          line: 2013
+          offset: 88960
+          line: 1980
           column: 1
         end:
-          offset: 90266
-          line: 2013
+          offset: 89249
+          line: 1980
           column: 290
     - pointer: "/allocation_rules/2"
       rule_id: "al_rework"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 90267
-          line: 2014
+          offset: 89250
+          line: 1981
           column: 1
         end:
-          offset: 90523
-          line: 2014
+          offset: 89506
+          line: 1981
           column: 257
     - pointer: "/allocation_rules/3"
       rule_id: "al_shared_service_physical"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 90524
-          line: 2015
+          offset: 89507
+          line: 1982
           column: 1
         end:
-          offset: 90938
-          line: 2015
+          offset: 89921
+          line: 1982
           column: 415
     - pointer: "/allocation_rules/4"
       rule_id: "al_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 90939
-          line: 2016
+          offset: 89922
+          line: 1983
           column: 1
         end:
-          offset: 91209
-          line: 2016
+          offset: 90192
+          line: 1983
           column: 271
     - pointer: "/allocation_rules/5"
       rule_id: "al_waste_and_saleable_output"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 91210
-          line: 2017
+          offset: 90193
+          line: 1984
           column: 1
         end:
-          offset: 91521
-          line: 2017
+          offset: 90504
+          line: 1984
           column: 312
     - pointer: "/allocation_rules/6"
       rule_id: "al_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 91522
-          line: 2018
+          offset: 90505
+          line: 1985
           column: 1
         end:
-          offset: 91810
-          line: 2018
+          offset: 90793
+          line: 1985
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 109651
-          line: 2077
+          offset: 108634
+          line: 2044
           column: 1
         end:
-          offset: 109910
-          line: 2077
+          offset: 108893
+          line: 2044
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "val_route_exclusive"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 109911
-          line: 2078
+          offset: 108894
+          line: 2045
           column: 1
         end:
-          offset: 110113
-          line: 2078
+          offset: 109096
+          line: 2045
           column: 203
     - pointer: "/validation_rules/2"
       rule_id: "val_process_gates"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 110114
-          line: 2079
+          offset: 109097
+          line: 2046
           column: 1
         end:
-          offset: 110407
-          line: 2079
+          offset: 109390
+          line: 2046
           column: 294
     - pointer: "/validation_rules/3"
       rule_id: "val_atomic_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 110408
-          line: 2080
+          offset: 109391
+          line: 2047
           column: 1
         end:
-          offset: 110700
-          line: 2080
+          offset: 109683
+          line: 2047
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 110701
-          line: 2081
+          offset: 109684
+          line: 2048
           column: 1
         end:
-          offset: 110908
-          line: 2081
+          offset: 109891
+          line: 2048
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "val_uuid_scope"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 110909
-          line: 2082
+          offset: 109892
+          line: 2049
           column: 1
         end:
-          offset: 111134
-          line: 2082
+          offset: 110117
+          line: 2049
           column: 226
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 111135
-          line: 2083
+          offset: 110118
+          line: 2050
           column: 1
         end:
-          offset: 111388
-          line: 2083
+          offset: 110371
+          line: 2050
           column: 254
     - pointer: "/validation_rules/7"
       rule_id: "val_cold_records"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 111389
-          line: 2084
+          offset: 110372
+          line: 2051
           column: 1
         end:
-          offset: 111635
-          line: 2084
+          offset: 110618
+          line: 2051
           column: 247
     - pointer: "/validation_rules/8"
       rule_id: "val_quick_frozen_claim"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 111636
-          line: 2085
+          offset: 110619
+          line: 2052
           column: 1
         end:
-          offset: 111938
-          line: 2085
+          offset: 110921
+          line: 2052
           column: 303
     - pointer: "/validation_rules/9"
       rule_id: "val_energy_carriers"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 111939
-          line: 2086
+          offset: 110922
+          line: 2053
           column: 1
         end:
-          offset: 112199
-          line: 2086
+          offset: 111182
+          line: 2053
           column: 261
     - pointer: "/validation_rules/10"
       rule_id: "val_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 112200
-          line: 2087
+          offset: 111183
+          line: 2054
           column: 1
         end:
-          offset: 112432
-          line: 2087
+          offset: 111415
+          line: 2054
           column: 233
     - pointer: "/validation_rules/11"
       rule_id: "val_effluent_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 112433
-          line: 2088
+          offset: 111416
+          line: 2055
           column: 1
         end:
-          offset: 112726
-          line: 2088
+          offset: 111709
+          line: 2055
           column: 294
     - pointer: "/validation_rules/12"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 112727
-          line: 2089
+          offset: 111710
+          line: 2056
           column: 1
         end:
-          offset: 112972
-          line: 2089
+          offset: 111955
+          line: 2056
           column: 246
     - pointer: "/validation_rules/13"
       rule_id: "val_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 112973
-          line: 2090
+          offset: 111956
+          line: 2057
           column: 1
         end:
-          offset: 113224
-          line: 2090
+          offset: 112207
+          line: 2057
           column: 252
     - pointer: "/validation_rules/14"
       rule_id: "val_source_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 113225
-          line: 2091
+          offset: 112208
+          line: 2058
           column: 1
         end:
-          offset: 113439
-          line: 2091
+          offset: 112422
+          line: 2058
           column: 215
     - pointer: "/validation_rules/15"
       rule_id: "val_bilingual_machine_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 113440
-          line: 2092
+          offset: 112423
+          line: 2059
           column: 1
         end:
-          offset: 113672
-          line: 2092
+          offset: 112655
+          line: 2059
           column: 233
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 7489
-          line: 70
+          offset: 7660
+          line: 72
           column: 1
         end:
-          offset: 7510
-          line: 70
+          offset: 7681
+          line: 72
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7489"
+      unit_id: "normative_7660"
       source_span:
         start:
-          offset: 7538
-          line: 74
+          offset: 7709
+          line: 76
           column: 1
         end:
-          offset: 8892
-          line: 81
+          offset: 9063
+          line: 83
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_89639"
+      unit_id: "normative_88622"
       source_span:
         start:
-          offset: 89639
-          line: 2008
+          offset: 88622
+          line: 1975
           column: 1
         end:
-          offset: 89679
-          line: 2008
+          offset: 88662
+          line: 1975
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_109556"
+      unit_id: "normative_108539"
       source_span:
         start:
-          offset: 109556
-          line: 2073
+          offset: 108539
+          line: 2040
           column: 1
         end:
-          offset: 109578
-          line: 2073
+          offset: 108561
+          line: 2040
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3367,5 +3309,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:84815f79848aecf2b4ceb7165347315b5c41e8ffc49657081134048f99265235"
-  generated_content_sha256: "sha256:d360e05b7fbb813e55fbaf93b14449d6fdabf27c7f486aa7de52369dc44d355c"
+    sha256: "sha256:34f696927a0164b0090a2f056e3f7e38d57e6f8db68e7b283e1b9af078b8397f"
+  generated_content_sha256: "sha256:22a708408831f26a62b7d16fb07c06816302f9451a1f84f7715e3d77af558cf3"

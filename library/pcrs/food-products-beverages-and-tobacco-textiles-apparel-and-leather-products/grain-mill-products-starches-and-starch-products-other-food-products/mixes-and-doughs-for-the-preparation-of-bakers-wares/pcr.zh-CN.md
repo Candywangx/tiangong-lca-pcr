@@ -35,7 +35,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含包装 |
 | How well | 符合已声明的 `route_code`、配方、膨松方式、水分、整形状态、储存温度、保质期和质量规格 |
 | How long or cycle | 一个生产活动期；按经路线特定储存后放行的 1 kg 产品归一化至所声明工厂门 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -105,7 +107,6 @@ sync_with: pcr.en-US.md
 | `ambient_finished_storage` | 常温成品储存 | conditional | 仅 route_code = dry_mix_ambient 或 wet_dough_ambient 时纳入 | 前景储存 | 每 1,000 kg 放行产品及已声明储存时长 |
 | `cleaning_and_sanitation` | 清洁与卫生处理 | required | 纳入可归属于所含生产的实际干式和湿式清洁 | 前景卫生支持 | 每 1,000 kg 放行参考产品 |
 | `onsite_thermal_utility` | 现场蒸汽或热水生产 | conditional | 仅当现场燃料公用工程向纳入过程供能时纳入；否则直接记录外购蒸汽或热水 | 前景公用工程供给 | 每 MJ 向纳入过程提供的有用蒸汽或热水 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：原料接收、储存与配料（`ingredient_receiving_and_dosing`）
 
@@ -1382,9 +1383,13 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 放行参考产品。
 
+计量依据　按所选产品的放行净质量计算。每 1,000 kg 的批次结果除以 1,000 后申报。
+
+常温放行取 `reference_product_output`，冷藏或冷冻放行取 `cold_reference_product_output`。按声明的放行温度匹配储存记录。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：烘烤细点制品的混合料及面团 `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按所选产品的放行净质量计算。每 1,000 kg 的批次结果除以 1,000 后申报。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -1965,44 +1970,6 @@ sync_with: pcr.en-US.md
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 - 来源：
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：烘烤细点制品的混合料及面团 `0252f353-8398-4eab-9e26-6a13e4b4f06b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：烘烤细点制品的混合料及面团 `0252f353-8398-4eab-9e26-6a13e4b4f06b`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与联产品处理
 

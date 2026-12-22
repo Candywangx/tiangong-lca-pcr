@@ -37,7 +37,9 @@ The rule is intended for foreground data packages representing an identified mil
 | How much | 1 kg of saleable fabric on the declared dry or conditioned mass basis at the manufacturing gate. |
 | How well | Cotton is less than 85% of dry textile mass; the remaining fibre component is mainly or solely man-made fibre; the fabric meets the declared width, mass per unit area, weave, colour, and finish acceptance criteria. |
 | How long or cycle | One completed manufacturing batch or reporting-period production mix delivered at the plant gate; no use-stage service life is assigned. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `inspected_fabric_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -97,7 +99,6 @@ Product and gate — The reference flow is the mass of conforming saleable fabri
 | `coloration` | Dyeing or printing | conditional | Include when the declared fabric is dyed or printed at the reporting site. | Apply declared colour or print. | kg coloured fabric |
 | `finishing` | Physical or chemical finishing, drying, or heat-setting | conditional | Include when a finish or thermal treatment is applied at the reporting site. | Achieve declared appearance, handle, dimensional, or functional properties. | kg finished fabric |
 | `wastewater_treatment` | On-site wastewater treatment | conditional | Include when wastewater from included wet operations is treated on site. | Treat aqueous waste before discharge or transfer. | m3 wastewater treated |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Yarn receipt, warping or winding, and sizing (`yarn_preparation`)
 
@@ -347,9 +348,13 @@ Record fabric passing the declared construction and visual acceptance criteria.
 
 Source basis — per 1 kg conforming inspected fabric.
 
+Measurement basis — measured accepted fabric output.
+
+For fabric sold after inspection use `inspected_fabric_output`. After further processing use the last applicable output from `pretreated_fabric_output`, `coloured_fabric_output` or `finished_fabric_output`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+
 - Selected flow: Woven fabrics of cotton, containing less than 85% by weight of cotton, mixed mainly or solely with man-made fibres `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured accepted fabric output
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -855,44 +860,6 @@ Record the discharged water volume as this single elementary exchange. Add each 
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: eu-textiles-bat-2022
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Woven fabrics of cotton, containing less than 85% by weight of cotton, mixed mainly or solely with man-made fibres `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Woven fabrics of cotton, containing less than 85% by weight of cotton, mixed mainly or solely with man-made fibres `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

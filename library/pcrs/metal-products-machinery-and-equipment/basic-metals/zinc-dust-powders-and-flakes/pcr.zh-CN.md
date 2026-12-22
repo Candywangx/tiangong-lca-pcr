@@ -36,7 +36,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净量；除非研究边界明确纳入包装，否则不含包装 |
 | How well | 符合生产商声明的锌含量或合金组成、粒度分布、形貌、松装密度或振实密度，以及水分或残余溶剂规范 |
 | How long or cycle | 一个生产批次或生产周期；不设定使用寿命 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `ar_zinc_dust_out` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -90,7 +92,6 @@ sync_with: pcr.en-US.md
 | `atomization_finishing` | 雾化、冷却、回收与分级 | `conditional` | 通过空气、水、惰性气体或离心雾化生产锌末或锌粉时纳入 | 前景颗粒形成与产品回收 | 合格锌末或锌粉净量 kg |
 | `dust_recovery_finishing` | 锌末回收与分级 | `conditional` | 从氧化锌床层回收可销售锌末而非通过雾化生产时纳入 | 前景锌末回收 | 合格回收锌末净量 kg |
 | `flake_milling_finishing` | 片状锌粉研磨、冷却、回收与分级 | `conditional` | 将锌粉或锌末研磨为片状时纳入 | 前景形貌转化与产品精整 | 合格片状锌粉净量 kg |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 必须至少纳入 `atomization_finishing`、`dust_recovery_finishing` 或 `flake_milling_finishing` 中的一项。路线条件落实到各原子交换；未列出的配方添加剂、工艺介质或直接排放在跨越所选前景边界时，应另增独立原子行。
 
@@ -332,9 +333,13 @@ sync_with: pcr.en-US.md
 
 记录冷却、袋式过滤回收、分级和内部循环后的可销售物料。
 
+计量依据　离开前景边界的合格产品净称量值。
+
+雾化锌粉取 `ar_zinc_dust_out`，回收锌粉取 `dr_zinc_dust_out`，片状锌取 `fl_zinc_flake_out`。送去研磨的锌粉作为中间产物。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - 流属性/单位：Mass / kg
-- 数量规则：离开前景边界的合格产品净称量值
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -582,44 +587,6 @@ sync_with: pcr.en-US.md
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_flake_milling_outputs`
 - 来源：`us-patent-7021573-zinc-flake`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

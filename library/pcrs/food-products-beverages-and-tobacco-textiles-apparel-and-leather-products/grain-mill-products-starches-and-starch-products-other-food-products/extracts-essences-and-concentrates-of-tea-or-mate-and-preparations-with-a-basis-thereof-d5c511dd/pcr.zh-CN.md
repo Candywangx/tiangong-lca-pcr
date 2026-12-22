@@ -33,7 +33,9 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | How much | 1 kg net product at the factory-storage gate, excluding packaging mass. |
 | How well | Delivered product state, botanical source, dry-solids or moisture basis, formulation, aroma-recovery status, heat-treatment status, and packaging configuration are declared and conform to the product specification. |
 | How long or cycle | One production batch or campaign ending at release to factory storage; storage duration and temperature are declared when they affect refrigeration or loss. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `reference_product_liquid_tea_extract` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -99,7 +101,6 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | `refrigeration` | 制冷 | conditional | 过程冷却或冷藏使用前景控制范围内的制冷系统时纳入。 | 前景公用工程 | 每种制冷剂及计量期 |
 | `sanitation_wastewater` | 清洗与废水管理 | required | 纳入直接控制的清洗及废水或污泥处理。 | 前景辅助 | 每批次或清洗周期 |
 | `packaging_and_storage` | 包装与工厂储存 | required | 记录每个实际包装组件和储存条件。 | 前景终加工 | 每 1 kg 最终产品 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：原料接收与筛选（`raw_material_receipt`）
 
@@ -1620,9 +1621,13 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 
 仅在本卡所示具体交换及声明路线实际适用时纳入；不得与其他植物来源、产品形态或物质合并。
 
+计量依据　净放行产品恰为 1 kg；仅适用于茶液体浸膏路线。
+
+仅液态茶提取物取 `reference_product_liquid_tea_extract`。在 packaging_and_storage 中按植物来源（茶或马黛茶）和形态（液态提取物、浓缩物、速溶粉或制剂）选取唯一匹配的 reference_product_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+
 - 选定流：包装 液体茶浸膏
 - 流属性/单位： 质量 / kg
-- 数量规则：净放行产品恰为 1 kg；仅适用于茶液体浸膏路线
+- 数量规则：1 kg
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
 - 归一化基准： 每 1 kg 参考流
@@ -1814,44 +1819,6 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_waste_records`
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

@@ -33,7 +33,9 @@ status: candidate
 | How much | 1 kg 净干产品质量，不含筒管、锥管、包裹物、托盘或其他包装 |
 | How well | 符合已声明路线、材料来源、适用时的丝胶状态、纱线结构、线密度或钓线直径、适用时的捻度以及拉伸质量规格 |
 | How long or cycle | 在工厂门交付的一个生产批次；该中间产品不规定使用阶段持续时间 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `spun_silk_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -46,7 +48,7 @@ status: candidate
 
 构建前景数据包时，应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明`必需限定信息`的每一项。路线不适用的限定信息应明确标为不适用，不得直接省略。
 
-产品及交付条件　`reference_product`
+产品及交付条件　绢纺纱未经烧毛交付取 `spun_silk_output`，烧毛后交付取 `gassing_spun_silk_output`。长丝纱取 `filament_yarn_output`，蚕胶丝取 `silkworm_gut_output`。
 
 计量口径　1 kg 净干产品
 
@@ -94,7 +96,6 @@ status: candidate
 | `spun_silk_spinning` | 绢纺牵伸、纺纱、合股和络筒 | conditional | 声明产品为以丝绸废料制成的纱线时必需 | 前景绢纺丝生产 | 每 1 kg 净干绢纺丝产出 |
 | `spun_silk_gassing` | 绢纺丝烧毛 | conditional | 使用燃气火焰去除突出纤维和棉结时纳入 | 前景路线特定纱线整理 | 每 1 kg 净干烧毛绢纺丝产出 |
 | `silkworm_gut_forming` | 蚕丝钓线酸处理和拉伸 | conditional | 声明产品为蚕丝钓线时必需 | 前景钓线丝体成形 | 每 1 kg 净干蚕丝钓线产出 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：长丝蚕丝纱成形、加捻和络筒（`silk_filament_yarn_forming`）
 
@@ -401,9 +402,13 @@ status: candidate
 
 合格产出是丝绸废料纺纱路线的代表性参考产品。
 
+计量依据　实测净干或调湿合格产出。
+
+绢纺纱未经烧毛交付取 `spun_silk_output`，烧毛后交付取 `gassing_spun_silk_output`。长丝纱取 `filament_yarn_output`，蚕胶丝取 `silkworm_gut_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+
 - 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测净干或调湿合格产出
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -684,44 +689,6 @@ status: candidate
 - 来源：`cenis-et-al-2015-silkworm-gut`; `ifc-textiles-ehs-2007`
 
 ##### 基本流
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

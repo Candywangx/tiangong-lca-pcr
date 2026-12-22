@@ -37,7 +37,9 @@ No default amount, range, yield, moisture adjustment, energy intensity, loss fra
 | How much | 1 kg net conforming product, excluding every packaging material. |
 | How well | Meets the locked species identity, product-form definition, composition, moisture, particle-size or pellet-size, hygiene, and release specification. |
 | How long or cycle | One released production batch; facility storage duration through release is disclosed. |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_common_wheat_groats` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -111,7 +113,6 @@ Product and gate — Assign the 1 kg reference amount to exactly one `final_<spe
 | `hygiene_cleaning` | Hygiene and equipment cleaning | required | Always include campaign-attributable dry cleaning and any wet cleaning or sanitation actually performed. | Foreground hygiene operations for food-contact equipment and production areas. | campaign-attributable cleaning records |
 | `onsite_heat_generation` | Onsite heat generation | conditional | Include only when steam or hot water is generated inside the foreground facility boundary. | Foreground conversion of one recorded fuel into steam or hot water. | fuel inventory and useful heat output |
 | `onsite_wastewater_treatment` | Onsite wastewater treatment | conditional | Include only when wastewater treatment is physically operated within the foreground facility boundary. | Foreground treatment of each named wastewater stream and recording of residual pollutants. | volume and pollutant load of each treated stream |
-| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Grain receiving and storage (`grain_receiving_storage`)
 
@@ -4502,9 +4503,13 @@ No atomic exchange is declared in this group for the current PCR.
 
 Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission.
 
+Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
+
+Use `final_common_wheat_groats` only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+
 - Selected flow: Common wheat groats
 - Flow property / unit: Mass / kg
-- Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -7100,44 +7105,6 @@ Nitrous oxide to air is recorded as one atomic output elementary exchange in thi
 - Uncertainty: Retain instrument resolution, calibration status, sampling basis, temporal coverage, and the batch reconciliation difference.
 
 
-
-### Process: Net output at the declared gate (`gate_accounting`)
-
-This is a reporting identity. It adds no operation, loss or resource use.
-
-#### Inputs
-
-##### Product flows
-
-###### Transfer from the last included stage (`declared_gate_transfer`)
-
-Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Declared reference output (`declared_gate_output`)
-
-Report the same product once, retaining its route-specific flow identity, state and qualifiers.
-
-- Selected flow: Product released by the selected route as defined in Section 3
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 

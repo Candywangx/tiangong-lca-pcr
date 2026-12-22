@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格可食产品，不含每种包装材料。 |
 | How well | 符合锁定产品规格、配方版本、过程控制放行准则及最终温度或货架稳定条件。 |
 | How long or cycle | 一个放行生产批次；披露截至厂门放行的储存时长。 |
-| reference_flow_link | `declared_gate_output` |
+| reference_flow_link | `final_product_pork_fresh_chilled` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -111,7 +113,6 @@ sync_with: pcr.en-US.md
 | `hygiene_cleaning_sanitation` | 卫生清洗与消毒 | `required` | 始终纳入可归属于锁定生产批次的产品接触面和区域清洗。 | 前景清洗、漂洗、消毒和残留物移除。 | 可归属于锁定产品批次的清洗批次 |
 | `onsite_heat_generation` | 场内供热 | `conditional` | 仅在前景工厂内部产生蒸汽或热水时纳入。 | 用于内部供应蒸汽或热水的前景锅炉或加热器运行。 | 可归属于锁定批次的场内蒸汽或热水实测输出 |
 | `onsite_wastewater_treatment` | 场内废水处理 | `conditional` | 仅在废水于前景工厂边界内处理时纳入。 | 对两个已命名废水流进行前景物理、化学和生物处理。 | 锁定生产批次的实测处理废水体积 |
-| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：配方物料接收与冷藏（`formulation_material_receiving`）
 
@@ -5925,11 +5926,15 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 
 ###### 放行冷藏猪肉鲜香肠（`final_product_pork_fresh_chilled`）
 
-Pork fresh sausage, chilled 在本过程中作为一项原子输出交换记录；其不得代替任何其他物料、载体、废物或排放。
+冷藏鲜猪肉香肠作为单独产出记录，不得代替其他物料、载体、废物或排放。
+
+计量依据　记录该交换针对锁定批次跨越本过程边界的前景实测数量。
+
+仅冷藏鲜猪肉香肠取 `final_product_pork_fresh_chilled`。按物种、组织、加工和储存状态，在 packaging_cold_storage_release 中选取唯一匹配的 final_product_ 产出行。其他产品不得套用该猪肉产品流。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
 
 - 选定流：Pork fresh sausage, chilled
 - 流属性/单位：Mass / kg
-- 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -8150,44 +8155,6 @@ Ammonia to air 在本过程中作为一项原子输出交换记录；其不得�
 - UUID 状态：未解析；在精确双核核验前保持为空。
 - 适用性：仅在 Ammonia to air 针对单一锁定产品配方和处理顺序实际跨越过程边界时记录；否则将该原子行标记为不适用。
 - 不确定性：保留采样或质量平衡方法、检出限、时间代表性、换算记录和分析不确定性。
-
-### 过程：申报门净产量核算（`gate_accounting`）
-
-这里只核对申报量，不新增实际工序、损耗或资源消耗。
-
-#### 输入
-
-##### 产品流
-
-###### 由最后一个纳入工序转入（`declared_gate_transfer`）
-
-仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 申报参考输出（`declared_gate_output`）
-
-同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
-
-- 选定流：第 3 节所定义的所选路线放行产品
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 

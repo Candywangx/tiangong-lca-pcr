@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net conforming edible product, excluding every packaging material."
   how_well: "Meets the locked product specification, formulation revision, process-control release criteria, and final temperature or shelf-stability condition."
   how_long_or_cycle: "One released production batch; storage duration through facility-gate release is disclosed."
-  reference_flow_link: "declared_gate_output"
+  reference_flow_link: "final_product_pork_fresh_chilled"
 system_boundary:
   rules:
     - rule_id: boundary_start
@@ -271,12 +271,6 @@ process_map:
     inclusion_condition: "Include only when wastewater is treated inside the foreground facility boundary."
     role: "Foreground physical, chemical, and biological treatment of the two named wastewater streams."
     quantitative_reference: "measured wastewater volume treated for the locked production campaign"
-  - id: gate_accounting
-    name: "Net output at the declared gate"
-    inclusion: "required"
-    inclusion_condition: "Only the declared route and gate"
-    role: "Accounting only"
-    quantitative_reference: "1 kg"
 process_inventory:
   - id: formulation_material_receiving
     label: "Formulation material receiving and cold storage"
@@ -6718,9 +6712,9 @@ process_inventory:
           name: "Pork fresh sausage, chilled"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pork fresh sausage, chilled is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission."
+          description: "Pork fresh sausage, chilled is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission. Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch. Only chilled fresh pork sausage uses final_product_pork_fresh_chilled. Match exactly one final_product_ row at packaging_cold_storage_release to the declared species, tissue, processing and storage state. Never assign the pork flow to another product. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
           amount:
-            expression: "Record the measured foreground amount crossing this process boundary for the locked batch."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -9190,54 +9184,6 @@ process_inventory:
                 - eu-pef-2021-2279
                 - jrc-sa-bref-2024
             ranges: []
-  - id: gate_accounting
-    label: "Net output at the declared gate"
-    inputs:
-      product:
-        - row_id: declared_gate_transfer
-          role: "Transfer from the last included stage"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: declared_gate_output
-          role: "Declared reference output"
-          name: "Product released by the selected route as defined in Section 3"
-          flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: avoid_allocation
     applies_to: "all processes"
@@ -9874,19 +9820,19 @@ data_sources:
     used_for: "Official full-text taxonomy for cured, dried, fermented, heat-treated and frozen comminuted meat products and concrete natural, collagen, cellulose, and synthetic casing identities; additive limits were not imported."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e066c151b14614793a96cdaaa95759c6b0a7ada36b26f2213a8dc25f83751d46"
+  source_sha256: "sha256:762bf05068295367a0dc3008459a8dd3f63390b7a58f9f69a6e0d984f200abc9"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8046"
+    - unit_id: "normative_8225"
       family: "system_boundary"
       span:
         start:
-          offset: 8046
-          line: 66
+          offset: 8225
+          line: 68
           column: 1
         end:
-          offset: 12611
-          line: 96
+          offset: 12790
+          line: 98
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Food-grade meat, each named edible organ, each named blood source, animal fat, casing, recipe component, packaging material, and purchased utility physically received at the sausage-manufacturing facility. |\n| starting_condition_role | Foreground facility-gate inputs with upstream production represented by separate supplier or background datasets. |\n| product_classification_scope | CPC 21184 only, constrained to one concrete sausage or sausage-like product route; complete meals and related products outside a casing or sausage form are excluded. |\n| recursive_input_rule | An externally purchased CPC 21184 intermediate is recorded as one exact product input with its own species, anatomical material, recipe, treatment state, and supplier dataset; do not recursively reproduce its upstream manufacture inside the receiving row. |\n| upstream_dataset_requirement | Require upstream datasets for animal production and slaughter, every food ingredient and additive, casing, packaging material, purchased electricity and heat, each fuel, refrigerant manufacture, cleaning chemical, and wastewater-treatment chemical. |\n| disclosure | Disclose exact product identity, recipe revision, batch boundary, process sequence, applicable conditional operations, shared-resource attribution, internal rework, final state, excluded stages, and every unresolved flow UUID. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_start` | foreground system | Begin at receipt of food-grade meat, named organ, blood, fat, casing, recipe component, packaging material, and purchased utility at the manufacturing facility. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxc-58-2005` |\n| `upstream_requirement` | animal and recipe inputs | Animal production, slaughter, ingredient manufacture, casing manufacture, packaging manufacture, and purchased energy production require separate upstream datasets. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `route_lock` | foreground package | One package shall represent exactly one product form, one exact animal-derived formulation, one approved recipe revision, one ordered treatment sequence, and one final market state. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n| `scope_inclusions` | product identity | Include sausages, liver or other named-organ sausages, blood sausages or puddings, and galantine, meat paste, pâté, or rillettes only when supplied in a casing or sausage form. | `un-cpc-3-2025`, `codex-cxs-192-1995` |\n| `scope_exclusions` | product identity | Exclude complete prepared meals and related meat, offal, blood, galantine, meat paste, pâté, or rillettes products supplied outside a casing or sausage form. | `un-cpc-3-2025` |\n| `route_processes` | treatment sequence | Include curing, fermentation, drying, smoking, thermal processing, freezing, or cold storage only when the locked route contains that named operation. | `codex-cxs-192-1995`, `codex-cxc-58-2005` |\n| `cleaning_boundary` | hygiene | Include campaign-attributable product-contact and area cleaning, each cleaning chemical, resulting wastewater, and residue removal. | `jrc-sa-bref-2024`, `codex-cxc-58-2005` |\n| `wastewater_boundary` | wastewater treatment | Include onsite treatment only when physically inside the foreground boundary; otherwise record each wastewater stream crossing the facility boundary. | `jrc-sa-bref-2024`, `eu-pef-2021-2279` |\n| `heat_boundary` | heat supply | Use purchased heat cards when heat crosses the facility boundary and onsite heat-generation cards when fuel and feedwater cross the boundary; never count both for the same heat quantity. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `rework_boundary` | rework | Keep internal rework inside the batch mass balance and record it once; rework imported from another campaign is a separately named product input. | `eu-pef-2021-2279` |\n| `downstream_exclusion` | downstream stages | Distribution beyond the facility gate, retail, consumer preparation, use, and packaging or food end-of-life are outside the foreground boundary. | `eu-pef-2021-2279` |\n| `unlisted_atomic_row` | unlisted valid variant | When an in-scope species, named organ, blood source, recipe component, casing, product form, package material, waste, pollutant, or emission is absent from the cards, add one new exact atomic row before dataset validation. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n\n"
       headings:
@@ -9905,12 +9851,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8046
-              line: 66
+              offset: 8225
+              line: 68
               column: 1
             end:
-              offset: 8067
-              line: 66
+              offset: 8246
+              line: 68
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -9925,16 +9871,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_549724"
+    - unit_id: "normative_548791"
       family: "allocation"
       span:
         start:
-          offset: 549724
-          line: 8192
+          offset: 548791
+          line: 8159
           column: 1
         end:
-          offset: 551734
-          line: 8206
+          offset: 550801
+          line: 8173
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation` | all processes | Use batch-specific recipe, submeter, production-time, equipment-state, and waste records to avoid allocation wherever possible. | `eu-pef-2021-2279` |\n| `recipe_partition` | shared formulation records | Partition material inputs by the actual locked batch recipe and scale tickets; do not use a category-average formula. | `eu-pef-2021-2279` |\n| `utility_partition` | shared utilities | Partition shared electricity, heat, refrigeration, cleaning, and wastewater records using measured process time, meter intervals, mass throughput, or another documented causal driver. | `eu-pef-2021-2279` |\n| `physical_relation` | multi-output processes | Use a physical causal relation when it explains resource use or emission generation; document the relation and calculation. | `eu-pef-2021-2279` |\n| `mass_allocation` | unresolved physical split | Use mass allocation only when no more direct physical relation is available and all output masses share the same campaign basis. | `eu-pef-2021-2279` |\n| `economic_residual` | residual multifunctionality | Use economic allocation only as a documented residual method when physical relations cannot represent the function; retain price period, geography, and sensitivity disclosure. | `eu-pef-2021-2279` |\n| `rework_once` | internal rework | Do not allocate a second burden to internal rework that remains within the same locked batch mass balance. | `eu-pef-2021-2279` |\n| `waste_no_credit` | waste outputs | Do not assign an avoided-product credit to a waste stream without a separately evidenced downstream substitution model outside this foreground package. | `eu-pef-2021-2279` |\n| `route_no_average` | product families | Do not average fresh, cooked, fermented, dried, smoked, chilled, frozen, meat, organ, or blood routes into one reference output. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n\n"
       headings:
@@ -9953,12 +9899,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 549724
-              line: 8192
+              offset: 548791
+              line: 8159
               column: 1
             end:
-              offset: 549764
-              line: 8192
+              offset: 548831
+              line: 8159
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -9973,16 +9919,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_569791"
+    - unit_id: "normative_568858"
       family: "validation"
       span:
         start:
-          offset: 569791
-          line: 8269
+          offset: 568858
+          line: 8236
           column: 1
         end:
-          offset: 575670
-          line: 8300
+          offset: 574737
+          line: 8267
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | reference flow | Reference product UUID shall equal `d4e41d5c-a905-4fb7-ad9d-8f442be1f833`, flow property UUID shall equal `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID shall equal `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit shall be kg. | `un-cpc-3-2025` |\n| `val_single_route` | dataset identity | Reject a package that does not lock one concrete product form, named animal and tissue or blood recipe, exact formulation revision, ordered treatment sequence, and final market state. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n| `val_scope` | product identity | Reject complete meals and any galantine, meat paste, pâté, or rillettes output that is not supplied in a casing or sausage form. | `un-cpc-3-2025` |\n| `val_reference_mass` | reference amount | Reference amount shall be 1 kg net conforming edible product and shall exclude packaging. | `eu-pef-2021-2279` |\n| `val_atomic_selected_flow` | inventory cards | Reject any Selected flow that names a collection, selector, alternative list, unspecified ingredient, seasoning, casing, carrier, packaging material, waste, pollutant, or emission. | `eu-pef-2021-2279` |\n| `val_uuid_policy` | inventory identity | Every non-reference UUID shall remain blank unless both exact hybrid-search and public state-100 direct-read evidence confirm the same atomic semantics. | `eu-pef-2021-2279` |\n| `val_manifest_closure` | inventory identity | Every blank inventory UUID row_id shall have exactly one unresolved manifest entry with the same candidate flow and a concrete rejection reason. | `eu-pef-2021-2279` |\n| `val_process_map` | process inventory | Every required process shall have one detailed section; each conditional process shall be present exactly when its named operation occurs in the locked route. | `eu-pef-2021-2279`, `codex-cxs-192-1995`, `codex-cxc-58-2005` |\n| `val_recipe_completeness` | formulation | Reject a package with any actual meat, named organ, blood, fat, water, ice, salt, spice, additive, binder, starter, or casing hidden inside an aggregate recipe row. | `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n| `val_casing_identity` | portion forming | Require the exact animal species for natural casing or exact polymer for manufactured casing; reject a generic casing exchange. | `codex-cxs-192-1995` |\n| `val_energy_split` | utilities | Require separate rows for grid electricity, purchased steam, purchased hot water, onsite steam, onsite hot water, natural gas, diesel, and LPG when applicable. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `val_heat_double_count` | heat | Reject simultaneous counting of purchased heat and its onsite fuel-generation burden for the same heat quantity. | `eu-pef-2021-2279` |\n| `val_refrigerant_split` | refrigeration | Require separate makeup and release reconciliation for each refrigerant actually used; reject a generic refrigerant flow. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `val_chemical_split` | chemicals | Require one row per exact additive, curing agent, cleaning chemical, sanitiser, and wastewater-treatment chemical. | `eu-pef-2021-2279`, `codex-cxs-192-1995`, `codex-cxc-58-2005` |\n| `val_packaging_split` | packaging | Require one row per exact packaging material and a matching material-specific scrap row when scrap occurs. | `eu-pef-2021-2279` |\n| `val_product_output` | final output | Exactly one concrete final-product output row shall carry the 1 kg normalized reference amount; all other final-product rows shall be not applicable. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `val_waste_split` | wastes | Require separate rows for each concrete product reject, casing trim, packaging scrap, sludge, residue, and wastewater stream that occurs. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `val_pollutant_split` | emissions | Require one row per named water pollutant and one row per named air emission; reject a combined pollutants or emissions row. | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |\n| `val_mass_balance` | mass balance | Recipe, forming, treatment, final product, reject, and waste records shall reconcile for the same campaign or disclose and investigate the difference. | `eu-pef-2021-2279` |\n| `val_nonnegative` | amounts | Reject negative mass, energy, volume, concentration, or emission values. | `eu-pef-2021-2279` |\n| `val_foreground_modes` | amount production | Inventory amounts shall use foreground_record or calculated_value only; reject fixed_value, modelled_estimate, reasoned_estimate, and uncited ranges. | `eu-pef-2021-2279` |\n| `val_protocol_links` | collection | Every collected_record or calculated_from_collection row shall reference an existing collection protocol. | `eu-pef-2021-2279` |\n| `val_source_whitelist` | sources | Source ids shall be limited to the retained UN CPC 3.0 source, JRC135916, Recommendation (EU) 2021/2279, CXC 58-2005, and CXS 192-1995. | `un-cpc-3-2025`, `jrc-sa-bref-2024`, `eu-pef-2021-2279`, `codex-cxc-58-2005`, `codex-cxs-192-1995` |\n| `val_bilingual` | translation | English and Chinese shall preserve identical ordered process_id, row_id, direction, flow_type, Selected flow, controlled tokens, protocol ids, source ids, and normative rule ids. | `eu-pef-2021-2279` |\n| `val_temperature_records` | treated products | Require actual time and temperature records for heat treatment and actual time, temperature, humidity, or airflow records for each applicable conditioning step. | `codex-cxc-58-2005`, `codex-cxs-192-1995` |\n| `val_unlisted_variant` | scope variants | Reject use of an aggregate fallback row for an in-scope unlisted species, organ, blood source, formulation component, product form, package, waste, pollutant, or emission; add an exact atomic row first. | `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995` |\n\n"
       headings:
@@ -10001,12 +9947,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 569791
-              line: 8269
+              offset: 568858
+              line: 8236
               column: 1
             end:
-              offset: 569813
-              line: 8269
+              offset: 568880
+              line: 8236
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -10025,662 +9971,662 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 9615
-          line: 83
+          offset: 9794
+          line: 85
           column: 1
         end:
-          offset: 9877
-          line: 83
+          offset: 10056
+          line: 85
           column: 263
     - pointer: "/system_boundary/rules/1"
       rule_id: "upstream_requirement"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 9878
-          line: 84
+          offset: 10057
+          line: 86
           column: 1
         end:
-          offset: 10139
-          line: 84
+          offset: 10318
+          line: 86
           column: 262
     - pointer: "/system_boundary/rules/2"
       rule_id: "route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 10140
-          line: 85
+          offset: 10319
+          line: 87
           column: 1
         end:
-          offset: 10421
-          line: 85
+          offset: 10600
+          line: 87
           column: 282
     - pointer: "/system_boundary/rules/3"
       rule_id: "scope_inclusions"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 10422
-          line: 86
+          offset: 10601
+          line: 88
           column: 1
         end:
-          offset: 10682
-          line: 86
+          offset: 10861
+          line: 88
           column: 261
     - pointer: "/system_boundary/rules/4"
       rule_id: "scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 10683
-          line: 87
+          offset: 10862
+          line: 89
           column: 1
         end:
-          offset: 10902
-          line: 87
+          offset: 11081
+          line: 89
           column: 220
     - pointer: "/system_boundary/rules/5"
       rule_id: "route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 10903
-          line: 88
+          offset: 11082
+          line: 90
           column: 1
         end:
-          offset: 11142
-          line: 88
+          offset: 11321
+          line: 90
           column: 240
     - pointer: "/system_boundary/rules/6"
       rule_id: "cleaning_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 11143
-          line: 89
+          offset: 11322
+          line: 91
           column: 1
         end:
-          offset: 11352
-          line: 89
+          offset: 11531
+          line: 91
           column: 210
     - pointer: "/system_boundary/rules/7"
       rule_id: "wastewater_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 11353
-          line: 90
+          offset: 11532
+          line: 92
           column: 1
         end:
-          offset: 11594
-          line: 90
+          offset: 11773
+          line: 92
           column: 242
     - pointer: "/system_boundary/rules/8"
       rule_id: "heat_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 11595
-          line: 91
+          offset: 11774
+          line: 93
           column: 1
         end:
-          offset: 11858
-          line: 91
+          offset: 12037
+          line: 93
           column: 264
     - pointer: "/system_boundary/rules/9"
       rule_id: "rework_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 11859
-          line: 92
+          offset: 12038
+          line: 94
           column: 1
         end:
-          offset: 12058
-          line: 92
+          offset: 12237
+          line: 94
           column: 200
     - pointer: "/system_boundary/rules/10"
       rule_id: "downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 12059
-          line: 93
+          offset: 12238
+          line: 95
           column: 1
         end:
-          offset: 12273
-          line: 93
+          offset: 12452
+          line: 95
           column: 215
     - pointer: "/system_boundary/rules/11"
       rule_id: "unlisted_atomic_row"
       identity_kind: "explicit"
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 12274
-          line: 94
+          offset: 12453
+          line: 96
           column: 1
         end:
-          offset: 12609
-          line: 94
+          offset: 12788
+          line: 96
           column: 336
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 549837
-          line: 8196
+          offset: 548904
+          line: 8163
           column: 1
         end:
-          offset: 550026
-          line: 8196
+          offset: 549093
+          line: 8163
           column: 190
     - pointer: "/allocation_rules/1"
       rule_id: "recipe_partition"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 550027
-          line: 8197
+          offset: 549094
+          line: 8164
           column: 1
         end:
-          offset: 550219
-          line: 8197
+          offset: 549286
+          line: 8164
           column: 193
     - pointer: "/allocation_rules/2"
       rule_id: "utility_partition"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 550220
-          line: 8198
+          offset: 549287
+          line: 8165
           column: 1
         end:
-          offset: 550469
-          line: 8198
+          offset: 549536
+          line: 8165
           column: 250
     - pointer: "/allocation_rules/3"
       rule_id: "physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 550470
-          line: 8199
+          offset: 549537
+          line: 8166
           column: 1
         end:
-          offset: 550665
-          line: 8199
+          offset: 549732
+          line: 8166
           column: 196
     - pointer: "/allocation_rules/4"
       rule_id: "mass_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 550666
-          line: 8200
+          offset: 549733
+          line: 8167
           column: 1
         end:
-          offset: 550867
-          line: 8200
+          offset: 549934
+          line: 8167
           column: 202
     - pointer: "/allocation_rules/5"
       rule_id: "economic_residual"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 550868
-          line: 8201
+          offset: 549935
+          line: 8168
           column: 1
         end:
-          offset: 551120
-          line: 8201
+          offset: 550187
+          line: 8168
           column: 253
     - pointer: "/allocation_rules/6"
       rule_id: "rework_once"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 551121
-          line: 8202
+          offset: 550188
+          line: 8169
           column: 1
         end:
-          offset: 551286
-          line: 8202
+          offset: 550353
+          line: 8169
           column: 166
     - pointer: "/allocation_rules/7"
       rule_id: "waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 551287
-          line: 8203
+          offset: 550354
+          line: 8170
           column: 1
         end:
-          offset: 551499
-          line: 8203
+          offset: 550566
+          line: 8170
           column: 213
     - pointer: "/allocation_rules/8"
       rule_id: "route_no_average"
       identity_kind: "explicit"
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 551500
-          line: 8204
+          offset: 550567
+          line: 8171
           column: 1
         end:
-          offset: 551732
-          line: 8204
+          offset: 550799
+          line: 8171
           column: 233
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 569886
-          line: 8273
+          offset: 568953
+          line: 8240
           column: 1
         end:
-          offset: 570177
-          line: 8273
+          offset: 569244
+          line: 8240
           column: 292
     - pointer: "/validation_rules/1"
       rule_id: "val_single_route"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 570178
-          line: 8274
+          offset: 569245
+          line: 8241
           column: 1
         end:
-          offset: 570465
-          line: 8274
+          offset: 569532
+          line: 8241
           column: 288
     - pointer: "/validation_rules/2"
       rule_id: "val_scope"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 570466
-          line: 8275
+          offset: 569533
+          line: 8242
           column: 1
         end:
-          offset: 570649
-          line: 8275
+          offset: 569716
+          line: 8242
           column: 184
     - pointer: "/validation_rules/3"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 570650
-          line: 8276
+          offset: 569717
+          line: 8243
           column: 1
         end:
-          offset: 570806
-          line: 8276
+          offset: 569873
+          line: 8243
           column: 157
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_selected_flow"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 570807
-          line: 8277
+          offset: 569874
+          line: 8244
           column: 1
         end:
-          offset: 571059
-          line: 8277
+          offset: 570126
+          line: 8244
           column: 253
     - pointer: "/validation_rules/5"
       rule_id: "val_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 571060
-          line: 8278
+          offset: 570127
+          line: 8245
           column: 1
         end:
-          offset: 571278
-          line: 8278
+          offset: 570345
+          line: 8245
           column: 219
     - pointer: "/validation_rules/6"
       rule_id: "val_manifest_closure"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 571279
-          line: 8279
+          offset: 570346
+          line: 8246
           column: 1
         end:
-          offset: 571494
-          line: 8279
+          offset: 570561
+          line: 8246
           column: 216
     - pointer: "/validation_rules/7"
       rule_id: "val_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 571495
-          line: 8280
+          offset: 570562
+          line: 8247
           column: 1
         end:
-          offset: 571761
-          line: 8280
+          offset: 570828
+          line: 8247
           column: 267
     - pointer: "/validation_rules/8"
       rule_id: "val_recipe_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 571762
-          line: 8281
+          offset: 570829
+          line: 8248
           column: 1
         end:
-          offset: 572015
-          line: 8281
+          offset: 571082
+          line: 8248
           column: 254
     - pointer: "/validation_rules/9"
       rule_id: "val_casing_identity"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 572016
-          line: 8282
+          offset: 571083
+          line: 8249
           column: 1
         end:
-          offset: 572212
-          line: 8282
+          offset: 571279
+          line: 8249
           column: 197
     - pointer: "/validation_rules/10"
       rule_id: "val_energy_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 572213
-          line: 8283
+          offset: 571280
+          line: 8250
           column: 1
         end:
-          offset: 572450
-          line: 8283
+          offset: 571517
+          line: 8250
           column: 238
     - pointer: "/validation_rules/11"
       rule_id: "val_heat_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 572451
-          line: 8284
+          offset: 571518
+          line: 8251
           column: 1
         end:
-          offset: 572621
-          line: 8284
+          offset: 571688
+          line: 8251
           column: 171
     - pointer: "/validation_rules/12"
       rule_id: "val_refrigerant_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 572622
-          line: 8285
+          offset: 571689
+          line: 8252
           column: 1
         end:
-          offset: 572830
-          line: 8285
+          offset: 571897
+          line: 8252
           column: 209
     - pointer: "/validation_rules/13"
       rule_id: "val_chemical_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 572831
-          line: 8286
+          offset: 571898
+          line: 8253
           column: 1
         end:
-          offset: 573048
-          line: 8286
+          offset: 572115
+          line: 8253
           column: 218
     - pointer: "/validation_rules/14"
       rule_id: "val_packaging_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 573049
-          line: 8287
+          offset: 572116
+          line: 8254
           column: 1
         end:
-          offset: 573216
-          line: 8287
+          offset: 572283
+          line: 8254
           column: 168
     - pointer: "/validation_rules/15"
       rule_id: "val_product_output"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 573217
-          line: 8288
+          offset: 572284
+          line: 8255
           column: 1
         end:
-          offset: 573446
-          line: 8288
+          offset: 572513
+          line: 8255
           column: 230
     - pointer: "/validation_rules/16"
       rule_id: "val_waste_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 573447
-          line: 8289
+          offset: 572514
+          line: 8256
           column: 1
         end:
-          offset: 573658
-          line: 8289
+          offset: 572725
+          line: 8256
           column: 212
     - pointer: "/validation_rules/17"
       rule_id: "val_pollutant_split"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 573659
-          line: 8290
+          offset: 572726
+          line: 8257
           column: 1
         end:
-          offset: 573864
-          line: 8290
+          offset: 572931
+          line: 8257
           column: 206
     - pointer: "/validation_rules/18"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 573865
-          line: 8291
+          offset: 572932
+          line: 8258
           column: 1
         end:
-          offset: 574076
-          line: 8291
+          offset: 573143
+          line: 8258
           column: 212
     - pointer: "/validation_rules/19"
       rule_id: "val_nonnegative"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 574077
-          line: 8292
+          offset: 573144
+          line: 8259
           column: 1
         end:
-          offset: 574204
-          line: 8292
+          offset: 573271
+          line: 8259
           column: 128
     - pointer: "/validation_rules/20"
       rule_id: "val_foreground_modes"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 574205
-          line: 8293
+          offset: 573272
+          line: 8260
           column: 1
         end:
-          offset: 574424
-          line: 8293
+          offset: 573491
+          line: 8260
           column: 220
     - pointer: "/validation_rules/21"
       rule_id: "val_protocol_links"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 574425
-          line: 8294
+          offset: 573492
+          line: 8261
           column: 1
         end:
-          offset: 574591
-          line: 8294
+          offset: 573658
+          line: 8261
           column: 167
     - pointer: "/validation_rules/22"
       rule_id: "val_source_whitelist"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 574592
-          line: 8295
+          offset: 573659
+          line: 8262
           column: 1
         end:
-          offset: 574867
-          line: 8295
+          offset: 573934
+          line: 8262
           column: 276
     - pointer: "/validation_rules/23"
       rule_id: "val_bilingual"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 574868
-          line: 8296
+          offset: 573935
+          line: 8263
           column: 1
         end:
-          offset: 575103
-          line: 8296
+          offset: 574170
+          line: 8263
           column: 236
     - pointer: "/validation_rules/24"
       rule_id: "val_temperature_records"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 575104
-          line: 8297
+          offset: 574171
+          line: 8264
           column: 1
         end:
-          offset: 575359
-          line: 8297
+          offset: 574426
+          line: 8264
           column: 256
     - pointer: "/validation_rules/25"
       rule_id: "val_unlisted_variant"
       identity_kind: "explicit"
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 575360
-          line: 8298
+          offset: 574427
+          line: 8265
           column: 1
         end:
-          offset: 575668
-          line: 8298
+          offset: 574735
+          line: 8265
           column: 309
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 8046
-          line: 66
+          offset: 8225
+          line: 68
           column: 1
         end:
-          offset: 8067
-          line: 66
+          offset: 8246
+          line: 68
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8046"
+      unit_id: "normative_8225"
       source_span:
         start:
-          offset: 8095
-          line: 70
+          offset: 8274
+          line: 72
           column: 1
         end:
-          offset: 9522
-          line: 77
+          offset: 9701
+          line: 79
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_549724"
+      unit_id: "normative_548791"
       source_span:
         start:
-          offset: 549724
-          line: 8192
+          offset: 548791
+          line: 8159
           column: 1
         end:
-          offset: 549764
-          line: 8192
+          offset: 548831
+          line: 8159
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_569791"
+      unit_id: "normative_568858"
       source_span:
         start:
-          offset: 569791
-          line: 8269
+          offset: 568858
+          line: 8236
           column: 1
         end:
-          offset: 569813
-          line: 8269
+          offset: 568880
+          line: 8236
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -10689,5 +10635,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e066c151b14614793a96cdaaa95759c6b0a7ada36b26f2213a8dc25f83751d46"
-  generated_content_sha256: "sha256:37806014765f6f1a60582aaf7fb00d366318a04e09226b353f32d7e135f492e4"
+    sha256: "sha256:762bf05068295367a0dc3008459a8dd3f63390b7a58f9f69a6e0d984f200abc9"
+  generated_content_sha256: "sha256:d3a214b5d6ec44fb0b2dd9c1c2f97a12982c3afa62f0a893d6d99eb216a32ce5"
