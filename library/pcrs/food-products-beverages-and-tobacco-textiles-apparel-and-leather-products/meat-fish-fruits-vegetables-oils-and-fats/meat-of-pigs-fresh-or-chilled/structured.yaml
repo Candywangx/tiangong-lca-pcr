@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net product mass, excluding transport and secondary packaging"
   how_well: "Food-grade, passed applicable inspection, not frozen or further preserved, and meeting the declared fresh/chilled temperature specification"
   how_long_or_cycle: "One production lot at dispatch; no service duration is assigned"
-  reference_flow_link: "1,000 kg of the declared fresh or chilled pig-meat product"
+  reference_flow_link: "declared_gate_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -57,7 +57,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use a geographically and temporally representative live-pig or fresh/chilled pig-meat supplier dataset with declared gate, production system, mass basis and allocation method"
   disclosure: "Declare the starting product, gate, included processes, product form, temperature state, cold-storage duration, packaging, treatment of purchased same-category inputs, and any excluded on-site operation"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Pig carcass, chilled"
     uuid: "452e40cd-9178-4f2e-b248-18c81dd83f43"
@@ -129,6 +129,12 @@ process_map:
     inclusion_condition: "Include when the declared product is a side, named cut, boneless meat or packaged product rather than an unpackaged carcass"
     role: "Foreground product-form conversion"
     quantitative_reference: "1,000 kg declared fresh or chilled meat output"
+  - id: gate_accounting
+    name: "Net output at the declared gate"
+    inclusion: "required"
+    inclusion_condition: "Only the declared route and gate"
+    role: "Accounting only"
+    quantitative_reference: "1000 kg"
 process_inventory:
   - id: slaughter_dress_chill
     label: "Pig slaughter, dressing and chilling"
@@ -139,14 +145,14 @@ process_inventory:
           name: "Live pigs"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Live pigs cross the foreground boundary at slaughterhouse receipt. Use weighbridge, scale and animal-count records and link a representative upstream pig-production dataset."
+          description: "Live pigs cross the foreground boundary at slaughterhouse receipt. Use weighbridge, scale and animal-count records and link a representative upstream pig-production dataset. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "measured live mass accepted for the production lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_pig_receipt
@@ -166,14 +172,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record metered water used for animal washing, scalding, carcass washing, cleaning and sanitation attributable to slaughter, dressing and chilling."
+          description: "Record metered water used for animal washing, scalding, carcass washing, cleaning and sanitation attributable to slaughter, dressing and chilling. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "metered attributable process-water use"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_water
@@ -194,14 +200,14 @@ process_inventory:
           name: "Purchased electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by slaughter equipment, pumps, ventilation, refrigeration, cold storage, cleaning and attributable wastewater handling."
+          description: "Record electricity used by slaughter equipment, pumps, ventilation, refrigeration, cold storage, cleaning and attributable wastewater handling. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "metered or invoice-reconciled electricity allocated to the included process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_energy
@@ -222,14 +228,14 @@ process_inventory:
           name: "Site-specific fuel or purchased thermal energy"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record each fuel and purchased heat carrier separately for hot water, scalding, sanitation and other included uses."
+          description: "Record each fuel and purchased heat carrier separately for hot water, scalding, sanitation and other included uses. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "measured fuel quantity converted with a documented factor, or metered purchased heat"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_energy
@@ -249,14 +255,14 @@ process_inventory:
           name: "Site-specific cleaning or sanitation product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record detergents, disinfectants and other process chemicals that cross the process boundary, preserving product identity and concentration."
+          description: "Record detergents, disinfectants and other process chemicals that cross the process boundary, preserving product identity and concentration. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "stock issue, purchase and dosing records reconciled to the production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_materials
@@ -283,7 +289,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -307,14 +313,14 @@ process_inventory:
           name: "Site-specific separated pig slaughter co-product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each saleable or internally used co-product separately, including edible offal, blood, fat, bones and skin where applicable; do not aggregate products with wastes."
+          description: "Record each saleable or internally used co-product separately, including edible offal, blood, fat, bones and skin where applicable; do not aggregate products with wastes. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "measured mass by co-product and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_coproducts
@@ -336,14 +342,14 @@ process_inventory:
           name: "Site-specific slaughter residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record non-product animal material and other solid residues by treatment route. A material sold or used as a co-product must instead be recorded in the product-flow group."
+          description: "Record non-product animal material and other solid residues by treatment route. A material sold or used as a co-product must instead be recorded in the product-flow group. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "measured mass by residue class and treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_coproducts
@@ -363,14 +369,14 @@ process_inventory:
           name: "Slaughterhouse wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater leaving the included operations before or after on-site treatment as declared, without duplicating the same water stream at two boundary points."
+          description: "Record wastewater leaving the included operations before or after on-site treatment as declared, without duplicating the same water stream at two boundary points. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "metered discharge attributable to the included process, with treatment boundary declared"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_wastewater
@@ -392,14 +398,14 @@ process_inventory:
           name: "Refrigerant-specific emission to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record refrigerant make-up attributable to leakage from chilling and cold-storage systems by refrigerant identity. Use direct service records or a documented stock-balance calculation."
+          description: "Record refrigerant make-up attributable to leakage from chilling and cold-storage systems by refrigerant identity. Use direct service records or a documented stock-balance calculation. Source basis — per 1,000 kg chilled dressed carcass output."
           amount:
             expression: "measured make-up or calculated annual refrigerant stock loss attributable to the included production"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg chilled dressed carcass output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -423,14 +429,14 @@ process_inventory:
           name: "Chilled pig carcass, side or cut input"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the chilled pig carcass, side or primal input when further cutting or packaging is included. Link its upstream slaughter dataset and do not recreate slaughter burdens."
+          description: "Record the chilled pig carcass, side or primal input when further cutting or packaging is included. Link its upstream slaughter dataset and do not recreate slaughter burdens. Source basis — per 1,000 kg declared fresh or chilled meat output."
           amount:
             expression: "measured input mass by product form"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg declared fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_input_output
@@ -450,14 +456,14 @@ process_inventory:
           name: "Purchased electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity attributable to cutting, deboning, ventilation, refrigeration and cold storage after the slaughter-stage output."
+          description: "Record electricity attributable to cutting, deboning, ventilation, refrigeration and cold storage after the slaughter-stage output. Source basis — per 1,000 kg declared fresh or chilled meat output."
           amount:
             expression: "metered or defensibly allocated electricity for the included cutting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg declared fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_energy_water
@@ -477,14 +483,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record metered water used by included cutting, equipment washing and sanitation activities."
+          description: "Record metered water used by included cutting, equipment washing and sanitation activities. Source basis — per 1,000 kg declared fresh or chilled meat output."
           amount:
             expression: "metered attributable water use"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg declared fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_energy_water
@@ -504,14 +510,14 @@ process_inventory:
           name: "Packaging material by material and format"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record trays, films, bags, pads, labels and other primary packaging when the declared product is packaged at the plant gate."
+          description: "Record trays, films, bags, pads, labels and other primary packaging when the declared product is packaged at the plant gate. Source basis — per 1,000 kg packaged fresh or chilled meat output."
           amount:
             expression: "bill-of-materials quantity reconciled to packaged product output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg packaged fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_primary_packaging
@@ -543,7 +549,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -566,14 +572,14 @@ process_inventory:
           name: "Site-specific cutting co-product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record bones, fat, trimmings and other saleable outputs separately by product identity and destination."
+          description: "Record bones, fat, trimmings and other saleable outputs separately by product identity and destination. Source basis — per 1,000 kg declared fresh or chilled meat output."
           amount:
             expression: "measured mass by co-product and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg declared fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_input_output
@@ -595,14 +601,14 @@ process_inventory:
           name: "Site-specific cutting or packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record non-product trimmings and discarded packaging by material and treatment route; do not classify saleable co-products as waste."
+          description: "Record non-product trimmings and discarded packaging by material and treatment route; do not classify saleable co-products as waste. Source basis — per 1,000 kg declared fresh or chilled meat output."
           amount:
             expression: "measured waste mass by material and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg declared fresh or chilled meat output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_input_output
@@ -617,6 +623,54 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
+      elementary:
+        []
+  - id: gate_accounting
+    label: "Net output at the declared gate"
+    inputs:
+      product:
+        - row_id: declared_gate_transfer
+          role: "Transfer from the last included stage"
+          name: "Product released by the selected route as defined in Section 3"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
+          amount:
+            expression: "1000 kg"
+            value_mode: "fixed_value"
+            specificity: "not_applicable"
+            basis:
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "identity_reference"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: declared_gate_output
+          role: "Declared reference output"
+          name: "Product released by the selected route as defined in Section 3"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
+          amount:
+            expression: "1000 kg"
+            value_mode: "fixed_value"
+            specificity: "not_applicable"
+            basis:
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "identity_reference"
+              source_ids: []
+            ranges: []
+      waste:
+        []
       elementary:
         []
 allocation_rules:
@@ -655,132 +709,132 @@ dataset_production:
       flow_role: "live pigs"
       record_type: "weighbridge and livestock receipt records"
       raw_fields: "supplier; origin; lot id; animal count; gross, tare and net live mass; receipt time"
-      collection_method: "calibrated scale or weighbridge reconciled to receipt records"
+      collection_method: "calibrated scale or weighbridge reconciled to receipt records. sum accepted live mass by lot, excluding rejected animals not processed"
       unit: "kg; head"
       frequency: "each lot"
       temporal_coverage: "representative 12-month period or declared campaign"
       site_scope: "all pigs feeding the included line"
-      aggregation_rule: "sum accepted live mass by lot, excluding rejected animals not processed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records; receipt reconciliation; rejection log"
     - protocol_id: cp_slaughter_water
       process_id: "slaughter_dress_chill"
       flow_role: "process water"
       record_type: "water-meter and utility records"
       raw_fields: "meter id; opening and closing readings; submeter boundary; operating days; shared-use allocation"
-      collection_method: "direct meter preferred; documented allocation from facility meter if no submeter"
+      collection_method: "direct meter preferred; documented allocation from facility meter if no submeter. subtract unrelated uses and normalize attributable volume to product output"
       unit: "m3"
       frequency: "daily or shift readings, aggregated monthly"
       temporal_coverage: "representative 12-month period"
       site_scope: "included slaughter, cleaning and chilling operations"
-      aggregation_rule: "subtract unrelated uses and normalize attributable volume to product output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; utility invoice reconciliation; allocation worksheet"
     - protocol_id: cp_slaughter_energy
       process_id: "slaughter_dress_chill"
       flow_role: "electricity, fuels and heat"
       record_type: "meters, invoices and fuel stock records"
       raw_fields: "carrier; meter or invoice quantity; conversion factor; opening and closing fuel stock; included equipment"
-      collection_method: "direct metering or invoice/stock-balance reconciliation by carrier"
+      collection_method: "direct metering or invoice/stock-balance reconciliation by carrier. calculate net purchased energy by carrier, retain recovered energy separately, then normalize"
       unit: "kWh; MJ; carrier unit"
       frequency: "monthly, with production-period matching"
       temporal_coverage: "representative 12-month period"
       site_scope: "included slaughter, chilling, cold storage and attributable treatment"
-      aggregation_rule: "calculate net purchased energy by carrier, retain recovered energy separately, then normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter checks; invoices; conversion-factor source; reconciliation"
     - protocol_id: cp_slaughter_materials
       process_id: "slaughter_dress_chill"
       flow_role: "cleaning and sanitation materials"
       record_type: "purchase, stock and dosing records"
       raw_fields: "product id; concentration; opening and closing stock; purchased and issued mass; dosing log"
-      collection_method: "stock balance reconciled to dosing records"
+      collection_method: "stock balance reconciled to dosing records. net issue = opening + purchases - closing - unrelated uses"
       unit: "kg"
       frequency: "monthly"
       temporal_coverage: "representative 12-month period"
       site_scope: "included slaughter and sanitation areas"
-      aggregation_rule: "net issue = opening + purchases - closing - unrelated uses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stock count; invoices; dosing calibration"
     - protocol_id: cp_slaughter_product_output
       process_id: "slaughter_dress_chill"
       flow_role: "chilled carcass output"
       record_type: "scale, inspection and dispatch records"
       raw_fields: "lot id; hot or cold mass flag; cold carcass definition; output mass; temperature; inspection status; dispatch time"
-      collection_method: "calibrated carcass or dispatch scale with temperature record"
+      collection_method: "calibrated carcass or dispatch scale with temperature record. sum conforming output only and normalize all flows to 1,000 kg"
       unit: "kg; degrees Celsius"
       frequency: "each lot"
       temporal_coverage: "same period as inputs"
       site_scope: "included slaughter line and pre-dispatch cold store"
-      aggregation_rule: "sum conforming output only and normalize all flows to 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; inspection release; temperature log; mass reconciliation"
     - protocol_id: cp_slaughter_coproducts
       process_id: "slaughter_dress_chill"
       flow_role: "co-products and solid residues"
       record_type: "scales, containers, sales and waste transfer records"
       raw_fields: "material id; product/waste status; mass; destination; price and currency if sold; treatment route"
-      collection_method: "direct weighing preferred; container count times verified unit mass only when weighing is unavailable"
+      collection_method: "direct weighing preferred; container count times verified unit mass only when weighing is unavailable. aggregate separately by material and destination; never net products against wastes"
       unit: "kg; currency/kg"
       frequency: "each lot or dispatch"
       temporal_coverage: "same period as reference output"
       site_scope: "all co-products and solid residues from the included slaughter line"
-      aggregation_rule: "aggregate separately by material and destination; never net products against wastes"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; sales invoice; waste transfer note; destination evidence"
     - protocol_id: cp_slaughter_wastewater
       process_id: "slaughter_dress_chill"
       flow_role: "wastewater"
       record_type: "effluent meter and treatment records"
       raw_fields: "flow; boundary point; treatment status; pH; temperature; monitored pollutant parameters"
-      collection_method: "continuous or periodic metering at the declared boundary"
+      collection_method: "continuous or periodic metering at the declared boundary. avoid double counting pre-treatment and post-treatment volume; normalize declared discharge"
       unit: "m3; parameter-specific units"
       frequency: "continuous where available, aggregated monthly"
       temporal_coverage: "representative 12-month period"
       site_scope: "included slaughter line and declared wastewater-treatment boundary"
-      aggregation_rule: "avoid double counting pre-treatment and post-treatment volume; normalize declared discharge"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter checks; sampling plan; laboratory reports; treatment logs"
     - protocol_id: cp_refrigerant_records
       process_id: "slaughter_dress_chill"
       flow_role: "refrigerant loss"
       record_type: "refrigerant inventory and maintenance records"
       raw_fields: "refrigerant id; system id; opening stock; purchases; recoveries; closing stock; recharge; disposal"
-      collection_method: "annual stock balance supported by service records"
+      collection_method: "annual stock balance supported by service records. loss = opening + purchases - closing - recovered - disposed, allocated to included cooling load"
       unit: "kg"
       frequency: "each service event and annual reconciliation"
       temporal_coverage: "representative 12-month period"
       site_scope: "refrigeration systems serving the included chilling and cold storage"
-      aggregation_rule: "loss = opening + purchases - closing - recovered - disposed, allocated to included cooling load"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "service certificates; cylinder records; stock reconciliation"
     - protocol_id: cp_cutting_input_output
       process_id: "cut_pack"
       flow_role: "meat input, product, co-products and wastes"
       record_type: "line scales, yield sheets, packaging and dispatch records"
       raw_fields: "input product id and mass; output cut id and mass; bone status; temperature; co-product mass; waste mass; destination"
-      collection_method: "calibrated line and dispatch scales reconciled by production batch"
+      collection_method: "calibrated line and dispatch scales reconciled by production batch. mass-balance each batch, then aggregate like product specifications and normalize to 1,000 kg output"
       unit: "kg; degrees Celsius"
       frequency: "each batch"
       temporal_coverage: "representative 12-month period or declared campaign"
       site_scope: "all included cutting, deboning and packaging lines"
-      aggregation_rule: "mass-balance each batch, then aggregate like product specifications and normalize to 1,000 kg output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; batch yield report; release record; mass-balance review"
     - protocol_id: cp_cutting_energy_water
       process_id: "cut_pack"
       flow_role: "cutting electricity and water"
       record_type: "submeter, invoice and operating-hour records"
       raw_fields: "meter readings; line hours; production mass; shared-service driver"
-      collection_method: "direct submeter preferred; documented engineering allocation if shared"
+      collection_method: "direct submeter preferred; documented engineering allocation if shared. subtract unrelated uses and normalize attributable quantities to output"
       unit: "kWh; m3"
       frequency: "daily or monthly"
       temporal_coverage: "same period as cutting output"
       site_scope: "included cutting, refrigeration, cleaning and packaging operations"
-      aggregation_rule: "subtract unrelated uses and normalize attributable quantities to output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter checks; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_primary_packaging
       process_id: "cut_pack"
       flow_role: "primary packaging"
       record_type: "bill of materials and stock records"
       raw_fields: "packaging material; unit mass; units issued; rejects; returned stock"
-      collection_method: "bill-of-materials quantity reconciled to stock issue and packaged units"
+      collection_method: "bill-of-materials quantity reconciled to stock issue and packaged units. packaging mass = verified unit mass times net units used, by material"
       unit: "kg; item"
       frequency: "each packaging run"
       temporal_coverage: "same period as packaged output"
       site_scope: "all packaged product specifications in the declared output"
-      aggregation_rule: "packaging mass = verified unit mass times net units used, by material"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification; unit-mass check; stock reconciliation"
   calculation_rules:
     - id: calc_normalize_1000kg
@@ -947,19 +1001,19 @@ data_sources:
     used_for: "1,000 kg normalization, product-output identity and mass-balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:37dda2a338f0b0e6ae7b8bd1574ee875b5d5a81dc00a7f60edd3fca2ef4011b4"
+  source_sha256: "sha256:84c65d01b027b3793b07cfbe0bd12583f70dc915fcdf83f5905805f6dc126329"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5581"
+    - unit_id: "normative_5620"
       family: "system_boundary"
       span:
         start:
-          offset: 5581
-          line: 61
+          offset: 5620
+          line: 63
           column: 1
         end:
-          offset: 8927
-          line: 84
+          offset: 8966
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary starts when live pigs cross the slaughterhouse gate and ends when the declared fresh or chilled carcass, side or meat cut is ready for dispatch at the declared slaughterhouse or cutting-plant gate. It includes on-site utilities, cleaning and sanitation, chilling, cold storage before dispatch, wastewater handling and treatment attributable to the included operations, and management of slaughter co-products and wastes. Upstream pig rearing, feed production and inbound transport are represented by linked upstream datasets. Downstream distribution, retail, cooking, consumption and end-of-life of packaging are excluded unless the study goal explicitly extends the boundary and reports them separately.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live pigs received at the slaughterhouse gate, with supplier, origin, live mass, animal count, transport handover and receipt time declared |\n| starting_condition_role | Upstream product input that anchors the foreground slaughter and primary-processing dataset |\n| product_classification_scope | Raw edible meat of domesticated pigs in fresh or chilled carcass, side or cut form; CPC 3.0 code 21113 is an exact classification reference |\n| recursive_input_rule | If fresh or chilled pig carcasses, sides or cuts are purchased for further cutting or packing, record them as linked upstream product inputs and do not recreate their slaughter burden inside the cutting process |\n| upstream_dataset_requirement | Use a geographically and temporally representative live-pig or fresh/chilled pig-meat supplier dataset with declared gate, production system, mass basis and allocation method |\n| disclosure | Declare the starting product, gate, included processes, product form, temperature state, cold-storage duration, packaging, treatment of purchased same-category inputs, and any excluded on-site operation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_required_operations` | slaughter_dress_chill | Include receiving/lairage activities attributable to the lot, slaughter, bleeding, scalding and dehairing, evisceration, inspection, dressing/splitting, washing, chilling, pre-dispatch cold storage, cleaning, utilities and attributable wastewater management. | `codex-cxc-58-2005`; `eu-853-2004`; `eu-bat-sa-2023` |\n| `sb_conditional_cutting` | cut_pack | Include cutting, deboning, trimming, product handling, primary packaging and their utilities and wastes when the declared reference product is a cut or packaged product. | `unece-porcine-meat-2018`; `eu-853-2004` |\n| `sb_upstream_live_pig` | live_pig_supply | Keep pig rearing, feed production and inbound transport outside the foreground slaughter process and link representative upstream datasets rather than omitting their burdens. | `fao-leap-pig-2018` |\n| `sb_same_category_recursion` | purchased_fresh_chilled_pork | Stop recursion at a purchased same-category product and link its upstream dataset; disclose the purchased product form and gate. | `fao-leap-pig-2018` |\n| `sb_downstream_exclusions` | post_gate_activities | Exclude downstream transport, retail, cooking and consumption from this plant-gate PCR unless the study explicitly adds and reports them as separate processes. | `fao-leap-pig-2018` |\n\n"
       headings:
@@ -978,12 +1032,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5581
-              line: 61
+              offset: 5620
+              line: 63
               column: 1
             end:
-              offset: 5602
-              line: 61
+              offset: 5641
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -998,16 +1052,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28882"
+    - unit_id: "normative_31099"
       family: "allocation"
       span:
         start:
-          offset: 28882
-          line: 527
+          offset: 31099
+          line: 598
           column: 1
         end:
-          offset: 30616
-          line: 537
+          offset: 32833
+          line: 608
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | all_multifunctional_operations | First avoid allocation by separately metering and subdividing independently operated activities; use system expansion only when a direct, demonstrable substitution can be represented consistently with the study goal. | `eu-pef-2021-2279` |\n| `alloc_physical` | inseparable_slaughter_and_cutting_burdens | When subdivision or justified system expansion is not possible, allocate shared burdens using a documented relevant physical relationship that reflects how the process burdens relate to the co-products; do not assume that mass is automatically the relevant relationship. | `eu-pef-2021-2279` |\n| `alloc_other_relationship` | residual_multifunctionality | If no relevant physical relationship can be demonstrated, use another documented relationship, such as economic value, and retain product quantities, prices, price period, currency and calculation factors for review. | `eu-pef-2021-2279`; `fao-leap-pig-2018` |\n| `alloc_waste_boundary` | wastes_and_coproducts | Assign no co-product credit to a material classified as waste unless a documented downstream use and the chosen allocation or substitution method justify it; record treatment burdens through the declared waste boundary. | `eu-pef-2021-2279`; `eu-bat-sa-2023` |\n| `alloc_disclosure` | dataset_reporting | Report the hierarchy step used, factors for every product and co-product, excluded outputs, price or physical data periods, treatment of edible and inedible outputs, and a sensitivity result when the choice materially affects the reference product. | `eu-pef-2021-2279`; `fao-leap-pig-2018` |\n\n"
       headings:
@@ -1026,12 +1080,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28882
-              line: 527
+              offset: 31099
+              line: 598
               column: 1
             end:
-              offset: 28922
-              line: 527
+              offset: 31139
+              line: 598
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1046,16 +1100,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41134"
+    - unit_id: "normative_43924"
       family: "validation"
       span:
         start:
-          offset: 41134
-          line: 577
+          offset: 43924
+          line: 650
           column: 1
         end:
-          offset: 43175
-          line: 590
+          offset: 45965
+          line: 663
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Fail if the product UUID, mass property, unit group, reference unit or required product qualifiers are missing or inconsistent with fresh or chilled pig meat. | `unstats-cpc-3-0-2025`; `unece-porcine-meat-2018` |\n| `val_boundary` | process coverage | Fail if slaughter/dressing/chilling is omitted for a live-pig starting condition, or if cutting/packaging burdens are omitted when the declared product form requires them. | `codex-cxc-58-2005`; `eu-853-2004` |\n| `val_upstream` | upstream supply | Fail if live-pig or purchased same-category input burdens are neither linked to a representative upstream dataset nor explicitly reported as an unresolved coverage gap. | `fao-leap-pig-2018` |\n| `val_temperature` | market state | Fail if a chilled product lacks its temperature specification and measurement evidence; flag values outside the applicable specification for review. | `eu-853-2004` |\n| `val_mass_balance` | slaughter and cutting inventory | Fail if reference output, co-products and wastes are not separately quantified; flag an unexplained material imbalance for correction. | `mass-balance-identity`; `fao-leap-pig-2018` |\n| `val_energy_water` | utility QA | Compare annualized net energy and wastewater discharge with the source-backed pig-slaughter BAT-AEPL ranges only on a comparable exclusive-slaughtering basis; an outlier is a review finding, not automatic replacement by a default. | `eu-bat-sa-2023` |\n| `val_allocation` | co-product handling | Fail if shared burdens are allocated without the hierarchy step, factor basis and factors being disclosed, or if factors for a burden pool do not sum to 1. | `eu-pef-2021-2279` |\n| `val_reasoned_estimates` | provisional ranges | Treat every `reasoned_estimate` range as a temporary, replaceable QA screen; fail publication readiness if it is used as a mandatory allowed range or as a substitute for collected foreground data. |  |\n\n"
       headings:
@@ -1074,12 +1128,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41134
-              line: 577
+              offset: 43924
+              line: 650
               column: 1
             end:
-              offset: 41156
-              line: 577
+              offset: 43946
+              line: 650
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1098,298 +1152,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 5604
-          line: 63
+          offset: 5643
+          line: 65
           column: 1
         end:
-          offset: 6332
-          line: 63
+          offset: 6371
+          line: 65
           column: 729
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 7603
-          line: 78
+          offset: 7642
+          line: 80
           column: 1
         end:
-          offset: 7971
-          line: 78
+          offset: 8010
+          line: 80
           column: 369
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_conditional_cutting"
       identity_kind: "explicit"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 7972
-          line: 79
+          offset: 8011
+          line: 81
           column: 1
         end:
-          offset: 8226
-          line: 79
+          offset: 8265
+          line: 81
           column: 255
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_upstream_live_pig"
       identity_kind: "explicit"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 8227
-          line: 80
+          offset: 8266
+          line: 82
           column: 1
         end:
-          offset: 8470
-          line: 80
+          offset: 8509
+          line: 82
           column: 244
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_same_category_recursion"
       identity_kind: "explicit"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 8471
-          line: 81
+          offset: 8510
+          line: 83
           column: 1
         end:
-          offset: 8687
-          line: 81
+          offset: 8726
+          line: 83
           column: 217
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 8688
-          line: 82
+          offset: 8727
+          line: 84
           column: 1
         end:
-          offset: 8925
-          line: 82
+          offset: 8964
+          line: 84
           column: 238
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 28995
-          line: 531
+          offset: 31212
+          line: 602
           column: 1
         end:
-          offset: 29285
-          line: 531
+          offset: 31502
+          line: 602
           column: 291
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 29286
-          line: 532
+          offset: 31503
+          line: 603
           column: 1
         end:
-          offset: 29644
-          line: 532
+          offset: 31861
+          line: 603
           column: 359
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 29645
-          line: 533
+          offset: 31862
+          line: 604
           column: 1
         end:
-          offset: 29966
-          line: 533
+          offset: 32183
+          line: 604
           column: 322
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 29967
-          line: 534
+          offset: 32184
+          line: 605
           column: 1
         end:
-          offset: 30278
-          line: 534
+          offset: 32495
+          line: 605
           column: 312
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 30279
-          line: 535
+          offset: 32496
+          line: 606
           column: 1
         end:
-          offset: 30614
-          line: 535
+          offset: 32831
+          line: 606
           column: 336
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 41229
-          line: 581
+          offset: 44019
+          line: 654
           column: 1
         end:
-          offset: 41487
-          line: 581
+          offset: 44277
+          line: 654
           column: 259
     - pointer: "/validation_rules/1"
       rule_id: "val_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 41488
-          line: 582
+          offset: 44278
+          line: 655
           column: 1
         end:
-          offset: 41736
-          line: 582
+          offset: 44526
+          line: 655
           column: 249
     - pointer: "/validation_rules/2"
       rule_id: "val_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 41737
-          line: 583
+          offset: 44527
+          line: 656
           column: 1
         end:
-          offset: 41966
-          line: 583
+          offset: 44756
+          line: 656
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "val_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 41967
-          line: 584
+          offset: 44757
+          line: 657
           column: 1
         end:
-          offset: 42170
-          line: 584
+          offset: 44960
+          line: 657
           column: 204
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 42171
-          line: 585
+          offset: 44961
+          line: 658
           column: 1
         end:
-          offset: 42411
-          line: 585
+          offset: 45201
+          line: 658
           column: 241
     - pointer: "/validation_rules/5"
       rule_id: "val_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 42412
-          line: 586
+          offset: 45202
+          line: 659
           column: 1
         end:
-          offset: 42699
-          line: 586
+          offset: 45489
+          line: 659
           column: 288
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 42700
-          line: 587
+          offset: 45490
+          line: 660
           column: 1
         end:
-          offset: 42921
-          line: 587
+          offset: 45711
+          line: 660
           column: 222
     - pointer: "/validation_rules/7"
       rule_id: "val_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 42922
-          line: 588
+          offset: 45712
+          line: 661
           column: 1
         end:
-          offset: 43173
-          line: 588
+          offset: 45963
+          line: 661
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 5581
-          line: 61
+          offset: 5620
+          line: 63
           column: 1
         end:
-          offset: 5602
-          line: 61
+          offset: 5641
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5581"
+      unit_id: "normative_5620"
       source_span:
         start:
-          offset: 6360
-          line: 67
+          offset: 6399
+          line: 69
           column: 1
         end:
-          offset: 7530
-          line: 74
+          offset: 7569
+          line: 76
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28882"
+      unit_id: "normative_31099"
       source_span:
         start:
-          offset: 28882
-          line: 527
+          offset: 31099
+          line: 598
           column: 1
         end:
-          offset: 28922
-          line: 527
+          offset: 31139
+          line: 598
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41134"
+      unit_id: "normative_43924"
       source_span:
         start:
-          offset: 41134
-          line: 577
+          offset: 43924
+          line: 650
           column: 1
         end:
-          offset: 41156
-          line: 577
+          offset: 43946
+          line: 650
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1398,5 +1452,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:37dda2a338f0b0e6ae7b8bd1574ee875b5d5a81dc00a7f60edd3fca2ef4011b4"
-  generated_content_sha256: "sha256:e60196d813f66c06241b035dfa7c1c8d1bee8766a5852ea54941d3a888ea2584"
+    sha256: "sha256:84c65d01b027b3793b07cfbe0bd12583f70dc915fcdf83f5905805f6dc126329"
+  generated_content_sha256: "sha256:d46561b91292a12ec1726ee5c179e3a31f48a963dc82d33d69e779693718f7d9"

@@ -36,11 +36,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净量；除非研究边界明确纳入包装，否则不含包装 |
 | How well | 符合生产商声明的锌含量或合金组成、粒度分布、形貌、松装密度或振实密度，以及水分或残余溶剂规范 |
 | How long or cycle | 一个生产批次或生产周期；不设定使用寿命 |
-| reference_flow_link | 参考数量等于扣除内部循环、非合格物料和工艺介质滞留后得到的合格产品净质量 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；锌含量或合金组成；粒度分布；颗粒形貌；松装密度或振实密度；生产路线；干态或溶剂润湿状态；水分或残余溶剂含量；表面处理和添加剂；包装纳入情况；地域；技术；参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量等于扣除内部循环、非合格物料和工艺介质滞留后得到的合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -88,6 +90,7 @@ sync_with: pcr.en-US.md
 | `atomization_finishing` | 雾化、冷却、回收与分级 | `conditional` | 通过空气、水、惰性气体或离心雾化生产锌末或锌粉时纳入 | 前景颗粒形成与产品回收 | 合格锌末或锌粉净量 kg |
 | `dust_recovery_finishing` | 锌末回收与分级 | `conditional` | 从氧化锌床层回收可销售锌末而非通过雾化生产时纳入 | 前景锌末回收 | 合格回收锌末净量 kg |
 | `flake_milling_finishing` | 片状锌粉研磨、冷却、回收与分级 | `conditional` | 将锌粉或锌末研磨为片状时纳入 | 前景形貌转化与产品精整 | 合格片状锌粉净量 kg |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 必须至少纳入 `atomization_finishing`、`dust_recovery_finishing` 或 `flake_milling_finishing` 中的一项。路线条件落实到各原子交换；未列出的配方添加剂、工艺介质或直接排放在跨越所选前景边界时，应另增独立原子行。
 
@@ -106,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外部锌进料的仪表记录或批次称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_melting_inputs`
@@ -116,13 +119,15 @@ sync_with: pcr.en-US.md
 
 计量分配至本过程的加料、感应或电阻加热、泵及局部抽风用电。
 
+原始记录基准　每 1 kg 转移的熔融锌。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至熔化生产周期的实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转移的熔融锌
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_melting_inputs`
 - 来源：
@@ -131,13 +136,15 @@ sync_with: pcr.en-US.md
 
 仅在熔化炉或保温炉燃烧气态天然气时纳入。
 
+原始记录基准　每 1 kg 转移的熔融锌。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：校正至参考条件的天然气实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转移的熔融锌
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_melting_inputs`
 - 来源：
@@ -154,13 +161,15 @@ sync_with: pcr.en-US.md
 
 该前景内部中间流直接与 `ar_molten_zinc_in` 链接。
 
+原始记录基准　每个熔化生产周期。
+
 - 选定流：熔融锌
 - 流属性/单位：Mass / kg
 - 数量规则：称量或按质量平衡计算从熔化炉转移的熔融锌
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个熔化生产周期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_feed_melting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -171,13 +180,15 @@ sync_with: pcr.en-US.md
 
 记录扣除实测内部返回量后离开前景系统的锌浮渣净量。
 
+原始记录基准　每 1 kg 转移的熔融锌。
+
 - 选定流：锌浮渣
 - 流属性/单位：Mass / kg
 - 数量规则：按去向和处理路线称量的浮渣净量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转移的熔融锌
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_melting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -188,13 +199,15 @@ sync_with: pcr.en-US.md
 
 仅在场内燃烧天然气时纳入直接化石源二氧化碳。
 
+原始记录基准　每 1 kg 转移的熔融锌。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：烟气实测值，或采用有据可查的碳平衡因子由实测燃料计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转移的熔融锌
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_feed_melting_outputs`
 - 来源：
@@ -203,13 +216,15 @@ sync_with: pcr.en-US.md
 
 报告通过末端空气污染控制边界的实测锌。
 
+原始记录基准　每 1 kg 转移的熔融锌。
+
 - 选定流：锌 `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：报告期实测浓度乘以校正后的干烟气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转移的熔融锌
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_feed_melting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -224,13 +239,15 @@ sync_with: pcr.en-US.md
 
 采用与 `fm_molten_zinc_out` 相同的前景内部流及数量；外购熔融锌则在接收时计量。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：熔融锌
 - 流属性/单位：Mass / kg
 - 数量规则：匹配的过程间转移量或外购熔融锌实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -239,13 +256,15 @@ sync_with: pcr.en-US.md
 
 计量压力产生、雾化器驱动、冷却、输送、过滤和分级用电。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至雾化生产周期的实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -254,13 +273,15 @@ sync_with: pcr.en-US.md
 
 仅在空气雾化路线中纳入，并按所声明参考条件记录输送空气。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位：Volume / m3
 - 数量规则：校正至参考条件的压缩空气实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -269,13 +290,15 @@ sync_with: pcr.en-US.md
 
 仅计入水雾化或冷却系统补水中跨越前景边界的水，不计内部循环水。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测补水质量，或用有据可查的密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -284,13 +307,15 @@ sync_with: pcr.en-US.md
 
 外购或场内供应的气态氮跨越雾化器边界时纳入。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：氮气 `92233c86-8e75-441c-94de-03cc91bc7c10`
 - 流属性/单位：Mass / kg
 - 数量规则：实测或供应商记录的氮气质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -312,7 +337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景边界的合格产品净称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomization_outputs`
@@ -326,13 +351,15 @@ sync_with: pcr.en-US.md
 
 报告通过末端袋式过滤器或其他空气污染控制边界的实测锌。
 
+原始记录基准　每 1 kg 合格雾化产品净量。
+
 - 选定流：锌 `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：报告期实测浓度乘以校正后的干烟气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格雾化产品净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_atomization_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -347,13 +374,15 @@ sync_with: pcr.en-US.md
 
 仅计入跨越所选回收过程边界的外供氧化锌。
 
+原始记录基准　每 1 kg 合格回收锌末净量。
+
 - 选定流：氧化锌 `1512d759-45f7-4cf2-a42c-d02a8f71a19f`
 - 流属性/单位：Mass / kg
 - 数量规则：称量干基氧化锌进料并记录组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格回收锌末净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_recovery_inputs`
 - 来源：`eu-cn-explanatory-notes-zinc-2019`
@@ -362,13 +391,15 @@ sync_with: pcr.en-US.md
 
 计量回收设备、输送、过滤和分级用电。
 
+原始记录基准　每 1 kg 合格回收锌末净量。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至回收生产周期的实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格回收锌末净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_recovery_inputs`
 - 来源：
@@ -390,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景边界的合格回收产品净称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_recovery_outputs`
@@ -404,13 +435,15 @@ sync_with: pcr.en-US.md
 
 报告通过末端空气污染控制边界的实测锌。
 
+原始记录基准　每 1 kg 合格回收锌末净量。
+
 - 选定流：锌 `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：报告期实测浓度乘以校正后的干烟气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格回收锌末净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_recovery_outputs`
 - 来源：
@@ -425,13 +458,15 @@ sync_with: pcr.en-US.md
 
 记录进入研磨的外购或转移锌颗粒，并声明牌号和粒度分布。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - 流属性/单位：Mass / kg
 - 数量规则：研磨生产周期投入锌颗粒的称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_inputs`
 - 来源：`us-patent-7021573-zinc-flake`
@@ -440,13 +475,15 @@ sync_with: pcr.en-US.md
 
 计量研磨、冷却、溶剂回收、干燥、输送和分级用电。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至片状粉末生产周期的实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_inputs`
 - 来源：`us-patent-7021573-zinc-flake`
@@ -455,13 +492,15 @@ sync_with: pcr.en-US.md
 
 仅计入湿法研磨中新补充且从外部供应的白油溶剂；内部回收溶剂在质量平衡中另行核算。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：白酒和特殊沸点工业酒精 `5fb93398-c4c6-4b60-bb16-ca956bc35985`
 - 流属性/单位：Mass / kg
 - 数量规则：研磨生产周期新补充溶剂的称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_inputs`
 - 来源：`us-patent-7021573-zinc-flake`
@@ -470,13 +509,15 @@ sync_with: pcr.en-US.md
 
 仅在配方实际加入硬脂酸时计入；其他润滑剂应分别作为原子行记录。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：硬脂酸
 - 流属性/单位：Mass / kg
 - 数量规则：每批新加入硬脂酸的称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_inputs`
 - 来源：`us-patent-7021573-zinc-flake`
@@ -485,13 +526,15 @@ sync_with: pcr.en-US.md
 
 仅计入作为冷却系统补水跨越前景边界的水；不计内部循环水。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测补水质量，或用有据可查的密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_inputs`
 - 来源：`us-patent-7021573-zinc-flake`
@@ -513,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景边界的合格片状粉末净称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flake_milling_outputs`
@@ -527,16 +570,56 @@ sync_with: pcr.en-US.md
 
 报告通过末端空气污染控制边界的实测锌。
 
+原始记录基准　每 1 kg 合格片状锌粉净量。
+
 - 选定流：锌 `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：报告期实测浓度乘以校正后的干烟气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格片状锌粉净量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_flake_milling_outputs`
 - 来源：`us-patent-7021573-zinc-flake`
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：锌粉 `4d92b8d4-6633-4238-b0e2-9096db3e8882`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -549,18 +632,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_melting_inputs` | `feed_melting` | 外部锌、电力和天然气投入 | 地磅单；批次表；电表；燃气表 | 投入身份；毛重和皮重；仪表起止读数；参考条件；批次 id | 将校准仪表和批次称量值核对至同一生产周期 | kg; MJ; m3 | 每批及每月仪表核对 | 完整的已声明代表性生产期 | 服务于所声明熔化路线的全部设备 | 汇总外部投入；共享仪表按有据可查的运行时间或分表分配；按熔融锌转移量归一化 | 校准记录；发票；批次核对；仪表日志 |
-| `cp_feed_melting_outputs` | `feed_melting` | 熔融锌、浮渣、化石源 CO2 和锌空气排放 | 转移秤；残余物单据；燃料分析；烟气记录 | 转移质量；浮渣质量；燃料碳；烟气量；锌浓度；水分；氧含量；运行时间 | 将产出和排放记录匹配至熔化生产周期和末端治理边界 | kg; Nm3 | 每次转移或残余物发运；排放按许可频率 | 与熔化投入相同 | 熔化炉、保温炉及所分配的治理设备 | 计算转移锌净量和期间排放；按去向保留浮渣汇总 | 秤校准；实验室报告；烟气测试 QA；碳平衡工作表 |
-| `cp_atomization_inputs` | `atomization_finishing` | 熔融锌、电力、压缩空气、工艺用水和氮气 | 转移秤；批次表；公用工程仪表 | 锌质量；电量；气体或空气体积及参考条件；补水量；路线 id | 只记录已声明雾化路线实际使用的公用工程 | kg; MJ; m3 | 每个生产周期并每月核对 | 完整的已声明代表性生产期 | 雾化器、冷却、输送和过滤设备 | 按生产周期汇总；扣除内部循环水和内部气体；按合格产出归一化 | 校准；批次路线记录；仪表核对 |
-| `cp_atomization_outputs` | `atomization_finishing` | 合格产品和锌空气排放 | 产品秤；分级记录；过滤记录；烟气测量 | 产品质量；牌号；粒度分布；烟气量；锌浓度 | 核对产品、内部返回、收集粉尘和排放锌 | kg; Nm3 | 每批；排放按许可频率 | 与雾化投入相同 | 雾化器至末端分级和治理出口 | 可销售净产出等于发运合格质量；由校正烟气量和浓度计算排放锌 | 秤校准；粒度报告；烟气测试 QA；质量平衡 |
-| `cp_dust_recovery_inputs` | `dust_recovery_finishing` | 氧化锌和电力投入 | 进料秤；组成证书；电表 | 干基进料质量；锌含量；水分；电量；生产周期 id | 核对每个回收生产周期的干基进料和能源 | kg; MJ | 每个生产周期并每月核对 | 完整的已声明代表性生产期 | 回收床层、输送和分级设备 | 将进料换算至干基；汇总电量；按合格回收锌末归一化 | 秤和仪表校准；供应商证书；实验室分析 |
-| `cp_dust_recovery_outputs` | `dust_recovery_finishing` | 合格回收锌末和锌空气排放 | 产品秤；分级记录；烟气测量 | 产品质量；锌含量；粒度分布；烟气量；锌浓度 | 核对回收锌末和生产周期末端实测排放 | kg; Nm3 | 每批；排放按许可频率 | 与回收投入相同 | 回收单元至末端分级和治理出口 | 汇总合格产品净量并计算期间锌排放 | 秤校准；实验室分析；烟气测试 QA；质量平衡 |
-| `cp_flake_milling_inputs` | `flake_milling_finishing` | 锌进料、电力、溶剂、润滑剂和冷却水 | 批次表；秤；公用工程仪表；溶剂库存 | 锌质量；电量；新鲜溶剂；回收溶剂；润滑剂；补水；路线 id | 分开记录新鲜外部投入和内部回收量 | kg; MJ | 每个研磨生产周期并每月核对 | 完整的已声明代表性生产期 | 研磨、冷却、溶剂回收、干燥和分级设备 | 按生产周期汇总新鲜投入；内部回收溶剂不得再次计为外部投入 | 秤和仪表校准；领料单；溶剂库存闭合 |
-| `cp_flake_milling_outputs` | `flake_milling_finishing` | 合格片状锌粉和锌空气排放 | 产品秤；形貌和粒度测试；烟气测量 | 产品质量；锌含量；形貌；粒度分布；烟气量；锌浓度 | 核对产品、内部返回、滞留溶剂和末端锌排放 | kg; Nm3 | 每批；排放按许可频率 | 与研磨投入相同 | 研磨机至末端分级和治理出口 | 汇总合格产品净量；计算期间锌排放；按参考流归一化 | 秤校准；形貌和粒度报告；烟气测试 QA；生产周期质量平衡 |
+| `cp_feed_melting_inputs` | `feed_melting` | 外部锌、电力和天然气投入 | 地磅单；批次表；电表；燃气表 | 投入身份；毛重和皮重；仪表起止读数；参考条件；批次 id | 将校准仪表和批次称量值核对至同一生产周期。汇总外部投入；共享仪表按有据可查的运行时间或分表分配；按熔融锌转移量归一化 | kg; MJ; m3 | 每批及每月仪表核对 | 完整的已声明代表性生产期 | 服务于所声明熔化路线的全部设备 | 每 1 kg 参考流 | 校准记录；发票；批次核对；仪表日志 |
+| `cp_feed_melting_outputs` | `feed_melting` | 熔融锌、浮渣、化石源 CO2 和锌空气排放 | 转移秤；残余物单据；燃料分析；烟气记录 | 转移质量；浮渣质量；燃料碳；烟气量；锌浓度；水分；氧含量；运行时间 | 将产出和排放记录匹配至熔化生产周期和末端治理边界。计算转移锌净量和期间排放；按去向保留浮渣汇总 | kg; Nm3 | 每次转移或残余物发运；排放按许可频率 | 与熔化投入相同 | 熔化炉、保温炉及所分配的治理设备 | 每 1 kg 参考流 | 秤校准；实验室报告；烟气测试 QA；碳平衡工作表 |
+| `cp_atomization_inputs` | `atomization_finishing` | 熔融锌、电力、压缩空气、工艺用水和氮气 | 转移秤；批次表；公用工程仪表 | 锌质量；电量；气体或空气体积及参考条件；补水量；路线 id | 只记录已声明雾化路线实际使用的公用工程。按生产周期汇总；扣除内部循环水和内部气体；按合格产出归一化 | kg; MJ; m3 | 每个生产周期并每月核对 | 完整的已声明代表性生产期 | 雾化器、冷却、输送和过滤设备 | 每 1 kg 参考流 | 校准；批次路线记录；仪表核对 |
+| `cp_atomization_outputs` | `atomization_finishing` | 合格产品和锌空气排放 | 产品秤；分级记录；过滤记录；烟气测量 | 产品质量；牌号；粒度分布；烟气量；锌浓度 | 核对产品、内部返回、收集粉尘和排放锌。可销售净产出等于发运合格质量；由校正烟气量和浓度计算排放锌 | kg; Nm3 | 每批；排放按许可频率 | 与雾化投入相同 | 雾化器至末端分级和治理出口 | 每 1 kg 参考流 | 秤校准；粒度报告；烟气测试 QA；质量平衡 |
+| `cp_dust_recovery_inputs` | `dust_recovery_finishing` | 氧化锌和电力投入 | 进料秤；组成证书；电表 | 干基进料质量；锌含量；水分；电量；生产周期 id | 核对每个回收生产周期的干基进料和能源。将进料换算至干基；汇总电量；按合格回收锌末归一化 | kg; MJ | 每个生产周期并每月核对 | 完整的已声明代表性生产期 | 回收床层、输送和分级设备 | 每 1 kg 参考流 | 秤和仪表校准；供应商证书；实验室分析 |
+| `cp_dust_recovery_outputs` | `dust_recovery_finishing` | 合格回收锌末和锌空气排放 | 产品秤；分级记录；烟气测量 | 产品质量；锌含量；粒度分布；烟气量；锌浓度 | 核对回收锌末和生产周期末端实测排放。汇总合格产品净量并计算期间锌排放 | kg; Nm3 | 每批；排放按许可频率 | 与回收投入相同 | 回收单元至末端分级和治理出口 | 每 1 kg 参考流 | 秤校准；实验室分析；烟气测试 QA；质量平衡 |
+| `cp_flake_milling_inputs` | `flake_milling_finishing` | 锌进料、电力、溶剂、润滑剂和冷却水 | 批次表；秤；公用工程仪表；溶剂库存 | 锌质量；电量；新鲜溶剂；回收溶剂；润滑剂；补水；路线 id | 分开记录新鲜外部投入和内部回收量。按生产周期汇总新鲜投入；内部回收溶剂不得再次计为外部投入 | kg; MJ | 每个研磨生产周期并每月核对 | 完整的已声明代表性生产期 | 研磨、冷却、溶剂回收、干燥和分级设备 | 每 1 kg 参考流 | 秤和仪表校准；领料单；溶剂库存闭合 |
+| `cp_flake_milling_outputs` | `flake_milling_finishing` | 合格片状锌粉和锌空气排放 | 产品秤；形貌和粒度测试；烟气测量 | 产品质量；锌含量；形貌；粒度分布；烟气量；锌浓度 | 核对产品、内部返回、滞留溶剂和末端锌排放。汇总合格产品净量；计算期间锌排放；按参考流归一化 | kg; Nm3 | 每批；排放按许可频率 | 与研磨投入相同 | 研磨机至末端分级和治理出口 | 每 1 kg 参考流 | 秤校准；形貌和粒度报告；烟气测试 QA；生产周期质量平衡 |
 
 ### 计算规则
 

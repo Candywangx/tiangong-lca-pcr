@@ -35,7 +35,7 @@ This PCR covers factory-gate production of complete rangefinders, theodolites, e
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Rangefinder, theodolite, tacheometer/total station, or level |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -96,7 +96,7 @@ Record aluminium alloy consumed in housings, frames or structural parts made wit
 - Amount rule: measured issued mass minus verified returned reusable stock, normalized to accepted instrument output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_issue`
@@ -111,7 +111,7 @@ Record the mass of optical component blanks or finished optical components trans
 - Amount rule: measured or supplier-declared net mass incorporated in accepted instruments
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_issue`
@@ -126,7 +126,7 @@ Record the mass of each printed wire board crossing the foreground boundary, agg
 - Amount rule: supplier-declared or measured net board mass multiplied by boards installed in accepted instruments
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_issue`
@@ -141,7 +141,7 @@ Include this flow only for a model delivered with a rechargeable lithium-ion bat
 - Amount rule: count batteries installed in or packaged with accepted instruments
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_issue`
@@ -156,7 +156,7 @@ Record purchased electricity used for machining, assembly, environmental control
 - Amount rule: metered kWh attributable to the process multiplied by 3.6 and normalized to accepted instrument output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_metering`
@@ -171,7 +171,7 @@ Record only the corrugated-board box transferred with the reference product; reu
 - Amount rule: measured or supplier-declared net box mass multiplied by boxes transferred with accepted instruments
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted saleable surveying instrument
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_issue`
@@ -189,13 +189,15 @@ Record only the corrugated-board box transferred with the reference product; reu
 
 Record each complete instrument only after model-specific calibration, functional test and acceptance; the unresolved Tiangong product-flow UUID remains empty.
 
+Output measurement — counted accepted packaged instruments. Source basis — process output reconciled to the reference amount of 1 Item(s).
+
 - Selected flow: Rangefinder, theodolite, tacheometer/total station, or level
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: counted accepted packaged instruments
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output reconciled to the reference amount of 1 Item(s)
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_instrument_acceptance`
 - Sources:
@@ -214,13 +216,15 @@ Record each complete instrument only after model-specific calibration, functiona
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_issue` | instrument_fabrication_assembly_test_packaging | aluminium alloy, optical component, printed wire board and battery inputs | BOM, supplier specification, receipt and issue records | model; part id; flow identity; supplied state; quantity; net mass where mass-based; return quantity; accepted output count | reconcile approved BOM with calibrated weighing or supplier net-mass data and issue/return records | kg or Item(s) | per lot or production batch | representative continuous 12-month period or full shorter campaign | declared manufacturing site and model | sum net issues by atomic flow and divide by accepted output count | approved BOM revision; supplier specification; scale calibration; issue and return records |
-| `cp_electricity_metering` | instrument_fabrication_assembly_test_packaging | purchased electricity | electricity meter and production-time records | meter id; opening and closing reading; kWh; process share; allocation driver; accepted output count | dedicated submeter where available, otherwise reconcile facility meter to documented causal allocation | kWh | monthly and each production campaign | representative continuous 12-month period or full shorter campaign | declared foreground process at the manufacturing site | sum attributable kWh, multiply by 3.6 MJ/kWh and divide by accepted output count | meter calibration or utility invoice reconciliation; allocation worksheet |
-| `cp_packaging_issue` | instrument_fabrication_assembly_test_packaging | corrugated-board sales box | packaging BOM and issue records | box specification; quantity issued; net mass per box; returned quantity; accepted output count | reconcile packaging BOM with supplier mass declaration or calibrated weighing and issue records | kg | per packaging lot or batch | representative continuous 12-month period or full shorter campaign | declared packaging operation | net box mass issued divided by accepted output count | packaging specification; scale calibration; issue record |
+| `cp_material_component_issue` | instrument_fabrication_assembly_test_packaging | aluminium alloy, optical component, printed wire board and battery inputs | BOM, supplier specification, receipt and issue records | model; part id; flow identity; supplied state; quantity; net mass where mass-based; return quantity; accepted output count | reconcile approved BOM with calibrated weighing or supplier net-mass data and issue/return records. sum net issues by atomic flow and divide by accepted output count | kg or Item(s) | per lot or production batch | representative continuous 12-month period or full shorter campaign | declared manufacturing site and model | per reference flow | approved BOM revision; supplier specification; scale calibration; issue and return records |
+| `cp_electricity_metering` | instrument_fabrication_assembly_test_packaging | purchased electricity | electricity meter and production-time records | meter id; opening and closing reading; kWh; process share; allocation driver; accepted output count | dedicated submeter where available, otherwise reconcile facility meter to documented causal allocation. sum attributable kWh, multiply by 3.6 MJ/kWh and divide by accepted output count | kWh | monthly and each production campaign | representative continuous 12-month period or full shorter campaign | declared foreground process at the manufacturing site | per reference flow | meter calibration or utility invoice reconciliation; allocation worksheet |
+| `cp_packaging_issue` | instrument_fabrication_assembly_test_packaging | corrugated-board sales box | packaging BOM and issue records | box specification; quantity issued; net mass per box; returned quantity; accepted output count | reconcile packaging BOM with supplier mass declaration or calibrated weighing and issue records. net box mass issued divided by accepted output count | kg | per packaging lot or batch | representative continuous 12-month period or full shorter campaign | declared packaging operation | per reference flow | packaging specification; scale calibration; issue record |
 | `cp_finished_instrument_acceptance` | instrument_fabrication_assembly_test_packaging | accepted packaged surveying instrument | calibration, functional-test and release records | serial number; model; instrument family; test procedure; result; accepted or rejected state; acceptance date; packaging configuration | count unique serial-numbered units passing the declared model acceptance procedure | Item(s) | each unit | representative continuous 12-month period or full shorter campaign | declared assembly and test operation | count accepted units only and reconcile to inventory, sales-release and rework records | signed or electronic test record; calibration status; release record |
 
 ### Calculation Rules

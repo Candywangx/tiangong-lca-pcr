@@ -33,11 +33,11 @@ The boundary ends at the producer gate after refining, alloy adjustment when app
 | How much | 1 kg net saleable unwrought lead at the producer gate |
 | How well | Declared lead content, impurity or alloy composition, grade specification, primary/secondary route, casting form, and conformance status |
 | How long or cycle | One production batch or reporting-period output; no use-stage service life is represented |
-| reference_flow_link | `primary_lead_product` or `secondary_lead_product`, according to the declared route |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The boundary ends at the producer gate after refining, alloy adjustment when app
 | Required qualifiers | primary, secondary, or measured mixed route; lead purity and full declared alloy/impurity composition; product grade/specification; casting form; producer geography; production technology and furnace type; reporting period; recycled-content accounting convention; net-mass and moisture/contamination basis; producer-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `primary_lead_product` or `secondary_lead_product`, according to the declared route
 
 ## 4. Measurement and Unit Rules
 
@@ -86,6 +88,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- | --- |
 | `primary_unwrought_lead` | Primary unwrought lead production | `conditional` | Include when lead-bearing concentrate is the principal feed; declare sinter/blast, direct-smelting, or other verified furnace configuration. | Foreground primary smelting, refining, and casting | kg net saleable unwrought lead |
 | `secondary_unwrought_lead` | Secondary unwrought lead production | `conditional` | Include when waste and scrap of lead is the principal feed; declare scrap preparation and furnace configuration. | Foreground secondary recovery, smelting, refining, and casting | kg net saleable unwrought lead |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 Exactly one route is normally selected. A producer operating both routes may report a measured site-specific mix only when separate route outputs and shared operations are documented and no exchange is double counted.
 
@@ -104,7 +107,7 @@ Record the dry and as-received mass and contained-lead assay of concentrate deli
 - Amount rule: measured concentrate received and consumed, reconciled to dry mass and contained lead
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_materials`
@@ -119,7 +122,7 @@ Record coke used as reducing agent or process fuel; exclude coke internally recy
 - Amount rule: measured delivered coke consumed by foreground furnaces
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_materials`
@@ -134,7 +137,7 @@ Record limestone charged as flux, with grade and carbonate content declared.
 - Amount rule: measured limestone charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_materials`
@@ -149,7 +152,7 @@ Record silica sand charged as flux, with silica content declared.
 - Amount rule: measured silica sand charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_materials`
@@ -164,7 +167,7 @@ Record purchased oxygen when oxygen enrichment or oxygen injection is used; decl
 - Amount rule: metered purchased oxygen at declared reference conditions; zero only when documented absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_utilities`
@@ -179,7 +182,7 @@ Record process water crossing the facility boundary; cooling-water loops are not
 - Amount rule: measured net process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_utilities`
@@ -194,7 +197,7 @@ Record metered alternating-current electricity supplied to the facility, with vo
 - Amount rule: metered purchased electricity converted from kWh when necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_utilities`
@@ -209,7 +212,7 @@ Record natural gas burned in kettles, dryers, or other directly fired foreground
 - Amount rule: metered natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_utilities`
@@ -224,7 +227,7 @@ Record sodium hydroxide used to remove residual impurities; declare solution con
 - Amount rule: measured sodium-hydroxide product mass, with active-content concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_materials`
@@ -251,7 +254,7 @@ This is the quantitative-reference output for a primary-route data package.
 - Amount rule: 1 kg after normalization of measured net saleable output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_primary_outputs`
@@ -266,7 +269,7 @@ Record saleable sulfuric acid when sulfur dioxide from sulfur-bearing primary fe
 - Amount rule: measured saleable sulfuric acid crossing the producer boundary; zero only when no saleable acid is produced
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_outputs`
@@ -283,7 +286,7 @@ Record slag leaving the primary process for recovery, treatment, use, or disposa
 - Amount rule: measured slag mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_outputs`
@@ -298,7 +301,7 @@ Record refining dross leaving the foreground system, with composition, recovery 
 - Amount rule: measured dross mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_outputs`
@@ -313,7 +316,7 @@ Record matte transferred for metal recovery as a distinct output, not as slag.
 - Amount rule: measured matte mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_outputs`
@@ -328,7 +331,7 @@ Record speiss transferred for recovery or treatment as a distinct output, with a
 - Amount rule: measured speiss mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_outputs`
@@ -345,7 +348,7 @@ Record direct fossil carbon dioxide from on-site coke and fuel combustion or red
 - Amount rule: measured direct release or site-specific carbon balance reconciled to foreground fossil-carbon inputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_emissions`
@@ -360,7 +363,7 @@ Record sulfur dioxide released after gas collection, acid production, scrubbing,
 - Amount rule: measured controlled and diffuse foreground release combined without double counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_emissions`
@@ -375,7 +378,7 @@ Record lead released to air from captured stacks and quantified diffuse sources.
 - Amount rule: measured lead release to air, unspecified compartment, including quantified diffuse emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_emissions`
@@ -390,7 +393,7 @@ Record total particulate matter of unspecified particle size released after cont
 - Amount rule: measured total particulate release from stacks and quantified diffuse sources
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable primary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_emissions`
@@ -411,7 +414,7 @@ Record sorted lead scrap delivered to the secondary producer; battery-derived fe
 - Amount rule: measured delivered lead-scrap mass with contained lead, moisture, sulfur, plastics, and contamination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -426,7 +429,7 @@ Record coke charged as fuel or reducing agent in the selected secondary furnace.
 - Amount rule: measured coke consumed by foreground operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -441,7 +444,7 @@ Record limestone charged in the selected secondary smelting route.
 - Amount rule: measured limestone charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -456,7 +459,7 @@ Record ferrous scrap used for sulfur fixation, flux formation, or heat distribut
 - Amount rule: measured ferrous scrap charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -471,7 +474,7 @@ Record purchased oxygen when oxygen enrichment is used, with purity, pressure, a
 - Amount rule: metered purchased oxygen at declared reference conditions; zero only when documented absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_utilities`
@@ -486,7 +489,7 @@ Record process water crossing the secondary-producer boundary, excluding closed-
 - Amount rule: measured net process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_utilities`
@@ -501,7 +504,7 @@ Record metered alternating-current electricity supplied to the facility, with vo
 - Amount rule: metered purchased electricity converted from kWh when necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_utilities`
@@ -516,7 +519,7 @@ Record natural gas burned in scrap pretreatment, smelting, refining, or casting 
 - Amount rule: metered natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_utilities`
@@ -531,7 +534,7 @@ Record sodium carbonate used for paste desulfurization, sulfur fixation, or furn
 - Amount rule: measured sodium-carbonate product mass charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -546,7 +549,7 @@ Record sodium hydroxide used in paste treatment or refining; declare solution co
 - Amount rule: measured sodium-hydroxide product mass, with active-content concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_materials`
@@ -573,7 +576,7 @@ This is the quantitative-reference output for a secondary-route data package.
 - Amount rule: 1 kg after normalization of measured net saleable output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_secondary_outputs`
@@ -590,7 +593,7 @@ Record slag leaving the secondary process with lead content, sulfur-fixation rol
 - Amount rule: measured slag mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_outputs`
@@ -605,7 +608,7 @@ Record dross leaving the secondary refining system with composition, recovery ro
 - Amount rule: measured dross mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_outputs`
@@ -622,7 +625,7 @@ Record direct fossil carbon dioxide from on-site coke and fuel combustion or red
 - Amount rule: measured direct release or site-specific carbon balance reconciled to foreground fossil-carbon inputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_emissions`
@@ -637,7 +640,7 @@ Record sulfur dioxide released after paste desulfurization, sulfur fixation, scr
 - Amount rule: measured controlled and diffuse foreground release combined without double counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_emissions`
@@ -652,7 +655,7 @@ Record lead released to air from captured stacks and quantified diffuse sources.
 - Amount rule: measured lead release to air, unspecified compartment, including quantified diffuse emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_emissions`
@@ -667,11 +670,49 @@ Record total particulate matter of unspecified particle size released after cont
 - Amount rule: measured total particulate release from stacks and quantified diffuse sources
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable secondary unwrought lead
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_secondary_emissions`
 - Sources: `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017`
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -684,18 +725,20 @@ Record total particulate matter of unspecified particle size released after cont
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_primary_materials` | `primary_unwrought_lead` | Concentrate, coke, fluxes, and refining reagent | Weighbridge, batch charge, assay, and purchase records | gross_mass; tare_mass; moisture; Pb_assay; material_grade; active_content; batch_id | Reconcile delivered, returned, stored, and charged quantities by material | kg | Each delivery and furnace batch | Complete reporting period | All primary-route units within the producer boundary | Sum net consumed mass by material; retain dry-mass and contained-lead calculations separately | Calibrated scales; laboratory certificates; stock reconciliation; batch logs |
-| `cp_primary_utilities` | `primary_unwrought_lead` | Oxygen, water, electricity, and natural gas | Utility meters and invoices | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | Reconcile submeter totals to facility invoices and shared-service allocation | m3; kg; kWh; MJ | Continuous or billing interval | Complete reporting period | All foreground primary operations and documented shared services | Net imports minus verified exports; convert units only under Section 4 | Meter calibration; invoices; reference-condition and NCV records; allocation worksheet |
-| `cp_primary_outputs` | `primary_unwrought_lead` | Lead, sulfuric acid, slag, dross, matte, and speiss | Product scales, shipment records, residue manifests, and assays | output_mass; grade; composition; destination; recovery_status; batch_id | Reconcile produced, shipped, stored, internally recycled, and discarded outputs | kg | Each batch or shipment | Complete reporting period | All foreground primary outputs | Sum external outputs by identity and destination; keep internal loops separate | Scale calibration; certificates of analysis; shipment and waste records; stock reconciliation |
-| `cp_primary_emissions` | `primary_unwrought_lead` | Direct CO2, SO2, lead, and particulate | Continuous or periodic monitoring, validated stack tests, diffuse estimates, and fuel/carbon balance | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | Calculate source-specific mass releases and reconcile capture and bypass events | kg | Monitoring interval and every reportable event | Complete reporting period including startup, shutdown, and upset events | All controlled and diffuse foreground sources | Sum source-specific direct releases once; exclude captured return and upstream emissions | Calibration and QA records; test reports; operating hours; carbon and sulfur balance; uncertainty statement |
-| `cp_secondary_materials` | `secondary_unwrought_lead` | Lead scrap, coke, limestone, ferrous scrap, sodium carbonate, and sodium hydroxide | Weighbridge, sorting, assay, batch charge, and purchase records | net_mass; moisture; Pb_content; sulfur; plastics; contamination; material_grade; batch_id | Reconcile delivered, rejected, stored, separated, and charged quantities by material | kg | Each delivery and furnace batch | Complete reporting period | All secondary-route units within the producer boundary | Sum net consumed mass by specific material; keep separated non-lead fractions distinct | Calibrated scales; sorting records; laboratory assays; stock reconciliation; batch logs |
-| `cp_secondary_utilities` | `secondary_unwrought_lead` | Oxygen, water, electricity, and natural gas | Utility meters and invoices | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | Reconcile submeter totals to facility invoices and shared-service allocation | m3; kg; kWh; MJ | Continuous or billing interval | Complete reporting period | All foreground secondary operations and documented shared services | Net imports minus verified exports; convert units only under Section 4 | Meter calibration; invoices; reference-condition and NCV records; allocation worksheet |
-| `cp_secondary_outputs` | `secondary_unwrought_lead` | Lead, slag, and dross | Product scales, shipment records, residue manifests, and assays | output_mass; grade; composition; destination; recovery_status; batch_id | Reconcile produced, shipped, stored, internally recycled, and discarded outputs | kg | Each batch or shipment | Complete reporting period | All foreground secondary outputs | Sum external outputs by identity and destination; keep internal loops separate | Scale calibration; certificates of analysis; shipment and waste records; stock reconciliation |
-| `cp_secondary_emissions` | `secondary_unwrought_lead` | Direct CO2, SO2, lead, and particulate | Continuous or periodic monitoring, validated stack tests, diffuse estimates, and fuel/carbon balance | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | Calculate source-specific mass releases and reconcile control, bypass, and afterburner events | kg | Monitoring interval and every reportable event | Complete reporting period including startup, shutdown, and upset events | All controlled and diffuse foreground sources | Sum source-specific direct releases once; exclude captured return and upstream emissions | Calibration and QA records; test reports; operating hours; carbon and sulfur balance; uncertainty statement |
+| `cp_primary_materials` | `primary_unwrought_lead` | Concentrate, coke, fluxes, and refining reagent | Weighbridge, batch charge, assay, and purchase records | gross_mass; tare_mass; moisture; Pb_assay; material_grade; active_content; batch_id | Reconcile delivered, returned, stored, and charged quantities by material. Sum net consumed mass by material; retain dry-mass and contained-lead calculations separately | kg | Each delivery and furnace batch | Complete reporting period | All primary-route units within the producer boundary | per 1 kg reference flow | Calibrated scales; laboratory certificates; stock reconciliation; batch logs |
+| `cp_primary_utilities` | `primary_unwrought_lead` | Oxygen, water, electricity, and natural gas | Utility meters and invoices | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | Reconcile submeter totals to facility invoices and shared-service allocation. Net imports minus verified exports; convert units only under Section 4 | m3; kg; kWh; MJ | Continuous or billing interval | Complete reporting period | All foreground primary operations and documented shared services | per 1 kg reference flow | Meter calibration; invoices; reference-condition and NCV records; allocation worksheet |
+| `cp_primary_outputs` | `primary_unwrought_lead` | Lead, sulfuric acid, slag, dross, matte, and speiss | Product scales, shipment records, residue manifests, and assays | output_mass; grade; composition; destination; recovery_status; batch_id | Reconcile produced, shipped, stored, internally recycled, and discarded outputs. Sum external outputs by identity and destination; keep internal loops separate | kg | Each batch or shipment | Complete reporting period | All foreground primary outputs | per 1 kg reference flow | Scale calibration; certificates of analysis; shipment and waste records; stock reconciliation |
+| `cp_primary_emissions` | `primary_unwrought_lead` | Direct CO2, SO2, lead, and particulate | Continuous or periodic monitoring, validated stack tests, diffuse estimates, and fuel/carbon balance | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | Calculate source-specific mass releases and reconcile capture and bypass events. Sum source-specific direct releases once; exclude captured return and upstream emissions | kg | Monitoring interval and every reportable event | Complete reporting period including startup, shutdown, and upset events | All controlled and diffuse foreground sources | per 1 kg reference flow | Calibration and QA records; test reports; operating hours; carbon and sulfur balance; uncertainty statement |
+| `cp_secondary_materials` | `secondary_unwrought_lead` | Lead scrap, coke, limestone, ferrous scrap, sodium carbonate, and sodium hydroxide | Weighbridge, sorting, assay, batch charge, and purchase records | net_mass; moisture; Pb_content; sulfur; plastics; contamination; material_grade; batch_id | Reconcile delivered, rejected, stored, separated, and charged quantities by material. Sum net consumed mass by specific material; keep separated non-lead fractions distinct | kg | Each delivery and furnace batch | Complete reporting period | All secondary-route units within the producer boundary | per 1 kg reference flow | Calibrated scales; sorting records; laboratory assays; stock reconciliation; batch logs |
+| `cp_secondary_utilities` | `secondary_unwrought_lead` | Oxygen, water, electricity, and natural gas | Utility meters and invoices | meter_open; meter_close; import; export; reference_conditions; NCV; allocation_key | Reconcile submeter totals to facility invoices and shared-service allocation. Net imports minus verified exports; convert units only under Section 4 | m3; kg; kWh; MJ | Continuous or billing interval | Complete reporting period | All foreground secondary operations and documented shared services | per 1 kg reference flow | Meter calibration; invoices; reference-condition and NCV records; allocation worksheet |
+| `cp_secondary_outputs` | `secondary_unwrought_lead` | Lead, slag, and dross | Product scales, shipment records, residue manifests, and assays | output_mass; grade; composition; destination; recovery_status; batch_id | Reconcile produced, shipped, stored, internally recycled, and discarded outputs. Sum external outputs by identity and destination; keep internal loops separate | kg | Each batch or shipment | Complete reporting period | All foreground secondary outputs | per 1 kg reference flow | Scale calibration; certificates of analysis; shipment and waste records; stock reconciliation |
+| `cp_secondary_emissions` | `secondary_unwrought_lead` | Direct CO2, SO2, lead, and particulate | Continuous or periodic monitoring, validated stack tests, diffuse estimates, and fuel/carbon balance | source_id; pollutant; concentration; gas_flow; duration; capture_status; fuel_carbon; uncertainty | Calculate source-specific mass releases and reconcile control, bypass, and afterburner events. Sum source-specific direct releases once; exclude captured return and upstream emissions | kg | Monitoring interval and every reportable event | Complete reporting period including startup, shutdown, and upset events | All controlled and diffuse foreground sources | per 1 kg reference flow | Calibration and QA records; test reports; operating hours; carbon and sulfur balance; uncertainty statement |
 
 ### Calculation Rules
 

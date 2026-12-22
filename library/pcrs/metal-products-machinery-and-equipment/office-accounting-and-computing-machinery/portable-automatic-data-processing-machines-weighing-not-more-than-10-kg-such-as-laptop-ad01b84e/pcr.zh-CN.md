@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造商最后物流平台处 1 kg 成品便携式计算机设备净质量，不含配送包装和消费者包装 |
 | How well | 完整、功能正常、经测试且可投放市场的不超过 10 kg 的设备；仅零部件、裸板和非便携式代理均不合格 |
 | How long or cycle | 一个申报的参考使用寿命和使用剖面；必须说明 RSL、各功耗模式年小时数、市场电力组合、维护和报废情景 |
-| reference_flow_link | 所有过程清单按 1 kg 所选成品参考产品流归一化；按型号或台数记录的数据用实测设备净质量换算 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品设备净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 重量不超过 10 kg 的便携式自动数据处理机，如膝上型电脑、笔记本电脑和超便携笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 所代表型号、家族或配置组合；按产量加权的方法；设备净质量；纳入的附件和外部电源；显示屏数量、尺寸和技术；CPU、GPU、内存和存储配置；电池化学体系和额定容量；制造与最终装配场址；生产期；目的市场；参考使用寿命及产品寿命依据；默认电源管理设置；实测功耗模式与使用剖面小时数；维护和更换假设；包装组成；配送路线；报废地理范围和情景 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　所有过程清单按 1 kg 所选成品参考产品流归一化；按型号或台数记录的数据用实测设备净质量换算
+
+计量口径　1 kg 成品设备净质量
 
 ## 4. 计量与单位规则
 
@@ -93,6 +97,7 @@ sync_with: pcr.en-US.md
 | `packaging_distribution` | 包装和配送 | required | 始终 | 包装生产及向申报市场的交付 | 每 1 kg 已交付成品设备净质量 |
 | `use_maintenance` | 使用、维护、维修和更换 | required | 始终；仅在有明确情景证据时，维修、再使用和翻新子活动可为零 | 运行电耗和使用寿命情景 | 每个申报 RSL 和使用剖面，归一化至 1 kg 设备 |
 | `end_of_life` | 收集和生命末期处理 | required | 始终 | WEEE 运输、去污染、拆解、回收和处置 | 每 1 kg 进入申报报废情景的设备 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：材料和零部件供应（`component_supply`）
 
@@ -109,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入产品系统的供应商 BOM 质量，包括归属于合格产出的不合格品和更换投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_component_records`
@@ -119,12 +124,14 @@ sync_with: pcr.en-US.md
 
 记录实际供应商至装配场址路线、货运质量、距离、运输方式、燃料和装载率，并将空运保留为显式路线。
 
+原始记录基准　每 1 kg 成品设备净质量。
+
 - 选定流：入厂货运服务
 - 流属性/单位：Transport service / tkm
 - 数量规则：货运质量乘以路线距离，并分配至所代表配置
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_supply_chain_logistics`
@@ -147,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：接收零部件质量减去有记录的来料包装和装配前不合格品，并与库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_records`
@@ -164,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或通过库存平衡核得并送往各处理路线的废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_operations_records`
@@ -182,13 +189,15 @@ sync_with: pcr.en-US.md
 
 记录机械装配、主板集成、电池安装、固件加载和测试消耗的配置特定零部件集合。
 
+原始记录基准　每 1 kg 合格成品设备。
+
 - 选定流：装配场址的合格材料、零部件和子组件
 - 流属性/单位：Mass / kg
 - 数量规则：实际零部件领用量加归属于装配不合格品的替换量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_component_records`
 - 来源：`environdec-pcr-2024-06`
@@ -197,13 +206,15 @@ sync_with: pcr.en-US.md
 
 纳入装配、可归属生产的洁净室或环境控制、固件加载、老化以及常规功能或安全测试的电力。
 
+原始记录基准　每 1 kg 合格成品设备。
+
 - 选定流：场址电力供应
 - 流属性/单位：Energy / kWh
 - 数量规则：装配和测试实测电量，在计入不合格品后分配给合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_operations_records`
 - 来源：`environdec-pcr-2024-06`
@@ -212,13 +223,15 @@ sync_with: pcr.en-US.md
 
 记录焊料和助焊剂、胶黏剂、清洗剂、工艺气体、润滑剂、压缩空气、冷却与清洗用水以及其他跨越前景边界的消耗品。
 
+原始记录基准　每 1 kg 合格成品设备。
+
 - 选定流：场址特定的装配辅料和水
 - 流属性/单位：Mass, volume or energy / declared unit
 - 数量规则：按物质和用途实测、采购或库存平衡得到的消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_operations_records`
 - 来源：`environdec-pcr-2024-06`
@@ -240,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配不合格品之后 1 kg 合格成品设备净质量
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -252,13 +265,15 @@ sync_with: pcr.en-US.md
 
 按实际处理路线记录不合格成品、缺陷部件、焊渣、废料、废水和其他生产废物；纳入生产不合格品消耗的投入和能源。
 
+原始记录基准　每 1 kg 合格成品设备。
+
 - 选定流：按材料和处理路线划分的装配不合格品和生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：称量的废物和不合格品记录，与 BOM、采购、产出和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_operations_records`
 - 来源：`environdec-pcr-2024-06`
@@ -269,13 +284,15 @@ sync_with: pcr.en-US.md
 
 记录装配和测试中向空气、水和土壤的实测或许可支持排放；不得重复上游数据集已包含的基本流。
 
+原始记录基准　每 1 kg 合格成品设备。
+
 - 选定流：场址特定基本排放
 - 流属性/单位：Substance-specific / declared unit
 - 数量规则：按物质实测、监测或质量平衡推导的直接排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_operations_records`
 - 来源：
@@ -295,7 +312,7 @@ sync_with: pcr.en-US.md
 - 数量规则：1 kg 成品设备净质量
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -310,7 +327,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料实测包装质量，并在适用时按重复使用次数分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_distribution_records`
@@ -320,12 +337,14 @@ sync_with: pcr.en-US.md
 
 使用实际路线或按销量加权的市场情景，表示从制造商最后物流平台到销售点或使用点的运输。
 
+原始记录基准　每 1 kg 已交付成品设备净质量。
+
 - 选定流：出厂货运服务
 - 流属性/单位：Transport service / tkm
 - 数量规则：包装后货运质量乘以路线距离，并分配至设备净质量参考流
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 已交付成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_distribution_records`
@@ -348,7 +367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付至使用地理范围的 1 kg 成品设备净质量
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -365,7 +384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将包装质量分配给市场特定的再使用、回收、能量回收和处置路线
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 已交付成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_distribution_records`
@@ -388,7 +407,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入申报 RSL 的 1 kg 成品设备净质量
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -403,7 +422,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各模式实测功率乘以相应小时数和 RSL 后求和，包括充电损耗和申报外部附件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个申报 RSL 和 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_use_profile_power_tests`
@@ -418,7 +437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：RSL 内事件次数乘以实测部件、能源和路线数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个申报 RSL 和 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_use_profile_power_tests`
@@ -441,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所代表配置组合的一个申报 RSL
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_use_profile_power_tests`
@@ -458,7 +477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测部件质量和设备质量，分配到有记录的收集路线
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个申报 RSL 和 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
@@ -483,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：情景比例乘以废弃设备和部件质量，并保留收集地理范围和证据
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个申报 RSL 和 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
@@ -499,13 +518,15 @@ sync_with: pcr.en-US.md
 
 仅记录到达有证据替代点并满足技术、法律、市场和环境标准的零部件和材料；潜在替代收益单独报告。
 
+原始记录基准　每 1 kg 进入处理的 WEEE。
+
 - 选定流：按实际输出类别划分的可再使用零部件和回收材料
 - 流属性/单位：Mass / kg
 - 数量规则：到达替代点的实测处理输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入处理的 WEEE
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`environdec-pcr-2024-06`; `eu-weee-2012-19`
@@ -516,13 +537,15 @@ sync_with: pcr.en-US.md
 
 记录去污染输出、未回收比例，以及送往危险废物处理、无能量回收焚烧或填埋的残余物。
 
+原始记录基准　每 1 kg 进入处理的 WEEE。
+
 - 选定流：按材料和去向划分的生命末期处理残余物
 - 流属性/单位：Mass / kg
 - 数量规则：扣除回收输出后的实测或有情景支持的处理质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入处理的 WEEE
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`environdec-pcr-2024-06`; `eu-weee-2012-19`
@@ -533,16 +556,56 @@ sync_with: pcr.en-US.md
 
 记录去污染、拆解、热处理和最终处置的直接排放，不重复背景处理数据集已包含的排放。
 
+原始记录基准　每 1 kg 进入处理的 WEEE。
+
 - 选定流：生命末期基本排放
 - 流属性/单位：Substance-specific / declared unit
 - 数量规则：按物质列示的设施实测值或代表性处理数据集数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入处理的 WEEE
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`eu-weee-2012-19`
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：重量不超过 10 kg 的便携式自动数据处理机，如膝上型电脑、笔记本电脑和超便携笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：重量不超过 10 kg 的便携式自动数据处理机，如膝上型电脑、笔记本电脑和超便携笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -557,16 +620,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_records` | `component_supply`; `assembly_testing` | 零部件和产品净质量平衡 | 工程 BOM、供应商声明、称量单、ERP 领料和不合格记录 | 配置 id；产量；部件 id；供应商；材料或部件类别；部件质量；单机净质量；附件纳入；电池、PCBA 和显示屏身份；不合格数量；库存变化 | 受控 BOM 导出，与经校准的单机和批次称量及供应商组成证据核对 | kg and item | 每次配置修订和生产批次；至少每年汇总 | 至少一个代表性年份；偏差须说明 | 每个所代表型号、配置和最终装配场址 | 按产量加权各配置，将全部可归属部件质量归一化至合格产出净质量 | 批准的 BOM 版本、校准记录、供应商声明和签署的核对记录 |
-| `cp_supply_chain_logistics` | `component_supply` | 入厂运输 | 采购单、提单、货运发票和仓储记录 | 供应商与起点；接收场址；部件质量；路线分段；距离；方式；燃料；装载率；空运标志；可归属仓储能源 | 将货运文件与 BOM 收货记录关联，计算路线特定 tkm | kg, km and tkm | 每次货运或每年更新的代表性线路 | 与所代表产出相同生产期 | 覆盖主要部件及数据集申报供应链质量覆盖的供应商 | 按配置汇总各路线分段 tkm，并按产量加权至 1 kg 产出 | 承运人文件、路线证据、质量核对和覆盖报告 |
-| `cp_site_operations_records` | `assembly_testing` | 装配投入、能源、不合格品、废物和直接排放 | 仪表、发票、MES、维护、废物联单和环境监测记录 | 产线和场址；生产时间；台数和净质量；电力；燃料；水；辅料；测试能源；不合格原因和质量；废物类型和去向；直接排放；库存变化 | 有条件时分表计量，否则从场址总量作有记录的因果分配，并与生产核对 | kWh, MJ, kg, m3 and substance-specific units | 连续或发票周期，按月和年汇总 | 至少一个正常运行的代表性年份 | 申报组合中的每个最终装配、固件加载和测试场址 | 汇总可归属运行量并纳入不合格品，按产量加权场址，归一化至 1 kg 合格产出 | 仪表校准、发票、MES 计数、许可、联单和年度质量能源平衡 |
-| `cp_packaging_distribution_records` | `packaging_distribution` | 包装和出厂交付 | 包装规范、称量记录、销售发运和货运记录 | 包装组件与材料；质量；重复使用次数；目的市场；货运质量；路线距离；方式；装载率；重新包装和包装处理 | 称量完整包装组并将按销量加权的路线连接到发运配置 | kg, km and tkm | 每次包装修订和货运线路，按年复核 | 代表性销售年份 | 范围内全部包装供应商和目的市场 | 按有记录的使用次数分配可重复包装，并按销售权重将路线结果归一化至 1 kg 设备净质量 | 包装图纸、秤校准、货运证据、销售权重和路线覆盖报告 |
-| `cp_use_profile_power_tests` | `use_maintenance` | RSL、模式功率、模式时间、维护和更换 | 认可或受控功率测试、默认设置记录、现场遥测或调查、保修和维修记录 | 配置；操作系统和固件；显示设置；外部电源；电池状态；活跃、短闲置、长闲置、睡眠、替代低功耗和关机功率；模式小时数；RSL；市场；电力组合；维修事件和更换部件 | 按 IEC 62623:2022 或有记录的等效方法测试代表性配置；现场剖面有代表性时优先使用，否则采用披露的默认情景 | W, h/year, kWh, years, item and kg | 每次重大硬件或固件修订；数据集更新时复核使用剖面和 RSL | 说明测试日期和情景期间 | 数据集所代表的配置和使用市场 | 先计算各配置寿命期电耗，再按产量或销量加权至 1 kg 设备；加权前保持市场分开 | 完整测试报告、仪器不确定性、默认设置截图或记录、权重数据和维修证据 |
-| `cp_end_of_life_scenario` | `use_maintenance`; `end_of_life` | 收集、再使用、拆解、回收和处置 | 生产者回收、回收商地磅、处理报告、市场统计和监管情景记录 | 地理范围；废弃和收集质量；路线；准备再使用；去污染；拆解投入与产出；回收材料；残余物；危险废物去向；替代证据 | 优先采用运营商质量平衡；否则采用当前市场特定监管情景，显式说明不确定性且不得虚构回收 | kg, km and tkm | 年度运营商数据或情景版本 | 对申报目的市场为当前状态，并与 RSL 情景相容 | 按销量加权范围内全部目的市场 | 在收集和处理全过程守恒质量；按销量或保有量加权情景，回收收益单独报告 | 回收商证明、许可、地磅记录、审计质量平衡、法规和情景溯源 |
+| `cp_bom_component_records` | `component_supply`; `assembly_testing` | 零部件和产品净质量平衡 | 工程 BOM、供应商声明、称量单、ERP 领料和不合格记录 | 配置 id；产量；部件 id；供应商；材料或部件类别；部件质量；单机净质量；附件纳入；电池、PCBA 和显示屏身份；不合格数量；库存变化 | 受控 BOM 导出，与经校准的单机和批次称量及供应商组成证据核对。按产量加权各配置，将全部可归属部件质量归一化至合格产出净质量 | kg and item | 每次配置修订和生产批次；至少每年汇总 | 至少一个代表性年份；偏差须说明 | 每个所代表型号、配置和最终装配场址 | 每 1 kg 参考流 | 批准的 BOM 版本、校准记录、供应商声明和签署的核对记录 |
+| `cp_supply_chain_logistics` | `component_supply` | 入厂运输 | 采购单、提单、货运发票和仓储记录 | 供应商与起点；接收场址；部件质量；路线分段；距离；方式；燃料；装载率；空运标志；可归属仓储能源 | 将货运文件与 BOM 收货记录关联，计算路线特定 tkm。按配置汇总各路线分段 tkm，并按产量加权至 1 kg 产出 | kg, km and tkm | 每次货运或每年更新的代表性线路 | 与所代表产出相同生产期 | 覆盖主要部件及数据集申报供应链质量覆盖的供应商 | 每 1 kg 参考流 | 承运人文件、路线证据、质量核对和覆盖报告 |
+| `cp_site_operations_records` | `assembly_testing` | 装配投入、能源、不合格品、废物和直接排放 | 仪表、发票、MES、维护、废物联单和环境监测记录 | 产线和场址；生产时间；台数和净质量；电力；燃料；水；辅料；测试能源；不合格原因和质量；废物类型和去向；直接排放；库存变化 | 有条件时分表计量，否则从场址总量作有记录的因果分配，并与生产核对。汇总可归属运行量并纳入不合格品，按产量加权场址，归一化至 1 kg 合格产出 | kWh, MJ, kg, m3 and substance-specific units | 连续或发票周期，按月和年汇总 | 至少一个正常运行的代表性年份 | 申报组合中的每个最终装配、固件加载和测试场址 | 每 1 kg 参考流 | 仪表校准、发票、MES 计数、许可、联单和年度质量能源平衡 |
+| `cp_packaging_distribution_records` | `packaging_distribution` | 包装和出厂交付 | 包装规范、称量记录、销售发运和货运记录 | 包装组件与材料；质量；重复使用次数；目的市场；货运质量；路线距离；方式；装载率；重新包装和包装处理 | 称量完整包装组并将按销量加权的路线连接到发运配置。按有记录的使用次数分配可重复包装，并按销售权重将路线结果归一化至 1 kg 设备净质量 | kg, km and tkm | 每次包装修订和货运线路，按年复核 | 代表性销售年份 | 范围内全部包装供应商和目的市场 | 每 1 kg 参考流 | 包装图纸、秤校准、货运证据、销售权重和路线覆盖报告 |
+| `cp_use_profile_power_tests` | `use_maintenance` | RSL、模式功率、模式时间、维护和更换 | 认可或受控功率测试、默认设置记录、现场遥测或调查、保修和维修记录 | 配置；操作系统和固件；显示设置；外部电源；电池状态；活跃、短闲置、长闲置、睡眠、替代低功耗和关机功率；模式小时数；RSL；市场；电力组合；维修事件和更换部件 | 按 IEC 62623:2022 或有记录的等效方法测试代表性配置；现场剖面有代表性时优先使用，否则采用披露的默认情景。先计算各配置寿命期电耗，再按产量或销量加权至 1 kg 设备；加权前保持市场分开 | W, h/year, kWh, years, item and kg | 每次重大硬件或固件修订；数据集更新时复核使用剖面和 RSL | 说明测试日期和情景期间 | 数据集所代表的配置和使用市场 | 每 1 kg 参考流 | 完整测试报告、仪器不确定性、默认设置截图或记录、权重数据和维修证据 |
+| `cp_end_of_life_scenario` | `use_maintenance`; `end_of_life` | 收集、再使用、拆解、回收和处置 | 生产者回收、回收商地磅、处理报告、市场统计和监管情景记录 | 地理范围；废弃和收集质量；路线；准备再使用；去污染；拆解投入与产出；回收材料；残余物；危险废物去向；替代证据 | 优先采用运营商质量平衡；否则采用当前市场特定监管情景，显式说明不确定性且不得虚构回收。在收集和处理全过程守恒质量；按销量或保有量加权情景，回收收益单独报告 | kg, km and tkm | 年度运营商数据或情景版本 | 对申报目的市场为当前状态，并与 RSL 情景相容 | 按销量加权范围内全部目的市场 | 每 1 kg 参考流 | 回收商证明、许可、地磅记录、审计质量平衡、法规和情景溯源 |
 
 ### 计算规则
 

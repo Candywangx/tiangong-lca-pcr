@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品，不含任何包装材料。 |
 | How well | 满足锁定的物种身份、产品形态定义、组成、水分、粒径或团粒尺寸、卫生和放行规范。 |
 | How long or cycle | 一个已放行生产批次；披露设施内储存至放行的持续时间。 |
-| reference_flow_link | 将 1 kg 参考数量赋给 `packaging_storage_release` 中恰好一个 `final_<species>_<form>` 输出行；其他所有最终产品行均不适用。 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| reference_amount | 1 kg |
+| reference_amount | 1 |
 | reference_product_flow | Groats, meal and pellets of wheat and other cereals `d38c3022-dc92-41e0-83b7-6bc99fa5b392` |
 | reference_flow_property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | reference_unit_group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | required_qualifiers | 植物学谷物物种; 去壳谷粒或粗粉或团粒形态; 完整或脱壳或脱胚状态; 确切粒径或团粒尺寸规范; 水分基准和放行水分; 实际清理和调质路线; 实际脱壳和碾磨路线; 适用时的制粒与冷却路线; 确切包装组成; 散装或包装放行状态; 净合格质量; 共产品去向; 不合格品去向; 粉尘控制配置; 废水去向 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明 `required_qualifiers` 列出的每一项。宽泛的天工参考身份绝不授权跨物种或跨形态取平均。
+
+产品及交付条件　将 1 kg 参考数量赋给 `packaging_storage_release` 中恰好一个 `final_<species>_<form>` 输出行；其他所有最终产品行均不适用。
 
 ## 4. 计量与单位规则
 
@@ -109,6 +111,7 @@ sync_with: pcr.en-US.md
 | `hygiene_cleaning` | 卫生与设备清洁 | required | 始终纳入可归属于生产活动的干式清洁及实际执行的任何湿式清洁或消毒。 | 食品接触设备和生产区域的前景卫生作业。 | 可归属于生产活动的清洁记录 |
 | `onsite_heat_generation` | 场内供热 | conditional | 仅在前景设施边界内产生蒸汽或热水时纳入。 | 将一种已记录燃料转化为蒸汽或热水。 | 燃料清单与有用热输出 |
 | `onsite_wastewater_treatment` | 场内废水处理 | conditional | 仅在前景设施边界内实际运行废水处理时纳入。 | 处理每股已命名废水并记录残余污染物。 | 各处理水流的体积和污染物负荷 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：谷物接收与储存（`grain_receiving_storage`）
 
@@ -125,7 +128,7 @@ Common wheat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -143,7 +146,7 @@ Durum wheat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -161,7 +164,7 @@ Rye grain 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -179,7 +182,7 @@ Barley grain 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -197,7 +200,7 @@ Oat grain 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -215,7 +218,7 @@ Maize grain 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -233,7 +236,7 @@ Sorghum grain 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -251,7 +254,7 @@ Pearl millet grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -269,7 +272,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -287,7 +290,7 @@ Diesel fuel 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -305,7 +308,7 @@ Liquefied petroleum gas 在本过程中作为一个原子输入产品流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -323,7 +326,7 @@ Ammonia refrigerant R717 makeup 在本过程中作为一个原子输入产品流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -341,7 +344,7 @@ Carbon dioxide refrigerant R744 makeup 在本过程中作为一个原子输入�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -359,7 +362,7 @@ Propane refrigerant R290 makeup 在本过程中作为一个原子输入产品流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -389,7 +392,7 @@ Accepted Common wheat grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -407,7 +410,7 @@ Accepted Durum wheat grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -425,7 +428,7 @@ Accepted Rye grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -443,7 +446,7 @@ Accepted Barley grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -461,7 +464,7 @@ Accepted Oat grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -479,7 +482,7 @@ Accepted Maize grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -497,7 +500,7 @@ Accepted Sorghum grain 在本过程中作为一个原子输出产品流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -515,7 +518,7 @@ Accepted Pearl millet grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -535,7 +538,7 @@ Common wheat grain receiving reject 在本过程中作为一个原子输出废�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -553,7 +556,7 @@ Durum wheat grain receiving reject 在本过程中作为一个原子输出废物
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -571,7 +574,7 @@ Rye grain receiving reject 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -589,7 +592,7 @@ Barley grain receiving reject 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -607,7 +610,7 @@ Oat grain receiving reject 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -625,7 +628,7 @@ Maize grain receiving reject 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -643,7 +646,7 @@ Sorghum grain receiving reject 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -661,7 +664,7 @@ Pearl millet grain receiving reject 在本过程中作为一个原子输出废�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -679,7 +682,7 @@ Low-density polyethylene inbound liner waste 在本过程中作为一个原子�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -697,7 +700,7 @@ Woven polypropylene inbound sack waste 在本过程中作为一个原子输出�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -715,7 +718,7 @@ Corrugated fibreboard inbound carton waste 在本过程中作为一个原子输�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -733,7 +736,7 @@ Wooden inbound pallet waste 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -753,7 +756,7 @@ Ammonia R717 to air 在本过程中作为一个原子输出基本流交换单独
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -771,7 +774,7 @@ Carbon dioxide R744 to air 在本过程中作为一个原子输出基本流交�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -789,7 +792,7 @@ Propane R290 to air 在本过程中作为一个原子输出基本流交换单独
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -807,7 +810,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -825,7 +828,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -850,7 +853,7 @@ Accepted Common wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -868,7 +871,7 @@ Accepted Durum wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -886,7 +889,7 @@ Accepted Rye grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -904,7 +907,7 @@ Accepted Barley grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -922,7 +925,7 @@ Accepted Oat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -940,7 +943,7 @@ Accepted Maize grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -958,7 +961,7 @@ Accepted Sorghum grain 在本过程中作为一个原子输入产品流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -976,7 +979,7 @@ Accepted Pearl millet grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -994,7 +997,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1012,7 +1015,7 @@ Compressed air 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1030,7 +1033,7 @@ Process water for wet grain cleaning 在本过程中作为一个原子输入产�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1048,7 +1051,7 @@ Food-grade white mineral oil 在本过程中作为一个原子输入产品流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1066,7 +1069,7 @@ Refined soybean oil 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1096,7 +1099,7 @@ Cleaned Common wheat grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1114,7 +1117,7 @@ Cleaned Durum wheat grain 在本过程中作为一个原子输出产品流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1132,7 +1135,7 @@ Cleaned Rye grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1150,7 +1153,7 @@ Cleaned Barley grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1168,7 +1171,7 @@ Cleaned Oat grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1186,7 +1189,7 @@ Cleaned Maize grain 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1204,7 +1207,7 @@ Cleaned Sorghum grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1222,7 +1225,7 @@ Cleaned Pearl millet grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1242,7 +1245,7 @@ Common wheat cleaning screenings 在本过程中作为一个原子输出废物�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1260,7 +1263,7 @@ Durum wheat cleaning screenings 在本过程中作为一个原子输出废物流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1278,7 +1281,7 @@ Rye cleaning screenings 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1296,7 +1299,7 @@ Barley cleaning screenings 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1314,7 +1317,7 @@ Oats cleaning screenings 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1332,7 +1335,7 @@ Maize cleaning screenings 在本过程中作为一个原子输出废物流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1350,7 +1353,7 @@ Sorghum cleaning screenings 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1368,7 +1371,7 @@ Pearl millet cleaning screenings 在本过程中作为一个原子输出废物�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1386,7 +1389,7 @@ Stone cleaning reject 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1404,7 +1407,7 @@ Sand cleaning reject 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1422,7 +1425,7 @@ Ferrous metal cleaning reject 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1440,7 +1443,7 @@ Chaff cleaning reject 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1458,7 +1461,7 @@ Weed seed cleaning reject 在本过程中作为一个原子输出废物流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1476,7 +1479,7 @@ Wet grain cleaning wastewater 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1496,7 +1499,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1514,7 +1517,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_outputs`
@@ -1539,7 +1542,7 @@ Cleaned Common wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1557,7 +1560,7 @@ Cleaned Durum wheat grain 在本过程中作为一个原子输入产品流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1575,7 +1578,7 @@ Cleaned Rye grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1593,7 +1596,7 @@ Cleaned Barley grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1611,7 +1614,7 @@ Cleaned Oat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1629,7 +1632,7 @@ Cleaned Maize grain 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1647,7 +1650,7 @@ Cleaned Sorghum grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1665,7 +1668,7 @@ Cleaned Pearl millet grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1683,7 +1686,7 @@ Process water for grain tempering 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1701,7 +1704,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1719,7 +1722,7 @@ Purchased steam 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1737,7 +1740,7 @@ Purchased hot water 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_inputs`
@@ -1767,7 +1770,7 @@ Tempered Common wheat grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1785,7 +1788,7 @@ Tempered Durum wheat grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1803,7 +1806,7 @@ Tempered Rye grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1821,7 +1824,7 @@ Tempered Barley grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1839,7 +1842,7 @@ Tempered Oat grain 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1857,7 +1860,7 @@ Tempered Maize grain 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1875,7 +1878,7 @@ Tempered Sorghum grain 在本过程中作为一个原子输出产品流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1893,7 +1896,7 @@ Tempered Pearl millet grain 在本过程中作为一个原子输出产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1913,7 +1916,7 @@ Grain conditioning condensate 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_outputs`
@@ -1942,7 +1945,7 @@ Cleaned Common wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -1960,7 +1963,7 @@ Tempered Common wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -1978,7 +1981,7 @@ Cleaned Durum wheat grain 在本过程中作为一个原子输入产品流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -1996,7 +1999,7 @@ Tempered Durum wheat grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2014,7 +2017,7 @@ Cleaned Rye grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2032,7 +2035,7 @@ Tempered Rye grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2050,7 +2053,7 @@ Cleaned Barley grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2068,7 +2071,7 @@ Tempered Barley grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2086,7 +2089,7 @@ Cleaned Oat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2104,7 +2107,7 @@ Tempered Oat grain 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2122,7 +2125,7 @@ Cleaned Maize grain 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2140,7 +2143,7 @@ Tempered Maize grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2158,7 +2161,7 @@ Cleaned Sorghum grain 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2176,7 +2179,7 @@ Tempered Sorghum grain 在本过程中作为一个原子输入产品流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2194,7 +2197,7 @@ Cleaned Pearl millet grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2212,7 +2215,7 @@ Tempered Pearl millet grain 在本过程中作为一个原子输入产品流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2230,7 +2233,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2248,7 +2251,7 @@ Compressed air 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2266,7 +2269,7 @@ Cooling water 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_inputs`
@@ -2296,7 +2299,7 @@ Common wheat groats 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2314,7 +2317,7 @@ Common wheat meal 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2332,7 +2335,7 @@ Common wheat bran 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2350,7 +2353,7 @@ Common wheat germ 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2368,7 +2371,7 @@ Durum wheat groats 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2386,7 +2389,7 @@ Durum wheat meal 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2404,7 +2407,7 @@ Durum wheat bran 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2422,7 +2425,7 @@ Durum wheat germ 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2440,7 +2443,7 @@ Rye groats 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2458,7 +2461,7 @@ Rye meal 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2476,7 +2479,7 @@ Rye bran 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2494,7 +2497,7 @@ Rye germ 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2512,7 +2515,7 @@ Barley groats 在本过程中作为一个原子输出产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2530,7 +2533,7 @@ Barley meal 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2548,7 +2551,7 @@ Barley hulls 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2566,7 +2569,7 @@ Barley germ 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2584,7 +2587,7 @@ Oats groats 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2602,7 +2605,7 @@ Oats meal 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2620,7 +2623,7 @@ Oat hulls 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2638,7 +2641,7 @@ Oat germ 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2656,7 +2659,7 @@ Maize groats 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2674,7 +2677,7 @@ Maize meal 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2692,7 +2695,7 @@ Maize bran 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2710,7 +2713,7 @@ Maize germ 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2728,7 +2731,7 @@ Sorghum groats 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2746,7 +2749,7 @@ Sorghum meal 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2764,7 +2767,7 @@ Sorghum bran 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2782,7 +2785,7 @@ Sorghum germ 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2800,7 +2803,7 @@ Pearl millet groats 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2818,7 +2821,7 @@ Pearl millet meal 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2836,7 +2839,7 @@ Pearl millet bran 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2854,7 +2857,7 @@ Pearl millet germ 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2874,7 +2877,7 @@ Common wheat milling tailings 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2892,7 +2895,7 @@ Durum wheat milling tailings 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2910,7 +2913,7 @@ Rye milling tailings 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2928,7 +2931,7 @@ Barley milling tailings 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2946,7 +2949,7 @@ Oats milling tailings 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2964,7 +2967,7 @@ Maize milling tailings 在本过程中作为一个原子输出废物流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -2982,7 +2985,7 @@ Sorghum milling tailings 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -3000,7 +3003,7 @@ Pearl millet milling tailings 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -3018,7 +3021,7 @@ Alloy steel milling wear debris 在本过程中作为一个原子输出废物流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -3036,7 +3039,7 @@ Polyester sieve mesh waste 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -3054,7 +3057,7 @@ Milling cooling wastewater 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_outputs`
@@ -3074,7 +3077,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_outputs`
@@ -3092,7 +3095,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_outputs`
@@ -3117,7 +3120,7 @@ Common wheat meal 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3135,7 +3138,7 @@ Durum wheat meal 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3153,7 +3156,7 @@ Rye meal 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3171,7 +3174,7 @@ Barley meal 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3189,7 +3192,7 @@ Oats meal 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3207,7 +3210,7 @@ Maize meal 在本过程中作为一个原子输入产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3225,7 +3228,7 @@ Sorghum meal 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3243,7 +3246,7 @@ Pearl millet meal 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3261,7 +3264,7 @@ Process water for pellet conditioning 在本过程中作为一个原子输入产
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3279,7 +3282,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3297,7 +3300,7 @@ Purchased steam 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3315,7 +3318,7 @@ Purchased hot water 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_inputs`
@@ -3345,7 +3348,7 @@ Common wheat pellets 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3363,7 +3366,7 @@ Common wheat pellet fines 在本过程中作为一个原子输出产品流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3381,7 +3384,7 @@ Durum wheat pellets 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3399,7 +3402,7 @@ Durum wheat pellet fines 在本过程中作为一个原子输出产品流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3417,7 +3420,7 @@ Rye pellets 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3435,7 +3438,7 @@ Rye pellet fines 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3453,7 +3456,7 @@ Barley pellets 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3471,7 +3474,7 @@ Barley pellet fines 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3489,7 +3492,7 @@ Oats pellets 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3507,7 +3510,7 @@ Oats pellet fines 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3525,7 +3528,7 @@ Maize pellets 在本过程中作为一个原子输出产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3543,7 +3546,7 @@ Maize pellet fines 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3561,7 +3564,7 @@ Sorghum pellets 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3579,7 +3582,7 @@ Sorghum pellet fines 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3597,7 +3600,7 @@ Pearl millet pellets 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3615,7 +3618,7 @@ Pearl millet pellet fines 在本过程中作为一个原子输出产品流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3635,7 +3638,7 @@ Off-spec common wheat pellets 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3653,7 +3656,7 @@ Off-spec durum wheat pellets 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3671,7 +3674,7 @@ Off-spec rye pellets 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3689,7 +3692,7 @@ Off-spec barley pellets 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3707,7 +3710,7 @@ Off-spec oats pellets 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3725,7 +3728,7 @@ Off-spec maize pellets 在本过程中作为一个原子输出废物流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3743,7 +3746,7 @@ Off-spec sorghum pellets 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3761,7 +3764,7 @@ Off-spec pearl millet pellets 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3779,7 +3782,7 @@ Pellet conditioning condensate 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pellet_outputs`
@@ -3799,7 +3802,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pellet_outputs`
@@ -3817,7 +3820,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pellet_outputs`
@@ -3842,7 +3845,7 @@ Common wheat groats 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3860,7 +3863,7 @@ Common wheat meal 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3878,7 +3881,7 @@ Common wheat pellets 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3896,7 +3899,7 @@ Durum wheat groats 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3914,7 +3917,7 @@ Durum wheat meal 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3932,7 +3935,7 @@ Durum wheat pellets 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3950,7 +3953,7 @@ Rye groats 在本过程中作为一个原子输入产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3968,7 +3971,7 @@ Rye meal 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -3986,7 +3989,7 @@ Rye pellets 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4004,7 +4007,7 @@ Barley groats 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4022,7 +4025,7 @@ Barley meal 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4040,7 +4043,7 @@ Barley pellets 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4058,7 +4061,7 @@ Oats groats 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4076,7 +4079,7 @@ Oats meal 在本过程中作为一个原子输入产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4094,7 +4097,7 @@ Oats pellets 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4112,7 +4115,7 @@ Maize groats 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4130,7 +4133,7 @@ Maize meal 在本过程中作为一个原子输入产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4148,7 +4151,7 @@ Maize pellets 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4166,7 +4169,7 @@ Sorghum groats 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4184,7 +4187,7 @@ Sorghum meal 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4202,7 +4205,7 @@ Sorghum pellets 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4220,7 +4223,7 @@ Pearl millet groats 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4238,7 +4241,7 @@ Pearl millet meal 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4256,7 +4259,7 @@ Pearl millet pellets 在本过程中作为一个原子输入产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4274,7 +4277,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4292,7 +4295,7 @@ Low-density polyethylene bag 在本过程中作为一个原子输入产品流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4310,7 +4313,7 @@ Woven polypropylene sack 在本过程中作为一个原子输入产品流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4328,7 +4331,7 @@ Kraft paper sack 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4346,7 +4349,7 @@ Corrugated fibreboard carton 在本过程中作为一个原子输入产品流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4364,7 +4367,7 @@ Wooden pallet 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4382,7 +4385,7 @@ Steel strapping 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4400,7 +4403,7 @@ Low-density polyethylene stretch film 在本过程中作为一个原子输入产
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4418,7 +4421,7 @@ Ammonia refrigerant R717 makeup 在本过程中作为一个原子输入产品流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4436,7 +4439,7 @@ Carbon dioxide refrigerant R744 makeup 在本过程中作为一个原子输入�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4454,7 +4457,7 @@ Propane refrigerant R290 makeup 在本过程中作为一个原子输入产品流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_inputs`
@@ -4484,7 +4487,7 @@ Common wheat groats 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4502,7 +4505,7 @@ Common wheat meal 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4520,7 +4523,7 @@ Common wheat pellets 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4538,7 +4541,7 @@ Durum wheat groats 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4556,7 +4559,7 @@ Durum wheat meal 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4574,7 +4577,7 @@ Durum wheat pellets 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4592,7 +4595,7 @@ Rye groats 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4610,7 +4613,7 @@ Rye meal 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4628,7 +4631,7 @@ Rye pellets 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4646,7 +4649,7 @@ Barley groats 在本过程中作为一个原子输出产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4664,7 +4667,7 @@ Barley meal 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4682,7 +4685,7 @@ Barley pellets 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4700,7 +4703,7 @@ Oats groats 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4718,7 +4721,7 @@ Oats meal 在本过程中作为一个原子输出产品流交换单独记录；�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4736,7 +4739,7 @@ Oats pellets 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4754,7 +4757,7 @@ Maize groats 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4772,7 +4775,7 @@ Maize meal 在本过程中作为一个原子输出产品流交换单独记录；
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4790,7 +4793,7 @@ Maize pellets 在本过程中作为一个原子输出产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4808,7 +4811,7 @@ Sorghum groats 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4826,7 +4829,7 @@ Sorghum meal 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4844,7 +4847,7 @@ Sorghum pellets 在本过程中作为一个原子输出产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4862,7 +4865,7 @@ Pearl millet groats 在本过程中作为一个原子输出产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4880,7 +4883,7 @@ Pearl millet meal 在本过程中作为一个原子输出产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4898,7 +4901,7 @@ Pearl millet pellets 在本过程中作为一个原子输出产品流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4918,7 +4921,7 @@ Off-spec common wheat groats 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4936,7 +4939,7 @@ Off-spec common wheat meal 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4954,7 +4957,7 @@ Off-spec common wheat pellets 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4972,7 +4975,7 @@ Off-spec durum wheat groats 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -4990,7 +4993,7 @@ Off-spec durum wheat meal 在本过程中作为一个原子输出废物流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5008,7 +5011,7 @@ Off-spec durum wheat pellets 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5026,7 +5029,7 @@ Off-spec rye groats 在本过程中作为一个原子输出废物流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5044,7 +5047,7 @@ Off-spec rye meal 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5062,7 +5065,7 @@ Off-spec rye pellets 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5080,7 +5083,7 @@ Off-spec barley groats 在本过程中作为一个原子输出废物流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5098,7 +5101,7 @@ Off-spec barley meal 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5116,7 +5119,7 @@ Off-spec barley pellets 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5134,7 +5137,7 @@ Off-spec oats groats 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5152,7 +5155,7 @@ Off-spec oats meal 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5170,7 +5173,7 @@ Off-spec oats pellets 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5188,7 +5191,7 @@ Off-spec maize groats 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5206,7 +5209,7 @@ Off-spec maize meal 在本过程中作为一个原子输出废物流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5224,7 +5227,7 @@ Off-spec maize pellets 在本过程中作为一个原子输出废物流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5242,7 +5245,7 @@ Off-spec sorghum groats 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5260,7 +5263,7 @@ Off-spec sorghum meal 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5278,7 +5281,7 @@ Off-spec sorghum pellets 在本过程中作为一个原子输出废物流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5296,7 +5299,7 @@ Off-spec pearl millet groats 在本过程中作为一个原子输出废物流交
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5314,7 +5317,7 @@ Off-spec pearl millet meal 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5332,7 +5335,7 @@ Off-spec pearl millet pellets 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5350,7 +5353,7 @@ Low-density polyethylene bag scrap 在本过程中作为一个原子输出废物
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5368,7 +5371,7 @@ Woven polypropylene sack scrap 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5386,7 +5389,7 @@ Kraft paper sack scrap 在本过程中作为一个原子输出废物流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5404,7 +5407,7 @@ Corrugated fibreboard carton scrap 在本过程中作为一个原子输出废物
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5422,7 +5425,7 @@ Wooden pallet scrap 在本过程中作为一个原子输出废物流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5440,7 +5443,7 @@ Steel strapping scrap 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5458,7 +5461,7 @@ Low-density polyethylene stretch film scrap 在本过程中作为一个原子输
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_outputs`
@@ -5478,7 +5481,7 @@ Ammonia R717 to air 在本过程中作为一个原子输出基本流交换单独
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_outputs`
@@ -5496,7 +5499,7 @@ Carbon dioxide R744 to air 在本过程中作为一个原子输出基本流交�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_outputs`
@@ -5514,7 +5517,7 @@ Propane R290 to air 在本过程中作为一个原子输出基本流交换单独
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_outputs`
@@ -5532,7 +5535,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_outputs`
@@ -5550,7 +5553,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_outputs`
@@ -5575,7 +5578,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_inputs`
@@ -5593,7 +5596,7 @@ Compressed air 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_inputs`
@@ -5611,7 +5614,7 @@ Polyester needle-felt filter fabric 在本过程中作为一个原子输入产�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_inputs`
@@ -5629,7 +5632,7 @@ Process water for wet scrubbing 在本过程中作为一个原子输入产品流
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_inputs`
@@ -5663,7 +5666,7 @@ Captured common wheat dust 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5681,7 +5684,7 @@ Captured durum wheat dust 在本过程中作为一个原子输出废物流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5699,7 +5702,7 @@ Captured rye dust 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5717,7 +5720,7 @@ Captured barley dust 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5735,7 +5738,7 @@ Captured oats dust 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5753,7 +5756,7 @@ Captured maize dust 在本过程中作为一个原子输出废物流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5771,7 +5774,7 @@ Captured sorghum dust 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5789,7 +5792,7 @@ Captured pearl millet dust 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5807,7 +5810,7 @@ Spent polyester filter fabric 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5825,7 +5828,7 @@ Grain-dust scrubber wastewater 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_outputs`
@@ -5845,7 +5848,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_outputs`
@@ -5863,7 +5866,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_outputs`
@@ -5888,7 +5891,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5906,7 +5909,7 @@ Compressed air 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5924,7 +5927,7 @@ Process water for hygiene cleaning 在本过程中作为一个原子输入产品
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5942,7 +5945,7 @@ Purchased hot water 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5960,7 +5963,7 @@ Purchased steam 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5978,7 +5981,7 @@ Sodium hydroxide 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -5996,7 +5999,7 @@ Nitric acid 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -6014,7 +6017,7 @@ Phosphoric acid 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -6032,7 +6035,7 @@ Peracetic acid 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -6050,7 +6053,7 @@ Sodium hypochlorite 在本过程中作为一个原子输入产品流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -6084,7 +6087,7 @@ Common wheat dry sweepings 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6102,7 +6105,7 @@ Durum wheat dry sweepings 在本过程中作为一个原子输出废物流交换
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6120,7 +6123,7 @@ Rye dry sweepings 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6138,7 +6141,7 @@ Barley dry sweepings 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6156,7 +6159,7 @@ Oats dry sweepings 在本过程中作为一个原子输出废物流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6174,7 +6177,7 @@ Maize dry sweepings 在本过程中作为一个原子输出废物流交换单独
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6192,7 +6195,7 @@ Sorghum dry sweepings 在本过程中作为一个原子输出废物流交换单�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6210,7 +6213,7 @@ Pearl millet dry sweepings 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6228,7 +6231,7 @@ Hygiene cleaning wastewater 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6246,7 +6249,7 @@ Polypropylene cleaning-wipe waste 在本过程中作为一个原子输出废物�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_outputs`
@@ -6275,7 +6278,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6293,7 +6296,7 @@ Boiler feedwater 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6311,7 +6314,7 @@ Natural gas 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6329,7 +6332,7 @@ Diesel fuel 在本过程中作为一个原子输入产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6347,7 +6350,7 @@ Liquefied petroleum gas 在本过程中作为一个原子输入产品流交换�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6365,7 +6368,7 @@ Light fuel oil 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_inputs`
@@ -6395,7 +6398,7 @@ Onsite steam 在本过程中作为一个原子输出产品流交换单独记录�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_outputs`
@@ -6413,7 +6416,7 @@ Onsite hot water 在本过程中作为一个原子输出产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_outputs`
@@ -6433,7 +6436,7 @@ Boiler blowdown wastewater 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_outputs`
@@ -6451,7 +6454,7 @@ Light fuel oil tank sludge 在本过程中作为一个原子输出废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_outputs`
@@ -6471,7 +6474,7 @@ Carbon dioxide, fossil, to air 在本过程中作为一个原子输出基本流�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6489,7 +6492,7 @@ Nitrogen oxides to air 在本过程中作为一个原子输出基本流交换单
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6507,7 +6510,7 @@ Sulfur oxides to air 在本过程中作为一个原子输出基本流交换单�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6525,7 +6528,7 @@ Carbon monoxide to air 在本过程中作为一个原子输出基本流交换单
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6543,7 +6546,7 @@ Particulate matter below 10 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6561,7 +6564,7 @@ Particulate matter below 2.5 µm to air 在本过程中作为一个原子输出�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6579,7 +6582,7 @@ Methane to air 在本过程中作为一个原子输出基本流交换单独记�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6597,7 +6600,7 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_outputs`
@@ -6622,7 +6625,7 @@ Grid electricity, medium voltage 在本过程中作为一个原子输入产品�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6640,7 +6643,7 @@ Sodium hydroxide 在本过程中作为一个原子输入产品流交换单独记
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6658,7 +6661,7 @@ Sulfuric acid 在本过程中作为一个原子输入产品流交换单独记录
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6676,7 +6679,7 @@ Ferric chloride 在本过程中作为一个原子输入产品流交换单独记�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6694,7 +6697,7 @@ Calcium hydroxide 在本过程中作为一个原子输入产品流交换单独�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6712,7 +6715,7 @@ Anionic polyacrylamide 在本过程中作为一个原子输入产品流交换单
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6732,7 +6735,7 @@ Wet grain cleaning wastewater 在本过程中作为一个原子输入废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6750,7 +6753,7 @@ Grain conditioning condensate 在本过程中作为一个原子输入废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6768,7 +6771,7 @@ Milling cooling wastewater 在本过程中作为一个原子输入废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6786,7 +6789,7 @@ Pellet conditioning condensate 在本过程中作为一个原子输入废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6804,7 +6807,7 @@ Grain-dust scrubber wastewater 在本过程中作为一个原子输入废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6822,7 +6825,7 @@ Hygiene cleaning wastewater 在本过程中作为一个原子输入废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6840,7 +6843,7 @@ Boiler blowdown wastewater 在本过程中作为一个原子输入废物流交�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_inputs`
@@ -6870,7 +6873,7 @@ Treated cereal-mill wastewater 在本过程中作为一个原子输出废物流�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -6888,7 +6891,7 @@ Cereal-mill wastewater-treatment sludge 在本过程中作为一个原子输出�
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -6906,7 +6909,7 @@ Cereal-mill wastewater-treatment grit 在本过程中作为一个原子输出废
 - 数量规则：记录锁定批次中跨越本过程边界的实测前景数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -6926,7 +6929,7 @@ Biochemical oxygen demand to water 在本过程中作为一个原子输出基本
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -6944,7 +6947,7 @@ Chemical oxygen demand to water 在本过程中作为一个原子输出基本流
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -6962,7 +6965,7 @@ Total suspended solids to water 在本过程中作为一个原子输出基本流
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -6980,7 +6983,7 @@ Total nitrogen to water 在本过程中作为一个原子输出基本流交换�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -6998,7 +7001,7 @@ Total phosphorus to water 在本过程中作为一个原子输出基本流交换
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -7016,7 +7019,7 @@ Oil content to water 在本过程中作为一个原子输出基本流交换单�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -7034,7 +7037,7 @@ Methane to air 在本过程中作为一个原子输出基本流交换单独记�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -7052,7 +7055,7 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 - 数量规则：依据关联采集协议所定义的前景记录，计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：制造设施大门处每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_outputs`
@@ -7061,6 +7064,44 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 - 适用性：仅当 Nitrous oxide to air 对锁定的谷物物种、产品形态和实际路线确实跨越本过程边界时记录；否则将此原子行标记为不适用。
 - 不确定性：保留仪器分辨率、校准状态、采样基准、时间覆盖以及批次核对差异。
 
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -7078,30 +7119,32 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_inputs` | `grain_receiving_storage` | 谷物接收与储存输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有谷物接收与储存的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_receiving_outputs` | `grain_receiving_storage` | 谷物接收与储存输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有谷物接收与储存的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_cleaning_inputs` | `grain_cleaning_grading` | 谷物清理与分级输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有谷物清理与分级的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_cleaning_outputs` | `grain_cleaning_grading` | 谷物清理与分级输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有谷物清理与分级的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_conditioning_inputs` | `conditioning_tempering` | 调质与润麦输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有调质与润麦的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_conditioning_outputs` | `conditioning_tempering` | 调质与润麦输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有调质与润麦的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_milling_inputs` | `dehulling_milling_sieving` | 脱壳、碾磨与筛分输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有脱壳、碾磨与筛分的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_milling_outputs` | `dehulling_milling_sieving` | 脱壳、碾磨与筛分输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有脱壳、碾磨与筛分的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_pellet_inputs` | `pellet_forming_cooling` | 制粒与冷却输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有制粒与冷却的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_pellet_outputs` | `pellet_forming_cooling` | 制粒与冷却输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有制粒与冷却的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_release_inputs` | `packaging_storage_release` | 包装、成品储存与放行输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有包装、成品储存与放行的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_release_outputs` | `packaging_storage_release` | 包装、成品储存与放行输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有包装、成品储存与放行的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_dust_inputs` | `dust_collection_control` | 粉尘收集与控制输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有粉尘收集与控制的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_dust_outputs` | `dust_collection_control` | 粉尘收集与控制输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有粉尘收集与控制的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_hygiene_inputs` | `hygiene_cleaning` | 卫生与设备清洁输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有卫生与设备清洁的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_hygiene_outputs` | `hygiene_cleaning` | 卫生与设备清洁输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有卫生与设备清洁的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_heat_inputs` | `onsite_heat_generation` | 场内供热输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有场内供热的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_heat_outputs` | `onsite_heat_generation` | 场内供热输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有场内供热的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
-| `cp_wwt_inputs` | `onsite_wastewater_treatment` | 场内废水处理输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有场内废水处理的投入点 | 仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
-| `cp_wwt_outputs` | `onsite_wastewater_treatment` | 场内废水处理输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有场内废水处理的输出点 | 保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_receiving_inputs` | `grain_receiving_storage` | 谷物接收与储存输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有谷物接收与储存的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_receiving_outputs` | `grain_receiving_storage` | 谷物接收与储存输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有谷物接收与储存的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_cleaning_inputs` | `grain_cleaning_grading` | 谷物清理与分级输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有谷物清理与分级的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_cleaning_outputs` | `grain_cleaning_grading` | 谷物清理与分级输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有谷物清理与分级的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_conditioning_inputs` | `conditioning_tempering` | 调质与润麦输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有调质与润麦的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_conditioning_outputs` | `conditioning_tempering` | 调质与润麦输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有调质与润麦的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_milling_inputs` | `dehulling_milling_sieving` | 脱壳、碾磨与筛分输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有脱壳、碾磨与筛分的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_milling_outputs` | `dehulling_milling_sieving` | 脱壳、碾磨与筛分输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有脱壳、碾磨与筛分的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_pellet_inputs` | `pellet_forming_cooling` | 制粒与冷却输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有制粒与冷却的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_pellet_outputs` | `pellet_forming_cooling` | 制粒与冷却输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有制粒与冷却的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_release_inputs` | `packaging_storage_release` | 包装、成品储存与放行输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有包装、成品储存与放行的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_release_outputs` | `packaging_storage_release` | 包装、成品储存与放行输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有包装、成品储存与放行的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_dust_inputs` | `dust_collection_control` | 粉尘收集与控制输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有粉尘收集与控制的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_dust_outputs` | `dust_collection_control` | 粉尘收集与控制输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有粉尘收集与控制的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_hygiene_inputs` | `hygiene_cleaning` | 卫生与设备清洁输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有卫生与设备清洁的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_hygiene_outputs` | `hygiene_cleaning` | 卫生与设备清洁输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有卫生与设备清洁的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_heat_inputs` | `onsite_heat_generation` | 场内供热输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有场内供热的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_heat_outputs` | `onsite_heat_generation` | 场内供热输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有场内供热的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
+| `cp_wwt_inputs` | `onsite_wastewater_treatment` | 场内废水处理输入 | 批次投入记录 | 批次编号；row_id；确切流身份；供应商或仪表编号；期初读数；期末读数；毛量；皮重；净量；单位；时间戳；分配键 | 使用经校准的秤、公用工程仪表、交付单据、库存移动和设备日志；保留每个原子行的原始单位。仅汇总可归属于锁定物种、产品形态和路线的记录；在净合格产出已知后归一化。 | 原子流卡声明的原始单位 | 每个批次和每个仪表区间 | 完整生产活动期 | 所有场内废水处理的投入点 | 每 1 kg 参考流 | 校准记录；供应商规格；仪表标识；批次可追溯性；核对记录 |
+| `cp_wwt_outputs` | `onsite_wastewater_treatment` | 场内废水处理输出 | 批次输出与排放记录 | 批次编号；row_id；确切流身份；去向或环境介质；毛量；皮重；净量；浓度；体积；排放因子来源；单位；时间戳 | 使用经校准的秤、排放流量计、实验室结果、直接排放测量以及根据已采集活动数据形成的有文件依据计算。保持每项产品、共产品、废物、废水流和基本排放相互独立，并按所选最终产品质量归一化。 | 原子流卡声明的原始单位 | 每个批次或有代表性的监测区间 | 完整生产活动期 | 所有场内废水处理的输出点 | 每 1 kg 参考流 | 校准记录；实验室监管链；计算表；去向证据；质量平衡核对 |
 
 ### 计算规则
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass, excluding packaging"
   how_well: "Conforming to the producer's declared composition, dimensions or particle-size specification, surface condition, and acceptance criteria"
   how_long_or_cycle: "At the factory gate after the applicable production batch"
-  reference_flow_link: "Exactly one of out_lead_plate, out_lead_sheet, out_lead_strip, out_lead_foil, out_lead_powder, or out_lead_flakes, matching the declared form"
+  reference_flow_link: "declared_gate_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -123,6 +123,12 @@ process_map:
     inclusion_condition: "Include for declared elemental metallic lead flakes"
     role: "foreground production"
     quantitative_reference: "kg saleable lead flakes"
+  - id: gate_accounting
+    name: "Net output at the declared gate"
+    inclusion: "required"
+    inclusion_condition: "Only the declared route and gate"
+    role: "Accounting only"
+    quantitative_reference: "1 kg"
 process_inventory:
   - id: melt_cast
     label: "Refined-lead melting and casting"
@@ -141,7 +147,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -156,14 +162,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for melting, holding, casting, extraction, and assigned controls."
+          description: "Record electricity for melting, holding, casting, extraction, and assigned controls. Source basis — per 1 kg cast lead transferred from melt_cast."
           amount:
             expression: "metered or allocated melting-and-casting electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cast lead transferred from melt_cast"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -177,14 +183,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas only when combusted in melting or holding equipment."
+          description: "Record gaseous natural gas only when combusted in melting or holding equipment. Source basis — per 1 kg cast lead transferred from melt_cast."
           amount:
             expression: "metered gas volume assigned to direct-fired melting and holding"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cast lead transferred from melt_cast"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -204,14 +210,14 @@ process_inventory:
           name: "Lead-bearing melting dross"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dross skimmed from molten lead and transferred off site or to separate recovery."
+          description: "Record dross skimmed from molten lead and transferred off site or to separate recovery. Source basis — per 1 kg cast lead transferred from melt_cast."
           amount:
             expression: "measured dry-basis dross mass leaving this process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cast lead transferred from melt_cast"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_mass
@@ -226,14 +232,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from on-site natural-gas combustion assigned to melting."
+          description: "Record direct fossil carbon dioxide from on-site natural-gas combustion assigned to melting. Source basis — per 1 kg cast lead transferred from melt_cast."
           amount:
             expression: "facility-reported direct fossil carbon dioxide allocated to melting"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cast lead transferred from melt_cast"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -247,14 +253,14 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-91dc-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct residual lead after actual capture and abatement; use a more specific air compartment only with site evidence."
+          description: "Record direct residual lead after actual capture and abatement; use a more specific air compartment only with site evidence. Source basis — per 1 kg cast lead transferred from melt_cast."
           amount:
             expression: "stack measurement or permit-consistent mass balance assigned to melting"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cast lead transferred from melt_cast"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -273,14 +279,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for rolling, annealing, slitting, trimming, finishing, and assigned extraction."
+          description: "Record electricity for rolling, annealing, slitting, trimming, finishing, and assigned extraction. Source basis — per 1 kg saleable declared flat product."
           amount:
             expression: "metered or allocated flat-forming electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable declared flat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -298,14 +304,14 @@ process_inventory:
           name: "Lead plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this output only when plate is the single declared reference product form."
+          description: "Use this output only when plate is the single declared reference product form. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable lead plate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -317,14 +323,14 @@ process_inventory:
           name: "Lead sheet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this output only when sheet is the single declared reference product form."
+          description: "Use this output only when sheet is the single declared reference product form. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable lead sheet"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -336,14 +342,14 @@ process_inventory:
           name: "Lead strip"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this output only when strip is the single declared reference product form."
+          description: "Use this output only when strip is the single declared reference product form. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable lead strip"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -355,14 +361,14 @@ process_inventory:
           name: "Lead foil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this output only when foil is the single declared reference product form."
+          description: "Use this output only when foil is the single declared reference product form. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable lead foil"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -375,14 +381,14 @@ process_inventory:
           name: "Lead offcut and trim scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record clean lead offcuts and trim leaving for external recycling; internal returns remain internal."
+          description: "Record clean lead offcuts and trim leaving for external recycling; internal returns remain internal. Source basis — per 1 kg saleable declared flat product."
           amount:
             expression: "measured net mass transferred off site"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable declared flat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_mass
@@ -397,14 +403,14 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-91dc-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record residual lead released to air from rolling, cutting, or finishing after actual controls."
+          description: "Record residual lead released to air from rolling, cutting, or finishing after actual controls. Source basis — per 1 kg saleable declared flat product."
           amount:
             expression: "stack measurement or permit-consistent mass balance assigned to flat forming"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable declared flat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -422,14 +428,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for pressure-air supply, atomization auxiliaries, cooling, collection, screening, and extraction."
+          description: "Record electricity for pressure-air supply, atomization auxiliaries, cooling, collection, screening, and extraction. Source basis — per 1 kg saleable lead powder."
           amount:
             expression: "metered or allocated powder-route electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable lead powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -447,14 +453,14 @@ process_inventory:
           name: "Lead powder"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only elemental metallic lead powder meeting the declared particle-size specification."
+          description: "Record only elemental metallic lead powder meeting the declared particle-size specification. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable classified lead powder"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -472,14 +478,14 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-91dc-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record residual lead released to air after powder collection and abatement."
+          description: "Record residual lead released to air after powder collection and abatement. Source basis — per 1 kg saleable lead powder."
           amount:
             expression: "stack measurement or permit-consistent mass balance assigned to atomization"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable lead powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -498,14 +504,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for flake formation, classification, collection, and extraction."
+          description: "Record electricity for flake formation, classification, collection, and extraction. Source basis — per 1 kg saleable lead flakes."
           amount:
             expression: "metered or allocated flake-route electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable lead flakes"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -523,14 +529,14 @@ process_inventory:
           name: "Lead flakes"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only elemental metallic lead flakes meeting the declared particle specification."
+          description: "Record only elemental metallic lead flakes meeting the declared particle specification. Source basis — per production batch."
           amount:
             expression: "measured net mass of saleable classified lead flakes"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_mass
@@ -547,20 +553,68 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-91dc-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record residual lead released to air after collection and abatement."
+          description: "Record residual lead released to air after collection and abatement. Source basis — per 1 kg saleable lead flakes."
           amount:
             expression: "stack measurement or permit-consistent mass balance assigned to flake making"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable lead flakes"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
               source_ids:
                 - us-epa-ap42-12-17-background
             ranges: []
+  - id: gate_accounting
+    label: "Net output at the declared gate"
+    inputs:
+      product:
+        - row_id: declared_gate_transfer
+          role: "Transfer from the last included stage"
+          name: "Product released by the selected route as defined in Section 3"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "not_applicable"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "identity_reference"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
+    outputs:
+      product:
+        - row_id: declared_gate_output
+          role: "Declared reference output"
+          name: "Product released by the selected route as defined in Section 3"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Report the same product once, retaining its route-specific flow identity, state and qualifiers."
+          amount:
+            expression: "1 kg"
+            value_mode: "fixed_value"
+            specificity: "not_applicable"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "identity_reference"
+              source_ids: []
+            ranges: []
+      waste:
+        []
+      elementary:
+        []
 allocation_rules:
   - rule_id: allocation_subdivision
     applies_to: "route_and_product_form"
@@ -585,60 +639,60 @@ dataset_production:
       flow_role: "refined lead feed"
       record_type: "scale, receipt, and charge log"
       raw_fields: "lot; gross; tare; charge mass; composition; recycled-content claim"
-      collection_method: "reconcile receipts, charges, and inventory change"
+      collection_method: "reconcile receipts, charges, and inventory change. sum net charged mass"
       unit: "kg"
       frequency: "each lot and batch"
       temporal_coverage: "output period"
       site_scope: "reporting site"
-      aggregation_rule: "sum net charged mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, supplier certificate, reconciliation"
     - protocol_id: cp_process_energy
       process_id: "all_applicable_processes"
       flow_role: "electricity or natural gas"
       record_type: "meter, invoice, and operating log"
       raw_fields: "meter start; end; unit; runtime; allocation driver; gas conditions"
-      collection_method: "prefer submeters; otherwise allocate a reconciled site meter causally"
+      collection_method: "prefer submeters; otherwise allocate a reconciled site meter causally. subtract verified non-process use and normalize"
       unit: "MJ or m3"
       frequency: "batch or monthly"
       temporal_coverage: "output period"
       site_scope: "reporting site"
-      aggregation_rule: "subtract verified non-process use and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, allocation worksheet"
     - protocol_id: cp_product_mass
       process_id: "route_process"
       flow_role: "saleable output"
       record_type: "finished-goods scale and release record"
       raw_fields: "batch; form; specification; gross; tare; reject mass"
-      collection_method: "measure net accepted output separately by form"
+      collection_method: "measure net accepted output separately by form. sum accepted net product only"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "input period"
       site_scope: "reporting site"
-      aggregation_rule: "sum accepted net product only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, release certificate, reconciliation"
     - protocol_id: cp_residue_mass
       process_id: "melt_cast_or_flat_forming"
       flow_role: "dross or lead scrap"
       record_type: "container scale and transfer record"
       raw_fields: "residue type; gross; tare; destination; internal-return flag"
-      collection_method: "weigh each outbound residue and exclude internal returns"
+      collection_method: "weigh each outbound residue and exclude internal returns. sum net outbound mass by residue"
       unit: "kg"
       frequency: "each transfer"
       temporal_coverage: "output period"
       site_scope: "reporting site"
-      aggregation_rule: "sum net outbound mass by residue"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and transfer record"
     - protocol_id: cp_direct_emissions
       process_id: "all_applicable_processes"
       flow_role: "fossil carbon dioxide or lead to air"
       record_type: "monitor, stack test, permit report, fuel balance, and operating log"
       raw_fields: "pollutant; concentration; gas flow; duration; fuel; control status; runtime"
-      collection_method: "align pollutant measurement with source and process operation"
+      collection_method: "align pollutant measurement with source and process operation. calculate matched pollutant mass and normalize"
       unit: "kg"
       frequency: "valid test or reporting interval"
       temporal_coverage: "representative operation"
       site_scope: "site and emission point"
-      aggregation_rule: "calculate matched pollutant mass and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory, monitor QA, permit, worksheet"
   calculation_rules:
     - id: calc_normalize_mass
@@ -740,19 +794,19 @@ data_sources:
     used_for: "Powder-route melting, pressure-air atomization, cooling, collection, and screening"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:013401b746e039465a553f6cac2ae05adb40857190daeb003c2adc2ad798a109"
+  source_sha256: "sha256:7cda0e7c369f3f91c92ec680f27d6c92321ba14c9b66bf47d3ec9784b788231f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4311"
+    - unit_id: "normative_4354"
       family: "system_boundary"
       span:
         start:
-          offset: 4311
-          line: 58
+          offset: 4354
+          line: 60
           column: 1
         end:
-          offset: 6547
-          line: 79
+          offset: 6590
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground includes refined-lead receipt and handling, applicable melting and casting, applicable flat or particle forming, direct energy and fuel use, controlled fume or particulate capture, residual direct releases, and lead-bearing wastes or scrap. Melting and casting is required when performed at the reporting site; a dataset beginning from purchased cast slab shall disclose that starting condition and omit non-occurring melting exchanges.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Refined lead received at the site, or purchased cast lead slab when on-site melting does not occur |\n| starting_condition_role | Upstream product input to the first foreground transformation |\n| product_classification_scope | One declared CPC 41542 market form only; the category label is not a mixed-output reference product |\n| recursive_input_rule | Internal same-category returns remain internal; purchased same-category lead feed is recorded once with its supplier dataset and not recursively expanded here |\n| upstream_dataset_requirement | Link refined lead, purchased slab, electricity, and natural gas to representative upstream datasets |\n| disclosure | Starting material, composition, recycled content, route, furnace and forming technology, controls, site, period, product form, and cut-offs |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground_system_boundary | Include controlled operations from refined-lead or disclosed slab receipt through the declared factory-gate product; link upstream supplies as product inputs. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-12-17-background` |\n| `boundary_route_selection` | process_route | Include only route processes that occur for the declared form and mark other conditional routes not applicable. | `eu-jrc-nfm-bref-2017`; `cn103128297a-lead-powder-atomization` |\n| `boundary_controlled_releases` | direct_emissions_and_residues | Include dross or scrap leaving the system and residual direct lead releases after actual controls; exclude upstream electricity emissions from foreground releases. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-12-17-background` |\n\n"
       headings:
@@ -771,12 +825,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4311
-              line: 58
+              offset: 4354
+              line: 60
               column: 1
             end:
-              offset: 4332
-              line: 58
+              offset: 4375
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -791,16 +845,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20892"
+    - unit_id: "normative_23159"
       family: "allocation"
       span:
         start:
-          offset: 20892
-          line: 447
+          offset: 23159
+          line: 524
           column: 1
         end:
-          offset: 21829
-          line: 456
+          offset: 24096
+          line: 533
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | route_and_product_form | First subdivide meters and batches so only the selected route and product form carry their exchanges. |  |\n| `allocation_internal_returns` | internal_lead_returns | Treat internally remelted offcuts, powder returns, and captured lead returned to this system as internal flows without external credit or burden. |  |\n| `allocation_external_scrap` | lead_scrap_leaving_system | Record lead-bearing scrap or dross leaving the foreground separately without avoided-burden credit; disclose later allocation or substitution outside this PCR. |  |\n| `allocation_shared_services` | shared_energy_and_controls | If subdivision is impossible, use a documented causal driver such as operating time, throughput, or exhaust volume; justify mass allocation if used as fallback. |  |\n\n"
       headings:
@@ -819,12 +873,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20892
-              line: 447
+              offset: 23159
+              line: 524
               column: 1
             end:
-              offset: 20932
-              line: 447
+              offset: 23199
+              line: 524
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -839,16 +893,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25906"
+    - unit_id: "normative_28540"
       family: "validation"
       span:
         start:
-          offset: 25906
-          line: 486
+          offset: 28540
+          line: 565
           column: 1
         end:
-          offset: 26978
-          line: 497
+          offset: 29612
+          line: 576
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_form` | reference_flow | Exactly one product-form output row shall be the reference flow and equal 1 kg net saleable product. |  |\n| `validate_route` | process_inventory | Include `melt_cast` only when it occurs on site and exactly one applicable forming route; document omitted conditional routes. |  |\n| `validate_uuid_identity` | uuid_bearing_rows | Retain each audited state-100 base name, flow type, property, unit group, and unit; keep unresolved output forms UUID-empty. |  |\n| `validate_atomicity` | process_inventory | Do not combine electricity with fuel, multiple product forms, or dross, scrap, and air emissions. |  |\n| `validate_mass_balance` | lead_bearing_flows | Complete a same-period lead balance and investigate and disclose material residuals. |  |\n| `validate_ranges` | amount_ranges | Add no external numeric range until two independent original-text sources have compatible boundary, basis, state, geography, and technology. |  |\n\n"
       headings:
@@ -867,12 +921,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25906
-              line: 486
+              offset: 28540
+              line: 565
               column: 1
             end:
-              offset: 25928
-              line: 486
+              offset: 28562
+              line: 565
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -891,233 +945,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 4334
-          line: 60
+          offset: 4377
+          line: 62
           column: 1
         end:
-          offset: 4785
-          line: 60
+          offset: 4828
+          line: 62
           column: 452
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 5755
-          line: 75
+          offset: 5798
+          line: 77
           column: 1
         end:
-          offset: 6029
-          line: 75
+          offset: 6072
+          line: 77
           column: 275
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 6030
-          line: 76
+          offset: 6073
+          line: 78
           column: 1
         end:
-          offset: 6255
-          line: 76
+          offset: 6298
+          line: 78
           column: 226
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_controlled_releases"
       identity_kind: "explicit"
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 6256
-          line: 77
+          offset: 6299
+          line: 79
           column: 1
         end:
-          offset: 6545
-          line: 77
+          offset: 6588
+          line: 79
           column: 290
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_20892"
+      unit_id: "normative_23159"
       source_span:
         start:
-          offset: 21005
-          line: 451
+          offset: 23272
+          line: 528
           column: 1
         end:
-          offset: 21165
-          line: 451
+          offset: 23432
+          line: 528
           column: 161
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_20892"
+      unit_id: "normative_23159"
       source_span:
         start:
-          offset: 21166
-          line: 452
+          offset: 23433
+          line: 529
           column: 1
         end:
-          offset: 21374
-          line: 452
+          offset: 23641
+          line: 529
           column: 209
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_20892"
+      unit_id: "normative_23159"
       source_span:
         start:
-          offset: 21375
-          line: 453
+          offset: 23642
+          line: 530
           column: 1
         end:
-          offset: 21599
-          line: 453
+          offset: 23866
+          line: 530
           column: 225
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_20892"
+      unit_id: "normative_23159"
       source_span:
         start:
-          offset: 21600
-          line: 454
+          offset: 23867
+          line: 531
           column: 1
         end:
-          offset: 21827
-          line: 454
+          offset: 24094
+          line: 531
           column: 228
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_form"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26001
-          line: 490
+          offset: 28635
+          line: 569
           column: 1
         end:
-          offset: 26153
-          line: 490
+          offset: 28787
+          line: 569
           column: 153
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26154
-          line: 491
+          offset: 28788
+          line: 570
           column: 1
         end:
-          offset: 26326
-          line: 491
+          offset: 28960
+          line: 570
           column: 173
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_identity"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26327
-          line: 492
+          offset: 28961
+          line: 571
           column: 1
         end:
-          offset: 26505
-          line: 492
+          offset: 29139
+          line: 571
           column: 179
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26506
-          line: 493
+          offset: 29140
+          line: 572
           column: 1
         end:
-          offset: 26653
-          line: 493
+          offset: 29287
+          line: 572
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26654
-          line: 494
+          offset: 29288
+          line: 573
           column: 1
         end:
-          offset: 26792
-          line: 494
+          offset: 29426
+          line: 573
           column: 139
     - pointer: "/validation_rules/5"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 26793
-          line: 495
+          offset: 29427
+          line: 574
           column: 1
         end:
-          offset: 26976
-          line: 495
+          offset: 29610
+          line: 574
           column: 184
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 4311
-          line: 58
+          offset: 4354
+          line: 60
           column: 1
         end:
-          offset: 4332
-          line: 58
+          offset: 4375
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4311"
+      unit_id: "normative_4354"
       source_span:
         start:
-          offset: 4813
-          line: 64
+          offset: 4856
+          line: 66
           column: 1
         end:
-          offset: 5682
-          line: 71
+          offset: 5725
+          line: 73
           column: 157
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20892"
+      unit_id: "normative_23159"
       source_span:
         start:
-          offset: 20892
-          line: 447
+          offset: 23159
+          line: 524
           column: 1
         end:
-          offset: 20932
-          line: 447
+          offset: 23199
+          line: 524
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25906"
+      unit_id: "normative_28540"
       source_span:
         start:
-          offset: 25906
-          line: 486
+          offset: 28540
+          line: 565
           column: 1
         end:
-          offset: 25928
-          line: 486
+          offset: 28562
+          line: 565
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1126,5 +1180,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:013401b746e039465a553f6cac2ae05adb40857190daeb003c2adc2ad798a109"
-  generated_content_sha256: "sha256:a4c1e995302cc0b486a1b41aef9d84b847a03ac78b1805d4733621a16a0616de"
+    sha256: "sha256:7cda0e7c369f3f91c92ec680f27d6c92321ba14c9b66bf47d3ec9784b788231f"
+  generated_content_sha256: "sha256:cc9d223fd6c5a74c7fbe21cf10ae3593ee4fbd64ee09fb1918df4363639ccb53"

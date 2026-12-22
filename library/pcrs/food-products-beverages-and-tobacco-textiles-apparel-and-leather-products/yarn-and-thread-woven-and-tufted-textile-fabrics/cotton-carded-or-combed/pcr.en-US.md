@@ -37,11 +37,11 @@ This candidate PCR is intended to produce auditable foreground data. It does not
 | How much | 1 kg of delivered product on the declared measured or commercial mass basis |
 | How well | conforms to the declared route, cotton fibre type/origin, presentation, moisture or regain convention, lot specification, and applicable quality attributes |
 | How long or cycle | one production lot at the facility gate; no service-life duration applies |
-| reference_flow_link | the reference product is the final saleable carded or combed cotton output of the declared route, after attributable losses and before spinning |
+| reference_flow_link | `declared_gate_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This candidate PCR is intended to produce auditable foreground data. It does not
 | Required qualifiers | carded or combed route; delivered presentation; cotton species/type or commercial class; Upland or extra-long-staple/Pima where known; virgin or reclaimed/recycled origin; recycled-content calculation basis where applicable; input and output grade/specification; fibre length and uniformity where available; micronaire or declared fineness/maturity indicator; strength where available; colour and trash/foreign-matter indicator where relevant; moisture content and measured/commercial mass convention; production site, technology, lot, period, packaging, and allocation status |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A qualifier may be marked not applicable only with a reason. The verified Tiangong row is a generic exact product-flow identity: version `01.01.000`, `state_code=100`, Product flow, CPC 26160. The PCR stores only UUID `93976740-418a-40e3-8901-dbc34f0acdc6`; the checked version is disclosed here solely as identity-verification context and shall not be treated as a version lock or quantitative evidence.
+
+Product and gate — the reference product is the final saleable carded or combed cotton output of the declared route, after attributable losses and before spinning
 
 ## 4. Measurement and Unit Rules
 
@@ -99,6 +101,7 @@ When constructing a foreground data package, every item listed in `Required qual
 | `carding_drawing` | Carding and route-required drawing | required | Carding always applies; drawing applies when performed for the declared delivery or combing-preparation state | separate and align fibres; produce carded output or combing intermediate | kg carded cotton output/intermediate |
 | `combing_preparation` | Lap/sliver preparation, combing, and post-combing drawing | conditional | Include only when `route=combed` | remove short fibres and neps, parallel long fibres, and produce combed cotton | kg combed cotton output |
 | `site_services_packaging` | Attributable site services, dust control, inspection, and packaging | required | Packaging material is conditional on delivered form; humidification, compressed air, and onsite fuel are included when used | provide utilities, capture dust, inspect, and prepare saleable output | 1 kg delivered reference product |
+| `gate_accounting` | Net output at the declared gate | required | Only the declared route and gate | Accounting only | 1 kg |
 
 ### Process: Feedstock receiving and conditioning (`receiving_conditioning`)
 
@@ -126,7 +129,7 @@ Use only for a declared virgin Upland cotton stratum. Carded and combed route de
 - Amount rule: measured accepted mass corrected only by the declared moisture/commercial-mass method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered carded or combed cotton of the same route and fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -168,7 +171,7 @@ Use only for a declared virgin extra-long-staple/Pima cotton stratum. Do not bor
 - Amount rule: measured accepted mass corrected only by the declared moisture/commercial-mass method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered carded or combed cotton of the same route and extra-long-staple/Pima stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -194,7 +197,7 @@ Use only when the recovered input is a single declared cotton-fibre stream and c
 - Amount rule: measured accepted mass corrected only by the declared moisture/commercial-mass method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered carded or combed cotton of the same reclaimed-cotton route and fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -216,6 +219,8 @@ Use only when the recovered input is a single declared cotton-fibre stream and c
 
 Transfer the weighed, identified lot to the matching route/fibre-type production record without changing its stratum.
 
+Source basis — per receiving lot and per 1 kg delivered reference product.
+
 - Flow name: conditioned cotton feedstock of one declared fibre-type stratum
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -232,8 +237,8 @@ Transfer the weighed, identified lot to the matching route/fibre-type production
 - Amount rule: accepted feedstock mass less separately recorded receiving rejects and sampling losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving lot and per 1 kg delivered reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_quality`
 - Sources: `iso-6741-1-1989`
@@ -247,6 +252,8 @@ Transfer the weighed, identified lot to the matching route/fibre-type production
 ###### Conditioned cotton supplied to opening and cleaning (`opening_cotton_input`)
 
 Keep the route destination and fibre-type/origin stratum attached to the transferred mass.
+
+Source basis — per 1 kg opened cotton output of the same stratum.
 
 - Flow name: conditioned cotton feedstock of one declared fibre-type stratum
 - Direction: Inputs (`inputs`)
@@ -264,8 +271,8 @@ Keep the route destination and fibre-type/origin stratum attached to the transfe
 - Amount rule: measured transfer into opening/cleaning for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg opened cotton output of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_opening_route_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -273,6 +280,8 @@ Keep the route destination and fibre-type/origin stratum attached to the transfe
 ###### Electricity for opening, cleaning, conveying, and blending below 1 kV (`opening_electricity_lt1kv`)
 
 Record submetered electricity or a documented equipment-level allocation for the same operating period.
+
+Source basis — per 1 kg opened cotton output, separately by route destination and fibre-type stratum.
 
 - Flow name: alternating current, below 1 kV, consumption mix
 - Direction: Inputs (`inputs`)
@@ -290,8 +299,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 - Amount rule: metered electricity attributable to opening, cleaning, conveying, and blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg opened cotton output, separately by route destination and fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -312,6 +321,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 
 Record submetered electricity or a documented equipment-level allocation for the same operating period.
 
+Source basis — per 1 kg opened cotton output, separately by route destination and fibre-type stratum.
+
 - Flow name: alternating current, 1–35 kV, consumption mix
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -328,8 +339,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 - Amount rule: metered electricity attributable to opening, cleaning, conveying, and blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg opened cotton output, separately by route destination and fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -350,6 +361,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 
 Record submetered electricity or a documented equipment-level allocation for the same operating period.
 
+Source basis — per 1 kg opened cotton output, separately by route destination and fibre-type stratum.
+
 - Flow name: alternating current, 35–330 kV, consumption mix to consumers
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -366,8 +379,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 - Amount rule: metered electricity attributable to opening, cleaning, conveying, and blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg opened cotton output, separately by route destination and fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -388,6 +401,8 @@ Record submetered electricity or a documented equipment-level allocation for the
 
 The transfer record shall identify bale mix, fibre type/origin, opening/cleaning line, and destination route.
 
+Source basis — per opening/cleaning lot.
+
 - Flow name: opened and cleaned cotton of one declared fibre-type stratum
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -404,8 +419,8 @@ The transfer record shall identify bale mix, fibre type/origin, opening/cleaning
 - Amount rule: measured good output transferred to carding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per opening/cleaning lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_opening_route_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -415,6 +430,8 @@ The transfer record shall identify bale mix, fibre type/origin, opening/cleaning
 ###### Cotton plant fragment waste from opening and cleaning (`opening_nonfibrous_trash`)
 
 Weigh cotton plant fragments removed during opening and cleaning. Do not combine them with mineral contamination, foreign manufactured objects, unusable cotton fibre, captured dust, packaging waste, or direct air releases. Add a separate atomic waste row for every other material actually removed.
+
+Source basis — per 1 kg opened cotton output of the same stratum.
 
 - Flow name: cotton plant fragment waste from opening and cleaning
 - Direction: Outputs (`outputs`)
@@ -432,8 +449,8 @@ Weigh cotton plant fragments removed during opening and cleaning. Do not combine
 - Amount rule: measured cotton plant fragment waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg opened cotton output of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_dust_records`
 - Sources: `eu-jrc-txt-bref-2023`; `osha-1910-1043-cotton-dust`
@@ -449,6 +466,8 @@ Weigh cotton plant fragments removed during opening and cleaning. Do not combine
 ###### Unusable cotton fibre removed during opening and cleaning (`opening_unusable_cotton_fibre`)
 
 Report only cotton fibre that leaves the foreground system as waste. Internally returned fibre and recovered material transferred as a product require separate product/internal-loop records and shall not be included here.
+
+Source basis — per 1 kg opened cotton output of the same stratum.
 
 - Flow name: unusable cotton fibre from opening and cleaning
 - Direction: Outputs (`outputs`)
@@ -466,8 +485,8 @@ Report only cotton fibre that leaves the foreground system as waste. Internally 
 - Amount rule: measured unusable fibre mass by waste destination, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg opened cotton output of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_dust_records`
 - Sources: `eu-jrc-txt-bref-2023`; `osha-1910-1043-cotton-dust`
@@ -490,6 +509,8 @@ Report only cotton fibre that leaves the foreground system as waste. Internally 
 
 Record the actual mass entering each carding line and preserve the declared route destination and fibre-type/origin stratum.
 
+Source basis — per 1 kg carded cotton output/intermediate of the same stratum.
+
 - Flow name: opened and cleaned cotton of one declared fibre-type stratum
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -506,8 +527,8 @@ Record the actual mass entering each carding line and preserve the declared rout
 - Amount rule: measured cotton mass entering carding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carding_drawing_records`
 - Sources: `osha-1910-262-textiles`; `eu-jrc-txt-bref-2023`
@@ -515,6 +536,8 @@ Record the actual mass entering each carding line and preserve the declared rout
 ###### Electricity for carding, drawing, suction, and transfer below 1 kV (`carding_electricity_lt1kv`)
 
 Include line drives, route-required drawing, attributable suction, and material transfer; prevent double counting with site services.
+
+Source basis — per 1 kg carded cotton output/intermediate, separately by route destination and fibre type.
 
 - Flow name: alternating current, below 1 kV, consumption mix
 - Direction: Inputs (`inputs`)
@@ -532,8 +555,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 - Amount rule: metered or documented equipment-allocated electricity for carding and route-required drawing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate, separately by route destination and fibre type
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -554,6 +577,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 
 Include line drives, route-required drawing, attributable suction, and material transfer; prevent double counting with site services.
 
+Source basis — per 1 kg carded cotton output/intermediate, separately by route destination and fibre type.
+
 - Flow name: alternating current, 1–35 kV, consumption mix
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -570,8 +595,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 - Amount rule: metered or documented equipment-allocated electricity for carding and route-required drawing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate, separately by route destination and fibre type
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -592,6 +617,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 
 Include line drives, route-required drawing, attributable suction, and material transfer; prevent double counting with site services.
 
+Source basis — per 1 kg carded cotton output/intermediate, separately by route destination and fibre type.
+
 - Flow name: alternating current, 35–330 kV, consumption mix to consumers
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -608,8 +635,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 - Amount rule: metered or documented equipment-allocated electricity for carding and route-required drawing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate, separately by route destination and fibre type
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -630,6 +657,8 @@ Include line drives, route-required drawing, attributable suction, and material 
 
 For `route=carded`, this is the saleable reference product when no later delivery-state process applies. For `route=combed`, it is an intermediate and shall not be counted as an additional final product.
 
+Source basis — per carding lot and per 1 kg final product of the declared route.
+
 - Flow name: Cotton, carded or combed
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -646,8 +675,8 @@ For `route=carded`, this is the saleable reference product when no later deliver
 - Amount rule: measured good carded output; final reference amount is fixed to 1 kg only when this is the delivered product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per carding lot and per 1 kg final product of the declared route
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carding_drawing_records`
 - Sources: `osha-1910-262-textiles`; `un-cpc-3-2025`
@@ -657,6 +686,8 @@ For `route=carded`, this is the saleable reference product when no later deliver
 ###### Unusable short cotton fibre from carding (`card_short_fibre_waste`)
 
 Report cotton fibre that leaves the foreground system as waste. Internally returned or saleable recovered fibre is excluded from this waste row.
+
+Source basis — per 1 kg carded cotton output/intermediate of the same stratum.
 
 - Flow name: unusable short cotton fibre from carding
 - Direction: Outputs (`outputs`)
@@ -674,8 +705,8 @@ Report cotton fibre that leaves the foreground system as waste. Internally retur
 - Amount rule: measured short-fibre waste mass by destination, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_dust_records`
 - Sources: `osha-1910-1043-cotton-dust`
@@ -691,6 +722,8 @@ Report cotton fibre that leaves the foreground system as waste. Internally retur
 ###### Captured cotton dust from carding and drawing (`carding_captured_cotton_dust`)
 
 Weigh dust collected by carding/drawing extraction systems separately from short-fibre waste and from particulate released to air.
+
+Source basis — per 1 kg carded cotton output/intermediate of the same stratum.
 
 - Flow name: captured cotton dust from carding and drawing
 - Direction: Outputs (`outputs`)
@@ -708,8 +741,8 @@ Weigh dust collected by carding/drawing extraction systems separately from short
 - Amount rule: measured captured cotton dust mass by collector and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg carded cotton output/intermediate of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_dust_records`
 - Sources: `osha-1910-1043-cotton-dust`
@@ -732,6 +765,8 @@ Weigh dust collected by carding/drawing extraction systems separately from short
 
 This row exists only for `route=combed`; retain the originating carding lot and fibre-type/origin stratum.
 
+Source basis — per 1 kg combed cotton output of the same stratum.
+
 - Flow name: carded cotton intermediate of one declared fibre-type stratum
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -748,8 +783,8 @@ This row exists only for `route=combed`; retain the originating carding lot and 
 - Amount rule: measured carded cotton transferred into lap/sliver preparation and combing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combed cotton output of the same stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combing_records`
 - Sources: `osha-1910-262-textiles`; `eu-jrc-txt-bref-2023`
@@ -757,6 +792,8 @@ This row exists only for `route=combed`; retain the originating carding lot and 
 ###### Electricity for combing preparation, combing, drawing, and suction below 1 kV (`combing_electricity_lt1kv`)
 
 Record this electricity only for the combed route and separately from carding energy.
+
+Source basis — per 1 kg combed cotton output of the declared fibre-type stratum.
 
 - Flow name: alternating current, below 1 kV, consumption mix
 - Direction: Inputs (`inputs`)
@@ -774,8 +811,8 @@ Record this electricity only for the combed route and separately from carding en
 - Amount rule: metered or documented equipment-allocated electricity for combing preparation, combing, post-combing drawing, suction, and transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg combed cotton output of the declared fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -796,6 +833,8 @@ Record this electricity only for the combed route and separately from carding en
 
 Record this electricity only for the combed route and separately from carding energy.
 
+Source basis — per 1 kg combed cotton output of the declared fibre-type stratum.
+
 - Flow name: alternating current, 1–35 kV, consumption mix
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -812,8 +851,8 @@ Record this electricity only for the combed route and separately from carding en
 - Amount rule: metered or documented equipment-allocated electricity for combing preparation, combing, post-combing drawing, suction, and transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg combed cotton output of the declared fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -834,6 +873,8 @@ Record this electricity only for the combed route and separately from carding en
 
 Record this electricity only for the combed route and separately from carding energy.
 
+Source basis — per 1 kg combed cotton output of the declared fibre-type stratum.
+
 - Flow name: alternating current, 35–330 kV, consumption mix to consumers
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -850,8 +891,8 @@ Record this electricity only for the combed route and separately from carding en
 - Amount rule: metered or documented equipment-allocated electricity for combing preparation, combing, post-combing drawing, suction, and transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg combed cotton output of the declared fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_services`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -872,6 +913,8 @@ Record this electricity only for the combed route and separately from carding en
 
 The output shall be measured after the final included drawing/conditioning step and before spinning.
 
+Source basis — per combing production lot.
+
 - Flow name: Cotton, carded or combed
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -888,8 +931,8 @@ The output shall be measured after the final included drawing/conditioning step 
 - Amount rule: measured saleable combed cotton output normalized to the fixed 1 kg reference amount
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per combing production lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combing_records`
 - Sources: `un-cpc-3-2025`; `osha-1910-262-textiles`
@@ -897,6 +940,8 @@ The output shall be measured after the final included drawing/conditioning step 
 ###### Recovered comber noils with functional value (`comber_noils_product`)
 
 Use this product-flow row only when noils are deliberately recovered and transferred as a product with documented function and destination. Otherwise use the mutually exclusive waste row.
+
+Source basis — per 1 kg combed cotton output of the same lot and fibre-type stratum.
 
 - Flow name: recovered cotton comber noils
 - Direction: Outputs (`outputs`)
@@ -914,8 +959,8 @@ Use this product-flow row only when noils are deliberately recovered and transfe
 - Amount rule: measured recovered noils transferred as a product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combed cotton output of the same lot and fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combing_records`
 - Sources: `osha-1910-262-textiles`; `eu-pef-2021-2279`
@@ -934,6 +979,8 @@ Use this product-flow row only when noils are deliberately recovered and transfe
 
 Use this row only when the material has no product status in the reported transaction and is sent to a waste-management route; do not duplicate the product-flow row.
 
+Source basis — per 1 kg combed cotton output of the same lot and fibre-type stratum.
+
 - Flow name: cotton comber noils consigned as waste
 - Direction: Outputs (`outputs`)
 - Flow type: Waste (`waste`)
@@ -950,8 +997,8 @@ Use this row only when the material has no product status in the reported transa
 - Amount rule: measured noils/reject mass by waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combed cotton output of the same lot and fibre-type stratum
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combing_records`
 - Sources: `osha-1910-262-textiles`
@@ -990,7 +1037,7 @@ Record only attributable lighting, HVAC/humidification, compressed air, dust col
 - Amount rule: submetered shared electricity or documented allocation using operating time, airflow, power, or another causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product, separately by route and fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_services`
@@ -1024,7 +1071,7 @@ Record only attributable lighting, HVAC/humidification, compressed air, dust col
 - Amount rule: submetered shared electricity or documented allocation using operating time, airflow, power, or another causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product, separately by route and fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_services`
@@ -1058,7 +1105,7 @@ Record only attributable lighting, HVAC/humidification, compressed air, dust col
 - Amount rule: submetered shared electricity or documented allocation using operating time, airflow, power, or another causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product, separately by route and fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_services`
@@ -1092,7 +1139,7 @@ Include only water consumed or discharged by the declared process; do not infer 
 - Amount rule: metered makeup water less measured return where applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product for the served route/fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1126,7 +1173,7 @@ Record polyethylene film/bag only when it crosses the facility gate with the pro
 - Amount rule: measured or purchase-reconciled PE film/bag mass assigned to the shipped product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1160,7 +1207,7 @@ Record corrugated paperboard only when used; do not combine it with polyethylene
 - Amount rule: measured or purchase-reconciled corrugated paperboard mass assigned to the shipped product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1186,7 +1233,7 @@ Record pallet mass and reuse cycle only when a wooden pallet crosses the gate wi
 - Amount rule: pallet mass assigned by loaded product mass and documented reuse cycles
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1212,7 +1259,7 @@ Record steel straps/ties only when they cross the facility gate with the deliver
 - Amount rule: measured or purchase-reconciled steel strap/tie mass assigned to the shipped product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1242,7 +1289,7 @@ Report measured or mass-balance-derived environmental releases by point source a
 - Amount rule: environmental emission measurement or released dust calculated from inlet loading, capture efficiency, airflow, and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product for the monitored route/fibre-type stratum
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_environmental_dust_release`
@@ -1278,7 +1325,7 @@ Report discarded polyethylene film/bag separately by actual recycling or treatme
 - Amount rule: measured waste PE film/bag mass net of documented onsite reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1312,7 +1359,7 @@ Report discarded corrugated paperboard separately by actual recycling or treatme
 - Amount rule: measured waste corrugated paperboard mass net of documented onsite reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1338,7 +1385,7 @@ Report wooden pallets discarded inside the boundary separately from reusable pal
 - Amount rule: measured discarded pallet mass assigned to the served product lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_auxiliary_packaging`
@@ -1364,11 +1411,49 @@ Report discarded steel bale straps/ties separately by actual recycling or treatm
 - Amount rule: measured waste steel strap/tie mass net of documented onsite reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliary_packaging`
 - Sources: `eu-pef-2021-2279`
+
+### Process: Net output at the declared gate (`gate_accounting`)
+
+This is a reporting identity. It adds no operation, loss or resource use.
+
+#### Inputs
+
+##### Product flows
+
+###### Transfer from the last included stage (`declared_gate_transfer`)
+
+Use only the final qualifying output at the selected gate. Cancel this transfer against that output on aggregation. Do not add intermediate or alternative route outputs.
+
+- Selected flow: Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+
+#### Outputs
+
+##### Product flows
+
+###### Declared reference output (`declared_gate_output`)
+
+Report the same product once, retaining its route-specific flow identity, state and qualifiers.
+
+- Selected flow: Cotton, carded or combed `93976740-418a-40e3-8901-dbc34f0acdc6`
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Not applicable (`not_applicable`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
 
 ## 7. Allocation and Co-product Handling
 
@@ -1383,18 +1468,20 @@ Report discarded steel bale straps/ties separately by actual recycling or treatm
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_quality` | `receiving_conditioning` | cotton feedstock and conditioned transfer | scale ticket; bale/lot record; moisture test; supplier/classing certificate | lot id; bale ids; route destination; fibre type/origin; virgin/recycled status; input presentation; gross/tare/net mass; moisture; commercial-mass rule; grade/specification; quality fields | calibrated scale plus documented sampling/testing method | kg; %; declared quality units | every received lot and transfer | same production period as reference output | all feedstock lots contributing to the dataset | retain lot-level strata; aggregate only within equivalent route/fibre-type/mass-basis strata | calibration; sampling plan; chain of custody; supplier/classing record; moisture method |
-| `cp_opening_route_records` | `opening_cleaning_blending` | opened cotton and rejects | production order; feeder/scale record; waste ticket | lot ids; equipment line; fibre type/origin; destination route; input mass; opened output mass; reject mass; internal return; runtime | reconcile line records and calibrated mass measurements | kg; h | each lot or production order | same production period as reference output | every included opening/cleaning line | mass-weight only equivalent strata; keep carded/combed destinations and fibre types separate | calibration; route traceability; material reconciliation; waste destination |
-| `cp_carding_drawing_records` | `carding_drawing` | carded output/intermediate and card waste | production order; can/sliver mass; machine record; waste ticket | lot id; card/drawing line; destination route; fibre type/origin; input; output; internal return; waste class; runtime; quality checks | calibrated mass records reconciled to machine/transfer records | kg; h; declared quality units | each lot or production order | same production period as reference output | all included carding and drawing lines | retain route/fibre-type strata; do not treat combing intermediate as a second final product | calibration; mass balance; line traceability; quality record |
-| `cp_combing_records` | `combing_preparation` | combed output, recovered noils product, or noils waste | production order; lap/sliver records; scale ticket; destination document | originating card lot; fibre type/origin; input mass; combed output; noils; other rejects; product/waste status; destination; runtime; quality checks | reconcile combing-line mass and transfer records | kg; h; declared quality units | each combed lot | same production period as reference output | all included combing preparation, combing, and post-drawing equipment | no carded-route aggregation; recovered noils product and waste rows are mutually exclusive | calibration; lot linkage; mass balance; destination/status evidence; quality record |
-| `cp_energy_and_services` | `opening_cleaning_blending`; `carding_drawing`; `combing_preparation`; `site_services_packaging` | equipment and shared energy | meter; invoice; equipment power/runtime; fuel record | meter id; carrier; start/end readings; losses; generation; grid/supplier mix; equipment power; runtime; served process; allocation driver | submeter preferred; otherwise documented causal engineering allocation | kWh; MJ; native fuel unit | continuous or shift readings; monthly invoice reconciliation | representative period aligned to product records | all equipment and shared services inside boundary | assign directly first; allocate residual shared use causally; keep route/fibre-type strata | meter calibration; invoice reconciliation; allocation worksheet; conversion factor source |
-| `cp_waste_and_dust_records` | `opening_cleaning_blending`; `carding_drawing` | rejects, captured fibre, and dust | scale; collection-container log; waste transfer ticket | source process; material class; gross/tare/net mass; internal return; product recovery; waste destination; moisture basis | weigh each removal or representative container with reconciliation | kg | each removal or shift; monthly reconciliation | same production period as reference output | every included line and dust collector | internal returns netted once; external destinations kept separate | scale calibration; container tare; transfer documentation; material classification |
-| `cp_water_auxiliary_packaging` | `site_services_packaging` | water, auxiliaries, product packaging, and packaging waste | meter; purchase record; formulation; bill of materials; shipment; waste ticket | water readings; auxiliary identity and mass; packaging material and mass; reusable cycles; shipped mass; packaging waste and destination | direct meter/weight or purchase-stock reconciliation | kg; m3; item count | per lot when possible; monthly reconciliation | representative period aligned to product records | all included utilities and packaging | material-specific balance; causal allocation to served routes/products | meter/scale calibration; invoice; stock balance; bill of materials; waste ticket |
-| `cp_environmental_dust_release` | `site_services_packaging` | environmental particulate release | stack/fugitive test; airflow; collector record; maintenance log | release point; method; concentration; airflow; duration; capture efficiency; inlet/outlet loading; downtime; served process; occupational-monitoring flag | approved environmental emission method or documented mass balance; occupational samples retained separately | kg; mg/m3; m3/h; h | legally required interval and after material process/control change; otherwise representative campaign | same production period as reference output | all relevant release points and fugitive routes | calculate release by route/fibre-type operating share only with documented causal data | method report; calibration; detection limit; airflow record; collector inspection; explicit non-use of occupational PEL as emission factor |
+| `cp_lot_mass_quality` | `receiving_conditioning` | cotton feedstock and conditioned transfer | scale ticket; bale/lot record; moisture test; supplier/classing certificate | lot id; bale ids; route destination; fibre type/origin; virgin/recycled status; input presentation; gross/tare/net mass; moisture; commercial-mass rule; grade/specification; quality fields | calibrated scale plus documented sampling/testing method. retain lot-level strata; aggregate only within equivalent route/fibre-type/mass-basis strata | kg; %; declared quality units | every received lot and transfer | same production period as reference output | all feedstock lots contributing to the dataset | per 1 kg reference flow | calibration; sampling plan; chain of custody; supplier/classing record; moisture method |
+| `cp_opening_route_records` | `opening_cleaning_blending` | opened cotton and rejects | production order; feeder/scale record; waste ticket | lot ids; equipment line; fibre type/origin; destination route; input mass; opened output mass; reject mass; internal return; runtime | reconcile line records and calibrated mass measurements. mass-weight only equivalent strata; keep carded/combed destinations and fibre types separate | kg; h | each lot or production order | same production period as reference output | every included opening/cleaning line | per 1 kg reference flow | calibration; route traceability; material reconciliation; waste destination |
+| `cp_carding_drawing_records` | `carding_drawing` | carded output/intermediate and card waste | production order; can/sliver mass; machine record; waste ticket | lot id; card/drawing line; destination route; fibre type/origin; input; output; internal return; waste class; runtime; quality checks | calibrated mass records reconciled to machine/transfer records. retain route/fibre-type strata; do not treat combing intermediate as a second final product | kg; h; declared quality units | each lot or production order | same production period as reference output | all included carding and drawing lines | per 1 kg reference flow | calibration; mass balance; line traceability; quality record |
+| `cp_combing_records` | `combing_preparation` | combed output, recovered noils product, or noils waste | production order; lap/sliver records; scale ticket; destination document | originating card lot; fibre type/origin; input mass; combed output; noils; other rejects; product/waste status; destination; runtime; quality checks | reconcile combing-line mass and transfer records. no carded-route aggregation; recovered noils product and waste rows are mutually exclusive | kg; h; declared quality units | each combed lot | same production period as reference output | all included combing preparation, combing, and post-drawing equipment | per 1 kg reference flow | calibration; lot linkage; mass balance; destination/status evidence; quality record |
+| `cp_energy_and_services` | `opening_cleaning_blending`; `carding_drawing`; `combing_preparation`; `site_services_packaging` | equipment and shared energy | meter; invoice; equipment power/runtime; fuel record | meter id; carrier; start/end readings; losses; generation; grid/supplier mix; equipment power; runtime; served process; allocation driver | submeter preferred; otherwise documented causal engineering allocation. assign directly first; allocate residual shared use causally; keep route/fibre-type strata | kWh; MJ; native fuel unit | continuous or shift readings; monthly invoice reconciliation | representative period aligned to product records | all equipment and shared services inside boundary | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet; conversion factor source |
+| `cp_waste_and_dust_records` | `opening_cleaning_blending`; `carding_drawing` | rejects, captured fibre, and dust | scale; collection-container log; waste transfer ticket | source process; material class; gross/tare/net mass; internal return; product recovery; waste destination; moisture basis | weigh each removal or representative container with reconciliation. internal returns netted once; external destinations kept separate | kg | each removal or shift; monthly reconciliation | same production period as reference output | every included line and dust collector | per 1 kg reference flow | scale calibration; container tare; transfer documentation; material classification |
+| `cp_water_auxiliary_packaging` | `site_services_packaging` | water, auxiliaries, product packaging, and packaging waste | meter; purchase record; formulation; bill of materials; shipment; waste ticket | water readings; auxiliary identity and mass; packaging material and mass; reusable cycles; shipped mass; packaging waste and destination | direct meter/weight or purchase-stock reconciliation. material-specific balance; causal allocation to served routes/products | kg; m3; item count | per lot when possible; monthly reconciliation | representative period aligned to product records | all included utilities and packaging | per 1 kg reference flow | meter/scale calibration; invoice; stock balance; bill of materials; waste ticket |
+| `cp_environmental_dust_release` | `site_services_packaging` | environmental particulate release | stack/fugitive test; airflow; collector record; maintenance log | release point; method; concentration; airflow; duration; capture efficiency; inlet/outlet loading; downtime; served process; occupational-monitoring flag | approved environmental emission method or documented mass balance; occupational samples retained separately. calculate release by route/fibre-type operating share only with documented causal data | kg; mg/m3; m3/h; h | legally required interval and after material process/control change; otherwise representative campaign | same production period as reference output | all relevant release points and fugitive routes | per 1 kg reference flow | method report; calibration; detection limit; airflow record; collector inspection; explicit non-use of occupational PEL as emission factor |
 
 ### Calculation Rules
 

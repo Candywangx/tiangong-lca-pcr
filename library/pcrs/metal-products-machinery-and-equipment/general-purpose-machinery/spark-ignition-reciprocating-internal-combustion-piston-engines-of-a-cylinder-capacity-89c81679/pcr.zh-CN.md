@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 完整可销售发动机净质量1 kg |
 | How well | 火花点火；往复式活塞设计；机动车辆用；总汽缸容量<=1000 cm3；已声明发动机族及验收状态 |
 | How long or cycle | 报告工厂的一个生产批次；本从摇篮到大门功能单位不含使用寿命 |
-| reference_flow_link | 下表定义的唯一参考产品流 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 汽缸容量不超过1000毫升的火花往复式活塞内燃机 `68b3d069-e54c-4940-bf73-0ecce68d5cef` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -82,6 +82,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `engine_manufacturing` | 发动机部件制造、清洗、装配与精整 | `required` | 始终纳入；仅记录所声明工厂边界内的活动与交换 | 前景生产 | 1 kg可销售发动机净产出 |
 | `production_line_test` | 生产线发动机热试 | `conditional` | 工厂为生产、合规或性能验收而运行完整发动机时纳入 | 前景质量试验 | 每生产批次的受试发动机质量和受试比例 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：发动机部件制造、清洗、装配与精整（`engine_manufacturing`）
 
@@ -98,7 +99,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量减去有记录的退料，再按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -113,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量减去有记录的退料，再按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -128,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量减去有记录的退料，再按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -143,7 +144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入所供发动机的物料清单质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -158,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：物料清单或注塑领用质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -173,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入所供发动机的物料清单质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -188,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按物理因果分配的电力，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_water`
@@ -203,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量工艺用水净投入，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_water`
@@ -218,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入清洗系统的氢氧化钠活性成分质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemicals`
@@ -233,7 +234,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物理因果分配至发动机制造的计量气体体积，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_water`
@@ -256,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已验收产出实测质量归一化为恰好1 kg参考产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_output_and_waste`
@@ -273,7 +274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离厂废铝净称量质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_output_and_waste`
@@ -288,7 +289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离厂黑色金属废料净称量质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_output_and_waste`
@@ -303,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往处理的碱性废水净计量或称量质量，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_output_and_waste`
@@ -320,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于发动机制造的实测或计算直接烟道CO2，按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -341,7 +342,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实际受试发动机总质量按1 kg可销售发动机净产出归一化；另行报告由此得到的受试比例
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -356,7 +357,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产试验消耗的实测汽油总量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -371,7 +372,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产试验消耗的试验台计量电力总量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -394,7 +395,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开生产试验的已验收发动机总质量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -413,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产试验产生的实测或计算CO2总量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -428,7 +429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产试验产生的实测一氧化碳总量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
@@ -443,11 +444,49 @@ sync_with: pcr.en-US.md
 - 数量规则：生产试验产生的实测氮氧化物总量按1 kg可销售发动机净产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每1 kg可销售发动机净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_production_test`
 - 来源：`us-ecfr-40-cfr-1065-15`
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：汽缸容量不超过1000毫升的火花往复式活塞内燃机 `68b3d069-e54c-4940-bf73-0ecce68d5cef`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：汽缸容量不超过1000毫升的火花往复式活塞内燃机 `68b3d069-e54c-4940-bf73-0ecce68d5cef`
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -459,16 +498,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `engine_manufacturing` | 材料投入 | 采购、领用、退料和物料清单记录 | 材料身份；牌号；采购状态；供应商；总领用；退料；发动机族；已验收产出质量 | 将采购与生产线领料记录同所声明发动机物料清单核对 | kg | 每次收货/领用；定期核对 | 完整且具有代表性的报告期或完整生产期 | 所声明工厂边界内全部设施 | 净领用量除以已验收发动机净质量 | 发票；材质证书；BOM版本；秤校准；核对记录 |
-| `cp_energy_and_water` | `engine_manufacturing` | 电力、水和天然气 | 公用工程计量与分配记录 | 表计编号；起止读数；单位；气体温压；分配驱动因子；生产质量 | 优先直接分表；否则采用有记录的因果分配 | MJ, kg, m3 | 连续或账单周期 | 与生产相同报告期 | 纳入的生产及配套表计 | 净消耗量除以已验收发动机净质量 | 表计校准；账单；分配工作表 |
-| `cp_cleaning_chemicals` | `engine_manufacturing` | 氢氧化钠 | 化学品领用与清洗槽管理记录 | 产品质量；浓度；活性比例；清洗槽补加；排放；发动机族通过量 | 称量或计量补加量并计算活性成分质量 | kg活性NaOH | 每次补加；每月核对 | 与生产相同报告期 | 全部纳入清洗系统 | 活性成分质量除以已验收发动机净质量 | 供应商证书；浓度测试；领用日志 |
-| `cp_output_and_waste` | `engine_manufacturing` | 已验收发动机与废物 | 生产、地磅、转移联单和处理记录 | 已验收发动机质量；干/加液状态；不合格质量；废料材质；废水质量；去向 | 经校准秤具或可追溯体积-密度换算 | kg | 每批或每次运输 | 与投入相同报告期 | 全部纳入发动机生产线与废物去向 | 先拆分材质特定废物，再除以已验收发动机净质量 | 秤校准；废物联单；验收记录；质量核对 |
-| `cp_direct_emissions` | `engine_manufacturing` | 直接燃烧排放 | 烟道测量或燃料碳计算 | 燃料量；碳含量；氧化基准；实测浓度；流量；运行时间 | 经批准测量或有记录的碳平衡 | kg | 每个监测区间或燃料批次 | 与生产相同报告期 | 分配至发动机线的全部场址内直接源 | 汇总直接排放后除以已验收发动机净质量 | 校准；实验室结果；燃料证书；计算审核 |
-| `cp_production_test` | `production_line_test` | 受试发动机、汽油、电力与尾气 | 试验台日志、燃料表、电表与排放测量 | 发动机编号；发动机质量；受试比例；时长；循环；燃料质量；电力；尾气流量；组分浓度；通过/不合格 | 关联同步试验台和生产批次记录，确定各试验区间的排放质量 | kg, MJ, h | 每次试验 | 与生产相同报告期 | 全部纳入生产试验台 | 汇总全部实测生产试验交换，仅除以一次已验收发动机净质量；不得对汇总测量值再次应用受试比例 | 仪器校准；试验工作表；批次追溯；通过/不合格记录 |
+| `cp_material_receipts` | `engine_manufacturing` | 材料投入 | 采购、领用、退料和物料清单记录 | 材料身份；牌号；采购状态；供应商；总领用；退料；发动机族；已验收产出质量 | 将采购与生产线领料记录同所声明发动机物料清单核对。净领用量除以已验收发动机净质量 | kg | 每次收货/领用；定期核对 | 完整且具有代表性的报告期或完整生产期 | 所声明工厂边界内全部设施 | 每 1 kg 参考流 | 发票；材质证书；BOM版本；秤校准；核对记录 |
+| `cp_energy_and_water` | `engine_manufacturing` | 电力、水和天然气 | 公用工程计量与分配记录 | 表计编号；起止读数；单位；气体温压；分配驱动因子；生产质量 | 优先直接分表；否则采用有记录的因果分配。净消耗量除以已验收发动机净质量 | MJ, kg, m3 | 连续或账单周期 | 与生产相同报告期 | 纳入的生产及配套表计 | 每 1 kg 参考流 | 表计校准；账单；分配工作表 |
+| `cp_cleaning_chemicals` | `engine_manufacturing` | 氢氧化钠 | 化学品领用与清洗槽管理记录 | 产品质量；浓度；活性比例；清洗槽补加；排放；发动机族通过量 | 称量或计量补加量并计算活性成分质量。活性成分质量除以已验收发动机净质量 | kg活性NaOH | 每次补加；每月核对 | 与生产相同报告期 | 全部纳入清洗系统 | 每 1 kg 参考流 | 供应商证书；浓度测试；领用日志 |
+| `cp_output_and_waste` | `engine_manufacturing` | 已验收发动机与废物 | 生产、地磅、转移联单和处理记录 | 已验收发动机质量；干/加液状态；不合格质量；废料材质；废水质量；去向 | 经校准秤具或可追溯体积-密度换算。先拆分材质特定废物，再除以已验收发动机净质量 | kg | 每批或每次运输 | 与投入相同报告期 | 全部纳入发动机生产线与废物去向 | 每 1 kg 参考流 | 秤校准；废物联单；验收记录；质量核对 |
+| `cp_direct_emissions` | `engine_manufacturing` | 直接燃烧排放 | 烟道测量或燃料碳计算 | 燃料量；碳含量；氧化基准；实测浓度；流量；运行时间 | 经批准测量或有记录的碳平衡。汇总直接排放后除以已验收发动机净质量 | kg | 每个监测区间或燃料批次 | 与生产相同报告期 | 分配至发动机线的全部场址内直接源 | 每 1 kg 参考流 | 校准；实验室结果；燃料证书；计算审核 |
+| `cp_production_test` | `production_line_test` | 受试发动机、汽油、电力与尾气 | 试验台日志、燃料表、电表与排放测量 | 发动机编号；发动机质量；受试比例；时长；循环；燃料质量；电力；尾气流量；组分浓度；通过/不合格 | 关联同步试验台和生产批次记录，确定各试验区间的排放质量。汇总全部实测生产试验交换，仅除以一次已验收发动机净质量；不得对汇总测量值再次应用受试比例 | kg, MJ, h | 每次试验 | 与生产相同报告期 | 全部纳入生产试验台 | 每 1 kg 参考流 | 仪器校准；试验工作表；批次追溯；通过/不合格记录 |
 
 ### 计算规则
 

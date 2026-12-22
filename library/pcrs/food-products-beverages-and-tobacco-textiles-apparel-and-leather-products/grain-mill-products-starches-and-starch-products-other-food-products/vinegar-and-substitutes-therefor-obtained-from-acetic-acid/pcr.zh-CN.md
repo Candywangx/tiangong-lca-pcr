@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净重 |
 | How well | 符合声明的产品标识、路线、酸度规格、物理形态、市场或司法管辖区规格及包装状态 |
 | How long or cycle | 在声明工厂门交付的一个生产批次或报告期产出；使用和储存期限不属于该参考功能 |
-| reference_flow_link | 功能单位由恰好 1 kg 声明的成品实现。仅当不存在更具体的真实流时，类别标记代表流才用于成品液态食醋。 |
+| reference_flow_link | `declared_gate_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 自醋酸中提炼出来的醋及醋的代用品 `20393649-bcc3-43f0-a2df-1a99c0005e29` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 具体产品名称和形态；发酵食醋或醋酸代用品路线；农产品基质或醋酸来源；酸度和检测基准；物理状态；散装或包装状态；地理和市场规格；生产技术；适用时的陈酿和热处理；选定的产品流 UUID 以及任何替换的理由 |
 
 构建前景数据包时，`Required qualifiers`（必需限定信息）中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由恰好 1 kg 声明的成品实现。仅当不存在更具体的真实流时，类别标记代表流才用于成品液态食醋。
 
 ## 4. 计量与单位规则
 
@@ -92,6 +94,7 @@ sync_with: pcr.en-US.md
 | `acetic_acid_formulation` | 食品级醋酸配制 | `conditional` | 选择醋酸代用品路线 | 稀释并配制食品级醋酸形成声明的食用代用品 | kg 生配制代用品 |
 | `finishing` | 调配、澄清、稳定与放行 | `required` | 全部路线 | 按路线进行调配、澄清、过滤、稳定和放行 | kg 成品散装产品 |
 | `packaging` | 初级与次级包装 | `conditional` | 声明的厂门产品为包装状态 | 灌装、封口、贴标并准备发运 | kg 净包装产品 |
+| `gate_accounting` | 申报门净产量核算 | required | 仅采用申报路线和交付点 | 仅作核算 | 1 kg |
 
 ### 过程：农业原料制备 (`feedstock_preparation`)
 
@@ -103,6 +106,8 @@ sync_with: pcr.en-US.md
 
 将 Grape must 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 制备后基质输出。
+
 - 选定流：Grape must
 - UUID 状态：未解析——拒绝了未能确立葡萄汁身份和参考属性的葡萄酒/葡萄汁合并类别候选。
 - 适用条件：仅适用于葡萄汁路线；当记录原料为葡萄酒、苹果酒、乙醇、糖、稻米或小麦时省略。
@@ -110,8 +115,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -127,8 +132,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -144,8 +149,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -161,8 +166,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -178,8 +183,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -195,8 +200,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -212,8 +217,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -229,8 +234,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -246,8 +251,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -263,8 +268,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -280,8 +285,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -297,8 +302,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -322,8 +327,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -341,8 +346,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -358,8 +363,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -375,8 +380,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -392,8 +397,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备后基质输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -410,6 +415,8 @@ sync_with: pcr.en-US.md
 
 将 Prepared fermentable agricultural substrate 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 含酒精液体输出。
+
 - 选定流：Prepared fermentable agricultural substrate
 - UUID 状态：未解析——未找到精确的内部中间体流身份。
 - 适用条件：仅当酒精发酵在场内进行时必须纳入；购入酒精或购入葡萄酒路线省略。
@@ -417,8 +424,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -434,8 +441,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -451,8 +458,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -468,8 +475,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -485,8 +492,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -502,8 +509,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -519,8 +526,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -536,8 +543,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -553,8 +560,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -570,8 +577,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -587,8 +594,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -604,8 +611,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -621,8 +628,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -638,8 +645,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -655,8 +662,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -672,8 +679,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -689,8 +696,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -706,8 +713,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -723,8 +730,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -740,8 +747,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -757,8 +764,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -774,8 +781,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -791,8 +798,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -816,8 +823,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -835,8 +842,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -852,8 +859,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -869,8 +876,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -886,8 +893,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -905,8 +912,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`spain-rd-661-2012-consolidated-2026`
@@ -922,8 +929,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含酒精液体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`mas-et-al-2014-wine-vinegar`
@@ -938,6 +945,8 @@ sync_with: pcr.en-US.md
 
 将 Alcoholic liquid for acetification 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 生发酵食醋输出。
+
 - 选定流：Alcoholic liquid for acetification
 - UUID 状态：未解析——未找到精确的内部含酒精中间体流身份。
 - 适用条件：发酵食醋路线必须纳入；醋酸代用品路线省略。
@@ -945,8 +954,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -962,8 +971,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -979,8 +988,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -996,8 +1005,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -1013,8 +1022,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`mas-et-al-2014-wine-vinegar`
@@ -1030,8 +1039,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1047,8 +1056,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1064,8 +1073,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1081,8 +1090,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1098,8 +1107,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1115,8 +1124,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1132,8 +1141,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1149,8 +1158,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1166,8 +1175,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1183,8 +1192,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1200,8 +1209,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1217,8 +1226,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1234,8 +1243,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1251,8 +1260,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1268,8 +1277,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1285,8 +1294,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1302,8 +1311,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1319,8 +1328,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1336,8 +1345,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1353,8 +1362,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1374,8 +1383,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的曝气和组成记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_process_operation`
 - 来源：`mas-et-al-2014-wine-vinegar`
@@ -1395,8 +1404,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -1414,8 +1423,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -1431,8 +1440,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -1448,8 +1457,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -1465,8 +1474,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -1484,8 +1493,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`mas-et-al-2014-wine-vinegar`
@@ -1501,8 +1510,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生发酵食醋输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`mas-et-al-2014-wine-vinegar`
@@ -1517,6 +1526,8 @@ sync_with: pcr.en-US.md
 
 将 Food-grade acetic acid, 98% 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 生配制代用品输出。
+
 - 选定流：Food-grade acetic acid, 98%
 - UUID 状态：未解析——拒绝了未确立食品级的工业级、纺织用途及未指定用途的 98% 醋酸候选。
 - 适用条件：醋酸代用品路线必须纳入；发酵食醋路线省略。
@@ -1524,8 +1535,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1541,8 +1552,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1558,8 +1569,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1575,8 +1586,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1592,8 +1603,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1609,8 +1620,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1626,8 +1637,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1643,8 +1654,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1660,8 +1671,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1677,8 +1688,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1694,8 +1705,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1711,8 +1722,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1728,8 +1739,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1745,8 +1756,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1762,8 +1773,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1779,8 +1790,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1796,8 +1807,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1813,8 +1824,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1830,8 +1841,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1847,8 +1858,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1864,8 +1875,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1881,8 +1892,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1898,8 +1909,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1915,8 +1926,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1932,8 +1943,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -1957,8 +1968,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1976,8 +1987,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -1993,8 +2004,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2010,8 +2021,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 生配制代用品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2028,6 +2039,8 @@ sync_with: pcr.en-US.md
 
 将 Raw fermentation vinegar 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 成品散装产品。
+
 - 选定流：Raw fermentation vinegar
 - UUID 状态：未解析——未找到精确的生发酵食醋流。
 - 适用条件：仅适用于发酵食醋路线；对同一产品批次与生代用品投入互斥。
@@ -2035,8 +2048,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2052,8 +2065,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2069,8 +2082,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2086,8 +2099,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2103,8 +2116,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2120,8 +2133,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2137,8 +2150,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2154,8 +2167,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2171,8 +2184,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2188,8 +2201,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2205,8 +2218,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2222,8 +2235,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
 - 来源：`spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2239,8 +2252,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2256,8 +2269,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2273,8 +2286,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2290,8 +2303,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2307,8 +2320,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2324,8 +2337,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2341,8 +2354,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2358,8 +2371,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2375,8 +2388,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2392,8 +2405,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2409,8 +2422,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2426,8 +2439,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2443,8 +2456,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2460,8 +2473,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2477,8 +2490,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2494,8 +2507,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2511,8 +2524,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2528,8 +2541,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2545,8 +2558,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2562,8 +2575,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -2587,7 +2600,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在声明厂门处实测的净放行质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 声明的成品散装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_identity_output`
@@ -2604,7 +2617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在声明厂门处实测的净放行质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 声明的成品散装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_identity_output`
@@ -2623,8 +2636,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2640,8 +2653,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2657,8 +2670,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2674,8 +2687,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2691,8 +2704,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2708,8 +2721,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2727,8 +2740,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2744,8 +2757,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2761,8 +2774,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2778,8 +2791,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2795,8 +2808,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2812,8 +2825,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2829,8 +2842,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2846,8 +2859,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2863,8 +2876,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2880,8 +2893,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2897,8 +2910,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2914,8 +2927,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2931,8 +2944,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据采集的运行、排放或组成数据进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品散装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`jrc-fdm-bref-2019`
@@ -2954,7 +2967,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2971,7 +2984,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2981,6 +2994,8 @@ sync_with: pcr.en-US.md
 
 将 Glass bottle for food liquids 作为一个独立计量的交换记录。
 
+原始记录基准　每 kg 净包装产品。
+
 - 选定流：Glass bottle for food liquids
 - UUID 状态：未解析——拒绝了平板玻璃和玻璃罐候选，因为两者均未确立食品液体用瓶身份。
 - 适用条件：仅当玻璃瓶随声明产品离厂时纳入；塑料容器路线省略。
@@ -2988,8 +3003,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3005,8 +3020,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3022,8 +3037,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3039,8 +3054,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3056,8 +3071,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3073,8 +3088,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3090,8 +3105,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3107,8 +3122,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3124,8 +3139,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3141,8 +3156,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3158,8 +3173,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3175,8 +3190,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量、称量或批记录数量，并与采购、库存、转移或发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3192,8 +3207,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3209,8 +3224,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3226,8 +3241,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3243,8 +3258,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或依据功率和运行时间形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3260,8 +3275,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3277,8 +3292,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3294,8 +3309,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3311,8 +3326,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3328,8 +3343,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3345,8 +3360,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3362,8 +3377,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3379,8 +3394,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3396,8 +3411,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3413,8 +3428,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3430,8 +3445,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3447,8 +3462,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3464,8 +3479,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3481,8 +3496,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3498,8 +3513,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3515,8 +3530,8 @@ sync_with: pcr.en-US.md
 - 数量规则：分表、发票、称量或有记录的分配用量，并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`jrc-fdm-bref-2019`
@@ -3540,7 +3555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含包装质量的实测净灌装产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_identity_output`
@@ -3557,7 +3572,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含包装质量的实测净灌装产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_identity_output`
@@ -3576,8 +3591,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3593,8 +3608,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3610,8 +3625,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3627,8 +3642,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3644,8 +3659,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3661,8 +3676,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3678,8 +3693,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
@@ -3695,13 +3710,51 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运量或有记录的物料平衡结果；保留去向特定记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`jrc-fdm-bref-2019`
 
 ##### 基本流
+
+### 过程：申报门净产量核算（`gate_accounting`）
+
+这里只核对申报量，不新增实际工序、损耗或资源消耗。
+
+#### 输入
+
+##### 产品流
+
+###### 由最后一个纳入工序转入（`declared_gate_transfer`）
+
+仅转入申报门处的最终合格产出。汇总时与该工序产出抵销，不叠加中间产物或备选路线产量。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
+
+#### 输出
+
+##### 产品流
+
+###### 申报参考输出（`declared_gate_output`）
+
+同一产品只申报一次，沿用所选路线对应的流标识、状态及限定条件。
+
+- 选定流：第 3 节所定义的所选路线放行产品
+- 流属性/单位：质量 / kg
+- 数量规则：1 kg
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：不适用（`not_applicable`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：身份参考（`identity_reference`）
 
 ## 7. 分配与共产品处理
 
@@ -3714,17 +3767,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_product_identity_output` | `finishing`; `packaging` | 成品标识和产出 | 放行、实验室和发运记录 | 产品名称；路线；基质或醋酸来源；酸度；方法；物理形态；处理；包装状态；流 UUID；批次；净重；换算时的密度 | 核对质量放行和经校准的质量记录；记录所选流为何精确匹配或为何属于已披露代理 | kg 加声明的质量单位 | 每批次，按月或年汇总 | 有代表性的连续 12 个月，或声明的较短生产活动中的全部批次 | 每个纳入场址和生产线 | 按产品和路线汇总放行净重；获得独立结果前不得跨路线平均 | 校准、实验室方法、批次放行、流选择记录、发运核对 |
-| `cp_material_inputs` | 所有耗用物料的过程 | 原料、醋酸、水、培养物、配料、辅料和内部转移 | 收货、库存、配方、计量和转移记录 | 物料标识；供应商；流 UUID；批次；路线；数量；单位；浓度；密度；期初库存；收货；期末库存；退货；内部转移 | 将采购和库存移动与批次领用核对；区分内部循环和外部输入 | kg 或带换算证据的声明原始单位 | 每次收货和每批次 | 与产品产出相同期间 | 每个纳入场址和路线 | 消耗量等于期初库存加收货减期末库存、退货和有记录转移；路线分离后再归一化 | 供应商规格、秤或仪表校准、库存核对、批次单 |
-| `cp_energy_utilities` | 所有过程 | 电力、燃料、蒸汽、冷却、水和清洁公用工程 | 分表、发票和运行记录 | 仪表 id；载能体；期初和期末读数；数量；单位；过程或生产线；运行小时；分配驱动 | 优先使用过程分表；否则用有记录物理驱动分配设施总量并与发票核对 | 声明的能量或质量单位 | 连续或每批次；按月汇总 | 与产品产出相同期间 | 每个纳入场址 | 扣除排除用途，分配直接计量，用有记录方法分配剩余总量，再归一化至适用过程产出 | 仪表校准、发票核对、分配工作表 |
-| `cp_process_operation` | `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation`; `finishing` | 路线和运行状态 | 批次日志和控制系统记录 | 路线；设备；起止时间；输入和输出批次；技术；曝气或混合基准；温度；陈酿时长；过滤；热处理；返工 | 获取同步的批次和控制系统记录；链接全部内部中间体转移 | 声明的运行单位 | 每批次 | 报告期内全部批次 | 每条纳入生产线 | 保留批次级路线标识；只汇总同类产品和技术 | 签署批次记录、控制系统导出、偏差日志 |
-| `cp_process_outputs` | `feedstock_preparation`; `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation` | 内部中间产出 | 经校准容器、秤和转移记录 | 中间体标识；批次；质量或体积；密度；浓度；发送方；接收方；损失 | 核对发送方和接收方转移记录，并用实测密度进行体积换算 | kg | 每次转移 | 报告期内全部转移 | 每个纳入场址 | 汇总核对后接受的转移；保持路线特定中间体分离 | 校准、成对转移记录、质量平衡核对 |
-| `cp_waste_emissions` | 所有过程 | 废物、废水和直接排放 | 废物票据、废水计量和分析、排放监测及计算记录 | 流标识；状态；数量；单位；去向；处理；化石或生物源基准；采样和计算方法 | 尽可能在源头测量；否则根据采集的活动数据作有记录计算，不得虚构因子 | kg 或声明的排放单位 | 每次发运、排放、采样或批次；按月汇总 | 与产品产出相同期间 | 每个纳入场址和排放点 | 按流和去向汇总；归一化前保持测量和计算结果分离 | 联单、实验室报告、仪表校准、公式和输入追溯 |
-| `cp_packaging_records` | `packaging` | 包装材料、包装产品和废料 | 物料清单、领用、计数、灌装重量和拒收记录 | 包装材料；供应商；流 UUID；单件质量；领用件数；包装件数；拒收；净灌装质量 | 核对包装领用、拒收和包装件数；用实测单件质量核验件数到质量的换算 | kg | 每次包装运行 | 报告期内全部纳入运行 | 每条纳入包装线 | 按包装材料汇总；按产品净重而非包装总重归一化 | 包装规格、抽样称量、灌装控制和拒收记录 |
+| `cp_product_identity_output` | `finishing`; `packaging` | 成品标识和产出 | 放行、实验室和发运记录 | 产品名称；路线；基质或醋酸来源；酸度；方法；物理形态；处理；包装状态；流 UUID；批次；净重；换算时的密度 | 核对质量放行和经校准的质量记录；记录所选流为何精确匹配或为何属于已披露代理。按产品和路线汇总放行净重；获得独立结果前不得跨路线平均 | kg 加声明的质量单位 | 每批次，按月或年汇总 | 有代表性的连续 12 个月，或声明的较短生产活动中的全部批次 | 每个纳入场址和生产线 | 每 1 kg 参考流 | 校准、实验室方法、批次放行、流选择记录、发运核对 |
+| `cp_material_inputs` | 所有耗用物料的过程 | 原料、醋酸、水、培养物、配料、辅料和内部转移 | 收货、库存、配方、计量和转移记录 | 物料标识；供应商；流 UUID；批次；路线；数量；单位；浓度；密度；期初库存；收货；期末库存；退货；内部转移 | 将采购和库存移动与批次领用核对；区分内部循环和外部输入。消耗量等于期初库存加收货减期末库存、退货和有记录转移；路线分离后再归一化 | kg 或带换算证据的声明原始单位 | 每次收货和每批次 | 与产品产出相同期间 | 每个纳入场址和路线 | 每 1 kg 参考流 | 供应商规格、秤或仪表校准、库存核对、批次单 |
+| `cp_energy_utilities` | 所有过程 | 电力、燃料、蒸汽、冷却、水和清洁公用工程 | 分表、发票和运行记录 | 仪表 id；载能体；期初和期末读数；数量；单位；过程或生产线；运行小时；分配驱动 | 优先使用过程分表；否则用有记录物理驱动分配设施总量并与发票核对。扣除排除用途，分配直接计量，用有记录方法分配剩余总量，再归一化至适用过程产出 | 声明的能量或质量单位 | 连续或每批次；按月汇总 | 与产品产出相同期间 | 每个纳入场址 | 每 1 kg 参考流 | 仪表校准、发票核对、分配工作表 |
+| `cp_process_operation` | `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation`; `finishing` | 路线和运行状态 | 批次日志和控制系统记录 | 路线；设备；起止时间；输入和输出批次；技术；曝气或混合基准；温度；陈酿时长；过滤；热处理；返工 | 获取同步的批次和控制系统记录；链接全部内部中间体转移。保留批次级路线标识；只汇总同类产品和技术 | 声明的运行单位 | 每批次 | 报告期内全部批次 | 每条纳入生产线 | 每 1 kg 参考流 | 签署批次记录、控制系统导出、偏差日志 |
+| `cp_process_outputs` | `feedstock_preparation`; `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation` | 内部中间产出 | 经校准容器、秤和转移记录 | 中间体标识；批次；质量或体积；密度；浓度；发送方；接收方；损失 | 核对发送方和接收方转移记录，并用实测密度进行体积换算。汇总核对后接受的转移；保持路线特定中间体分离 | kg | 每次转移 | 报告期内全部转移 | 每个纳入场址 | 每 1 kg 参考流 | 校准、成对转移记录、质量平衡核对 |
+| `cp_waste_emissions` | 所有过程 | 废物、废水和直接排放 | 废物票据、废水计量和分析、排放监测及计算记录 | 流标识；状态；数量；单位；去向；处理；化石或生物源基准；采样和计算方法 | 尽可能在源头测量；否则根据采集的活动数据作有记录计算，不得虚构因子。按流和去向汇总；归一化前保持测量和计算结果分离 | kg 或声明的排放单位 | 每次发运、排放、采样或批次；按月汇总 | 与产品产出相同期间 | 每个纳入场址和排放点 | 每 1 kg 参考流 | 联单、实验室报告、仪表校准、公式和输入追溯 |
+| `cp_packaging_records` | `packaging` | 包装材料、包装产品和废料 | 物料清单、领用、计数、灌装重量和拒收记录 | 包装材料；供应商；流 UUID；单件质量；领用件数；包装件数；拒收；净灌装质量 | 核对包装领用、拒收和包装件数；用实测单件质量核验件数到质量的换算。按包装材料汇总；按产品净重而非包装总重归一化 | kg | 每次包装运行 | 报告期内全部纳入运行 | 每条纳入包装线 | 每 1 kg 参考流 | 包装规格、抽样称量、灌装控制和拒收记录 |
 
 ### 计算规则
 
