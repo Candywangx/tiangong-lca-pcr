@@ -44,7 +44,7 @@ UN完整类别为社会协助成分占主导的残疾人职业康复，注释明
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | F目的/主导及相邻决定；实际资格/需求/功能/阶段/任务/程度/质量/时长/角色；渠道/场所/个体团体异步完成；W/N_F；准备/部分/失败及有界安置追踪责任；供应原生R/阶段；商品/model_route及全受益者分配；实际库存/资产/能量/运输/数字/归趋；不确定性 |
+| 必需限定信息 | F目的/主导及相邻决定; 实际资格/需求/功能/阶段/任务/程度/质量/时长/角色; 渠道/场所/个体团体异步完成; W/N_F; 准备/部分/失败及有界安置追踪责任; 供应原生R/阶段; 商品/model_route及全受益者分配; 实际库存/资产/能量/运输/数字/归趋; 不确定性 |
 
 产品UUID留空并在manifest逐行声明未解决。已核验物品数量属性/单位组只支持明确接触计数，不是产品身份或相等效果。不同评估、工作练习任务、适配、工作衔接阶段、需求、时长或渠道不因均计1就可互换。不设默认就业结果、避免补助/医疗、收入或商品替代信用。
 
@@ -513,7 +513,7 @@ UN完整类别为社会协助成分占主导的残疾人职业康复，注释明
 
 以下为作者前景LCA操作方法，待科学审核。UN定义统计类别；ILO提供更广工作场所/个体需求/实际适配背景；GHG提供通用服务/边界/物理分配背景。它们均不规定本接触单位、材料任务、团体人数、时长、设备、寿命或资源/就业因子。输入有限，数量/时间非负，实测密度/单位质量/寿命/原生R/驱动及N_F分母为正，匹配F/功能/单位/周期。适用换算或质量未知仍为缺口。
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_count | reference_service | 对预声明一个F及W，N_F=实际履行约定功能/任务程度、质量及时长的唯一对象接触终点数。计实际交付支持，不计就业、仅出席、预约、消息或人员分钟。评估、实践任务支持、适配和工作衔接接触分属不同F。个体/团体/远程/异步完成须按该F证实，完整课程不默认为一次接触。部分/失败接触另记，资源归实际负责F或明确失败/容量账，不改标完成。要求N_F>0，原始产出N_F再N_F/N_F=1 Item(s)。 | cp_service; cp_reference_service | N_F Item(s) | `ghg-product-2011` |
 | calc_share | all inventory rows | 声明原始pool_unallocated、cohort_attributed或per_F及model_route。互斥池q_attr=q_directF+s_F*q_shared，s_F=d_F/H_all，H_all>0、0<=d_F<=H_all。一次全受益者物理划分含全部实际康复队列、教育/临床/其他用户、商品生产及适用备用/失败责任，份额和为1。采用实际任务/负载/面积时间/材料/路线驱动，不假定障碍/出席强度相等。已归属F量不再乘共享或商品份额。联合来源路线的联合服务/商品池在一次声明功能拆分前不作功能间分配，不同时作为已分配服务导出。 | 各原生协议; cp_service | q_attr | `ghg-product-2011` |
@@ -522,7 +522,7 @@ UN完整类别为社会协助成分占主导的残疾人职业康复，注释明
 | calc_water | water | 采用实测质量或m_kg=V_m3*rho_kg_per_m3，实际密度/条件有据且为正。保留任务/来源及储量/滞留/非排水/排水平衡、直接F与全受益者池及实际商品/其他用户范围，只归属一次。 | cp_water | water_attr kg | `ghg-product-2011` |
 | calc_stock | soap, paper, toner, fabric, thread | 逐准确产品/配方/批次，Q_net=U0+X_in-U1-X_ret-X_out为未用库净提取量，不是工场毛领料或最终产品纳入量。U0/U1为排除在制的期初/期末未用库存，X_ret/X_out仅为外部未用退回/转交。内部可复用返库R进入未用库平衡，体现于U1或其后再次毛领料G，不得再作为外部X_ret/X_out扣减。内部领料不是外部接收。布/线核对U0+X_in+R=U1+G+X_ret+X_out+S，因此Q_net=G-R+S，其中G为未用库向工场毛领料，S为G外实际未用库丢弃/有据损失。W0/W1在制库存不纳U0/U1，仅进入calc_workshop。对fabric/thread，Q_net只是未用库净提取实物量，须经calc_workshop完整关联闭批次与功能/队列匹配后才进入环境归属，不能直接按当前W的N_F缩放；G/R仍为桥接记录，不作新增交换。未用采购不是净提取。 纸/物品质量=数量乘实测干单件质量；布质量=实际面积乘实测正面密度；线质量=实际长度乘实测正线密度，单位匹配。溶液m=V*rho采用实际条件，不用有效质量或盒体质量。成品与组分、完整打印/模块阶段互斥。复用库存/归还剩余不是废物。 | 各准确库存协议 | 原生未用库净提取量 | `ghg-product-2011` |
 | calc_workshop | fabric, thread, machine, workbench, bag, fabric_waste, thread_waste | 逐实际任务/批次及材料，在匹配干质量/组成基准下，W0+G=P_mat+D_proc+R+W1+L_proc。W0/W1为期初/期末在制，G为未用库毛领料，P_mat为该材料纳入验收商品的质量，D_proc为实际工场不合格/废料，R为实际返至同一未用库的可复用材料，L_proc为有据工场损失，各项互斥。留在工场的可复用材料仍属W1，不同时计R或U1。因此G-R=P_mat+D_proc+L_proc+W1-W0且Q_net=G-R+S，不得以已净额Q_net作毛投入又把R计为出口。未用库S不入工场平衡。功能负担分配前保留完整实物账。 康复协助/任务支持与独立有用/销售商品为不同功能。先拆直接材料/设备/支持负担，仅剩余联合负担按有据全受益者物理任务/材料/负载/时间关系分配一次。拆负担向量时保留独立实物量。经济回退须记录物理驱动无法使用、实际价格/周期及敏感性，不设默认比例或销售收入抵扣。 本类跨期库存相关工场资源选择完整关联闭批次路径：逐批定义资源窗口W_B和实际功能/输出队列K，保留各事件W及原实物双账。W_B须覆盖批次首次用料、全部加工/支持/返工/失败及所声明功能终点；在所选物理边界该批次期初/期末在制及成品须均已闭合为零，实际完工/转出/丢弃及功能资源均有完整关联。若已有期初WIP/成品，回溯/扩展W_B至其真实前期用料/加工和全部功能历史；不能把期初负担默认零，无法重构则保持未闭/待核。未用库U0/U1仍按原账及真实供应批次历史处理，不要求把未使用采购计入；实物G/R/S及W0/W1方程不变。W_B内汇集所有实际期段原生投入和加工向量，保留各期供应R/单位/来源版本/阶段及既往分配引用，早期已计项不重计；单期Q_net只保留记录，不直接除当期N_F。先按已有规则拆分直接功能，再对完整批次剩余联合负担在全部实际康复队列、商品及其他受益者间按有据物理关系分一次。实际先期已履行康复任务所用资源须归其实际K一次；不因实物仍为WIP就全部递延给商品，也不机械扣所有WIP差额。完整批次匹配后，只将实际归K的B_F_K送到calc_normalize，商品负担和物理数量独立。资源窗口W_B不等于输出队列窗口；不得把全部批次负担除单一期N_F，或只按后期完成商品的接触数归一。所有关联批次必须完整；未闭/无完成批次保留实物、实际加工及待归属负担/残差，不报零或完整强度，不只挑成功/闭合批次而隐去未闭责任。 | cp_fabric; cp_thread; cp_machine; cp_workbench; cp_bag; 具体废物 | 实物批次及独立功能负担 | `ghg-product-2011` |
-| calc_goods | bag | N_bag计实际验收独立功能袋，不仅按销售；期初成品+验收生产=期末成品+销售/转交+丢弃，各项互斥。联合多产出来源路线记录实际N_F及N_bag实物产出和全部联合负担，明确一次分配规则，袋数不乘负担份额。已分配服务路线仅导出服务归属负担和参考产出，商品在独立关联生产账/模型中，不在已分配服务内再作正共产品信用。不并用两路线，不推避免常规商品。即使有商品，N_F=0不产生服务强度。 对库存相关工场采用calc_workshop的完整关联闭批次；成品期初/期末、验收生产、转出/处置和实际功能历史须贯穿W_B闭合，不按单期销售或库存变化再计制造。商品及其负担关联到唯一批次/生产记录，不在后来销售/转移时再次成为新的生产负担；N_bag仍是实际验收生产数、不乘负担份额。已有joint-source或已分配service-only路线保持互斥。 | cp_bag; cp_service; 实际批次及销售账 | N_bag and chosen model_route | `ghg-product-2011` |
+| calc_goods | bag | N_bag计实际验收独立功能袋，不仅按销售；期初成品 opening_finished + 验收合格产量 accepted_produced = 期末成品 closing_finished + 销售或转交量 + 丢弃量，各项互斥。联合多产出来源路线记录实际N_F及N_bag实物产出和全部联合负担，明确一次分配规则，袋数不乘负担份额。已分配服务路线仅导出服务归属负担和参考产出，商品在独立关联生产账/模型中，不在已分配服务内再作正共产品信用。不并用两路线，不推避免常规商品。即使有商品，N_F=0不产生服务强度。 对库存相关工场采用calc_workshop的完整关联闭批次；成品期初/期末、验收生产、转出/处置和实际功能历史须贯穿W_B闭合，不按单期销售或库存变化再计制造。商品及其负担关联到唯一批次/生产记录，不在后来销售/转移时再次成为新的生产负担；N_bag仍是实际验收生产数、不乘负担份额。已有joint-source或已分配service-only路线保持互斥。 | cp_bag; cp_service; 实际批次及销售账 | N_bag and chosen model_route | `ghg-product-2011` |
 | calc_device | laptop, printer, machine, workbench | 逐实际资产保留期初新/旧/在用/借用库存、保管/转交/归还、全用户生产/康复/其他功能、实际容量及相同寿命驱动。选择实际设备使用小时或含归属备用/故障的可用小时，分子与寿命H_life>0采用同一驱动。Q_device为已归属F原生device*h，不再乘共享份额。原生供应服务R device*h与展开B_attr=B_life*Q_device/H_life互斥，不再除寿命。已含制造/修理/供电/电池/终阶段不重复。旧/借资产既非零也非再新制造，转交不是退役/避免采购。全用户/全时期累计完整寿命份额<=1，完整寿命闭合1；寿命变化/提前退役/超额须保留历史重估剩余份额，不重置/截去超额。仅采每自身实际驱动/供电/充电/电池架构，手动/液压缺席须证据，未知仍缺口。 | cp_laptop; cp_printer; cp_machine; cp_workbench | Q_device device*h或B_attr | `ghg-product-2011` |
 | calc_building | building | Q_area=A_directF*y_W+sum A_shared*y_W*s_F为匹配实际W/年约定及全受益者功能/就绪的已归属原生m2*year，不二次分配。原生供应R m2*year与展开B_attr=B_life*Q_area/(A_all*L_year)互斥，A_all,L_year>0；服务量与展开向量不并交换或再除寿命。保留全用户/全时期累计完整寿命份额<=1及闭合1、历史分配、修订剩余寿命/提前退役/未用容量责任。实际适配建设/装修纳寿命向量或独立有据资产/材料，不并记。 | cp_building | Q_area m2*year或B_attr | `ghg-product-2011` |
 | calc_transport | travel | q_vehiclekm=sum实际路段km乘全对象停靠/负荷/空间中的一次实际F责任份额，含归属失败出访/空驶/返程。已归属F路段不再分配；客km/吨km须实际负荷及匹配供应参考，不按标签替换。完整外购服务与同路段自营燃料/车辆/驾驶/排放阶段互斥；自营另实测准确燃料、单位换算/密度/能量、车辆寿命及有据实际排放。 | cp_travel | q_attr vehicle*km | `ghg-product-2011` |
@@ -534,7 +534,7 @@ UN完整类别为社会协助成分占主导的残疾人职业康复，注释明
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_function | reference_service | 实际社会协助主导、残疾相关需求/资格、选定功能/阶段/任务程度、合格角色、所需/交付质量/可及/沟通及实测时长。不同阶段/需求/渠道不互换，不把全部残疾培训或作业疗法归本类。不设通用就业准备程度、年龄或课时。 | `unsd-cpc3-2025`; `ilo-workplace-disability-2002` |
 | dq_trace | all inventory rows | 代表性工作量/任务/需求及季节，样本量、实际团体/数字约定、原生库存/资产/供电/供应R及商品/功能分配证据。保留准备/失败/未结/追踪范围、不确定性、身份/归趋缺口及寿命/容量情景。保护参与者隐私。就业结果可另测，但不筛选分母或给默认信用。 | `ghg-product-2011` |
@@ -561,8 +561,8 @@ UN完整类别为社会协助成分占主导的残疾人职业康复，注释明
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version3.0 Explanatory Notes (30June2025), complete originalPDF51193411/93412;510parent934/residential;50893193;445–446851;498/505education. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别要求社会协助主导并排除教育主导功能，实际相邻功能区别 |
-| ilo-workplace-disability-2002 | official_guidance | ILO Managing disability in the workplace: ILO code of practice (2002), originalPDF12–15 objective/definitions and40–47 job retention/assessment/rehabilitation/adjustments/confidentiality, PDFium text. https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/documents/publication/wcms_103324.pdf | 更广工作场所个体需求、协作及实际评估/适配背景，不作CPC定义或通用设备调整需求。不采用法律义务、课程/团体/就业/资源因子 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位/边界/物理共产品分配；接触、任务、库存/寿命/原生R及模型路线公式为PCR作者LCA操作 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes (30 June 2025), original PDF pages 511 (93411/93412), 510 (parent 934/residential), 508 (93193), 445–446 (851), 498/505 (education). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别要求社会协助主导并排除教育主导功能，实际相邻功能区别 |
+| ilo-workplace-disability-2002 | official_guidance | ILO Managing disability in the workplace: ILO code of practice (2002), original PDF 12–15 objective/definitions and 40–47 job retention/assessment/rehabilitation/adjustments/confidentiality, PDFium text. https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/documents/publication/wcms_103324.pdf | 更广工作场所个体需求、协作及实际评估/适配背景，不作CPC定义或通用设备调整需求。不采用法律义务、课程/团体/就业/资源因子 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), PDF 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用GHG服务单位/边界/物理共产品分配；接触、任务、库存/寿命/原生R及模型路线公式为PCR作者LCA操作 |

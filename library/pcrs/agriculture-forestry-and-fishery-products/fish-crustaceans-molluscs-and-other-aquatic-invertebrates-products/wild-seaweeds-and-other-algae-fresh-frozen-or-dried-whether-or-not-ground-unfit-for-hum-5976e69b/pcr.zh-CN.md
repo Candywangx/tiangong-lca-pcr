@@ -46,7 +46,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 物种/混合物；野生来源及采收水体及地点；附着/漂流/岸滩漂积方式；采收期；不适于人类食用的实际等级/质量证据及接收市场；鲜/冻/干/磨碎物态；水分方法及湿基比例；干物质和盐/灰分/杂质；沥水/冰基准；粒径；声明出厂边界；储存时间/温度；分配及上游供应数据边界 |
+| 必需限定信息 | 物种/混合物; 野生来源及采收水体及地点; 附着/漂流/岸滩漂积方式; 采收期; 不适于人类食用的实际等级/质量证据及接收市场; 鲜/冻/干/磨碎物态; 水分方法及湿基比例; 干物质和盐/灰分/杂质; 沥水/冰基准; 粒径; 声明出厂边界; 储存时间/温度; 分配及上游供应数据边界 |
 
 构建数据包时必须在元数据或等效字段声明全部必需限定信息；缺项使参考流定义不完整。产品及未验证辅助流保留具体名称，不赋予未经核实的 UUID。
 
@@ -894,7 +894,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 
 ### 计算规则
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | normalize_batch | 所有清单行 | 维持两个不叠加视图：(1) 用于质量、库存及内部转移核对的未分配实物事件台账；(2) 用于产品及寿命服务负荷的归属 LCI 台账。先核实物守恒再分配，不得将原台账总量与其分配后量相加。每个最终 LCI 行仅计算一次 q = 可归属产品群数量 / B；若该行数量已包含 / B，不得再除。B 仅计唯一首次合格生产放行，排除往期成品出库、复检、退回及返工重新放行。继承在制品/成品库存和失败批次负荷，将实际返工投入/包装及损失归于原产品群，不重复计产量。无新增产量期保留原产品群调整或单独披露返工服务视图，不得除以零或稀释负荷。 | 批次交换量; B; cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning | 每 1 kg 参考流的数量 | ghg-product-standard-2011 |
 | calc_stage_trace | all inventory rows | 各协议仅用于其指定过程中的适用事件。按批次和事件 ID 配对转移两端。共享库存和资产只登记一次，各阶段份额须与同一本总账核对。下游清单行汇总多个阶段时保留来源阶段 ID，不再叠加底层事件。 转出和接收按相同实物基准核对。分流须在分配前与所有去向、损耗和库存变动闭合。仅在合并边界内抵消成对内部转移，保留外部供应带入的负荷。 | cp_mass_wild_collection; cp_mass_conditioning; cp_capital_wild_collection; cp_capital_conditioning | 归一化前已核对的各阶段记录 |  |
@@ -913,7 +913,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_identity | 全部生物质行 | 核实野生来源、分类单元、实际非人类食用等级、物态及兼容上游负荷；通用流身份不足以证明。 | 来源/等级及供应记录 |
 | dq_period | 所有清单行 | 覆盖同一代表期、场址和批次；披露季节性、失败、缺口、分配、库存结转及不确定性。 | cp_mass_wild_collection; cp_mass_conditioning; cp_activity_wild_collection; cp_activity_conditioning; cp_waste_wild_collection; cp_waste_conditioning; cp_emissions_wild_collection; cp_emissions_conditioning |
@@ -950,7 +950,7 @@ FAO 与 NRW 来源限海洋大型藻及所述路线；不支持淡水藻、微�
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
 | fao-seaweed-industry-2003 | handbook | D. J. McHugh (2003), A guide to the seaweed industry, FAO Fisheries Technical Paper 441, chapters 4 and 9; https://www.fao.org/4/Y4765E/y4765e07.htm ; https://www.fao.org/4/Y4765E/y4765e0c.htm ; retrieved 2026-12-09 | 野采、工业原料生物质、干燥/磨碎及独立提取物的历史案例；不是现行法律批准、不可食用认证或默认数值 |
 | nrw-seaweed-hand-harvesting-2022 | official_guidance | Natural Resources Wales, Detailed Guidance for Seaweed Hand Harvesting, GN011 version 2.0 (December 2022), pp. 2, 7, 11–13 and 22–24; https://naturalresources.wales/media/696117/gn-011-detailed-guidance-harvesting-seaweed.pdf ; retrieved 2026-12-09 | 场址/物种、附着/漂流、恢复及生态扰动披露；仅威尔士手采语境，无通用配额 |

@@ -42,7 +42,7 @@ sync_with: pcr.en-US.md
 | 参考流属性 | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
 | 参考单位 | Item(s) |
-| 必需限定信息 | F功能/任务组合/程度；年龄/需求/急性程度/依赖；强度/时长；资质及团队角色；非住院状态；场所/渠道；实际交付终点；计划/交付/待命/失败工作；护理计划及产妇/社会照护拆分；W/N_F；供应方/转介责任；出行；库存/资产/供应阶段；分配/不确定性 |
+| 必需限定信息 | F功能/任务组合/程度; 年龄/需求/急性程度/依赖; 强度/时长; 资质及团队角色; 非住院状态; 场所/渠道; 实际交付终点; 计划/交付/待命/失败工作; 护理计划及产妇/社会照护拆分; W/N_F; 供应方/转介责任; 出行; 库存/资产/供应阶段; 分配/不确定性 |
 
 每份前景包须声明适用限定。参考护理产品UUID未确认，保持空值。已核验数量属性/单位组只计一个已定义F单位，绝不提供护理产品身份。一分钟、一条文字、一次尝试出诊、预约或每名团队成员不自动构成完整护理单位。不将伤口护理、复杂持续照护与简短建议混成等价数量强度，须明确同质F分层。
 
@@ -522,24 +522,24 @@ sync_with: pcr.en-US.md
 
 以下为本PCR作者提出的前景操作化方法，待独立科学审核。UN定义类别；护理/健康访视来源示例任务及变化需求/渠道；GHG指导提供通用功能单位/边界/分配原则。均未规定这些公式、清单剂量/范围或通用临床配方。所有输入有限；原生量及时长非负，密度/单件质量/寿命及供应商/驱动分母为正，且F、单位、组成、场址/系统及周期匹配。未知换算/残差保持缺口。原生量生产、一次物理归属、供应商q/R缩放及一次N_F归一为独立阶段。
 
-| rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
+| rule_id | 适用对象 | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | native_state | all inventory rows | 每个生产者声明quantity_state：pool_unallocated为原始全用户原生池；cohort_attributed为已归属F；per_F为已归一。仅互斥池采用X_attr=X_direct_F+(d/H)*X_shared_all，H>0、0<=d<=H且全用户份额和为1。直接或已归属设备/面积/运输/废物输出不再乘份额，剩余共享池=0。per_F须有既往归属/归一证据，不再除N_F。物理驱动及责任含失败工作、必要备用/待命及闲置容量；不假定不同护理分层强度相同。 | 全部原生协议; cp_service | X_attr | `ghg-product-2011` |
 | calc_power | nursing_power | E=(meter_end_kWh-meter_start_kWh)*3.6 MJ/kWh，核对电表重置/外送符号。求直接F交流量或互斥全用户池，再仅按native_state一次。实测电池/直流负荷须经实际充电/损失桥接至墙端交流，不假定完美效率。供应商已含/设备分表阶段仅扣一次。 | cp_nursing_power | E_attr MJ | `ghg-product-2011` |
 | calc_utilities | heat, water | 热量Q=(meter_end-meter_start)*u_to_MJ，因子有限正且有据。水m=V_m3*rho_kg_per_m3，密度有限正并匹配温度/组成，或直接测kg。两者量纲不同，不能互代。仅归属有据护理任务/支持需求；直接F与共用池明确并仅分配一次。 | cp_heat; cp_water | 原生MJ；kg分别记录 | `ghg-product-2011` |
-| calc_consumption | handrub, gauze, irrigation_saline, glove, catheter, drainage_bag, syringe, needle | 逐具体材料/配方，consumed=期初未用+外部接收-期末未用-未用退回-外部转移。实际领用/开封产品须与使用及可归属废弃核对，不将未来剩余库存计本期消耗。数量/长度乘实测正单位材料质量；溶液m_kg=V_mL/1000*rho_kg_per_L，rho>0，或直接质量。活性成分或药物IU不替代制剂质量。既有在用导管/袋须跟踪但不按每护理访视重购，仅计实际新更换。外购成品已含包装/灭菌阶段与拆分组分互斥；每种其他聚合物、药品/剂型、包装件及实际属于F的处方给药（含患者自供药）均须独立原子行及库存/制剂桥接。本PCR不规定任意药品清单。 | 各具体库存/制剂协议 | 原生消耗kg | `ghg-product-2011` |
+| calc_consumption | handrub, gauze, irrigation_saline, glove, catheter, drainage_bag, syringe, needle | 逐具体材料/配方，consumed=期初未用量 opening_unused + 外部接收量 external_receipts - 期末未用量 closing_unused - 未用退回量 unused_returns - 外部转移量 external_transfers。实际领用/开封产品须与使用及可归属废弃核对，不将未来剩余库存计本期消耗。数量/长度乘实测正单位材料质量；溶液m_kg=V_mL/1000*rho_kg_per_L，rho>0，或直接质量。活性成分或药物IU不替代制剂质量。既有在用导管/袋须跟踪但不按每护理访视重购，仅计实际新更换。外购成品已含包装/灭菌阶段与拆分组分互斥；每种其他聚合物、药品/剂型、包装件及实际属于F的处方给药（含患者自供药）均须独立原子行及库存/制剂桥接。本PCR不规定任意药品清单。 | 各具体库存/制剂协议 | 原生消耗kg | `ghg-product-2011` |
 | calc_device | bp_monitor, infant_scale, phone_device | 选择时长模式：全用户Q_device=(h_active_all+h_idle_all)*(d/H)，H>0且两项时长覆盖完整共享池；直接F Q_device=h_active_F+h_idle_F，不再乘d/H。混合路径仅用互斥直接/共享时长一次。结果为cohort_attributed device*h。期初在用资产即使未新购也贡献当前F寿命份额。有据H_life>0且寿命驱动/闲置约定一致时，替代展开B_attr=B_life*Q_device/H_life。原生服务供应缩放与展开寿命互斥，不再次除寿命。跨全用户/时期累计sum(Q_device/H_life)<=1，完整寿命终结须将含归属闲置/提前退役的全部受益对象核对至1。未知寿命须明确证据/不确定性情景并待审，不设默认寿命。保留历史份额，寿命修订时重估剩余份额，不默改历史。 | cp_bp_monitor; cp_infant_scale; cp_phone_device | Q_device device*h或展开B_attr | `ghg-product-2011` |
 | calc_building | building | 全用户池Q_area=A_all*y_W*(d/H)，H>0；直接F Q_area=sum A_F*y_F，不再乘份额。空间须互斥，含归属预留/闲置责任。结果为cohort_attributed m2*year。完整资产面积A_all>0、有据寿命L>0时，选择原生服务q/R或替代展开B_attr=B_life*Q_area/(A_all*L)，不并用或再次除寿命。全用户/全时期累计sum(Q_area/(A_all*L))<=1；完整寿命分配核对至1，含归属非生产/提前退役责任。保留旧账，寿命变化重估剩余份额；未知寿命为声明待审情景。仅同处家庭/机构不使全部建筑负担归护理。 | cp_building | Q_area m2*year或展开B_attr | `ghg-product-2011` |
 | calc_transport | nurse_travel | Q_vehicle_attr=sum_leg km_leg*a_legF，路段份额采用有据因果路线/停靠/服务责任驱动d_legF/H_leg，H_leg>0且各接收者份额和为1。保留关联多停靠路线、实际方式及失败/中止出诊；返程/空驶/待命仅归属一次，不编每单位一次驾车均值。同停靠多个护理任务不重复整趟行程。结果为cohort_attributed，不再乘共享份额。完整外购运输q/R与自营展开逐路段/阶段互斥。自有车辆须独立建立实际燃料/电力、车辆生命周期及每项有据燃烧排放，并有物理计量/碳或能源桥接；供应商模块已含则不再加。无实际路线证据为缺口，不是零出行。 | cp_nurse_travel | Q_vehicle_attr vehicle*km | `ghg-product-2011` |
 | calc_digital | telephone, sms | 区分原生资源：电话q_call为实际与供应商匹配的通话/承载分钟；q_SMS为实际编码传输分段，按供应覆盖包括重试。逻辑消息可多分段；供应商按消息、字节、连接段或其他单位时须实际证据转换。逐资源关联临床线程/事件及共用待机/值班责任；不把一消息、通话分钟或员工回复自动计一个护理产出。声明来源量为pool_unallocated/cohort_attributed/per_F并走单一归属路径。实际数据/服务器/存储/其他渠道须有独立准确原生量及实际供应商R/阶段；无默认字节、复制或保留时间。匹配端点寿命和交流充电阶段，防重复覆盖。 | cp_telephone; cp_sms; cp_phone_device | q_call call*min；q_SMS segment分开 | `ghg-product-2011` |
 | calc_liquid | wastewater | m_out=m_task_water+m_irrigation+m_patient_origin+m_other_actual_inputs-m_retained-m_nonsewer_outlets-delta_storage，各质量项独立实测或按匹配状态/组成密度由体积换算。患者来源液体不是购入护理用水。不将导管/纱布/袋废物所含滞留液与本流重复。声明入网或收集临床废物处理。负值/未解释残差保持未解决，不截断。任何基本污染物排放须物质/归趋/介质证据并独立原子行，不从废水kg套通用因子。 | cp_water; cp_irrigation_saline; cp_wastewater; 相关固废记录 | m_out kg | `ghg-product-2011` |
-| calc_waste | gauze_waste, catheter_waste, needle_waste, wrapper_waste | 实体waste_i=毛重_i-容器皮重_i-非选定组分_i，或实际报废/使用数乘核验单件质量，污染/含水/残余组成须匹配处理数据集。复用资产/产品跨用户/时期时，当前实体报废/转移与寿命归属处置分账。选择的归属视图须匹配F：完整寿命模块已含处置不再相加；拆分制造/使用/处置须分配同一实际或有据寿命责任，保留历史及情景账。患者液体、药物残留、非选定聚合物/金属及包装均有独立身份，不用医疗废物集合流。 | 各具体废物协议 | 原生或寿命归属废物kg，声明视图 | `ghg-product-2011` |
+| calc_waste | gauze_waste, catheter_waste, needle_waste, wrapper_waste | 实体waste_i=gross_i - container_tare_i - nonselected_components_i（三项依次为毛重、容器皮重及非选定组分质量），或实际报废/使用数乘核验单件质量，污染/含水/残余组成须匹配处理数据集。复用资产/产品跨用户/时期时，当前实体报废/转移与寿命归属处置分账。选择的归属视图须匹配F：完整寿命模块已含处置不再相加；拆分制造/使用/处置须分配同一实际或有据寿命责任，保留历史及情景账。患者液体、药物残留、非选定聚合物/金属及包装均有独立身份，不用医疗废物集合流。 | 各具体废物协议 | 原生或寿命归属废物kg，声明视图 | `ghg-product-2011` |
 | supplier_scale | all inventory rows | 每个实际供应商清单向量B_R须记录有限正原生参考R、原生单位U、功能/质量/容量、覆盖阶段及边界。q须匹配U及服务/材料语义；跨量纲转换须实际证据，否则待审。原始队列路径：multiplier=X_attr/R，B_cohort=B_R*multiplier，B_perF=B_cohort/N_F，仅一次。已每F路径：x_perF=X_attr/N_F或经核验既往归一量；multiplier=x_perF/R，B_perF=B_R*multiplier，不再除N_F。同一阶段两路互斥。原生服务供应向量与展开寿命清单为替代，绝不相加。不假定R=1，不互换设备数/小时、材料kg、运输距离或护理单位。缩放前记录排除重叠阶段。 | 各实际供应商协议; quantity_state; N_F | B_perF | `ghg-product-2011` |
 | normalize_service | all inventory rows | 对单一同质F且N_F>0，先求原始原生量，未分配池仅归属一次为X_attr；cohort_attributed非参考每服务量=X_attr/N_F，严格一次。已经per_F的量不再除。参考原始产出=N_F Item(s)，归一产出=N_F/N_F=1 Item(s)，不再对字面量1除一次。失败、无法接触、取消/部分工作及备用负担保留在匹配分子/责任账，不伪造完整产出。完整护理计划/疗程结果须关联全部任务/资源及跨供应方/窗口明确起终点/交接，不以年度资源除出院数代替。 | cp_service; 全部原生协议 | 每一个F的原生量 | `ghg-product-2011` |
 
 ### 数据质量要求
 
-| requirement_id | 适用对象 | 质量要求 | 证据 |
+| requirement_id | 适用对象 | Requirement | Evidence |
 | --- | --- | --- | --- |
 | dq_need | delivery | 保留对象需求/急性程度/依赖、任务组成、强度、实际时长、团队资质、交付程度及结局；不跨不同服务混用护理分钟或访视因子。描述代表性抽样、季节、样本量、未完成/开放事件及不确定性，保护患者隐私。 | `unsd-cpc3-2025`; `gov-health-visiting`; `nhs-district-nursing` |
 | dq_trace | all inventory rows | 保留库存、计量、实际供应商R、资产历史、路线/联系及服务终点关联。披露估算、遗漏任务、容量不足、身份不可得及缺失阶段，不编造用量、因子或临床等价。实际缺席流须有证据；适用缺失流不能变零。 | `ghg-product-2011` |
@@ -566,11 +566,11 @@ sync_with: pcr.en-US.md
 
 ## 11. 数据源
 
-| 数据源编号 | 类型 | 参考文献 | 用途 |
+| Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp.506–510 (93192 and neighbors on508). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别/功能及相邻产出边界 |
-| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters6–9, PDF pp.30,33,38,44,64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务功能单位、范围及分配；护理公式/资本/出行/数字选择为作者扩展 |
+| unsd-cpc3-2025 | official_guidance | UNSD CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 506–510 (93192 and neighbors on 508). https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf | 完整类别/功能及相邻产出边界 |
+| ghg-product-2011 | standard | WRI/WBCSD Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, PDF pp. 30, 33, 38, 44, 64–65. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 仅通用服务功能单位、范围及分配；护理公式/资本/出行/数字选择为作者扩展 |
 | who-waste-2024 | official_guidance | WHO Health-care waste (24 October 2024), Types of waste and Waste management. https://www.who.int/news-room/fact-sheets/detail/health-care-waste | 分类及实际处理路线；不采用通用医院/护理废物强度 |
 | nhs-district-nursing | official_guidance | Sandwell and West Birmingham NHS Trust, District Nursing, Services / What happens during your visit? https://www.swbh.nhs.uk/services/district-nursing/ | 实际护理评估/任务/建议示例；当地成人/足不出户资格不强加全类别，不规定具体材料/剂量 |
-| gov-health-visiting | official_guidance | GOV.UK Part2: health visiting (ages0to5), updated12March2026, needs/levels/reviews/growth monitoring. https://www.gov.uk/government/publications/delivery-of-the-healthy-child-programme/part-2-health-visiting-ages-0-to-5 | 产妇儿童预防护理、变化需求/强度及责任；当地法定时间表和年龄限制不通用化 |
+| gov-health-visiting | official_guidance | GOV.UK Part 2: health visiting (ages 0 to 5), updated 12 March 2026, needs/levels/reviews/growth monitoring. https://www.gov.uk/government/publications/delivery-of-the-healthy-child-programme/part-2-health-visiting-ages-0-to-5 | 产妇儿童预防护理、变化需求/强度及责任；当地法定时间表和年龄限制不通用化 |
 | nhs-digital-health-visiting | official_guidance | Kent Community Health NHS Foundation Trust, Contact health visiting. https://family.kentcht.nhs.uk/support/your-family/health-visiting-services-for-you/contact-health-visiting/ | 仅实际电话/文字/诊所建议入口示例；渠道/联系邀请不能证明合格完整护理事件 |

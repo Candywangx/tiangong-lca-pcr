@@ -12,7 +12,7 @@ sync_with: pcr.zh-CN.md
 
 This PCR covers organization-led services furthering environmental protection through information dissemination, political influence, fundraising and related advocacy, including environmental, conservation and wildlife organizations in the membership-organization classification context. Services may address the public, decision-makers, businesses, communities, supporters or members; paid membership, a particular brand, issue or country is not a functional requirement. Classify actual service content, not an organization's name or an environmentally themed slogan. [un-cpc95992-3]
 
-Distinguish advocating conservation from producing forestry, remediation, ecosystem restoration, waste treatment, engineering, animal care or another physical product. An organization may deliver both; its whole footprint is not automatically this service. Field observations, research and stakeholder consultation can support advocacy evidence, but separately supplied research/consultancy or ecological works have their own product interfaces. Independently supplied ordinary education, accommodation, health/social and cultural/recreation/sports services remain distinct under division95; an advocacy briefing or awareness campaign is not automatically an ordinary education course. A purchased PR/media/legal/technical service can be an input without becoming another whole organization-led advocacy output. [un-cpc95992-3; un-cpc95-3]
+Distinguish advocating conservation from producing forestry, remediation, ecosystem restoration, waste treatment, engineering, animal care or another physical product. An organization may deliver both; its whole footprint is not automatically this service. Field observations, research and stakeholder consultation can support advocacy evidence, but separately supplied research/consultancy or ecological works have their own product interfaces. Independently supplied ordinary education, accommodation, health/social and cultural/recreation/sports services remain distinct under division 95; an advocacy briefing or awareness campaign is not automatically an ordinary education course. A purchased PR/media/legal/technical service can be an input without becoming another whole organization-led advocacy output. [un-cpc95992-3; un-cpc95-3]
 
 Define homogeneous strata for information/outreach, policy/decision-maker influence, fundraising, or a specified combined campaign work package. Fix the environmental issue/function, defined deliverables and channels, target/audience scope, actual scale, geographical/policy remit, time window and delivery quality. One collectively delivered campaign package counts once, not once per participating organization, supporter, signature, donor, recipient or translated copy. Do not divide one package into arbitrary posts to inflate output. Standalone delivered modules can be studied only with a predeclared distinct scope and nonoverlapping resource responsibility.
 
@@ -60,7 +60,7 @@ N is the positive finite observed count of completed matched packages in the rep
 | package_count | completed reference output | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | cp_packages reconciles actual completed homogeneous N; normalized output is N/N = 1 Item(s). Failures/partial delivery/cancellations and idle capacity retain resources without creating completed full packages. N = 0 has no per-package result. |
 | scope_equivalence | reference function | Actual defined service scope | package descriptors | Keep scope, actual scale, duration, quality and channels fixed or stratified. A signature, donor, impression, staff hour, donation amount or external policy/environmental outcome is not a complete package. |
 | supplier_reference | each supplied exchange | Compatible actual property | each native unit | Record positive finite native R, unit/property/function/configuration/geography/stages. Convert assigned input to the same basis and apply input/R; divide class cycle inventory by N exactly once, before or after supplier expansion, never both. |
-| physical_units | resources and destinations | Actual dimension and state | declared row unit | Convert electricity kWh to MJ by3.6 once; preserve paper stock/finished/WIP states, actual area-time/lifetime and passenger distance. Site sewer volume is not plant influent and no generic wastewater density or unverified secondary-property ratio is allowed. |
+| physical_units | resources and destinations | Actual dimension and state | declared row unit | Convert electricity kWh to MJ by 3.6 once; preserve paper stock/finished/WIP states, actual area-time/lifetime and passenger distance. Site sewer volume is not plant influent and no generic wastewater density or unverified secondary-property ratio is allowed. |
 
 ## 5. System Boundary
 
@@ -111,7 +111,7 @@ Only actual Chinese <1kV grid-average AC; otherwise select the matched geography
 
 - Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Assigned measured kWh times3.6 divided by N
+- Amount rule: Assigned measured kWh times 3.6 divided by N
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -135,7 +135,7 @@ Actual purchased delivered heat only. Own boilers need actual fuel and each comb
 
 ###### Actual tap water (`tap_water`)
 
-The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this package class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor.
+The retained selected identity is Production mix, in factory with a mass reference, not a delivered-to-premises flow. Its verified secondary property is 0.001m3 per kg of that factory output only; it proves neither equal factory/site quantities nor distribution coverage. Reconcile actual per-source factory injections, distribution storage/carryover, losses and deliveries to every user before assigning factory-equivalent quantity to this package class. Add actual uncovered pumping, treatment, infrastructure, transport and distribution-loss support once; remove only proved supplier-bundled stages. Unknown source, delivery scope or quantity/stage bridge is a study gap, not assumed equal volume or a default loss factor.
 
 - Selected flow: Tap water `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - Flow property / unit: Volume / m3
@@ -171,7 +171,7 @@ Matching raw paper for reports, briefings, leaflets and fundraising records. Pur
 
 ###### Completed advocacy package (`advocacy_package`)
 
-Actual N completed matched packages is collected. Literal1 is calculated N/N; a joint campaign is one whole package. No funds raised, signature, reach, policy success or environmental benefit is counted as this complete output.
+Actual N completed matched packages is collected. Literal 1 is calculated N/N; a joint campaign is one whole package. No funds raised, signature, reach, policy success or environmental benefit is counted as this complete output.
 
 - Selected flow: Specified completed environmental-advocacy work package
 - Flow property / unit: Number of items / Item(s)
@@ -441,10 +441,10 @@ Actual spent paper or printing rejects at the documented treatment recipient; di
 
 | Source id | Type | Reference | Used for |
 | --- | --- | --- | --- |
-| un-cpc95992-3 | official_guidance | United Nations Statistics Division, CPC3.0 subclass95992, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95992 | Environmental/conservation/wildlife organization information, political-influence and fundraising service scope; no resource rate or outcome factor |
-| un-cpc95-3 | official_guidance | United Nations Statistics Division, CPC3.0 division95, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | Independent ordinary accommodation/education/health/social/cultural/recreation/sports interfaces |
+| un-cpc95992-3 | official_guidance | United Nations Statistics Division, CPC 3.0 subclass 95992, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95992 | Environmental/conservation/wildlife organization information, political-influence and fundraising service scope; no resource rate or outcome factor |
+| un-cpc95-3 | official_guidance | United Nations Statistics Division, CPC 3.0 division 95, https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/95 | Independent ordinary accommodation/education/health/social/cultural/recreation/sports interfaces |
 | wwf-campaign | official_guidance | WWF-UK, Campaign for Nature With WWF, https://www.wwf.org.uk/act/campaign-with-us | Actual petition/community-information/policy-dialogue examples; same-page ecological restoration is not automatically advocacy; no general intensity/effect factor |
 | gpau-work | official_guidance | Greenpeace Australia Pacific, How Greenpeace Works, https://www.greenpeace.org.au/about-us/how-we-work/ | Actual investigation, public connection, meetings/actions and communication pathways; no requirement for universal vessels, tactics, politics or resource intensity |
 | gpi-fundraising | official_guidance | Greenpeace International, Our values, Fundraising Principles, https://www.greenpeace.org/international/about/values/ | Actual donation/fundraising/accountability context; its funding restrictions are not universal LCA boundaries or donor eligibility rules |
 | gpi-epic | official_guidance | Greenpeace International, Essential Principles for Investigations and Communications, https://www.greenpeace.org/international/about/epic/0/ | Organization-specific evidence/source transparency, uncertainty, correction/responsibility example; not automatically every independent Greenpeace office or other provider |
-| ghg-product-2011 | standard | WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters6–9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | General function/scope/data/allocation principles; package, stock/native-reference/lifetime/processing protocols are authored operational adaptations, not published advocacy industry rates |
+| ghg-product-2011 | standard | WRI/WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard (2011), chapters 6–9, https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | General function/scope/data/allocation principles; package, stock/native-reference/lifetime/processing protocols are authored operational adaptations, not published advocacy industry rates |

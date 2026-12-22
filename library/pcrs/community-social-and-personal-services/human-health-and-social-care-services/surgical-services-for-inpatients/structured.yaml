@@ -611,7 +611,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_material
+              collection_protocol_id: cp_material_reprocess
               source_ids:
                 - cdc-sterilization-2023
             ranges: []
@@ -756,7 +756,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_release
+              collection_protocol_id: cp_release_reprocess
               source_ids:
                 - cdc-sterilization-2023
             ranges: []
@@ -779,7 +779,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_material
+              collection_protocol_id: cp_material_ward
               source_ids:
                 - cabg-lca-2025
             ranges: []
@@ -798,7 +798,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_material
+              collection_protocol_id: cp_material_ward
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -819,7 +819,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_ward
               source_ids:
                 - cabg-lca-2025
             ranges: []
@@ -838,7 +838,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_medicine
+              collection_protocol_id: cp_medicine_ward
               source_ids: []
             ranges: []
         - row_id: linen
@@ -856,7 +856,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_asset
+              collection_protocol_id: cp_asset_ward
               source_ids:
                 - cabg-lca-2025
             ranges: []
@@ -890,7 +890,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_material
+              collection_protocol_id: cp_material_facility
               source_ids:
                 - cdc-sterilization-2023
             ranges: []
@@ -909,7 +909,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_asset
+              collection_protocol_id: cp_asset_facility
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -928,7 +928,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_asset
+              collection_protocol_id: cp_asset_facility
               source_ids:
                 - cabg-lca-2025
             ranges: []
@@ -937,7 +937,7 @@ process_inventory:
           name: "Natural gas for onsite boiler"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Only if onsite combustion supplies the allocated heat/steam; use metered fuel and measured calorific value, without purchased-steam upstream duplication."
+          description: "Only if onsite combustion supplies the allocated heat/steam; use metered fuel and measured calorific value, without purchased-steam upstream duplication. Keep the full net supply in this row. Use only burner input for combustion calculations."
           amount:
             expression: "Only if onsite combustion supplies the allocated heat/steam; use metered fuel and measured calorific value, without purchased-steam upstream duplication."
             value_mode: "calculated_value"
@@ -947,7 +947,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_energy
+              collection_protocol_id: cp_energy_facility
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -1089,7 +1089,7 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_release
+              collection_protocol_id: cp_release_facility
               source_ids:
                 - ghg-product-2011
             ranges: []
@@ -1130,11 +1130,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
     - protocol_id: cp_energy
-      process_id: "surgery_ward_facility"
-      flow_role: "or_power; ward_power; natural_gas"
+      process_id: "surgery"
+      flow_role: "or_power"
       record_type: "Meter and load-time ledger"
-      raw_fields: "meter; kWh; fuel MJ; calorific value; supply geography/mix/voltage; phase; load-time; standby; zone; all-user denominator"
-      collection_method: "Submeter phases and separate gas/heat from power; reconcile all use, standby and upstream coverage."
+      raw_fields: "meter; kWh; supply geography/mix/voltage; phase; load-time; standby; zone; all-user denominator"
+      collection_method: "Submeter phases and separate gas/heat from power; reconcile all use, standby and upstream coverage. Use only applicable fields for surgery. Link shared records by source ID and count each quantity once across processes."
+      unit: "kWh"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_energy_ward
+      process_id: "ward"
+      flow_role: "ward_power"
+      record_type: "Meter and load-time ledger"
+      raw_fields: "meter; kWh; supply geography/mix/voltage; phase; load-time; standby; zone; all-user denominator"
+      collection_method: "Submeter phases and separate gas/heat from power; reconcile all use, standby and upstream coverage. Use only applicable fields for ward. Link shared records by source ID and count each quantity once across processes."
+      unit: "kWh"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_energy_facility
+      process_id: "facility"
+      flow_role: "natural_gas"
+      record_type: "Meter and load-time ledger"
+      raw_fields: "meter; kWh; fuel MJ; calorific value; supply geography/mix/voltage; phase; load-time; standby; zone; all-user denominator. Record meter location, fuel grade, same-period opening and closing stocks, external receipts and unused transfers, burner readings, losses and non-fuel uses by destination, density, net calorific value and evidence."
+      collection_method: "Submeter phases and separate gas/heat from power; reconcile all use, standby and upstream coverage. Use only applicable fields for facility. Link shared records by source ID and count each quantity once across processes."
       unit: "kWh; MJ"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1154,11 +1178,23 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
     - protocol_id: cp_medicine
-      process_id: "surgery_ward"
-      flow_role: "propofol; bupivacaine; cefazolin; red_cells"
+      process_id: "surgery"
+      flow_role: "red_cells; propofol; bupivacaine"
       record_type: "Formulation-specific medicine ledger"
       raw_fields: "product/formulation/concentration/active ingredient; chosen episode-specific or cross-period stock boundary and period; gross issues/usable returns/already-net-consumed state; opening/closing unconsumed stock at pharmacy and ward including unused usable holdings not physically returned and quarantined product pending disposition; external receipts/disjoint unused external returns-transfers; internal pharmacy-ward issues-returns; administered/opened-unused/expired/discarded/spilled mass and destinations; packaging"
-      collection_method: "Choose mutually exclusive episode-specific physical records or same-boundary cross-period stock reconciliation under medicine_balance. Episode records must exclude all unconsumed usable holdings, not only physical returns; already-net values do not deduct them again. Cross-period internal transfers cancel within the declared boundary; losses and waste destinations remain recorded once. Weigh or use traceable volumes/densities; split preparations and packaging."
+      collection_method: "Choose mutually exclusive episode-specific physical records or same-boundary cross-period stock reconciliation under medicine_balance. Episode records must exclude all unconsumed usable holdings, not only physical returns; already-net values do not deduct them again. Cross-period internal transfers cancel within the declared boundary; losses and waste destinations remain recorded once. Weigh or use traceable volumes/densities; split preparations and packaging. Use only applicable fields for surgery. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_medicine_ward
+      process_id: "ward"
+      flow_role: "cefazolin"
+      record_type: "Formulation-specific medicine ledger"
+      raw_fields: "product/formulation/concentration/active ingredient; chosen episode-specific or cross-period stock boundary and period; gross issues/usable returns/already-net-consumed state; opening/closing unconsumed stock at pharmacy and ward including unused usable holdings not physically returned and quarantined product pending disposition; external receipts/disjoint unused external returns-transfers; internal pharmacy-ward issues-returns; administered/opened-unused/expired/discarded/spilled mass and destinations; packaging"
+      collection_method: "Choose mutually exclusive episode-specific physical records or same-boundary cross-period stock reconciliation under medicine_balance. Episode records must exclude all unconsumed usable holdings, not only physical returns; already-net values do not deduct them again. Cross-period internal transfers cancel within the declared boundary; losses and waste destinations remain recorded once. Weigh or use traceable volumes/densities; split preparations and packaging. Use only applicable fields for ward. Link shared records by source ID and count each quantity once across processes."
       unit: "kg"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1166,11 +1202,47 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
     - protocol_id: cp_material
-      process_id: "surgery_reprocess_ward_facility"
-      flow_role: "saline_irrigation; drape; glove; implant; swab_input; needle_input; wrap_input; ward_water; meal; hypochlorite"
+      process_id: "surgery"
+      flow_role: "swab_input; needle_input; saline_irrigation; drape; glove; implant"
       record_type: "Specific material and implant ledger"
       raw_fields: "single material/product; composition; mass; opened-unused quantities; implanted quantity; batch; packaging"
-      collection_method: "Observe and weigh every actual item, including opened-unused losses; record implant and procedure applicability without inferring a generic kit."
+      collection_method: "Observe and weigh every actual item, including opened-unused losses; record implant and procedure applicability without inferring a generic kit. Use only applicable fields for surgery. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; m3; Item(s)"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_material_reprocess
+      process_id: "reprocess"
+      flow_role: "wrap_input"
+      record_type: "Specific material and implant ledger"
+      raw_fields: "single material/product; composition; mass; opened-unused quantities; implanted quantity; batch; packaging"
+      collection_method: "Observe and weigh every actual item, including opened-unused losses; record implant and procedure applicability without inferring a generic kit. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; m3; Item(s)"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_material_ward
+      process_id: "ward"
+      flow_role: "ward_water; meal"
+      record_type: "Specific material and implant ledger"
+      raw_fields: "single material/product; composition; mass; opened-unused quantities; implanted quantity; batch; packaging"
+      collection_method: "Observe and weigh every actual item, including opened-unused losses; record implant and procedure applicability without inferring a generic kit. Use only applicable fields for ward. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg; m3; Item(s)"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_material_facility
+      process_id: "facility"
+      flow_role: "hypochlorite"
+      record_type: "Specific material and implant ledger"
+      raw_fields: "single material/product; composition; mass; opened-unused quantities; implanted quantity; batch; packaging"
+      collection_method: "Observe and weigh every actual item, including opened-unused losses; record implant and procedure applicability without inferring a generic kit. Use only applicable fields for facility. Link shared records by source ID and count each quantity once across processes."
       unit: "kg; m3; Item(s)"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1190,11 +1262,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
     - protocol_id: cp_asset
-      process_id: "surgery_ward_facility"
-      flow_role: "scalpel_share; linen; building; anaesthesia_machine"
+      process_id: "surgery"
+      flow_role: "scalpel_share"
       record_type: "Persistent lifetime asset ledger"
       raw_fields: "actual whole-asset quantity Q_whole and entity/design/configuration; measured physical specification converting to selected-row Item(s),kg or m2,including actual item/set composition, dry mass or covered floor area; manufacturing/repair/retirement stages; whole-life driver L and all N matched episode drivers; historical all-user cumulative fractions/idle-reserved responsibility; actual finite positive supplier reference R with unit, entity/function/configuration and covered stages; compatible row-to-supplier-unit bridge; whole-asset versus already-allocated per-use service representation; laundering/reprocessing/end-of-life coverage"
-      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R; record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity, only-unassigned attribution, one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages; missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture, repair, reprocessing and retirement."
+      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R; record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity, only-unassigned attribution, one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages; missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture, repair, reprocessing and retirement. Use only applicable fields for surgery. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_asset_ward
+      process_id: "ward"
+      flow_role: "linen"
+      record_type: "Persistent lifetime asset ledger"
+      raw_fields: "actual whole-asset quantity Q_whole and entity/design/configuration; measured physical specification converting to selected-row Item(s),kg or m2,including actual item/set composition, dry mass or covered floor area; manufacturing/repair/retirement stages; whole-life driver L and all N matched episode drivers; historical all-user cumulative fractions/idle-reserved responsibility; actual finite positive supplier reference R with unit, entity/function/configuration and covered stages; compatible row-to-supplier-unit bridge; whole-asset versus already-allocated per-use service representation; laundering/reprocessing/end-of-life coverage"
+      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R; record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity, only-unassigned attribution, one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages; missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture, repair, reprocessing and retirement. Use only applicable fields for ward. Link shared records by source ID and count each quantity once across processes."
+      unit: "Item(s); kg; m2"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_asset_facility
+      process_id: "facility"
+      flow_role: "building; anaesthesia_machine"
+      record_type: "Persistent lifetime asset ledger"
+      raw_fields: "actual whole-asset quantity Q_whole and entity/design/configuration; measured physical specification converting to selected-row Item(s),kg or m2,including actual item/set composition, dry mass or covered floor area; manufacturing/repair/retirement stages; whole-life driver L and all N matched episode drivers; historical all-user cumulative fractions/idle-reserved responsibility; actual finite positive supplier reference R with unit, entity/function/configuration and covered stages; compatible row-to-supplier-unit bridge; whole-asset versus already-allocated per-use service representation; laundering/reprocessing/end-of-life coverage"
+      collection_method: "Verify whole-asset identity and physical specifications independently of supplier R; record each actual conversion and stage scope. Follow asset_native then lifetime_attribution:raw cohort physical quantity, only-unassigned attribution, one matching q_supplier/R supplier-vector scaling and sole episode normalization. Per-use service and physical-lifetime expansion are exclusive for the same covered stages; missing reference/specification/bridge prevents the numerical supplier link. Retain historical all-user/period fractions and disjoint manufacture, repair, reprocessing and retirement. Use only applicable fields for facility. Link shared records by source ID and count each quantity once across processes."
       unit: "Item(s); kg; m2"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1202,11 +1298,35 @@ dataset_production:
       aggregation_rule: "per reference flow"
       quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
     - protocol_id: cp_release
-      process_id: "surgery_reprocess_facility"
-      flow_role: "n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air"
+      process_id: "surgery"
+      flow_role: "insufflation_fossil_co2_air; insufflation_biogenic_co2_air; n2o_air; sevo_air; des_air; iso_air"
       record_type: "Species and compartment release ledger"
       raw_fields: "species; CO2 fossil/biogenic origin and supplier evidence; origin-separated raw cohort input; retained/metabolized/recovered/destroyed mass; emission kg; compartment; control; method; uncertainty"
-      collection_method: "Measure or use a reviewed route/species-specific balance; distinguish workplace transfer, outside-air discharge and actual destruction. No generic emitted fraction."
+      collection_method: "Measure or use a reviewed route/species-specific balance; distinguish workplace transfer, outside-air discharge and actual destruction. No generic emitted fraction. Use only applicable fields for surgery. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_release_reprocess
+      process_id: "reprocess"
+      flow_role: "eto_air"
+      record_type: "Species and compartment release ledger"
+      raw_fields: "species; CO2 fossil/biogenic origin and supplier evidence; origin-separated raw cohort input; retained/metabolized/recovered/destroyed mass; emission kg; compartment; control; method; uncertainty"
+      collection_method: "Measure or use a reviewed route/species-specific balance; distinguish workplace transfer, outside-air discharge and actual destruction. No generic emitted fraction. Use only applicable fields for reprocess. Link shared records by source ID and count each quantity once across processes."
+      unit: "kg"
+      frequency: "each episode, batch or meter interval"
+      temporal_coverage: "complete admission and attributed support period"
+      site_scope: "actual institutions and covered providers"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "original ledgers, calibration, reconciled balance, complete denominator and audit records"
+    - protocol_id: cp_release_facility
+      process_id: "facility"
+      flow_role: "co2_air"
+      record_type: "Species and compartment release ledger"
+      raw_fields: "species; CO2 fossil/biogenic origin and supplier evidence; origin-separated raw cohort input; retained/metabolized/recovered/destroyed mass; emission kg; compartment; control; method; uncertainty. Record meter location, fuel grade, same-period opening and closing stocks, external receipts and unused transfers, burner readings, losses and non-fuel uses by destination, density, net calorific value and evidence."
+      collection_method: "Measure or use a reviewed route/species-specific balance; distinguish workplace transfer, outside-air discharge and actual destruction. No generic emitted fraction. Use only applicable fields for facility. Link shared records by source ID and count each quantity once across processes."
       unit: "kg"
       frequency: "each episode, batch or meter interval"
       temporal_coverage: "complete admission and attributed support period"
@@ -1247,9 +1367,11 @@ dataset_production:
         - cdc-sterilization-2023
     - id: lifetime_attribution
       applies_to: "scalpel_share; linen; building; anaesthesia_machine"
-      rule: "Use asset_native to form raw cohort selected-row asset quantity q_row from all N matched episodes. native_pool treats this already-attributed quantity as direct A with overlapping P=0. When importing a supplier inventory vector V_R, convert A once to its actual compatible native unit using the evidenced physical specification to obtain q_supplier; raw cohort upstream inventory = (q_supplier / R) × V_R, with actual finite R >0,matching entity/configuration/function/quality and stages. R is not asset quantity and is never assumed1. For an Item(s)-based whole-building inventory versus an m2 row, the measured area per matching building is required; kg/item or set/item likewise needs actual composition/mass. The native asset exchange is A/N and each raw upstream vector is divided by N only by episode_normalization; this scaling is not a second attribution or lifetime division. Choose whole-lifecycle coverage or non-overlapping stage inventories, removing covered retirement/reprocessing. An already lifetime-allocated per-use service replaces its covered physical-asset stages through its own exact service exchange and actual native demand/R; never apply it directly as a physical Item(s),kg or m2 inventory or divide it by asset lifetime again. Missing supplier R, physical bridge or entity/stage match leaves the link unresolved and blocks numerical import. Use either the supplier-backed asset exchange with its upstream link or the matching expanded inventory for the same scope, never add both as independent burdens. Check historical fractions and provider overlap."
+      rule: "Use asset_native to form raw cohort selected-row asset quantity q_row from all N matched episodes. native_pool treats this already-attributed quantity as direct A with overlapping P=0. When importing a supplier inventory vector V_R, convert A once to its actual compatible native unit using the evidenced physical specification to obtain q_supplier; raw cohort upstream inventory = (q_supplier / R) × V_R, with actual finite R >0,matching entity/configuration/function/quality and stages. R is not asset quantity and is never assumed 1. For an Item(s)-based whole-building inventory versus an m2 row, the measured area per matching building is required; kg/item or set/item likewise needs actual composition/mass. The native asset exchange is A/N and each raw upstream vector is divided by N only by episode_normalization; this scaling is not a second attribution or lifetime division. Choose whole-lifecycle coverage or non-overlapping stage inventories, removing covered retirement/reprocessing. An already lifetime-allocated per-use service replaces its covered physical-asset stages through its own exact service exchange and actual native demand/R; never apply it directly as a physical Item(s),kg or m2 inventory or divide it by asset lifetime again. Missing supplier R, physical bridge or entity/stage match leaves the link unresolved and blocks numerical import. Use either the supplier-backed asset exchange with its upstream link or the matching expanded inventory for the same scope, never add both as independent burdens. Check historical fractions and provider overlap."
       inputs:
         - cp_asset
+        - cp_asset_ward
+        - cp_asset_facility
         - cp_episode
         - asset_native
         - A
@@ -1266,6 +1388,8 @@ dataset_production:
       inputs:
         - cp_gas
         - cp_release
+        - cp_release_reprocess
+        - cp_release_facility
         - cp_sterile
       output: "raw cohort species release mass"
       source_ids:
@@ -1276,10 +1400,19 @@ dataset_production:
       inputs:
         - cp_episode
         - cp_energy
+        - cp_energy_ward
+        - cp_energy_facility
         - cp_material
+        - cp_material_reprocess
+        - cp_material_ward
+        - cp_material_facility
         - cp_sterile
         - cp_asset
+        - cp_asset_ward
+        - cp_asset_facility
         - cp_release
+        - cp_release_reprocess
+        - cp_release_facility
         - "raw cohort direct total"
         - P
         - D
@@ -1301,9 +1434,10 @@ dataset_production:
       source_ids: []
     - id: medicine_balance
       applies_to: "propofol; bupivacaine; cefazolin; red_cells"
-      rule: "Select one mutually exclusive physical collection route per formulation and boundary. (1) Episode-specific records:raw net input = case-specific gross issued mass - all still-unconsumed product-stock quantities (usable/reusable physical returns, unused holdings carried beyond the endpoint and quarantined unused product pending disposition) + separately attributed actual supply loss not already included in issues. Accept this route only with evidence that every still-unconsumed product-stock quantity, including unreturned usable holdings, has been excluded; an already-net-consumed record is used without subtracting returns again. (2) Cross-period pharmacy/ward stock ledger:raw boundary net draw = opening unconsumed product stock + external receipts - closing unconsumed product stock - disjoint unused external returns/transfers. Opening and closing cover the same locations, products and periods, including usable ward stock not returned and quarantined unused product pending actual disposition. Internal issues/returns between locations inside that boundary cancel; for a narrower ward boundary, pharmacy inflow is counted once as external receipt, not again as hospital consumption. Link consecutive periods consistently, including use of opening stock. The balance includes actual opened-unused, expired, spilled or discarded product removed from product stock; retain its measured loss/waste destination and do not add an already-included loss again. Unused product still held is not erased as consumption or waste merely because no return was logged. Do not add routes(1) and(2) for the same scope. Reconcile formulation mass to administration, actual loss/waste and other evidenced destinations; trace all users/other cases and residuals, attributing only unassigned pools under native_pool before sole episode_normalization. Negative/unexplained residuals or unknown inventory boundary remain unresolved, not clamped to zero. Active-ingredient mass comes only from measured formulation mass × supported mass fraction or measured solution volume × supported mass-per-volume concentration, with compatible units/basis and fractions0–1. Full-formulation upstream inventory and non-overlapping ingredient/formulation-processing inventories are exclusive; returned/retained unused product is neither consumed nor disposed."
+      rule: "Select one mutually exclusive physical collection route per formulation and boundary. (1) Episode-specific records:raw net input = case-specific gross issued mass - all still-unconsumed product-stock quantities (usable/reusable physical returns, unused holdings carried beyond the endpoint and quarantined unused product pending disposition) + separately attributed actual supply loss not already included in issues. Accept this route only with evidence that every still-unconsumed product-stock quantity, including unreturned usable holdings, has been excluded; an already-net-consumed record is used without subtracting returns again. (2) Cross-period pharmacy/ward stock ledger:raw boundary net draw = opening unconsumed product stock + external receipts - closing unconsumed product stock - disjoint unused external returns/transfers. Opening and closing cover the same locations, products and periods, including usable ward stock not returned and quarantined unused product pending actual disposition. Internal issues/returns between locations inside that boundary cancel; for a narrower ward boundary, pharmacy inflow is counted once as external receipt, not again as hospital consumption. Link consecutive periods consistently, including use of opening stock. The balance includes actual opened-unused, expired, spilled or discarded product removed from product stock; retain its measured loss/waste destination and do not add an already-included loss again. Unused product still held is not erased as consumption or waste merely because no return was logged. Do not add routes(1) and(2) for the same scope. Reconcile formulation mass to administration, actual loss/waste and other evidenced destinations; trace all users/other cases and residuals, attributing only unassigned pools under native_pool before sole episode_normalization. Negative/unexplained residuals or unknown inventory boundary remain unresolved, not clamped to zero. Active-ingredient mass comes only from measured formulation mass × supported mass fraction or measured solution volume × supported mass-per-volume concentration, with compatible units/basis and fractions 0–1. Full-formulation upstream inventory and non-overlapping ingredient/formulation-processing inventories are exclusive; returned/retained unused product is neither consumed nor disposed."
       inputs:
         - cp_medicine
+        - cp_medicine_ward
         - "chosen boundary/route"
         - "stock/issues/returns/losses"
         - "formulation/concentration"
@@ -1315,6 +1449,8 @@ dataset_production:
       rule: "For physical expanded-lifetime representation, convert actual whole-asset quantity Q_whole to Q_row in the selected flow row unit using measured configuration-specific physical specifications:actual items/set, dry kg/item or covered m2/building as applicable, never a symbolic item=kg=m2 assumption. Q_row is actual whole-asset quantity expressed in that row unit, not supplier reference R. Raw cohort q_row = Q_row × sum of lifetime-use drivers of all N matched episodes / supported total lifetime-use driver L. Require L >0,compatible driver units, finite nonnegative quantities and cumulative all-user/period fractions <=1. Building drivers use occupied area-time; devices/reusables use actual supported cycles or operating time. Retain capacity, idle/reserved responsibility, history and uncertain future use. This produces only raw cohort physical q_row; native_pool accepts it as direct A without an overlapping pool, lifetime_attribution performs the evidenced row-to-supplier bridge and one q_supplier/R vector scaling, and episode_normalization alone divides respective raw quantities/vectors by N once. Per-use/already-covered manufacturing, reprocessing and retirement stages are mutually exclusive; no second lifetime allocation or per-episode-plus-cohort normalization. Unknown physical specification or unit bridge is missing evidence, not a default mass, area or R."
       inputs:
         - cp_asset
+        - cp_asset_ward
+        - cp_asset_facility
         - Q_whole
         - "measured physical specifications"
         - Q_row
@@ -1325,14 +1461,17 @@ dataset_production:
       source_ids: []
     - id: release_native
       applies_to: "n2o_air; sevo_air; des_air; iso_air; eto_air; co2_air; insufflation_fossil_co2_air; insufflation_biogenic_co2_air"
-      rule: "For each chemical, CO2 origin and boundary, all terms are raw masses attributed to the same complete N-episode cohort before any normalization: released mass = cohort input + beginning retention - ending retention - supported metabolized/transformed mass - externally recovered mass - actually destroyed mass - transferred non-air residues. Require finite nonnegative terms and an independently reconciled nonnegative result; measure when balance terms lack evidence. Outdoor scavenging remains air release. For insufflation CO2 split input and release into evidenced fossil and biogenic origin accounts; unknown origin remains unresolved, and mixed-origin fractions need support and sum to one. Do not assign insufflation CO2 to onsite combustion. For co2_air only, measure fossil combustion CO2 or use raw cohort fuel mass × supported carbon fraction × supported oxidation fraction × 44/12, fractions within 0–1 and positive supported calorific value for fuel-energy conversion. Avoid purchased-heat boiler duplication. Every resulting raw release total enters native_pool with overlapping P = 0; episode_normalization divides once."
+      rule: "For the onsite boiler reconcile each grade before allocation. Net fuel supply = unused opening stock + external receipts - unused closing stock - disjoint unused returns and transfers out. Internal transfers cancel. On the same mass basis, consumed_kg = burned_kg + precombustion_loss_kg + other_nonburn_use_kg. Retain all net supply burdens. Measure burner input directly without another loss deduction, or subtract evidenced disjoint losses and other uses from net supply. Record leaks, spills and vents by actual species and fate separately from stack emissions. Convert volume with matched density and energy with the matching positive net calorific value, including moisture basis. Require finite nonnegative terms and review missing or unbalanced data without assuming zero loss. Apply the following species balance to non-combustion flows only. For each chemical, CO2 origin and boundary, all terms are raw masses attributed to the same complete N-episode cohort before any normalization: released mass = cohort input + beginning retention - ending retention - supported metabolized/transformed mass - externally recovered mass - actually destroyed mass - transferred non-air residues. Require finite nonnegative terms and an independently reconciled nonnegative result; measure when balance terms lack evidence. Outdoor scavenging remains air release. For insufflation CO2 split input and release into evidenced fossil and biogenic origin accounts; unknown origin remains unresolved, and mixed-origin fractions need support and sum to one. Do not assign insufflation CO2 to onsite combustion. For co2_air only, measure fossil combustion CO2 or use burned_kg × supported fossil carbon mass fraction × supported oxidation fraction × 44/12, fractions within 0–1 and positive supported calorific value for fuel-energy conversion. Avoid purchased-heat boiler duplication. Every resulting raw release total enters native_pool with overlapping P = 0; episode_normalization divides once."
       inputs:
         - cp_gas
         - cp_release
+        - cp_release_reprocess
+        - cp_release_facility
         - cp_sterile
-        - cp_energy
+        - cp_energy_facility
         - "same raw cohort"
         - "chemical/fuel/CO2-origin evidence"
+        - "fuel balance and burner data"
       output: "raw cohort species- and origin-specific release mass"
       source_ids: []
   data_quality_requirements:
@@ -1351,7 +1490,7 @@ dataset_production:
     - id: quality_gaps
       applies_to: "all inventory rows"
       requirement: "Disclose UUID, range, release-fraction, lifetime, pharmaceutical-upstream and waste-destination gaps. Missing is not zero; a single-centre study cannot define industry ranges."
-      evidence: "cp_release; cp_asset; cp_waste"
+      evidence: "cp_release; cp_release_reprocess; cp_release_facility; cp_asset; cp_asset_ward; cp_asset_facility; cp_waste"
 validation_rules:
   - rule_id: validate_identity
     applies_to: "foreground_dataset_conformance"
@@ -1385,15 +1524,15 @@ published_dataset_profile:
 data_sources:
   - id: "un-cpc-2025"
     type: "official_guidance"
-    reference: "UNSD, CPC Version 3.0 Explanatory Notes (30 June 2025), pp.506–508. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
+    reference: "UNSD, CPC Version 3.0 Explanatory Notes (30 June 2025), pp. 506–508. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf"
     used_for: "Category boundary and adjacent services; no quantitative factor"
   - id: "ghg-product-2011"
     type: "official_guidance"
-    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard (2011), printed pp.28,31,36,62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
+    reference: "GHG Protocol, Product Life Cycle Accounting and Reporting Standard (2011), printed pp. 28, 31, 36, 62–63. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf"
     used_for: "Functional-unit and shared-attribution principles; GHG method, not an all-impact LCA factor source; capital inclusion is an explicit PCR choice"
   - id: "cdc-sterilization-2023"
     type: "official_guidance"
-    reference: "CDC, Recommendations for Disinfection and Sterilization in Healthcare Facilities (7 December 2023), recommendations 2,3,14–16. https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html (retrieved 2026-12-09)"
+    reference: "CDC, Recommendations for Disinfection and Sterilization in Healthcare Facilities (7 December 2023), recommendations 2, 3, 14–16. https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html (retrieved 2026-12-09)"
     used_for: "Cleaning, steam/low-temperature device routes and batch evidence; not study-specific clinical parameters"
   - id: "who-healthcare-waste-2024"
     type: "official_guidance"
@@ -1405,7 +1544,7 @@ data_sources:
     used_for: "Original-study stratification/resource-collection methods; single-centre isolated on-pump CABG supports process/collection methodology only; specific drug/implant candidates are author-initialized and require actual-record/direct-identity confirmation; study emissions, ranges and exclusions are not extrapolated"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b18cf98202505692c8be2ab9a00cbb1dfb354c80c9f02e9654ef490cbb9dc991"
+  source_sha256: "sha256:d393c57c3d89d903660bf7806d5f0a1448201aa4b45684de80ff92f68d11a50b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5650"
@@ -1456,15 +1595,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48732"
+    - unit_id: "normative_48911"
       family: "allocation"
       span:
         start:
-          offset: 48732
+          offset: 48911
           line: 845
           column: 1
         end:
-          offset: 50347
+          offset: 50526
           line: 854
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| allocation_causal | Subdivide using submeters, case-specific issues and activity logs first. For inseparable theatre loads use measured load-time and assigned standby; for ward/ICU use occupied bed-hours and intensity in the same zone; for sterilization use actual batch load and cycle parameters. Demonstrate causal drivers; bed-days are not default drivers for surgical consumables. | ghg-product-2011 |\n| allocation_denominator | Use the positive actual episode count in each case stratum. Attribute failed operations, returns to theatre, consumed cancelled-case materials, idle and waiting resources or retain a transparent residual account reconciled to totals; never erase them or assign them to fictitious services. | ghg-product-2011 |\n| allocation_lifetime | Attribute reusables and assets over supported whole-life use, retaining cumulative fractions across episodes, users and periods not exceeding one. Keep repair, initial manufacture, retirement, sterilization and laundering scopes non-overlapping. Unknown lifetime denominators require disclosure and sensitivity analysis. | cabg-lca-2025 |\n| allocation_bundle | Episode-related care is not a co-product. Subdivide independent services and shared other-patient resources by actual component work first. If causal allocation is unavailable, justify an alternative and test sensitivity; fees never automatically replace physical drivers. Recycling credits need an explicit method and destination evidence. | ghg-product-2011; who-healthcare-waste-2024 |\n\n"
@@ -1484,11 +1623,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48732
+              offset: 48911
               line: 845
               column: 1
             end:
-              offset: 48772
+              offset: 48951
               line: 845
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1504,16 +1643,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71815"
+    - unit_id: "normative_84114"
       family: "validation"
       span:
         start:
-          offset: 71815
-          line: 897
+          offset: 84114
+          line: 907
           column: 1
         end:
-          offset: 74017
-          line: 906
+          offset: 86316
+          line: 916
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| validate_identity | Verify inpatient surgery rather than outpatient, dental, gynaecological/obstetrical or psychiatric scope; require all qualifiers, one unique episode product output of 1 Item(s) and a positive episode denominator in each stratum. | un-cpc-2025 |\n| validate_drivers | Reconcile episodes, operations, occupied bed-hours and procedure durations separately. Reject unstratified heterogeneous pooling, zero denominators and fee-to-reference conversions. Allocations plus residual accounts must conserve totals. | ghg-product-2011 |\n| validate_route_balance | Reconcile supply, residue, recovery, destruction and release for each anaesthetic and sterilant; never emit the same mass before and after control twice. Keep fossil and biogenic non-combustion insufflation CO2 balances separate and reconcile them to origin-supported supply; neither is onsite fuel CO2, and unknown origin is missing evidence. Avoid duplicate reusable manufacture, laundering or sterilization and retain failed cycles. Verify medicine_balance chosen physical route and same-boundary opening/closing pharmacy-ward holdings, including unreturned usable stock, internal-transfer cancellation, actual losses and formulation/active-ingredient/waste destinations. Reject overlapping issue-plus-stock methods, double return/loss deductions and unknown stock boundaries; attribute only unassigned pools and normalize once. | cdc-sterilization-2023; cabg-lca-2025 |\n| validate_waste_assets | Verify contamination, mass/volume, recipient and treatment for each waste; verify lifetime denominators and cumulative shares for assets/reusables. Unverified UUIDs or missing upstream evidence prevent claims of completeness or methodology approval. For each asset verify actual whole-asset physical specifications to row Item(s)/kg/m2 and supplier units, finite positive R/entity/configuration/stage match and one q_supplier/R vector scaling before sole N normalization. Reject numerical links without a supported bridge/R, and reject per-use service plus overlapping physical-life manufacture/reprocessing/retirement. | who-healthcare-waste-2024 |\n\n"
       headings:
@@ -1532,12 +1671,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71815
-              line: 897
+              offset: 84114
+              line: 907
               column: 1
             end:
-              offset: 71837
-              line: 897
+              offset: 84136
+              line: 907
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1608,106 +1747,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_48732"
+      unit_id: "normative_48911"
       source_span:
         start:
-          offset: 48826
+          offset: 49005
           line: 849
           column: 1
         end:
-          offset: 49233
+          offset: 49412
           line: 849
           column: 408
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_48732"
+      unit_id: "normative_48911"
       source_span:
         start:
-          offset: 49234
+          offset: 49413
           line: 850
           column: 1
         end:
-          offset: 49571
+          offset: 49750
           line: 850
           column: 338
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_48732"
+      unit_id: "normative_48911"
       source_span:
         start:
-          offset: 49572
+          offset: 49751
           line: 851
           column: 1
         end:
-          offset: 49934
+          offset: 50113
           line: 851
           column: 363
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_bundle"
       identity_kind: "explicit"
-      unit_id: "normative_48732"
+      unit_id: "normative_48911"
       source_span:
         start:
-          offset: 49935
+          offset: 50114
           line: 852
           column: 1
         end:
-          offset: 50345
+          offset: 50524
           line: 852
           column: 411
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_71815"
+      unit_id: "normative_84114"
       source_span:
         start:
-          offset: 71891
-          line: 901
+          offset: 84190
+          line: 911
           column: 1
         end:
-          offset: 72157
-          line: 901
+          offset: 84456
+          line: 911
           column: 267
     - pointer: "/validation_rules/1"
       rule_id: "validate_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_71815"
+      unit_id: "normative_84114"
       source_span:
         start:
-          offset: 72158
-          line: 902
+          offset: 84457
+          line: 912
           column: 1
         end:
-          offset: 72438
-          line: 902
+          offset: 84737
+          line: 912
           column: 281
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_balance"
       identity_kind: "explicit"
-      unit_id: "normative_71815"
+      unit_id: "normative_84114"
       source_span:
         start:
-          offset: 72439
-          line: 903
+          offset: 84738
+          line: 913
           column: 1
         end:
-          offset: 73339
-          line: 903
+          offset: 85638
+          line: 913
           column: 901
     - pointer: "/validation_rules/3"
       rule_id: "validate_waste_assets"
       identity_kind: "explicit"
-      unit_id: "normative_71815"
+      unit_id: "normative_84114"
       source_span:
         start:
-          offset: 73340
-          line: 904
+          offset: 85639
+          line: 914
           column: 1
         end:
-          offset: 74015
-          line: 904
+          offset: 86314
+          line: 914
           column: 676
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1736,27 +1875,27 @@ normative_context:
           column: 140
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48732"
+      unit_id: "normative_48911"
       source_span:
         start:
-          offset: 48732
+          offset: 48911
           line: 845
           column: 1
         end:
-          offset: 48772
+          offset: 48951
           line: 845
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71815"
+      unit_id: "normative_84114"
       source_span:
         start:
-          offset: 71815
-          line: 897
+          offset: 84114
+          line: 907
           column: 1
         end:
-          offset: 71837
-          line: 897
+          offset: 84136
+          line: 907
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1765,5 +1904,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b18cf98202505692c8be2ab9a00cbb1dfb354c80c9f02e9654ef490cbb9dc991"
-  generated_content_sha256: "sha256:77e4b51c248e9a32ca06c65c4c543022713b81b78252a2000fa148ac8f94d692"
+    sha256: "sha256:d393c57c3d89d903660bf7806d5f0a1448201aa4b45684de80ff92f68d11a50b"
+  generated_content_sha256: "sha256:8d86d2b835bf6c8e36b33e1ef98d22d24968d1ac36301883bee54abca328bb3c"
