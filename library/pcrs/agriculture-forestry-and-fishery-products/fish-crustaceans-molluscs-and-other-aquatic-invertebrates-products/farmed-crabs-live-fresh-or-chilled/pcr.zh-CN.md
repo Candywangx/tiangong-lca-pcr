@@ -519,9 +519,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 运输包装箱（`packout_box`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于周转服务范围外的注塑塑料周转箱。按供货规格核实材质和成型方式。纸箱、保温箱及其他结构的箱体按实际类型分别选流。
 
-- 选定流：运输包装箱
+- 选定流：塑料周转箱 `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按箱体材质和结构分列箱数，乘以核实的空箱质量。扣除单独称重的内衬及周转服务已含的箱体。自有周转箱按有记录的使用次数分摊。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -534,9 +534,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 运输托盘（`packout_pallet`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于由木板或木条加工的成品木托盘。核对实际托盘规格，其他材质或结构另选对应流。同一次使用不得同时计入托盘周转服务和服务已含的托盘实物。
 
-- 选定流：运输托盘
+- 选定流：木质托盘 `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按有记录的周转次数及每次装载中本批货物的占比分摊托盘自重。排除服务记录已含的租赁托盘。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -549,9 +549,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 箱内衬（`packout_liner`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于单独供货、用作内衬的塑料薄膜。保留薄膜规格，成型衬件、复合内衬或其他材料另选对应流。
 
-- 选定流：箱内衬
+- 选定流：塑料薄膜 `8c3dd40c-a22b-48b5-bdec-7da4d3282bfa`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按材质称量内衬，或以件数乘以有记录的单件皮重。扣除已计入箱体皮重的内衬。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -564,7 +564,7 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 凝胶冰袋（`packout_gel_pack`）
 
-按实际路线核实本项是否发生，保留批次记录。
+核对密封冰袋规格，区分凝胶冰袋与散装水冰。整袋核算时袋体与填充物合计一次。
 
 - 选定流：凝胶冰袋
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -579,11 +579,11 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 外购冷却冰（`packout_ice`）
 
-仅在外购冷却冰时适用。
+出货时只计本环节新加的冰。此流仅适用于单独外购、采用常规工业制冷工艺生产的水冰。适用时另计制冰厂至用冰点的运输。每次领冰只在实际加冰环节计一次，剔除随来货带入或冷却、货运服务已含的冰。
 
-- 选定流：外购冷却冰
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数量规则：按批次称量实际加入的外购水冰，融水不另计为新增投入。现场制冰时按实际用水和能耗核算一次，不再计外购冰。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -609,7 +609,7 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 周转容器使用服务（`packout_reuse`）
 
-按实际路线核实本项是否发生，保留批次记录。
+仅在独立采购周转容器服务时按合同计次，核对发出和返还记录。剔除运费已含的周转次数。自有容器分摊实物及实际运行投入。
 
 - 选定流：周转容器使用服务
 - 流属性/单位：周转次数 / use
@@ -832,7 +832,7 @@ sync_with: pcr.en-US.md
 | `cp_health_treatment_and_chemical_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | disinfectants, medicines, probiotics, salt, lime, oxygen, water-treatment chemicals, and health treatments | treatment log, veterinary or health plan, diagnosis record, purchase invoice, safety data sheet, permit record | product; active ingredient; quantity; concentration; target; diagnosis or purpose; treatment area; date; withdrawal or eligibility status | farm application log, health plan, supplier invoice, chemical inventory, permit report。normalize applied product or active ingredient to process output and reference product; retain non-eligible product segregation | kg, L, g active ingredient, or m3 gas | each application or treatment period | hatchery, nursery, grow-out, fattening, live holding, or pack-out period | treatment unit, pond, pen, cage, box, tank, RAS, storage area, or packhouse | 每 1 kg 参考流 | application record, diagnosis record, health plan, invoice, permit or certification evidence |
 | `cp_mortality_molt_residue_and_sludge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout; delivery_to_declared_gate | mortalities, molts, shells, feed residue, sludge, rejects, wastewater, and delivery losses | mortality log, molting log, sludge record, reject sheet, waste manifest, recovery record | count; mass; reason; fate; date; culture unit; shell, molt, sludge, feed residue, wastewater, or reject category | farm log, hatchery log, packhouse reject record, weighing, waste contractor record。sum by fate and normalize to process output and reference product | item, kg, and m3 | event, batch, harvest lot, delivery route, or reporting period | full production batch, pack-out period, or delivery period | hatchery, nursery, grow-out unit, packhouse, waste handling route, or delivery route | 每 1 kg 参考流 | signed waste record, mortality log, molting log, sludge record, reject sheet, mass balance |
 | `cp_harvest_and_product_records` | growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | harvest-size product, marketable reference product, off-grade product, and product state | harvest log, grading sheet, sales invoice, dispatch record, pack-out record | harvest date; culture unit; species; product state; whole or declared basis; grade; count; sex or maturity class; mass; destination | harvest weighing, grader records, live holding records, packhouse records, invoice。reconcile harvested input, marketable output, off-grade product, rejects, holding losses, and reference product | kg and item | each harvest, holding, or pack-out batch | declared production batch, harvest lot, or reporting period | harvest unit, live holding area, packhouse, and declared gate | 每 1 kg 参考流 | calibrated scale record, sales invoice, dispatch record, batch reconciliation |
-| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | warehouse issue record, bill of materials, supplier invoice, weighing, submeter。convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh, m3, use | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | 每 1 kg 参考流 | supplier specification, packaging issue sheet, ice record, scale record |
+| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、箱体材质及结构、权属、空箱质量和周转次数、托盘结构、皮重、周转次数及批次占比、内衬材质及未计入箱体皮重的内衬质量、凝胶冰袋规格、整袋质量和复用次数、购冰凭证及制冰方式、各阶段新增冰量、服务含冰量、周转合同、发出与返还记录、清洗范围 | warehouse issue record, bill of materials, supplier invoice, weighing, submeter。convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh, m3, use | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | 每 1 kg 参考流 | supplier specification, packaging issue sheet, ice record, scale record |
 | `cp_delivery_records` | delivery_to_declared_gate | diesel, vessel fuel, vehicle fuel, generator fuel, delivery service, delivered product, and delivery losses | fuel purchase, tank drawdown, vessel log, vehicle log, delivery log, dispatch note, receiving note | fuel type; quantity; route; vehicle or vessel; distance; load; live-holding or refrigeration service; delivery date; rejects; receiving gate | fuel invoice, tank gauge, vehicle or vessel log, GPS or route log, receiving record。normalize fuel or tonne-km to product mass; calculate delivery losses; avoid double counting supplier-delivered inputs | L, kg, MJ, tonne-km, and kg product | each trip, work event, delivery route, or reporting period | delivery period | directly controlled routes, vessels, vehicles, equipment, and declared gate | 每 1 kg 参考流 | fuel invoice, odometer, vessel log, delivery manifest, receiving note |
 
 ### 计算规则
@@ -882,7 +882,7 @@ sync_with: pcr.en-US.md
 | allowed_use | 具有声明养殖生产证据、物种、养殖系统、产品状态、门点和质量披露的养殖蟹活、鲜或冷藏数据集 |
 | excluded_use | 野捕蟹数据集、捕捞后仅暂养或冷藏的野生蟹、冷冻/干制/盐渍/盐水浸渍/熟制/罐装/拆肉/调制产品、作为苗种出售的蟹苗、蟹壳残余物数据集，以及缺少养殖生产或养殖系统披露的数据集 |
 | required_metadata | canonical PCR id; CPC code; species; biological starting condition; farmed production evidence; culture system; product state; whole or declared basis; size grade or count per kg; sex or maturity class where material; geography; declared gate; holding or chilling duration; feed regime; water salinity and exchange basis; packaging state; data period; allocation basis |
-| required_quality_disclosure | missing UUIDs; unresolved crab seed, shell, molt, mortality, wastewater, ice, and site-specific treatment flow identities; feed wet/dry/trash-fish conversion; water salinity and discharge records; health treatment eligibility; mortality and molt completeness; pack-out mass balance; partial-cycle, pilot-scale, or proxy data use |
+| required_quality_disclosure | 缺失的 UUID、蟹苗、壳、蜕壳、死亡个体、废水、其他制冰路线及场址特定处理流尚未确认的身份、饲料湿重与干重及杂鱼用量换算、水体盐度和排放记录、健康处理适用条件、死亡及蜕壳记录完整性、出货质量平衡、部分养殖周期数据、中试数据或代理数据的使用情况 |
 | update_trigger | 当 CPC 映射变化、Tiangong 蟹、苗种、饲料、氧气、水、排放、污泥、蟹壳、包装或处理流身份更新，ASC、Codex、FAO、SEAFDEC 或等效水产养殖和海产品处理指南变化，或经评审前景数据集提供更好的有源范围时修订 |
 
 ## 11. 数据源

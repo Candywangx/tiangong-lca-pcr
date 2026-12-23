@@ -129,11 +129,11 @@ Verify use on the actual route and retain the lot record.
 
 ###### Production or collection — purchased cooling ice (`production_ice`)
 
-Applies only to purchased ice.
+Record ice added to the actual production, collection or receipt lot. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service.
 
-- Selected flow: Purchased cooling ice
+- Selected flow: Ice `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weigh purchased water ice issued to the lot, excluding meltwater counted elsewhere. For ice made on site, inventory the water and energy once instead.
+- Amount rule: Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -174,7 +174,7 @@ Verify use on the actual route and retain the lot record.
 
 ###### Production or collection — contracted vessel service (`production_vessel`)
 
-Verify use on the actual route and retain the lot record.
+Use only for separately contracted vessel time. Match trip and task logs to billed hours. Exclude hours included in a diving or freight contract. For an owned vessel, record direct operating inputs instead.
 
 - Selected flow: Contracted vessel service
 - Flow property / unit: Time / h
@@ -304,9 +304,9 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — shipping box (`packout_box`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for an injection-moulded plastic crate outside a container service. Check the material and forming method against the supplier specification. For cartons, insulated boxes or other constructions, select a separate matching flow for each type.
 
-- Selected flow: Shipping box
+- Selected flow: Plastic crate `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the number of boxes by construction multiplied by the verified empty box mass. Exclude separately weighed liners and boxes supplied under a reusable container contract. Allocate owned reusable boxes over documented trips.
 - Value mode: Foreground record (`foreground_record`)
@@ -319,9 +319,9 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — shipping pallet (`packout_pallet`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for finished wooden pallets made from boards or slats. Check the actual pallet specification. Select a matching flow separately for other materials or designs. Keep pooling charges and physical pallets mutually exclusive for the same use.
 
-- Selected flow: Shipping pallet
+- Selected flow: Wooden pallets `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Allocate pallet tare by documented trips and lot share of each load. Exclude rented pallets already covered by service records.
 - Value mode: Foreground record (`foreground_record`)
@@ -334,9 +334,9 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — box liner (`packout_liner`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for separately supplied plastic film used as a liner. Retain the film specification. Select a separate matching flow for a formed insert, composite liner or other material.
 
-- Selected flow: Box liner
+- Selected flow: Plastic Film `8c3dd40c-a22b-48b5-bdec-7da4d3282bfa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weigh liners by material or multiply the count by the documented tare per liner. Exclude liners already counted in box tare.
 - Value mode: Foreground record (`foreground_record`)
@@ -349,11 +349,11 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — purchased cooling ice (`packout_ice`)
 
-Applies only to purchased ice.
+Count only ice added during final handling. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service.
 
-- Selected flow: Purchased cooling ice
+- Selected flow: Ice `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weigh purchased water ice issued to the lot, excluding meltwater counted elsewhere. For ice made on site, inventory the water and energy once instead.
+- Amount rule: Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -394,7 +394,7 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — refrigerant servicing (`packout_cold`)
 
-Verify use on the actual route and retain the lot record.
+Count an independently billed refrigerant maintenance intervention from its work order. Allocate shared work once across batches and stages. For in-house work, record actual inputs and releases separately. A refrigerant purchase alone is not a maintenance event.
 
 - Selected flow: Refrigerant servicing
 - Flow property / unit: Service count / service
@@ -496,11 +496,11 @@ Include only for an actual input on a delivery leg inside the declared gate.
 
 ###### Delivery — purchased cooling ice (`delivery_ice`)
 
-Include only for an actual input on a delivery leg inside the declared gate.
+Include only the actual delivery leg within the declared boundary. Count only additional ice supplied after dispatch. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service.
 
-- Selected flow: Purchased cooling ice
+- Selected flow: Ice `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weigh purchased water ice issued to the lot, excluding meltwater counted elsewhere. For ice made on site, inventory the water and energy once instead.
+- Amount rule: Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -538,10 +538,10 @@ Include only for an actual input on a delivery leg inside the declared gate.
 
 ###### Delivery — purchased freight transport (`delivery_freight`)
 
-Include only for an actual input on a delivery leg inside the declared gate.
+Include only the actual delivery leg within the declared boundary. Use this flow only for contracted road haulage. Verify that the provider covers the actual leg and temperature regime. Select a matching flow for each other mode or specialised service. Count refrigeration, ice and handling separately only to the extent excluded from the contract.
 
-- Selected flow: Purchased freight transport
-- Flow property / unit: Freight transport / tonne-km
+- Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / tonne-km
 - Amount rule: Use consignment tonnes multiplied by actual loaded distance for each contracted leg. Record mode, load factor, return trips and temperature control. Exclude direct fuel and electricity already covered by the carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -560,7 +560,7 @@ Include only for an actual input on a delivery leg inside the declared gate.
 
 ###### Delivery — refrigerant servicing (`delivery_cold`)
 
-Include only for an actual input on a delivery leg inside the declared gate.
+Include only the actual delivery leg within the declared boundary. Count an independently billed refrigerant maintenance intervention from its work order. Allocate shared work once across batches and stages. For in-house work, record actual inputs and releases separately. A refrigerant purchase alone is not a maintenance event.
 
 - Selected flow: Refrigerant servicing
 - Flow property / unit: Service count / service
@@ -574,7 +574,7 @@ Include only for an actual input on a delivery leg inside the declared gate.
 
 ###### Delivery — reusable container service (`delivery_reuse`)
 
-Include only for an actual input on a delivery leg inside the declared gate.
+Include only the actual delivery leg within the declared boundary. Count a container use only under a separate returnable-container agreement. Reconcile dispatches with returns. Exclude cycles included in freight. For owned containers, allocate the container and its actual operating inputs instead.
 
 - Selected flow: Reusable container service
 - Flow property / unit: Use count / use
@@ -629,11 +629,11 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_production_harvest_collection_and_receipt_records` | `production_harvest_collection_and_receipt` | route, species, harvest, collection, aquaculture, receipt, accepted lot, AC electricity | vessel log, collector log, farm log, landing note, receipt note, supplier invoice, permit, feed or stock record, meter log | species, route, area or site, gear or culture system, supplier, trip or batch, date, fuel, electricity, water, stock, feed, gross mass, rejected mass, accepted mass, landing or receipt site, n.e.c. justification, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | trip, farm, receipt, landing, supplier, permit, and weigh records. reconcile produced, collected, landed, or received mass minus rejects and losses to accepted lot; normalize to marketable output | kg, L, kWh, MJ, item, date, area, h, m3 | each trip, production batch, receipt, or landing lot | full reporting period or declared season/cycle | vessel, collector, farm, harvest area, landing site, supplier, or packhouse | per 1 kg reference flow | landing tickets, scale records, farm logs, supplier records, permits, invoices, and operator sign-off |
+| `cp_production_harvest_collection_and_receipt_records` | `production_harvest_collection_and_receipt` | route, species, harvest, collection, aquaculture, receipt, accepted lot, AC electricity | vessel log, collector log, farm log, landing note, receipt note, supplier invoice, permit, feed or stock record, meter log | species, route, area or site, gear or culture system, supplier, trip or batch, date, fuel, electricity, water, stock, feed, gross mass, rejected mass, accepted mass, landing or receipt site, n.e.c. justification, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, ice purchase and production method, mass added by stage, ice included in service, vessel contract, billed vessel-hours by trip and included fuel | trip, farm, receipt, landing, supplier, permit, and weigh records. reconcile produced, collected, landed, or received mass minus rejects and losses to accepted lot; normalize to marketable output | kg, L, kWh, MJ, item, date, area, h, m3 | each trip, production batch, receipt, or landing lot | full reporting period or declared season/cycle | vessel, collector, farm, harvest area, landing site, supplier, or packhouse | per 1 kg reference flow | landing tickets, scale records, farm logs, supplier records, permits, invoices, and operator sign-off |
 | `cp_packout_product_state_and_mass_records` | `sorting_holding_chilling_and_packout` | sorting, drainage, product state, marketable output | sorting sheet, wash log, drainage record, temperature log, live-holding log, packout record, sales note | accepted mass, product state, wet or drained basis, washing, drainage time, temperature, holding duration, rejected mass, marketable mass, package count, destination | calibrated scales, handling logs, temperature records, packout records, and sales reconciliation. reconcile accepted lot mass minus rejects, mortalities, drainage, and handling losses to marketable output; normalize all flows to 1 kg reference product | kg, item, deg C, h, date | each handling or packing lot | full handling and dispatch period | landing site, farm, holding unit, packhouse, dispatch gate | per 1 kg reference flow | scale calibration, temperature logs, packout sheets, sales records, and supervisor review |
-| `cp_packaging_ice_chilling_and_dispatch_records` | `sorting_holding_chilling_and_packout` | water, ice, electricity, packaging, live holding, chilling | packaging invoice, ice log, water meter, electricity meter, temperature log, oxygen log, dispatch sheet | packaging material, item count, tare, ice mass, water, electricity, oxygen, temperature, holding time, lot, destination, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | invoices, meters, temperature records, and dispatch records. allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone | kg, item, m3, kWh, deg C, h, service | each packing lot and monthly reconciliation | handling and dispatch period | packhouse, live-holding unit, cold room, dispatch gate | per 1 kg reference flow | invoices, meter readings, temperature logs, dispatch sheets, and operator review |
+| `cp_packaging_ice_chilling_and_dispatch_records` | `sorting_holding_chilling_and_packout` | water, ice, electricity, packaging, live holding, chilling | packaging invoice, ice log, water meter, electricity meter, temperature log, oxygen log, dispatch sheet | packaging material, item count, tare, ice mass, water, electricity, oxygen, temperature, holding time, lot, destination, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, box material and construction, ownership, empty mass and trips, pallet construction, tare, trips and batch share, liner material and mass excluded from box tare, ice purchase and production method, mass added by stage, ice included in service, maintenance order, serviced equipment, covered lots and materials | invoices, meters, temperature records, and dispatch records. allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone | kg, item, m3, kWh, deg C, h, service | each packing lot and monthly reconciliation | handling and dispatch period | packhouse, live-holding unit, cold room, dispatch gate | per 1 kg reference flow | invoices, meter readings, temperature logs, dispatch sheets, and operator review |
 | `cp_reject_residue_bycatch_mortality_and_discharge_records` | `production_harvest_collection_and_receipt`; `sorting_holding_chilling_and_packout` | bycatch, mortalities, rejected biomass, drainage, wastewater, residues, packaging waste | reject log, bycatch record, mortality log, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | production, landing, handling, waste, and discharge records. sum by material and fate; reconcile to gross lot, accepted mass, marketable output, and disposal route | kg, m3, item, date | each event and monthly reconciliation | full reporting period or season/cycle | vessel, farm, landing site, packhouse, discharge route, or waste route | per 1 kg reference flow | reject logs, mortality logs, waste transfer notes, discharge records, and supervisor review |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log, meter log | origin, destination, distance, mode, load mass, fuel, electricity, ice, water, oxygen, temperature, live-holding duration, return logistics, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, temperature log, and dispatch sign-off |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log, meter log | origin, destination, distance, mode, load mass, fuel, electricity, ice, water, oxygen, temperature, live-holding duration, return logistics, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, ice purchase and production method, mass added by stage, ice included in service, contracted legs, payload in tonnes, loaded kilometres, temperature control and bundled supplies, maintenance order, serviced equipment, covered lots and materials, container contract, dispatches, returns and cleaning coverage | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, temperature log, and dispatch sign-off |
 
 ### Calculation Rules
 

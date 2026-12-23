@@ -575,9 +575,9 @@ Cover cooling, sorting and packing loads. Record any fuel by type and each baske
 
 ###### Final handling — shipping box (`packout_box`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for an injection-moulded plastic crate outside a container service. Check the material and forming method against the supplier specification. For cartons, insulated boxes or other constructions, select a separate matching flow for each type.
 
-- Selected flow: Shipping box
+- Selected flow: Plastic crate `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the number of boxes by construction multiplied by the verified empty box mass. Exclude separately weighed liners and boxes supplied under a reusable container contract. Allocate owned reusable boxes over documented trips.
 - Value mode: Foreground record (`foreground_record`)
@@ -590,9 +590,9 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — shipping pallet (`packout_pallet`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for finished wooden pallets made from boards or slats. Check the actual pallet specification. Select a matching flow separately for other materials or designs. Keep pooling charges and physical pallets mutually exclusive for the same use.
 
-- Selected flow: Shipping pallet
+- Selected flow: Wooden pallets `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Allocate pallet tare by documented trips and lot share of each load. Exclude rented pallets already covered by service records.
 - Value mode: Foreground record (`foreground_record`)
@@ -605,9 +605,9 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — box liner (`packout_liner`)
 
-Verify use on the actual route and retain the lot record.
+Use this flow only for separately supplied plastic film used as a liner. Retain the film specification. Select a separate matching flow for a formed insert, composite liner or other material.
 
-- Selected flow: Box liner
+- Selected flow: Plastic Film `8c3dd40c-a22b-48b5-bdec-7da4d3282bfa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weigh liners by material or multiply the count by the documented tare per liner. Exclude liners already counted in box tare.
 - Value mode: Foreground record (`foreground_record`)
@@ -620,7 +620,7 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — cooling gel pack (`packout_gel_pack`)
 
-Verify use on the actual route and retain the lot record.
+Verify the sealed pack specification and distinguish the gel fill and casing from loose water ice. For a complete pack, count the casing and filling together once.
 
 - Selected flow: Cooling gel pack
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -635,11 +635,11 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — purchased cooling ice (`packout_ice`)
 
-Applies only to purchased ice.
+Count only ice added during final handling. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service.
 
-- Selected flow: Purchased cooling ice
+- Selected flow: Ice `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weigh purchased water ice issued to the lot, excluding meltwater counted elsewhere. For ice made on site, inventory the water and energy once instead.
+- Amount rule: Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -665,7 +665,7 @@ Verify use on the actual route and retain the lot record.
 
 ###### Final handling — reusable container service (`packout_reuse`)
 
-Verify use on the actual route and retain the lot record.
+Count a container use only under a separate returnable-container agreement. Reconcile dispatches with returns. Exclude cycles included in freight. For owned containers, allocate the container and its actual operating inputs instead.
 
 - Selected flow: Reusable container service
 - Flow property / unit: Use count / use
@@ -912,7 +912,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cp_health_treatment_and_chemical_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | disinfectants, medicines, probiotics, salt, lime, oxygen, water-treatment chemicals, and health treatments | treatment log, veterinary or health plan, diagnosis record, purchase invoice, safety data sheet, permit record | product; active ingredient; quantity; concentration; target; diagnosis or purpose; treatment area; date; withdrawal or eligibility status | farm application log, health plan, supplier invoice, chemical inventory, permit report. normalize applied product or active ingredient to process output and reference product; retain non-eligible product segregation | kg, L, g active ingredient, or m3 gas | each application or treatment period | hatchery, nursery, grow-out, fattening, live holding, or pack-out period | treatment unit, pond, pen, cage, box, tank, RAS, storage area, or packhouse | per 1 kg reference flow | application record, diagnosis record, health plan, invoice, permit or certification evidence |
 | `cp_mortality_molt_residue_and_sludge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout; delivery_to_declared_gate | mortalities, molts, shells, feed residue, sludge, rejects, wastewater, and delivery losses | mortality log, molting log, sludge record, reject sheet, waste manifest, recovery record | count; mass; reason; fate; date; culture unit; shell, molt, sludge, feed residue, wastewater, or reject category | farm log, hatchery log, packhouse reject record, weighing, waste contractor record. sum by fate and normalize to process output and reference product | item, kg, and m3 | event, batch, harvest lot, delivery route, or reporting period | full production batch, pack-out period, or delivery period | hatchery, nursery, grow-out unit, packhouse, waste handling route, or delivery route | per 1 kg reference flow | signed waste record, mortality log, molting log, sludge record, reject sheet, mass balance |
 | `cp_harvest_and_product_records` | growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | harvest-size product, marketable reference product, off-grade product, and product state | harvest log, grading sheet, sales invoice, dispatch record, pack-out record | harvest date; culture unit; species; product state; whole or declared basis; grade; count; sex or maturity class; mass; destination | harvest weighing, grader records, live holding records, packhouse records, invoice. reconcile harvested input, marketable output, off-grade product, rejects, holding losses, and reference product | kg and item | each harvest, holding, or pack-out batch | declared production batch, harvest lot, or reporting period | harvest unit, live holding area, packhouse, and declared gate | per 1 kg reference flow | calibrated scale record, sales invoice, dispatch record, batch reconciliation |
-| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | warehouse issue record, bill of materials, supplier invoice, weighing, submeter. convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh, m3, use | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | per 1 kg reference flow | supplier specification, packaging issue sheet, ice record, scale record |
+| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, box material and construction, ownership, empty mass and trips, pallet construction, tare, trips and batch share, liner material and mass excluded from box tare, gel pack specification, gross mass and reuse count, ice purchase and production method, mass added by stage, ice included in service, container contract, dispatches, returns and cleaning coverage | warehouse issue record, bill of materials, supplier invoice, weighing, submeter. convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh, m3, use | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | per 1 kg reference flow | supplier specification, packaging issue sheet, ice record, scale record |
 | `cp_delivery_records` | delivery_to_declared_gate | diesel, vessel fuel, vehicle fuel, generator fuel, delivery service, delivered product, and delivery losses | fuel purchase, tank drawdown, vessel log, vehicle log, delivery log, dispatch note, receiving note | fuel type; quantity; route; vehicle or vessel; distance; load; live-holding or refrigeration service; delivery date; rejects; receiving gate | fuel invoice, tank gauge, vehicle or vessel log, GPS or route log, receiving record. normalize fuel or tonne-km to product mass; calculate delivery losses; avoid double counting supplier-delivered inputs | L, kg, MJ, tonne-km, and kg product | each trip, work event, delivery route, or reporting period | delivery period | directly controlled routes, vessels, vehicles, equipment, and declared gate | per 1 kg reference flow | fuel invoice, odometer, vessel log, delivery manifest, receiving note |
 
 ### Calculation Rules
@@ -962,7 +962,7 @@ A foreground data package conforms to this PCR only when:
 | allowed_use | farmed crab live, fresh, or chilled datasets with declared farmed production evidence, species, culture system, product state, gate, and quality disclosures |
 | excluded_use | wild-caught crab datasets, wild catch only held or chilled after capture, frozen/dried/salted/brined/cooked/canned/picked-meat/prepared products, seed sold as seed, shell residue datasets, and datasets lacking farmed production or culture-system disclosure |
 | required_metadata | canonical PCR id; CPC code; species; biological starting condition; farmed production evidence; culture system; product state; whole or declared basis; size grade or count per kg; sex or maturity class where material; geography; declared gate; holding or chilling duration; feed regime; water salinity and exchange basis; packaging state; data period; allocation basis |
-| required_quality_disclosure | missing UUIDs; unresolved crab seed, shell, molt, mortality, wastewater, ice, and site-specific treatment flow identities; feed wet/dry/trash-fish conversion; water salinity and discharge records; health treatment eligibility; mortality and molt completeness; pack-out mass balance; partial-cycle, pilot-scale, or proxy data use |
+| required_quality_disclosure | missing UUIDs; unresolved crab seed, shell, molt, mortality, wastewater, ice from other production routes, and site-specific treatment flow identities; feed wet/dry/trash-fish conversion; water salinity and discharge records; health treatment eligibility; mortality and molt completeness; pack-out mass balance; partial-cycle, pilot-scale, or proxy data use |
 | update_trigger | revise when CPC mapping changes, Tiangong crab, seed, feed, oxygen, water, discharge, sludge, shell, packaging, or treatment flow identities are updated, ASC, Codex, FAO, SEAFDEC, or equivalent aquaculture and seafood handling guidance changes, or reviewed foreground datasets provide better source-backed ranges |
 
 ## 11. Data Sources

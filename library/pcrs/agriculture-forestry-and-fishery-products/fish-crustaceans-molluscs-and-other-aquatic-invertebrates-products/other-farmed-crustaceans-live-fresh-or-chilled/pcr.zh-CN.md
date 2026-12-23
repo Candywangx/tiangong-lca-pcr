@@ -327,7 +327,7 @@ sync_with: pcr.en-US.md
 
 ###### 养成 · 养成配合饲料（`growout_feed`）
 
-按实际路线核实本项是否发生，保留批次记录。
+按供货标签核实甲壳类物种、养成阶段和配合饲料配方。各配方分列，排除育苗饲料及外购日粮已含的原料。
 
 - 选定流：养成配合饲料
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -342,7 +342,7 @@ sync_with: pcr.en-US.md
 
 ###### 养成 · 养成用新鲜饵料（`growout_bait`）
 
-按实际路线核实本项是否发生，保留批次记录。
+仅计养成期实际投喂的新鲜饵料。分物种和物态保留供货及批次记录。剔除育苗用饵和配合饲料已含饵料。
 
 - 选定流：养成用新鲜饵料
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -478,9 +478,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 运输包装箱（`packout_box`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于周转服务范围外的注塑塑料周转箱。按供货规格核实材质和成型方式。纸箱、保温箱及其他结构的箱体按实际类型分别选流。
 
-- 选定流：运输包装箱
+- 选定流：塑料周转箱 `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按箱体材质和结构分列箱数，乘以核实的空箱质量。扣除单独称重的内衬及周转服务已含的箱体。自有周转箱按有记录的使用次数分摊。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -493,9 +493,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 运输托盘（`packout_pallet`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于由木板或木条加工的成品木托盘。核对实际托盘规格，其他材质或结构另选对应流。同一次使用不得同时计入托盘周转服务和服务已含的托盘实物。
 
-- 选定流：运输托盘
+- 选定流：木质托盘 `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按有记录的周转次数及每次装载中本批货物的占比分摊托盘自重。排除服务记录已含的租赁托盘。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -508,9 +508,9 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 箱内衬（`packout_liner`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于单独供货、用作内衬的塑料薄膜。保留薄膜规格，成型衬件、复合内衬或其他材料另选对应流。
 
-- 选定流：箱内衬
+- 选定流：塑料薄膜 `8c3dd40c-a22b-48b5-bdec-7da4d3282bfa`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按材质称量内衬，或以件数乘以有记录的单件皮重。扣除已计入箱体皮重的内衬。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -523,7 +523,7 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 收获的养殖活甲壳类（`packout_harvest`）
 
-仅计从养成转入的内部批次，排除新增外购负荷。
+每笔内部接收须对应养成环节转出的同一养殖物种和活体批次。用交接记录核对最终处理前活重，排除野生捕捞物及上游已计的采购量。
 
 - 选定流：收获的养殖活甲壳类
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -538,11 +538,11 @@ sync_with: pcr.en-US.md
 
 ###### 出货处理 · 外购冷却冰（`packout_ice`）
 
-仅在外购冷却冰时适用。
+出货时只计本环节新加的冰。此流仅适用于单独外购、采用常规工业制冷工艺生产的水冰。适用时另计制冰厂至用冰点的运输。每次领冰只在实际加冰环节计一次，剔除随来货带入或冷却、货运服务已含的冰。
 
-- 选定流：外购冷却冰
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数量规则：按批次称量实际加入的外购水冰，融水不另计为新增投入。现场制冰时按实际用水和能耗核算一次，不再计外购冰。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -655,11 +655,11 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 外购冷却冰（`delivery_ice`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。只计发运后新补加的冰。此流仅适用于单独外购、采用常规工业制冷工艺生产的水冰。适用时另计制冰厂至用冰点的运输。每次领冰只在实际加冰环节计一次，剔除随来货带入或冷却、货运服务已含的冰。
 
-- 选定流：外购冷却冰
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数量规则：按批次称量实际加入的外购水冰，融水不另计为新增投入。现场制冰时按实际用水和能耗核算一次，不再计外购冰。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -697,10 +697,10 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 外购货运服务（`delivery_freight`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。此流仅适用于外购公路货运。核实承运服务覆盖的路段及温控条件。其他运输方式或专项服务分段选取匹配流。制冷、冰和装卸只另计合同未涵盖的部分。
 
-- 选定流：外购货运服务
-- 流属性/单位：货运周转量 / tonne-km
+- 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / tonne-km
 - 数量规则：按外包运输分段，以货物吨数乘实际载货里程。记录运输方式、载重率、返程和温控。承运商已含的燃料和用电不得另计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -719,7 +719,7 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 制冷剂维护服务（`delivery_cold`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。仅按独立结算的制冷剂维护工单计次，跨批次、跨阶段的共用工单只分摊一次。自行维护时分别核算实际投入和排放。仅购入制冷剂不计为维护次数。
 
 - 选定流：制冷剂维护服务
 - 流属性/单位：服务次数 / service
@@ -733,7 +733,7 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 周转容器使用服务（`delivery_reuse`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。仅在独立采购周转容器服务时按合同计次，核对发出和返还记录。剔除运费已含的周转次数。自有容器分摊实物及实际运行投入。
 
 - 选定流：周转容器使用服务
 - 流属性/单位：周转次数 / use
@@ -789,10 +789,10 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_biological_stocking_records` | `hatchery_nursery_and_stocking` | biological stock, life stage, accepted stocking | hatchery log, supplier invoice, permit, transfer log, stocking log, mortality log | species, n.e.c. justification, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, pond/cage/tank, accepted count, accepted mass, transfer mortality | 批次记录与养殖单元库存核对。来源种群加转入量减死亡和剔除量，与已接受投放生物量核对；归一化到可销售产出 | kg, item, date, permit id | 每次投放事件 | 完整报告期或生产周期 | hatchery, supplier, transfer route, pond, cage, tank, or farm site | 每 1 kg 参考流 | 供应方文件、许可、转运日志、养殖单元库存、死亡记录和负责人签字 |
 | `cp_hatchery_nursery_input_records` | `hatchery_nursery_and_stocking` | feed, live feed, water, energy, chemicals, nursery materials | feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log | feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 发票、计量表、孵化日志和供应方声明。按批次和基准汇总；只有在有实测水分、供应方或配方证据时换算 | kg, m3, kWh, L, dose, item, date | 每个批次和每月核对 | 孵化和苗种培育期 | hatchery, nursery, tank, pond, or supplier | 每 1 kg 参考流 | 发票、日志、计量读数、供应方规格和操作员复核 |
-| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 养殖日志、计量表、发票和处理记录。共享记录按直接计量、批次日志、生物量-时间、养殖单元-时间或声明物理驱动因子分配 | kg, m3, kWh, L, MJ, dose, item | 每个批次和每月核对 | 完整养成或育肥周期 | pond, cage, tank, raceway, RAS, or farm site | 每 1 kg 参考流 | 养殖日志、发票、计量读数、分配工作表和主管复核 |
-| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output、交流用电 | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note、电表记录 | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 校准秤、分级记录、温度日志、销售记录和包装场核对。收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, grade, date, kWh, m3 | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 每 1 kg 参考流 | 秤校准、收获单、包装记录、发运记录和销售核对 |
+| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、饲料配方、适用物种、生长阶段、批号及水分、饵料物种、物态、投喂阶段及退回量 | 养殖日志、计量表、发票和处理记录。共享记录按直接计量、批次日志、生物量-时间、养殖单元-时间或声明物理驱动因子分配 | kg, m3, kWh, L, MJ, dose, item | 每个批次和每月核对 | 完整养成或育肥周期 | pond, cage, tank, raceway, RAS, or farm site | 每 1 kg 参考流 | 养殖日志、发票、计量读数、分配工作表和主管复核 |
+| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output、交流用电 | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note、电表记录 | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、箱体材质及结构、权属、空箱质量和周转次数、托盘结构、皮重、周转次数及批次占比、内衬材质及未计入箱体皮重的内衬质量、交接批号、物种、养殖来源、活重及皮重、购冰凭证及制冰方式、各阶段新增冰量、服务含冰量 | 校准秤、分级记录、温度日志、销售记录和包装场核对。收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, grade, date, kWh, m3 | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 每 1 kg 参考流 | 秤校准、收获单、包装记录、发运记录和销售核对 |
 | `cp_mortality_residue_and_discharge_records` | all foreground processes | mortalities, molts, shells, sludge, wastewater, escapes, packaging waste | mortality log, residue log, discharge record, waste ticket, escape report | date, species, count, mass, cause, culture unit, fate, disposal route, recovery route, receiving environment | 养殖记录、事故报告、废物票据和排放记录。按去向汇总和分类；核对种群、残余物和产品质量；归一化到参考输出 | kg, m3, item, date | 每次事件和每月核对 | 完整报告期或周期 | culture unit, hatchery, harvest area, packhouse, or waste route | 每 1 kg 参考流 | 死亡日志、废物转运单、排放文件、事故记录和主管复核 |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、购冰凭证及制冰方式、各阶段新增冰量、服务含冰量、外包区段、实载吨数、载货里程（km）、温控方式及合同内含投入、维护工单、设备、涉及批次和内含材料、周转合同、发出与返还记录、清洗范围 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
 
 ### Calculation Rules
 

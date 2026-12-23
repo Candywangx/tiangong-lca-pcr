@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 
 ###### 采收 · 外购潜水服务（`harvest_diving`）
 
-按实际路线核实本项是否发生，保留批次记录。
+仅计独立外购的潜水作业。按任务逐人汇总实际潜水工时，与结算凭证核对。剔除其他服务已含工时。自行作业时记录直接投入。
 
 - 选定流：外购潜水服务
 - 流属性/单位：时间 / h
@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 
 ###### 采收 · 外购船舶作业服务（`harvest_vessel`）
 
-按实际路线核实本项是否发生，保留批次记录。
+仅计独立外购的船舶作业时间，按航次和任务日志核对结算船时。剔除潜水或货运合同已含船时。自营船舶直接记录实际运行投入。
 
 - 选定流：外购船舶作业服务
 - 流属性/单位：时间 / h
@@ -176,7 +176,7 @@ sync_with: pcr.en-US.md
 
 ###### 采收 · 外购压缩呼吸空气（`harvest_air`）
 
-按实际路线核实本项是否发生，保留批次记录。
+按供应商凭证确认潜水用呼吸空气。记录气瓶状态和结算体积基准，剔除潜水合同已含的供气。不得以工业压缩空气或仪表空气代替。
 
 - 选定流：外购压缩呼吸空气
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
@@ -306,9 +306,9 @@ sync_with: pcr.en-US.md
 
 ###### 整理与干燥 · 运输包装箱（`preparation_box`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于周转服务范围外的注塑塑料周转箱。按供货规格核实材质和成型方式。纸箱、保温箱及其他结构的箱体按实际类型分别选流。
 
-- 选定流：运输包装箱
+- 选定流：塑料周转箱 `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按箱体材质和结构分列箱数，乘以核实的空箱质量。扣除单独称重的内衬及周转服务已含的箱体。自有周转箱按有记录的使用次数分摊。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -321,9 +321,9 @@ sync_with: pcr.en-US.md
 
 ###### 整理与干燥 · 运输托盘（`preparation_pallet`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于由木板或木条加工的成品木托盘。核对实际托盘规格，其他材质或结构另选对应流。同一次使用不得同时计入托盘周转服务和服务已含的托盘实物。
 
-- 选定流：运输托盘
+- 选定流：木质托盘 `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按有记录的周转次数及每次装载中本批货物的占比分摊托盘自重。排除服务记录已含的租赁托盘。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -336,9 +336,9 @@ sync_with: pcr.en-US.md
 
 ###### 整理与干燥 · 包装袋（`preparation_sack`）
 
-按实际路线核实本项是否发生，保留批次记录。
+此流仅适用于吹膜制袋成型的聚乙烯袋。核实材质及结构，纸袋或编织袋按实际产品流分别记录。
 
-- 选定流：包装袋
+- 选定流：聚乙烯袋 `10647902-9822-4b06-bc95-f1f30f10c261`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按相同材质和规格的空袋皮重乘以本批领用数量，不含袋内海绵质量。
 - 数值来源模式：前景记录（`foreground_record`）
@@ -453,10 +453,10 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 外购货运服务（`delivery_freight`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。此流仅适用于外购公路货运。核实承运服务覆盖的路段及温控条件。其他运输方式或专项服务分段选取匹配流。制冷、冰和装卸只另计合同未涵盖的部分。
 
-- 选定流：外购货运服务
-- 流属性/单位：货运周转量 / tonne-km
+- 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / tonne-km
 - 数量规则：按外包运输分段，以货物吨数乘实际载货里程。记录运输方式、载重率、返程和温控。承运商已含的燃料和用电不得另计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -475,7 +475,7 @@ sync_with: pcr.en-US.md
 
 ###### 交付运输 · 周转容器使用服务（`delivery_reuse`）
 
-仅在声明的交付边界包含该运输段且实际使用本项时计入。
+仅计声明边界内的实际交付段。仅在独立采购周转容器服务时按合同计次，核对发出和返还记录。剔除运费已含的周转次数。自有容器分摊实物及实际运行投入。
 
 - 选定流：周转容器使用服务
 - 流属性/单位：周转次数 / use
@@ -529,11 +529,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs、交流用电 | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit、电表记录 | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 航次记录、上岸记录、称重单、潜水日志和许可或可追溯文件。采集质量加采购量减剔除和损失，与已接受上岸海绵核对；归一化到可销售产出 | kg, L, kWh, MJ, item, h, date, area, m3 | 每个航次或上岸批次 | 完整报告期或声明季节 | diver, vessel, collector, harvest area, landing site, or supplier | 每 1 kg 参考流 | 上岸票据、称重记录、航次日志、潜水日志、许可、发票和操作员签字 |
+| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs、交流用电 | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit、电表记录 | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、分任务潜水工时表、合同供气及用船范围、船舶作业合同、各航次结算船时及内含燃油、呼吸空气规格、压力、温度及结算体积 | 航次记录、上岸记录、称重单、潜水日志和许可或可追溯文件。采集质量加采购量减剔除和损失，与已接受上岸海绵核对；归一化到可销售产出 | kg, L, kWh, MJ, item, h, date, area, m3 | 每个航次或上岸批次 | 完整报告期或声明季节 | diver, vessel, collector, harvest area, landing site, or supplier | 每 1 kg 参考流 | 上岸票据、称重记录、航次日志、潜水日志、许可、发票和操作员签字 |
 | `cp_preparation_product_state_and_mass_records` | `primary_preparation_drying_and_packout` | cleaning, drying, trimming, product state, marketable output | wash log, drying log, trimming record, grade sheet, packout record, sales note | accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination | 校准秤、处理日志、干燥记录、包装记录和销售核对。已接受上岸质量减剔除、修剪、水分损失和处理损失，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, %, item, h, date | 每个整理或包装批次 | 完整处理和发运期间 | landing site, drying yard, packhouse, dispatch gate | 每 1 kg 参考流 | 秤校准、干燥日志、包装单、销售记录和主管复核 |
-| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 发票、计量表、干燥日志和发运记录。按实测 lot、产品质量、干质量产出、干燥时间或包装件数分配到产品批次 | kg, L, m3, kWh, MJ, %, item, h | 每个整理批次和每月核对 | 处理、储存和发运期间 | preparation site, drying yard, storage room, dispatch gate | 每 1 kg 参考流 | 发票、计量读数、干燥日志、发运单和操作员复核 |
+| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、箱体材质及结构、权属、空箱质量和周转次数、托盘结构、皮重、周转次数及批次占比、袋体材质、结构、皮重及数量 | 发票、计量表、干燥日志和发运记录。按实测 lot、产品质量、干质量产出、干燥时间或包装件数分配到产品批次 | kg, L, m3, kWh, MJ, %, item, h | 每个整理批次和每月核对 | 处理、储存和发运期间 | preparation site, drying yard, storage room, dispatch gate | 每 1 kg 参考流 | 发票、计量读数、干燥日志、发运单和操作员复核 |
 | `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | 上岸记录、处理记录、废物票据和排放记录。按物料和去向汇总；与采集质量、接受质量、可销售输出和处置路线核对 | kg, L, m3, item, date | 每次事件和每月核对 | 完整报告期或季节 | vessel, landing site, preparation site, discharge route, or waste route | 每 1 kg 参考流 | 剔除日志、废物转运单、排放记录和主管复核 |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、储存条件和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、储存日志和发运签字 |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、外包区段、实载吨数、载货里程（km）、温控方式及合同内含投入、周转合同、发出与返还记录、清洗范围 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、储存条件和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、储存日志和发运签字 |
 
 ### Calculation Rules
 
