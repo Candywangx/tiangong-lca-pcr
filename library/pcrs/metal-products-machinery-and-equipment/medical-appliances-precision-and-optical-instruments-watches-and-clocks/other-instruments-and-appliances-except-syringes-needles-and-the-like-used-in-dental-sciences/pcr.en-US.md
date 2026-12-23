@@ -59,7 +59,7 @@ Quantity basis — 1 kg net finished product
 | `reference_net_mass` | Reference product and all mass-normalized rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1 kg of accepted net product mass after final inspection; exclude packaging mass and rejected units from the denominator and report item count separately. |
 | `electricity_energy` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered kWh record and convert to MJ using 1 kWh = 3.6 MJ; do not include upstream electricity-generation emissions as direct foreground emissions. |
 | `water_mass` | Process-water and wastewater rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement; when only volume is measured, use a documented, temperature-appropriate density and retain the original volume record. |
-| `gas_volume` | Natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | State the metering reference temperature, pressure and dry or wet basis and use one consistent volume basis. |
+| `gas_volume` | Natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the metering reference temperature, pressure and dry or wet basis and use one consistent volume basis. |
 
 ## 5. System Boundary
 

@@ -609,7 +609,7 @@ sync_with: pcr.en-US.md
 产出计量　恰好 1 kg 验收合格产品净产出。
 
 - 选定流：印刷电路 `b230e7cd-7afd-4398-84bd-71beab1f6626`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66`） / kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
 - 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
