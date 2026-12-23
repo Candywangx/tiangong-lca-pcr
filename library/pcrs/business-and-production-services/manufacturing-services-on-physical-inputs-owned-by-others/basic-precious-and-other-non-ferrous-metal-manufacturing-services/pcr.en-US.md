@@ -126,7 +126,7 @@ Use site import meters and matched submeter intervals for conversion, refining, 
 
 ###### Purchased natural gas (`natural_gas`)
 
-Include when site fuel meters and delivery records confirm natural gas consumption. Keep measured volume, gas conditions and calorific conversion in the evidence ledger.
+Record net attributable natural gas crossing the gate, including verified in-gate nonburn losses after returns, retransfers and unused stock. Reconcile actual combustion separately and retain measured gas quantity, reference conditions and calorific basis.
 
 - Selected flow: Purchased natural gas
 - Flow property / unit: Energy / MJ
@@ -496,11 +496,11 @@ Use actual acid-mist emission observations where applicable. Keep this series di
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-nfm-bat-2016
 
-###### Fossil carbon dioxide from combustion to outdoor air (`fossil_co2_air`)
+###### Fossil carbon dioxide to outdoor air (`fossil_co2_air`)
 
-Use observed or verified fuel-carbon-accounted direct emissions once per source. Document measurement or source and factor provenance and separately identify any actual non-combustion source.
+Use verified actual fossil CO₂. Identify combustion, process or mixed outlet coverage as supported and count the verified fossil CO₂ at that outlet and interval once.
 
-- Selected flow: Fossil carbon dioxide from combustion to outdoor air
+- Selected flow: Fossil carbon dioxide to outdoor air
 - Flow property / unit: Mass / kg
 - Amount rule: Attributable measured quantity A_i / Q for the matched cohort
 - Value mode: Calculated value (`calculated_value`)
@@ -509,6 +509,48 @@ Use observed or verified fuel-carbon-accounted direct emissions once per source.
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-nfm-bref-2017
+
+###### Fossil methane to outdoor air (`combustion_methane_air`)
+
+Use a verified fossil methane mass from an actual in-gate fired source. Quantify any independently evidenced nonburn gas methane separately by source and final air outlet and reconcile overlaps.
+
+- Selected flow: Fossil methane to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable released mass A_i / Q for the matched cohort
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Nitrous oxide from combustion to outdoor air (`combustion_nitrous_oxide_air`)
+
+Include only for an actual evidenced in-gate fuel-fired unit with applicable chemical measurement or factor and matching operating and abatement data.
+
+- Selected flow: Nitrous oxide from combustion to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable released mass A_i / Q for the matched cohort
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Carbon monoxide to outdoor air (`combustion_carbon_monoxide_air`)
+
+Include material CO for an evidenced in-gate fired source using actual source data. For a mixed outlet use the covered measured pollutant mass once and allocate source shares only when independently supported.
+
+- Selected flow: Carbon monoxide to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable released mass A_i / Q for the matched cohort
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; jrc-nfm-bref-2017
 
 ###### Copper to surface water (`copper_water`)
 
@@ -573,6 +615,7 @@ Use the sulfate basis and final direct-discharge volume for the same outlet and 
 | cp_supplies | copper_conversion | Purchased energy, water and other supplies | Supply, meter and consumption ledger | Meter or item IDs, supply source and voltage or fuel basis, interval, opening and closing readings and inventory, amount issued, calibration, recipients and driver, gaps and outages | Reconcile boundary bills and receipts with submeter data, consumption and stock adjustments. Verify shared-meter attribution against measured driver and run-state log. | kWh, MJ, m3 or kg by item | Each meter interval, delivery, issue and stock cutoff | All applicable states in the matched cohort, including controls and attributable rework | Integrated site's metered branches and external supply points | Sum direct and supported shared quantities by distinct supply and reconcile to total available meters or supplies. | Calibration, meter group reconciliation, delivery evidence, issue records and uncertainty estimate |
 | cp_coproducts_fates | copper_conversion | Co-output, waste and uncertain destinations | Residual, assay and handoff ledger | Portion ID, originating lot, physical form, measured net mass or volume and basis, composition, legal status, ownership, receiving party, date, fate and treatment | Trace each weighed outgoing stream to acceptance or waste manifest and treatment receipt. Link recirculated quantities to stock moves and document any incident. | kg or m3 and mass fraction | Each lot or transfer and stock cutoff | Same attributable period including later evidence for earlier residue handling | Site recovery, waste inventories and first documented destination | Allocate each portion to one fate with consistent element basis. Keep unresolved evidence outstanding. | Assay, sale or transfer and licensed waste record, receipt, incident record and stock reconciliation |
 | cp_air | copper_conversion | Direct stack and fugitive air releases | Monitoring interval and incident ledger | Outlet and source, pollutant, concentration or mass rate, gas volume or rate, sampling duration, dry or wet and standard conditions, oxygen basis, detection limit, coverage, uptime, fugitive and bypass status | Match concentration and usable volume for each interval, or verified direct rates. Track startup, shutdown, abnormal release, and justified time-weighted estimates for gaps separately. | mg/Nm3, Nm3, kg/h or kg | Valid meter intervals and representative tests or events | Matched operating window including outages and controlled or bypass periods | In-scope actual stacks and fugitive sources, including acid and refining controls | Integrate each pollutant over compatible measurements and distinct sources. Exclude duplicate stack, captured and fugitive entries. | Applicable monitoring plan, instrument and laboratory QA, gap log and provenance of any supported estimates |
+| cp_device_firing | copper_conversion | Actual fuel-fired devices and air outlet coverage | Calibrated supply and branch meters, flow map, operating and emission records | smelter, refinery or auxiliary unit and outlet IDs, actual technology and material or heat function, fuel grade, reference state and calorific basis, active firing interval and load, starts/stops, returns, bypass and purge, nonburn fate, recovered heat, pollutant monitoring and control coverage | Match actual unit, supply and operating evidence to burned activity and external supply. Record process gas, internal recirculation, recovered or purchased heat, and evidenced mixed outlets separately. Reconcile shared equipment and beneficiaries. | reference m3, kg, MJ and kg per species | Each actual firing and outlet interval or state change | Matched cohort including attributable starts, idle and treatment periods | Actual in-gate fuel-burning units and connected air outlets | Net supply, actual burn, nonburn fates and disjoint pollutant mass by unit and outlet | Meter, fuel specification, operating and control records, coverage and attribution evidence |
 | cp_water | copper_conversion | Direct effluent and wastewater transfers | Discharge, sampling and destination ledger | Intake, outlet ID and recipient, time and measured volume, pollutant and analytical fraction, concentration, detection limit, separate transfers, recirculation or storage change | Match monitored concentration and measured final effluent volume by outlet and time. Verify off-site transfers against recipient records separately. | m3, mg/L or kg | Meter interval, sample and each distinct transfer | Same cohort including runoff or incident discharges attributable to operations | Site water boundary and actual environmental recipient or external treatment intake | Sum each direct pollutant mass and each managed transfer separately after reconciling coverage. | Sample chain, discharge measurement, QA and calibrated meter, incident or transfer evidence |
 | cp_shared_load | copper_conversion | Subdivision, attribution and joint burdens | Operations and assessment register | Direct and shared meters, operation, recipient and operating state, driver observations and shares, product or service functions, valuation if used, uncertainty | Match interval drivers to measured balances and documented co-functions and review all remaining allocations with actual fates. | Native quantity, fraction or documented currency basis | Each assignment period and co-output event | Same cohort and same market period for any comparable values | Meter group or unit operations and assigned functions | Reconcile fractions and totals across recipients. Preserve the unallocated gross inventory. | Meter and denominator proof, calculation review and sensitivity evidence |
 
@@ -583,9 +626,10 @@ Use the sulfate basis and final direct-discharge volume for the same outlet and 
 | c_first_acceptance | copper_toll_service; accepted_cathode_return | Q is the sum of unique first accepted portions in kg net according to Section 4. Require Q greater than zero. The service amount is 1 kg reference flow and the companion physical return is Q / Q and remains unallocated. Keep both ledger entries and count physical mass once. | cp_toll_title; cp_first_acceptance | Q, reference service and matched physical cathode transfer | fcx-10k-2023; ptsmelting-quality; lme-copper-physical |
 | c_dry_assay | Feed, returns, stocks and co-output assays | For each wet-basis lot, dry mass equals as-received net mass times (1 − wet-basis moisture fraction). Contained Cu, S or another element equals physical mass on the same assay basis times its mass fraction. Convert assay percentages to fractions before multiplying. Carry independently measured moisture and uncertainty for each stock state or approved blend. | cp_concentrate_stock; cp_coproducts_fates; cp_first_acceptance | Separate physical, dry-solids and element-mass values | ptsmelting-process; jrc-ilcd-lci |
 | c_balance | Copper and sulfur cohort balances | For Cu and S separately, reconcile external inputs plus opening stock against accepted cathode, unused feed returns, shipped co-products, managed wastes, observed releases and closing stock on an elemental-mass basis. Convert measured compound concentrations or assay to contained element using the documented composition and corresponding factors. Cancel internal movement and exclude the service entry. Retain the unexplained difference and measured uncertainty, without assigning it to air or water. | cp_concentrate_stock; cp_first_acceptance; cp_coproducts_fates; cp_supplies; cp_air; cp_water | Element-specific residual and test against stated measurement and stock uncertainty | jrc-nfm-bref-2017; eu-nfm-bat-2016; jrc-ilcd-lci |
-| c_outlet_mass | Direct air and water emissions | Sum matched concentration times integrated volume over observed intervals. Divide mg/Nm3 times Nm3 by 10^6 for kg, or mg/L times m3 by 10^3 for kg. Use matching flow and concentration conditions and compatible oxygen reporting bases, or direct kg rates integrated over measured time. Retain estimated and unmeasured contributions separately. | cp_air; cp_water | Pollutant mass by source, compartment and coverage | jrc-nfm-bref-2017; eu-nfm-bat-2016 |
+| c_fuel_burn | Actual in-gate smelter, refinery or auxiliary devices | Reconcile net supply and actual burned fuel by unit and active firing interval. Use device fuel readings for actual burn only during verified firing and after reconciling meter-downstream bypass, purge, returns, leakage and stock or other nonburn paths. Trace nonburn loss to its actual final fate. Use matched final release measurement or multiply actual fired activity by a species factor compatible with fuel, unit, duty and controls. Verify reference state, heating-value and factor bases. Quantify emitted fossil CO₂ from supported actual fuel or process carbon and verified fate. Trace heat from sulfide oxidation, process sulfur and metal-bearing fume through the process ledger and recovered heat to its source. Link external fuel supply and purchased heat upstream once each. | cp_device_firing; cp_supplies; cp_air; cp_shared_load | Reconciled actual combustion, nonburn fates and direct releases by unit | jrc-nfm-bref-2017; epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006 |
+| c_outlet_mass | Direct air and water emissions | Sum matched concentration times integrated volume over observed intervals. Divide mg/Nm3 times Nm3 by 10^6 for kg, or mg/L times m3 by 10^3 for kg. Use matching flow and concentration conditions and compatible oxygen reporting bases, or direct kg rates integrated over measured time. Retain estimated and unmeasured coverage. Use the measured combined process and combustion amount once per pollutant, outlet and interval, or use independently evidenced disjoint components. Use only the verified fossil share for fossil CO₂ when carbon origins are mixed. Track acid-plant routing, bypass and dust or metal capture to their actual final destinations and reconcile other measured or estimated release coverage. | cp_air; cp_water; c_fuel_burn | Pollutant mass by source, compartment and coverage | jrc-nfm-bref-2017; eu-nfm-bat-2016 |
 | c_shared_assignment | Supplies, releases and co-functions | Assign direct quantities first. Multiply each remaining shared interval quantity by its supported recipient fraction and sum with the direct amounts. For inventory subject to co-function allocation, apply the supported function share to the remaining joint burden once. Preserve unallocated custody and fate quantities for material reconciliation. | cp_supplies; cp_shared_load; cp_air; cp_water; cp_coproducts_fates | Attributable numerator A_i and reconciled gross amount for each exchange | jrc-ilcd-lci; jrc-nfm-bref-2017 |
-| c_exchange_basis | All inventory rows | Normalize each attributable A_i by the same positive accepted Q in kg. Carry traceable opening-stock burdens once, defer closing stock to the later cohort, and preserve unallocated physical custody and fate records per kg alongside allocated conversion burdens. | cp_first_acceptance; cp_concentrate_stock; cp_supplies; cp_coproducts_fates; cp_air; cp_water; cp_shared_load | Exchange quantity per 1 kg reference flow plus auditable custody, stock and fate reconciliation | unsd-cpc3-copper-service; fcx-10k-2023; jrc-ilcd-lci |
+| c_exchange_basis | All inventory rows | Normalize each attributable A_i by the same positive accepted Q in kg. Carry traceable opening-stock burdens once, defer closing stock to the later cohort, and preserve unallocated physical custody and fate records per kg alongside allocated conversion burdens. | cp_first_acceptance; cp_concentrate_stock; cp_supplies; cp_coproducts_fates; cp_air; cp_water; cp_shared_load; cp_device_firing; c_fuel_burn | Exchange quantity per 1 kg reference flow plus auditable custody, stock and fate reconciliation | unsd-cpc3-copper-service; fcx-10k-2023; jrc-ilcd-lci |
 
 ### Data Quality Requirements
 
@@ -632,6 +676,8 @@ Use the sulfate basis and final direct-discharge volume for the same outlet and 
 | ptsmelting-products | literature | [PT Smelting, Product list](https://www.ptsmelting.com/daftar-produk) | Site-specific product and co-output examples for identity and fate questions. |
 | ptsmelting-quality | literature | [PT Smelting, Quality Assurance](https://www.ptsmelting.com/quality-assurance) | Gresik cathode Grade A context and operator quality evidence. |
 | lme-copper-physical | standard | [London Metal Exchange, Copper contract specifications, Physical](https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications) | Cathode form and accepted composition standards for any applicable Grade A claim. |
-| jrc-nfm-bref-2017 | official_guidance | [European Commission Joint Research Centre, Non-Ferrous Metals Industries BREF, 2017, chapter 3.2 and chapter 11](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf) | Environmental measurement context for copper sector utilities, air emissions, wastewater and residues. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2 | Conditional species and control evidence for matching actual fuel, equipment and operating mode. Verify metallurgical process gas separately. |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Eq. 2.3 | Actual combustion and matched technology greenhouse gas accounting. |
+| jrc-nfm-bref-2017 | official_guidance | [European Commission Joint Research Centre, Non-Ferrous Metals Industries BREF, 2017, §§3.1.1.1.1, 3.2 and Chapter 11](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=247) | Environmental measurement context for copper sector utilities, air emissions, wastewater and residues. |
 | eu-nfm-bat-2016 | official_guidance | [Commission Implementing Decision (EU) 2016/1032, BAT 10, 12, 16 and copper section](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016D1032) | Environmental monitoring context for air and water, captured sulfur and actual emissions. Use the modeled site's permit and measurements. |
 | jrc-ilcd-lci | method_factor | [European Commission Joint Research Centre, ILCD General guide for LCA, 2010, sections 6.5 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf) | General attributional inventory, subdivision, allocation, data quality and reconciliation principles. |

@@ -109,11 +109,11 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：cbp-ny-874472, cbp-ny-859559
 
-###### 压榨辊覆层用合成树脂料（`resin_cover_compound_in`）
+###### 压榨辊覆层用聚氨酯供货料（`resin_cover_compound_in`）
 
-必需。记录该材料的分类、所有者及实际发放到订单的情况。覆层料为第二项主要投入时，核实委托方在加工开始时已取得并实际投入该材料，按保管交接投入记录。根据领用及未耗退库记录核对消耗量。整批供货的树脂料只计一次，单独来料的组成物各自追踪。
+适用于已单独确认身份并实际向订单领用的压榨辊聚氨酯整批供货料。保留实际牌号、供货形态和产权。覆层为第二项主要投入时，委托方须在加工开始时已取得并实际投入该材料。扣除未用退料，按批记录期初和期末存货。整体供货料不再按成分重复计入。单独来料的固化剂、未固化组分或预成型覆层制件须有各自经核实的身份。其他符合条件的覆层化学体系采用已确认的具体供货流。
 
-- 选定流：压榨辊覆层用合成树脂料
+- 选定流：压榨辊覆层用聚氨酯供货料
 - 流属性/单位：质量 / kg
 - 数量规则：匹配批组的归属数量除以正 N。
 - 数值来源模式：计算值（`calculated_value`）
@@ -121,7 +121,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：cbp-ny-859559, ghg-protocol-product-2011
+- 来源：cbp-ny-859559, ghg-protocol-product-2011, valmet-polyurethane-press-cover
 
 ###### 压榨辊覆层用黏结剂（`bonding_adhesive_in`）
 
@@ -227,11 +227,11 @@ sync_with: pcr.en-US.md
 
 ##### 废物流
 
-###### 压榨辊合成树脂覆层废料（`resin_cover_scrap_out`）
+###### 废弃已固化压榨辊聚氨酯覆层料（`resin_cover_scrap_out`）
 
-以独立收集的覆层废料作为废物出场为条件。记录净重、首个接收方和责任。废物身份或去向不同时分行记录。
+仅当已单独确认身份并分类收集的已固化聚氨酯覆层边角料或废料实际作为废物出场时采用。记录净重、首个接收方及责任。未固化残余、磨料、拒收整辊和其他单独实物流不计入此项。不同实际材料及去向采用各自身份。
 
-- 选定流：压榨辊合成树脂覆层废料
+- 选定流：废弃已固化压榨辊聚氨酯覆层料
 - 流属性/单位：质量 / kg
 - 数量规则：匹配批组的归属数量除以正 N。
 - 数值来源模式：计算值（`calculated_value`）
@@ -239,7 +239,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：ghg-protocol-product-2011
+- 来源：ghg-protocol-product-2011, valmet-polyurethane-press-cover
 
 ###### 分类收集的压榨辊芯废钢（`steel_core_scrap_out`）
 
@@ -344,3 +344,4 @@ sync_with: pcr.en-US.md
 | manville-covered-rollers | extension_guidance | Manville Rubber Products 覆胶辊服务，https://manvillerubber.com/covered-rollers/ | 独立佐证新辊芯来料服务并区别旧辊翻新 |
 | triosim-new-rolls | extension_guidance | Triosim 新辊、部件及相关工程服务，https://triosim.com/products-services/new-rolls-components-reverse-engineering-and-roll-engineering-services/ | 新辊车间完工与放行检验记录 |
 | ghg-protocol-product-2011 | method_factor | 温室气体核算体系《产品生命周期核算与报告标准》，2011 年，第 7 至 10 章，https://ghgprotocol.org/product-standard | 清单范围、数据质量、过程细分、分配和披露 |
+| valmet-polyurethane-press-cover | extension_guidance | [Valmet Press Roll Cover PL 压榨辊覆层资料，2022 年](https://www.valmet.com/news/press-releases/2022/the-new-valmet-press-roll-cover-pl-leads-to-energy-savings-in-tissue-production/)。 | 证实聚氨酯材料用于工业压榨辊覆层。不能据此判定具体订单、供货料或预成型制件、胶粘剂类型或可转用的数量。 |

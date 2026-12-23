@@ -178,6 +178,36 @@ If used for nitrogen oxide abatement, retain actual supplied concentration and r
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-waste-incineration-bref-2019`
 
+###### Powdered hydrated lime for dry flue-gas cleaning (`dry_hydrated_lime`)
+
+Use only for supplied dry calcium hydroxide powder actually consumed in the covered dry sorbent system. Record as-supplied mass, grade, active fraction and moisture. Meter any separately added water independently. Keep dry powder distinct from quicklime, milk of lime and aqueous suspensions.
+
+- Selected flow: Powdered hydrated lime for dry flue-gas cleaning
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `site_reagent_spec`
+- Sources: `jrc-waste-incineration-bref-2019`; `eu-wi-bat-2019-2010`
+
+###### Aqueous ammonia for nitrogen oxide control (`aqueous_ammonia_reagent`)
+
+Use only for an identified aqueous ammonia solution actually dosed for nitrogen oxide control in the covered line. Record solution mass as supplied and its NH3 mass fraction. Use either a compatible solution basis or a documented conversion to the active fraction, without counting both. Distinguish urea solution, anhydrous ammonia, any site dilution water and measured ammonia slip.
+
+- Selected flow: Aqueous ammonia for nitrogen oxide control
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `site_reagent_spec`
+- Sources: `jrc-waste-incineration-bref-2019`; `eu-wi-bat-2019-2010`
+
 ##### Waste flows
 
 ###### Accepted non-hazardous municipal residual solid waste (`accepted_waste`)
@@ -454,6 +484,96 @@ Identify the chemical form represented in the monitor or lab result and use a co
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-waste-incineration-bref-2019`
 
+###### Cadmium to air reported as Cd mass (`cadmium`)
+
+Use an individually quantified post-control stack release on the mass-of-Cd reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result.
+
+- Selected flow: Cadmium to air reported as Cd mass
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method29-metals-2017`
+
+###### Thallium to air reported as Tl mass (`thallium`)
+
+Use an individually quantified post-control stack release on the mass-of-Tl reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result.
+
+- Selected flow: Thallium to air reported as Tl mass
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method29-metals-2017`
+
+###### Lead to air reported as Pb mass (`lead`)
+
+Use an individually quantified post-control stack release on the mass-of-Pb reporting basis. Preserve the sampled gas and particulate phase coverage. Do not infer a compound identity from an elemental assay or assign this quantity from a summed metal result.
+
+- Selected flow: Lead to air reported as Pb mass
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method29-metals-2017`
+
+###### 2,3,7,8-Tetrachlorodibenzo-p-dioxin to air (`tcdd_2378`)
+
+Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass.
+
+- Selected flow: 2,3,7,8-Tetrachlorodibenzo-p-dioxin to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`
+
+###### 2,3,4,7,8-Pentachlorodibenzofuran to air (`pecdf_23478`)
+
+Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass.
+
+- Selected flow: 2,3,4,7,8-Pentachlorodibenzofuran to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`
+
+###### PCB-126 to air (`pcb_126`)
+
+Use only an independently quantified physical mass of this exact congener at the actual post-control outlet. Keep sampling duration, limits, phase coverage and compatible gas volume with the result. Neither a congener-group result nor a toxicity equivalent establishes its physical mass.
+
+- Selected flow: PCB-126 to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted physical mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `site_stack_species`
+- Sources: `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`
+
 ###### Total stack particulate matter to air (`stack_particulate`)
 
 Declare monitored particle-size coverage. Use nonoverlapping classes if measured evidence supports a disaggregated inventory.
@@ -487,6 +607,8 @@ Declare monitored particle-size coverage. Use nonoverlapping classes if measured
 | `site_mass_ledger` | municipal_residual_incineration | Acceptance, stock and treatment reconciliation | Weigh tickets, feed and stock records | Load and lot ID, origin, permit check, gross, tare, acceptance, stock position, feed and treatment interval, diversion | Join calibrated weighbridge records to eligible bunker, feed and line logs. Identify ordinary moisture, scope exclusions and stock measurement basis. | kg | Per load and feed interval with stock at each period boundary | Same matched acceptance and incineration cohort, including opening and closing carryover | Declared gate, bunker and line | Reconcile actual incineration against accepted as-received mass, diversions and stock. Record period feed against treatment completion. | Calibration and tare records, acceptance evidence, line history, stock reconciliation and mass-basis uncertainty |
 | `site_supply_ledger` | municipal_residual_incineration | Fuel, water and reagent use | Meters, invoices, stock and issue records | Meter and period IDs, actual quantities, LHV, solution or reagent grade, stock opening, receipts, issues and closing, meter assignments | Compare submeters and verified invoices. Trace reagent consumption to stores and line issues. Document any shared allocation from measured demand. | kWh, MJ, m3 or kg by individual supply | Meter interval and per issue or delivery | Same treatment period including attributable start-up, shutdown and idle intervals | Site and declared line, with traces to attributable shared supplies | Aggregate each input separately after matching actual demand and movements. Reconcile against site totals. | Meter certificates, supplier specifications, stock closure and shared-utility attribution |
 | `site_stack_ledger` | municipal_residual_incineration | Stack and additional direct air releases | Continuous monitor data and lab or sampling reports | Stack, line, constituent, concentration, flow, timestamp, sampling duration, reference conditions, oxygen, uncertainty, validity and quantitation limits | Align records on compatible bases and intervals. Cover start-up, shutdown, bypass or upset releases with actual evidence and flag uncovered intervals. Record diffuse releases separately where relevant. | mg/m3 or compatible concentration, m3, kg and elapsed time | Permit monitoring intervals and documented sampling campaigns | Same treatment window, including non-routine periods and explicit missing coverage | Declared stack and attributable release points | Integrate validated intervals for each constituent and disclose sampling extrapolation and gaps. | Monitor validation and calibration, laboratory reports, sampling representativeness and interval coverage |
+| `site_reagent_spec` | `municipal_residual_incineration` | Dry sorbent and nitrogen oxide reagent identity | Goods receipt, stock and dosing ledger | Supplier, grade, as-supplied form, active mass fraction, moisture, receipt, returns, beginning and ending stock, system and line, time and feed | Link dated receipts and actual net issues to the installed process and covered line. Verify independent additions and keep internal recirculation out of new supply. | kg of as-supplied material and active mass fraction | Per delivery, issue and stock cut | Same period as actual line use | Named dry sorbent and nitrogen oxide control equipment | per 1 kg reference flow | Delivery, analysis, calibrated issue and verified stock records |
+| `site_stack_species` | `municipal_residual_incineration` | Individual metal and organic congener emissions | Post-control stack tests, assay and monitoring coverage register | Line, outlet, sample and operating interval, instrument and method, species or congener, phase, sample and gas volume basis, oxygen and moisture, measured mass or concentration, detection and quantitation limits, equivalence scheme, control and nonroutine state | Establish physical constituent result and pair with actual matched post-control gas volume where needed. Record legal aggregates, equivalent concentrations and original units as monitoring evidence. | Original concentration and volume units and kg physical mass | Each valid test and coverage interval | Matched operating modes and treatment cohort, with uncertainty, nonroutine and uncovered periods identified | Actual post-control outlet of the covered line | per 1 kg reference flow | Lab certificate, method and analytical reporting basis, coverage and control records |
 | `site_carbon_ledger` | municipal_residual_incineration | Origin of stack carbon dioxide | Matched CO₂ measurements and radiocarbon laboratory reports | Stack and line, monitored total CO₂, sampling interval, fossil and biogenic fractions, auxiliary fuel and carbon-containing reagent records, uncertainty | Use representative paired stack CO₂ and ISO 13833 radiocarbon evidence. Evaluate coverage and check all non-biogenic sources against the site ledger. | kg CO₂ and fractions | By representative sampling campaign matched to the stack record | Same covered release intervals, with uncovered intervals disclosed | Same stack and line allocation as total CO₂ | Weight by matched emitted CO₂, with no pooling across nonrepresentative sources or campaigns. | Sample identity and chain of custody, lab results and uncertainty, source check and split reconciliation |
 | `site_outlet_ledger` | municipal_residual_incineration | Residue and sewer custody | Residue stock, weigh tickets, manifests and outlet meters | Residue point, ID, legal classification, net mass, wet or dry basis, stock, dispatch, carrier, consignee and treatment destination, sewer transfer meter | Reconcile segregated residue batches, dispatch and stock, and verify destination receipts. Reconcile any wastewater transfer to the sewer service contract. | kg by residue and m3 of transferred wastewater | Per consignment, stock boundary and outlet meter interval | Same treatment window with explicit opening and closing quantities | Declared residue storage and transfer gates and sewer point | Sum each custody stream separately and reconcile dispatch and on-site stock. | Verified weight and moisture method, manifests and receiver confirmations, sewer-service records |
 | `site_power_and_value_ledger` | municipal_residual_incineration | Delivered electricity, site demand and gate values | Directional meter records, generation log, sales and treatment settlements | Grid connection and register IDs, imports, exports, gross generation, plant use and losses, delivery boundary, service and electricity revenues, currency and value basis | Reconcile direction-specific meter data and gross generation. Join actual charge and sales data to the same facility and matched cohort. Check external energy delivery configuration. | kWh and declared currency | Meter interval and settlement period | Same treatment and output window, with any period adjustments reconciled | Facility lines, plant interconnection and declared treatment service | Keep import and export separate. Match positive receipts for each function and segregate excluded charges. | Meter checks, site energy balance, service and grid contracts, reconciled statements and traceable receipts |
@@ -497,6 +619,8 @@ Declare monitored particle-size coverage. Use nonoverlapping classes if measured
 | --- | --- | --- | --- | --- | --- |
 | `verified_treated_cohort` | eligible treatment denominator | Q equals eligible net as-received mass actually incinerated during the period. Reconcile it to accepted intake plus opening accepted stock minus closing accepted stock and separately weighed diversions or other non-incinerated withdrawals. Use stock values on the same mass basis and confirm with independently recorded feed and actual incineration. Resolve material discrepancies before calculating the normalized inventory. | Acceptance, feed, operation, stock and diversion ledgers with compatible mass basis | Positive verified treated mass Q in kg | `unsd-cpc3-notes-2025`; `jrc-waste-incineration-bref-2019` |
 | `interval_air_load` | direct air releases | For each constituent, sum measured mass or concentration times monitored gas volume on a compatible basis for matched intervals. Convert to kg. Treat measurements below quantitation limits according to a documented procedure with uncertainty. Preserve episodic releases and unresolved gaps. | Verified emission concentrations or mass, stack volumes, time intervals, validity, conversion and sampling evidence | Unallocated mass released by constituent and compartment | `jrc-waste-incineration-bref-2019` |
+| `reconcile_dosed_reagents` | Dry hydrated lime and aqueous ammonia | Reconcile opening stock plus receipts with closing stock, usable returns and other evidenced exits. Attribute actual fresh net use to the line by calibrated dosing or measured demand. Document separately added water and carry internal reuse in the ledger. If converting solution or powder mass to active mass, multiply by its measured mass fraction and use one compatible supply basis. Confirm separately attributed reagent carbon or burner carbon is not added to measured carbon dioxide already covering it. | `site_reagent_spec`; `site_supply_ledger`; `site_carbon_ledger` | Attributable quantities for each actual reagent form | `jrc-waste-incineration-bref-2019`; `eu-wi-bat-2019-2010` |
+| `quantify_stack_constituents` | Individual metals and exact PCDD/F or dioxin-like PCB congeners | Use validated constituent-specific mass, or concentration times matched discharged volume with consistent oxygen, temperature, pressure and moisture basis, then convert physical mass to kg. Use a compatible direct constituent method and documented state coverage, including nonroutine modes where observed. Record each other evidenced metal or congener as its own identified exchange when applicable. Keep summed metals, grouped congeners, TVOC as carbon and I-TEQ or WHO-TEQ as monitoring results. Never derive individual masses from those results. Retain censored and uncovered amounts separately and keep captured materials out of atmospheric mass. Use total stack particles once. Mark any overlapping particulate-bound constituents in the ledger, do not add them to the measured particulate mass, and do not report nested totals as independent mass. Subtract a constituent from bulk particles only on independent, phase-matched evidence of its included amount. | `site_stack_species`; `site_stack_ledger`; `interval_air_load` | Unallocated physical constituent mass, observed coverage and monitoring-only aggregates | `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`; `epa-method29-metals-2017` |
 | `measured_co2_partition` | fossil and biogenic carbon dioxide | Multiply matched total CO₂ by the measured origin fractions for each covered interval. Include auxiliary fuel and non-biogenic reagent carbon in the measurement coverage. Preserve any distinct non-biogenic process-carbon attribution in the evidence without counting it again. Reconcile fossil and biogenic quantities to monitored total CO₂ and disclose uncovered mass. | Total CO₂, matched fractions and uncertainty from radiocarbon evidence, fuel and reagent records | Separate measured-origin CO₂ loads in kg and documented unresolved coverage | `ipcc-waste-incineration-2019`; `iso-13833-radiocarbon` |
 | `directional_power_balance` | generator, import and delivery meters | Reconcile gross generation plus imported electricity to on-site demand plus delivered electricity and documented losses, using consistent meter boundaries. Carry the directional imports and deliveries as separate amounts. | Time-matched gross generation, directional boundary readings, on-site meters and documented losses | Site import and export in kWh with residual balance discrepancy | `jrc-waste-incineration-bref-2019` |
 | `match_joint_values` | shared environmental inventory | Divide treatment receipts by combined treatment and electricity receipts for the treatment share. Assign the complement to electricity. Multiply the unallocated joint burdens by the respective shares and add directly assigned burdens. Preserve the pre-allocation physical quantities. Retain the actual receipts, shares and sensitivity to evidenced variation. | Positive comparable service and electricity receipts, joint inventory and directly assigned burden records | Two reconciled, function-specific allocated inventories | `ghg-protocol-product-standard-2011` |
@@ -517,6 +641,7 @@ Declare monitored particle-size coverage. Use nonoverlapping classes if measured
 | `validate_service_reference` | reference flow and service applicability | Require exactly one positive reference of 1 kg in the completed treatment product row. Verify the declared permit, line, eligibility, custody, accepted weigh records and evidence of actual incineration. Reject denominators based solely on delivered, invoiced, dry or rated capacity mass. Require coherent mass reconciliation, positive Q and no duplicate contributions from holdovers, returns or diverted loads. | `unsd-cpc3-notes-2025`; `jrc-waste-incineration-bref-2019` |
 | `validate_air_measurement` | air and carbon-origin inventory | Require valid monitoring or attributable measurements with comparable concentration and volume reference conditions. Confirm total CO₂ is reconciled to its origin components on matched coverage and is not also counted as another emitted flow. Check species, compartments and recorded units, including the distinction between physical mass and TEQ. Require review for uncovered non-routine periods, uncontrolled extrapolation and unidentified material exchanges. | `jrc-waste-incineration-bref-2019`; `ipcc-waste-incineration-2019`; `iso-13833-radiocarbon` |
 | `validate_transfer_evidence` | residuals and other custody transfers | Reconcile accepted intake and stock handling along with ash and residue dispatch and stocks using documented measurement uncertainty, known water and material inputs, and compatible bases. Verify the manifest and recipient for each transfer. Do not infer an environmental release from an unexplained balance difference. | `jrc-waste-incineration-bref-2019` |
+| `validate_individual_stack_and_reagents` | Actual reagent form and physical emitted constituents | Verify measured grade, net issue and active-strength basis for any supported dry sorbent or aqueous reducer. Verify that individual stack loads are physical masses of the named analyte at an actual outlet. Retain lawful monitoring aggregates and TEQ only as evidence. Check for overlaps among measured particulate, constituent totals, captured solids and separate compartments. Disclose missing line, outlet, operating-mode or assay evidence. | `jrc-waste-incineration-bref-2019`; `eu-wi-bat-2019-2010`; `epa-method23-congeners-2023`; `epa-method29-metals-2017` |
 | `validate_power_and_allocation` | site power and allocated burdens | Verify electricity-only external supply, distinct import and export readings and positive documented sales. Check direct assignments, credible matched values, share closure to unity and a retained physical ledger. Reject netting or duplicate avoided burdens and verify both output datasets against the same shared inventory. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |
 | `validate_identity_and_completeness` | dataset publication and downstream reuse | Verify native flow identity, direction, property, unit and provider or receiving compartment for each carried exchange. Report unverified identities, materially missing measurements and unsupported assumptions as completeness gaps. Record review scope and refrain from treating this profile as confirmation of legal compliance or operation quality. | `jrc-waste-incineration-bref-2019`; `ghg-protocol-product-standard-2011` |
 
@@ -539,5 +664,8 @@ Declare monitored particle-size coverage. Use nonoverlapping classes if measured
 | unsd-cpc3-notes-2025 | official_guidance | [UN Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 514–516](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Scope of permitted non-hazardous incineration (heading on p. 515, explanatory sentence on p. 516) and separate collection, preparation and hazardous treatment boundaries |
 | jrc-waste-incineration-bref-2019 | official_guidance | [European Commission JRC, Waste Incineration BREF, JRC118637, §§2.3.1, 2.4.3, 2.5.4.3, 3.2, 3.4–3.5 and 4.2.1, Chapter 5](https://publications.jrc.ec.europa.eu/repository/handle/JRC118637) | Plant accounting, reception and monitoring, residues and energy. Process and measurement evidence without transferring regulatory thresholds or site values. |
 | ipcc-waste-incineration-2019 | method_factor | [IPCC 2019 Refinement, Volume 5, Chapter 5, §§5.1 and 5.2.1](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/5_Volume5/19R_V5_5_Ch05_IOB.pdf) | Origin-specific greenhouse-gas reporting context for incineration. Retain both carbon dioxide categories for the LCA inventory and use locally matched measured evidence. |
+| eu-wi-bat-2019-2010 | official_guidance | [EU Implementing Decision (EU) 2019/2010, Waste Incineration BAT conclusions, BAT 4, 25 and 30, Tables 3 and 7](https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1746492721546&uri=CELEX%3A32019D2010) | Measurement definitions for metals, aggregate and TEQ results. No permit limits or mandatory methods are imported. |
+| epa-method29-metals-2017 | official_guidance | [US EPA Method 29, Determination of Metals Emissions from Stationary Sources, 2017, §§1–2](https://www.epa.gov/sites/default/files/2017-08/documents/method_29.pdf#page=1) | Source method lists separately measured Cd, Tl and Pb and phase collection. Use equipment- and site-compatible evidence. |
+| epa-method23-congeners-2023 | official_guidance | [US EPA Method 23, 2023, Tables 23-1 and 23-3](https://www.epa.gov/system/files/documents/2023-03/2023%20Method%2023%20Revision%20Final.pdf#page=55) | Source method identifies congener-specific physical analyses for PCDD/F and PCB. Distinguish physical mass from weighted equivalents. |
 | iso-13833-radiocarbon | standard | [ISO 13833:2013, Stationary source emissions, ratio of biogenic and fossil-derived carbon dioxide by radiocarbon](https://www.iso.org/standard/54332.html) | Evidence method for paired stack samples and source fractions |
 | ghg-protocol-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, Chapter 9](https://ghgprotocol.org/product-standard) | Subdivision and economic allocation where the remaining joint inventory lacks a defensible physical relationship |

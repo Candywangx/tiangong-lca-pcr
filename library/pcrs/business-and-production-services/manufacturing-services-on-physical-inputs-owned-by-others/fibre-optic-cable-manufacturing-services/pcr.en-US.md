@@ -125,6 +125,21 @@ Identify the specific approved compound and lot. Record provider- and customer-i
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `foc-optical-contract-jacketing`
 
+###### Issued wooden optical-cable take-up reel (`issued_wooden_takeup_reel`)
+
+Use for an identified wooden reel actually issued for take-up or handling before independent first acceptance, or actually included by the order in the accepted gate handback. Record its own owner, construction and verified empty article mass. An incoming core reel counts here only if records show it is also used as a take-up reel within the gate. Reuse and internal movement do not create a second newly supplied article. Packaging added only for dispatch after acceptance stays outside the service.
+
+- Selected flow: Issued wooden optical-cable take-up reel
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 m reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_wooden_takeup_reel`
+- Sources: prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### Purchased electricity (`purchased_electricity`)
 
 Include actual line, take-up, testing and attributable utility electricity. Reconcile readings and any allocations to the facility total for the same time window.
@@ -213,6 +228,36 @@ Record approved compound returned into its owner's usable stock. Keep this stock
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `foc-optical-contract-jacketing`
 
+###### Wooden reel transferred with accepted cable at the gate (`accepted_wooden_reel_transfer`)
+
+Use only when the actual first accepted gate custody documents identify the wooden reel handed over with the cable. Record its empty-equivalent article mass, title and recipient as an independent custody transfer. Keep its mass out of cable mass and its count out of accepted axial metres. A loaded reel added only after acceptance for dispatch remains outside the service.
+
+- Selected flow: Wooden reel transferred with accepted cable at the gate
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 m reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_wooden_takeup_reel`
+- Sources: prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
+###### Usable wooden take-up reel separately returned (`returned_empty_wooden_takeup_reel`)
+
+Use for an empty in-scope reel actually returned to its owner or authorized recipient as usable stock. Document its distinct ID, condition, verified mass and receipt. A reel available for reuse inside the same factory remains on its stock ledger. A reel already transferred with accepted cable on the same gate record has one custody event.
+
+- Selected flow: Usable wooden take-up reel separately returned
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 m reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_wooden_takeup_reel`
+- Sources: prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### Rejected cable released to the customer for retained material use (`returned_rejected_cable`)
 
 When agreed, retain proof that the customer receives an unaccepted cable interval as material for documented inspection or further processing. If transferred under a waste designation, use the relevant waste exchange and record that custody separately.
@@ -271,6 +316,21 @@ Record identifiable rejected jacketed cable discarded as a composite stream. Inc
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026`
 
+###### Discarded wooden take-up reel (`discarded_wooden_takeup_reel`)
+
+Use for an identified in-scope wooden take-up reel actually taken out of usable stock and separately dispatched as waste. Verify reel-only weighed mass, state, any held waste, receiving party and treatment or recovery route. An intact mixed scrap stream or continued reuse follows its actual documented fate.
+
+- Selected flow: Discarded wooden take-up reel
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 m reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_wooden_takeup_reel`
+- Sources: prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026
+
 ###### Spent cooling water to treatment (`spent_cooling_water`)
 
 Use this exchange when spent cooling water is transferred as wastewater for treatment. Identify actual destination and any direct discharges separately.
@@ -309,6 +369,7 @@ These site ledgers capture the evidence behind the inventory. Exchanging custody
 | `cp_length_events` | `contract_final_jacketing` | length genealogy and acceptance | length counter and independent release records | order, parent and child reel, grade, interval start and end, separate core and cable coordinates, source unit, counter and check, hold status, test and release ID/time | Measure gross jacketed axial intervals and separated pieces with a verified counter. Record split, rerun and final status, retaining the ordered release criteria and result. Record original core lengths separately. | m | Every issue, run, split, trim, return and first release or reject event | Linked attempts from issue through job closeout | Conversion line and authorized release point | Deduplicate intervals by ancestry and sum first accepted length. Reconcile cable and core states within their own coordinates. | Counter calibration and readings, reel genealogy, and measured release linked to the quality decision. |
 | `cp_solids` | `contract_final_jacketing` | material issue, retention and disposition | scale and stock records | order, material and grade, lot, event, owner, gross, tare, net, conditioning, signed receiver, disposition and kg/m sampling when used | Weigh issued, accepted, returned, held and discarded material, excluding carriers. Link every transfer to the chronological work-order ledger and weigh or sample each material state separately. | kg | Every issue, transfer, inventory checkpoint and residual lot | Matched cohort, with opening and closing stocks recorded | Stores, line, acceptance and residual handoff | Sum distinct net masses by state, material and disposition. Calculate balances before normalizing. | Verified scale and tare, lot-linked sampling and any uncertainty, receiver or treatment record. |
 | `cp_resources` | `contract_final_jacketing` | electricity and water | utility meter and activity records | order and meter, source unit and readings, timestamps, line run and test time, allocated driver, supplier and waste-water receiver | Read line submeter and water meters. Where supported, reconcile shared meters and separate treatment transfer using matched intervals and documented physical drivers. | MJ, m3 | Each run or matched meter interval and wastewater transfer | Same site and complete job cohort including rework | Conversion line, release tests and directly supporting utilities | per 1 m reference flow | Meter reconciliation, source readings, driver totals, documented flow destination and allocation check. |
+| cp_wooden_takeup_reel | contract_final_jacketing | Wooden take-up article uses, inventory and gate fates | Reel ID and issue log, scale or tare basis, first acceptance and custody and waste records | Order and cable intervals, reel ID, wood and actual construction, condition, empty article mass and evidence, supply owner, dates of issue and use, first independent acceptance and handback, opening and closing stock, return, actual reuse, discarded mass and receiver | Inspect the actual article and match chronology to eligible take-up or accepted handback. Use an empty reel weighing or a verified tare from the same article. Review supplier and ownership documents and distinguish after-acceptance dispatch materials, internal reuse and external custody. | kg, item, timestamp | Each issue, in-scope use, stock and actual transfer event | Same first-accepted closed cohort and documented terminal dispositions | Converter take-up and acceptance area, separate reel stock and documented recipients | per 1 m reference flow | Identity, calibrated weights or verified tare, use and gate records, stock balance and receiver evidence |
 | `cp_completeness` | `contract_final_jacketing` | applicability and inventory screening | composition, operation and environmental records | material list, actual activities, residual category, release medium, measurement, absent or unknown status, evidence ID, exclusion and proxy | Compare actual job and site records to the route, screen auxiliary, waste and emission exchanges and substantiate claims of absence by documented controls or observations. | records | Per job and reporting window | Matched cohort and actual handling of its residuals | Converter and documented treatment interfaces | Screen each distinct exchange and record source and disposition for each result. | Signed review, inventory reconciliation, measurements or documented evidence of absence and record of unknowns. |
 
 ### Calculation Rules
@@ -318,6 +379,7 @@ These site ledgers capture the evidence behind the inventory. Exchanging custody
 | `calc_accepted_axial_length` | reference and cohort matching | Accepted length equals the sum of non-overlapping, first accepted axial intervals in the matched cohort, in metres. Link any child length to its original reel interval, count only its surviving accepted section, and require positive accepted length for normalization. | `cp_length_events`, `cp_fee_title` | Accepted axial length in m | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `calc_reconcile_length` | cable and core length closure | Partition unique measured jacketed cable length including opening work by accepted, returned rejected, discarded or sampled, and closing held intervals in one cable coordinate per parent and child lineage. Track issued and opening core independently against incorporated, returned, discarded or sampled, and closing held core length in core coordinates. Compare sums with measurement uncertainty and any explicitly measured loss, and investigate gaps, overlaps or unlinked intervals. | `cp_length_events` | Cable and core length balances, with stated residuals | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `calc_reconcile_solids` | net solids mass closure | Opening solid work and new external solids issued equal accepted cable, unused returns, rejected returns, all measured solid waste and samples, closing held solids, and any separately quantified material loss, within justified uncertainty. Track attributable mass of core and jacket materials separately when possible and reconcile to the net total without adding constituent mass twice. Investigate a residual instead of assigning it to an invented flow. Keep utility-water balance separate. | `cp_solids`, `cp_length_events`, `cp_completeness` | Net mass balance in kg and unresolved differences | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |
+| calc_wooden_reel_closure | Wooden reel input, gate transfer, return and separate waste | Reconcile identified reel articles and their empty mass from opening stock plus actual receipts to closing stock, actual gate transfers, usable external returns and separate documented waste or other evidenced fate. Record internal reissue once in the use ledger. Where reusable workshop reels serve several cohorts, apportion any modeled reel supply by documented service use and expected or realized service life with a supported basis, retaining the physical custody weights separately. Unresolved life or unclear custody stays open. Divide attributable exchanges by the same positive first accepted axial length. | cp_wooden_takeup_reel, cp_length_events, cp_solids, calc_accepted_axial_length | kg reel article by actual interface per accepted metre | prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026 |
 | `calc_normalize_metered` | job inventory | Sum each attributable exchange across the matched cohort and divide by the same positive first accepted axial length in m. Calculate MJ from kWh times 3.6. Do not divide waste or consumption by gross line length, reel count, input fibre length or billed quantity. | `cp_length_events`, `cp_solids`, `cp_resources`, `cp_completeness` | Exchange quantity per 1 m reference flow | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |
 
 ### Data Quality Requirements
@@ -339,6 +401,7 @@ Apply these rules to a candidate dataset using the declared service boundary. A 
 | `val_applicability` | classification and route | Block selection if contract, distinct fee, continuous title, issued prepared-core condition or finished cable grade is absent or contradictory. Confirm final jacket and individually sheathed fibres against the release specification. Distinguish the service from goods sale, standalone optical fibre or connectors and electrical conductor work. | `unsd-cpc3-division88`, `unsd-cpc3-service-88753`, `unsd-cpc3-optical-goods`, `foc-optical-contract-jacketing` |
 | `val_denominator` | first acceptance and normalization | Require a positive measured axial length, independent release and unique intervals. Reject double counting and the use of reel counts, goods value, incoming core length, fibre-strand length or gross line length as the denominator. Check that all normalized figures share the exact same matched cohort. | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |
 | `val_balance` | core, cable and solids ledgers | Check all distinct parent and child intervals and check net mass independently. Trace returns, held work, known loss, residual status and treatment. Block completeness if a residual is materially unexplained, any tolerance lacks evidence, or unknown has been converted to zero. | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |
+| val_wooden_reel_gate | Wooden reel take-up and actual gate custody | Check the actual reel material, empty mass, title and issue or transfer event against independent acceptance. Reconcile reuse, stock and separate actual fates across the same job cohort. Exclude reels added only for dispatch after acceptance. Keep reel articles out of cable net mass and calculate service length only from accepted axial intervals. Require order-specific identity and measured or evidenced data for any additional marking material or release. | prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026, foc-optical-contract-jacketing |
 | `val_interfaces` | inventory and downstream assembly | Check that service is the only reference, physical transfers and waste are distinct, and customer-owned core and waste treatment are linked once in a combined study. Verify the scope, utility allocation and declared exclusions against the evidence and retain any incomplete or unverified items explicitly. | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |
 
 ## 10. Published Dataset Profile
@@ -362,5 +425,6 @@ Apply these rules to a candidate dataset using the declared service boundary. A 
 | `unsd-cpc3-optical-goods` | official_guidance | United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, PDF pp. 251–252 and 268. https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=251 | Separate goods coordinates for connectors, winding wire, individually sheathed fibre cables, optical fibres and bundles, and other optical cable. |
 | `foc-optical-contract-jacketing` | literature | Fiber Optic Center, Fiber Optic Extrusion and Upjacketing Services. https://focenter.com/fiber-optic-extrusion-upjacketing-services | Offered contract manufacturing of cable from customer-supplied fibre, outer jacket options, start-up losses, rerun and replacement-fibre conditions. |
 | `foc-sale-terms` | literature | Fiber Optic Center, Terms and Conditions of Sale. https://focenter.com/tc | Scope of general goods-sale terms and distinction from qualifying transaction evidence. |
-| `commscope-fibre-cable-epd-2026` | literature | CommScope Technologies, Environmental Product Declaration, Fiber Optic Cable (L-LN), ASTM EPD 1197, p. 9. https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt07609c5e5ea0e771/6a072530b79a65f10f281f6e/EPD_1197_CommScope_Fiber_optic_cable_L-LN.pdf#page=9 | Independent evidence of final jacketing, coiling, testing, electricity and segregated waste patterns. Product footprint values are outside the service boundary. |
+| `prysmian-optical-sheath-qcp` | literature | [Prysmian, Optical Cable Quality Control Plan example, p. 9, Sheath Extrusion, item 9.3](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Quality%20control%20plan%20TC09376%20-%2060114658.pdf#page=9) | Primary manufacturer example of wooden take-up drums checked at optical sheath extrusion. It establishes the carrier type and stage. Verify the actual eligible job material and gate. |
+| `commscope-fibre-cable-epd-2026` | literature | CommScope Technologies, Environmental Product Declaration, Fiber Optic Cable (L-LN), ASTM EPD 1197, p. 9. https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt07609c5e5ea0e771/6a072530b79a65f10f281f6e/EPD_1197_CommScope_Fiber_optic_cable_L-LN.pdf#page=9 | Illustrative cable manufacturing, marking and testing context. In the described example wooden reels are packaging applied after testing. Verify actual in-boundary take-up or accepted gate handoff from job evidence. |
 | `superior-essex-plenum-cable-epd` | literature | Superior Essex Communications, Environmental Product Declaration, Premises Fiber Optic Plenum Cable, Manufacturing Process and Allocation. https://sustainability.superioressexcommunications.com/wp-content/uploads/2019/08/Superior-Essex-EPD-Plenum-Optical-Fiber.pdf | Independent evidence of finished cable length, take-up, cooling and the need to document the allocation basis. Its product data and allocation factors are specific to that declaration. |

@@ -76,6 +76,7 @@ Report a positive product output for the completed service. Record the customer'
 | `first_permanent_placement` | Placement and exception records | Recognize the original booked service at first confirmed permanent placement. Keep moves, temporary storage and rehandling internal. Include attributable operational effort for refused loads, subsequent returns and retries, linking physical resource consumption to the correct operation window without crediting unplaced mass. | `tarmac-quarrington-hydrogeology`; `ea-waste-acceptance` |
 | `attribute_aftercare` | Placement, assets, closure and aftercare | Establish the local duty holder, dated closure and aftercare plan and physical resources. Include attributable landfill assets, closure activities and follow-up within the declared horizon. Record operating observations, later observations and remaining estimated intervals separately. Document any remaining duty or material unmodelled tail. A financial provision identifies obligations and does not directly quantify physical exchanges. | `ea-inert-landfills`; `ea-landfill-financial-provision`; `ea-aftercare-surrender` |
 | `trace_outgoing_pathway` | Air and water pathways and waste handoff | Trace each outgoing material to the actual receiver or environmental compartment. Treat hauled contact water as a waste handoff. Keep internal retention, storage and monitoring separate from an elementary release. Record site evidence for air and water pathways during operations, closure and aftercare. | `ea-inert-landfills`; `ea-monitor-performance`; `ea-aftercare-surrender` |
+| `assign_disposal_machinery_and_dust` | on-site machinery, control duties and external inventories | Limit machinery, water and release coverage to the authorized disposal area and attributable shared road or equipment duties, including in-scope closure and aftercare during the declared horizon. Use the actual task and engine class. Exclude concurrent quarry work, recovery, independent construction and off-site haulage. A full-use equipment dataset replaces the compatible fuel and tailpipe segments it already includes. Keep measured and forecast work in disjoint intervals. | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |
 
 ## 6. Process Inventory Structure
 
@@ -107,17 +108,18 @@ Trace net consumed grid electricity to the disposal area, including attributable
 
 ###### Diesel consumed by on-site equipment (`placement_diesel`)
 
-Use stock and equipment issue records for fuel consumed within the disposal boundary. Retain the grade and blend and separate non-disposal work and off-site haulage.
+Use actual fuel grade and blend and documented eligible nonroad machinery on placement, closure and aftercare tasks. Count the upstream fuel supplied to attributable burn and evidenced unburned loss, excluding unused carryover or returned supplies and other work. Disclose any fuel supply already covered by a full-use equipment dataset.
 
 - Selected flow: Off-road diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: Attributed consumed litres divided by the completed cohort kg
+- Amount rule: Attributed upstream-only supplied litres divided by the completed cohort kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ipcc-mobile-combustion-2006`
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`
 
 ###### Purchased mineral soil used for final cover (`closure_cover_soil`)
 
@@ -132,6 +134,21 @@ Use this card when virgin mineral soil is actually purchased and used for attrib
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ea-aftercare-surrender`; `ea-landfill-financial-provision`
+
+###### Mains water supplied for disposal dust suppression (`mains_water_dust_suppression`)
+
+Use only when measured mains water is newly supplied to evidenced dust suppression on qualifying disposal tasks or areas. Record the actual supply and exclude water allocated to other site work. Identify any externally supplied water from other sources separately by its actual source, treatment and delivery. Track collected rainwater, retained contact water and recirculation separately. Internal pumping or repeated spraying adds no supplies.
+
+- Selected flow: Mains water for disposal dust suppression
+- Flow property / unit: Volume / m3
+- Amount rule: Attributable metered mains water m3 divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_dust_and_water`
+- Sources: `ea-inert-landfills`; `ea-landfill-management-plans`
 
 ##### Waste flows
 
@@ -201,7 +218,7 @@ Where there is evidenced off-site treatment, use the accepted handoff quantity a
 
 ###### Direct carbon dioxide from on-site diesel combustion (`diesel_fossil_co2`)
 
-Use attributable actual fuel consumption and an evidenced fossil carbon basis. Separate upstream fuel production and any non-fossil carbon.
+Use attributable actual fuel burn and compatible measured fossil exhaust or fuel carbon basis. Separate any evidenced biogenic carbon on a consistent basis, and reconcile direct exhaust with full-use equipment coverage.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -211,11 +228,12 @@ Use attributable actual fuel consumption and an evidenced fossil carbon basis. S
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ipcc-mobile-combustion-2006`
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`
 
 ###### Airborne PM10 from disposal activity (`placement_pm10`)
 
-Include the specific particulate fraction only when supported by a representative emission measurement or justified site-linked model. Keep ambient observations as supporting evidence and separate other dust sources.
+Report attributable non-exhaust PM10 only when supported by a representative emission measurement or matched site-linked model after actual controls. Separate handling, paved and unpaved road resuspension and wind erosion by physical source and interval. Ambient observations and deposited dust do not quantify emitted mass. Do not sum overlapping particle sizes or duplicate exhaust.
 
 - Selected flow: Particulate matter below 10 micrometres to air
 - Flow property / unit: Mass / kg
@@ -225,7 +243,8 @@ Include the specific particulate fraction only when supported by a representativ
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `ea-inert-landfills`; `ea-monitor-performance`
+- Collection protocol: `cp_disposal_dust_and_water`
+- Sources: `ea-inert-landfills`; `ea-monitor-performance`; `ea-landfill-management-plans`; `epa-ap42-fugitive-dust`
 
 ###### Attributable methane release (`landfill_methane_to_air`)
 
@@ -255,6 +274,111 @@ Where a discharge to identified surface water is confirmed and attributable, use
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ea-inert-landfills`; `ea-monitor-performance`
 
+###### Biogenic carbon dioxide from disposal equipment (`diesel_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust biogenic carbon dioxide kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from disposal equipment (`diesel_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust methane kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from disposal equipment (`diesel_n2o`)
+
+Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrous oxide kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`
+
+###### Carbon monoxide from disposal equipment (`diesel_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from disposal equipment (`diesel_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Sulfur dioxide from disposal equipment (`diesel_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from disposal equipment (`diesel_pm25`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg divided by completed cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_disposal_engine_activity`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -275,15 +399,20 @@ Maintain separate evidence ledgers at process level. Their records must preserve
 | `cp_site_resources` | inert_quarry_disposal | Operating resources and causal drivers | Electrical meters, fuel stock and issues, procurement and work records | Meter, equipment and task IDs, time and area, electricity, fuel grade and quantity, material grade and quantity, stock and issue records, contractor resource and shared-activity driver | Reconcile utility and stock totals with direct site work and the recorded shared pool. Separate concurrent quarry or recovery work and off-site transportation. | kWh, L, kg | Each meter interval, stock period or work event | Observed operational, closure and aftercare periods, separately coded | Declared disposal area and identified shared equipment or services | Assign direct and defensible shared physical quantities to the appropriate cohorts and periods, then normalize per reference flow | Meter coverage, grade and blend evidence, stock balance, contractor evidence and pool reconciliation |
 | `cp_releases_and_residuals` | inert_quarry_disposal | Residual handoffs, direct releases and evidence status | Receiver tickets, water, air and monitoring records, laboratory results and site-linked models | Time, route, area, receiver, water storage, transfer and discharge volumes, source and receiving compartment, constituent and reporting basis, concentration and detection limits, emission observations, model parameters, release status and uncertainty | Match releases and handoffs to the actual physical route. Reconcile compatible liquid quantities and pair the discharged volume with a representative constituent result. For air retain compatible site emission evidence. Identify background monitoring and disjoint periods explicitly. | m3, mg/L, kg | Each transfer, emission observation, sampling interval or defined modelled period | Operating, closure and aftercare intervals separately through the declared horizon | Declared footprint, handoff point and evidenced receiving environment | Reconcile internal holding and transfer separately; sum non-overlapping attributable direct emissions by constituent and compartment before normalization | Verified receiver, meter and laboratory records, representativeness and model provenance; separate verified absence, non-detect and missing evidence |
 | `cp_closure_and_aftercare` | inert_quarry_disposal | Site duty, capital coverage and dated follow-up | Permit and surrender records, records of work, asset register and physical estimates | Responsible party, scope and dates, applicable obligations, serviced area and cohorts, observation end and horizon, task, asset and physical quantity, forecast assumptions, causal allocation driver, coverage and uncertainty | Establish responsibility and phase boundaries from site records. Join dated actual and planned physical activities, then check modelled intervals against available observations and applicable obligations. Identify beyond-horizon duties and avoid repeating contractor quantities already inventoried. | years, kWh, L, kg, m3 | Each relevant work event, reporting period or change | Service period and subsequent closure or aftercare through the inventory horizon | Declared area and identifiable shared facilities | Allocate each physical operation or asset contribution to the benefiting cohorts and keep measured and forecast intervals disjoint before normalization | Permit or contract, asset and contractor records, dated physical work estimates, driver reconciliation, inventory coverage and sensitivity |
+| `cp_disposal_engine_activity` | inert_quarry_disposal | diesel reconciliation, engine duty and exhaust | fuel stock, issue and return records, equipment meters, work orders, species tests or models | asset and engine class, rating, model year, control and regeneration, grade and blend, sulfur where relevant, opening and closing stock, issues and returns, losses and fate, at-engine fuel, mode and work or runtime, task, area, phase, beneficiary cohort, source and factor or method, linked full-use coverage | Match equipment duty, fuel and source evidence to the authorized area and interval. Reconcile stock and pool shares, separate other uses and report project-specific factors only where compatible. | L, kg, h, kWh | each stock period and distinct duty interval | observed or separately forecast disposal, closure and aftercare segments | authorized disposal and evidenced attributable shared assets | per 1 kg reference flow | calibrated meters and logs, supplier specification, disposal work records and source-test or factor provenance |
+| `cp_disposal_dust_and_water` | inert_quarry_disposal | dust-path activity and control supplies and fates | meter or confirmed deliveries, suppression and emission logs, site map, observations and local model | water source, meter and deliveries, tank stocks and reuse, application place, time and amount, drain or receiving path and uncertainty, dusty activity and exposed surface, particle aerodynamic cut, site and weather, material moisture and surface silt or other method inputs, active controls and source coverage | Track new supply once and measure or causally apportion actual control use. Trace any drains, collected contact water, retained moisture, transfers or discharge. Describe and measure actual handling, road and wind sources and match areas and intervals to disposal. | m3, kg, h | each delivery, meter and control interval and representative emitting interval | distinct operating, closure and aftercare intervals for the same cohort | eligible area and documented shared road segments up to the disposal boundary | per 1 kg reference flow | source and meter coverage, spray and routing logs, representative field inputs and source attribution, compatible test or model |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `completed_cohort_mass` | Service output and waste reconciliation | For one placement window sum the as-received net kg of unique eligible portions whose acceptance into custody, paid disposal route and actual first permanent placement match. Include eligible carry-in first placed during the window. Reconcile opening custody stock plus net accepted custody receipts during each reconciliation interval to placements plus weighed returns or transfers plus closing stock plus any independently evidenced mass differences. Express all terms on the same as-received basis. Keep direct gate refusals before custody out of this mass balance, with their attributable effort in the resource ledger. Withhold the dataset intensity if the sum is zero or unverifiable, or if material discrepancies remain unexplained. | Calibrated weights and stock, fee and acceptance evidence, matched disposal log and terminal exceptions | Positive completed cohort kg and reconciled load balance by interval | `ea-waste-acceptance`; `tarmac-quarrington-hydrogeology`; `hills-waste-acceptance-guide` |
+| `disposal_fuel_supply_and_burn` | fuel supply and combustion activity | On the actual grade basis reconcile opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, measured or supported actual burn and evidenced unburned losses. At-engine fuel use must exclude unused returns after metering, bypass or recirculation and other unburned withdrawals. Issued volume is a burn proxy only where shown equivalent on the factor basis. Upstream-only supplied litres equal the attributable burn plus attributable unburned loss once. Separately identify the loss and actual containment, waste transfer or environmental fate. Reconcile the same applicable duties, zones and intervals to their cohort and omit other uses and unsupported differences. | fuel stock and engine data, actual grade and duty ledger, unburned loss fate and causal disposal allocation | raw attributable upstream supply and separately evidenced actual burn or other appropriate activity by source and mode | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg` |
+| `disposal_equipment_exhaust_mass` | equipment exhaust species | Use measured source mass, or multiply the applicable factor by attributable burned fuel, actual engine work or covered runtime as specified. Match nonroad equipment and engine class, power, model year, fuel composition, controls and actual loaded or idle and startup modes where relevant. Use measured rates only across represented operating modes, match any activity conversion basis, and keep aftercare forecasts and monitoring disjoint. Record separate fossil and biogenic carbon quantities using a compatible carbon balance. Keep exhaust methane outside landfill-surface gas accounting. Evaluate each species and particle size on the compatible method basis. Exclude duplicate full-use coverage and keep unresolved exhaust or mixed-source attribution explicit. | fuel or operating evidence, measurements or source-specific factors, phase and monitored or estimated coverage, equipment and control ID | raw attributable emitted kg by compatible species or particle definition | `ipcc-mobile-combustion-2006`; `epa-mobile-ghg`; `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust` |
+| `disposal_dust_and_control_water` | new water supply, contact-water fates and fugitive PM10 | Reconcile metered supply by source to measured or causally partitioned disposal-use duties and recorded stock changes. Keep reused water, collected runoff and new supply distinct. Trace applied water to documented retained moisture, evaporation, collected contact water or outlet where supported. Use the established handoff and discharge rule for any outgoing liquid and keep unresolved fates visible. For fugitive PM10 sum compatible emitted kg from mutually exclusive waste handling, paved traffic, unpaved traffic and wind erosion source intervals. Use representative direct mass or a valid site-linked factor times its covered activity or documented event method after actual controls, with local surface, activity and weather evidence as applicable. Exclude exhaust and other site work. Use one nonoverlapping particle representation and keep distinct physical fates and model uncertainty. | source meters, wetting records, water stocks and discharge documentation, area and activity log, compatible particle method and monitored or representative local inputs | raw attributable m3 of new supply by source, water fate records and raw attributable fugitive PM10 kg | `ea-inert-landfills`; `ea-landfill-management-plans`; `epa-ap42-fugitive-dust` |
 | `normalize_disposal_exchanges` | All inventory rows | For each applicable exchange sum the attributable amounts in their stated inventory unit across non-overlapping operating, closure and aftercare intervals for the same cohort. Divide by the positive completed cohort kg. Keep the service output fixed at 1 kg. For resources shared across placement windows preserve the source activity interval and the beneficiary cohort; include attributable unsuccessful handling and documented future burdens only once. | Completed cohort kg, activity and release ledgers, shared pool drivers and dated aftercare estimates | Exchange intensities per reference flow and disclosed coverage by phase | `ea-monitor-performance`; `ea-landfill-financial-provision`; `ea-aftercare-surrender` |
-| `reconcile_release_and_handoff` | Contact-water transfer and direct releases | Reconcile evidenced liquid inflow and opening stock with closing stock, off-site transfers and other evidenced fates, in consistent units. For a confirmed direct discharge, multiply interval-specific attributable volume in m3 by the matched representative concentration in mg/L and by 0.001 to obtain constituent kg. Sum compatible non-overlapping intervals by receiving compartment. Use direct site flux or an applicable site-linked model for air releases, with an evidenced temporal and spatial basis. Background or borehole concentrations alone do not yield a release load. Treat non-detects under a documented method and retain gaps when attribution or coverage is unresolved. | Measured volumes, stock and receiving evidence, laboratory units and coverage, site emission measurement or model and release ledger | Liquid waste handoff volume and constituent emissions mass by pathway before normalization | `ea-inert-landfills`; `ea-monitor-performance`; `ea-aftercare-surrender` |
-| `estimate_diesel_co2` | Direct fossil carbon dioxide | Combine attributable consumed fuel with an evidenced off-road factor for the actual grade, fossil share and units, or use compatible direct emissions records. Document any density or heating-value conversion. Reconcile the direct exhaust with upstream fuel supply and record it only once. | Consumed fuel, grade and blend, applied factor and unit conversions or direct exhaust evidence | Direct fossil carbon dioxide kg before normalization | `ipcc-mobile-combustion-2006` |
+| `reconcile_release_and_handoff` | Contact-water transfer and direct releases | Reconcile evidenced liquid inflow and opening stock with closing stock, off-site transfers and other evidenced fates, in consistent units. For a confirmed direct discharge, multiply interval-specific attributable volume in m3 by the matched representative concentration in mg/L and by 0.001 to obtain constituent kg. Sum compatible non-overlapping intervals by receiving compartment. Use direct site flux or an applicable site-linked model for air releases, with an evidenced temporal and spatial basis. If air observations cover both landfill gas and engine exhaust, resolve that split before using separate source quantities. Background or borehole concentrations alone do not yield a release load. Treat non-detects under a documented method and retain gaps when attribution or coverage is unresolved. | Measured volumes, stock and receiving evidence, laboratory units and coverage, site emission measurement or model and release ledger | Liquid waste handoff volume and constituent emissions mass by pathway before normalization | `ea-inert-landfills`; `ea-monitor-performance`; `ea-aftercare-surrender` |
+| `estimate_diesel_co2` | Direct fossil carbon dioxide | Use compatible direct mass evidence or multiply reconciled attributable burn by an evidenced off-road factor for the actual grade, fossil carbon share and units. Document density or heating-value conversion. Use the same coverage as the biogenic carbon reconciliation and general exhaust rule, and pass fossil carbon dioxide mass forward once. | Actual burned fuel, grade and blend, applied factor and unit conversions or direct exhaust evidence | Direct fossil carbon dioxide kg before normalization | `ipcc-mobile-combustion-2006` |
 
 ### Data Quality Requirements
 
@@ -336,4 +465,9 @@ Site-specific quantities come from the site ledgers and documented projections w
 | ea-landfill-financial-provision | official_guidance | Environment Agency, [Calculate your financial provision](https://www.gov.uk/guidance/landfill-operators-environmental-permits/calculate-your-financial-provision) | Closure and aftercare obligations and the distinction between their financial provision and a physical inventory horizon. |
 | ea-aftercare-surrender | official_guidance | Environment Agency, [Landfill and deposit for recovery: aftercare and permit surrender](https://www.gov.uk/government/publications/landfill-epr-502-and-other-permanent-deposits-of-waste-how-to-surrender-your-environmental-permit/landfill-and-deposit-for-recovery-aftercare-and-permit-surrender), §§ 1, 12–14 | Evidence of actual inert landfill closure and aftercare obligations and site-specific completion. |
 | ea-monitor-performance | official_guidance | Environment Agency, [Monitor and report your performance](https://www.gov.uk/guidance/landfill-operators-environmental-permits/monitor-and-report-your-performance) | Recording process observations and interpreting baseline, operating and aftercare records. |
-| ipcc-mobile-combustion-2006 | method_factor | IPCC, [2006 Guidelines, Volume 2, Chapter 3, Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), § 3.3 | Off-road fuel and direct carbon dioxide accounting with compatible fuel data. |
+| ipcc-mobile-combustion-2006 | method_factor | IPCC, [2006 Guidelines, Volume 2, Chapter 3, Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), § 3.3 | Off-road carbon dioxide, methane and nitrous oxide accounting with compatible activity and fuel data. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-nonroad-ci-exhaust | method_factor | [U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated. |
+| ea-landfill-management-plans | official_guidance | [Environment Agency, Develop and maintain landfill management plans, Manage dust](https://www.gov.uk/guidance/landfill-operators-environmental-permits/develop-and-maintain-management-plans#manage-dust) | Distinguishes site-road traffic, deposition and windblown dust and describes water suppression and constrained contact-water reuse. Requires site evidence for application here. |
+| epa-ap42-fugitive-dust | method_factor | [US EPA, AP-42 Chapter 13, §§13.2.1, 13.2.2, 13.2.4 and 13.2.5](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-13-miscellaneous-0) | Separates paved and unpaved roads, compatible material handling and wind erosion. Any method needs a checked source regime, particle basis and local inputs. No rate is assigned to this PCR. |

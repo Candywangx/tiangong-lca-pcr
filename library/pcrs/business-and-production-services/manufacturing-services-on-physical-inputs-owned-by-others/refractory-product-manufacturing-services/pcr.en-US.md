@@ -197,7 +197,7 @@ The source boundary is actual forming air discharge after controls where fitted.
 
 ###### Natural gas supplied for thermal operations (`kiln_natural_gas`)
 
-Fuel supply is a purchased resource; direct kiln releases are recorded separately.
+Apply the supply and firing rules in Section 8. Retain the matched kiln gas supply separately from actual fired activity and documented noncombustion losses.
 
 - Selected flow: Natural gas supplied for thermal operations
 - Flow property / unit: Energy / MJ
@@ -287,7 +287,7 @@ Combustion monitoring may identify carbon monoxide separately from other gases.
 
 ###### Fossil carbon dioxide to air (`kiln_fossil_co2`)
 
-Keep fuel and feed carbon sources traceable even when an exhaust monitor measures a combined release.
+Keep fossil fuel carbon and independently evidenced fossil organic feed carbon traceable. Report verified mineral carbonate and biogenic feed emissions separately where present. A combined stack reading does not identify carbon origin. Retain its unassigned portion in the monitoring ledger as an unresolved amount.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -312,6 +312,51 @@ The origin of carbon from any organic component requires independent production 
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `epa-refractory-ap42`
+
+###### Sulfur dioxide from refractory kiln operations to air (`kiln_so2`)
+
+Include measured post-control sulfur dioxide where the actual fuel or refractory charge contributes sulfur. Where separately justified, use a site sulfur balance accounting for retention in product or captured material and other sulfur pathways. Keep fuel and feed contributions distinct without counting a covered stack total again. Do not treat all sulfur in the incoming charge as emitted sulfur dioxide.
+
+- Selected flow: Sulfur dioxide from refractory kiln operations to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-refractory-ap42`
+
+###### Methane from natural gas firing to air (`kiln_ch4`)
+
+Use for substantiated methane from actual gas firing. Include burner exhaust methane during matched start-up or shutdown firing when covered by evidence. Do not include separate upstream supply losses or site purges in combustion emissions. Match measurement or factor to the fuel, device and operating state.
+
+- Selected flow: Methane from natural gas firing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006`
+
+###### Nitrous oxide from natural gas firing to air (`kiln_n2o`)
+
+Use for substantiated nitrous oxide from actual gas firing. Match the test or applicable factor to installed equipment, duty and controls. A total nitrogen oxides result, including one expressed as NO2 equivalent, provides no N2O quantity.
+
+- Selected flow: Nitrous oxide from natural gas firing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006`
 
 ###### Hydrogen fluoride to air (`kiln_hf`)
 
@@ -443,6 +488,7 @@ Use the declared discharge medium and the measured particle-size fraction.
 | cp_form | receipt_form | Forming materials, utility and residues | production_meter_and_material_log | input batch and green lot IDs; potable water increments and measured mass basis; electric interval readings; green lot and reject weights; captured and released dust records; equipment and cleanup | Join work-order issue records to scales and submeters for the forming and cleanup window; preserve actual moisture and destinations of removed material. | kg, m3, kWh, MJ | each lot and meter interval | receipt and forming through green lot handoff, with cleanup attributed to the same order | forming equipment, relevant utility meters and capture points | Sum nonoverlapping resource increments by cohort; retain returns, green rejects and internal moves as distinct dispositions. | calibration, work-order joins, material ledger and discharge evidence |
 | cp_kiln | fire_cool | Drying and firing energy | thermal_campaign_and_meter_log | dryer and kiln IDs; timestamps; carrier and loading links; green and fired lot IDs; electricity; gas raw and corrected volume, metering conditions, correction, supplier heating value and its net or gross basis, and directly billed energy and its basis where available; control device state; shared-load driver | Join metered values, supplier energy statements and historic equipment records to each actual lot window, including relevant start-up, standby and repeat passes. | kWh, m3, MJ, h | each run and meter interval, energy quality per supplier period | all recorded load, heating and cooling intervals and any causally attributable idle intervals | dryers, kilns and associated cooling and control loads | Resolve overlapping meters and allocate shared loads in the measured window. | meter calibration and dated supplier energy values, lot and loading records |
 | cp_release | finish_release | Accepted service output, finishing resources and residuals | scale_quality_and_disposition_register | work order; cohort and grade; kiln and released lot IDs; release timestamp and authorization; inspection basis and results; gross and tare; test and reject mass; finish electricity; stock and return document | Use calibrated net lot weights following cooling and required finishing. Link signed acceptance, reject disposition and any custody return. Reconcile finish energy and distinguish destructively tested pieces. | kg, kWh, MJ | each lot, meter interval and disposition | cooled lot through first accepted release, finishing cleanup and documented residual or custody closure | finishing and inspection operation, scales and hold/release area | Use each eligible first-release net mass once; keep all failed inputs within the matched cohort. | scale and QC records, release authorization and reject/return receipts |
+| cp_kiln_species | fire_cool | Kiln fuel activity and emission coverage | Burner, fuel and outlet coverage register | Asset; meter and interval; fuel state and corrected quantity; ignition, firing, low fire and shutdown logs; unused gas fates; fuel specification and origin; heating-value basis; feed lot and composition where relevant; stack source and controls; sampled species, original gas basis, concentration and volume or validated mass; factor applicability and background process boundary | Link metering to actual fuel-fired intervals and retain test, instrument and coverage records. Document fuel and feed at the same operations and assign shared quantities only with causal evidence. | kg of emitted substance, original fuel units, MJ and hours where used | By operating interval and representative monitoring window | Matched thermal campaign through startup, operation, shutdown and attributable rework | Actual dryer/kiln, defined burner, treatment and discharge points | per 1 kg reference flow | Meter and operating records, laboratory or verified source evidence, coverage and factor source readback |
 | cp_emissions | fire_cool | Actual plant emissions and captured material | monitoring_and_discharge_register | source and control state; species or fraction; reporting basis; sample windows; concentration and exhaust flow or recorded emitted mass; detection limits; captured dust weight and disposition | Use plant monitoring, source tests or traceable site-specific mass calculations with documented composition and representativeness. Link the actual point, measured interval and applicable process. | kg; original instrument units retained | each monitored interval or documented source test and capture removal | matched operations, with coverage gaps and extrapolation intervals identified | relevant forming, drying, firing, cooling or finishing outlets and controls | Calculate each source separately; allocate only the matched time and load. Keep captures separate from releases and non-detects distinct from zero. | source and laboratory reports, coverage and basis checks, capture and disposal records |
 
 ### Calculation Rules
@@ -453,6 +499,8 @@ Use the declared discharge medium and the measured particle-size fraction.
 | calc_cohort_balance | customer material and WIP | Reconcile opening stock plus receipts and documented additions with closing stock, material released, stock returned and actual removed residues. Match state by stage and retain wet and dry diagnostics. Record evidenced evaporation and feed transformation losses separately, with uncertainty. For crossing periods, retain lot burdens in WIP and release them only with their completed cohort. A partial shipment or partial acceptance qualifies as a separate cohort only if its stock movements and causal loads can be matched independently. A closed failed order without accepted output cannot produce a normalized dataset; retain its failed-service records and causally related retry burdens. | cp_custody; cp_form; cp_kiln; cp_release; cp_emissions | reconciled stage balances and unresolved discrepancy | `epa-refractory-ap42` |
 | calc_shared_pool | separately metered utility or discharge pool | Multiply the recorded pool total by the order's physical driver divided by the sum for all included orders during that interval. Direct quantities bypass pool allocation. Check shares reconcile and never count a submeter value twice. | cp_form; cp_kiln; cp_release; cp_emissions | service-attributed raw amount by flow | `epa-refractory-ap42` |
 | calc_air_mass | each emitted species or fraction | Preserve validated reported mass where available. Otherwise sum measured concentration times matched exhaust volume using compatible reporting conditions and units. Use only a documented representative interval and disclose missing or estimated coverage. Track fossil fuel and feed carbon separately when reported on comparable bases. | cp_kiln; cp_emissions | emitted mass by species, source and origin | `epa-refractory-ap42` |
+| calc_active_kiln_fuel | Fired activity and supply coverage | Reconcile fuel supplied to each dryer or kiln by metered interval and burner state. Use the actual fuel fired as activity for combustion factors, including attributable ignition, low fire, hot holding and shutdown only while fuel is fired. Keep unburned purges, vents and supply leaks outside the combustion activity and account for their verified fate separately. Retain original fuel volume or mass, reference conditions, measured gas composition and carbon origin, and the matching net or gross heating value if converted to energy. When separately reporting foreground burner emissions, link fuel supply to the site inlet using a dataset that excludes the same combustion. If a compatible fuel-use dataset includes the operation, document exactly which device, intervals and exchanges it covers and omit duplicate foreground amounts for those emissions. Recovered heat is internal. | cp_kiln; cp_kiln_species | Matched fuel activity and supply or use coverage by asset and interval | `epa-refractory-ap42`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
+| calc_kiln_species_coverage | Additional kiln species and outlet coverage | Prefer validated post-control emitted mass for each species at the actual outlet. Otherwise multiply representative, compatible stack concentration by exhaust volume for the same interval after aligning units, gas reference conditions and wet/dry, oxygen or dilution basis. If measurement does not cover a combustion contribution, use actual fired activity multiplied by a documented applicable species-specific factor. Match fuel and burner or kiln design, duty, control and factor basis. Use kg per matching fuel unit or kg per energy unit with consistent net or gross basis. Apply source-specific uncertainty to extrapolated operation. Treat combined-stack mass as the total for its covered species and interval. Add separately estimated burner or feed contributions only for demonstrably uncovered sources or periods. Do not infer a release from material use, an unmatched factor, an unexplained balance, or a non-detect. Disclose applicable flows with missing coverage as unresolved. | cp_emissions; cp_kiln_species | Source- and interval-matched emitted mass in kg and uncovered amounts | `epa-refractory-ap42`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
 | calc_normalize | all inventory rows | Divide each cohort-attributed external exchange by A to express it per 1 kg reference flow. The reference service is 1 kg. Custody masses can use the same denominator for disclosure while remaining separate from service-attributed exchanges. | calc_release_mass; calc_shared_pool; calc_cohort_balance; calc_air_mass | resource, emission and residual coefficients per 1 kg reference flow | `unsd-cpc-3-0-2025`, `epa-refractory-ap42` |
 
 ### Data Quality Requirements
@@ -470,6 +518,7 @@ Use the declared discharge medium and the measured particle-size fraction.
 | --- | --- | --- | --- |
 | verify_service | scope and reference | Reject this PCR's application if the order lacks evidence of a distinct processing fee, prepared-feed segregation, continuous customer ownership, eligible fired insulating grade or the declared factory gate. Require the exact reference amount, unit and basis, and one qualified service output. | `unsd-cpc-3-0-2025`, `unsd-isic-2391`, `intoceramics-toll`, `morgan-jm-ifb-2025` |
 | verify_gate_mass | accepted cohort | Check that every included release is unique and has positive, finite net mass at the declared condition. Match grade, kiln and inspection records. Require positive cohort mass A, measured tare and evidence that holds, repeats, rejects and samples are not added to the output. | `rms-sworn-statement-2024`, `morgan-jm-ifb-2025` |
+| verify_kiln_source_coverage | Kiln emissions and source boundary | Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible. | `epa-refractory-ap42`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
 | verify_matching | inventory and normalization | Verify the receipt-to-release and WIP joins, offsite fates, interval reconciliation, fuel basis, nonoverlapping energy, causal allocations and common denominator. Require finite nonnegative quantities in each stated direction or evidence of absence. Unresolved balance, monitoring or allocation gaps make the result incomplete. No universal yield, energy or release limits are supplied. | `epa-refractory-ap42` |
 | verify_identity | exchange binding | Separately verify the qualified service flow, its property and kg compatibility and each applied exchange identity, native property and provider or receiving compartment. Disclose unresolved exchange identities and keep the affected native bindings open. Preserve separate physical custody and consumed provider resources. | `unsd-cpc-3-0-2025`, `epa-refractory-ap42` |
 
@@ -496,4 +545,6 @@ Use the declared discharge medium and the measured particle-size fraction.
 | intoceramics-toll | literature | IntoCeramics, Toll Manufacturing Services, https://www.intoceramics.com/innovation-center/toll-manufacturing/ | Provider explicitly offers to process customer-supplied materials; verify the actual order's price and title. |
 | intoceramics-refractory | literature | IntoCeramics, Industrial Ceramics & High-Temperature Materials, https://www.intoceramics.com/industries-served/industrial-ceramics-high-temperature-materials/ | Current refractory applications and ceramic toll capability, with forming, drying and firing context. |
 | morgan-jm-ifb-2025 | literature | Morgan Advanced Materials, JM Insulating Firebrick Series, 1 January 2025, pp. 1–2, https://www.morgantechnicalceramics.com/media/5beap13n/jm-ifb-series_eng.pdf | Grade, industrial use, dimensions and performance evidence examples. No toll contract or transferable inventory values. |
+| epa-natural-gas-ap42 | official_guidance | [US EPA, AP-42 §1.4 Natural Gas Combustion, corrected October 2026, §§1.4.1–1.4.2 and Tables 1.4-1–2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf#page=7) | Combustion species and factor basis by source and control. Document source applicability before use. Boiler factors alone do not establish kiln values. |
+| ipcc-stationary-combustion-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.3.1–2.3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11) | Supports fuel activity and applicable species-specific factors on compatible bases. No national default is adopted as a kiln-specific value. |
 | epa-refractory-ap42 | official_guidance | US EPA, AP-42 § 11.5 Refractory Manufacturing, §§ 11.5.1–11.5.2 and Figure 11.5-1, https://www.epa.gov/sites/default/files/2020-10/documents/c11s05.pdf | Route and sources of process and combustion releases. Use to identify what to collect from current site records. No generic factors are adopted. |

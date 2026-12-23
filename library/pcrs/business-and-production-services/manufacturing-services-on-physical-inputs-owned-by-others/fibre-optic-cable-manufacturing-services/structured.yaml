@@ -155,6 +155,26 @@ process_inventory:
               source_ids:
                 - foc-optical-contract-jacketing
             ranges: []
+        - row_id: issued_wooden_takeup_reel
+          role: "Issued wooden optical-cable take-up reel"
+          name: "Issued wooden optical-cable take-up reel"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified wooden reel actually issued for take-up or handling before independent first acceptance, or actually included by the order in the accepted gate handback. Record its own owner, construction and verified empty article mass. An incoming core reel counts here only if records show it is also used as a take-up reel within the gate. Reuse and internal movement do not create a second newly supplied article. Packaging added only for dispatch after acceptance stays outside the service."
+          amount:
+            expression: "Attributable recorded mass per 1 m reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_wooden_takeup_reel
+              source_ids:
+                - prysmian-optical-sheath-qcp
+                - commscope-fibre-cable-epd-2026
+            ranges: []
         - row_id: purchased_electricity
           role: "Purchased electricity"
           name: "Purchased alternating-current electricity"
@@ -271,6 +291,46 @@ process_inventory:
               source_ids:
                 - foc-optical-contract-jacketing
             ranges: []
+        - row_id: accepted_wooden_reel_transfer
+          role: "Wooden reel transferred with accepted cable at the gate"
+          name: "Wooden reel transferred with accepted cable at the gate"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual first accepted gate custody documents identify the wooden reel handed over with the cable. Record its empty-equivalent article mass, title and recipient as an independent custody transfer. Keep its mass out of cable mass and its count out of accepted axial metres. A loaded reel added only after acceptance for dispatch remains outside the service."
+          amount:
+            expression: "Attributable recorded mass per 1 m reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_wooden_takeup_reel
+              source_ids:
+                - prysmian-optical-sheath-qcp
+                - commscope-fibre-cable-epd-2026
+            ranges: []
+        - row_id: returned_empty_wooden_takeup_reel
+          role: "Usable wooden take-up reel separately returned"
+          name: "Usable wooden take-up reel separately returned"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an empty in-scope reel actually returned to its owner or authorized recipient as usable stock. Document its distinct ID, condition, verified mass and receipt. A reel available for reuse inside the same factory remains on its stock ledger. A reel already transferred with accepted cable on the same gate record has one custody event."
+          amount:
+            expression: "Attributable recorded mass per 1 m reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_wooden_takeup_reel
+              source_ids:
+                - prysmian-optical-sheath-qcp
+                - commscope-fibre-cable-epd-2026
+            ranges: []
         - row_id: returned_rejected_cable
           role: "Rejected cable released to the customer for retained material use"
           name: "Rejected LDPE-jacketed optical cable retained as customer material"
@@ -345,6 +405,26 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - foc-optical-contract-jacketing
+                - commscope-fibre-cable-epd-2026
+            ranges: []
+        - row_id: discarded_wooden_takeup_reel
+          role: "Discarded wooden take-up reel"
+          name: "Discarded wooden take-up reel"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an identified in-scope wooden take-up reel actually taken out of usable stock and separately dispatched as waste. Verify reel-only weighed mass, state, any held waste, receiving party and treatment or recovery route. An intact mixed scrap stream or continued reuse follows its actual documented fate."
+          amount:
+            expression: "Attributable recorded mass per 1 m reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_wooden_takeup_reel
+              source_ids:
+                - prysmian-optical-sheath-qcp
                 - commscope-fibre-cable-epd-2026
             ranges: []
         - row_id: spent_cooling_water
@@ -439,6 +519,18 @@ dataset_production:
       site_scope: "Conversion line, release tests and directly supporting utilities"
       aggregation_rule: "per 1 m reference flow"
       quality_evidence: "Meter reconciliation, source readings, driver totals, documented flow destination and allocation check."
+    - protocol_id: cp_wooden_takeup_reel
+      process_id: "contract_final_jacketing"
+      flow_role: "Wooden take-up article uses, inventory and gate fates"
+      record_type: "Reel ID and issue log, scale or tare basis, first acceptance and custody and waste records"
+      raw_fields: "Order and cable intervals, reel ID, wood and actual construction, condition, empty article mass and evidence, supply owner, dates of issue and use, first independent acceptance and handback, opening and closing stock, return, actual reuse, discarded mass and receiver"
+      collection_method: "Inspect the actual article and match chronology to eligible take-up or accepted handback. Use an empty reel weighing or a verified tare from the same article. Review supplier and ownership documents and distinguish after-acceptance dispatch materials, internal reuse and external custody."
+      unit: "kg, item, timestamp"
+      frequency: "Each issue, in-scope use, stock and actual transfer event"
+      temporal_coverage: "Same first-accepted closed cohort and documented terminal dispositions"
+      site_scope: "Converter take-up and acceptance area, separate reel stock and documented recipients"
+      aggregation_rule: "per 1 m reference flow"
+      quality_evidence: "Identity, calibrated weights or verified tare, use and gate records, stock balance and receiver evidence"
     - protocol_id: cp_completeness
       process_id: "contract_final_jacketing"
       flow_role: "applicability and inventory screening"
@@ -481,6 +573,18 @@ dataset_production:
       output: "Net mass balance in kg and unresolved differences"
       source_ids:
         - foc-optical-contract-jacketing
+        - commscope-fibre-cable-epd-2026
+    - id: calc_wooden_reel_closure
+      applies_to: "Wooden reel input, gate transfer, return and separate waste"
+      rule: "Reconcile identified reel articles and their empty mass from opening stock plus actual receipts to closing stock, actual gate transfers, usable external returns and separate documented waste or other evidenced fate. Record internal reissue once in the use ledger. Where reusable workshop reels serve several cohorts, apportion any modeled reel supply by documented service use and expected or realized service life with a supported basis, retaining the physical custody weights separately. Unresolved life or unclear custody stays open. Divide attributable exchanges by the same positive first accepted axial length."
+      inputs:
+        - cp_wooden_takeup_reel
+        - cp_length_events
+        - cp_solids
+        - calc_accepted_axial_length
+      output: "kg reel article by actual interface per accepted metre"
+      source_ids:
+        - prysmian-optical-sheath-qcp
         - commscope-fibre-cable-epd-2026
     - id: calc_normalize_metered
       applies_to: "job inventory"
@@ -532,6 +636,13 @@ validation_rules:
     source_ids:
       - foc-optical-contract-jacketing
       - commscope-fibre-cable-epd-2026
+  - rule_id: val_wooden_reel_gate
+    applies_to: "Wooden reel take-up and actual gate custody"
+    rule: "Check the actual reel material, empty mass, title and issue or transfer event against independent acceptance. Reconcile reuse, stock and separate actual fates across the same job cohort. Exclude reels added only for dispatch after acceptance. Keep reel articles out of cable net mass and calculate service length only from accepted axial intervals. Require order-specific identity and measured or evidenced data for any additional marking material or release."
+    source_ids:
+      - prysmian-optical-sheath-qcp
+      - commscope-fibre-cable-epd-2026
+      - foc-optical-contract-jacketing
   - rule_id: val_interfaces
     applies_to: "inventory and downstream assembly"
     rule: "Check that service is the only reference, physical transfers and waste are distinct, and customer-owned core and waste treatment are linked once in a combined study. Verify the scope, utility allocation and declared exclusions against the evidence and retain any incomplete or unverified items explicitly."
@@ -567,17 +678,21 @@ data_sources:
     type: "literature"
     reference: "Fiber Optic Center, Terms and Conditions of Sale. https://focenter.com/tc"
     used_for: "Scope of general goods-sale terms and distinction from qualifying transaction evidence."
+  - id: "prysmian-optical-sheath-qcp"
+    type: "literature"
+    reference: "[Prysmian, Optical Cable Quality Control Plan example, p. 9, Sheath Extrusion, item 9.3](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Quality%20control%20plan%20TC09376%20-%2060114658.pdf#page=9)"
+    used_for: "Primary manufacturer example of wooden take-up drums checked at optical sheath extrusion. It establishes the carrier type and stage. Verify the actual eligible job material and gate."
   - id: "commscope-fibre-cable-epd-2026"
     type: "literature"
     reference: "CommScope Technologies, Environmental Product Declaration, Fiber Optic Cable (L-LN), ASTM EPD 1197, p. 9. https://www.astm.org/v3/assets/blt5eb0a2cb04534832/blt07609c5e5ea0e771/6a072530b79a65f10f281f6e/EPD_1197_CommScope_Fiber_optic_cable_L-LN.pdf#page=9"
-    used_for: "Independent evidence of final jacketing, coiling, testing, electricity and segregated waste patterns. Product footprint values are outside the service boundary."
+    used_for: "Illustrative cable manufacturing, marking and testing context. In the described example wooden reels are packaging applied after testing. Verify actual in-boundary take-up or accepted gate handoff from job evidence."
   - id: "superior-essex-plenum-cable-epd"
     type: "literature"
     reference: "Superior Essex Communications, Environmental Product Declaration, Premises Fiber Optic Plenum Cable, Manufacturing Process and Allocation. https://sustainability.superioressexcommunications.com/wp-content/uploads/2019/08/Superior-Essex-EPD-Plenum-Optical-Fiber.pdf"
     used_for: "Independent evidence of finished cable length, take-up, cooling and the need to document the allocation basis. Its product data and allocation factors are specific to that declaration."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bcaf929c3268d4e1bfc7baec54232924f7f159ef8ecd853b8485d03629a94d7f"
+  source_sha256: "sha256:38062473433caed02ce484a6912308524b03ff6bb0b5e58893e7cbbb03237d00"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7882"
@@ -628,16 +743,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22315"
+    - unit_id: "normative_26281"
       family: "allocation"
       span:
         start:
-          offset: 22315
-          line: 288
+          offset: 26281
+          line: 348
           column: 1
         end:
-          offset: 24396
-          line: 300
+          offset: 28362
+          line: 360
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n### Assigning burdens for the service output\n\nAccount for all attempts attributable to the matched jobs, including start-up, rework, failed runs and buyer-supplied replacement core. The service has one quantitative reference. Physical return and residual ownership are separately recorded attributes.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_job_first` | direct and shared consumption | Use direct job observations or subdivided metering first. For genuinely shared consumption, justify and record a physical driver tied to the specific resource, such as logged active equipment time for shared line electricity when load is representative. Include all jobs sharing the driver in the denominator and reconcile allocated shares to the meter. Do not use the fee, nominal ordered length, cable value, or output alone as an assumed driver. Report unresolved pools as incomplete. | `unsd-cpc3-division88`, `superior-essex-plenum-cable-epd` |\n| `alloc_rework` | retries, splits and rejected lengths | Assign all documented attributable attempts and rework to their originating job. Follow parent and child intervals through retest and respooling. Count their surviving accepted portions once. Transfer opening work with evidenced carried burdens and carry closing work forward only once. Keep fully failed jobs visible. With zero first accepted length, disclose job totals without normalizing to a different job or grade. | `foc-optical-contract-jacketing` |\n| `alloc_custody_and_residual` | customer material and waste | Record accepted cable and unused or rejected material returns as physical transfers with no division of the service burden among them. Preserve residual title and actual destination. Waste sales or authorized recovery do not justify a generic credit. Where evidence establishes an independently produced co-product, separate it before applying this single-output route or hold the dataset for specific allocation review. | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |\n\n"
       headings:
@@ -656,12 +771,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22315
-              line: 288
+              offset: 26281
+              line: 348
               column: 1
             end:
-              offset: 22355
-              line: 288
+              offset: 26321
+              line: 348
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -676,18 +791,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32885"
+    - unit_id: "normative_38898"
       family: "validation"
       span:
         start:
-          offset: 32885
-          line: 331
+          offset: 38898
+          line: 393
           column: 1
         end:
-          offset: 34948
-          line: 344
+          offset: 41588
+          line: 407
           column: 1
-      markdown: "## 9. Validation Rules\n\n### Job and material evidence\n\nApply these rules to a candidate dataset using the declared service boundary. A conforming result requires linked evidence for applicability and each measured balance.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_applicability` | classification and route | Block selection if contract, distinct fee, continuous title, issued prepared-core condition or finished cable grade is absent or contradictory. Confirm final jacket and individually sheathed fibres against the release specification. Distinguish the service from goods sale, standalone optical fibre or connectors and electrical conductor work. | `unsd-cpc3-division88`, `unsd-cpc3-service-88753`, `unsd-cpc3-optical-goods`, `foc-optical-contract-jacketing` |\n| `val_denominator` | first acceptance and normalization | Require a positive measured axial length, independent release and unique intervals. Reject double counting and the use of reel counts, goods value, incoming core length, fibre-strand length or gross line length as the denominator. Check that all normalized figures share the exact same matched cohort. | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |\n| `val_balance` | core, cable and solids ledgers | Check all distinct parent and child intervals and check net mass independently. Trace returns, held work, known loss, residual status and treatment. Block completeness if a residual is materially unexplained, any tolerance lacks evidence, or unknown has been converted to zero. | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |\n| `val_interfaces` | inventory and downstream assembly | Check that service is the only reference, physical transfers and waste are distinct, and customer-owned core and waste treatment are linked once in a combined study. Verify the scope, utility allocation and declared exclusions against the evidence and retain any incomplete or unverified items explicitly. | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |\n\n"
+      markdown: "## 9. Validation Rules\n\n### Job and material evidence\n\nApply these rules to a candidate dataset using the declared service boundary. A conforming result requires linked evidence for applicability and each measured balance.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_applicability` | classification and route | Block selection if contract, distinct fee, continuous title, issued prepared-core condition or finished cable grade is absent or contradictory. Confirm final jacket and individually sheathed fibres against the release specification. Distinguish the service from goods sale, standalone optical fibre or connectors and electrical conductor work. | `unsd-cpc3-division88`, `unsd-cpc3-service-88753`, `unsd-cpc3-optical-goods`, `foc-optical-contract-jacketing` |\n| `val_denominator` | first acceptance and normalization | Require a positive measured axial length, independent release and unique intervals. Reject double counting and the use of reel counts, goods value, incoming core length, fibre-strand length or gross line length as the denominator. Check that all normalized figures share the exact same matched cohort. | `foc-optical-contract-jacketing`, `superior-essex-plenum-cable-epd` |\n| `val_balance` | core, cable and solids ledgers | Check all distinct parent and child intervals and check net mass independently. Trace returns, held work, known loss, residual status and treatment. Block completeness if a residual is materially unexplained, any tolerance lacks evidence, or unknown has been converted to zero. | `foc-optical-contract-jacketing`, `commscope-fibre-cable-epd-2026` |\n| val_wooden_reel_gate | Wooden reel take-up and actual gate custody | Check the actual reel material, empty mass, title and issue or transfer event against independent acceptance. Reconcile reuse, stock and separate actual fates across the same job cohort. Exclude reels added only for dispatch after acceptance. Keep reel articles out of cable net mass and calculate service length only from accepted axial intervals. Require order-specific identity and measured or evidenced data for any additional marking material or release. | prysmian-optical-sheath-qcp, commscope-fibre-cable-epd-2026, foc-optical-contract-jacketing |\n| `val_interfaces` | inventory and downstream assembly | Check that service is the only reference, physical transfers and waste are distinct, and customer-owned core and waste treatment are linked once in a combined study. Verify the scope, utility allocation and declared exclusions against the evidence and retain any incomplete or unverified items explicitly. | `unsd-cpc3-division88`, `commscope-fibre-cable-epd-2026` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -704,12 +819,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32885
-              line: 331
+              offset: 38898
+              line: 393
               column: 1
             end:
-              offset: 32907
-              line: 331
+              offset: 38920
+              line: 393
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -793,119 +908,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 22403
-          line: 292
+          offset: 26369
+          line: 352
           column: 1
         end:
-          offset: 22657
-          line: 292
+          offset: 26623
+          line: 352
           column: 255
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_job_first"
       identity_kind: "explicit"
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 22730
-          line: 296
+          offset: 26696
+          line: 356
           column: 1
         end:
-          offset: 23333
-          line: 296
+          offset: 27299
+          line: 356
           column: 604
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_rework"
       identity_kind: "explicit"
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 23334
-          line: 297
+          offset: 27300
+          line: 357
           column: 1
         end:
-          offset: 23849
-          line: 297
+          offset: 27815
+          line: 357
           column: 516
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_custody_and_residual"
       identity_kind: "explicit"
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 23850
-          line: 298
+          offset: 27816
+          line: 358
           column: 1
         end:
-          offset: 24394
-          line: 298
+          offset: 28360
+          line: 358
           column: 545
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 32940
-          line: 335
+          offset: 38953
+          line: 397
           column: 1
         end:
-          offset: 33107
-          line: 335
+          offset: 39120
+          line: 397
           column: 168
     - pointer: "/validation_rules/1"
       rule_id: "val_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 33180
-          line: 339
+          offset: 39193
+          line: 401
           column: 1
         end:
-          offset: 33689
-          line: 339
+          offset: 39702
+          line: 401
           column: 510
     - pointer: "/validation_rules/2"
       rule_id: "val_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 33690
-          line: 340
+          offset: 39703
+          line: 402
           column: 1
         end:
-          offset: 34122
-          line: 340
+          offset: 40135
+          line: 402
           column: 433
     - pointer: "/validation_rules/3"
       rule_id: "val_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 34123
-          line: 341
+          offset: 40136
+          line: 403
           column: 1
         end:
-          offset: 34522
-          line: 341
+          offset: 40535
+          line: 403
           column: 400
     - pointer: "/validation_rules/4"
-      rule_id: "val_interfaces"
+      rule_id: "val_wooden_reel_gate"
       identity_kind: "explicit"
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 34523
-          line: 342
+          offset: 40536
+          line: 404
           column: 1
         end:
-          offset: 34946
-          line: 342
+          offset: 41162
+          line: 404
+          column: 627
+    - pointer: "/validation_rules/5"
+      rule_id: "val_interfaces"
+      identity_kind: "explicit"
+      unit_id: "normative_38898"
+      source_span:
+        start:
+          offset: 41163
+          line: 405
+          column: 1
+        end:
+          offset: 41586
+          line: 405
           column: 424
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -994,135 +1122,147 @@ normative_context:
           column: 516
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 22315
-          line: 288
+          offset: 26281
+          line: 348
           column: 1
         end:
-          offset: 22355
-          line: 288
+          offset: 26321
+          line: 348
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 22403
-          line: 292
+          offset: 26369
+          line: 352
           column: 1
         end:
-          offset: 22657
-          line: 292
+          offset: 26623
+          line: 352
           column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 22730
-          line: 296
+          offset: 26696
+          line: 356
           column: 1
         end:
-          offset: 23333
-          line: 296
+          offset: 27299
+          line: 356
           column: 604
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 23334
-          line: 297
+          offset: 27300
+          line: 357
           column: 1
         end:
-          offset: 23849
-          line: 297
+          offset: 27815
+          line: 357
           column: 516
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_22315"
+      unit_id: "normative_26281"
       source_span:
         start:
-          offset: 23850
-          line: 298
+          offset: 27816
+          line: 358
           column: 1
         end:
-          offset: 24394
-          line: 298
+          offset: 28360
+          line: 358
           column: 545
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 32885
-          line: 331
+          offset: 38898
+          line: 393
           column: 1
         end:
-          offset: 32907
-          line: 331
+          offset: 38920
+          line: 393
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 32940
-          line: 335
+          offset: 38953
+          line: 397
           column: 1
         end:
-          offset: 33107
-          line: 335
+          offset: 39120
+          line: 397
           column: 168
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 33180
-          line: 339
+          offset: 39193
+          line: 401
           column: 1
         end:
-          offset: 33689
-          line: 339
+          offset: 39702
+          line: 401
           column: 510
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 33690
-          line: 340
+          offset: 39703
+          line: 402
           column: 1
         end:
-          offset: 34122
-          line: 340
+          offset: 40135
+          line: 402
           column: 433
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 34123
-          line: 341
+          offset: 40136
+          line: 403
           column: 1
         end:
-          offset: 34522
-          line: 341
+          offset: 40535
+          line: 403
           column: 400
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_32885"
+      unit_id: "normative_38898"
       source_span:
         start:
-          offset: 34523
-          line: 342
+          offset: 40536
+          line: 404
           column: 1
         end:
-          offset: 34946
-          line: 342
+          offset: 41162
+          line: 404
+          column: 627
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_38898"
+      source_span:
+        start:
+          offset: 41163
+          line: 405
+          column: 1
+        end:
+          offset: 41586
+          line: 405
           column: 424
 projection_metadata:
   contract_version: "2"
@@ -1131,5 +1271,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bcaf929c3268d4e1bfc7baec54232924f7f159ef8ecd853b8485d03629a94d7f"
-  generated_content_sha256: "sha256:8ca860913b1b34dc197be7a18104a4355f5ae4270edc05893796e9406384229e"
+    sha256: "sha256:38062473433caed02ce484a6912308524b03ff6bb0b5e58893e7cbbb03237d00"
+  generated_content_sha256: "sha256:16db9be20bf75272a7ba830b4a2dcc2e4980ee2486397fba7cbe97f968068555"

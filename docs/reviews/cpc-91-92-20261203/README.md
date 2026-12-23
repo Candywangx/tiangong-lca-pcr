@@ -1,21 +1,42 @@
 # CPC 91、92 修订与证据索引
 
-[交付清单](manifest.json)按 CPC 3.0 原代码列出四文件 SHA-256、语义目录、分类决议、作者工作快照、严格机器回执和独立复核。以同一版本检出的文件为准。51 篇为候选方法，科学审查仍待完成。92590 保留原始空稿，待统计机构给出能与 92520、92530、92540 区分的实际分类依据，详见[分类复查](92590-statistical-use-20261210.zh-CN.md)。
+[交付清单](manifest.json)按 CPC 3.0 原代码列出四文件 SHA-256、语义目录、分类决议、作者工作快照、严格机器回执和独立复核。初始交付见 [fork PR #62 的合并版本](https://github.com/Candywangx/tiangong-lca-pcr/tree/06758e8dad1d55d599528b3d761233d7ab8e1dff/docs/reviews/cpc-91-92-20261203)。其中 51 篇为候选方法，科学审查仍待完成。该版本的 92590 保留原始空稿，待统计机构给出能与 92520、92530、92540 区分的实际分类依据，详见[分类复查](92590-statistical-use-20261210.zh-CN.md)。
+
+本次合并提交还包含 [fork PR #66](https://github.com/Candywangx/tiangong-lca-pcr/pull/66)。请按[后续 92590 决议](../../adr/2026-12-14-cpc-92590-shared-tertiary-instruction.md)及其[修订快照](../cpc-seven-20261215/snapshots.json)核验当前四文件。只有主管统计机构已将该项具体服务书面归入 92590，才可继续判断方法是否适用。不得从课程名称或合班形式推断分类。
+
+## 上游 PR #247 复审
+
+[修订后的四文件快照](https://github.com/Candywangx/tiangong-lca-pcr/tree/d57e8784fbfb3978416f73a17ee7e1cb6d96aac7/library/pcrs)覆盖本清单的 51 篇候选稿。[变更记录](pr247-corrections.json)按代码区分了正文修订与证据勘误。[复审前的快照](https://github.com/Candywangx/tiangong-lca-pcr/tree/5b648118b6603a7ad5d5f686590ffd20d6d17ed1/docs/reviews/cpc-91-92-20261203)保留原核查单和作者记录。原合并时的提交号仍用于追溯历史。
+
+| CPC | 修订及核对方法 |
+| --- | --- |
+| [92120](current/92120.json) | 在系统边界的 `inventory_applicability` 查示例适用条件、逐项列出交换和缺证处理。校车排放卡只保留该交换的说明和范围。 |
+| [92200](current/92200.json) | 即使没有校车，仍可从 `loaned_devices` 读到课堂设备外借的资产份额、校内充电与家庭用电排除披露。 |
+| [92310](current/92310.json) | `transport_exchanges` 单列自营交通与供应商清单去重，独立于木工滤芯更换和处置。 |
+| [91137](current/91137.json) | `cp_session`、`cp_analysis` 与四张内部交接卡按 `validate_internal_transfers` 核对。两次会议、三次计算只产生各一份终版时，每类交出和接收各一件。缺件、重复或版本不同须停止核算，实际资源消耗保留。 |
+
+这四篇在新字节上重做了严格机器核验和独立七维事实复核。另七篇保留原四文件、独立审稿人身份和判断，由整合者勘误引用定位和相关证据描述。已用严格校验器检查更新后的凭据。勘误不代表原审稿人重新签署。
+
+- [91124](current/91124.json)、[91131](current/91131.json)、[91135](current/91135.json) 的 IPCC 卷 2 表 2.4 在印刷页 2.20–2.21，天然气行在 2.21，合卷 PDF 第 55 页。三篇原 CO₂ 取值均保留。91124、91131 和 [91133](current/91133.json) 的辅助行号已按现稿核对。
+- [91138](current/91138.json) 的公开首页只能支持所列公开字段。[91210](current/91210.json) 依据加拿大年度领事数据报告的网页标题和分节定位。[91230](current/91230.json) 分别引用 91230 和 99000 的网页解释。若使用[完整解释说明](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，对应 PDF 第 495 和 534 页。
+- 历史凭据的 PEF 附件 I §4.5 以印刷页 87 为准。L6140 等辅助行号使用整本 PDF 的 `pdftotext -layout` 输出和包含换页符的 Python `splitlines()` 计数。材料库按页截取的片段会从头计行。
 
 ## 如何核验
 
-1. 从清单按代码取出目录和四文件哈希，逐文件以原始字节计算 SHA-256。`checkout_head` 记录作者检查时的检出点，`snapshot_commit_local` 记录与交付四文件逐字节相符的本地提交。公开核验可直接下载本次 PR 对应版本中该目录的四文件，逐个对照清单。
+1. 从清单按代码取出目录和四文件哈希，逐文件以原始字节计算 SHA-256。`checkout_head` 记录作者检查时的检出点，`snapshot_commit_local` 记录与交付四文件逐字节相符的本地提交。公开核验请从上述 PR #247 四文件快照下载该目录的文件，逐个对照清单。
 2. 读取 [current](current/) 中同名七维核查单。核查单的 `files`、清单哈希与 `strict_receipt.files` 应完全相同。对一篇稿件复核时可从仓库根目录执行下列命令，填入目录与该核查单路径。联网查询需要天工访问权限，原件核验需要已登记的本地材料。
 3. `materials:` 后是[原件索引](materials-index.json)的记录键。核对 URL、原件 SHA-256、版本和页码，再对照该篇第 11 节与事实章中的观察。网页可能有更新。提取文本的行号用于辅助定位，PDF 以文件页码、印刷页码及章节为准。引用本篇 Markdown 的判断核算公式、守恒或翻译一致性。现场耗用、首次可取得、实际接管等需由对应前景凭证核实。
 4. [作者历史](author-history.json)保留前一版 97 个作者及修订版本。其中 81 个能按单个历史集成提交取齐，另 16 个由字节相同的历史文件和 37 份[原始快照](historical-snapshots/)组成。对带 .txt 后缀的快照直接计算文件哈希。11 份[历史检查结果](historical-checks/)替代早期记录中的本机路径。
 
+在上游仓库可运行 `npm run pcr:check -- --pcr <directory> --workspace current --format json`。本轮严格检查使用 [fork 校验器](https://github.com/Candywangx/tiangong-lca-pcr/tree/dc0138d993409c77b1164180af0f09d10f55980c/builder) 和更新后的核查单。在该校验器检出目录执行下列命令，--root 指向上游候选稿检出目录。
+
 ```bash
-npm run pcr:check -- --pcr <directory> --workspace current --strict --verify-uuids --check-materials --factual-review <current-review-json>
+npm run pcr:check -- --root <upstream-checkout> --pcr <directory> --workspace current --strict --verify-uuids --check-materials --factual-review <absolute-current-review-json>
 ```
 
 ## 旧复核结论的处理
 
-本轮以 [上一版交付清单](https://github.com/Candywangx/tiangong-lca-pcr/blob/b4917d43ae8c8bc32c941404fbaf9cf9a39ad403/docs/reviews/cpc-91-92-20261203/manifest.json) 和同提交下的四文件、独立复核记录为基线，重新核查 51 篇。此前波次 ADR、早期单篇 JSON、12 月 10 日和 11 日的历史核查单仅供追溯。**撤回其作为本次事实验收依据的效力**，包括文件哈希仍相同的记录。原分类决议继续独立生效。旧结论与原始证据保留，便于对照。重点错配的替代证据如下。
+fork PR #62 以 [上一版交付清单](https://github.com/Candywangx/tiangong-lca-pcr/blob/b4917d43ae8c8bc32c941404fbaf9cf9a39ad403/docs/reviews/cpc-91-92-20261203/manifest.json) 和同提交下的四文件、独立复核记录为基线，重新核查 51 篇。此前波次 ADR、早期单篇 JSON、12 月 10 日和 11 日的历史核查单仅供追溯。**撤回其作为本次事实验收依据的效力**，包括文件哈希仍相同的记录。原分类决议继续独立生效。旧结论与原始证据保留，便于对照。重点错配的替代证据如下。
 
 | CPC | 对照位置 | 原件支持的范围及现场证据 |
 | --- | --- | --- |

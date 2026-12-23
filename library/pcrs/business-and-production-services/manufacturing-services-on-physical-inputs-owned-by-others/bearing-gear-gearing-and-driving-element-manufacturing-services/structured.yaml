@@ -364,7 +364,7 @@ process_inventory:
           flow_ref:
             uuid: "bf97f4ae-2c9f-4d3e-be86-911597e353aa"
           property_unit: "Mass / kg"
-          description: "Use for untreated spent cutting fluid sent offsite for further handling. Record the net mass of the waste in the condition handed over and the actual treatment destination. Reconcile carried liquid with chip and waste ledgers. The named rows identify frequently relevant exchanges and their conditions. Add one distinct row for each other observed material, utility, residual or elementary flow. For example, track an outsourced wastewater treatment transfer independently from direct emissions and independently from the spent-fluid row. Preserve the exact environmental receiving compartment, substance and amount basis for any applicable direct emission. Document evidenced absence and unresolved data separately. Public route and sector evidence supplies no defensible electricity, consumables, yield or waste ranges for this cohort. Use site records and preserve their uncertainty. [epa-metal-products-2003; ec-pef-2021]"
+          description: "Use for untreated spent cutting fluid sent offsite for further handling. Record the net mass of the waste in the condition handed over and the actual treatment destination. Reconcile carried liquid with chip and waste ledgers."
           amount:
             expression: "Attributable cohort exchange amount divided by Q"
             value_mode: "calculated_value"
@@ -378,8 +378,63 @@ process_inventory:
               source_ids:
                 - epa-metal-products-2003
             ranges: []
+        - row_id: captured_cutting_fluid_condensate
+          role: "Separately transferred machining mist condensate"
+          name: "Separately transferred machining mist condensate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for a separate actual waste transfer of condensate or liquid drained from the documented cutter or finisher extraction system. Reused fluid stays in the internal ledger. Condensate blended into the spent-fluid shipment follows that shipment once."
+          amount:
+            expression: "Divide measured or otherwise verified attributable mass for the same cohort by positive Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-machining-mist-2000
+                - epa-metal-products-2003
+            ranges: []
       elementary:
-        []
+        - row_id: air_mineral_oil_mist
+          role: "Mineral oil fraction of metalworking mist to outdoor air"
+          name: "Mineral oil fraction of metalworking mist to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an identified actual mineral-oil fraction of a cutting or finishing aerosol with chemically compatible final environmental evidence. Keep total mist, water and other formulation constituents on their actual analytical bases."
+          amount:
+            expression: "Divide measured or otherwise verified attributable mass for the same cohort by positive Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-machining-mist-2000
+                - niosh-mineral-oil-mist-method
+            ranges: []
+        - row_id: air_machining_particulate_iron
+          role: "Machining particulate iron to outdoor air, as Fe"
+          name: "Machining particulate iron to outdoor air, as Fe"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record particulate Fe as Fe only if the actual gear operation and final environmental measurement or validated species estimate establish the matching fraction. Keep chips, captured material and any specifically identified compound on separate documented bases. The named rows identify frequently relevant exchanges and their conditions. Add one distinct row for each other observed material, utility, residual or elementary flow. For example, track an outsourced wastewater treatment transfer independently from direct emissions and independently from the spent-fluid row. Preserve the exact environmental receiving compartment, substance and amount basis for any applicable direct emission. Document evidenced absence and unresolved data separately. Public route and sector evidence supplies no defensible electricity, consumables, yield or waste ranges for this cohort. Use site records and preserve their uncertainty. [epa-metal-products-2003; ec-pef-2021]"
+          amount:
+            expression: "Divide measured or otherwise verified attributable mass for the same cohort by positive Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - niosh-steel-grinding-evaluation
+            ranges: []
 allocation_rules:
   - rule_id: a_direct
     applies_to: "exclusive and shared activities"
@@ -497,6 +552,18 @@ dataset_production:
       site_scope: "Declared site fluid collection and waste dispatch"
       aggregation_rule: "Per reference flow"
       quality_evidence: "Scale record, stock ledger, waste receipt and evidenced destination"
+    - protocol_id: cp_machining_fume
+      process_id: "spur_finishing"
+      flow_role: "Cutting and finishing fluid and aerosol fate"
+      record_type: "Job, machine, fluid, outlet and transfer records"
+      raw_fields: "actual operation, machine, job and interval, dry or wet mode and formulation, fluid issue or reuse, chip carryover, condensate or media, managed transfer, recirculation and outdoor path, control, species and particle fraction, paired concentration and gas volume, reference conditions and detection limit"
+      collection_method: "Match actual cutting and finishing separately to controlled or fugitive final outlets. Verify fluid reuse, removal of media or condensate, atmospheric coverage and shared attribution."
+      unit: "kg, mg/m3, m3"
+      frequency: "Each machining mode and actual capture or transfer interval"
+      temporal_coverage: "Same histories as Q including linked maintenance windows"
+      site_scope: "Actual in-gate cutting and finishing, control and final outlets"
+      aggregation_rule: "Disjoint reuse, managed waste and atmospheric coverage with gaps"
+      quality_evidence: "Machine, fluid, flow-path and cohort records and actual outlet sampling"
     - protocol_id: cp_other_outlets
       process_id: "spur_finishing"
       flow_role: "Other site releases, physical returns and waste outlets"
@@ -550,6 +617,22 @@ dataset_production:
       source_ids:
         - epa-metal-products-2003
         - ec-pef-2021
+    - id: calc_fluid_and_air_fates
+      applies_to: "Actual cutting and finishing mist, particulate and capture"
+      rule: "Reconcile actual wet or dry regime and fluid grade with net makeup, recirculation and stock, chip carryover, spent liquid, capture and final release. Use matched final-outlet species mass or concentration times net discharged volume on the same interval and conditions converted to kg. Any estimate must match actual operation, material, particle fraction, control and outdoor coverage. Indoor exposure, total mist, captured mass and steel balance differences do not establish a particular outdoor release. Count actual net captured waste transfer once. Material retained by media or in a combined spent-fluid transfer is part of that same waste. Reconcile total particulate and constituent coverage, and retain unresolved amounts and uncovered periods."
+      inputs:
+        - cp_machining_fume
+        - cp_consumables
+        - cp_chips
+        - cp_spent_fluid
+        - cp_other_outlets
+        - calc_allocate
+      output: "Attributable fluid and species fates, emitted mass and gaps"
+      source_ids:
+        - niosh-machining-mist-2000
+        - niosh-steel-grinding-evaluation
+        - niosh-mineral-oil-mist-method
+        - epa-metal-products-2003
     - id: calc_normalize
       applies_to: "all inventory rows"
       rule: "Report 1 item for the reference service. Divide each other attributable exchange amount for the same cohort by Q. Numerator units remain those of each reported exchange. Retain raw quantities and the accepted count for reconstruction."
@@ -558,6 +641,7 @@ dataset_production:
         - calc_allocate
         - calc_power
         - calc_balance
+        - calc_fluid_and_air_fates
         - "all applicable collection ledgers"
       output: "One reference service and attributable exchanges per reference flow"
       source_ids:
@@ -647,13 +731,25 @@ data_sources:
     type: "official_guidance"
     reference: "[US EPA, Metal Products and Machinery Effluent Guidelines Technical Development Document, 2003, section 4.2.2.1](https://www.epa.gov/sites/default/files/2015-11/documents/mp-m_dd_2003.pdf)"
     used_for: "Sector evidence for machining chips and metalworking fluid and wastewater sources, without route-specific factors."
+  - id: "niosh-machining-mist-2000"
+    type: "literature"
+    reference: "[NIOSH, Mist Generation at a Machining Center, 2000](https://stacks.cdc.gov/view/cdc/198373), Machining Operation"
+    used_for: "Experimental dependence of soluble-fluid mist on operation and exhaust. It supplies no qualifying job or outdoor emission mass."
+  - id: "niosh-steel-grinding-evaluation"
+    type: "literature"
+    reference: "[NIOSH, Grinding particulate and metal constituents, HHE 84-102-1653](https://www.cdc.gov/niosh/hhe/reports/pdfs/84-102-1653.pdf#page=6), §IV.B.1"
+    used_for: "Distinguishes grinding particulate and actual workpiece or abrasive constituents. Verify actual operation and receiving path."
+  - id: "niosh-mineral-oil-mist-method"
+    type: "official_guidance"
+    reference: "[NIOSH Mineral Oil Mist Method 5026](https://www.cdc.gov/niosh/docs/2003-154/pdfs/5026.pdf), Applicability and Interferences"
+    used_for: "Chemical measurement basis only for compatible oil. Room samples and incompatible fluid formulations cannot supply a final outlet quantity."
   - id: "ec-pef-2021"
     type: "method_factor"
     reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 to 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng)"
     used_for: "Use of primary data and physical attribution of shared inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d989c2866c0c1a5b725d7d9f6f1255dfc5d9c8d74366fa4829ee15daf77d1716"
+  source_sha256: "sha256:4e1c05897eacfc81e91028876e54aa0db332b90c9d3a154c7965ce1f76b7dd1f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8004"
@@ -704,16 +800,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21964"
+    - unit_id: "normative_24546"
       family: "allocation"
       span:
         start:
-          offset: 21964
-          line: 293
+          offset: 24546
+          line: 337
           column: 1
         end:
-          offset: 23853
-          line: 301
+          offset: 26435
+          line: 345
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | exclusive and shared activities | Assign dedicated measurements to their jobs directly. Partition meters and time intervals into mutually exclusive loads before allocation. Where shared loads remain, use a physically relevant recorded driver that reflects the measured load, such as equipment-state-specific occupancy with observed load variation. Share the full measured pool over all beneficiaries in the same interval, including unrelated jobs. Reconcile allocated, exclusive and unassigned amounts to the meter and retain the reason and uncertainty for the unassigned part. | ec-pef-2021 |\n| a_material | owner material and residuals | Track accepted and other owner material returns physically and retain the service as the sole quantitative reference. Record the actual residual owner, any recorded proceeds and the treatment or reuse route separately. Treat discards as waste transfers, including documented waste sent to recycling. A recovered output with a documented independent product function requires a declared and justified multifunctionality treatment in the linked model. Keep substitution credits out of the measured service inventory and prevent duplicate treatment or credit across the owner and contractor models. | unsd-cpc3-2025; epa-metal-products-2003; ec-pef-2021 |\n| a_rework | attempts, rejects and work in process | Keep all attempts and reinspection tied to their physical item or traceable sublot through acceptance. Include irrecoverable rejects tied to the same closed eligible cohort and disclose those without an eligible allocation group separately. Carry work in process forward with its burdens until disposition. Invoice value and nominal production counts do not set physical burden shares. | fcg-wip-2024; ec-pef-2021 |\n\n"
       headings:
@@ -732,12 +828,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21964
-              line: 293
+              offset: 24546
+              line: 337
               column: 1
             end:
-              offset: 22004
-              line: 293
+              offset: 24586
+              line: 337
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -752,16 +848,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35498"
+    - unit_id: "normative_40200"
       family: "validation"
       span:
         start:
-          offset: 35498
-          line: 336
+          offset: 40200
+          line: 382
           column: 1
         end:
-          offset: 37157
-          line: 345
+          offset: 41859
+          line: 391
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | service boundary | Require traceable order and receipt, distinct service fee, retained title, a named conventional civilian stationary-machine application and a conforming release of a completely formed identified spur gear. Hold an ambiguous gate, owner or application unresolved. | unsd-cpc3-2025; unsd-isic4-2814; fcg-cto-brochure-2021; commercial-gear-spur |\n| v_reference | spur_gear_service | Verify exactly one count-based service reference. Reconstruct Q from unique accepted items or disjoint sublots, including the split of accepted, rejected and open status. Reject denominators based on attempted pieces, inspection events, shipping count alone, invoice value or whole gear mass. | fcg-cut-teeth; commercial-gear-spur |\n| v_join | foreground quantities | Require all applicable quantities to share the declared eligibility and attribution basis. Check scales, liquid carryover, meters and meter overlap, rework, open work and steel reconciliation. Flag any unsupported gap or allocation under the disclosed uncertainty and tolerance. | epa-metal-products-2003; ec-pef-2021 |\n| v_exchanges | exchanges and downstream linking | Check one identity, flow type, unit and destination per exchange, with any unresolved flows visible. Verify owner returns and separate external treatments, avoid double-counted material and utility supply, and check direct releases against actual pathways. A dataset with material unresolved identity or measurement gaps cannot claim validated complete inventory. | epa-metal-products-2003; ec-pef-2021 |\n\n"
       headings:
@@ -780,12 +876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35498
-              line: 336
+              offset: 40200
+              line: 382
               column: 1
             end:
-              offset: 35520
-              line: 336
+              offset: 40222
+              line: 382
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -856,93 +952,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21964"
+      unit_id: "normative_24546"
       source_span:
         start:
-          offset: 22077
-          line: 297
+          offset: 24659
+          line: 341
           column: 1
         end:
-          offset: 22683
-          line: 297
+          offset: 25265
+          line: 341
           column: 607
     - pointer: "/allocation_rules/1"
       rule_id: "a_material"
       identity_kind: "explicit"
-      unit_id: "normative_21964"
+      unit_id: "normative_24546"
       source_span:
         start:
-          offset: 22684
-          line: 298
+          offset: 25266
+          line: 342
           column: 1
         end:
-          offset: 23382
-          line: 298
+          offset: 25964
+          line: 342
           column: 699
     - pointer: "/allocation_rules/2"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_21964"
+      unit_id: "normative_24546"
       source_span:
         start:
-          offset: 23383
-          line: 299
+          offset: 25965
+          line: 343
           column: 1
         end:
-          offset: 23851
-          line: 299
+          offset: 26433
+          line: 343
           column: 469
     - pointer: "/validation_rules/0"
       rule_id: "v_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_35498"
+      unit_id: "normative_40200"
       source_span:
         start:
-          offset: 35593
-          line: 340
+          offset: 40295
+          line: 386
           column: 1
         end:
-          offset: 35975
-          line: 340
+          offset: 40677
+          line: 386
           column: 383
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_35498"
+      unit_id: "normative_40200"
       source_span:
         start:
-          offset: 35976
-          line: 341
+          offset: 40678
+          line: 387
           column: 1
         end:
-          offset: 36344
-          line: 341
+          offset: 41046
+          line: 387
           column: 369
     - pointer: "/validation_rules/2"
       rule_id: "v_join"
       identity_kind: "explicit"
-      unit_id: "normative_35498"
+      unit_id: "normative_40200"
       source_span:
         start:
-          offset: 36345
-          line: 342
+          offset: 41047
+          line: 388
           column: 1
         end:
-          offset: 36699
-          line: 342
+          offset: 41401
+          line: 388
           column: 355
     - pointer: "/validation_rules/3"
       rule_id: "v_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_35498"
+      unit_id: "normative_40200"
       source_span:
         start:
-          offset: 36700
-          line: 343
+          offset: 41402
+          line: 389
           column: 1
         end:
-          offset: 37155
-          line: 343
+          offset: 41857
+          line: 389
           column: 456
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -971,27 +1067,27 @@ normative_context:
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21964"
+      unit_id: "normative_24546"
       source_span:
         start:
-          offset: 21964
-          line: 293
+          offset: 24546
+          line: 337
           column: 1
         end:
-          offset: 22004
-          line: 293
+          offset: 24586
+          line: 337
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35498"
+      unit_id: "normative_40200"
       source_span:
         start:
-          offset: 35498
-          line: 336
+          offset: 40200
+          line: 382
           column: 1
         end:
-          offset: 35520
-          line: 336
+          offset: 40222
+          line: 382
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1000,5 +1096,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d989c2866c0c1a5b725d7d9f6f1255dfc5d9c8d74366fa4829ee15daf77d1716"
-  generated_content_sha256: "sha256:9ce1f0b04145b17da92e290dfa6555f2eb9461e8a492f54396c8fca2073caaa5"
+    sha256: "sha256:4e1c05897eacfc81e91028876e54aa0db332b90c9d3a154c7965ce1f76b7dd1f"
+  generated_content_sha256: "sha256:d49c3a87a41ad5fd5a77b6ec99102046112d86ab62c4278a656f5a544400c265"

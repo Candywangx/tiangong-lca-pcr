@@ -72,6 +72,7 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 | `printing_gate` | 纳入机上准备、含全部损耗和重印的双面生产、可归属的搬运与质检、清洗、通风以及书面或电子放行的未装订印张交接。排除厂外印前、另行承包的印后加工和出厂运输。已制印版属于起始条件。 | un-cpc3-2025; epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |
 | `customer_materials` | 无论由谁付费，均实物记录纸张和印版。完整的关联产品模型只计一次客户纸张供应，包括废张所耗的纸张净量，以及一次可归属的已制印版供应。保管物品收发不得产生负值抵扣，记录实际返还或处理责任。 | un-cpc3-2025; ec-pef-2021 |
 | `specific_crossings` | 对声明模型范围内有影响的其他实际可归属物料、公用工程、废物、设备或维护份额逐项列交换。对每项空气或水体释放，采用适用的流身份单独列项。即使材料归客户所有，仍应纳入前景废物处理接口。记录实际不存在的证据，或对缺乏证据的数量和身份标记未解决。 | epa-offset-1996; ec-pef-2021 |
+| `setoff_powder_scope` | 纳入本范围印张堆叠实际使用的防粘脏喷粉，以及可归属的调机、重印和清洁。确认供应等级及批次。区分验收合格印张或废张上的留存、场内捕集及沉降、废弃物交接以及实际进入环境空气的排放。有证据表明未用喷粉时，这些喷粉交换不适用。缺少领用或去向证据时，覆盖不完整。 | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |
 
 ## 6. 过程清单结构
 
@@ -215,6 +216,36 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 - 证据类型：`source_rule`
 - 来源：epa-offset-1996; hse-litho-manual-cleaning
 
+###### 未包覆原生植物淀粉防粘脏喷粉（`setoff_starch_powder`）
+
+仅用于工单实际使用且有记录的未包覆原生植物淀粉等级。记录产品、批次、来源、等级及实测领用量和库存变化。
+
+- 选定流：未包覆原生植物淀粉防粘脏喷粉
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计可归属的交付状态喷粉净质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：kb-sheetfed-consumables; archem-starch-1500s
+
+###### 未包覆矿物碳酸钙防粘脏喷粉（`setoff_calcium_carbonate_powder`）
+
+仅在工单及供应商记录证实实际使用的未包覆矿物碳酸钙等级获准用于所声明的印刷机、纸张及常规油墨时适用。包覆等级及其他材质单列。
+
+- 选定流：未包覆矿物碳酸钙防粘脏喷粉
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计可归属的交付状态喷粉净质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：ksl-calcium-carbonate-powder
+
 #### 输出
 
 ##### 产品流
@@ -319,6 +350,36 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 - 证据类型：`source_rule`
 - 来源：epa-offset-1996; hse-litho-conventional-ink
 
+###### 废弃原生植物淀粉防粘脏喷粉（`spent_setoff_starch_powder`）
+
+仅在废弃喷粉已单独分离，且交接时已确认为废原生淀粉喷粉时适用。将捕集量登记在库存台账，按有凭证的交接计入废物流。混合车间粉尘或受污染过滤材料采用与实际相符的其他废物流身份。
+
+- 选定流：废弃原生植物淀粉防粘脏喷粉
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计移交给有凭证接收方的可归属废物净质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：kb-sheetfed-consumables; archem-starch-1500s
+
+###### 废弃矿物碳酸钙防粘脏喷粉（`spent_setoff_calcium_carbonate_powder`）
+
+仅在废弃喷粉已单独分离，且交接时已确认为废矿物碳酸钙喷粉时适用。将捕集量登记在库存台账，按有凭证的交接计入废物流。混合车间粉尘或受污染过滤材料采用与实际相符的其他废物流身份。
+
+- 选定流：废弃矿物碳酸钙防粘脏喷粉
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计移交给有凭证接收方的可归属废物净质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：ksl-calcium-carbonate-powder
+
 ##### 基本流
 
 ###### 释放到空气的异丙醇（`ipa_air`）
@@ -334,6 +395,36 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 - 基准类型：`reference_flow`
 - 证据类型：`method_formula`
 - 来源：epa-offset-1996; hse-litho-conventional-ink
+
+###### 排入空气的植物淀粉颗粒物（`setoff_starch_air`）
+
+仅在有证据表明可归属于喷粉的淀粉颗粒经已识别的排放口或无组织路径进入环境空气时适用。确认物质身份和实测颗粒分级。排除仅在室内沉降的部分和已收集的粉尘。
+
+- 选定流：排入空气的植物淀粉颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计在有记录的粒径基准下实测或以其他证据支持的可归属淀粉颗粒排放质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; epa-method-201a-2020
+
+###### 排入空气的碳酸钙颗粒物（`setoff_calcium_carbonate_air`）
+
+仅在有证据表明可归属于喷粉的碳酸钙颗粒经已识别的排放口或无组织路径进入环境空气时适用。区分喷粉与纸尘等其他矿物颗粒来源。排除仅在室内沉降的部分和已收集的粉尘。
+
+- 选定流：排入空气的碳酸钙颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：按每参考流计在有记录的粒径基准下实测或以其他证据支持的可归属碳酸钙颗粒排放质量。
+- 数值来源模式：`calculated_value`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`calculated_from_collection`
+- 采集协议：`cp_setoff_powder`
+- 来源：epa-offset-powder-1973; ksl-calcium-carbonate-powder; epa-method-201a-2020
 
 ## 7. 分配与共产品处理
 
@@ -353,6 +444,7 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 | cp_plates | print_job | 已制印版领入与退回 | 保管交接台账 | 版号、工单、指定印面、领入情况、状态、退回和客户确认 | 将每块实物印版与工单及最终签收匹配。若主张分配上游负荷，披露有记录的复用份额 | item | 每次领入、退回 | 直至最终处置 | 同一工单和接收方 | 记录工单总量，按验收合格张数归一到每参考流 | 保管交接台账和返还确认 |
 | cp_power | print_job | 可归属电量 | 分表和活动记录 | 电表位置；供电或电网身份；开始和结束读数；调机试印、印刷、待机、清洗和通风时段；各实测状态负荷；共享用电方 | 采集直接计量增量，用实测关系分配共享电路电量并核对总量 | kWh | 每段运行时段或匹配分表的连续记录 | 同一工单窗口，含可归属的待机和清洗 | 同一电表边界并核对共享用电方 | 记录可归属的工单总量，按验收合格张数归一到每参考流 | 电表校验、原始读数、运行台账及分配差额 |
 | cp_materials | print_job | 耗材和废物转移 | 供应、库存、废物及处理凭证 | 商品身份、批次、成分、必要时的密度、期初库存、领用、退库和期末库存；废物质量、残留化合物含量、接收单位和处理方式 | 计量或称量实际投入和残余物，核对库存转移并确认废物保管和去向 | kg | 每次发出、退回或废物交接 | 同一报告窗口，追溯跨期离场的废物 | 同一场址、作业和处理路径 | 记录已核对的工单总量，按验收合格张数归一到每参考流 | 供应商技术资料或安全数据单、校准秤、交接凭证和废物联单 |
+| cp_setoff_powder | print_job | 防粘脏喷粉供应、去向及环境排放 | 批次领用及库存、收纸、捕集、残余物及通风记录 | 工单及走纸次数、喷粉产品、批次、材质、表面处理及等级、当期标签或安全数据单、期初期末未用库存、称量的领用及未用退回、期初期末沉降和捕集存量、合格印张或废张上的留存量、实测废弃或回收及接收记录、排放口或无组织路径、检测方法、粒径基准、背景或其他来源、实测浓度、排气体积及覆盖情况 | 称量实际领用量，核对料斗和供应库存。按工单及批次关联纸面留存、沉降、捕集及后续交接。核实经控制后排放口或实际进入环境空气的无组织路径、喷粉归属及实测分级。室内测量留作诊断，另行保存环境排放证据。 | 申报质量基准下的供应喷粉、废物或排放成分 kg，相容排放口记录可用 mg/m³ 及 m³ | 每次供应及退回、每次投料或印刷时段、每次清洁或交接及有代表性的排放时段 | 两个印面及可归属的调机、重印和清洗，后续废物交接只追溯归属一次 | 印刷机及收纸垛、相关储存及捕集设备、实际接收方和环境排放路径 | 每参考流 | 校准称量、带标识的物料及工单台账、适用供应商规格、交接和控制凭证、采样和粒径分级基准及不确定性 |
 | cp_air | print_job | 可归属空气释放 | 实测或按成分平衡 | 化学身份；成分和质量分数；期初期末持有存量；供应质量；验收品、废物和回收物中有记录的残留量；销毁证据；受纳环境；监测覆盖范围 | 对同一工单或经核对的工单组使用监测或按成分闭合平衡。采用控制时记录其实际性能，无组织释放重要时进行量化 | 各成分质量 kg | 每一匹配工单或有记录的工单组 | 整个工单和清洗窗口，含匹配的排放滞后 | 印刷车间及实际排放位置 | 汇总各成分有证据支持的直接释放，按验收合格张数归一到每参考流 | 检测或配方、释放证据、处理及捕集记录与不确定性 |
 
 ### 计算规则
@@ -363,6 +455,8 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 | `paper_mass` | stock; paper_spoil | 按张数估算声明调湿条件下的未印纸质量时，采用张数 × 纸张宽度（m）× 纸张长度（m）× 工单批次定量（g/m²）÷ 1,000。记录定量对应的纸张调湿条件，说明结果只含承印纸。着墨废张采用实测去皮称重，必要时另记承印纸质量。 | 张数、批次尺寸及定量、去皮称重 | 承印纸质量估计和分别实测的废张质量 |  |
 | `normalize_job` | all inventory rows | 对每项非参考交换，用可归属总量除以同一工单或有记录的可比工单组的 N_accepted，其中 N_accepted > 0。工单合并时先合计数量后相除。保留计量的分子单位。参考输出是一张验收合格印张对应的印刷服务。 | 工单实际交换总量及合格实物张数 | 每参考流数量 |  |
 | `release_balance` | ipa_air; other site-identified constituents | 如有覆盖工单的直接释放实测，采用实测。采用平衡法时对匹配时段逐项核对成分：期初持有存量加输入成分质量，扣除期末持有存量、已证实留存或捕集的输出质量及已证实的销毁量。核实其他路径后，余额才可作为可归属的空气排放量。各去向只扣除一次。未闭合或负值结果作为证据不完整调查。 | 匹配的物料和排放台账、实测或供方成分数据、经核实的去向与控制记录 | 各成分归属于声明空气环境的释放质量及不确定性 | epa-offset-1996 |
+| `close_setoff_powder` | 喷粉投入及单列去向 | 各可归属批次以工单边界内期初未用库存加领用入库量，减去未用退回及期末未用库存，得到喷粉净投入。回用于场内的回收喷粉属于内部转移。按有记录的共同质量基准，将净投入及期初留存的沉降或捕集存量，与期末沉降或捕集存量、经核实留在合格印张及废张上的喷粉、实测废物或回收交接、以及有独立证据的排放或其他去向核对。每部分只归属一次。附着于已废弃印张的喷粉随对应废张交换记录。单列未解决的差额，不将其折算为空气排放。按 N_accepted 归一化可归属量。 | cp_setoff_powder, cp_materials, cp_job | 供应净质量、分别有证据的去向及未解决差额 | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder |
+| `quantify_setoff_powder_air` | 实际进入环境空气的喷粉颗粒物 | 使用已排放成分的实测质量，或分时段采用有代表性的成分浓度和匹配的排气体积。mg/m³ 和 m³ 的参比条件一致时，乘积除以 1,000,000 得 kg。采用其他实测或估算方法时，要求有实际排放路径、代表性覆盖，以及与其他车间粉尘区分的喷粉归属证据。合计互不重叠的已核实排放并除以 N_accepted。空气动力学粒径分级须有适用的排放证据。产品颗粒大小、室内空气粉尘、过滤器已捕集颗粒物和库存未闭合差额均不足以证明环境排放。避免合计总量与重叠的粒径分级。 | cp_setoff_powder, cp_air, cp_job | 按来源、受纳空气和报告粒径基准给出每参考流的各喷粉颗粒物释放量，以 kg 计 | epa-offset-powder-1973; epa-method-201a-2020 |
 
 ### 数据质量要求
 
@@ -380,6 +474,7 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 | `validate_closure` | 检查各类别计数非负、工单和批次边界匹配、库存等式闭合及处理可追溯；每张废张在各次走纸中只计一次。防止验收产出、期末库存、空白退料和废张交叉重复。排除已在同一上游接口核算的纸张及印版生产。 | epa-offset-1996; ec-pef-2021 |
 | `validate_power` | 要求直接或共享电量有来源，且共享电量分摊在同一场址和时间窗口内核对。保留可归属的调机、待机、重印和清洗。 | ec-pef-2021 |
 | `validate_releases` | 要求成分身份、释放环境、匹配时段和实测或平衡质量有证据。同一已证实回收或外部处理的物质不得列为直接空气排放。缺少计量或成分证据时，相关释放检查不完整。 | epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |
+| `validate_setoff_powder` | 实际使用喷粉时，检查配方、等级、批次、匹配的净投入及各实际去向。按实际交接核对各单列废物，追溯合格印张、废张或期末库存的留存份额。空气交换须有排放口或无组织出界路径，以及成分、数量、适用粒径分级和采样覆盖的证据。证据缺失时不得申报完整排放覆盖。产品颗粒规格及职业暴露读数均不提供环境排放因子或粒径分级。 | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |
 
 ## 10. 发布数据集画像
 
@@ -402,3 +497,8 @@ CPC 的“印刷服务”涵盖图书印刷，本路线属于其中一部分。�
 | hse-litho-conventional-ink | official_guidance | 英国健康与安全执行局，P4《使用常规油墨印刷》。https://www.hse.gov.uk/pubns/guidance/p4.pdf | 常规胶印、润版方式和化学品证据 |
 | hse-litho-manual-cleaning | official_guidance | 英国健康与安全执行局，P5《使用常规油墨的印刷机手工清洗》。https://www.hse.gov.uk/pubns/guidance/p5.pdf | 有条件纳入的清洗投入、移除残余物和暴露来源 |
 | ec-pef-2021 | official_guidance | 欧洲委员会建议（EU）2021/2279，附件一第 4.5 节《多功能过程的处理》。https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng | 过程细分，以及对可单独计量工单和共享负荷采用有因果关系的物理分配依据 |
+| epa-offset-powder-1973 | official_guidance | [美国环保署 APTD-1463，1973 年 5 月，第 1.12 节，印刷页第 18 页](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100522M.TXT) | 常规油墨固着期间单张纸胶印使用防粘脏喷粉，及车间内可能产生粉尘。未提供环境排放因子。 |
+| kb-sheetfed-consumables | handbook | [Koenig & Bauer《耗材》，PDF 第 5 页，印刷页第 8–9 页](https://www.koenig-bauer.com/assets/site/koenig-bauer/service/services-by-category/parts-consumables/product-info-consumables-sf-en.pdf#page=5) | 原生植物淀粉防粘脏喷粉适用于不采用分散涂层的单张纸胶印。产品粒级未提供排放粒径分级。 |
+| archem-starch-1500s | handbook | [Archem PRS 1500S 未包覆级喷粉技术数据单，第 1 页](https://archemprs.com/wp-content/uploads/2021/01/Archem-PRS-1500S.pdf#page=1) | 未包覆植物淀粉身份、批次水分及单独的产品颗粒报告基准。未提供每张印张的用量或排放量。 |
+| ksl-calcium-carbonate-powder | handbook | [KSL Staubtechnik《K4 与 K4plus 产品单》，第 1 页](https://www.ksl-staubtechnik.de/wp-content/uploads/2022/04/Produktbla%CC%88tter_K4K4PLUS_EN.pdf) | 区分常规矿物碳酸钙防粘脏喷粉和另行表面处理等级。须有实际未包覆等级及其与本印刷工单相容的证据。 |
+| epa-method-201a-2020 | official_guidance | [美国环保署 Method 201A，2020 年 10 月 7 日，第 1、3 和 12 节](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | 固定排放口可过滤颗粒物采样及空气动力学粒径分级。该方法本身不能判定喷粉成分。 |

@@ -172,6 +172,20 @@ Use the native physical fastener identity for one steel pallet nail specificatio
 - Collection protocol: `cp_steel_pallet_nail_issue`
 - Sources: `usda-fpl-pallet-lci-2020`
 
+###### BOSTITCH Air Tool Lubricant for pneumatic pallet nailing (`bostitch_air_tool_lubricant`)
+
+Use only for the verified actual product separately issued to a compatible oil-lubricated tool used in the declared assembly. Confirm product grade and measured supply. Document other actually used grades separately. A pneumatic tool's presence does not establish oil use.
+
+- Selected flow: BOSTITCH Air Tool Lubricant for pneumatic pallet nailing
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted pallet count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: bostitch-n80cb-manual
+
 ###### Grid electricity (`grid_electricity_in`)
 
 Retain attributable demand for the line, on-site electric handling, inspections and any site compressor used for this order. Record supplier, voltage and geography. Separate parent and child readings before aggregation.
@@ -251,6 +265,20 @@ Record discarded nails and nails salvaged from failed assemblies only when dispa
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `usda-fpl-pallet-lci-2020`
 
+###### Separately collected spent pneumatic pallet nailer oil (`separately_collected_pallet_nailer_oil`)
+
+Use only for separately collected used oil from the matched tool or its circuit when actual waste quantity and receipt are verified. Keep co-collected condensate, filter media or mixed residues in their single characterized stream.
+
+- Selected flow: Separately collected spent pneumatic pallet nailer oil
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted pallet count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: bostitch-n80cb-manual
+
 ###### Discarded intact nailed softwood stringer pallet (`discarded_intact_pallet`)
 
 Record a nonconforming new pallet removed as an intact wood-and-steel waste article only when its waste status and destination are recorded. Keep a pallet returned as customer property on a separate custody record and avoid counting disassembled wood and nails again.
@@ -292,6 +320,7 @@ Retain the records below for the same closed order or matched lot cohort. Verifi
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_steel_pallet_nail_issue` | `pallet_assembly` | `steel_pallet_nail_in` | Traceable nail lot and issue tickets | Nail specification, opening and closing stock, issues and returns, rework issue and measured net mass | Weigh on a calibrated scale or use measured nail mass from the same lot and the nail count. Reconcile stock and returns and include rework. | kg | Each issue and stock cut | Same closed order cohort | Assembly line and nail store | Per reference flow | Nail records in the site ledger, weigh tickets and material reconciliation |
+| `cp_pallet_nailer_oil` | `pallet_assembly` | Nailer lubricant supply, equipment duty and distinct fates | Supplier, tool and service logs with stock and transfer records | Actual tool model and job; lubricating configuration, verified formulation and lot; measured issue, stock, unused return, fitted tool or airline reservoir quantity; recovered or separately collected oil, receiver and actual exhaust path | Match site tool and supply spec to the same work and period. Reconcile dedicated use first; assign shared duty where supported by measured runs or activity and complete matching loads. | kg supplied or transferred, retain original issue units | Each issue, machine service and transfer with stock closure | Matched assembly and supported shared tool window | Included pneumatic nailing tool or supply branch and actual spent-oil handover | Keep each formulation and independently verified receiving fate separate. Reconcile each charge and stock once. | Actual supplier, wet-mass or compatible density evidence, maintenance/stock, receiver or release records |
 | `cp_accepted_pallet_transfer` | `pallet_release` | `accepted_pallet_custody_transfer` | Signed handoff and scale tickets | Order and drawing revision, released pallet count, net mass and tare, wood condition at handoff, handoff date and recipient | Weigh net pallets from the matched accepted cohort on a calibrated scale, excluding shipment accessories. Reconcile net mass to the accepted handoff counts. | kg | Each matched cohort handoff | Same accepted cohort | Factory handoff gate | Per reference flow | Signed acceptance, scale calibration and release records in the site ledger |
 
 ### Calculation Rules
@@ -301,6 +330,7 @@ Retain the records below for the same closed order or matched lot cohort. Verifi
 | `normalize_accepted_release` | Service denominator and all foreground exchanges | Define N as the unique accepted pallet count released in the closed cohort. Divide each attributable cohort exchange total by N, using common order IDs and consistent opening and closing cutoffs. Include setup, idle, failures and rework attributable to that cohort. Require N greater than zero. | Accepted releases, cohort exchange totals and stock reconciliation | Site inventory per declared service item | `eu-pef-method-2021` |
 | `close_wood_component_counts` | Deck boards and stringers, separately by specification | Reconcile opening usable stock and work in process plus received components against closing usable stock and work in process, unused returns, components embodied in accepted pallets, and other documented exits. Count same-order recovered parts as internal transfers. Include wood embodied in an intact rejected pallet in exits once. Use the verified bill of materials and actual component use. Record fractured parts by their traceable original count and keep fragment mass separately. Replacement parts must match the approved drawing and the covered route. Report signed differences and reconcile any dry mass balance using matched moisture measurements converted to a common dry mass basis. | Component counts, drawing revision, handoff counts, actual substitutions, partial units, returns and residues | Signed piece differences by component specification and dry mass differences where measured | `usda-fpl-pallet-lci-2020`; `usda-wood-handbook-2021`; `eu-pef-method-2021` |
 | `close_steel_nail_mass` | Operator-supplied nails | Reconcile opening stock of nails, nails embedded in opening WIP and nail receipts against closing nails and nails embedded in closing WIP, returns, accepted embodied nails and scrap. Include steel in intact external rejects once. Attribute unrecovered losses or sampling differences explicitly. | Counted or weighed nails, lot-specific conversion samples, effective nail schedule, inventory and residual data | Net attributable nail input and signed balance difference | `usda-fpl-pallet-lci-2020` |
+| `close_pallet_nailer_oil` | Actual tool oil supply and verified external fates | Use measured attributable issues with unused returns and usable stock carryover removed, or reconcile documented receipts and opening and closing storage. Use the actual as-supplied formulation and a verified conversion if needed. Tool or airline oil retained in service is stock. Separate verified recovery and waste from any release, and record any unresolved amount. Report oil mist as elementary only with an evidenced outdoor receiving path, identified material and independently supported released mass at the relevant boundary. Use one matching normalization and retain compressor energy in its existing reconciled electricity account. | cp_pallet_nailer_oil, record_electricity_air, record_rework_residuals | Attributed kg of actual oil and separately verified waste before normalization, plus documented fate | `bostitch-n80cb-manual` |
 | `close_electricity_intervals` | Attributable line and compressor use | For each interval add covered directly metered kWh and the evidenced share of each residual parent load. Reconcile direct and residual shares to the parent before dividing by the accepted count. Keep air-volume allocations auxiliary. | Matching meter intervals, line share drivers and air records | Cohort and normalized electricity with allocation coverage | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |
 
 ### Data Quality Requirements
@@ -318,6 +348,7 @@ Retain the records below for the same closed order or matched lot cohort. Verifi
 | `validate_single_service_reference` | Applicability, count and acceptance | Require a fee and title record, the prepared-input and assembly-only route, one service reference, the drawing and acceptance requirements, and a positive deduplicated count with signed custody handoff. Require separate physical transfer evidence and exclude incomplete and rejected units from the denominator. A product rating requires its own evidence. | `unsd-cpc3-wooden-container-services-2025`; `unsd-cpc3-wooden-pallet-goods` |
 | `validate_component_and_reject_closure` | Wood and steel reconciliation | Require matched opening and closing cuts, returns, WIP, accepted units, rejects and rework. Check count and any reported mass balances and explain signed differences against documented tolerances. Check that each waste transfer has a status and destination and that dismantled wood or steel is excluded from any intact-reject total. Mark significant unresolved balances or losses as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |
 | `validate_measured_energy` | Meter and compressor boundary | Match measured and allocated electricity to the parent intervals and check the kWh-to-MJ conversion when used. Check that separate branch and compressor loads are counted only once and that the allocation driver and operating states represent the included orders. Mark material unmeasured loads, overlapping meters or unsupported shares as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |
+| `validate_pallet_nailer_oil` | Pneumatic nailer oil and compressor scope | Check actual model, lubricating configuration, verified formulation and measured use. Reconcile return, stock, separate or mixed waste fates and any independently substantiated environmental release. Do not count a possible tool exhaust or lack of measurements as a quantified environmental release. Keep compressor electricity reconciled once. | `bostitch-n80cb-manual` |
 | `validate_model_linkage` | Customer model and residual treatment | Require a single service link per matching accepted unit and one upstream link for each customer material supply. Verify actual waste treatment responsibility, inventory flow identity, amount property and native unit before linking. Keep unresolved identities and significant data gaps explicit in completeness reporting. | `unsd-cpc3-wooden-container-services-2025`; `eu-pef-method-2021` |
 
 ## 10. Published Dataset Profile
@@ -342,3 +373,4 @@ Retain the records below for the same closed order or matched lot cohort. Verifi
 | usda-fpl-pallet-lci-2020 | literature | [Alanya-Rosenbaum and Bergman, USDA Forest Products Laboratory, FPL-RP-707, 2020, §§ 1.2–1.4, 2.4–2.8, Tables 9–10 and Appendices C and E](https://www.fpl.fs.usda.gov/documnts/fplrp/fpl_rp707.pdf) | Separates assembly-nailing, ancillary utilities, board preparation, supplementary treatment, logistics, repair and end-of-life scenarios. Supports record selection without transferring life-cycle results or supply quantities. |
 | usda-wood-handbook-2021 | handbook | [USDA Forest Products Laboratory, 2021, FPL-GTR-282, chapter 13, moisture content determination](https://research.fs.usda.gov/treesearch/62261) | Wood moisture basis, oven-dry determination, measurement uncertainty and conditions for moisture-meter readings |
 | eu-pef-method-2021 | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2.1, 4.4.2, 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Reference basis, electricity disaggregation, physical attribution and primary-data quality |
+| bostitch-n80cb-manual | literature | [BOSTITCH N80CB Series Operation and Maintenance Manual, p. 5, Lubrication and p. 11, Accessories](https://www.toolservicenet.com/i/BOSTITCH/GLOBALBOM/QUCA/N80CB-1/0/Instruction_Manual/EN/102775REVL_N80CB.pdf#page=5) | Documents oil names and the possibility of tool exhaust when oil is used. The actual job determines tool, grade, use and environmental fate. |

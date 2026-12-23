@@ -125,7 +125,7 @@ process_inventory:
           name: "Fibre-grade polypropylene pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Capture received, issued and returned amounts by customer lot. Measure attributable virgin or otherwise specified premanufactured PP feed and actual quality state. In the standalone service account this is the physical custody input."
+          description: "Capture received, issued and returned amounts by customer lot. Measure attributable virgin or otherwise specified premanufactured PP feed and actual quality state. In the standalone service account this is the physical custody input. Keep additives already blended into purchased or customer-supplied pellets in that feed's composition record and use a supply dataset compatible with the actual compounded grade."
           amount:
             expression: "Cohort-attributed net issued polypropylene pellets, with return and WIP stock tracked"
             value_mode: "calculated_value"
@@ -145,7 +145,7 @@ process_inventory:
           name: "Polypropylene-carrier pigment masterbatch"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only for a declared colour grade with documented use of the whole identified PP-carrier pigment masterbatch. Keep constituents as composition records of that input."
+          description: "Use only for a declared colour grade with documented use of the whole identified PP-carrier pigment masterbatch. Keep constituents as composition records of that input. If one issued formulation provides both colour and UV stabilization, record its whole mass once as a multifunction masterbatch using its verified identity."
           amount:
             expression: "Actual issued less unused returned mass of the specified masterbatch"
             value_mode: "calculated_value"
@@ -158,6 +158,26 @@ process_inventory:
               source_ids:
                 - gotawat-pp-jobwork
                 - jrc-ilcd-inventory-scaling-2010
+            ranges: []
+        - row_id: pp_uv_masterbatch
+          role: "PP-carrier ultraviolet stabilizer masterbatch"
+          name: "Polypropylene-carrier ultraviolet stabilizer masterbatch"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use this input when the job records verify a separately issued ultraviolet stabilizer masterbatch with a polypropylene carrier compatible with the declared fibre grade. Confirm the actual supplier, formulation and lot. Report the whole as-supplied formulation once, with the carrier and active ingredients retained in the composition record. Assign an additive already present at receipt to the actual compounded PP input and record multifunction masterbatch once under its verified whole-formulation identity."
+          amount:
+            expression: "Divide documented attributable net issued whole masterbatch mass in kg by the same cohort's positive net kg of first accepted yarn."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_uv_masterbatch
+              source_ids:
+                - gotawat-pp-jobwork
+                - c1-pp-uv-masterbatch
             ranges: []
         - row_id: applied_spin_finish
           role: "Whole supplied spin finish"
@@ -393,6 +413,18 @@ dataset_production:
       site_scope: "Site storage, issuing, workstations and owner transfers"
       aggregation_rule: "Reconcile physical mass by stock and state, and assign net draws and closing burdens by cohort"
       quality_evidence: "Calibrated scales, stock reconciliation, formulation and inspection records"
+    - protocol_id: cp_uv_masterbatch
+      process_id: "spin_draw_release"
+      flow_role: "Separately issued PP-carrier ultraviolet stabilizer masterbatch"
+      record_type: "Supplier specification and weighed batch issue or feeder ledger"
+      raw_fields: "formulation and carrier, compatible fibre grade, UV and colour functions, supplier and lot, owner, order and run IDs, feeder or scale readings, opening and closing stock, unused returns and transfers, linked PP feed lot and premix status"
+      collection_method: "Verify the actual lot and formulation against the fibre order. Reconcile net issues and weighbacks or feeder readings to attributable consumption, stock and returns. Keep physical issue keys unique across the pigment and UV ledgers and link the actual upstream supplier once for the whole formulation."
+      unit: "kg as supplied"
+      frequency: "Each issue, feeder interval, weighback and stock close"
+      temporal_coverage: "Matched first accepted yarn cohort and related stock windows"
+      site_scope: "Workshop stock and spinning-line feed point"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual supplier specification or safety data sheet, calibrated records, lot and custody trace, and reconciled stock ledger"
     - protocol_id: cp_meter_support
       process_id: "spin_draw_release"
       flow_role: "Line and separate utility load"
@@ -437,6 +469,17 @@ dataset_production:
         - cp_fate_release
       output: "Component and custody balances, signed discrepancy and carryover records"
       source_ids: []
+    - id: calc_uv_masterbatch
+      applies_to: "Net attributable mass of separately issued masterbatch"
+      rule: "For the matched cohort total the measured issues of the whole formulation. Deduct unused returns and exclude the share held in stock or assigned to other cohorts. Bring in any traceable previously issued share only once when its yarn is accepted. Retain documented losses with their original causal job. Record a combined pigment and UV product once at its measured whole mass. Keep additives in incoming compounded pellets in the feed's composition evidence. Divide the attributable mass by the same positive net kg of first accepted yarn once, using normalize_cohort."
+      inputs:
+        - cp_uv_masterbatch
+        - cp_material_stock
+        - cp_first_release
+      output: "Whole masterbatch mass per 1 kg reference flow or unresolved evidence"
+      source_ids:
+        - gotawat-pp-jobwork
+        - c1-pp-uv-masterbatch
     - id: disjoint_utility_assignment
       applies_to: "grid_electricity, mains_cooling_water"
       rule: "Calculate interval increments with documented meter factors. Add exclusive loads to the eligible cohort's verified share of separately measured support. Reconcile assigned, other-job and excluded load back to the same parent-meter total; resolve overlaps before any unit conversion."
@@ -494,6 +537,12 @@ validation_rules:
     applies_to: "Energy and support"
     rule: "Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked."
     source_ids: []
+  - rule_id: validate_masterbatch
+    applies_to: "PP-carrier pigment and UV inputs"
+    rule: "Check carrier compatibility, actual lot and separate issue, and investigate any double entry across feed pellets, pigment and UV input. Match the actual supplier of the whole formulation and retain separately documented owner and provider responsibilities. Unknown composition or quantity requires evidence review."
+    source_ids:
+      - gotawat-pp-jobwork
+      - c1-pp-uv-masterbatch
   - rule_id: validate_identity
     applies_to: "Native exchange and completeness"
     rule: "Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review."
@@ -521,8 +570,12 @@ data_sources:
     used_for: "Man-made fibre manufacture including high-tenacity filament and distinction from staple spinning"
   - id: "gotawat-pp-jobwork"
     type: "handbook"
-    reference: "Gotawat Industries, Industrial Yarn Division, Raw Materials & Job-Work Options and Quality Control & Testing; https://www.gotawat.com/yarn-division.html"
-    used_for: "Customer PP job-work, direct filament route and factory testing. Portfolio information has no lot-specific acceptance or inventory data."
+    reference: "Gotawat Industries, Industrial Yarn Division, Available Customisation, Weather Resistance and Raw Materials & Job-Work Options; https://www.gotawat.com/yarn-division.html"
+    used_for: "Customer PP job-work and optional colour and UV masterbatch for PP multifilament yarn. Portfolio information supplies no transferable dosage or lot-specific inventory data."
+  - id: "c1-pp-uv-masterbatch"
+    type: "handbook"
+    reference: "Payesh C-One Polymer, Anti-UV Polypropylene Masterbatch C1PP-UV2 technical datasheet, Product Description; https://www.c1polymer.com/wp-content/uploads/2022/12/TDS-C1PP-UV2.pdf"
+    used_for: "Example of a whole ultraviolet stabilizer masterbatch with a polypropylene carrier. The actual fibre order and supplier evidence determine compatibility, dosage and identity."
   - id: "minifibers-melt-spun"
     type: "handbook"
     reference: "MiniFIBERS, Specialty Melt-Spun Yarns; https://www.minifibers.com/product-groups/specialty-melt-spun-yarns"
@@ -541,7 +594,7 @@ data_sources:
     used_for: "Scale documented raw inventory data to the matched reference flow, preserving unit conversions. The service-specific denominator and all measured quantities are established at the actual site."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:94159895f1dad070d1bd8f8b021cd7259289060d5dc7a60e5ba231fd8e8585ca"
+  source_sha256: "sha256:7969f80dc0a5ad9ce8ddb0c56508ff86e0ceda35d7a97d6ed524eb3a2d3d6288"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7812"
@@ -592,16 +645,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20968"
+    - unit_id: "normative_22430"
       family: "allocation"
       span:
         start:
-          offset: 20968
-          line: 261
+          offset: 22430
+          line: 276
           column: 1
         end:
-          offset: 23043
-          line: 270
+          offset: 24505
+          line: 285
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| prefer_subdivision | Jobs and shared services | Assign directly metered loads, material, retained WIP and residuals to the causal job and stage. Use matched metered demand or justified load-weighted operating time for shared utilities. Include eligible startups, tests, stoppages and support time in the recorded perimeter. Reconcile assignment to measured totals across all jobs, with exclusions itemised. Escalate unsupported shared burdens for review. |  |\n| failures_and_rework | Cohort attribution | Retain the burdens of eligible failed attempts and rework that produce the accepted cohort, including zero-output intervals. Carry unfinished work and corresponding burdens forward by lot. Track stand-alone failed jobs with documented charge and disposition in a separate job account if no causal accepted cohort exists. Disclose their quantities and treatment in the reporting reconciliation, with neither an invented reference output nor omitted residuals. |  |\n| custody_no_allocation | Customer materials and fee | Trace all customer-owned transfers on the custody record. Attribute principal resin's prior supply burden once to the owner chain. Use the fee to demonstrate the service transaction. Use operational causation for attribution among jobs. An accepted yarn handoff creates no additional co-product competing with the service reference. | unsd-cpc-2025 |\n| recovered_stream_review | Residuals and actual co-products | Use actual material state and receiving evidence to distinguish retained rework, non-waste owner return, waste transfer and genuine marketable co-product. Link actual waste treatment once. If eligible activity produces a separate co-product, subdivide shared stages where measured. Document remaining causality and any allocation under a reviewed, explicitly declared method before use. Any separately modelled recycling scenario requires a stated system boundary and consistent treatment by both parties. | ibu-pp-bcf |\n\n"
       headings:
@@ -620,12 +673,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20968
-              line: 261
+              offset: 22430
+              line: 276
               column: 1
             end:
-              offset: 21008
-              line: 261
+              offset: 22470
+              line: 276
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -640,18 +693,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31408"
+    - unit_id: "normative_34747"
       family: "validation"
       span:
         start:
-          offset: 31408
-          line: 300
+          offset: 34747
+          line: 317
           column: 1
         end:
-          offset: 33213
-          line: 310
+          offset: 36972
+          line: 328
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | Dataset and order | Fail the eligibility check for missing title continuity or actual fee evidence, substituted ownership, incompatible feed or yarn, or first acceptance beyond the declared factory gate. If service charges, PP title or the gate cannot be isolated, disposition remains under review. | unsd-cpc-2025, unsd-cpc-35520, unsd-isic4-2030 |\n| validate_denominator | Reference and first acceptance | Reject a nonpositive or duplicate-containing Q, gross or nominal mass as Q, subtraction of unmatched tare, or any exchange normalized against invoice mass, metres, spool count, dispatch or another grade. The service reference and its property, unit group, unit and named output must agree. |  |\n| validate_mass_and_fates | Cohort inventory | Reconcile raw, WIP, accepted, rejected and transferred masses through the actual release and stock records. Hold unresolved differences beyond the stated uncertainty for review. Disallow inferred waste or emissions from closure differences, and require evidence to mark an expected exchange absent. |  |\n| validate_shared_load | Energy and support | Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked. |  |\n| validate_identity | Native exchange and completeness | Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_applicability | Dataset and order | Fail the eligibility check for missing title continuity or actual fee evidence, substituted ownership, incompatible feed or yarn, or first acceptance beyond the declared factory gate. If service charges, PP title or the gate cannot be isolated, disposition remains under review. | unsd-cpc-2025, unsd-cpc-35520, unsd-isic4-2030 |\n| validate_denominator | Reference and first acceptance | Reject a nonpositive or duplicate-containing Q, gross or nominal mass as Q, subtraction of unmatched tare, or any exchange normalized against invoice mass, metres, spool count, dispatch or another grade. The service reference and its property, unit group, unit and named output must agree. |  |\n| validate_mass_and_fates | Cohort inventory | Reconcile raw, WIP, accepted, rejected and transferred masses through the actual release and stock records. Hold unresolved differences beyond the stated uncertainty for review. Disallow inferred waste or emissions from closure differences, and require evidence to mark an expected exchange absent. |  |\n| validate_shared_load | Energy and support | Check parent-meter reconciliation, repeat counting and driver coverage. Hold material unmeasured or unjustified shared load attribution. Check that cooling make-up and any actual blowdown have separate evidence and relevant treatment is linked. |  |\n| validate_masterbatch | PP-carrier pigment and UV inputs | Check carrier compatibility, actual lot and separate issue, and investigate any double entry across feed pellets, pigment and UV input. Match the actual supplier of the whole formulation and retain separately documented owner and provider responsibilities. Unknown composition or quantity requires evidence review. | gotawat-pp-jobwork, c1-pp-uv-masterbatch |\n| validate_identity | Native exchange and completeness | Verify the native service product flow and its mass property link, and verify identity, compatible unit and destination for each coded exchange before encoding or reuse. Missing native identity or unresolved material quantity, fate or coverage requires explicit review. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -668,12 +721,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31408
-              line: 300
+              offset: 34747
+              line: 317
               column: 1
             end:
-              offset: 31430
-              line: 300
+              offset: 34769
+              line: 317
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -757,119 +810,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "prefer_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_20968"
+      unit_id: "normative_22430"
       source_span:
         start:
-          offset: 21081
-          line: 265
+          offset: 22543
+          line: 280
           column: 1
         end:
-          offset: 21542
-          line: 265
+          offset: 23004
+          line: 280
           column: 462
     - pointer: "/allocation_rules/1"
       rule_id: "failures_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_20968"
+      unit_id: "normative_22430"
       source_span:
         start:
-          offset: 21543
-          line: 266
+          offset: 23005
+          line: 281
           column: 1
         end:
-          offset: 22051
-          line: 266
+          offset: 23513
+          line: 281
           column: 509
     - pointer: "/allocation_rules/2"
       rule_id: "custody_no_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_20968"
+      unit_id: "normative_22430"
       source_span:
         start:
-          offset: 22052
-          line: 267
+          offset: 23514
+          line: 282
           column: 1
         end:
-          offset: 22457
-          line: 267
+          offset: 23919
+          line: 282
           column: 406
     - pointer: "/allocation_rules/3"
       rule_id: "recovered_stream_review"
       identity_kind: "explicit"
-      unit_id: "normative_20968"
+      unit_id: "normative_22430"
       source_span:
         start:
-          offset: 22458
-          line: 268
+          offset: 23920
+          line: 283
           column: 1
         end:
-          offset: 23041
-          line: 268
+          offset: 24503
+          line: 283
           column: 584
     - pointer: "/validation_rules/0"
       rule_id: "validate_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 31503
-          line: 304
+          offset: 34842
+          line: 321
           column: 1
         end:
-          offset: 31879
-          line: 304
+          offset: 35218
+          line: 321
           column: 377
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 31880
-          line: 305
+          offset: 35219
+          line: 322
           column: 1
         end:
-          offset: 32232
-          line: 305
+          offset: 35571
+          line: 322
           column: 353
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 32233
-          line: 306
+          offset: 35572
+          line: 323
           column: 1
         end:
-          offset: 32583
-          line: 306
+          offset: 35922
+          line: 323
           column: 351
     - pointer: "/validation_rules/3"
       rule_id: "validate_shared_load"
       identity_kind: "explicit"
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 32584
-          line: 307
+          offset: 35923
+          line: 324
           column: 1
         end:
-          offset: 32879
-          line: 307
+          offset: 36218
+          line: 324
           column: 296
     - pointer: "/validation_rules/4"
-      rule_id: "validate_identity"
+      rule_id: "validate_masterbatch"
       identity_kind: "explicit"
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 32880
-          line: 308
+          offset: 36219
+          line: 325
           column: 1
         end:
-          offset: 33211
-          line: 308
+          offset: 36638
+          line: 325
+          column: 420
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_identity"
+      identity_kind: "explicit"
+      unit_id: "normative_34747"
+      source_span:
+        start:
+          offset: 36639
+          line: 326
+          column: 1
+        end:
+          offset: 36970
+          line: 326
           column: 332
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -898,27 +964,27 @@ normative_context:
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20968"
+      unit_id: "normative_22430"
       source_span:
         start:
-          offset: 20968
-          line: 261
+          offset: 22430
+          line: 276
           column: 1
         end:
-          offset: 21008
-          line: 261
+          offset: 22470
+          line: 276
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31408"
+      unit_id: "normative_34747"
       source_span:
         start:
-          offset: 31408
-          line: 300
+          offset: 34747
+          line: 317
           column: 1
         end:
-          offset: 31430
-          line: 300
+          offset: 34769
+          line: 317
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -927,5 +993,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:94159895f1dad070d1bd8f8b021cd7259289060d5dc7a60e5ba231fd8e8585ca"
-  generated_content_sha256: "sha256:28a5dea586794cf3fc5e3f779b26b8a94ff823b7ccf55437052339fc311d9c85"
+    sha256: "sha256:7969f80dc0a5ad9ce8ddb0c56508ff86e0ceda35d7a97d6ed524eb3a2d3d6288"
+  generated_content_sha256: "sha256:5223553bb18d58f037429c2dbec13358a2913416c3b1d7f7a85080f2f3391fa4"

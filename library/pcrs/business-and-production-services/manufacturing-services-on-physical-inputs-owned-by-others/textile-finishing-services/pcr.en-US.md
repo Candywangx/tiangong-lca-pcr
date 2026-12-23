@@ -151,17 +151,17 @@ Include when delivered steam serves the declared site boundary. Keep condensate 
 
 ###### Boiler gas (`boiler_natural_gas`)
 
-Include if an on-site gas boiler serves the modeled load and its operation is included in the service boundary. Internal steam from this fuel is a metered driver and is not an additional purchased exchange.
+Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Include only when the actual on-site boiler serves the covered desizing or supporting operations. Internally delivered steam indicates the matched duty and adds no purchased exchange.
 
 - Selected flow: Natural gas supplied to an on-site boiler
 - Flow property / unit: Energy / MJ
-- Amount rule: Calculate attributable fuel energy from metered consumption and supplier calorific data on a stated heating-value basis.
+- Amount rule: Matched attributable gas supply in MJ on a stated heating-value basis, divided by the matched accepted moisture-free cloth mass in kg.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `eu-textiles-bat`
+- Sources: `eu-textiles-bat`, `epa-ap42-natural-gas-2026`
 
 ###### Desizing enzyme preparation (`amylase_preparation`)
 
@@ -327,17 +327,101 @@ For verified direct discharge to surface water, retain COD as an independently m
 
 ###### On-site fossil combustion carbon dioxide (`fossil_co2_on_site`)
 
-Use when attributable onsite fuel combustion and its direct emissions are inside the boundary. Exclude the steam supplier's stack from this foreground emission.
+Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately. The purchased steam provider’s stack belongs within its supplier inventory.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use observed or fuel-specific documented calculation for the included boundary; preserve source and method.
+- Amount rule: Attributable fossil combustion CO₂ (kg) divided by the matched accepted moisture-free cloth mass (kg).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `eu-textiles-bat`
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Biogenic combustion carbon dioxide to air (`gas_combustion_biogenic_co2_air`)
+
+Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share.
+
+- Selected flow: Biogenic combustion carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Combustion methane to air (`gas_combustion_ch4_air`)
+
+Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence.
+
+- Selected flow: Combustion methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrous oxide to air (`gas_combustion_n2o_air`)
+
+Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty.
+
+- Selected flow: Combustion nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion carbon monoxide to air (`gas_combustion_co_air`)
+
+Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit.
+
+- Selected flow: Combustion carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrogen oxides as NO₂ to air (`gas_combustion_nox_air`)
+
+Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once.
+
+- Selected flow: Combustion nitrogen oxides as NO₂ to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Unburned gas methane to air (`gas_unburned_ch4_air`)
+
+Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass.
+
+- Selected flow: Unburned gas methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
 
 ## 7. Allocation and Co-product Handling
 
@@ -355,6 +439,7 @@ Use when attributable onsite fuel combustion and its direct emissions are inside
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_custody_release | desizing_service | Cohort custody and release ledger | Work orders, scale and test records | order and roll IDs; ownership; construction and size; receipts; tare; net mass and moisture method at each state; repeat passes; acceptance tests and status; dispatch gate | Reconcile weighbridge or calibrated scale records to lot IDs and representative moisture samples. Join the release decision and returned or rejected quantities to the work order. | kg; moisture fraction or regain; test result | Each order and release lot | Same cohort, from receipt through recorded disposition | Contract site and line | Sum moisture-free accepted mass once per completed lot for the reference flow. Keep conditioned and wet gates separate. | Ownership record, scale check, moisture results, rejection disposition and signed release |
 | cp_line_records | desizing_service | Line and utility ledger | Batch, meter, dosing and stock records | water in, reuse and cleaning; electricity, steam supply/return and fuel; each formulation SKU, lot and actual net issue; dates, intervals, line and control basis; liquor temperature, pH and contact time by run; bath and rinse steps; packaging issue and returns | Join submeters, batch sheets and periodic supply totals to work orders. Verify formulation with technical sheet. Include cleans and attributable failures. | m3; kWh; kg; MJ; temperature and pressure as recorded | Each run and changeover; match utility billing intervals | Same accepted service and failed-work cohort | Intake, processing, support utilities and dispatch at the plant | Reconcile attributable totals and divide by the accepted kg of reference flow. | Calibrations, utility balances, equipment state and chemical issue reconciliation |
+| cp_stationary_gas | desizing_service | Stationary gas supply, firing and distinct outlet or loss | Meter and burner log, supplier and stack or incident records | Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage | Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence. | MJ on declared basis or standard m3, kg emitted | Per firing, meter interval, test or incident | Covered lot and all loads sharing the same period | Installed boiler and steam distribution actually serving this desizing route. Identify purchased steam at its separate delivery boundary. | Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply. | Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence |
 | cp_effluent | desizing_service | Wastewater and emissions ledger | Flow logs, lab certificates and handoff records | metered volumes by outlet and interval; COD; TSS and other relevant analytes; pH; temperature; detections; bypass; treatment operation and receiver | Meter drains and interfaces, take flow-proportional composites or justify an equivalent method, and align samples to the meter interval. Retain final outlet point and receiver separately. | m3; mg/L; pH; °C; kg | Each reported discharge interval, including documented intermittent and bypass events | Coverage matched to operation and treatment, including lag or tank stock change | Line drains, shared treatment, export or final outlet as applicable | Sum volume-matched loads and apply evidenced service splits per accepted kg of reference flow. | Sample chain of custody, detection limits, meter coverage and receiver/treatment proof |
 | cp_residuals | desizing_service | Residual disposition ledger | Weights, manifests and transfer records | residual stream; batch or period; mass basis; moisture or solids; origin; storage change; classification; receiver and actual fate | Weigh or reconcile collection and final handover; verify disposal or recovery with traceable manifests and receiving records. | kg; solids or moisture fraction | Each transfer, with periodic storage reconciliation | Same cohort plus explained lag | Site and contracted receiver to documented interface | Sum actual residuals per accepted kg of reference flow, with moisture basis and stock changes. | Receiver acknowledgement, weigh slips and destination documentation |
 
@@ -365,6 +450,7 @@ Use when attributable onsite fuel combustion and its direct emissions are inside
 | `calc_dry_mass` | Fabric mass for each gate and disposition | For wet-basis water fraction f, multiply net mass by (1 − f). For dry-basis regain r, divide net mass by (1 + r). Convert percentages to fractions first. Sum corrected final accepted masses once per released roll for the declared gate. | net scale mass; gate-specific representative moisture; acceptance | accepted reference mass and dry-mass custody ledger | |
 | `calc_inventory` | Service cohort | Divide each reconciled, attributable exchange total by the accepted moisture-free mass from the same cohort. Carry all attributable rejected and repeat-pass demand in the numerator. For a cohort with no accepted release, retain the burdens and disposition records and leave the normalized result undefined. Reconcile opening and closing in-process, water and residual stocks where a balance spans periods. | order-level totals; recorded allocation; accepted mass; stock changes | exchange totals per 1 kg reference flow | `jrc-ilcd-guide`, `eu-textiles-bat` |
 | `calc_load` | Wastewater sampling interval | A matched concentration in mg/L multiplied by the interval volume in m3 and divided by 1,000 gives kg of the measured indicator. Sum interval loads at each location separately. Use disclosed, justified treatment of below-detection samples and quantify uncovered intervals as gaps. | paired concentration and flow; location; test method and detection limit | total and attributed load by sampling point | `eu-textiles-bat` |
+| `calc_stationary_gas` | Metered supply, actual stationary firing and gas-side loss | Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. Internal steam, logged as a duty, helps allocate the actual boiler burden. Report purchased steam at the supplier delivery boundary with its own net heat calculation. | cp_stationary_gas, applicable outlet, custody and activity evidence | Attributed MJ of supply and kg of independently identified species by source and fate before normalization | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
 | `calc_net_heat` | Purchased steam | Multiply delivered steam mass by the documented specific enthalpy difference across the stated boundary and convert to MJ. Use direct billed or metered net heat instead if it matches that boundary. Include the evidenced losses between common supply and service where attributable. | mass; inlet and outlet or return enthalpy; metering boundary | net purchased heat in MJ | `eu-textiles-bat` |
 
 ### Data Quality Requirements
@@ -382,6 +468,7 @@ Use when attributable onsite fuel combustion and its direct emissions are inside
 | `val_scope` | Dataset scope and ownership | Verify that all represented lots are customer-owned woven cotton greige, carry declared starch-based size and use separately measured aqueous amylase desizing. Require the contract and custody evidence, as well as the explicit handoff gate. | `un-cpc3-notes`, `jrc-textiles-bref` |
 | `val_release` | Reference and cohort | Require one reference output and a strictly positive accepted mass. Confirm representative moisture measurements, a documented conversion and a test-backed release per counted lot. Reconcile the same-period inventory and treatment loads with accepted and failed work, and prevent duplicate counts from repeat passes and delayed dispatch. | `jrc-ilcd-guide`, `jrc-textiles-bref` |
 | `val_water` | Routes and quantities | Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record. | `eu-textiles-bat` |
+| `val_stationary_gas` | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
 | `val_transfers` | Residuals and supply links | Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities. | `un-cpc3-notes`, `jrc-ilcd-guide`, `eu-textiles-bat` |
 | `val_completeness` | Dataset qualification | Report material omissions, assumptions and evidence status separately from structural checks. Withhold qualification when missing scope, quantities, identities or release evidence prevent reliable use. A method or format check does not validate an actual plant or establish compliance. | `jrc-ilcd-guide` |
 
@@ -405,3 +492,5 @@ Use when attributable onsite fuel combustion and its direct emissions are inside
 | jrc-textiles-bref | official_guidance | [European Commission JRC Textiles Industry BREF, January 2023, DOI 10.2760/355887](https://doi.org/10.2760/355887), §§2.5.1.2, 2.6.1.1.2, 3.6.2.4, 3.7.2, 4.4.2 and Table 8.23 | Warp sizing, wet-finishing stage, amylase mechanism and route limits; water and energy observations and recipe examples considered for applicability. |
 | eu-textiles-bat | official_guidance | [Commission Implementing Decision (EU) 2022/2508, Textile BAT conclusions](https://eur-lex.europa.eu/eli/dec_impl/2022/2508/oj/eng), definitions and BAT 2, 4, 6, 10, 18–20 and 36 | Unit-specific water, energy and chemical inventory, effluent monitoring and treatment interface, distinction from combined pretreatment. |
 | jrc-ilcd-guide | handbook | [European Commission JRC ILCD Handbook, General Guide for Life Cycle Assessment, 2010](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), §§7.4, 7.9.2 and 7.9.3 | Boundary, primary data and allocation hierarchy for multifunctional processes. |
+| epa-ap42-natural-gas-2026 | official_guidance | [US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf) | Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis. |
+| ipcc-gas-stationary-carbon | official_guidance | [IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4) | Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis. |

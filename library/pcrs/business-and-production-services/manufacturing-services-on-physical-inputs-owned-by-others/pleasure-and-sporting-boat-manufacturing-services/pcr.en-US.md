@@ -286,7 +286,7 @@ Weigh segregated discarded plywood offcuts before finishing. Keep usable custome
 
 ###### Captured uncoated plywood dust waste (`clean_plywood_dust`)
 
-Use a tared segregated collection record. If dust is combined with another material in actual collection, handle the measured mixture as its own waste and disclose unmeasured fractions.
+Use a tared segregated transfer record for dust leaving as captured waste. If dust is combined with another material in actual collection, handle the measured mixture as its own waste and disclose unmeasured fractions. Keep any separately measured outdoor discharge and site stock distinct.
 
 - Selected flow: Captured uncoated plywood dust waste
 - Flow property / unit: Mass / kg
@@ -326,9 +326,54 @@ Record segregated cured epoxy when discarded and keep it distinct from chemicall
 - Evidence kind: Method formula (`method_formula`)
 - Sources: chase-jewell-kit, us-epa-sector-r
 
+###### Separately transferred uncured unmixed epoxy resin waste (`uncured_epoxy_resin_waste`)
+
+Apply only to actual uncured resin independently identified and weighed as a separate waste transferred to a recorded receiver. Verify formulation against the issued component. Stock retained or returned for use remains custody. A mixed batch, spent cleaning liquid and cured residue have distinct fates.
+
+- Selected flow: Discarded uncured unmixed epoxy resin
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass of the separately measured waste transfer divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_finish_dust_and_waste`
+- Sources: `west-system-epoxy-states`; `system-three-epoxy-disposition`; `us-epa-sector-r`
+
+###### Separately transferred unused unmixed amine hardener waste (`uncured_epoxy_hardener_waste`)
+
+Apply only to actual discarded unmixed amine epoxy hardener identified against the issued material and verified separate handoff. Measure the net transfer. Keep usable material, mixed batches and cleanup residues on their actual distinct pathways.
+
+- Selected flow: Discarded unmixed amine epoxy hardener
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net mass of the separately measured waste transfer divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_finish_dust_and_waste`
+- Sources: `west-system-epoxy-states`; `system-three-epoxy-disposition`; `us-epa-sector-r`
+
+###### Separately managed spent cleaning liquid from epoxy work (`epoxy_cleanup_liquid_waste`)
+
+Apply only to an independently weighed cleanup liquid actually transferred to a documented treatment recipient. Verify the actual cleaning medium and the constituents or observed mixture at handoff. Keep acrylic cleanup and retained stock separate. If a mixed stream is transferred once, use that verified identity and net mass without also adding the same component masses. Do not infer a generic solvent or a discharge from liquid handling.
+
+- Selected flow: Spent cleaning liquid from epoxy work
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net measured separate managed transfer divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_finish_dust_and_waste`
+- Sources: `west-system-epoxy-states`; `system-three-epoxy-disposition`; `us-epa-sector-r`
+
 ###### Captured glass-fibre epoxy composite sanding dust waste (`glass_epoxy_dust`)
 
-Use only for identified glass-fibre epoxy composite dust separately captured from finishing or rework. Retain the intake-to-waste material link and first waste receiver.
+Use only for identified glass-fibre epoxy composite dust separately captured from finishing or rework and weighed at the actual waste handoff. Retain the intake-to-waste material link and first waste receiver. Keep retained collector stock and independently measured outdoor release distinct.
 
 - Selected flow: Captured glass-fibre epoxy composite sanding dust waste
 - Flow property / unit: Mass / kg
@@ -368,6 +413,40 @@ If present, use its net measured mass, formulation and actual receiver. Keep sep
 - Evidence kind: Method formula (`method_formula`)
 - Sources: us-epa-sector-r
 
+##### Elementary flows
+
+###### Filterable PM10 from verified uncoated wood machining released to outdoor air (`uncoated_wood_pm10_air`)
+
+Use where direct outlet monitoring attributes a filterable PM10 fraction to actual cutting, shaping or sanding of the identified uncoated plywood or solid spruce. Retain the exact substrate and operation in the source record. Keep measured capture and worker exposure separate. Leave shared outlet composition unresolved when the wood fraction cannot be independently attributed.
+
+- Selected flow: Filterable PM10 from uncoated wood machining to air
+- Flow property / unit: Mass / kg
+- Amount rule: Measured actual outdoor filterable PM10 mass attributable to covered uncoated wood activities divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_finish_dust_and_waste`
+- Sources: `osha-wood-dust`; `epa-method-201a`
+
+###### Filterable PM10 from verified glass-fibre epoxy sanding released to outdoor air (`glass_epoxy_sanding_pm10_air`)
+
+Use where direct outlet monitoring attributes filterable PM10 to actual sanding of a cured glass-fibre epoxy surface in the covered work. Confirm the observed substrate and operating interval. When sanding also abrades wood, paint or another layer, assign only independently measured contributions. Particle counts and aggregate composite properties cannot establish PM10 mass or separate glass-fibre mass.
+
+- Selected flow: Filterable PM10 from cured glass-fibre epoxy sanding to air
+- Flow property / unit: Mass / kg
+- Amount rule: Measured actual outdoor filterable PM10 mass attributable to the verified composite sanding divided by Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_finish_dust_and_waste`
+- Sources: `jensen-epoxy-sanding-2015`; `epa-method-201a`
+
+Record any independently observed mixed uncured epoxy or another cleanup residue by its verified formulation and actual transfer or release state. Keep named coating or cleaning releases conditional on evidence of both the substance and its measured environmental outlet.
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -387,6 +466,7 @@ If present, use its net measured mass, formulation and actual receiver. Keep sep
 | cp_shop_energy | sailboat_workshop | Workshop electricity and shared loads | Meter and equipment activity ledger | Meter/circuit ID, supply and site, interval start/end, reading and native unit, concurrent jobs, load state, measured demand, operating duty, bay occupancy | Read dedicated metering or checked submeters for machines and controls; match building service records and document separately measured or allocated shared extraction, conditioning and lighting | kWh | Each metered interval and documented activity change | All intervals contributing to represented job work, including attributable rework or surveillance checks | Served circuits and comparable bay zones at the declared workshop | Direct attribution first; reconcile shared interval remainder and physical attribution without overlap | Meter scope and calibration checks, circuit map, observed activity and demand evidence |
 | cp_finish_rework | sailboat_workshop | Finishing supplies and corrective work | Batch, issue and rework ledger | Job and operation, reason/status of rework, input batch and formulation, issued and returned quantities, embedded or discarded weight, relevant meter intervals and waste IDs | Match actual supplier identifiers and material safety information to issue and return weights, attributable work and recorded cancellation or hold closure; record resin and reinforcement separately | kg for material quantities | Each issue, return and corrective operation | Intake through first release including records inherited from traced work in progress | Hull, outfit and finishing areas within workshop | Attribute quantities by the actual operation and cohort, maintaining the originating job and any documented transfer | Issue tickets, formulation records, scale verification and closure or transfer record |
 | cp_residual_fate | sailboat_workshop | Residuals and environmental release | Waste, transfer and emission ledger | Waste or emitted substance identity, origin and material state, gross/tare/net, containment or compartment, recipient, onsite stock change, treatment evidence, measurement or factor and uncertainty | Weigh segregated waste using verified tare, match manifests and customer returns; document direct environmental releases with representative measurement or composition-and-recovery evidence | kg by distinct stream or emitted substance | Each generation/transfer and each measured or documented release interval | Service-generation period and first verified disposition for each resulting stream | Declared workshop and documented first receiving party or receiving compartment | Assign by job or justified closed pool; segregate capture, actual discharge, retention and unresolved fate | Waste tags and signed receipts, measurement basis and absence evidence or declared gap |
+| cp_finish_dust_and_waste | sailboat_workshop | Captured wood or glass-epoxy particulate, actual outdoor PM10 and uncured component or cleanup waste | Job, finish, collector, monitoring and waste ledger | Boat/job, operation, actual material lot and layer, formulation, capture/bypass/recirculation state, outlet and receiving medium, sampling method and size fraction, concentration basis, flow or discharge volume, timestamps, detection limits and background or other sources, residue state and composition, scale and tare, actual receiving facility | Link covered work to separate collection, stock balance, verified waste handoff and final measured environmental outlet. Distinguish disjoint material activities or independently verified shares at a shared outlet. Track composition, missing observations and independent waste mass. | kg, mg/m3 and compatible m3 | Each separate transfer and source monitoring interval | Matched service cohort, source operating periods and observed coverage | Declared workshop, first waste receiver and documented outdoor outlet | per reference flow | Matched work and supply records, sample and outlet basis, attributable source evidence, transfer and scale records |
 
 ### Calculation Rules
 
@@ -396,7 +476,8 @@ If present, use its net measured mass, formulation and actual receiver. Keep sep
 | reconcile_materials | Physical custody and material accounting | By job and material reconcile opening stock and WIP plus physical receipts against documented installed or transferred stock, unused returns, waste, evidenced emissions and closing stock or WIP. Record internal reissues as movements. Use equivalent material states or account for moisture change, curing and other transformations with their evidence. For shop-owned stock use net issues to the job after actual restocking, without deducting or duplicating discarded waste. Disclose unexplained differences and uncertainty; a difference is not an emission factor. | cp_material_custody, cp_finish_rework, cp_residual_fate | Matched material ledger, separate custody transfers and unexplained balance in kg | chase-jewell-kit, us-epa-sector-r, ghg-protocol-product-2011 |
 | allocate_electricity | workshop_grid_electricity_in | Combine non-overlapping direct kWh and justified shares of the applicable shared meter remainder. For each interval multiply that remainder by the documented job driver divided by the sum of drivers for all represented jobs and other eligible demands in that interval. Use state-specific power times logged duty or applicable occupied bay-area time as determined by a_direct_attribution. Reconcile total attribution plus unrelated, idle and unresolved shares to the meter. | cp_shop_energy, cp_job_release | Attributable cohort electricity in kWh and separate balance of shared load | ghg-protocol-product-2011 |
 | close_residual_accounts | Managed residuals and releases by material | Reconcile generated plus opening retained amounts to transfers by observed recipient, evidenced direct releases and closing retained quantities on a consistent basis. When an air or liquid amount is derived, retain substance identity, measured or documented composition and separately accounted capture or recovery. Unknown differences, streams and destinations remain explicitly unresolved. | cp_residual_fate, cp_finish_rework | Attributable managed streams and separately evidenced elementary releases by actual unit | us-epa-sector-r, ghg-protocol-product-2011 |
-| normalize_service_exchanges | All non-reference inventory rows | For each atomic exchange sum the reconciled attributable quantity A_i for the selected site, route and matched acceptance cohort and divide by Q once. Include attributable pre-release rework and documented pooled losses once. Carry unfinished jobs and their amounts to the eventual matched cohort. Keep the actual numerator unit and physical custody quantities separate from the service count. | count_releases, reconcile_materials, allocate_electricity, close_residual_accounts, cp_finish_rework | A_i / Q per reference flow in each declared row unit | unsd-cpc3-2025, ghg-protocol-product-2011 |
+| calculate_finish_outlets | Eligible captured and uncured wastes plus uncoated_wood_pm10_air and glass_epoxy_sanding_pm10_air | Determine each separate transfer as actual gross mass less matched tare. For each identified outlet contribution use measured discharged filterable PM10 mass or multiply compatible concentration by discharged air volume for the represented interval and convert mg to kg. Verify net source attribution and background, bypass and control coverage without subtracting measured capture again from a post-control measurement. Keep wood and composite contributions disjoint. An unresolved mixed measurement may be retained once as the evidenced aggregate where its identity and attribution are supported. Report an original and a derived total only as the same inventory quantity. Do not derive a mass from indoor dust, an assumed formulation, fiber counts or missing balances. | cp_finish_dust_and_waste, cp_finish_rework, cp_residual_fate | Attributable kg of disjoint transfers and outdoor quantities before normalization, plus coverage gaps | us-epa-sector-r, osha-wood-dust, jensen-epoxy-sanding-2015, epa-method-201a, west-system-epoxy-states |
+| normalize_service_exchanges | All non-reference inventory rows | For each atomic exchange sum the reconciled attributable quantity A_i for the selected site, route and matched acceptance cohort and divide by Q once. Include attributable pre-release rework and documented pooled losses once. Carry unfinished jobs and their amounts to the eventual matched cohort. Keep the actual numerator unit and physical custody quantities separate from the service count. | count_releases, reconcile_materials, allocate_electricity, close_residual_accounts, calculate_finish_outlets, cp_finish_rework | A_i / Q per reference flow in each declared row unit | unsd-cpc3-2025, ghg-protocol-product-2011 |
 
 ### Data Quality Requirements
 
@@ -441,4 +522,9 @@ If present, use its net measured mass, formulation and actual receiver. Keep sep
 | chase-jewell-kit | handbook | [Chase Small Craft, Jewell kit description and first build](https://www.chase-small-craft.com/jewell) | Same completed yard build, separate kit packages and evidence of the physical plywood, timber and resin material families. |
 | scruffie-kit-prices-2016 | handbook | [Scruffie Marine, December 2016 kit price list, first-page build enquiry](https://www.scruffie.com/pdf/kit-prices-2016.pdf) | A separate historical commercial full or partial kit-building offering. Quoted kit prices do not establish a build fee or a completed order. |
 | us-epa-sector-r | official_guidance | [U.S. EPA, industrial stormwater fact sheet for ship and boat building or repair yards, Tables 1–2](https://www.epa.gov/sites/default/files/2015-10/documents/sector_r_shipbuilding.pdf) | Occurrence and separation of dust, coating, solids and liquid waste in site accounting. No permit thresholds, operating measures or quantities carried over. |
+| osha-wood-dust | official_guidance | [OSHA Woodworking eTool, Wood Dust](https://www.osha.gov/etools/woodworking/production/wood-dust) | Wood machining, sanding and local exhaust illustrate generation versus capture. No site outdoor mass. |
+| jensen-epoxy-sanding-2015 | literature | [Jensen et al., Abrasive Treatment of Carbon and Glass Fibre-Reinforced Epoxy-Composites, 2015](https://orbit.dtu.dk/en/publications/exposure-assessment-of-particulate-matter-from-abrasive-treatment/) | Field study of glass-epoxy abrasion, particle sizing and local capture. Workplace observations supply no outdoor PM10 mass for the studied workshop route. |
+| epa-method-201a | official_guidance | [US EPA Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | §§1–3 give an example of aerodynamic sizing and filterable PM10 mass measurement at a stationary outlet. |
+| west-system-epoxy-states | handbook | [WEST SYSTEM User Manual, §§2.2–2.3](https://www.westsystem.com/app/uploads/2025/06/English-WEST-SYSTEM-User-Manual-March-2025-Low-res.pdf#page=4) | Distinguishes separately issued components, uncured mixed epoxy, cleanup and cured waste states. |
+| system-three-epoxy-disposition | handbook | [System Three, Unmixed Epoxy Resin and Hardener Waste](https://support.systemthree.com/hc/en-us/articles/360047571094-How-do-I-properly-dispose-of-unmixed-Resin-Part-A-or-Hardener-Part-B) | Documents managed chemical-waste disposition of individual discarded component liquids; local treatment must be verified. |
 | ghg-protocol-product-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Boundary definition, primary record quality, subdivision and physical allocation principles adapted to the fee-based workshop service. |

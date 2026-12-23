@@ -152,7 +152,7 @@ process_inventory:
           name: "Hydraulic oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Where used, measure billed stock adjusted to actual issue and return for stationary equipment. Retain a product-specific measured density and temperature if converting a recorded liquid volume to mass."
+          description: "Where used, use planer_hydraulic_stock_fate to distinguish fresh stores, retained charge, net additions, returns and waste fates. Retain a product-specific measured density and temperature if converting a recorded liquid volume to mass."
           amount:
             expression: "Attributable ledger total A_i / Q for the matched cohort"
             value_mode: "calculated_value"
@@ -337,6 +337,26 @@ process_inventory:
               source_ids:
                 - corrim-pnw-lumber-2020
             ranges: []
+        - row_id: used_stationary_hydraulic_oil
+          role: "Used stationary planer hydraulic oil sent for treatment"
+          name: "Used stationary equipment hydraulic oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actual used hydraulic oil drained or demonstrably collected from covered stationary circuits and separately dispatched for treatment or recovery. Record in-machine retention, continued reuse, returns and separately managed mixtures by actual fate."
+          amount:
+            expression: "Divide attributable net used fluid dispatched by positive first-accepted net solid-wood volume of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_planer_hydraulic_fate
+              source_ids:
+                - corrim-pnw-lumber-2020
+                - epa-used-industrial-hydraulic-oil
+            ranges: []
       elementary:
         - row_id: wood_dust_to_air
           role: "Wood dust released to outdoor air"
@@ -423,6 +443,18 @@ dataset_production:
       site_scope: "Planer and dust system to external air, custody or treatment handoff"
       aggregation_rule: "Sum attributable net quantities by material and actual fate; match discharge intervals without reusing captured dust"
       quality_evidence: "Weigh evidence, custody/treatment receipts, monitored coverage and uncertainty, balance residual"
+    - protocol_id: cp_planer_hydraulic_fate
+      process_id: "planing"
+      flow_role: "Stationary hydraulic circuit charge and fluid fate"
+      record_type: "Equipment and service records, fluid specification, stores, weighing and receiving receipts"
+      raw_fields: "circuit, oil grade and batch, volume temperature and density, opening and closing supply and circuit charge, additions, returns, reuse, drains, collected losses, net mass, receiver and fate, jobs and allocation driver"
+      collection_method: "Reconcile stores and circuit charge on a consistent basis. Verify each fate, conversion, period carryover and any residual."
+      unit: "kg with original volume, temperature and density"
+      frequency: "Each top-up, service, actual transfer and stock close"
+      temporal_coverage: "Equipment service interval matched to accepted cohort"
+      site_scope: "Fixed hydraulic equipment used in this planing route and actual waste interface"
+      aggregation_rule: "per 1 m3 reference flow"
+      quality_evidence: "Verified fluid and circuit, measurement basis and receiving evidence"
   calculation_rules:
     - id: first_release_volume
       applies_to: "planing_service; planed_lumber_return"
@@ -463,6 +495,18 @@ dataset_production:
         - cp_residues
       output: "Inventory amount per 1 m3 reference flow"
       source_ids: []
+    - id: planer_hydraulic_stock_fate
+      applies_to: "stationary_hydraulic_oil; used_stationary_hydraulic_oil"
+      rule: "Reconcile fresh stocks separately from circuit opening and closing charge, actual net additions, recovery and reuse, returns and drains. Record documented captured leaks or other fates and unresolved residuals. Convert liquid volume using density for the actual product and temperature. Carry retained fluid and assigned burden across periods, and use an evidenced physical driver for shared service. Record verified actual used oil transfer once and keep mixed waste separately. Do not infer environmental releases from additions or a balance residual. Normalize by positive accepted net solid-wood volume for the same cohort."
+      inputs:
+        - cp_planer_hydraulic_fate
+        - cp_operations
+        - cp_residues
+        - cp_release
+      output: "Attributable net fluid supply and waste kg by fate"
+      source_ids:
+        - corrim-pnw-lumber-2020
+        - epa-used-industrial-hydraulic-oil
   data_quality_requirements:
     - id: dq_match
       applies_to: "all inventory rows"
@@ -520,6 +564,10 @@ data_sources:
     type: "official_guidance"
     reference: "[UNSD, ISIC Rev. 4, Sawmilling and planing of wood](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1610), explanatory note"
     used_for: "Planing as a wood manufacturing activity and distinction from panel manufacture. The activity class also includes drying; the applicable service scope follows the CPC and the declared gate."
+  - id: "epa-used-industrial-hydraulic-oil"
+    type: "official_guidance"
+    reference: "[US EPA, what is used oil, reference table](https://www.epa.gov/hw/reference-table-question-what-used-oil)"
+    used_for: "Managed used industrial hydraulic fluid example. Verify actual site classification and receiver."
   - id: "corrim-pnw-lumber-2020"
     type: "literature"
     reference: "[Milota, revised by Puettmann, CORRIM/AWC, Life cycle assessment for the production of Pacific Northwest softwood lumber, March 2020](https://corrim.org/wp-content/uploads/2020/06/CORRIM-AWC-PNW-Lumber.pdf), § 5.3.7, planing inventory on p. 36 (Table 10 in the list of tables; Table 11 on the page)"
@@ -530,7 +578,7 @@ data_sources:
     used_for: "Interpreting dry and wet moisture bases, oven-dry measurement, and electrical meter species and temperature corrections."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7ff664a4dede528fd66bd2211d5776530900f72548ba41de7f854b4e01d393d7"
+  source_sha256: "sha256:30e8fe2d6848f68658432b68fdb661acb131c96c425e650eb5f09fe2ea2a5634"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7125"
@@ -581,16 +629,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20044"
+    - unit_id: "normative_21075"
       family: "allocation"
       span:
         start:
-          offset: 20044
-          line: 285
+          offset: 21075
+          line: 300
           column: 1
         end:
-          offset: 21641
-          line: 293
+          offset: 22672
+          line: 308
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | planing | Subdivide line, extraction and in-plant handling records first by order and equipment. Assign setup, rejects, rework and run-specific idling to the jobs that cause them. Preserve these burdens when an interval has no release. Scope-matched overhead serving multiple jobs is attributable to all the jobs it serves under an evidenced driver. | corrim-pnw-lumber-2020 |\n| a_shared | grid_electricity | Prefer dedicated, matched submeter data. Where circuits serve multiple lines, multiply actual equipment service time by measured operating-state power, or use synchronized measured extraction airflow with the corresponding fan load and documented pressure conditions. Include all served lines and idle states. Reconcile shares to supply meters and disclose gaps and sensitivity. Use a justified allocation driver only for the unmetered shared part. | corrim-pnw-lumber-2020 |\n| a_material | wood transfers and residuals | Assign planing burdens to the service and retain output boards and unused or off-grade returns as customer custody transfers. Record the quantity, owner, and fate of each separated residual. Where a recovered stream is independently marketed, check separate functions and seek subdivision first. Review any residual allocation using a documented causal relationship or a justified alternative with sensitivity. No automatic displacement credit applies. Preserve the unallocated dry-wood balance. | unsd-cpc3-2025; corrim-pnw-lumber-2020 |\n\n"
       headings:
@@ -609,12 +657,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20044
-              line: 285
+              offset: 21075
+              line: 300
               column: 1
             end:
-              offset: 20084
-              line: 285
+              offset: 21115
+              line: 300
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -629,16 +677,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30153"
+    - unit_id: "normative_32958"
       family: "validation"
       span:
         start:
-          offset: 30153
-          line: 324
+          offset: 32958
+          line: 341
           column: 1
         end:
-          offset: 31784
-          line: 333
+          offset: 34589
+          line: 350
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Verify fee, customer ownership of rough and planed wood, incoming dry softwood state, route, physical outputs and first-release gate. Reject use for merchant lumber, drying, panels, article manufacture or an inseparable integrated mill inventory. | unsd-cpc3-2025; unsd-isic4-wood-planing; corrim-pnw-lumber-2020 |\n| v_reference | planing_service | Require one service reference of 1 m3 of accepted actual solid volume, a positive measured Q and all qualifiers. Reject nominal-size, dispatch or gross bundle volume, repeated acceptance, and rejected or rework stock outside first positive release. | corrim-pnw-lumber-2020 |\n| v_reconcile | physical wood, energy and residues | Verify site, stock, period, order and release linkage. Reconcile attributable energy to supply, dry wood to recorded fates and residual, and first-release Q to accepted custody transfer. Review residuals exceeding justified site measurement uncertainty or uncovered periods. Enforce evidence-backed absence and consistent attribution with the upstream customer model. | corrim-pnw-lumber-2020; usda-fpl-wood-moisture-2021 |\n| v_native | inventory and references | Verify any eventual native service UUID separately from wood goods and confirm reference volume support; verify inventory UUID, unit and flow type per exchange before claiming native linkage. Report unresolved identity, quantity, attribution, and coverage where relevant. A finite structure or unit check alone leaves site evidence and methodology subject to review. | |\n\n"
       headings:
@@ -657,12 +705,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30153
-              line: 324
+              offset: 32958
+              line: 341
               column: 1
             end:
-              offset: 30175
-              line: 324
+              offset: 32980
+              line: 341
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -733,93 +781,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_20044"
+      unit_id: "normative_21075"
       source_span:
         start:
-          offset: 20157
-          line: 289
+          offset: 21188
+          line: 304
           column: 1
         end:
-          offset: 20546
-          line: 289
+          offset: 21577
+          line: 304
           column: 390
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_20044"
+      unit_id: "normative_21075"
       source_span:
         start:
-          offset: 20547
-          line: 290
+          offset: 21578
+          line: 305
           column: 1
         end:
-          offset: 21054
-          line: 290
+          offset: 22085
+          line: 305
           column: 508
     - pointer: "/allocation_rules/2"
       rule_id: "a_material"
       identity_kind: "explicit"
-      unit_id: "normative_20044"
+      unit_id: "normative_21075"
       source_span:
         start:
-          offset: 21055
-          line: 291
+          offset: 22086
+          line: 306
           column: 1
         end:
-          offset: 21639
-          line: 291
+          offset: 22670
+          line: 306
           column: 585
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_30153"
+      unit_id: "normative_32958"
       source_span:
         start:
-          offset: 30248
-          line: 328
+          offset: 33053
+          line: 345
           column: 1
         end:
-          offset: 30584
-          line: 328
+          offset: 33389
+          line: 345
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_30153"
+      unit_id: "normative_32958"
       source_span:
         start:
-          offset: 30585
-          line: 329
+          offset: 33390
+          line: 346
           column: 1
         end:
-          offset: 30894
-          line: 329
+          offset: 33699
+          line: 346
           column: 310
     - pointer: "/validation_rules/2"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_30153"
+      unit_id: "normative_32958"
       source_span:
         start:
-          offset: 30895
-          line: 330
+          offset: 33700
+          line: 347
           column: 1
         end:
-          offset: 31371
-          line: 330
+          offset: 34176
+          line: 347
           column: 477
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_30153"
+      unit_id: "normative_32958"
       source_span:
         start:
-          offset: 31372
-          line: 331
+          offset: 34177
+          line: 348
           column: 1
         end:
-          offset: 31782
-          line: 331
+          offset: 34587
+          line: 348
           column: 411
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -848,27 +896,27 @@ normative_context:
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20044"
+      unit_id: "normative_21075"
       source_span:
         start:
-          offset: 20044
-          line: 285
+          offset: 21075
+          line: 300
           column: 1
         end:
-          offset: 20084
-          line: 285
+          offset: 21115
+          line: 300
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30153"
+      unit_id: "normative_32958"
       source_span:
         start:
-          offset: 30153
-          line: 324
+          offset: 32958
+          line: 341
           column: 1
         end:
-          offset: 30175
-          line: 324
+          offset: 32980
+          line: 341
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -877,5 +925,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7ff664a4dede528fd66bd2211d5776530900f72548ba41de7f854b4e01d393d7"
-  generated_content_sha256: "sha256:682e82a16937083381497c114be034f5fc9318d85e79dab6073b406a814bc1f3"
+    sha256: "sha256:30e8fe2d6848f68658432b68fdb661acb131c96c425e650eb5f09fe2ea2a5634"
+  generated_content_sha256: "sha256:ed8982381a4a92127ddf468598b8e01653443d9a8f4e39b46a6844b42c0e3337"

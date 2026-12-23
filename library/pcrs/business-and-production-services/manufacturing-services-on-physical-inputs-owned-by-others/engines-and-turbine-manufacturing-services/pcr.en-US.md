@@ -121,6 +121,20 @@ Use this row for confirmed grid supply. Document delivery location and supply ti
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-ilcd-2010`
 
+###### Donaldson Synteq XP polyester-and-glass-fiber mist filter (`mist_filter_synteq_xp`)
+
+Use only for a separately acquired, documented Synteq XP filter installed for mist control serving eligible work. Count the actual as-supplied unit mass. Reconcile its retained service life, cleaned/reused units and shared duty without counting purchase twice.
+
+- Selected flow: Donaldson Synteq XP polyester-and-glass-fiber mist filter
+- Flow property / unit: Mass / kg
+- Amount rule: Matched attributable net kg divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `donal-wso-mist-filter`
+
 ###### Mineral cutting oil when consumed (`neat_cutting_oil`)
 
 Use only when this specific product is issued to the covered service. Track net consumption after returns and stock changes. Identify other actual formulations separately.
@@ -215,6 +229,34 @@ Use for the identifiable terminally rejected physical workpiece with evidenced w
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-ilcd-2010`
 
+###### Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter (`discarded_synteq_xp`)
+
+Use for an actual independently identified and received used filter waste. Count loaded mass once if the oil leaves within the filter. Count drained liquid separately only if taken off the filter and transferred apart.
+
+- Selected flow: Discarded oil-loaded Synteq XP polyester-and-glass-fiber mist filter
+- Flow property / unit: Mass / kg
+- Amount rule: Matched attributable net kg divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `donal-wso-mist-filter`
+
+###### Separately collected spent mineral cutting-oil coalescer drainage (`collected_mineral_oil_liquid`)
+
+Use only for confirmed mineral cutting-oil condensate physically collected and received for treatment. Return to the tool sump stays within the circulation ledger. If the drainage is already in the weighed spent sump-oil flow or used filter, count the combined transfer once.
+
+- Selected flow: Separately collected spent mineral cutting-oil coalescer drainage
+- Flow property / unit: Mass / kg
+- Amount rule: Matched attributable net kg divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `nederman-oil-mist-recovery`
+
 ###### Spent mineral cutting oil sent for treatment (`spent_cutting_oil`)
 
 Apply where this specific used liquid crosses to a documented receiver. Separate steel chips and retain the supplier and receiver records for the actual liquid.
@@ -266,7 +308,7 @@ Keep the following site evidence ledgers as standalone records. Join them on sit
 | cp_order_release | workshop_finishing | service count, title and fee | order, customer issue and acceptance ledger | Order line, actual distinct fee record, owner, forging lot, new condition, parent equipment family and use, part configuration key, shaft key, disposition, gate event, acceptance sign-off and dates | Match the executed contract, fee, material receipt, shaft history and acceptance to the same new complete shaft. Link later signatures to the documented gate state. | item | Every custody receipt, item transition and release | Full closed cohort from receipt records through first accepted release, including attributable earlier attempts | Workshop receipt and release with linked customer acceptance | Count each eligible shaft once and record attribution and disposition for reworked, held or rejected items. | Executed order, fee record, stock issue and custody trace, authenticated acceptance |
 | cp_net_mass | workshop_finishing | owner forging, accepted shaft and material fates | weighing and custody ledger | Lot and shaft keys, raw gross weight and actual tare, scale record, common mass conditions, receipts, opening and closing stock, work in progress, returns and net accepted shaft mass | Reconcile calibrated net weights from the same custody records. Distinguish bare steel mass from as-transferred waste mass where other material is present. | kg | Each recorded transfer and custody close | Matched cohort and its prior or later custody links across reporting intervals | Workshop intake, storage and factory-gate transfer | Sum each lot movement once and reconcile primary steel separately from non-steel content. | Scale verification, tare, stock movement, transfer evidence and linked item IDs |
 | cp_site_inputs | workshop_finishing | electricity and as-used shop material | site metering and issue ledger | Source, unit, location and supply tier, timestamps, nested and common meters, all users and substantiated share, stock issue, return, change and job link | Retain raw readings and original issue records. Match the intervals and materials to the covered orders and attribute shared quantities using a documented driver. | kWh, MJ or kg as recorded | Each source interval, issue, return and stock close | All eligible activity, attributable failed attempts and the same covered shared intervals | Workshop and source delivery points | Assign direct amounts first and reconcile the remaining shared burden, inventory changes and unattributed amounts. | Meter map and calibration, linked supply invoices, stock and attribution records |
-| cp_fates | workshop_finishing | waste transfers and environmental releases | transfer and discharge ledger | Origin, material condition, actual recipient and treatment route, net mass, observed substance and compartment, observation period, quantification limit and uncertainty | Match materials to receipt or treatment evidence. For direct releases use attributable site records identifying substance, mass and actual environmental outlet. | kg as recorded, with original monitoring units retained | Each transfer and observation interval | Same cohort or a documented compatible attributable interval | Workshop collection points, gate transfer and actual environmental outlets | Sum measured or supported quantities by separate fate and record held, absent, below quantification and unknown states distinctly. | Receiver record, outlet identification, calibration, date alignment and coverage evidence |
+| cp_fates | workshop_finishing | waste transfers and environmental releases | transfer and discharge ledger | Origin, material condition, actual recipient and treatment route, net mass, observed substance and compartment, observation period, quantification limit and uncertainty; collector SKU and stock/installation dates, served duty, capture return, separate receiver, measured pollutant concentration, compatible gas volume and sampling interval, duct return or actual environmental outlet | Match materials to receipt or treatment evidence. For direct releases use attributable site records identifying substance, mass and actual environmental outlet. | kg as recorded, with original monitoring units retained | Each transfer and observation interval | Same cohort or a documented compatible attributable interval | Workshop collection points, gate transfer and actual environmental outlets | Sum measured or supported quantities by separate fate and record held, absent, below quantification and unknown states distinctly. | Receiver record, outlet identification, calibration, date alignment and coverage evidence |
 
 ### Calculation Rules
 
@@ -275,6 +317,7 @@ Keep the following site evidence ledgers as standalone records. Join them on sit
 | c_count | rotor_shaft_service | Count distinct shaft keys with an eligible first complete accepted release. Require positive N for one configuration and site. Record repeats, open jobs and terminal dispositions outside the count and retain the link from attributable failures to the closed cohort. | cp_order_release | Positive N and matched first accepted shaft list | unsd-cpc3-2025; bhel-rotor-job-2026 |
 | c_steel_balance | customer steel custody | Compare opening tracked steel plus net received steel with the sum of net accepted shaft steel, non-waste return steel, steel in transferred waste, documented steel loss and closing tracked steel. Keep terminal rejects, recovered fractions and stock in their actual exclusive fates. Record the measured closure difference and its uncertainty. | cp_order_release; cp_net_mass; cp_fates | Net steel balance, separate physical transfer quantities and unresolved difference | jrc-ilcd-2010 |
 | c_attribution | electricity, consumables and outlet quantities | For each compatible source interval add traced direct amounts and the residual common quantity multiplied by the evidenced cohort share of all relevant users. Preserve the original total and identify unattributable activity and material differences. | cp_order_release; cp_site_inputs; cp_fates | Cohort numerators and reconciled source totals | jrc-ilcd-2010 |
+| c_mist_fates | mist_filter_synteq_xp; discarded_synteq_xp; collected_mineral_oil_liquid; mineral_oil_mist_air | Reconcile actual installed filter article net mass against stock and unused return. Allocate durable and shared filter use against documented total service-period duty. Keep reinstalled reusable filter and recirculated coolant as internal stocks. Reconcile weighed spent filter and collected liquid with receiving fates. For actual ambient oil aerosol use compatible measured kg, or multiply matching mass concentration by gas volume over the same representative period and convert units. Do not infer release from purchase, captured mass or indoor exposure monitoring. Distinguish upstream material and legitimate captured and ambient fates; normalize raw attributed masses once by N. | cp_site_inputs; cp_fates; c_attribution | attributable source and fate kg | donal-wso-mist-filter; nederman-oil-mist-recovery; osha-metalworking-fluids-manual |
 | c_normalize | all foreground exchange rows | Divide each attributable numerator for the closed cohort by positive N once. Report one service item with independent physical quantities in their recorded units. Keep the source totals and time-linked stock ledger available for audit. | cp_order_release; cp_net_mass; cp_site_inputs; cp_fates | Per-service-item foreground inventory with traceable source totals | jrc-ilcd-2010 |
 
 ### Data Quality Requirements
@@ -316,6 +359,9 @@ Keep the following site evidence ledgers as standalone records. Join them on sit
 | unsd-cpc3-steam-parts | official_guidance | UNSD, CPC Version 3.0, subclass 43153 and its reference to 43141. https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43153 | Physical component family that anchors the eligible shaft without equating physical transfer to service delivery. |
 | bhel-rotor-job-2026 | literature | Bharat Heavy Electricals Limited, service request NIT_97851, 17 February 2026. https://tenders.bhel.com/machining-ip-turbine-rotor-bhel-material-4 | Direct purchaser evidence of a separately requested machining service using buyer material. Actual fee, title and acceptance come from the modeled order. |
 | hfw-new-shafts | literature | HFW Industries, Power Generation Rebuild & Manufacturing, Manufacture New and FAQ. https://hfwindustries.com/industries/power-energy/ | Direct commercial evidence for manufacture of new turbine shafts with a separate customer-supplied material option. |
+| donal-wso-mist-filter | literature | [Donaldson WSO Oil Mist Collector Filter](https://www.donaldson.com/en/products/oil-mist-filters/wso-filters/) | Documents polyester and glass fiber mixed media for WSO as one possible tool mist-control article. |
+| nederman-oil-mist-recovery | literature | [Nederman FibreDrain Oil Mist Collection](https://www.nederman.com/en-us/industry-solutions/metalworking/fibredrain-oil-mist-collection) | Describes separate recovered fluid draining into storage or being returned to the machine, requiring actual destination evidence. |
+| osha-metalworking-fluids-manual | official_guidance | [OSHA Metalworking Fluids, Mist Collectors](https://www.osha.gov/metalworking-fluids/manual) | Separates capturing return ventilation from true environmental exhaust. Occupational sampling alone does not establish a mass release. |
 | baoding-steam-shaft-observation | literature | Dezhou Daily, on-site report on Shandong Baoding Heavy Industry's steam-turbine main rotor shafts. https://m.dezhoudaily.com/dzjj/p/1698495.html | Independent workshop observation of the completed machining stage for a steam-turbine main rotor shaft and reported deliveries to power-station equipment makers. It supplies no same-order evidence of title, charges or a matched gate release. |
 | dongfang-rotor-production-2023 | literature | Dongfang Electric Corporation Limited, issuer response concerning private placement, rotor machining item, filed with the Shanghai Stock Exchange, July 2023. https://static.sse.com.cn/stock/disclosure/announcement/c/202307/600875_20230726_OEX1.pdf | Actual rotor processing across power equipment product families. Figures and other product families are outside this method. |
 | genyuan-steam-shafts | literature | Zhejiang Genyuan Machinery, manufacturer and product profile. https://www.zjgenyuan.com/ | Corroboration of an established steam-turbine rotor manufacturing activity and listed main-shaft rotor. It supplies no order-level title, fee or scope history. |

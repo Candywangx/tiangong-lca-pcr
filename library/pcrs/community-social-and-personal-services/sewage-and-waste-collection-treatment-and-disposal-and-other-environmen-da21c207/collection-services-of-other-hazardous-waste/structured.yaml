@@ -38,6 +38,16 @@ system_boundary:
         - ea-duty-of-care
         - ea-consignee-return
         - eu-ilcd-general-lca-2010
+    - rule_id: vehicle_and_container_accounting
+      applies_to: "foreground_system_boundary"
+      rule: "Include only recorded vehicle duties and attributable provider resources needed for the booked collection from first attempt through the existing first acceptance and attributed closeout. Account once for actual purchased transport or matched foreground fuel, charging and direct releases. Track documented co-transferred or otherwise separately accepted packaging and preserve existing closed custody. A distinct recipient or packaging record does not bring downstream preparation, treatment or onward carriage into the collection gate."
+      source_ids:
+        - eu-ilcd-general-lca-2010
+        - epa-mobile-ghg
+        - uk-naei-road-emissions-2024
+        - city-london-chemical-sheet
+        - ea-packaging-waste
+        - ea-consignee-return
 boundary_abstraction:
   declared_starting_condition: "One previously classified household hazardous solvent-containing waste paint grade in closed containers recorded as accepted by the program"
   starting_condition_role: "Physical waste enters at documented collector custody. Attributable effort starts with the booked attempt and can occur without waste entry. Paint manufacture, household use and waste generation are upstream of this collection foreground."
@@ -105,9 +115,9 @@ process_inventory:
           name: "Road diesel fuel"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Use this row where recorded diesel was consumed. Model any other observed fuel as an individual grade-specific input."
+          description: "Use actual upstream diesel supplied to cover attributable actual burn and separately documented noncombustion losses once. Keep unused stock, returned fuel, other duties and any matching supplier-covered quantities distinct, and identify other actual fuel grades separately."
           amount:
-            expression: "Attributed litres of road diesel consumed / Q"
+            expression: "Attributed upstream-only road diesel supplied in litres / Q"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -115,8 +125,11 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_exhaust
               source_ids:
                 - eu-ilcd-general-lca-2010
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
             ranges: []
         - row_id: grid_electricity
           role: "Purchased grid electricity"
@@ -135,6 +148,26 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - eu-ilcd-general-lca-2010
+            ranges: []
+        - row_id: diesel_aftertreatment_urea_solution
+          role: "Aqueous urea solution for eligible diesel vehicles"
+          name: "Aqueous urea solution of verified grade for diesel exhaust aftertreatment"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where verified vehicles actually use aftertreatment reagent for the declared collection effort. Confirm the grade and concentration and reconcile supplied, used, still held, returned and documented nonconverted portions. Distinguish actual reagent supply from raw consumed mass used to determine direct CO2. Check separately purchased vehicle-service contents before adding either supply or release."
+          amount:
+            expression: "Attributed independently supplied urea solution kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - ipcc-mobile-urea-2006
+                - uk-naei-road-emissions-2024
             ranges: []
       waste:
         - row_id: paint_picked_up
@@ -186,7 +219,7 @@ process_inventory:
           name: "Declared household hazardous solvent-containing waste paint accepted at first receiver"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Report actual physical paint transfer. Keep container mass in its ledger and record distinct material exchanges by actual identified container type and fate when applicable."
+          description: "Report the actual net paint transfer on its verified scale basis. Retain container quantity and fate in the custody ledger. Only independent recorded quantities and acceptance establish a distinct packaging exchange."
           amount:
             expression: "Accepted net paint mass / Q"
             value_mode: "calculated_value"
@@ -219,13 +252,34 @@ process_inventory:
                 - ea-duty-of-care
                 - ea-consignee-return
             ranges: []
+        - row_id: separately_managed_contaminated_metal_containers
+          role: "Separately transferred paint-contaminated metal packaging"
+          name: "Separately transferred hazardous paint-contaminated metal packaging"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an already documented distinct waste transfer of verified paint-contaminated metal packaging attributable to this service. Require existing records of actual material, condition and receiver classification, independently measured quantity and actual acceptance. Do not treat the tare of a closed paint lot as a separately documented packaging handoff. If items pass together with the closed lot, record their mass basis and combined custody in the ledger. A mixed consignment may only be totaled once. No opening, preparation or separation is required to reconstruct an inventory."
+          amount:
+            expression: "Attributed separately accepted net packaging kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_net
+              source_ids:
+                - city-london-chemical-sheet
+                - ea-packaging-waste
+                - ea-consignee-return
+            ranges: []
       elementary:
         - row_id: fossil_co2
           role: "Fossil carbon dioxide to air"
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use a constituent-specific direct measurement or an applicable vehicle and duty factor when combustion occurs."
+          description: "Use an actual source-specific road exhaust measurement or a compatible vehicle and duty factor on the matching observed activity. Fuel-based CO2 estimates require actual net burn and documented fuel carbon origin. Keep reagent contributions separate and reconcile provider coverage."
           amount:
             expression: "Attributed direct mass of fossil carbon dioxide / Q"
             value_mode: "calculated_value"
@@ -235,8 +289,11 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_exhaust
               source_ids:
                 - uk-ghg-conversion-method
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
             ranges: []
         - row_id: combustion_ch4
           role: "Combustion methane to air"
@@ -253,8 +310,11 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_exhaust
               source_ids:
                 - uk-ghg-conversion-method
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
             ranges: []
         - row_id: combustion_n2o
           role: "Nitrous oxide to air"
@@ -271,8 +331,157 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_exhaust
               source_ids:
                 - uk-ghg-conversion-method
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_biogenic_co2
+          role: "Biogenic carbon dioxide from collection vehicle exhaust"
+          name: "Biogenic carbon dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust biogenic carbon dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - epa-mobile-ghg
+                - uk-naei-road-emissions-2024
+            ranges: []
+        - row_id: road_diesel_co
+          role: "Carbon monoxide from collection vehicle exhaust"
+          name: "Carbon monoxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust carbon monoxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+            ranges: []
+        - row_id: road_diesel_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust"
+          name: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate result with documented NO2-equivalent mass, a verified compatible native flow, and known species coverage. The aggregate cannot stand in for molecular NO2 or NO. If independently supported individual species are used in the same source windows, retain one representation for each overlapping portion. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - epa-road-nox-basis
+            ranges: []
+        - row_id: road_diesel_so2
+          role: "Sulfur dioxide from collection vehicle exhaust"
+          name: "Sulfur dioxide from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust sulfur dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - epa-road-fuel-sulfur
+            ranges: []
+        - row_id: road_diesel_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only a compatible source-specific exhaust aerodynamic PM2.5 result with documented filterable or condensable coverage. Separate brake wear, tyre wear, other road dust and other size fractions when applicable. Do not add overlapping fractions or constituents. Include actual eligible road duty uncovered by a linked provider inventory."
+          amount:
+            expression: "Attributed direct exhaust PM2.5 kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+                - epa-light-road-2026
+                - defra-eft-v15
+            ranges: []
+        - row_id: road_diesel_nh3
+          role: "Ammonia from collection road vehicle exhaust"
+          name: "Ammonia from collection vehicle exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Keep any waste-custody or downstream releases separate from this exhaust exchange."
+          amount:
+            expression: "Attributed direct exhaust ammonia kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - uk-naei-road-emissions-2024
+                - epa-heavy-road-2026
+            ranges: []
+        - row_id: urea_reagent_co2_air
+          role: "Carbon dioxide from consumed exhaust urea solution"
+          name: "Carbon dioxide to air from urea-based exhaust aftertreatment"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for reagent-derived CO2 from an actual operated urea-based aftertreatment system. Record the mass of solution consumed in that system and the documented urea mass fraction, or use independently evidenced reagent-specific release. Keep fuel-carbon combustion and upstream solution manufacture disjoint. A combined measured tailpipe value cannot be added to its own estimated reagent share. Record verified reagent carbon origin for native binding and preserve an unresolved identity when it is unknown."
+          amount:
+            expression: "Attributed reagent-derived carbon dioxide kg divided by Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_exhaust
+              source_ids:
+                - ipcc-mobile-urea-2006
             ranges: []
 allocation_rules:
   - rule_id: recorded_route_share
@@ -306,12 +515,12 @@ dataset_production:
       flow_role: "Actual received mass"
       record_type: "Receiving, weighing and container ledger"
       raw_fields: "Lot, receipt, receiver, receipt date and eligibility, accepted portion, gross, tare and net, weighing unit, scale verification and resolution, tare configuration, container type and count, amendments and uncertainty"
-      collection_method: "Match receiver custody and acceptance to scale and tare records. Require separate mass evidence for the accepted part of a partial lot."
+      collection_method: "Match receiver custody and acceptance to scale and tare records. Require separate mass evidence for the accepted part of a partial lot and for any independent packaging transfer. Keep jointly received closed containers in the aggregate handoff ledger."
       unit: "kg net received paint, original weighing units and container count"
       frequency: "Each first receipt and amendment"
       temporal_coverage: "Original cohort through receipt or alternate documented outcome"
       site_scope: "First authorized receiver and its weighing records"
-      aggregation_rule: "Sum verified accepted net portions once. Reconcile excluded tare and container fate separately."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Original weight and acceptance records, matched configuration and amended receipts"
     - protocol_id: cp_activity
       process_id: "collection"
@@ -341,13 +550,13 @@ dataset_production:
       process_id: "collection"
       flow_role: "Direct vehicle emissions"
       record_type: "Constituent, factor or measurement ledger"
-      raw_fields: "Attributed fuel or duty, fleet class, operating mode, constituent, receiving compartment, direct factor or measured amount, source and year, native unit"
-      collection_method: "Match actual duty to constituent-specific measurements or applicable factor and document coverage."
+      raw_fields: "Actual grade and blend, verified fuel burned, fuel sulfur and actual grade basis, vehicle class and model year or emission standard, active controls and duty, aggregate road running and starts or idle period, actual reagent supply, consumption and concentration, substance and air compartment, method/model scope and period and supplier evidence per mode and substance"
+      collection_method: "Match deidentified actual duty and source to measured mass or compatible factor and activity. Keep road running, starts, idling, operating technology, fuel and included vendor scope by coverage. Reconcile reagent and fuel-origin releases separately and preserve method and missingness evidence."
       unit: "Recorded activity units and kg by constituent after conversion"
       frequency: "Each matched vehicle and activity interval"
       temporal_coverage: "Same cohort and attributed activity periods"
       site_scope: "Attributable vehicle duty"
-      aggregation_rule: "Sum only disjoint activities by constituent. Disclose unsupported modes and constituents."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Validated factor applicability, unit match and activity evidence"
   calculation_rules:
     - id: calc_accepted
@@ -374,7 +583,7 @@ dataset_production:
         - ea-duty-of-care
         - ea-consignee-return
     - id: calc_pool
-      applies_to: "collection_diesel, grid_electricity, fossil_co2, combustion_ch4, combustion_n2o"
+      applies_to: "matching dedicated and shared vehicle or depot supply and activity"
       rule: "Attributed amount = direct amount + sum of each shared residual pool times its eligible share. Eligible share = matching eligible driver activity divided by all activity for that driver and pool. Require a positive activity denominator and nonoverlapping pools."
       inputs:
         - "cp_activity including evidence for each residual pool"
@@ -383,15 +592,62 @@ dataset_production:
       source_ids:
         - eu-ilcd-general-lca-2010
         - uk-ghg-conversion-method
+    - id: calc_road_fuel_and_provider
+      applies_to: "Vehicle fuel supply, net burn and bought service"
+      rule: "For each compatible source and grade, reconcile opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, documented fuel actually burned and actual evidenced noncombustion losses. Assign the actual eligible duty including failed collection, authorized redirects and return to the same cohort. Upstream-only attributable supply equals actual burn plus separately evidenced attributable unburned losses, each counted once. Keep documented containment, managed waste and actual environmental fate of the unburned portion separate. Treat dispensed or issued volume as burn only when equivalent after unused returns, drainage, bypass, recirculation and other noncombustion uses are removed on the same factor basis. Distinguish metered electricity or electric duty, and keep unsupported stock balances and other activity out. Identify actual purchased service coverage by pool, mode, species and supply terms. Avoid overlapping fuel, electricity or exhaust already covered under that same scope. An all-service invoice or aggregate CO2 equivalent does not resolve individual species coverage."
+      inputs:
+        - "Recorded actual fuel grade and reconciled vehicle activity and stock by shared pool"
+        - "known loss/return amounts and their fates"
+        - "actual metering and covered carrier supply components"
+      output: "Unnormalized attributed supplier quantities, net burn or related mode activities, separate loss ledger and gaps"
+      source_ids:
+        - eu-ilcd-general-lca-2010
+        - epa-mobile-ghg
+        - uk-naei-road-emissions-2024
+    - id: calc_vehicle_reagent_co2
+      applies_to: "Diesel exhaust reagent supply and attributable carbon dioxide"
+      rule: "Reconcile actual verified supply and consumed mass for the matched diesel aftertreatment, accounting separately for unused returns, stock, leaks, waste and known unreacted contents. Use reagent-specific CO2 mass or calculate it as actual solution kg consumed in eligible aftertreatment multiplied by verified urea mass fraction and 44/60 kg CO2 per kg urea on the IPCC stoichiometric basis. If the recorded solution unit is litres, use the verified density for the actual grade. Exclude any substantiated nonconverted portions, retain uncertain conversion as a method gap, and do not infer consumption or concentration from generic diesel use. If measured tailpipe totals already include urea CO2, use a verified disjoint partition before separate reporting. Keep upstream reagent production and a compatible supplier's already included coverage separate. Verify reagent carbon origin before native elemental binding."
+      inputs:
+        - "Actual fuel and engine"
+        - "scope of provider included service"
+        - "verified grade"
+        - strength
+        - "density and source"
+        - "solution stock and supported actual consumption or direct reagent release measurement"
+      output: "Unnormalized reagent supply and raw reagent-derived CO2 kg with disjoint coverage"
+      source_ids:
+        - ipcc-mobile-urea-2006
+        - uk-naei-road-emissions-2024
+    - id: calc_documented_container_fate
+      applies_to: "Actual container custody records and net paint"
+      rule: "Preserve matching container type, condition, count or compatible mass and accepted lot ID, with documented first authorized custody and actual disposition status. Check matched tare only on the paint mass basis. Continue to use the original matched net paint quantities for Q. For closed paint lots reaching the receiver together with containers, keep the evidenced complete physical handoff in the custody ledger and do not book a nominal tare subtraction as an extra waste transfer. For an independently documented packaging waste receipt within the scope, use the separately verified net measured mass and actual class and recipient once, with any identifiable contents accounted under the appropriate measured material basis without duplication. Do not infer a disposal, recovery or return from the difference between gross and net. Track retained containers and any actual return as their recorded stock or custody status."
+      inputs:
+        - "Matched existing receipts"
+        - "scale and tare record"
+        - "packaging type and classification"
+        - "custody and independently measured packaging handoffs"
+      output: "Nonduplicated actual container fate and separately evidenced unnormalized net waste packaging mass, with Q unchanged"
+      source_ids:
+        - city-london-chemical-sheet
+        - ea-packaging-waste
+        - ea-consignee-return
     - id: calc_exhaust
-      applies_to: "fossil_co2, combustion_ch4, combustion_n2o"
-      rule: "For each constituent use a matching direct measurement or attributed activity multiplied by a compatible direct constituent factor. Convert to kg and verify geography, fleet, duty, fuel, period and units. A total CO2 equivalent cannot be used as mass of a specific constituent. Keep fuel supply and direct exhaust disjoint."
+      applies_to: "direct road exhaust species"
+      rule: "Use actual measured source mass or verified activity times a compatible factor on the same vehicle, grade, year or emission standard, controls, geography, period and actual running, starts, idle, loaded or unloaded duty. Use actual burned fuel for fuel-based factors. Convert units to kg. Match fuel sulfur and applicable gaseous conversion and particle partition to actual burn for SO2 or use gaseous source measurements. Keep exhaust and non-exhaust particle evidence separate. Use either a supported NO2-equivalent aggregate or disjoint constituent results for any overlapping source coverage, with no assumed split. Enter NH3 only with actual source controls and compatible evidence. Keep fossil and biogenic carbon on one fuel-carbon basis and reconcile any actual reagent-derived carbon separately. Document actual pollutant coverage of provider inventory and only count physically disjoint sources. Do not use fuel or aggregate CO2 equivalent to infer a solvent emission from the contents. Evaluate actual incident evidence separately and record any unresolved custody or analytical quantities. Pass raw emitted quantities to single normalization."
       inputs:
         - cp_activity
         - cp_exhaust
-      output: "kg by direct constituent"
+        - "documented provider scope"
+      output: "Unnormalized attributable kg by direct road substance and actual source scope"
       source_ids:
         - uk-ghg-conversion-method
+        - uk-naei-road-emissions-2024
+        - defra-eft-v15
+        - epa-heavy-road-2026
+        - epa-light-road-2026
+        - epa-road-fuel-sulfur
+        - epa-road-nox-basis
+        - epa-mobile-ghg
     - id: calc_normalize
       applies_to: "all inventory rows"
       rule: "Sum attributed amounts over the matched cohort and closeout, retaining effort that produced no accepted mass. Divide each total by Q once after confirming Q > 0. The reference output is 1 kg of completed service."
@@ -500,9 +756,45 @@ data_sources:
     type: "official_guidance"
     reference: "[UK DESNZ, Government conversion factors for company reporting and annual methodology](https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting)"
     used_for: "Activity and factor bases by direct GHG constituent and disjoint fuel-supply burdens"
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "uk-naei-road-emissions-2024"
+    type: "official_guidance"
+    reference: "[UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html)"
+    used_for: "Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates."
+  - id: "defra-eft-v15"
+    type: "method_factor"
+    reference: "[Defra and devolved administrations, Emission Factors Toolkit v15.0, Appendix B](https://laqm.defra.gov.uk/wp-content/uploads/2026/10/EFTv15.0-user-guide-v1.0.pdf)"
+    used_for: "Supports compatible source regime checks by actual vehicle, road and Euro class and disjoint exhaust and non-exhaust particulate evidence. Use a period-appropriate model with actual fleet inputs."
+  - id: "epa-heavy-road-2026"
+    type: "method_factor"
+    reference: "[US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf)"
+    used_for: "Describes applicable engine, control and mode distinctions for heavy-duty vehicle evidence. A US dataset or averaged factor is not assumed to transfer to an England route."
+  - id: "epa-light-road-2026"
+    type: "method_factor"
+    reference: "[US EPA, MOVES6 Light-Duty Onroad Exhaust Emission Rates, Table 1-1, §§3–5](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf)"
+    used_for: "Distinguishes light vehicle and operating mode evidence for site matching, including start and running emissions. Does not establish local legal vehicle class or suitable factor for the observed service."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf)"
+    used_for: "Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use."
+  - id: "epa-road-nox-basis"
+    type: "official_guidance"
+    reference: "[US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves)"
+    used_for: "Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model."
+  - id: "ipcc-mobile-urea-2006"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Volume 2, Chapter 3, §§3.2.1.1 and 3.3.1.1, Eqs. 3.2.2 and 3.3.4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Separates noncombustive CO2 from consumed urea additive by documented mass purity. No default additive consumption or blend is transferred."
+  - id: "ea-packaging-waste"
+    type: "official_guidance"
+    reference: "[Environment Agency and Defra, Packaging waste and recyclables: how to classify, packaging waste table](https://www.gov.uk/guidance/packaging-waste-and-recyclables-how-to-classify)"
+    used_for: "Identifies actually classified separate hazardous-substance-contaminated packaging including paint cans. Confirm actual material, applicable status and recorded transfer; a full or partly full paint container does not establish a separate packaging waste exchange."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5377f0dfb27e48c868cd91d89d8eeadf0e0234163cd79f72a9041d50f53e8602"
+  source_sha256: "sha256:feb5097206d0e193c0b86ff83167be2728dad4593917b7b2356b4eaa81594422"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6702"
@@ -513,10 +805,10 @@ normative_context:
           line: 60
           column: 1
         end:
-          offset: 9463
-          line: 79
+          offset: 10195
+          line: 80
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One previously classified household hazardous solvent-containing waste paint grade in closed containers recorded as accepted by the program |\n| starting_condition_role | Physical waste enters at documented collector custody. Attributable effort starts with the booked attempt and can occur without waste entry. Paint manufacture, household use and waste generation are upstream of this collection foreground. |\n| product_classification_scope | Commissioned household pickup and associated collector activity through first authorized and evidenced custody acceptance |\n| recursive_input_rule | Preserve original pickup and lot keys for retries, rerouting and reversals. Reconcile before counting each physical portion once. |\n| upstream_dataset_requirement | Match actual energy providers by grade or region, time and native unit. Keep purchased supply and direct emissions disjoint. Declare collection capital and other input coverage. |\n| disclosure | Report municipality or service area, cohort, fleet, resource and receiver coverage, custody and title where recorded, share driver, exceptions and omissions. Publish aggregated activity and pseudonymous or aggregate identifiers. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `collector_boundary` | Include attributable dispatch, depot activity, travel and energy before and between pickups, first delivery, collector-side handoff and attributable empty return or closeout. Include effort for failed attempts, refusals and retries. Restrict receiver activity to evidence of handoff and keep receiver preparation, consolidation, storage, treatment and onward transport outside this unit. | `unsd-cpc3-notes-2025`; `city-london-hhw`; `eu-ilcd-general-lca-2010` |\n| `first_custody_gate` | Count first dated acceptance only when the actual authorized receiver verifies custody and positive grade-specific net mass for the same lot or separately weighed accepted portion. Use legally applicable records or equivalent service and receiving records where a specific form does not apply. At a multifunctional facility isolate first acceptance from subsequent facility work. | `unsd-cpc3-notes-2025`; `ea-duty-of-care`; `ea-consignee-return` |\n| `exceptions_and_outlets` | Preserve missed pickups, site refusals, rejected or partial receipts, voids, retries, returns, carryover and losses. Track the actual source, responsibility and final outcome for each portion and include attributable effort. Keep undocumented fates open and distinguish accepted, separate terminal transfer, continued custody and documented loss. | `ea-duty-of-care`; `ea-consignee-return`; `eu-ilcd-general-lca-2010` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One previously classified household hazardous solvent-containing waste paint grade in closed containers recorded as accepted by the program |\n| starting_condition_role | Physical waste enters at documented collector custody. Attributable effort starts with the booked attempt and can occur without waste entry. Paint manufacture, household use and waste generation are upstream of this collection foreground. |\n| product_classification_scope | Commissioned household pickup and associated collector activity through first authorized and evidenced custody acceptance |\n| recursive_input_rule | Preserve original pickup and lot keys for retries, rerouting and reversals. Reconcile before counting each physical portion once. |\n| upstream_dataset_requirement | Match actual energy providers by grade or region, time and native unit. Keep purchased supply and direct emissions disjoint. Declare collection capital and other input coverage. |\n| disclosure | Report municipality or service area, cohort, fleet, resource and receiver coverage, custody and title where recorded, share driver, exceptions and omissions. Publish aggregated activity and pseudonymous or aggregate identifiers. |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `collector_boundary` | Include attributable dispatch, depot activity, travel and energy before and between pickups, first delivery, collector-side handoff and attributable empty return or closeout. Include effort for failed attempts, refusals and retries. Restrict receiver activity to evidence of handoff and keep receiver preparation, consolidation, storage, treatment and onward transport outside this unit. | `unsd-cpc3-notes-2025`; `city-london-hhw`; `eu-ilcd-general-lca-2010` |\n| `first_custody_gate` | Count first dated acceptance only when the actual authorized receiver verifies custody and positive grade-specific net mass for the same lot or separately weighed accepted portion. Use legally applicable records or equivalent service and receiving records where a specific form does not apply. At a multifunctional facility isolate first acceptance from subsequent facility work. | `unsd-cpc3-notes-2025`; `ea-duty-of-care`; `ea-consignee-return` |\n| `exceptions_and_outlets` | Preserve missed pickups, site refusals, rejected or partial receipts, voids, retries, returns, carryover and losses. Track the actual source, responsibility and final outcome for each portion and include attributable effort. Keep undocumented fates open and distinguish accepted, separate terminal transfer, continued custody and documented loss. | `ea-duty-of-care`; `ea-consignee-return`; `eu-ilcd-general-lca-2010` |\n| `vehicle_and_container_accounting` | Include only recorded vehicle duties and attributable provider resources needed for the booked collection from first attempt through the existing first acceptance and attributed closeout. Account once for actual purchased transport or matched foreground fuel, charging and direct releases. Track documented co-transferred or otherwise separately accepted packaging and preserve existing closed custody. A distinct recipient or packaging record does not bring downstream preparation, treatment or onward carriage into the collection gate. | `eu-ilcd-general-lca-2010`; `epa-mobile-ghg`; `uk-naei-road-emissions-2024`; `city-london-chemical-sheet`; `ea-packaging-waste`; `ea-consignee-return` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -553,16 +845,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16325"
+    - unit_id: "normative_27074"
       family: "allocation"
       span:
         start:
-          offset: 16325
-          line: 231
+          offset: 27074
+          line: 371
           column: 1
         end:
-          offset: 17610
-          line: 238
+          offset: 28359
+          line: 378
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `recorded_route_share` | Directly assign dedicated effort, including failed attempts. Subdivide shared resources using actual meters, shifts or service activity before allocating an inseparable pool. Use eligible measured activity divided by all measured activity for the same pool and interval. Match the recorded causal driver to the resource, such as aggregate distance for comparable motion, vehicle duty time for shared idling, or equipment time for depot electricity. Keep service for other grades in the shared activity denominator and qualify paint net weight separately. Verify shares sum to one, retain attempted-service effort, and check sensitivity when more than one driver is plausible. Treat a missing defensible driver as an inventory gap. | `eu-ilcd-general-lca-2010`; `uk-ghg-conversion-method` |\n| `single_service_output` | Assign all attributable effort to the one service. Represent paint and its containers as physical custody records and exchanges where applicable. Keep subsequent treatment, material recovery and any products outside the service, with no avoided treatment, substitution or recycling credit. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca-2010` |\n\n"
       headings:
@@ -581,12 +873,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16325
-              line: 231
+              offset: 27074
+              line: 371
               column: 1
             end:
-              offset: 16365
-              line: 231
+              offset: 27114
+              line: 371
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -601,16 +893,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26369"
+    - unit_id: "normative_42852"
       family: "validation"
       span:
         start:
-          offset: 26369
-          line: 271
+          offset: 42852
+          line: 415
           column: 1
         end:
-          offset: 27869
-          line: 280
+          offset: 44352
+          line: 424
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_scope` | Fail eligibility when evidence does not establish commissioning, household origin, prior applicable hazardous grade classification, booked physical pickup or authorized first acceptance. Reject mass inferred from a booking, drop-off, later treatment ticket or unresolved mixed load. | `unsd-cpc3-notes-2025`; `city-london-hhw`; `greenwich-hhw-contract`; `ea-duty-of-care` |\n| `validate_mass` | Require one reference output of 1 kg and positive Q from unique accepted net weights. Check tare, original units, grade-specific partial acceptance and material reconciliation. Exclude refused, duplicate, voided and unresolved masses from Q. Mark materially unresolved custody, weighing or cohort closure inconclusive. | `ea-consignee-return`; `eu-ilcd-general-lca-2010` |\n| `validate_cohort` | Match vehicle, site resources, emissions, losses and exceptional effort to the same cohort and closeout. Verify shared activity conservation and keep direct emissions disjoint from upstream supply. Disclose missing or inapplicable inputs and how gaps affect completeness. | `eu-ilcd-general-lca-2010`; `uk-ghg-conversion-method` |\n| `validate_reporting` | Report coverage, findings and material uncertainty. Verify native identities separately from numerical completeness. Comparative use requires matching grade, gate, route coverage, basis and allocation. | `eu-ilcd-general-lca-2010`; `unsd-cpc3-notes-2025` |\n\n"
       headings:
@@ -629,12 +921,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26369
-              line: 271
+              offset: 42852
+              line: 415
               column: 1
             end:
-              offset: 26391
-              line: 271
+              offset: 42874
+              line: 415
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -689,83 +981,96 @@ normative_context:
           offset: 9461
           line: 77
           column: 449
+    - pointer: "/system_boundary/rules/3"
+      rule_id: "vehicle_and_container_accounting"
+      identity_kind: "explicit"
+      unit_id: "normative_6702"
+      source_span:
+        start:
+          offset: 9462
+          line: 78
+          column: 1
+        end:
+          offset: 10193
+          line: 78
+          column: 732
     - pointer: "/allocation_rules/0"
       rule_id: "recorded_route_share"
       identity_kind: "explicit"
-      unit_id: "normative_16325"
+      unit_id: "normative_27074"
       source_span:
         start:
-          offset: 16419
-          line: 235
+          offset: 27168
+          line: 375
           column: 1
         end:
-          offset: 17235
-          line: 235
+          offset: 27984
+          line: 375
           column: 817
     - pointer: "/allocation_rules/1"
       rule_id: "single_service_output"
       identity_kind: "explicit"
-      unit_id: "normative_16325"
+      unit_id: "normative_27074"
       source_span:
         start:
-          offset: 17236
-          line: 236
+          offset: 27985
+          line: 376
           column: 1
         end:
-          offset: 17608
-          line: 236
+          offset: 28357
+          line: 376
           column: 373
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_26369"
+      unit_id: "normative_42852"
       source_span:
         start:
-          offset: 26445
-          line: 275
+          offset: 42928
+          line: 419
           column: 1
         end:
-          offset: 26839
-          line: 275
+          offset: 43322
+          line: 419
           column: 395
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass"
       identity_kind: "explicit"
-      unit_id: "normative_26369"
+      unit_id: "normative_42852"
       source_span:
         start:
-          offset: 26840
-          line: 276
+          offset: 43323
+          line: 420
           column: 1
         end:
-          offset: 27232
-          line: 276
+          offset: 43715
+          line: 420
           column: 393
     - pointer: "/validation_rules/2"
       rule_id: "validate_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_26369"
+      unit_id: "normative_42852"
       source_span:
         start:
-          offset: 27233
-          line: 277
+          offset: 43716
+          line: 421
           column: 1
         end:
-          offset: 27585
-          line: 277
+          offset: 44068
+          line: 421
           column: 353
     - pointer: "/validation_rules/3"
       rule_id: "validate_reporting"
       identity_kind: "explicit"
-      unit_id: "normative_26369"
+      unit_id: "normative_42852"
       source_span:
         start:
-          offset: 27586
-          line: 278
+          offset: 44069
+          line: 422
           column: 1
         end:
-          offset: 27867
-          line: 278
+          offset: 44350
+          line: 422
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -794,27 +1099,27 @@ normative_context:
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16325"
+      unit_id: "normative_27074"
       source_span:
         start:
-          offset: 16325
-          line: 231
+          offset: 27074
+          line: 371
           column: 1
         end:
-          offset: 16365
-          line: 231
+          offset: 27114
+          line: 371
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26369"
+      unit_id: "normative_42852"
       source_span:
         start:
-          offset: 26369
-          line: 271
+          offset: 42852
+          line: 415
           column: 1
         end:
-          offset: 26391
-          line: 271
+          offset: 42874
+          line: 415
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -823,5 +1128,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5377f0dfb27e48c868cd91d89d8eeadf0e0234163cd79f72a9041d50f53e8602"
-  generated_content_sha256: "sha256:265444f6e2b120ab10783e883bb17c940a287e8aa6de105e45eb7223c058f649"
+    sha256: "sha256:feb5097206d0e193c0b86ff83167be2728dad4593917b7b2356b4eaa81594422"
+  generated_content_sha256: "sha256:65a86fc7f4368d982cb7b6ad7c84453b972db4b534ef24ae90bcbac2d316c85f"

@@ -366,7 +366,7 @@ process_inventory:
           name: "Captured uncoated plywood dust waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Use a tared segregated collection record. If dust is combined with another material in actual collection, handle the measured mixture as its own waste and disclose unmeasured fractions."
+          description: "Use a tared segregated transfer record for dust leaving as captured waste. If dust is combined with another material in actual collection, handle the measured mixture as its own waste and disclose unmeasured fractions. Keep any separately measured outdoor discharge and site stock distinct."
           amount:
             expression: "Attributable quantity A_i / Q for the matched accepted service cohort"
             value_mode: "calculated_value"
@@ -417,12 +417,75 @@ process_inventory:
                 - chase-jewell-kit
                 - us-epa-sector-r
             ranges: []
+        - row_id: uncured_epoxy_resin_waste
+          role: "Separately transferred uncured unmixed epoxy resin waste"
+          name: "Discarded uncured unmixed epoxy resin"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to actual uncured resin independently identified and weighed as a separate waste transferred to a recorded receiver. Verify formulation against the issued component. Stock retained or returned for use remains custody. A mixed batch, spent cleaning liquid and cured residue have distinct fates."
+          amount:
+            expression: "Attributable net mass of the separately measured waste transfer divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish_dust_and_waste
+              source_ids:
+                - west-system-epoxy-states
+                - system-three-epoxy-disposition
+                - us-epa-sector-r
+            ranges: []
+        - row_id: uncured_epoxy_hardener_waste
+          role: "Separately transferred unused unmixed amine hardener waste"
+          name: "Discarded unmixed amine epoxy hardener"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to actual discarded unmixed amine epoxy hardener identified against the issued material and verified separate handoff. Measure the net transfer. Keep usable material, mixed batches and cleanup residues on their actual distinct pathways."
+          amount:
+            expression: "Attributable net mass of the separately measured waste transfer divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish_dust_and_waste
+              source_ids:
+                - west-system-epoxy-states
+                - system-three-epoxy-disposition
+                - us-epa-sector-r
+            ranges: []
+        - row_id: epoxy_cleanup_liquid_waste
+          role: "Separately managed spent cleaning liquid from epoxy work"
+          name: "Spent cleaning liquid from epoxy work"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only to an independently weighed cleanup liquid actually transferred to a documented treatment recipient. Verify the actual cleaning medium and the constituents or observed mixture at handoff. Keep acrylic cleanup and retained stock separate. If a mixed stream is transferred once, use that verified identity and net mass without also adding the same component masses. Do not infer a generic solvent or a discharge from liquid handling."
+          amount:
+            expression: "Attributable net measured separate managed transfer divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish_dust_and_waste
+              source_ids:
+                - west-system-epoxy-states
+                - system-three-epoxy-disposition
+                - us-epa-sector-r
+            ranges: []
         - row_id: glass_epoxy_dust
           role: "Captured glass-fibre epoxy composite sanding dust waste"
           name: "Captured glass-fibre epoxy composite sanding dust waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Use only for identified glass-fibre epoxy composite dust separately captured from finishing or rework. Retain the intake-to-waste material link and first waste receiver."
+          description: "Use only for identified glass-fibre epoxy composite dust separately captured from finishing or rework and weighed at the actual waste handoff. Retain the intake-to-waste material link and first waste receiver. Keep retained collector stock and independently measured outdoor release distinct."
           amount:
             expression: "Attributable quantity A_i / Q for the matched accepted service cohort"
             value_mode: "calculated_value"
@@ -472,7 +535,46 @@ process_inventory:
                 - us-epa-sector-r
             ranges: []
       elementary:
-        []
+        - row_id: uncoated_wood_pm10_air
+          role: "Filterable PM10 from verified uncoated wood machining released to outdoor air"
+          name: "Filterable PM10 from uncoated wood machining to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use where direct outlet monitoring attributes a filterable PM10 fraction to actual cutting, shaping or sanding of the identified uncoated plywood or solid spruce. Retain the exact substrate and operation in the source record. Keep measured capture and worker exposure separate. Leave shared outlet composition unresolved when the wood fraction cannot be independently attributed."
+          amount:
+            expression: "Measured actual outdoor filterable PM10 mass attributable to covered uncoated wood activities divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish_dust_and_waste
+              source_ids:
+                - osha-wood-dust
+                - epa-method-201a
+            ranges: []
+        - row_id: glass_epoxy_sanding_pm10_air
+          role: "Filterable PM10 from verified glass-fibre epoxy sanding released to outdoor air"
+          name: "Filterable PM10 from cured glass-fibre epoxy sanding to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use where direct outlet monitoring attributes filterable PM10 to actual sanding of a cured glass-fibre epoxy surface in the covered work. Confirm the observed substrate and operating interval. When sanding also abrades wood, paint or another layer, assign only independently measured contributions. Particle counts and aggregate composite properties cannot establish PM10 mass or separate glass-fibre mass. Record any independently observed mixed uncured epoxy or another cleanup residue by its verified formulation and actual transfer or release state. Keep named coating or cleaning releases conditional on evidence of both the substance and its measured environmental outlet."
+          amount:
+            expression: "Measured actual outdoor filterable PM10 mass attributable to the verified composite sanding divided by Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_finish_dust_and_waste
+              source_ids:
+                - jensen-epoxy-sanding-2015
+                - epa-method-201a
+            ranges: []
 allocation_rules:
   - rule_id: a_direct_attribution
     applies_to: "sailboat_workshop"
@@ -552,6 +654,18 @@ dataset_production:
       site_scope: "Declared workshop and documented first receiving party or receiving compartment"
       aggregation_rule: "Assign by job or justified closed pool; segregate capture, actual discharge, retention and unresolved fate"
       quality_evidence: "Waste tags and signed receipts, measurement basis and absence evidence or declared gap"
+    - protocol_id: cp_finish_dust_and_waste
+      process_id: "sailboat_workshop"
+      flow_role: "Captured wood or glass-epoxy particulate, actual outdoor PM10 and uncured component or cleanup waste"
+      record_type: "Job, finish, collector, monitoring and waste ledger"
+      raw_fields: "Boat/job, operation, actual material lot and layer, formulation, capture/bypass/recirculation state, outlet and receiving medium, sampling method and size fraction, concentration basis, flow or discharge volume, timestamps, detection limits and background or other sources, residue state and composition, scale and tare, actual receiving facility"
+      collection_method: "Link covered work to separate collection, stock balance, verified waste handoff and final measured environmental outlet. Distinguish disjoint material activities or independently verified shares at a shared outlet. Track composition, missing observations and independent waste mass."
+      unit: "kg, mg/m3 and compatible m3"
+      frequency: "Each separate transfer and source monitoring interval"
+      temporal_coverage: "Matched service cohort, source operating periods and observed coverage"
+      site_scope: "Declared workshop, first waste receiver and documented outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Matched work and supply records, sample and outlet basis, attributable source evidence, transfer and scale records"
   calculation_rules:
     - id: count_releases
       applies_to: "plywood_sailboat_build_service"
@@ -593,6 +707,20 @@ dataset_production:
       source_ids:
         - us-epa-sector-r
         - ghg-protocol-product-2011
+    - id: calculate_finish_outlets
+      applies_to: "Eligible captured and uncured wastes plus uncoated_wood_pm10_air and glass_epoxy_sanding_pm10_air"
+      rule: "Determine each separate transfer as actual gross mass less matched tare. For each identified outlet contribution use measured discharged filterable PM10 mass or multiply compatible concentration by discharged air volume for the represented interval and convert mg to kg. Verify net source attribution and background, bypass and control coverage without subtracting measured capture again from a post-control measurement. Keep wood and composite contributions disjoint. An unresolved mixed measurement may be retained once as the evidenced aggregate where its identity and attribution are supported. Report an original and a derived total only as the same inventory quantity. Do not derive a mass from indoor dust, an assumed formulation, fiber counts or missing balances."
+      inputs:
+        - cp_finish_dust_and_waste
+        - cp_finish_rework
+        - cp_residual_fate
+      output: "Attributable kg of disjoint transfers and outdoor quantities before normalization, plus coverage gaps"
+      source_ids:
+        - us-epa-sector-r
+        - osha-wood-dust
+        - jensen-epoxy-sanding-2015
+        - epa-method-201a
+        - west-system-epoxy-states
     - id: normalize_service_exchanges
       applies_to: "All non-reference inventory rows"
       rule: "For each atomic exchange sum the reconciled attributable quantity A_i for the selected site, route and matched acceptance cohort and divide by Q once. Include attributable pre-release rework and documented pooled losses once. Carry unfinished jobs and their amounts to the eventual matched cohort. Keep the actual numerator unit and physical custody quantities separate from the service count."
@@ -601,6 +729,7 @@ dataset_production:
         - reconcile_materials
         - allocate_electricity
         - close_residual_accounts
+        - calculate_finish_outlets
         - cp_finish_rework
       output: "A_i / Q per reference flow in each declared row unit"
       source_ids:
@@ -697,13 +826,33 @@ data_sources:
     type: "official_guidance"
     reference: "[U.S. EPA, industrial stormwater fact sheet for ship and boat building or repair yards, Tables 1–2](https://www.epa.gov/sites/default/files/2015-10/documents/sector_r_shipbuilding.pdf)"
     used_for: "Occurrence and separation of dust, coating, solids and liquid waste in site accounting. No permit thresholds, operating measures or quantities carried over."
+  - id: "osha-wood-dust"
+    type: "official_guidance"
+    reference: "[OSHA Woodworking eTool, Wood Dust](https://www.osha.gov/etools/woodworking/production/wood-dust)"
+    used_for: "Wood machining, sanding and local exhaust illustrate generation versus capture. No site outdoor mass."
+  - id: "jensen-epoxy-sanding-2015"
+    type: "literature"
+    reference: "[Jensen et al., Abrasive Treatment of Carbon and Glass Fibre-Reinforced Epoxy-Composites, 2015](https://orbit.dtu.dk/en/publications/exposure-assessment-of-particulate-matter-from-abrasive-treatment/)"
+    used_for: "Field study of glass-epoxy abrasion, particle sizing and local capture. Workplace observations supply no outdoor PM10 mass for the studied workshop route."
+  - id: "epa-method-201a"
+    type: "official_guidance"
+    reference: "[US EPA Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "§§1–3 give an example of aerodynamic sizing and filterable PM10 mass measurement at a stationary outlet."
+  - id: "west-system-epoxy-states"
+    type: "handbook"
+    reference: "[WEST SYSTEM User Manual, §§2.2–2.3](https://www.westsystem.com/app/uploads/2025/06/English-WEST-SYSTEM-User-Manual-March-2025-Low-res.pdf#page=4)"
+    used_for: "Distinguishes separately issued components, uncured mixed epoxy, cleanup and cured waste states."
+  - id: "system-three-epoxy-disposition"
+    type: "handbook"
+    reference: "[System Three, Unmixed Epoxy Resin and Hardener Waste](https://support.systemthree.com/hc/en-us/articles/360047571094-How-do-I-properly-dispose-of-unmixed-Resin-Part-A-or-Hardener-Part-B)"
+    used_for: "Documents managed chemical-waste disposition of individual discarded component liquids; local treatment must be verified."
   - id: "ghg-protocol-product-2011"
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Boundary definition, primary record quality, subdivision and physical allocation principles adapted to the fee-based workshop service."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f8ec75314e7334584da2316fd80056c1024220e6d557650654d6063a92915fbf"
+  source_sha256: "sha256:4d03006c85a855c00e61916c87c06a221f6ca7b913844b24e527539d4b8ec852"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8338"
@@ -754,16 +903,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27125"
+    - unit_id: "normative_32909"
       family: "allocation"
       span:
         start:
-          offset: 27125
-          line: 371
+          offset: 32909
+          line: 450
           column: 1
         end:
-          offset: 29064
-          line: 379
+          offset: 34848
+          line: 458
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_attribution | sailboat_workshop | Subdivide metered circuits and physical stock or job records first. For irreducible shared extraction, electric conditioning or lighting, reconcile each meter interval and use measured load-state demand and observed elapsed duty per active job for demand-driven loads, or logged occupied bay-area time for demonstrably area-driven loads in a comparable zone. Record coincident work, standby and the unrelated share. Report unresolved amounts and sensitivity if a defensible physical driver is unavailable. Count central utility supply and submetered use once. Do not allocate by fee, nominal boat mass, or labor hours alone. | ghg-protocol-product-2011 |\n| a_rework | sailboat_workshop | Keep repeat work and checks before acceptance with the originating job. Trace any reused part or job transfer and move the associated material burden once. Keep pending or failed work out of the accepted count. If demonstrated causal losses belong to the represented production route, attribute them to the resulting accepted job or in a closed homogeneous cohort loss pool with its own documented attribution and sensitivity. Disclose abandoned jobs and unallocated losses with their burdens separately. | ghg-protocol-product-2011 |\n| a_custody | sailboat_workshop | The fee service is the sole quantitative reference. Completed boat, unused customer stock and retained customer offcuts are custody transfers, never co-products sold by the workshop. Record any genuinely recovered material quantity and destination, and disclose its accounting model separately. A scrap price, waste ownership transfer or presumed recyclability cannot justify a credit. Prevent duplicate treatment when responsibility for customer residuals moves to the owner. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
       headings:
@@ -782,12 +931,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27125
-              line: 371
+              offset: 32909
+              line: 450
               column: 1
             end:
-              offset: 27165
-              line: 371
+              offset: 32949
+              line: 450
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -802,16 +951,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39185"
+    - unit_id: "normative_47378"
       family: "validation"
       span:
         start:
-          offset: 39185
-          line: 411
+          offset: 47378
+          line: 492
           column: 1
         end:
-          offset: 40949
-          line: 420
+          offset: 49142
+          line: 501
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | plywood_sailboat_build_service | Confirm the job links prior customer-owned plywood input, paid conversion and continuous client title with the unique new boat's first accepted complete workshop handback. Reject evidence consisting only of a kit invoice, a fee quotation, workshop-completion claim, launch event or owner-supplied design. | unsd-cpc3-2025, maineboats-leilu, woodenboat-leilu, scruffie-kit-prices-2016 |\n| v_custody | accepted_sailboat_transfer | Confirm separate physical mass and identity, give the boat's accepted configuration, test intake and disposition reconciliation, and verify that owner goods and assigned waste treatment are linked only once. Assess any material imbalance against the recorded state and measurement uncertainty. | unsd-cpc3-sailboat-goods, us-epa-sector-r, ghg-protocol-product-2011 |\n| v_matched_inventory | Normalized inventory | Recompute Q, sample exchange amounts and shared meter shares from retained records. Test time, job and site coverage, conversions, work-in-progress and retry accounting. Report material missing data, unknown flow identities and unknown waste destinations as incomplete. A zero requires evidenced absence. | ghg-protocol-product-2011, us-epa-sector-r |\n| v_claim | Dataset applicability | Require the intake route and first-release state to match before applying results. Exclude sales of boats, repair, standalone kit supply, self-build, unrelated equipment work and post-gate services from the claim. A workshop inventory establishes no design approval, operational performance or complete product life-cycle result. | unsd-cpc3-2025, unsd-isic4-3012, ghg-protocol-product-2011 |\n\n"
       headings:
@@ -830,12 +979,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39185
-              line: 411
+              offset: 47378
+              line: 492
               column: 1
             end:
-              offset: 39207
-              line: 411
+              offset: 47400
+              line: 492
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -906,93 +1055,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_27125"
+      unit_id: "normative_32909"
       source_span:
         start:
-          offset: 27238
-          line: 375
+          offset: 33022
+          line: 454
           column: 1
         end:
-          offset: 27937
-          line: 375
+          offset: 33721
+          line: 454
           column: 700
     - pointer: "/allocation_rules/1"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_27125"
+      unit_id: "normative_32909"
       source_span:
         start:
-          offset: 27938
-          line: 376
+          offset: 33722
+          line: 455
           column: 1
         end:
-          offset: 28505
-          line: 376
+          offset: 34289
+          line: 455
           column: 568
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_27125"
+      unit_id: "normative_32909"
       source_span:
         start:
-          offset: 28506
-          line: 377
+          offset: 34290
+          line: 456
           column: 1
         end:
-          offset: 29062
-          line: 377
+          offset: 34846
+          line: 456
           column: 557
     - pointer: "/validation_rules/0"
       rule_id: "v_gate"
       identity_kind: "explicit"
-      unit_id: "normative_39185"
+      unit_id: "normative_47378"
       source_span:
         start:
-          offset: 39280
-          line: 415
+          offset: 47473
+          line: 496
           column: 1
         end:
-          offset: 39709
-          line: 415
+          offset: 47902
+          line: 496
           column: 430
     - pointer: "/validation_rules/1"
       rule_id: "v_custody"
       identity_kind: "explicit"
-      unit_id: "normative_39185"
+      unit_id: "normative_47378"
       source_span:
         start:
-          offset: 39710
-          line: 416
+          offset: 47903
+          line: 497
           column: 1
         end:
-          offset: 40119
-          line: 416
+          offset: 48312
+          line: 497
           column: 410
     - pointer: "/validation_rules/2"
       rule_id: "v_matched_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_39185"
+      unit_id: "normative_47378"
       source_span:
         start:
-          offset: 40120
-          line: 417
+          offset: 48313
+          line: 498
           column: 1
         end:
-          offset: 40518
-          line: 417
+          offset: 48711
+          line: 498
           column: 399
     - pointer: "/validation_rules/3"
       rule_id: "v_claim"
       identity_kind: "explicit"
-      unit_id: "normative_39185"
+      unit_id: "normative_47378"
       source_span:
         start:
-          offset: 40519
-          line: 418
+          offset: 48712
+          line: 499
           column: 1
         end:
-          offset: 40947
-          line: 418
+          offset: 49140
+          line: 499
           column: 429
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1021,27 +1170,27 @@ normative_context:
           column: 193
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27125"
+      unit_id: "normative_32909"
       source_span:
         start:
-          offset: 27125
-          line: 371
+          offset: 32909
+          line: 450
           column: 1
         end:
-          offset: 27165
-          line: 371
+          offset: 32949
+          line: 450
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39185"
+      unit_id: "normative_47378"
       source_span:
         start:
-          offset: 39185
-          line: 411
+          offset: 47378
+          line: 492
           column: 1
         end:
-          offset: 39207
-          line: 411
+          offset: 47400
+          line: 492
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1050,5 +1199,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f8ec75314e7334584da2316fd80056c1024220e6d557650654d6063a92915fbf"
-  generated_content_sha256: "sha256:1dd2f496748003265da3436f49b4f11404219412465c9890dced7473a5db4ced"
+    sha256: "sha256:4d03006c85a855c00e61916c87c06a221f6ca7b913844b24e527539d4b8ec852"
+  generated_content_sha256: "sha256:f394e41b51738af426512477f679718d6fa0f0f098403b9996ca0abb6f9e95f4"

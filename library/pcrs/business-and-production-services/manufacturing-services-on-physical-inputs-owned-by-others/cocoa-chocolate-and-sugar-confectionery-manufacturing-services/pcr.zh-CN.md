@@ -123,17 +123,18 @@ sync_with: pcr.en-US.md
 
 ###### 供应至场址的天然气（`roaster_natural_gas`）
 
-如有现场燃气设备，记录实际燃烧的天然气，使用该燃料的实际换算证据，并另行记录该设备的直接排放。
+如场址燃气通过烘焙机、锅炉或热氧化装置服务于批次群，上游供应量以实际燃烧的天然气加上有证据的可归属非燃烧损失计算。另行记录损失及去向。未用库存、退回燃气及其他客户使用的燃气不计入该数量。仅关联一次燃气供应，另计场址直接燃烧排放。外购蒸汽通过供应方数据集承载场外产汽负荷，场址自产蒸汽属于内部转移。
 
 - 选定流：供应至场址的天然气
 - 流属性/单位：能量 / MJ
-- 数量规则：实测或有记录的批次群数量
-- 数值来源模式：前景记录（`foreground_record`）
+- 数量规则：将有记录的批次群燃气供应量（MJ）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`jrc-fdm-bref-2019`
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas_combustion`
+- 来源：`jrc-fdm-bref-2019`, `ipcc-2006-stationary-combustion`
 
 ###### 外购工艺蒸汽（`supplied_steam`）
 
@@ -271,31 +272,138 @@ sync_with: pcr.en-US.md
 
 ###### 排入空气的化石二氧化碳（`onsite_fossil_co2`）
 
-仅纳入已安装设备可归属的化石燃料直接燃烧排放，使用实际燃料活动和有依据的量化方法。
+量化服务于本批次群的场址固定燃烧设备烧用燃气中化石碳部分的二氧化碳。烘焙机或热氧化装置的混合烟道也可能含有来自可可的二氧化碳。将混合排口结果归入此化石流之前，须有碳来源拆分的证据。
 
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 / kg
-- 数量规则：实测或有记录的批次群数量
-- 数值来源模式：前景记录（`foreground_record`）
+- 数量规则：将已排放二氧化碳中的化石部分（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`jrc-fdm-bref-2019`
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas_combustion`
+- 来源：`ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### 排入空气的生物源二氧化碳（`onsite_biogenic_co2`）
+
+仅在实际交付燃料的生物源碳比例有实物证据时，记录该部分燃烧产生的二氧化碳，并与化石二氧化碳分列。若混合排口中有证据支持的可可来源二氧化碳，先单独识别其工艺贡献，再按相匹配的基本流合并互不重叠的质量。
+
+- 选定流：排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：将独立证据支持的已排放二氧化碳生物源部分（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`ipcc-2006-stationary-combustion`, `pa-dep-blommer-cocoa-roast-ract`
+
+###### 排入空气的甲烷（`onsite_combustion_methane`）
+
+量化场址燃气设备实际排气中的甲烷，适用时计入可归属的开停机。若有记录证明场址泄漏或未燃吹扫气排入空气，依据实测损失和燃气组成另行核算其中的甲烷。以每个排口和时段核对有无重叠，再按相符的原生甲烷流汇报两类贡献。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：将按适用来源实测或计算并归属的甲烷质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas_combustion`
+- 来源：`ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### 排入空气的一氧化二氮（`onsite_combustion_nitrous_oxide`）
+
+量化实际固定燃气燃烧的一氧化二氮。所用因子须匹配场址设备及控制条件，包括燃烧器设计与相关负荷。以 kg 记录该物质质量。
+
+- 选定流：排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：将可归属的一氧化二氮质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas_combustion`
+- 来源：`ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`
+
+###### 排入空气的一氧化碳（`onsite_carbon_monoxide`）
+
+一氧化碳具有实质性时，以代表性的排口监测或与燃烧设备、控制配置及实际负荷相符的因子量化。仅在既定质量依据未覆盖时，才加入另有证据的烘焙贡献。
+
+- 选定流：排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：将可归属的一氧化碳质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 排入空气的一氧化氮（`onsite_nitric_oxide`）
+
+一氧化氮具有实质性且有实际排口物种分辨数据或适用于该设备的物种专属因子时记录。以二氧化氮当量表示的氮氧化物总量本身无法给出一氧化氮质量。
+
+- 选定流：排入空气的一氧化氮
+- 流属性/单位：质量 / kg
+- 数量规则：将可归属的一氧化氮质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 排入空气的二氧化氮（`onsite_nitrogen_dioxide`）
+
+二氧化氮具有实质性且有实际排口物种分辨数据或适用于该设备的物种专属因子时记录。单独取得的氮氧化物总量保留为支撑证据，不换算为本物质质量。
+
+- 选定流：排入空气的二氧化氮
+- 流属性/单位：质量 / kg
+- 数量规则：将可归属的二氧化氮质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 排入空气的乙酸（`roast_acetic_acid`）
+
+可可受热可释放乙酸。采用实际控制后排口的代表性乙酸结果，另行纳入有记录的旁路排放，或使用经证实与该烘焙配置及排口相符的乙酸专属因子。豆中酸含量、控制前观测及挥发性有机物（VOC）总量均无法给出乙酸排放质量。
+
+- 选定流：排入空气的乙酸
+- 流属性/单位：质量 / kg
+- 数量规则：将可归属的乙酸排放质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`pa-dep-blommer-cocoa-roast-ract`
 
 ###### 排入空气的空气动力学直径不超过 10 µm 的颗粒物（`process_pm10`）
 
-仅在源监测或有依据的计算支持实际排放点的该粒径级分时记录。收集的粉尘仍按实物残余物记录。
+根据代表性监测或与实际排口匹配的计算记录该粒径级分。燃烧颗粒物贡献具有实质性时，须采用相同粒径及可过滤或可冷凝基准。合并排口实测 PM₁₀ 时，仅计一次实测质量，或仅汇总有证据表明互不重叠的贡献。收集的粉尘仍按实物残余物记录。
 
 - 选定流：排入空气的空气动力学直径不超过 10 µm 的颗粒物
 - 流属性/单位：质量 / kg
-- 数量规则：实测或有记录的批次群数量
-- 数值来源模式：前景记录（`foreground_record`）
+- 数量规则：将有证据支持且互不重叠的 PM₁₀ 质量（kg）除以匹配的正值验收可可浆净质量（kg）。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`jrc-fdm-bref-2019`
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_release`
+- 来源：`jrc-fdm-bref-2019`, `epa-ap42-natural-gas-combustion`
 
 ### 过程：生产线清洁与废水处理（`line_support`）
 
@@ -370,7 +478,8 @@ sync_with: pcr.en-US.md
 | cp_utilities | cocoa_conversion | 分载体能源用量 | 表计、运行日志、燃料或热量账单 | 表计标识、载体、区间、起止读数、单位、作业及批次标识、状态调节和空转时段、热值或蒸汽焓、共享用户及其驱动量 | 将专用表计与场址供应量核对，并按载体和阶段分开计量或分摊共享负荷 | kWh、MJ 及账单单位 | 每次作业及公用工程计量区间 | 同一批次群及其可归属的开停机与暂存时段，包括先前结转作业 | 生产设备及该线实际使用的共享服务 | 按实际载体求和，按记录的因果驱动量分配共享负荷。 | 表计校准、供应方账单、热量换算证据及份额核对台账 |
 | cp_support | line_support | 清洁投入与废水 | 清洁日志、公用工程与废水移交或排放记录 | 清洁循环、关联批次、表计与读数、水源、用电负荷、具体清洁剂和数量、废水体积或质量、去向与后续处理交接，适用时记录确认的排放物质及环境介质 | 将每次干式或湿式清洁与受益批次关联，并核对计量及处理记录 | kWh、m3、kg | 每次清洁和废水移交事件或计量区间 | 同一批次群可归属的开机准备、换批、停机和处理 | 生产线及已识别的处理边界 | 按清洁循环、实际物质和去向汇总。仅分配可归属的配套负荷。 | 卫生清洁记录、读数以及实际联单或排放监测 |
 | cp_residuals | cocoa_conversion | 分离豆壳、细屑和不合格物料 | 称重凭据、去向台账及废物或产品接收单 | 来源批次、分别记录物料身份、干湿基准、水分、质量、所有者、首次移交、承运人、接收方、最终去向及其类别依据 | 称量分流物料，用签署的处置凭据匹配留存库存、内部返工或场外流向 | kg 及质量百分比 | 每次分离或移交 | 同一批次群，含两个截止时点的留存残余库存 | 场址分离点与已核实的下游接收方 | 按物料、批次和去向分组。区分留存库存与转移，终端转移只计一次。 | 已校准称量、合同、移交凭据及下游处置证据 |
-| cp_direct_release | cocoa_conversion | 烘焙、除尘及已安装燃烧设备的直接排放 | 烟道记录、监测报告或场址特定排放计算 | 声明污染物、环境介质、源及控制、取样方法及区间、排气流量或投入活动数据，若使用因子则记因子及来源、数量和不确定性 | 用有代表性的源实测或有文件支持的活动数据与因子计算关联实际安装设备的作业 | 按物质及环境介质计 kg | 每个计量区间，活动与批次群匹配 | 与被归属排放活动的运行时段一致 | 为该生产线服务的受监控排气口和安装的燃烧设备 | 分污染物和介质求和，相关作业份额只计一次。 | 监测报告或经确认的计算依据及活动对应表 |
+| cp_gas_combustion | cocoa_conversion | 实际固定燃气供应、燃烧与损失 | 燃烧器表计和运行日志、燃气规格、账单、损失和排口记录 | 燃烧器及排口标识、直接或间接加热、锅炉或热氧化用途、含旁路的控制条件、燃气等级和组成、碳来源、表计标识及位置和时段、有证据的实际燃烧时段或状态、下游未燃吹扫、燃气旁路及未用退回的数量和去向、气体体积对应的温度和压力或能量基准、高位或低位热值、适用时的库存和转移、实燃量、有证据的损失量及去向、批次及作业标识、共享服务驱动量 | 核对匹配批次群的供应量、有证据的实际燃烧与实际损失。将表计时段与燃烧器运行记录匹配，并核实下游燃气路径。按机组、燃料、技术、负荷及控制比对场址监测与适用的固定源因子。记录受益方之间的服务分摊，将燃气设备匹配至实际排口。 | MJ、标准 m3、各物质 kg | 每个计量区间及相关运行状态 | 同一加工批次群，含可归属的开机、空转、停机及先前结转作业 | 服务于生产线的已安装燃气烘焙机、锅炉或热氧化装置 | 每 1 kg 参考流 | 校准读数、燃气化验或供应方规格、损失凭证、作业对应记录、相匹配的因子和监测证据 |
+| cp_direct_release | cocoa_conversion | 可可加工与场址燃烧的实际空气排放 | 排口监测、控制与活动日志、场址特定排放估算 | 物质、介质、源及排口标识、烘焙或燃烧阶段、烘焙进料及负荷、控制或旁路状态、干湿基准及流量参比条件、物质质量或浓度与流量、代表性、时段、因子基准与不确定度 | 将各排口和运行时段与所服务的工序和批次群匹配。识别合并、独立、经过控制及旁路的排口。保留取样方法及覆盖范围重合或独立的依据，确保各项已排放质量仅计一次。 | 各物质及介质 kg、相匹配的质量浓度及排气流量 | 每个监测或建模运行区间 | 同一批次群的全部可归属状态及持续时间 | 服务于该线的实际最终排口和有记录的旁路 | 每 1 kg 参考流 | 排口图、具有代表性的物种监测或适用因子、校准、控制数据及批次对应记录 |
 
 ### 计算规则
 
@@ -379,7 +488,10 @@ sync_with: pcr.en-US.md
 | calc_accepted_mass | 服务分母 | 毛重读数按相同单位减去实测皮重。对唯一验收事件的正值放行净质量求和，若验收条目被撤销或替换，使用更正后的记录。 | cp_release | 大于零的验收可可浆净质量总和，单位 kg | pronatec-cocoa-mass |
 | calc_cohort_stock | 物料及可归属负荷 | 将期初库存加准予入厂的可可豆，与同一质量基准下的期末库存、验收实物放行、服务以外的流出及有证据的质量损失之和核对。将加工水分损失与可可干物质及清洁用水分别记录。有换算依据时将湿质量乘以一减湿基水分分数，以可比干物质核对。按有文件支持的不确定度限值比较差值，并调查原因不明的差值。将往期及本期可归属负荷对账至放行、已关闭失败批次及结转库存。 | cp_custody; cp_stock; cp_release; cp_residuals; cp_utilities; cp_support; cp_direct_release | 配对的库存与物料转移核对，含负荷结转及差额核查 | jrc-fdm-bref-2019 |
 | calc_shared_load | 共享公用工程或清洁 | 将实测共享总量乘以目标批次群驱动量占同一时段全部受益作业驱动量的比值。保留分子和分母，并确认分配份额之和与实测总量一致。 | cp_utilities; cp_support; cp_stock | 按载体、物质或配套作业流归属的数量 | jrc-fdm-bref-2019 |
-| calc_normalize | 参考流清单 | 将每项已核实的批次群交换总量除以相匹配且大于零的验收可可浆净质量，以 kg 计。先前库存放行时计入其负荷，与未来放行相关的数量和负荷留待后期。若确有联产品且分配具备证据，采用一致的核算方式。 | cp_release; cp_stock; cp_utilities; cp_support; cp_residuals; cp_direct_release; cp_custody | 每 1 kg 参考流的清单 | |
+| calc_gas_supply | 可归属燃气能量和实燃量 | 仅对有实际燃烧证据的时段，在核对下游未燃路径后，才使用燃烧器表计量核算实燃量。表计量中扣除未燃吹扫、经燃气旁路分流、未用退回或其他未燃的燃气。若直接计量无法单独核算燃烧量，使用有记录且计量基准一致的燃气收支核算。将入库量加上相关期初库存，再扣除期末库存、未用退回量、无关用途及其他另有证据的未燃分流和损失，得到实燃量。上游供应量等于实燃量加上有记录的可归属非燃烧损失，分别确认各项损失去向。燃气质量或标准体积按实际相符的热值和参比条件换算。调查原因不明的表计差异。 | cp_gas_combustion; cp_utilities; cp_stock | 分开记录供应量和实燃量的燃气能量，并记录损失及去向 | ipcc-2006-stationary-combustion; jrc-fdm-bref-2019 |
+| calc_stationary_release | 场址固定燃气燃烧及独立的燃气损失 | 使用代表性的分物质排放质量，或以实际燃烧的燃料乘以与燃气等级、燃烧设备、运行负荷及控制相符的固定源因子。匹配质量、标准体积或能量单位以及高位或低位热值基准。例如，实燃量 MJ 乘以单位 MJ 的物质排放系数（kg），得物质质量 kg。二氧化碳按有证据的碳来源拆分。已证实的未燃燃气排入空气时，以损失燃气质量乘以实测或有记录的燃气组分质量分数。归一化之前按各区间实际服务份额分摊。 | cp_gas_combustion; cp_direct_release; cp_release | 各物质及来源的可归属质量 kg，并区分未燃损失 | ipcc-2006-stationary-combustion; epa-ap42-natural-gas-combustion |
+| calc_outlet_release | 烘焙与燃烧排口的排放核对 | 按各物质、排口和运行时段使用实测排放质量，或将代表性浓度乘以对应排气流量并按实际持续时间积分，统一干湿基准及温压条件后换算为 kg。也可用实际相关活动量乘以匹配最终排口及控制状态的物种专属因子。对共用排口，在测量覆盖的级分及时段内仅采用一次代表性实测物质总量，或汇总各项独立证据支持且互不重叠的贡献。有证据的旁路或未覆盖时段仅计一次。燃烧或可可加工贡献已计入总量时，不再叠加模型计算量。按 calc_shared_load 分摊可归属共享时段，原生流身份或碳来源不同时保留拆分。物质、来源或数量尚未确认时保留为证据缺口。 | cp_direct_release; cp_gas_combustion; cp_utilities; cp_release | 跨来源去重后归属至验收批次群的各物质质量 kg | pa-dep-blommer-cocoa-roast-ract; epa-ap42-natural-gas-combustion |
+| calc_normalize | 参考流清单 | 将每项已核实的批次群交换总量除以相匹配且大于零的验收可可浆净质量，以 kg 计。先前库存放行时计入其负荷，与未来放行相关的数量和负荷留待后期。若确有联产品且分配具备证据，采用一致的核算方式。 | cp_release; cp_stock; cp_utilities; cp_support; cp_residuals; cp_direct_release; cp_gas_combustion; cp_custody | 每 1 kg 参考流的清单 | |
 
 ### 数据质量要求
 
@@ -398,6 +510,7 @@ sync_with: pcr.en-US.md
 | `validate_reference` | 分母和限定信息 | 参考为 1 kg 验收净可可浆所对应的单一服务，且批次群至少有一条有证据且大于零的放行净质量。用唯一的验收及检测、组成、水分、细度、物态记录核对净重。分母如包含未验收物料、重复计入的返工或包装皮重，则判为无效。 | `pronatec-cocoa-mass` |
 | `validate_cohort` | 物料及公用工程对账 | 核对分子分母的受益批次及时间截点。核对期初与期末库存、有依据的失败批次处理、物料与公用工程记录及共享份额。缺乏证据的零值或批次群之外的公用工程总量使覆盖不完整。 | `jrc-fdm-bref-2019` |
 | `validate_routing` | 出场交接与环境流 | 核对豆壳、细屑各自的物权及去向、签署的移交与实际处理。对任何直接排放在实际排放点核实。服务与可可浆负荷、内部返工、重复的残余物交接及处理均不得重复计入。 | `unsd-cpc3-2025`, `jrc-fdm-bref-2019` |
+| `validate_air_inventory` | 燃气供应、燃烧与烘焙排放 | 依据实际燃烧及下游燃气路径记录核实实燃量。分开核算可归属的非燃烧损失。核实各物质所声明的燃料及排口覆盖范围，包括运行状态和适用的碳来源拆分。确认清单中合并排口实测总量与各来源贡献互不重叠，挥发性有机物总量不得作为指定物质报告。燃气燃烧不适用时，以证据记录全电或外供热配置。缺少源数据时保留未解决状态。 | `ipcc-2006-stationary-combustion`, `epa-ap42-natural-gas-combustion`, `pa-dep-blommer-cocoa-roast-ract` |
 | `validate_claims` | 数据集解读 | 将场址标准与检测方法关联至实际合格批次。本 LCA 清单及其核查不独立判定食品合规。披露证据缺口、不确定性、物态造成的比较限制及其他影响可比性的来源。 | `codex-cxs141`, `pronatec-cocoa-mass` |
 
 ## 10. 发布数据集画像
@@ -423,3 +536,6 @@ sync_with: pcr.en-US.md
 | cbi-cocoa-processing-2018 | official_guidance | [荷兰 CBI 可可出口商产品开发指南，2018 年 6 月 27 日](https://www.cbi.eu/market-information/cocoa-cocoa-products/joint-product-development) | 外部加工收费背景及产地处理与制造的区分 |
 | codex-cxs141 | standard | [国际食品法典 CXS 141-1983，2025 年修订](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ro/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B141-1983%252FCXS_141e.pdf)，第 1–2 节 | 可可碎仁制成的可可浆与脱脂可可饼的术语区分。适用范围限于本文所述单一配料路线。 |
 | jrc-fdm-bref-2019 | official_guidance | [欧盟委员会联合研究中心食品、饮料与乳品工业最佳可行技术参考文件，2019 年](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries)，JRC118627 | 行业层面识别及监测公用工程、物料损失、废物和处理的方法。本服务数量由场址记录确定。 |
+| epa-ap42-natural-gas-combustion | official_guidance | [美国 EPA AP-42，天然气燃烧，2026 年 10 月](<https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf>)，第 1.4.2 至 1.4.4 节及表 1.4-1 和 1.4-2 | 固定锅炉及炉窑的排放、控制和活动基准。仅在设备、燃气和运行条件与实际排放源相符时使用因子。氮氧化物因子本身无法区分一氧化氮与二氧化氮。 |
+| ipcc-2006-stationary-combustion | official_guidance | [IPCC 2006 年指南，第 2 卷第 2 章，固定燃烧](<https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf>)，第 2.3.1.1 至 2.3.1.3 节及第 2.3.3.4 节 | 核实实燃量后乘以相匹配的因子，并核算掺混燃料的碳来源。未给出场址数量或转用默认因子。 |
+| pa-dep-blommer-cocoa-roast-ract | official_guidance | [宾夕法尼亚州环境保护部，Blommer Chocolate Greenville 工厂 RACT III 审查](<https://files.dep.state.pa.us/Air/AirQuality/AQPortalFiles/Permits/RACT/RACT%20II%20is%20RACT%20III/Blommer%20Chocolate%20Co%20Greenville%20Plant/RACT%202%20equals%20R3%20Review%20memo%20Blommer%208.1.2023%20%28updated%29%20JR.pdf#page=13>)，工艺 VOC 论述及 109 号源的历史烟道监测 | 识别可可挥发物中的乙酸、受热工艺释放和 VOC 总量监测。该外部工厂的监测和许可计算无法确定本场址乙酸排放数量。 |

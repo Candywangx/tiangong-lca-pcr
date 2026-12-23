@@ -288,6 +288,50 @@ Use for untreated spent cutting fluid sent offsite for further handling. Record 
 - Collection protocol: `cp_spent_fluid`
 - Sources: epa-metal-products-2003
 
+###### Separately transferred machining mist condensate (`captured_cutting_fluid_condensate`)
+
+Use only for a separate actual waste transfer of condensate or liquid drained from the documented cutter or finisher extraction system. Reused fluid stays in the internal ledger. Condensate blended into the spent-fluid shipment follows that shipment once.
+
+- Selected flow: Separately transferred machining mist condensate
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured or otherwise verified attributable mass for the same cohort by positive Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: niosh-machining-mist-2000; epa-metal-products-2003
+
+##### Elementary flows
+
+###### Mineral oil fraction of metalworking mist to outdoor air (`air_mineral_oil_mist`)
+
+Use only for an identified actual mineral-oil fraction of a cutting or finishing aerosol with chemically compatible final environmental evidence. Keep total mist, water and other formulation constituents on their actual analytical bases.
+
+- Selected flow: Mineral oil fraction of metalworking mist to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured or otherwise verified attributable mass for the same cohort by positive Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: niosh-machining-mist-2000; niosh-mineral-oil-mist-method
+
+###### Machining particulate iron to outdoor air, as Fe (`air_machining_particulate_iron`)
+
+Record particulate Fe as Fe only if the actual gear operation and final environmental measurement or validated species estimate establish the matching fraction. Keep chips, captured material and any specifically identified compound on separate documented bases.
+
+- Selected flow: Machining particulate iron to outdoor air, as Fe
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured or otherwise verified attributable mass for the same cohort by positive Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: niosh-steel-grinding-evaluation
+
 The named rows identify frequently relevant exchanges and their conditions. Add one distinct row for each other observed material, utility, residual or elementary flow. For example, track an outsourced wastewater treatment transfer independently from direct emissions and independently from the spent-fluid row. Preserve the exact environmental receiving compartment, substance and amount basis for any applicable direct emission. Document evidenced absence and unresolved data separately. Public route and sector evidence supplies no defensible electricity, consumables, yield or waste ranges for this cohort. Use site records and preserve their uncertainty. [epa-metal-products-2003; ec-pef-2021]
 
 ## 7. Allocation and Co-product Handling
@@ -312,6 +356,7 @@ The named rows identify frequently relevant exchanges and their conditions. Add 
 | cp_unused | spur_finishing | Original blank return | Custody return and weighing record | Linked blank lot and issue, destination, count, gross, tare and net mass | Join original issue to the acknowledged unchanged return and use calibrated weighing records. Sum net unused blank mass in the cohort and divide by Q | kg | Each return | Same full histories as Q | Declared return gate | Per reference flow | Matching issue and return receipt and weighing evidence |
 | cp_chips | spur_finishing | Steel chips sent as waste for recycling | Container ledger and recycler handover | Lot or machine interval, container ID, net shipment weight, carryover fluid and dry steel basis, stock movements, custody and recycler receipt | Trace segregated chip pots to the producing interval and receiver. Weigh each container without tare and determine the dry steel and liquid split by measured or evidenced means. Attribute supported net transfer mass and dry steel quantities to their matched cohort, using the dry figure only for steel balance. Divide exchange quantity by Q. | kg | Each container change and handover | Same full histories as Q with residue stock matched at the period ends | Declared site chip segregation and waste dispatch | Per reference flow | Scale and stock records, segregation proof, recycler acceptance and treatment evidence |
 | cp_spent_fluid | spur_finishing | Untreated spent metalworking fluid | Fluid ledger and waste handover | Fluid identity, stock movements, net waste weight, container ID, interval, job, chip carryover, receiver and treatment route | Reconcile removals and shipments against opening and closing levels. Use measured amounts and align mixed or shared collections with the same physical drivers and time windows as their jobs. Sum attributable net as-transferred waste and divide by Q | kg | Each relevant removal, stock check and dispatch | Same full histories as Q with residue stock matched at the period ends | Declared site fluid collection and waste dispatch | Per reference flow | Scale record, stock ledger, waste receipt and evidenced destination |
+| cp_machining_fume | spur_finishing | Cutting and finishing fluid and aerosol fate | Job, machine, fluid, outlet and transfer records | actual operation, machine, job and interval, dry or wet mode and formulation, fluid issue or reuse, chip carryover, condensate or media, managed transfer, recirculation and outdoor path, control, species and particle fraction, paired concentration and gas volume, reference conditions and detection limit | Match actual cutting and finishing separately to controlled or fugitive final outlets. Verify fluid reuse, removal of media or condensate, atmospheric coverage and shared attribution. | kg, mg/m3, m3 | Each machining mode and actual capture or transfer interval | Same histories as Q including linked maintenance windows | Actual in-gate cutting and finishing, control and final outlets | Disjoint reuse, managed waste and atmospheric coverage with gaps | Machine, fluid, flow-path and cohort records and actual outlet sampling |
 | cp_other_outlets | spur_finishing | Other site releases, physical returns and waste outlets | Custody records, outlet monitoring and disposal manifests | Item or substance identity, unit and amount, condition, direct compartment or receiver, date, sampling and coverage, net or as-transferred basis | Reconcile returns and whole-piece scrap with the corresponding job. For each other waste or direct release, use outlet-specific monitoring or a validated material balance and retain a distinct record of its destination and boundary. | Actual recorded unit by distinct exchange | Each transfer or monitored interval | Same full histories as Q | Declared site and applicable outlets | Sum each attributable outlet independently and divide each measured or otherwise supported exchange by Q | Receiver or monitoring records, sampling and quantification scope, and explicit gaps |
 
 ### Calculation Rules
@@ -322,7 +367,8 @@ The named rows identify frequently relevant exchanges and their conditions. Add 
 | calc_allocate | attributable shared utilities and consumables | For each interval, the attributable share of a measured shared pool is the pool quantity times the job's measured physical driver divided by the sum of driver amounts for all benefiting jobs. Confirm positive driver total, complete coverage and disjoint loads before using the allocation. Keep unsupported shares as gaps. | cp_power; cp_water; cp_consumables | Attributed exchange amounts and unassigned share by interval | ec-pef-2021 |
 | calc_power | lv_electricity | Sum disjoint directly measured and physically allocated electricity kWh for the matched cohort. Multiply by 3.6 to convert the cohort total to MJ before normalization. | cp_power; calc_allocate | Electricity burden in MJ for normalization | |
 | calc_balance | steel inputs, returns, rejects and chips | Compare opening steel plus net receipts against closing steel, net accepted steel, unchanged blank returns, rejected returns, whole-piece scrap, measured dry chip steel and any other verified steel outlets. Retain the signed difference and its measurement uncertainty. Resolve material differences by investigating records, keeping any residual unexplained amount visible. Do not infer a chip shipment or count from that difference. | cp_steel; cp_unused; cp_chips; cp_other_outlets | Reconciled steel movements and disclosed difference | epa-metal-products-2003; ec-pef-2021 |
-| calc_normalize | all inventory rows | Report 1 item for the reference service. Divide each other attributable exchange amount for the same cohort by Q. Numerator units remain those of each reported exchange. Retain raw quantities and the accepted count for reconstruction. | calc_q; calc_allocate; calc_power; calc_balance; all applicable collection ledgers | One reference service and attributable exchanges per reference flow | ec-pef-2021 |
+| calc_fluid_and_air_fates | Actual cutting and finishing mist, particulate and capture | Reconcile actual wet or dry regime and fluid grade with net makeup, recirculation and stock, chip carryover, spent liquid, capture and final release. Use matched final-outlet species mass or concentration times net discharged volume on the same interval and conditions converted to kg. Any estimate must match actual operation, material, particle fraction, control and outdoor coverage. Indoor exposure, total mist, captured mass and steel balance differences do not establish a particular outdoor release. Count actual net captured waste transfer once. Material retained by media or in a combined spent-fluid transfer is part of that same waste. Reconcile total particulate and constituent coverage, and retain unresolved amounts and uncovered periods. | cp_machining_fume; cp_consumables; cp_chips; cp_spent_fluid; cp_other_outlets; calc_allocate | Attributable fluid and species fates, emitted mass and gaps | niosh-machining-mist-2000; niosh-steel-grinding-evaluation; niosh-mineral-oil-mist-method; epa-metal-products-2003 |
+| calc_normalize | all inventory rows | Report 1 item for the reference service. Divide each other attributable exchange amount for the same cohort by Q. Numerator units remain those of each reported exchange. Retain raw quantities and the accepted count for reconstruction. | calc_q; calc_allocate; calc_power; calc_balance; calc_fluid_and_air_fates; all applicable collection ledgers | One reference service and attributable exchanges per reference flow | ec-pef-2021 |
 
 ### Data Quality Requirements
 
@@ -366,4 +412,7 @@ The named rows identify frequently relevant exchanges and their conditions. Add 
 | fcg-wip-2024 | literature | [Forest City Gear, warehouse announcement, 22 October 2024](https://forestcitygear.com/forest-city-gear-breaks-ground-on-new-warehouse/) | Confirms ongoing custody and tracking relevance of in-process items and releases. |
 | commercial-gear-spur | literature | [Commercial Gear & Sprocket, Custom Spur Gears](https://commercialgear.com/products/spur-gears/) | Independent supplier evidence for customer-supplied spur gear blanks, completed industrial gears and inspection. |
 | epa-metal-products-2003 | official_guidance | [US EPA, Metal Products and Machinery Effluent Guidelines Technical Development Document, 2003, section 4.2.2.1](https://www.epa.gov/sites/default/files/2015-11/documents/mp-m_dd_2003.pdf) | Sector evidence for machining chips and metalworking fluid and wastewater sources, without route-specific factors. |
+| niosh-machining-mist-2000 | literature | [NIOSH, Mist Generation at a Machining Center, 2000](https://stacks.cdc.gov/view/cdc/198373), Machining Operation | Experimental dependence of soluble-fluid mist on operation and exhaust. It supplies no qualifying job or outdoor emission mass. |
+| niosh-steel-grinding-evaluation | literature | [NIOSH, Grinding particulate and metal constituents, HHE 84-102-1653](https://www.cdc.gov/niosh/hhe/reports/pdfs/84-102-1653.pdf#page=6), §IV.B.1 | Distinguishes grinding particulate and actual workpiece or abrasive constituents. Verify actual operation and receiving path. |
+| niosh-mineral-oil-mist-method | official_guidance | [NIOSH Mineral Oil Mist Method 5026](https://www.cdc.gov/niosh/docs/2003-154/pdfs/5026.pdf), Applicability and Interferences | Chemical measurement basis only for compatible oil. Room samples and incompatible fluid formulations cannot supply a final outlet quantity. |
 | ec-pef-2021 | method_factor | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4 to 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | Use of primary data and physical attribution of shared inventory. |

@@ -64,6 +64,7 @@ sync_with: pcr.en-US.md
 | `boundary_contract` | 范围及所有权 | 取得厂内制造的实际独立收费凭证，以及客户持有主要钢材与成品屋架所有权的记录。将合同和结算对应至发料和放行。钢材销售或未拆分的施工总包不符合本规则。 | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `metallfors-roof-truss-offer` |
 | `boundary_gate` | 单个工厂和首次放行 | 自指定制造工厂核验接收客户钢材起，计入该厂边界内可归属的转运、备料、连接、底漆、检验、搬运、返工及残余物处理。止于外运前首次验收放行并交客户保管。 | `aisc-structural-steel-fabrication-epd`; `ds-steel-roof-truss-epd`; `severfield-shepperton-steelwork`; `hustal-load-bearing-steel-epd` |
 | `boundary_upstream` | 钢材、公用工程和供应品 | 即使上游钢材负荷由客户承担，也要记录客户钢材发料总量、合格退料及期初期末库存。关联构件模型中依据实际投入形态和适用的供应商或地区数据，将钢材生产和厂外来料运输各建模一次。对实测车间公用工程及采购耗材的上游负荷各计一次。 | `unsd-cpc-3-0-structural-goods`; `aisc-structural-steel-fabrication-epd` |
+| `boundary_gas_combustion` | 场内燃气及直接空气排放 | 实际使用管网天然气为边界内车间供热或底漆区设备供能时，将批次归属的燃烧用气及有记录的未燃燃气损失一次性关联至仅含供气阶段的数据集。燃烧排放以及另有证据的场内泄漏或放空分别计入制造清单。核实上游开采、加工及输配止于场址供气交接点。包含供热或燃料使用的数据集仅在其上游供气可分离，且该关联排除使用阶段排放时，才可用于关联供气。钢材生产仍归入关联的上游实物模型。 | `ipcc-2006-stationary-combustion`; `ipcc-2006-fugitive-gas` |
 | `boundary_scope_change` | 不同作业或放行状态 | 单独签约的表面处理、钢材生产、自营制品、仅加工零部件、修理、运输、安装、使用与报废不纳入清单。若首次有据可查的验收发生在运输、安装或厂外涂装之后，则该服务边界无法证实。直接排放须有能区分环境释放和已收集残余物的场址证据。 | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `ds-steel-roof-truss-epd` |
 
 ### 边界概化
@@ -139,17 +140,18 @@ sync_with: pcr.en-US.md
 
 ###### 管网天然气（`natural_gas_input`）
 
-只记录有计量且用于边界内车间供热或底漆区公用工程的天然气。声明体积状态，区分上游供气与有证据的厂内环境释放。
+记录可归属至该批次的车间供热或底漆区设备实际计量用气。以相同体积基准核对边界内燃烧用气量和另有记录的场内未燃燃气损失量。将无法解释的差额保留为数据缺口。
 
 - 选定流：管网天然气
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / `93a60a57-a3c8-12da-a746-0800200c9a66`
-- 数量规则：采用一致的报告基准状态，记录仪表体积及有据可查的归属份额。
+- 数量规则：按声明的体积基准状态，将仪表体积与批次归属的燃烧用气量及有记录的未燃燃气损失量核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：来源规则（`source_rule`）
-- 来源：`aisc-structural-steel-fabrication-epd`
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_gas`
+- 来源：`aisc-structural-steel-fabrication-epd`; `ipcc-2006-stationary-combustion`; `ipcc-2006-fugitive-gas`
 
 ###### 药芯焊丝（`flux_cored_wire_input`）
 
@@ -328,6 +330,158 @@ sync_with: pcr.en-US.md
 
 ##### 基本流
 
+固定设备为该批次燃烧燃气时，按各气体的质量分别量化每项适用的温室气体。根据实际设备、燃料及排放出口证据评估有实质影响的燃烧污染物。另有证据支持的物种或粒径级别单独列为交换，避免将相互重叠的合计量重复计入。有证据表明某个排放源不存在时才可记录为不适用。活动量、排放量、因子适用性或流身份无法确认时，按相应行保留缺口。
+
+###### 燃气燃烧排放至空气的化石源二氧化碳（`gas_combustion_fossil_co2_output`）
+
+合格设备燃烧化石燃气时，须量化该项。对于有凭证的混合燃气，按与量化方法一致的碳含量基准或燃料量基准采用化石份额。
+
+- 选定流：排放至空气的化石源二氧化碳
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以化石燃料活动量乘适用的化石源二氧化碳排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`ipcc-2006-stationary-combustion`
+
+###### 燃气燃烧排放至空气的生物源二氧化碳（`gas_combustion_biogenic_co2_output`）
+
+只有供气和用气记录能证实所燃燃气含有生物源组分时，才单独量化该项。明确披露碳来源的不确定性。
+
+- 选定流：排放至空气的生物源二氧化碳
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的生物源出口排放质量，或以生物源燃料活动量乘适用的生物源二氧化碳排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`ipcc-2006-stationary-combustion`
+
+###### 燃气燃烧尾气排放至空气的甲烷（`gas_combustion_methane_output`）
+
+燃气燃烧时须量化尾气中的甲烷。包括测量或匹配因子所覆盖的燃烧器甲烷逃逸量，单独有记录的泄漏或放空另行记录。
+
+- 选定流：燃烧尾气排放至空气的甲烷
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘与实际运行工况匹配的甲烷排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的一氧化二氮（`gas_combustion_nitrous_oxide_output`）
+
+燃气燃烧时须量化一氧化二氮，并使测量或因子与实际设备、运行模式及控制措施相匹配。
+
+- 选定流：排放至空气的一氧化二氮
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘适用的一氧化二氮排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的氮氧化物（`gas_combustion_nitrogen_oxides_output`）
+
+针对实际燃烧设备及控制措施量化有实质影响的氮氧化物，披露排放质量的表达基准，例如以二氧化氮计。
+
+- 选定流：排放至空气的氮氧化物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘匹配的氮氧化物排放因子，并保持相同的质量表达基准。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的一氧化碳（`gas_combustion_carbon_monoxide_output`）
+
+针对实际燃烧设备量化有实质影响的一氧化碳。负荷明显变化或启停会影响完整性时，覆盖相应工况。
+
+- 选定流：排放至空气的一氧化碳
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或按各覆盖工况以燃烧用气活动量乘匹配的一氧化碳排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的二氧化硫（`gas_combustion_sulfur_dioxide_output`）
+
+燃气含硫数据或出口证据支持适用时，量化有实质影响的二氧化硫。依赖含硫量的估算采用实际燃气的含硫基准。
+
+- 选定流：排放至空气的二氧化硫
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘适用的、按含硫量调整的二氧化硫排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的细颗粒物（`gas_combustion_pm25_output`）
+
+出口资料或适用来源支持该粒径级别时，量化有实质影响的细颗粒物 PM2.5。明确可过滤和可凝结组分的覆盖情况，区分燃烧颗粒物、金属粉尘和底漆液滴。
+
+- 选定流：排放至空气的细颗粒物 PM2.5
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘匹配的 PM2.5 排放因子。在清单中只计一次相互重叠的粒径或组分合计量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 燃气燃烧排放至空气的甲醛（`gas_combustion_formaldehyde_output`）
+
+证据表明燃气燃烧尾气中有甲醛且具有实质影响时，量化该排放。将其与底漆排放区分，避免在覆盖该组分的有机物合计量中重复计入。
+
+- 选定流：排放至空气的甲醛
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的出口排放质量，或以燃烧用气活动量乘匹配的甲醛专用排放因子。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 场内燃气损失排放至空气的甲烷（`site_gas_loss_methane_output`）
+
+仅在场址证据表明归属批次有未燃燃气排放至空气时使用，例如有记录的泄漏或放空。与燃烧尾气以及上游供气数据已覆盖的损失分别记录。
+
+- 选定流：场内燃气损失排放至空气的甲烷
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 数量规则：采用归属的实测甲烷质量，或以有证据的燃气释放量乘相同计量基准下的场址特定甲烷含量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：由采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_gas`
+- 来源：`ipcc-2006-fugitive-gas`
+
 ###### 排放至空气的铁（`iron_to_air_output`）
 
 仅报告边界内排气中实测或有场址组分资料支持的铁。已收集的打磨粉尘或未分组分烟尘不能证明铁已排放至空气。
@@ -377,15 +531,18 @@ sync_with: pcr.en-US.md
 | `cp_release` | `factory_truss_fabrication` | 服务分母和实物交接 | 验收与经校准的称重台账 | 构件标识、订单、图纸版本、底漆状态、验收责任人及时间地点、毛重和皮重或直接净重、衡器标识及检查、交接签名 | 用屋架唯一标识将出厂外运前签署的首次放行记录对应至经校准的原始称重单，并记录全部未验收件、替换件和重复放行的标识 | kg | 每件实物屋架及每次放行事件 | 核算批次中的所有合格首次放行 | 同一工厂门口及对应订单 | 汇总唯一的首次验收屋架净千克数，保留独立的保管交接数量 | 原始称重与皮重凭据、校准状态、签署放行记录及重复检查 |
 | `cp_stock` | `factory_truss_fabrication` | 钢材投入、库存与退料 | 收料、库存及回收台账 | 产品形态、牌号、炉号及批次、所有权、发料量、期初期末在制品、可复用退料质量、计划交接标识 | 核对各工单实测领料与退料、验收构件及残余物，保留实物保管和工单溯源 | kg | 每次库存变动及每期结账 | 对应放行产品的完整作业期间 | 同一工厂及有记录的客户自有库存 | 每 1 kg 参考流 | 发料单、称重凭证、炉批溯源、期末库存及交接收据 |
 | `cp_utility` | `factory_truss_fabrication` | 公用工程及计量设备负荷 | 仪表及工单活动台账 | 供给身份、计量仪表与回路范围、按时记录读数和单位、工单及工位、直计和共用负荷、驱动因子时长及模式、空转量及缺失读数 | 优先采用工单专表，保留共用仪表边界并将归属量与实测总量核对。各公用工程保留各自实测数据 | kWh、MJ 及分别有证据的原始单位 | 每个记录间隔或对应批次 | 来料搬运至首次放行的作业期间，包括有记录的返工 | 服务同一批次的工厂及计量设备 | 每 1 kg 参考流 | 仪表检查、时长日志、账单、共用计量核对及分配敏感性 |
+| `cp_gas` | `factory_truss_fabrication` | 燃气使用及直接空气排放 | 燃气平衡、设备运行及空气排放记录 | 仪表、原始与换算读数及状态、燃气组成及来源、供应商热值及其基准、设备标识、用途、燃烧设备类别、额定热输入、运行时段及工况、实际控制措施、共用计量分配、有记录的未燃损失、烟气测量及必要时的流量、因子来源及其分母、物种及排放介质 | 将供气仪表读数与设备燃烧用气量及另有证据的未燃损失核对。逐台设备、逐种工况匹配出口实测量或适用因子。共用供气按分配规则采用具有因果关系的驱动因子，明确保留无法确定的份额。 在相同基准下汇总归属量，分别保留燃烧量、损失量及未查明量，避免实测与估算的时段重叠。 | 声明状态下的 m3、需要时的 MJ 及各排放物种的 kg | 各计量或有记录的运行时段、测试时段及记录的损失事件 | 合格批次对应的制造和返工作业期间 | 同一工厂、供气仪表、边界内设备及有记录的场内损失点 | 每 1 kg 参考流 | 仪表及供气记录、设备和控制日志、出口测试、因子适用性及单位换算、损失证据、共用供气核对 |
 | `cp_consumables` | `factory_truss_fabrication` | 连接、底漆及包装材料 | 发料和退库记录 | 产品及批次、所有权人、发放量及未用退库量、皮重、气体计量单位及工况、供应产品属性、班次及用途 | 将实物耗材追踪至相应工单，计量净领用量，每种实际耗用材料或供货配方单独列行 | kg，适用时保留原始体积 | 每次发料、退库及生产班次 | 全部放行及相应返工期间 | 工单与实际工厂仓库或公用工程 | 每 1 kg 参考流 | 供应商标签或批次文件、衡器或气瓶日志及单位换算证据 |
-| `cp_residues` | `factory_truss_fabrication` | 返工、残余物及直接排放 | 未验收、实物交接、废物及排放台账 | 工单与屋架标识、作业时段、未验收或返工状态、净质量、取样或检测基准、所有权人、收货人、废物转运单、去向证据、源及介质 | 将各项结果对应至工单，分别称量各废物流及退料。直接排放按现场实测或经现场证实的方法分项量化，区分捕集量与释放量 | kg | 每一异常或物料流动以及排放测量区间 | 完整工单及报告期，后续去向凭据单独注明日期 | 同一制造场址及有记录的接收方 | 按各独立去向或排放汇总归属实测质量，明确保留去向或测量不完整的项目 | 称量及保管交接凭证、已签署返工记录、排放监测资料及后续接收凭证 |
+| `cp_residues` | `factory_truss_fabrication` | 返工、残余物及直接排放 | 未验收、实物交接、废物及排放台账 | 工单与屋架标识、作业时段、未验收或返工状态、净质量、取样或检测基准、所有权人、收货人、废物转运单、去向证据、源及介质 | 将各项结果对应至工单，分别称量各废物流及退料。打磨、焊接和涂装的直接排放按现场实测或经现场证实的方法分项量化，区分捕集量与释放量。燃气直接排放使用 cp_gas | kg | 每一异常或物料流动以及排放测量区间 | 完整工单及报告期，后续去向凭据单独注明日期 | 同一制造场址及有记录的接收方 | 按各独立去向或排放汇总归属实测质量，明确保留去向或测量不完整的项目 | 称量及保管交接凭证、已签署返工记录、排放监测资料及后续接收凭证 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_first_accepted_mass` | `roof_truss_fabrication_service` 和 `accepted_truss_custody_output` | 放行净质量等于构件与随附称重物的毛重减对应皮重，或采用可追溯的直接净重读数。每件唯一首次验收屋架只汇总一个合格的正值读数，以该核算批次合计量为分母报告每验收净千克。 | cp_contract; cp_release | 正值批次验收净千克数及相配放行记录 | `metallfors-roof-truss-offer`; `aisc-structural-steel-fabrication-epd` |
-| `calc_attributed_exchange` | 所有场址清单交换 | 每个交换汇总同一批次的直计合格实测量与共用剩余用量的归属份额，再除以合格批次净千克数。将共用仪表读数与直计、共同归属、空转及未明确部分核对，确保同一用量只分配一次。 | cp_release; cp_stock; cp_utility; cp_consumables; cp_residues | 各交换每声明参考流的数量及未分配份额 | `aisc-structural-steel-fabrication-epd` |
+| `calc_attributed_exchange` | 所有场址清单交换 | 每个交换汇总同一批次的直计合格实测量与共用剩余用量的归属份额，再除以合格批次净千克数。场内燃烧排放及燃气损失的甲烷排放按下列专用规则计算，各项结果只按合格质量归一化一次。将共用仪表读数与直计、共同归属、空转及未明确部分核对，确保同一用量只分配一次。 | cp_release; cp_stock; cp_utility; cp_consumables; cp_residues | 各交换每声明参考流的数量及未分配份额 | `aisc-structural-steel-fabrication-epd` |
+| `calc_gas_combustion_emissions` | 固定设备燃气使用的直接空气排放 | 按设备及工况采用控制措施之后有代表性的出口实测归属质量（需要时以同一工况及时间区间的浓度和排气流量积分求得），或对实测未覆盖的时段，以归属燃烧用气活动量乘对应物种的适用排放因子。识别设备和用途类别，例如车间空间供热设备或底漆区工艺加热设备，以及额定热输入、运行工况和控制措施。优先使用有代表性的场址实测数据或适用的本地和设备特定因子。使用适用的 IPCC 固定源温室气体因子或适用的设备污染物因子前，须记录匹配依据及替代数据的不确定性。体积基准的因子须与燃气组成及体积基准状态相匹配。记录仪表温度和绝对压力、所作湿度修正及换算后体积的对应基准。采用低位热值基准的因子时，将换算后的燃烧体积乘以同种燃气在同一状态下有依据的单位体积低位热值。采用高位热值基准的因子时，须按有证据的换算匹配高位热值基准。只汇总互不重叠的实测量和估算量，再用各气体或污染物的合计量除以同一合格批次的净千克数。未经过燃烧而放出的燃气不计入燃烧用气活动量，另行报告有证据的损失甲烷排放量。 | cp_gas; cp_release | 每千克合格批次净质量对应的各温室气体或污染物排放质量（kg） | `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`; `ipcc-2006-fugitive-gas` |
+| `calc_site_gas_loss_methane` | `site_gas_loss_methane_output` | 采用实测甲烷质量，或依据实证的场址特定甲烷含量，将有记录的未燃释放燃气量换算为甲烷质量。换算采用相容的单位及基准状态。按体积表示甲烷含量时，须依据该基准状态下有据可查的换算方法，将所得甲烷体积换算成质量。归属甲烷质量除以同一合格批次的净千克数。燃气平衡的未解释差值须保持未查明，直至有证据确认损失地点及实际释放。 | cp_gas; cp_release | 每千克合格批次净质量对应的场内泄漏或放空甲烷排放质量（kg） | `ipcc-2006-fugitive-gas` |
 | `calc_steel_balance` | 钢材实物保管及去向 | 期初钢材在制品、发料钢材及另行计量的钢材增量之和，须和合格构件中的钢材、可复用退料、退回未验收件、弃置未验收件、切割边角料、分别计量的捕集物和直接排放中的钢材及期末钢材在制品核对。计量并报告剩余差值以及称量和钢材组分比例传播的不确定性。底漆固体在钢材台账之外，成品净质量中若有未区分的组分应记录。 | cp_release; cp_stock; cp_consumables; cp_residues | 钢材平衡、不确定性及无法解释的千克质量差 | `aisc-structural-steel-fabrication-epd`; `bhel-jagdishpur-steel-work-terms` |
 
 ### 数据质量要求
@@ -404,6 +561,7 @@ sync_with: pcr.en-US.md
 | `validation_eligibility` | 商业服务、所有权及放行 | 要求实际制造服务收费、客户持有主要钢材和成品所有权、对应来料保管及工厂门口首次验收放行。自营销售发票、不完整构件、仅保管的数量记录或未拆分的安装收费无法证明此类服务。 | `unsd-cpc-3-0-notes-2025`; `metallfors-steel-fabrication-fees`; `unsd-isic4-2511` |
 | `validation_reference` | 参考数量及匹配批次 | 每件构件须有一个稳定的首次放行标识、实测正值验收净重、批次内一致的图纸版本及可追溯的归一化数列。排除重复验收、以名称或重量替代所有权、毛重、缺失皮重及分母为零。核对服务行和实物保管行指向一次验收事件，实物产出只计一次。 | `ds-steel-roof-truss-epd`; `aisc-structural-steel-fabrication-epd` |
 | `validation_materials_fate` | 钢材平衡及实际去向 | 在有依据的测量不确定性内，核对有凭证的钢材投入、库存、留存金属及实测产出。分别记录退料、未验收件、切割边角料、捕集残余物及直接排放。标示缺证去向、未量化排放或未闭合的平衡，并披露相应不完整性。 | `bhel-jagdishpur-steel-work-terms`; `aisc-structural-steel-fabrication-epd` |
+| `validation_gas_reconciliation` | 燃气输入和条件适用的直接排放 | 记录到边界内燃气燃烧时，核实各相关设备和工况对适用的化石源及生物源二氧化碳、甲烷、一氧化二氮和有实质影响的空气污染物的覆盖。核查实际场址时段、燃料和测量基准、因子适用性及单位换算、共用供气量及统一的合格质量分母。将批次归属供气量与燃烧用气量加有记录的未燃损失量核对。标记无法解释的差额及各未解决的燃气或排放行，注明缺少的证据及其对完整性的影响。核查供气和供热数据集未重复计入前景排放，同时确保尾气甲烷、另有证据的场内甲烷损失及上游损失只各计一次。 | `ipcc-2006-stationary-combustion`; `epa-ap42-natural-gas-combustion`; `ipcc-2006-fugitive-gas` |
 | `validation_coverage` | 原生流映射、数据及解释 | 发布交换前，按有记录的产品、废物或基本流角色、单位及实际状态审核原生身份。报告已覆盖与缺失的项目、未知原因及失败订单的活动。公开费率、环境产品声明汇总数值、成材率、气体耗用或排放数值均不能替代同批次场址凭证。 | `aisc-structural-steel-fabrication-epd`; `hustal-load-bearing-steel-epd`; `ds-steel-roof-truss-epd` |
 
 ## 10. 发布数据集画像
@@ -432,3 +590,6 @@ sync_with: pcr.en-US.md
 | `severfield-shepperton-steelwork` | `literature` | [Severfield，Shepperton South Studios 项目实录](https://www.severfield.com/projects/shepperton-south-studios) | 已完成的屋架在工厂组装并运输，后续现场作业另行描述。无所有权和工单清单证据。 |
 | `hustal-load-bearing-steel-epd` | `literature` | [Hustal，承重钢结构，EPD-IES-0010926:001](https://www.environdec.com/library/epd10926) | 定性支持切割和焊接后的碳钢构件，包括屋架。厂内底漆是所报告状态之一。数据汇总多个制品及处理方式。 |
 | `aisc-structural-steel-fabrication-epd` | `literature` | [美国钢结构协会，结构钢的制造加工过程](https://app.smartepd.com/epd-library/6903b6c1aaa0a4da59481c2e) | 制造清单、公用工程、辅助物料及废钢的定性证据。声明范围有别，行业结果不为本服务提供定量值。 |
+| `ipcc-2006-stationary-combustion` | `official_guidance` | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 2 章，第 2.3.1 节、公式 2.1、表 2.3 及第 2.3.3.1 至 2.3.3.4 节](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | 固定燃烧活动量与温室气体计算、制造业类别、低位热值基准及燃料组分分别核算。用于工厂清单时采用其自身的活动记录。 |
+| `epa-ap42-natural-gas-combustion` | `official_guidance` | [美国环保署 AP-42 第 1.4 节《天然气燃烧》，1998 年发布、2026 年 10 月更正，第 1.4.2 至 1.4.4 节及表 1.4-1 至 1.4-3](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf) | 支持适用的天然气锅炉和炉具的设备、控制和污染物覆盖，以及体积和热值约定。任何因子均不默认适用于本制造路线。 |
+| `ipcc-2006-fugitive-gas` | `official_guidance` | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 4 章，第 4.2.1 节及表 4.2.1](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_4_Ch4_Fugitive_Emissions.pdf) | 用于区分设备泄漏、放空和为供有用热量而燃烧。上游天然气系统的因子不转用于制造场址。 |

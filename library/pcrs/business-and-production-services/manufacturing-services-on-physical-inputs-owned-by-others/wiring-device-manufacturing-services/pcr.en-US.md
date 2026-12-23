@@ -176,6 +176,34 @@ Record actual separately supplied steel screws used at the factory when evidence
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `enclosure-company-assembly`
 
+###### Polyamide-bodied cable gland assembly (`polyamide_cable_gland_in`)
+
+Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM.
+
+- Selected flow: Polyamide-bodied cable gland assembly
+- Flow property / unit: Number of items / item
+- Amount rule: Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `nvent-junction-box-gland`; `enclosure-company-assembly`
+
+###### Polyamide 6 cable-entry blanking plug (`pa6_blanking_plug_in`)
+
+Use an actually independently issued article with documented matching material and configuration. Count it as supplied, including components of the same supplied article. Prefitted owner parts stay in the incoming body BOM.
+
+- Selected flow: Polyamide 6 cable-entry blanking plug
+- Flow property / unit: Number of items / item
+- Amount rule: Actual attributable new use, including rework and separately confirmed scrap, divided by first accepted box count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `te-pa6-round-plug`; `enclosure-company-assembly`
+
 ###### Steel terminal mounting rail (`steel_terminal_rail_in`)
 
 Record separately sourced steel rail only when used. Use the actual net quantity for the matched order and reconcile cutoffs against outflows.
@@ -388,6 +416,34 @@ Where this installation-ready stock is discarded after shop operations, measure 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ilcd-lca-guide-2010`
 
+###### Discarded polyamide-bodied cable gland assembly (`discarded_polyamide_cable_gland`)
+
+Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange.
+
+- Selected flow: Discarded polyamide-bodied cable gland assembly
+- Flow property / unit: Number of items / item
+- Amount rule: Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `nvent-junction-box-gland`; `enclosure-company-assembly`
+
+###### Discarded polyamide 6 cable-entry blanking plug (`discarded_pa6_blanking_plug`)
+
+Use only for separately discarded, identified fittings with verified receipt. Anything remaining in an intact discarded box stays within the whole-box waste exchange.
+
+- Selected flow: Discarded polyamide 6 cable-entry blanking plug
+- Flow property / unit: Number of items / item
+- Amount rule: Actual verified separate fitting waste count divided by first accepted box count. Measure kg per item when needed to link treatment data.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `te-pa6-round-plug`; `enclosure-company-assembly`
+
 ###### Discarded intact passive junction box (`discarded_box_out`)
 
 Record net mass and documented treatment only for an intact rejected assembly discarded before first release. For dismantled rejects record separate actually discarded material exchanges and retain the full part reconciliation.
@@ -433,7 +489,7 @@ If incoming or gate packaging is discarded at site, measure separately segregate
 | `cp_order_title_fee` | `box_custody` | Eligibility, title and fee | Contract and settlement dossier | order, contractor, owner, part and drawing revisions, custody and title terms, fee line, invoice and settlement IDs, gate custodian | Join signed terms to material issues, final receipt and separate settled work charge | record, stated currency | Every order and amendment | Before first issue through handback and linked settlement | Customer and named workshop for each order | Qualify each order and map conversion payment to released lots | Signed title and fee terms, matched ledger or remittance |
 | `cp_parts_custody` | `box_custody` | Principal parts and stock | Part and lot movement ledger | part number, revision, owner, source lot, date, count, net mass where measured, tare, opening, receipt, issue, installed, return, rejection, closing | Trace movements and reconcile against the parts list, issue and disposition records | item, kg | Each movement and both cutoffs | Matched assembly and release cohort | Site receiving, stores and shop | Balance parts and mutually exclusive fates by revision and lot | Signed receipt, stock issue, verified weights or counts, closing stock |
 | `cp_utility` | `box_assembly` | Electricity and support | Meter and activity ledger | meter and parent ID, time, raw unit, supply, total and dedicated increments, test and correction times, shared users and drivers | Match actual readings to site intervals and verify driver against meter or activity records | kWh, MJ, operating time | Per separable shift or finer interval | Matched cohort and intersecting meter intervals | Site benches and shared services | Add direct use and justified shares after removing overlaps | Meter extracts, bills, calibration and driver reconciliation |
-| `cp_ancillary_packaging` | `box_release` | Ancillaries and packaging | Consumption and packaging ledger | order, item or packaging material, owner, stock ID, quantity, weight, tare, reuse and cycles, packing and fate | Record actual withdrawals and returns for factory assembly and gate packing. Trace reusable packaging and service cycles. | item, kg, cycle | Every issue, return and packing lot | Matched cohort and relevant reuse history | Shop and gate packing area | Keep withdrawal, transfer and reuse attribution by atomic exchange | Stock and packing records, weights, reuse log |
+| `cp_ancillary_packaging` | `box_release` | Ancillaries and packaging | Consumption and packaging ledger | order, item or packaging material, owner, stock ID, quantity, weight, tare, reuse and cycles, packing and fate; entrance position, part and revision, actual body material, separate issue or preassembly, fitted and rework counts, serviceable returns or waste receiver | Record actual withdrawals and returns for factory assembly and gate packing. Trace reusable packaging and service cycles. | item, kg, cycle | Every issue, return and packing lot | Matched cohort and relevant reuse history | Shop and gate packing area | Keep withdrawal, transfer and reuse attribution by atomic exchange | Stock and packing records, weights, reuse log |
 | `cp_correction_fate` | `box_release` | Corrections and physical fates | Nonconformance and disposition ledger | original unit or lot, attempt, action, date, replacement lot, material identity and quantity, owner, handler, destination and proof | Match corrections and substitutes to the original lot. Confirm each physical return or waste transfer against its receiving record. | record, item, kg | Every attempt, status and disposition | Receipt through handback with linked later treatment evidence when applicable | Site and documented residual handlers | Sum attributable activity and reconcile mutually exclusive fates | Correction and retest logs, adjustments, returns and waste records or documented gaps |
 | `cp_other_exchanges` | `box_assembly` | Other material exchanges where present | Site material, utility and release register | time, source operation and equipment, material or substance identity, quantity and unit, measurement method, receiving compartment or treatment, allocation and uncertainty | Verify occurrence from site records. Retain calibrated readings or a documented factor with compatible activity data and specify the evidence type for each distinct exchange. | documented unit by exchange | Each event or justified measurement interval | Matched cohort and actual measurement periods | Named site operation or external handler if attributable | Sum each distinct quantity once within the assigned gate scope | Dated observations, stock or supplier records, test report or factor basis |
 | `cp_release_handoff` | `box_release` | Service count and physical handback | Release and custody ledger | order, serial or controlled lot, revision, terminals and voltage rating, agreed checks and result, acceptance and transfer dates, recipient and authority, fee join key | Join first accepted release to the controlled physical receipt and deduplicate by unique box or non-overlapping lot | item | Each first release and transfer | Matched cohort to first accepted transfer | Assembly site and gate custodian | Count only unique complete accepted and handed-back items | Dated release, transfer receipt and order or lot crosswalk |
@@ -444,6 +500,7 @@ If incoming or gate packaging is discarded at site, measure separately segregate
 | --- | --- | --- | --- | --- | --- |
 | `calc_accepted_count` | `junction_box_assembly_service_out` | N is the unique count of eligible complete boxes with first acceptance and physical handback in the matched cohort. Require N greater than zero. Count a first eligible replacement or corrected box once and retain attributable rejects in the records. | `cp_order_title_fee`, `cp_release_handoff`, `cp_correction_fate` | Eligible service count N | `unsd-cpc3-wiring-service-2025`, `enclosure-company-assembly` |
 | `calc_parts_balance` | parts and stock | For each part and lot reconcile opening plus external receipts against installed-in-accepted, serviceable external returns, discards or other substantiated fates, and closing including holds. Use known constituents of intact rejects for the custody ledger only. Cancel internal movements. Resolve variance within documented measurement tolerance or mark it open. | `cp_parts_custody`, `cp_correction_fate`, `cp_release_handoff` | Reconciled part counts and measured mass | `vandt-outsourcing-prospectus`, `ilcd-lca-guide-2010` |
+| `calc_entry_fittings` | polyamide_cable_gland_in; pa6_blanking_plug_in; discarded_polyamide_cable_gland; discarded_pa6_blanking_plug | Check alternate gland or plug by aperture and revision. Reconcile independent issue against inventory, unused serviceable returns, installed units and actual fates. Keep integral components in their body and intact scrap in its whole-box waste. Divide documented new use and separately received waste by the same positive accepted box count. Keep returns in custody, and use measured item mass only when a treatment record requires kg. | cp_ancillary_packaging; cp_correction_fate; calc_accepted_count | item per accepted box | `nvent-junction-box-gland`; `te-pa6-round-plug` |
 | `calc_power_per_service` | `grid_electricity_in` | Multiply each net shared pool’s measured energy by the qualifying cohort’s justified driver divided by the driver sum for all measured users. Add dedicated energy and assigned shares and divide by N. Multiply kWh by 3.6 for MJ when required. | `cp_utility`, `cp_release_handoff` | kWh per reference flow or equivalent MJ per reference flow | `ilcd-lca-guide-2010` |
 | `calc_exchange_per_service` | physical transfers and other atomic exchanges | Divide each attributable exchange by the same positive N. Preserve its unit, composition and destination. Include attributed failed attempts and residuals. Distinguish outward reusable-package transfers from the evidenced share of upstream packaging burden. | `cp_parts_custody`, `cp_ancillary_packaging`, `cp_correction_fate`, `cp_other_exchanges`, `cp_release_handoff` | Exchange quantity per reference flow by row | `ilcd-lca-guide-2010` |
 | `calc_occurrence_status` | conditional exchanges | Confirm any absence against site and interval evidence. Distinguish a measured zero, a justified material exclusion, an estimate and a missing observation. Keep missing quantities unknown. | `cp_utility`, `cp_ancillary_packaging`, `cp_correction_fate`, `cp_other_exchanges` | Status and evidence coverage for each exchange | `ilcd-lca-guide-2010` |
@@ -486,6 +543,8 @@ If incoming or gate packaging is discarded at site, measure separately segregate
 | `unsd-cpc3-connection-apparatus` | official_guidance | [UNSD CPC 3.0, subclass 46212](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/46212) | Physical apparatus for making circuit connections within the voltage limit |
 | `wco-hs2022-ch85` | official_guidance | [WCO HS 2022, chapter 85, headings 85.36–85.38](https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1685_2022e.pdf?la=en) | Explicit junction box example and distinction from distribution cabinets and parts |
 | `enclosure-company-assembly` | literature | [The Enclosure Company, Enclosure Assembly and Wiring](https://www.enclosurecompany.com/services/assembly-wiring) | Complete workshop junction boxes, customer-supplied enclosure and parts, quotation and checks |
+| `nvent-junction-box-gland` | literature | [nVent JB-82](https://www.nvent.com/sites/default/files/acquiadam/assets/Raychem-DS-DOC2210-JB82-EN.pdf#page=2) | One confirmed polyamide gland option; verify actual configuration. |
+| `te-pa6-round-plug` | literature | [TE Connectivity CAT-AB0-E1620](https://www.te.com/en/product-CAT-AB0-E1620.html) | PA6 plug closes an opening without a gland. |
 | `pro-panel-build-workflow` | literature | [Pro Panel Build, How We Work, steps 1–6](https://www.propanelbuild.com/how-we-work) | Single box, quote, free-issued hardware, workshop checks and delivery documentation |
 | `nux-outsourcing-prospectus` | literature | [Suzhou Nux Power Technology prospectus, printed pp. 1-1-164–165](https://reportdocs.static.szse.cn/UpFiles/rasinfodisc/RAS_00017A393E87143FECF8249503E61A3F.pdf) | Historical junction-box processing fee and auxiliary purchases, with construction, title and handback unverified |
 | `vandt-outsourcing-prospectus` | literature | [Shenzhen V&T Technologies prospectus, printed pp. 1-1-123–124](https://pdf.dfcfw.com/pdf/H2_AN201603090013811065_1.pdf) | Grouped enclosure and junction-box processing fee and excess material-loss deductions, with exact article and custody unverified |

@@ -38,9 +38,16 @@ system_boundary:
         - bdo-acc-ambuja-2026
     - rule_id: b_dust
       applies_to: "capture and direct releases"
-      rule: "Record collected dust by mutually exclusive inventory, return, reuse or waste fate and account separately for actual post-control air releases. Keep upstream clinker kiln and calcination releases in the linked clinker model. Identify actual ancillary combustion or other emissions at the grinding site when present. The method assigns no default calcination release or carbonation uptake to grinding."
+      rule: "Record collected dust by mutually exclusive inventory, return, reuse or waste fate and account separately for actual post-control air releases. Keep upstream clinker kiln and calcination releases in the linked clinker model. Track grinding and mineral-handling dust separately from combustion exhaust. The method assigns no default calcination release or carbonation uptake to grinding."
       source_ids:
         - jrc-clm-bref-2013
+    - rule_id: b_diesel
+      applies_to: "finish_grind_line"
+      rule: "Include emissions from diesel actually burned during in-scope handling, including receipt, internal movements and bulk loading through first accepted release. Track any actual stationary diesel unit serving an included operation separately. For each included activity and interval, link a fuel-supply-only dataset and model direct exhaust in the foreground, or link an operation-provider dataset containing the same fuel supply and exhaust. Use one representation for that activity and interval. Exclude off-site carriage and keep kiln operation and clinker calcination upstream."
+      source_ids:
+        - jrc-clm-bref-2013
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
 boundary_abstraction:
   declared_starting_condition: "Grinder custody receipt of lot-identified, already formed Portland clinker continuously owned by the customer. Record received calcium sulfate and approved minor inputs by actual identity, origin and ownership."
   starting_condition_role: "foreground_boundary"
@@ -212,7 +219,7 @@ process_inventory:
           name: "Diesel fuel for internal material handling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Where used, attribute documented material handling fuel to the cohort with actual issue or usage logs and the recorded density if converting volume to mass."
+          description: "For foreground handling, record the cohort’s attributable fuel supply under c_diesel_fuel and keep the burned quantity as its separate combustion basis. Apply b_diesel where a provider dataset represents the included operation."
           amount:
             expression: "Attributable cohort exchange quantity A_i / Q"
             value_mode: "calculated_value"
@@ -221,8 +228,10 @@ process_inventory:
               text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
-              kind: "method_formula"
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
               source_ids:
+                - ipcc-mobile-combustion-2006
                 - jrc-clm-bref-2013
             ranges: []
         - row_id: municipal_water
@@ -387,7 +396,7 @@ process_inventory:
           name: "Particulate matter from cement grinding to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use matching outlet measurements or a defensible site-specific method. Retain point and diffuse-source contributions with coverage and size bases. Exclude overlapping size fractions and captured dust from emitted mass."
+          description: "Use matching outlet measurements or a defensible site-specific method. Retain point and diffuse-source contributions with coverage and size bases. Keep mineral dust distinct from diesel exhaust. Exclude overlapping size fractions and captured dust from emitted mass."
           amount:
             expression: "Attributable cohort exchange quantity A_i / Q"
             value_mode: "calculated_value"
@@ -399,6 +408,200 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - jrc-clm-bref-2013
+            ranges: []
+        - row_id: diesel_co2_fossil_air
+          role: "Fossil carbon dioxide from on-site diesel combustion to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the documented fossil carbon fraction of the fuel actually burned. Where measurement reports total CO2, establish carbon origin using fuel carbon evidence before recording this exchange."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: diesel_co2_biogenic_air
+          role: "Biogenic carbon dioxide from on-site diesel combustion to air"
+          name: "Biogenic carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include when the fuel burned contains documented biogenic carbon. Retain the emitted mass separately from fossil CO2."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: diesel_ch4_air
+          role: "Methane from on-site diesel combustion to air"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative exhaust measurements or a matched CH4 factor covering actual duty and exhaust conditions."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: diesel_n2o_air
+          role: "Nitrous oxide from on-site diesel combustion to air"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative measurements or a matched N2O factor. Include the effect of the actual aftertreatment and its operating condition where relevant."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - ipcc-mobile-combustion-2006
+                - ipcc-stationary-combustion-2006
+            ranges: []
+        - row_id: diesel_co_air
+          role: "Carbon monoxide from on-site diesel combustion to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO emissions measured or estimated for the actual engine, duty and controls."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
+            ranges: []
+        - row_id: diesel_no_air
+          role: "Nitric oxide from on-site diesel combustion to air"
+          name: "Nitric oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material NO emissions based on species-specific measurement or a documented compatible NOx speciation. An aggregate NOx result alone leaves this quantity unresolved."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
+            ranges: []
+        - row_id: diesel_no2_air
+          role: "Nitrogen dioxide from on-site diesel combustion to air"
+          name: "Nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material NO2 emissions based on species-specific measurement or a documented compatible NOx speciation. An aggregate NOx value expressed as NO2 equivalent is a reporting basis. Require separately evidenced NO2 mass for this exchange."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
+            ranges: []
+        - row_id: diesel_so2_air
+          role: "Sulfur dioxide from on-site diesel combustion to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material SO2 emissions using source measurements or a method matched to measured or documented fuel sulfur and its fate in the controlled exhaust."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
+            ranges: []
+        - row_id: diesel_pm25_air
+          role: "Particulate matter with aerodynamic diameter up to 2.5 µm from on-site diesel combustion to air"
+          name: "Particulate matter with aerodynamic diameter up to 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material combustion exhaust PM up to 2.5 µm. Record the size and sampling basis and the actual state of particulate controls."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
+            ranges: []
+        - row_id: diesel_pm25_to_10_air
+          role: "Particulate matter with aerodynamic diameter above 2.5 µm and up to 10 µm from on-site diesel combustion to air"
+          name: "Particulate matter with aerodynamic diameter above 2.5 µm and up to 10 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include this exhaust fraction when material and separately quantified or derived as PM10 minus PM2.5 for matching sources, intervals, controls and measurement bases. Report each emitted mass once."
+          amount:
+            expression: "Attributable cohort exchange quantity A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: coll_diesel
+              source_ids:
+                - epa-nonroad-diesel-exhaust-2021
             ranges: []
 allocation_rules:
   - rule_id: a_direct
@@ -412,6 +615,12 @@ allocation_rules:
     rule: "Reconcile parent and child meters for the same interval. Allocate the measured shared residual using an evidenced physical driver reflecting the source demand, such as matched equipment run time under comparable demand or weighed handled mass for the same handling duty. Include all users in the driver denominator. Document the driver, measurement and attribution of idle and changeover loads. Use a separately justified estimate with uncertainty and data-gap disclosure when coverage is incomplete."
     source_ids:
       - icmai-cement-audit-2020
+      - jrc-clm-bref-2013
+  - rule_id: a_combustion
+    applies_to: "shared diesel sources"
+    rule: "Assign dedicated fuel use and exhaust directly by equipment, fuel and operating interval. Allocate shared activity with metered fuel or engine work matched to load, using the comparable activity of all users. Assign idling and pre-release rework to attributable cohorts. Attribute fuel and combustion emissions consistently within each source and interval before summing the cohort shares."
+    source_ids:
+      - ipcc-mobile-combustion-2006
       - jrc-clm-bref-2013
   - rule_id: a_material
     applies_to: "accepted cement, retained stocks and residues"
@@ -484,16 +693,28 @@ dataset_production:
       quality_evidence: "Weigh tickets, segregation ledger, waste document or recipient evidence."
     - protocol_id: coll_air
       process_id: "finish_grind_line"
-      flow_role: "actual direct air releases"
+      flow_role: "grinding and mineral-handling dust releases"
       record_type: "measurement and emissions records"
       raw_fields: "identified outlet and diffuse source, control and operating status, time interval, concentration and compatible air volume, size fraction, coverage, measured or estimated data and uncertainty"
       collection_method: "Use representative site measurements or a documented site-specific method for the defined source. Record missing coverage."
       unit: "mg/m3 and m3 on stated conditions, followed by kg"
       frequency: "Per source test and linked operating interval"
       temporal_coverage: "Representative of matched cohort operation, including known abnormal intervals"
-      site_scope: "Actual outlets and diffuse sources within the grinder"
-      aggregation_rule: "Combine disjoint contributions of a defined particulate metric and apply a supported cohort share. Track evidenced additional emission species individually."
+      site_scope: "Grinding and mineral-handling outlets and diffuse dust sources within the grinder"
+      aggregation_rule: "Combine disjoint contributions of a defined mineral particulate metric and apply a supported cohort share. Use coll_diesel for diesel exhaust."
       quality_evidence: "Test or source record, operating log, measurement coverage and uncertainty."
+    - protocol_id: coll_diesel
+      process_id: "finish_grind_line"
+      flow_role: "diesel supply, consumption and exhaust"
+      record_type: "fuel, equipment, release and provider records"
+      raw_fields: "equipment ID and class, actual operator and source coverage, duty and load including idle, rated power when needed, technology and aftertreatment condition, issued fuel, opening and closing stocks, returns, transfers and spills, fuel specification, density and net calorific value as needed, carbon origin and sulfur where applicable, measured species and fractions or factor source, edition, applicability, basis and units, linked cohort share"
+      collection_method: "Meter fuel burned or reconcile stock and issue records to actual fuel burned by equipment and interval. Match exhaust measurements or activity and factor to actual duty and source. Verify provider coverage against the included operation. Resolve exclusive source coverage. Apply a_combustion to nonoverlapping source intervals. Record the fate of unburned losses separately. Normalize through c_normalize."
+      unit: "Original fuel units and kg, MJ or TJ for energy factors, kWh for engine work, kg per species or fraction"
+      frequency: "Each equipment and duty interval and change in fuel or controls"
+      temporal_coverage: "Matched operations and cohort, including linked idling and pre-release rework"
+      site_scope: "Included mobile handling engines and any actual stationary diesel source serving the included operation"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Meter or reconciled fuel logs, fuel carbon records, operating and control logs, test or original factor with compatibility and unit conversions, provider coverage and attribution."
   calculation_rules:
     - id: c_net_accepted
       applies_to: "finish_grinding_service"
@@ -539,6 +760,28 @@ dataset_production:
       output: "Nonoverlapping attributable particulate mass in kg"
       source_ids:
         - jrc-clm-bref-2013
+    - id: c_diesel_fuel
+      applies_to: "site_diesel and other included diesel sources"
+      rule: "Use metered fuel actually burned. When reconciling fuel use by equipment and interval, add opening stock and documented receipts and deduct closing stock, returns, transfers away, spills and other unburned losses. Investigate unclosed differences as gaps. Convert volume using documented density at matching conditions. Convert consumed mass to energy using matching net calorific value for a factor expressed on that basis. Calculate the fuel-supply amount separately as burned fuel plus documented cohort-attributable noncombustion fuel losses, counting their upstream burden once and recording the loss fate separately. Exclude remaining stock, returned fuel and quantities for other cohorts. Use only the burned amount for fuel-based exhaust activity."
+      inputs:
+        - coll_diesel
+        - a_combustion
+      output: "Attributable diesel fuel supply and burned mass in kg with the compatible activity basis"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
+    - id: c_diesel_air
+      applies_to: "diesel air exchanges"
+      rule: "For each source, interval and species use representative measured emitted mass or multiply matching activity by its factor and convert to kg of that species or particle fraction. For concentration measurements, pair the concentration with matching exhaust volume on the same interval and wet or dry and reference conditions. Convert mg/m3 times m3 to kg by dividing by 1,000,000. Use fuel actually burned for fuel mass, volume or energy factors and engine work for work-based factors. Derive work from rated power, a supported load fraction and duration by duty state where needed. Match equipment class, duty, fuel, technology, controls and factor units. Use off-road guidance for mobile handling equipment and stationary GHG guidance only for an actual in-scope stationary source. For CO2 use origin-resolved measurement, origin-specific factors or a fuel carbon balance with documented carbon content and oxidation treatment. For the carbon balance multiply the mass of carbon from each origin oxidized to CO2 by 44/12. Split fossil and biogenic carbon once and disclose any full-oxidation assumption. Track CH4 and N2O as kg of each gas. Match material pollutant species and PM fractions to source and controls. Use stationary pollutant measurements or a source-matched method for an actual stationary unit. Report additional material substances through individual evidenced exchanges. Use one method per source, interval and species or fraction. Apply a_combustion and pass each attributable mass A_i to c_normalize."
+      inputs:
+        - coll_diesel
+        - c_diesel_fuel
+        - a_combustion
+      output: "Attributable kg by emitted species or nonoverlapping fraction"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - ipcc-stationary-combustion-2006
+        - epa-nonroad-diesel-exhaust-2021
     - id: c_normalize
       applies_to: "all inventory exchanges"
       rule: "Normalize A_i / Q per 1 kg reference flow once Q is positive and closed and exchanges are attributed to the same cohort. The service has a fixed reference amount of 1 kg. The conforming custody transfer has the same measured mass as Q but remains a separate record."
@@ -547,6 +790,8 @@ dataset_production:
         - c_stock_close
         - c_shared_load
         - c_air
+        - c_diesel_fuel
+        - c_diesel_air
         - "attributed direct records"
       output: "Exchange amount per 1 kg of the delivered service"
       source_ids:
@@ -573,6 +818,10 @@ dataset_production:
       applies_to: "capture and measured releases"
       requirement: "Report measured, estimated, unavailable, and inapplicable items distinctly. Where evidence covers only part of the mill's emission sources or a fraction of particulate, disclose that coverage. Avoid adding both captured waste and its assumed uncontrolled emission or overlapping particulate fractions."
       evidence: "coll_air, coll_residual and explicit coverage."
+    - id: q_diesel
+      applies_to: "diesel applicability and evidence"
+      requirement: "Record measurement, estimation, gaps and inapplicability separately by equipment, source and pollutant. Use inapplicable only with evidence that the exchange is absent. Record any unknown carbon origin, unmatched factor, missing species or size fraction, or unverified provider coverage as a specific gap. Keep aggregate NOx or hydrocarbon data as evidence until material species can be attributed and quantified individually."
+      evidence: "coll_diesel with equipment, representative source, pollutant coverage and provider boundary evidence."
 validation_rules:
   - rule_id: v_scope
     applies_to: "transaction and product"
@@ -593,6 +842,14 @@ validation_rules:
     source_ids:
       - icmai-cement-audit-2020
       - jrc-clm-bref-2013
+  - rule_id: v_diesel
+    applies_to: "diesel supply, exhaust and provider boundaries"
+    rule: "For actual included diesel operation verify burned fuel, separate fuel supply and loss fates, compatible activity and factor units, carbon origin, gas mass and actual controls. Check that each source and interval is represented once through foreground exhaust or the provider. Verify that exhaust fractions are disjoint and that grinding dust is tracked separately. Keep kiln and calcination emissions in the upstream clinker model. Treat unresolved material coverage as incomplete, and verify that applicable emissions use the service Q once."
+    source_ids:
+      - ipcc-mobile-combustion-2006
+      - ipcc-stationary-combustion-2006
+      - epa-nonroad-diesel-exhaust-2021
+      - jrc-clm-bref-2013
   - rule_id: v_exchange
     applies_to: "format and downstream linkage"
     rule: "Verify one service reference and separate custody flows. Keep unresolved native flow identities and absent collection links explicit and verify actual compatible flow references before claiming native exchange readiness. Confirm the customer's upstream clinker inventory is linked only once in the combined cement system."
@@ -604,7 +861,7 @@ published_dataset_profile:
   downstream_use: "A service contribution to the customer's linked clinker-to-cement system for a compatible dry finish-grinding order."
   allowed_use: "Apply to an explicitly matched route, cement specification, gate and reporting cohort after reviewing representative site evidence, data quality and applicability."
   excluded_use: "A standalone cradle-to-gate cement or clinker dataset, a merchant clinker or cement sale, a proxy for kiln fuel, calcination or carbonation, or a route including separate bagging, transport, lime, plaster or concrete manufacturing."
-  required_metadata: "Order and fee and title, site and line, period and lot IDs, recipe and grade revision, quality and acceptance records, gate metrology, cohort, stocks, utilities, rework, residues, air-release coverage and linked upstream evidence."
+  required_metadata: "Order and fee and title, site and line, period and lot IDs, recipe and grade revision, quality and acceptance records, gate metrology, cohort, stocks, utilities, rework, residues, air-release coverage, applicable diesel equipment and fuel and factor evidence, exclusive provider coverage and linked upstream evidence."
   required_quality_disclosure: "Report measured and estimated coverage, compound and moisture bases, allocation with rationale, balance residuals, exclusions, uncertain or unresolved flow identities and absence of comparable default values."
   update_trigger: "Change in title, contractual scope, line, inputs, grade, cement specification, release gate, meters, residual fate, or emissions control requiring new representativeness or balances."
 data_sources:
@@ -636,9 +893,21 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, Cement, Lime and Magnesium Oxide BREF, 2013, JRC83006, sections 1.2.6–1.2.7, 1.3.3.2 and 1.4.4](https://publications.jrc.ec.europa.eu/repository/handle/JRC83006)"
     used_for: "Finish grinding, proportioning, separation, storage, utility and site dust control boundaries."
+  - id: "ipcc-mobile-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC, 2006 Guidelines, Vol. 2, Ch. 3, §§3.3.1.1–3.3.1.3, Eqs. 3.3.1–3.3.3, Table 3.3.1 and §3.2.1.2 on blended fuel carbon origin](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=33)"
+    used_for: "Industrial off-road fuel or engine-work activity and factors, equipment applicability, and fossil and biogenic CO2 reporting. National inventory methods do not establish a site factor."
+  - id: "ipcc-stationary-combustion-2006"
+    type: "official_guidance"
+    reference: "[IPCC, 2006 Guidelines, Vol. 2, Ch. 2, §§2.3.1–2.3.3, Eqs. 2.1 and 2.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11)"
+    used_for: "Conditional GHG method for an actual stationary source serving an included operation, classified by fuel and technology and using fuel actually burned."
+  - id: "epa-nonroad-diesel-exhaust-2021"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§4, 6–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Equipment and duty matching for diesel CO, aggregate NOx and PM, sulfur-based SO2, and the nested PM2.5 and PM10 metrics. This does not establish local factors or an NO and NO2 split."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dc6fd7f48abb61a9f2f5700603032948c23546149a1d414b9a1afa8dbff92c60"
+  source_sha256: "sha256:1e158d1f0650b2a95804eba23c59eb8f6edeee7021a9f0702d8e8b17350c5fab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7706"
@@ -649,10 +918,10 @@ normative_context:
           line: 61
           column: 1
         end:
-          offset: 10872
-          line: 81
+          offset: 11555
+          line: 82
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Grinder custody receipt of lot-identified, already formed Portland clinker continuously owned by the customer. Record received calcium sulfate and approved minor inputs by actual identity, origin and ownership. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-based grinding and finishing of customer-owned clinker into one conforming bulk cement grade are a narrower case of cement, lime and plaster manufacturing services. |\n| recursive_input_rule | Track feeds and resulting cement in the custody ledger, counting each external crossing once. Circulating material, dust recirculation and regrinding stay internal until a documented external release. Model manufacture of clinker and separately contracted operations in linked stages. |\n| upstream_dataset_requirement | Link upstream production of contractor-supplied utilities and consumables and treatment of documented outgoing wastes when required. For the combined cement system, link the actual attributable upstream customer clinker and other customer-supplied materials once, including material assigned to measured losses. |\n| disclosure | Report title, consideration, site, line, gate, grade, cohort, stock and rework, meters and shared-load attribution, emissions, each residue destination and upstream data links. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | finish_grind_line | Include receipt and internal handling, input metering, dry finish grinding and classification, silo hold, necessary cleaning and changeovers, dust collection, acceptance testing and gate weighing and release. Include attributable power and evidenced ancillary utility use across these stages and pre-release rework. | acc-ambuja-msa-2026, jrc-clm-bref-2013 |\n| b_gate | finish_grinding_service | Close at the documented first accepted bulk release at the grinder gate. Link the accept decision and weighing to the same physical release. Exclude later moves, repeat acceptance, rejected or held quantities, and release to a different grade from this grade's denominator. | acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| b_title | custody and linked cement system | Hold customer clinker, WIP and cement in a distinct material account. Capture actual ownership and supply of calcium sulfate and each minor input. Combine the service with the customer's linked material inputs once when modelling cement, keeping merchant sales, off-site transport and separately commissioned operations outside the service. | unsd-cpc3-2025, acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| b_dust | capture and direct releases | Record collected dust by mutually exclusive inventory, return, reuse or waste fate and account separately for actual post-control air releases. Keep upstream clinker kiln and calcination releases in the linked clinker model. Identify actual ancillary combustion or other emissions at the grinding site when present. The method assigns no default calcination release or carbonation uptake to grinding. | jrc-clm-bref-2013 |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Grinder custody receipt of lot-identified, already formed Portland clinker continuously owned by the customer. Record received calcium sulfate and approved minor inputs by actual identity, origin and ownership. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Fee-based grinding and finishing of customer-owned clinker into one conforming bulk cement grade are a narrower case of cement, lime and plaster manufacturing services. |\n| recursive_input_rule | Track feeds and resulting cement in the custody ledger, counting each external crossing once. Circulating material, dust recirculation and regrinding stay internal until a documented external release. Model manufacture of clinker and separately contracted operations in linked stages. |\n| upstream_dataset_requirement | Link upstream production of contractor-supplied utilities and consumables and treatment of documented outgoing wastes when required. For the combined cement system, link the actual attributable upstream customer clinker and other customer-supplied materials once, including material assigned to measured losses. |\n| disclosure | Report title, consideration, site, line, gate, grade, cohort, stock and rework, meters and shared-load attribution, emissions, each residue destination and upstream data links. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_route | finish_grind_line | Include receipt and internal handling, input metering, dry finish grinding and classification, silo hold, necessary cleaning and changeovers, dust collection, acceptance testing and gate weighing and release. Include attributable power and evidenced ancillary utility use across these stages and pre-release rework. | acc-ambuja-msa-2026, jrc-clm-bref-2013 |\n| b_gate | finish_grinding_service | Close at the documented first accepted bulk release at the grinder gate. Link the accept decision and weighing to the same physical release. Exclude later moves, repeat acceptance, rejected or held quantities, and release to a different grade from this grade's denominator. | acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| b_title | custody and linked cement system | Hold customer clinker, WIP and cement in a distinct material account. Capture actual ownership and supply of calcium sulfate and each minor input. Combine the service with the customer's linked material inputs once when modelling cement, keeping merchant sales, off-site transport and separately commissioned operations outside the service. | unsd-cpc3-2025, acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| b_dust | capture and direct releases | Record collected dust by mutually exclusive inventory, return, reuse or waste fate and account separately for actual post-control air releases. Keep upstream clinker kiln and calcination releases in the linked clinker model. Track grinding and mineral-handling dust separately from combustion exhaust. The method assigns no default calcination release or carbonation uptake to grinding. | jrc-clm-bref-2013 |\n| b_diesel | finish_grind_line | Include emissions from diesel actually burned during in-scope handling, including receipt, internal movements and bulk loading through first accepted release. Track any actual stationary diesel unit serving an included operation separately. For each included activity and interval, link a fuel-supply-only dataset and model direct exhaust in the foreground, or link an operation-provider dataset containing the same fuel supply and exhaust. Use one representation for that activity and interval. Exclude off-site carriage and keep kiln operation and clinker calcination upstream. | jrc-clm-bref-2013, ipcc-mobile-combustion-2006, ipcc-stationary-combustion-2006 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -689,18 +958,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21946"
+    - unit_id: "normative_30411"
       family: "allocation"
       span:
         start:
-          offset: 21946
-          line: 315
+          offset: 30411
+          line: 467
           column: 1
         end:
-          offset: 23768
-          line: 323
+          offset: 32715
+          line: 476
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | order-specific and dedicated operations | Subdivide by line, lot and order where records allow. Assign direct consumption, emissions, start-up, cleaning and rework by measured amounts. Carry attributable loads of open lots with those lots until closure. Retain identifiable failed work and waste of the same completed order in its cohort. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| a_shared | shared utilities, abatement and handling | Reconcile parent and child meters for the same interval. Allocate the measured shared residual using an evidenced physical driver reflecting the source demand, such as matched equipment run time under comparable demand or weighed handled mass for the same handling duty. Include all users in the driver denominator. Document the driver, measurement and attribution of idle and changeover loads. Use a separately justified estimate with uncertainty and data-gap disclosure when coverage is incomplete. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| a_material | accepted cement, retained stocks and residues | Keep accepted cement as a custody transfer linked to the one service. Assign same-order rework to that order and keep recovered material inside the boundary until it exits. Waste and returned unprocessed feed receive no co-product credit. If a verified recovered output has an independent beneficial use, disclose destination and quality and justify a separate multifunctionality treatment before applying any allocation or substitution. For any load shared with a different grade, document that grade separately and allocate jointly measured loads by the evidenced physical driver. | unsd-cpc3-2025, bdo-acc-ambuja-2026, jrc-clm-bref-2013 |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | order-specific and dedicated operations | Subdivide by line, lot and order where records allow. Assign direct consumption, emissions, start-up, cleaning and rework by measured amounts. Carry attributable loads of open lots with those lots until closure. Retain identifiable failed work and waste of the same completed order in its cohort. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| a_shared | shared utilities, abatement and handling | Reconcile parent and child meters for the same interval. Allocate the measured shared residual using an evidenced physical driver reflecting the source demand, such as matched equipment run time under comparable demand or weighed handled mass for the same handling duty. Include all users in the driver denominator. Document the driver, measurement and attribution of idle and changeover loads. Use a separately justified estimate with uncertainty and data-gap disclosure when coverage is incomplete. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| a_combustion | shared diesel sources | Assign dedicated fuel use and exhaust directly by equipment, fuel and operating interval. Allocate shared activity with metered fuel or engine work matched to load, using the comparable activity of all users. Assign idling and pre-release rework to attributable cohorts. Attribute fuel and combustion emissions consistently within each source and interval before summing the cohort shares. | ipcc-mobile-combustion-2006, jrc-clm-bref-2013 |\n| a_material | accepted cement, retained stocks and residues | Keep accepted cement as a custody transfer linked to the one service. Assign same-order rework to that order and keep recovered material inside the boundary until it exits. Waste and returned unprocessed feed receive no co-product credit. If a verified recovered output has an independent beneficial use, disclose destination and quality and justify a separate multifunctionality treatment before applying any allocation or substitution. For any load shared with a different grade, document that grade separately and allocate jointly measured loads by the evidenced physical driver. | unsd-cpc3-2025, bdo-acc-ambuja-2026, jrc-clm-bref-2013 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -717,12 +986,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21946
-              line: 315
+              offset: 30411
+              line: 467
               column: 1
             end:
-              offset: 21986
-              line: 315
+              offset: 30451
+              line: 467
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -737,18 +1006,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33809"
+    - unit_id: "normative_47780"
       family: "validation"
       span:
         start:
-          offset: 33809
-          line: 358
+          offset: 47780
+          line: 515
           column: 1
         end:
-          offset: 35368
-          line: 367
+          offset: 50062
+          line: 525
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | transaction and product | Confirm the distinct processor, retained customer clinker and cement title, a separately charged conversion, one qualifying dry grinding route, one grade, and first accepted bulk handoff at the grinder. Withhold applicability if evidence is missing or contradictory. | unsd-cpc3-2025, acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| v_reference | reference and acceptance | Require one positive, finite kg reference supported by the measured net actual first accepted releases. Verify signed acceptance, specification, gate and release weights. Reject inclusion of rejected, duplicated, held or later reshuffled mass in Q. | acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| v_cohort | stock, utility and process closure | Require matched stock, load and release records. Check unique allocation, mass reconciliation, rework, returns and dust fates. Treat unresolved material gaps as incomplete. A fee, site capacity or integrated cement benchmark cannot fill missing inventory. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| v_exchange | format and downstream linkage | Verify one service reference and separate custody flows. Keep unresolved native flow identities and absent collection links explicit and verify actual compatible flow references before claiming native exchange readiness. Confirm the customer's upstream clinker inventory is linked only once in the combined cement system. | unsd-cpc3-2025, jrc-clm-bref-2013 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | transaction and product | Confirm the distinct processor, retained customer clinker and cement title, a separately charged conversion, one qualifying dry grinding route, one grade, and first accepted bulk handoff at the grinder. Withhold applicability if evidence is missing or contradictory. | unsd-cpc3-2025, acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| v_reference | reference and acceptance | Require one positive, finite kg reference supported by the measured net actual first accepted releases. Verify signed acceptance, specification, gate and release weights. Reject inclusion of rejected, duplicated, held or later reshuffled mass in Q. | acc-ambuja-msa-2026, bdo-acc-ambuja-2026 |\n| v_cohort | stock, utility and process closure | Require matched stock, load and release records. Check unique allocation, mass reconciliation, rework, returns and dust fates. Treat unresolved material gaps as incomplete. A fee, site capacity or integrated cement benchmark cannot fill missing inventory. | icmai-cement-audit-2020, jrc-clm-bref-2013 |\n| v_diesel | diesel supply, exhaust and provider boundaries | For actual included diesel operation verify burned fuel, separate fuel supply and loss fates, compatible activity and factor units, carbon origin, gas mass and actual controls. Check that each source and interval is represented once through foreground exhaust or the provider. Verify that exhaust fractions are disjoint and that grinding dust is tracked separately. Keep kiln and calcination emissions in the upstream clinker model. Treat unresolved material coverage as incomplete, and verify that applicable emissions use the service Q once. | ipcc-mobile-combustion-2006, ipcc-stationary-combustion-2006, epa-nonroad-diesel-exhaust-2021, jrc-clm-bref-2013 |\n| v_exchange | format and downstream linkage | Verify one service reference and separate custody flows. Keep unresolved native flow identities and absent collection links explicit and verify actual compatible flow references before claiming native exchange readiness. Confirm the customer's upstream clinker inventory is linked only once in the combined cement system. | unsd-cpc3-2025, jrc-clm-bref-2013 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -765,12 +1034,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33809
-              line: 358
+              offset: 47780
+              line: 515
               column: 1
             end:
-              offset: 33831
-              line: 358
+              offset: 47802
+              line: 515
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -835,99 +1104,138 @@ normative_context:
           line: 79
           column: 1
         end:
-          offset: 10870
+          offset: 10856
           line: 79
-          column: 464
+          column: 450
+    - pointer: "/system_boundary/rules/4"
+      rule_id: "b_diesel"
+      identity_kind: "explicit"
+      unit_id: "normative_7706"
+      source_span:
+        start:
+          offset: 10857
+          line: 80
+          column: 1
+        end:
+          offset: 11553
+          line: 80
+          column: 697
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21946"
+      unit_id: "normative_30411"
       source_span:
         start:
-          offset: 22059
-          line: 319
+          offset: 30524
+          line: 471
           column: 1
         end:
-          offset: 22457
-          line: 319
+          offset: 30922
+          line: 471
           column: 399
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21946"
+      unit_id: "normative_30411"
       source_span:
         start:
-          offset: 22458
-          line: 320
+          offset: 30923
+          line: 472
           column: 1
         end:
-          offset: 23061
-          line: 320
+          offset: 31526
+          line: 472
           column: 604
     - pointer: "/allocation_rules/2"
-      rule_id: "a_material"
+      rule_id: "a_combustion"
       identity_kind: "explicit"
-      unit_id: "normative_21946"
+      unit_id: "normative_30411"
       source_span:
         start:
-          offset: 23062
-          line: 321
+          offset: 31527
+          line: 473
           column: 1
         end:
-          offset: 23766
-          line: 321
+          offset: 32008
+          line: 473
+          column: 482
+    - pointer: "/allocation_rules/3"
+      rule_id: "a_material"
+      identity_kind: "explicit"
+      unit_id: "normative_30411"
+      source_span:
+        start:
+          offset: 32009
+          line: 474
+          column: 1
+        end:
+          offset: 32713
+          line: 474
           column: 705
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_33809"
+      unit_id: "normative_47780"
       source_span:
         start:
-          offset: 33904
-          line: 362
+          offset: 47875
+          line: 519
           column: 1
         end:
-          offset: 34269
-          line: 362
+          offset: 48240
+          line: 519
           column: 366
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_33809"
+      unit_id: "normative_47780"
       source_span:
         start:
-          offset: 34270
-          line: 363
+          offset: 48241
+          line: 520
           column: 1
         end:
-          offset: 34606
-          line: 363
+          offset: 48577
+          line: 520
           column: 337
     - pointer: "/validation_rules/2"
       rule_id: "v_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_33809"
+      unit_id: "normative_47780"
       source_span:
         start:
-          offset: 34607
-          line: 364
+          offset: 48578
+          line: 521
           column: 1
         end:
-          offset: 34959
-          line: 364
+          offset: 48930
+          line: 521
           column: 353
     - pointer: "/validation_rules/3"
-      rule_id: "v_exchange"
+      rule_id: "v_diesel"
       identity_kind: "explicit"
-      unit_id: "normative_33809"
+      unit_id: "normative_47780"
       source_span:
         start:
-          offset: 34960
-          line: 365
+          offset: 48931
+          line: 522
           column: 1
         end:
-          offset: 35366
-          line: 365
+          offset: 49653
+          line: 522
+          column: 723
+    - pointer: "/validation_rules/4"
+      rule_id: "v_exchange"
+      identity_kind: "explicit"
+      unit_id: "normative_47780"
+      source_span:
+        start:
+          offset: 49654
+          line: 523
+          column: 1
+        end:
+          offset: 50060
+          line: 523
           column: 407
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -956,27 +1264,27 @@ normative_context:
           column: 194
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21946"
+      unit_id: "normative_30411"
       source_span:
         start:
-          offset: 21946
-          line: 315
+          offset: 30411
+          line: 467
           column: 1
         end:
-          offset: 21986
-          line: 315
+          offset: 30451
+          line: 467
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33809"
+      unit_id: "normative_47780"
       source_span:
         start:
-          offset: 33809
-          line: 358
+          offset: 47780
+          line: 515
           column: 1
         end:
-          offset: 33831
-          line: 358
+          offset: 47802
+          line: 515
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -985,5 +1293,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dc6fd7f48abb61a9f2f5700603032948c23546149a1d414b9a1afa8dbff92c60"
-  generated_content_sha256: "sha256:258fee42947150d1318858540a5ba5427d781f2ca04cc2054b915ee71ef20eb7"
+    sha256: "sha256:1e158d1f0650b2a95804eba23c59eb8f6edeee7021a9f0702d8e8b17350c5fab"
+  generated_content_sha256: "sha256:5cd45884b84989d294cc6a5ed648ed3ccba872f3dd69585bb14f0580491bbdd5"

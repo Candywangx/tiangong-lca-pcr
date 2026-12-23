@@ -78,6 +78,7 @@ Record these qualifiers in the foreground metadata or a traceable attached regis
 | `foreground_activity` | immediate_diesel_response | Include attributable dispatch travel, on-site resource use, incident-specific hired resources, corrective work and stock movements within the phase, and the field activities needed to document stand-down and first custody. Track actual use and distances or operating hours as attribution evidence, with distinct provider coverage for each item. Separate rescue, firefighting, traffic control and subsequent remediation even when the same payer or invoice covers them. | wa-des-emergency-09321; irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
 | `first_custody` | recovered_material | For each recovered lot require actual first authorized custody evidenced by a signed receiving record for the declared incident, including accountable on-site custody at stand-down where supported. Record material identity, net measure or explicit gap, holder, transfer time, actual recipient and downstream owner. A receiving record filed later can document an earlier transfer. Any open or undocumented custody gate prevents counting the service as closed. Track later verified facility receipt and treatment fate separately with manifest links. Subsequent movement and treatment belong outside the response inventory even where bundled on the invoice. | phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; wa-des-emergency-09321 |
 | `starting_spill_and_releases` | incident_material_balance | Maintain a separate starting condition and fate ledger for the pre-existing spilled diesel. Use separate amounts for the initial estimate, observed recovered material by lot, observed retained material and substantiated actual releases. With evidence of an elementary release attributable to the provider's in-scope work, use the actual substance and receiving compartment. Preserve unresolved differences. | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
+| `response_engine_and_service_coverage` | dispatch vehicles, field equipment and hired work | Map each covered asset and activity to directly modelled fuel and exhaust or a compatible full-use provider inventory. Record coverage of dispatch, stand-down, correction and separate downstream activity. For fuel modelled directly use supply-only background. Omit separately modelled fuel supply, exhaust and other resources only to the extent that the provider inventory actually covers them. Document gaps for partial supplier coverage and exclude downstream transport or treatment from a bundled invoice. | irvine-diesel-incident-2016; epa-mobile-ghg; jrc-ilcd-inventory-2010 |
 
 ## 6. Process Inventory Structure
 
@@ -97,11 +98,11 @@ Maintain incident, event, provider and time identifiers in the foreground ledger
 
 ###### Diesel purchased for response activities (`response_diesel`)
 
-Record diesel actually consumed by directly modelled travel and field assets. Track travel and field fuel separately in the activity ledger, then combine only like diesel purchases with matching supply boundaries. Keep fugitive incident diesel and additive or other fuels separate.
+Record grade-matched supplied diesel for directly modelled travel and field assets under `response_fuel_burn_split`. Combine only like fuel purchases with matching supply boundaries. Record other actual fuels or a nonmatching blend as separate verified inputs. Keep the original incident diesel outside the response fuel ledger.
 
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
-- Amount rule: Use attributable measured mass or a measured volume converted with applicable density. Reconcile overlapping asset records and purchased service coverage before normalization.
+- Amount rule: Reconciled attributable supplied mass for qualifying closed episodes divided by N, with verified volume and applicable density converted before normalization.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -166,6 +167,21 @@ Record a documented reconditioned steel drum attributable to the response. Estab
 - Evidence kind: `source_rule`
 - Sources: `irvine-diesel-incident-2016`, `jrc-ilcd-inventory-2010`
 
+###### Polypropylene oil sorbent pad (`polypropylene_sorbent_pad`)
+
+Use only when purchasing and deployment records identify a polypropylene pad used for the included paved incident. Use actual net dry pad mass. Separate verified unused or reusable returns and record products of other compositions individually.
+
+- Selected flow: Polypropylene oil sorbent pad
+- Flow property / unit: Mass / kg
+- Amount rule: Stock-adjusted dry mass of attributable polypropylene pads divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_synthetic_sorbent`
+- Sources: `epa-sorbent-guidance-2024`; `irvine-diesel-incident-2016`
+
 #### Outputs
 
 ##### Product flows
@@ -228,21 +244,141 @@ Use only for a distinct aqueous lot from the in-scope response with recorded die
 - Evidence kind: `source_rule`
 - Sources: `irvine-diesel-incident-2016`, `jrc-ilcd-inventory-2010`
 
+###### Diesel-contaminated spent polypropylene pad (`spent_polypropylene_sorbent_pad`)
+
+Use only when separately identified and taken into verified first authorized custody as waste. Weigh pad and retained load together as the net waste stream, excluding drum tare and separately recovered free liquid. Document mixed sorbent handoff as one actual stream. Keep estimated content as balance evidence when supported.
+
+- Selected flow: Diesel-contaminated spent polypropylene pad
+- Flow property / unit: Mass / kg
+- Amount rule: Net wet mass of segregated waste accepted at first authorized custody divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_synthetic_sorbent`
+- Sources: `epa-sorbent-guidance-2024`; `irvine-diesel-incident-2016`
+
 ##### Elementary flows
 
 ###### Fossil carbon dioxide emitted to air (`combustion_co2_air`)
 
-Record direct fossil carbon dioxide from directly modelled response diesel combustion when supported by measurement or an evidenced applicable factor. Fuel production emissions and direct combustion already carried by an included provider dataset remain separately accounted.
+Record directly modelled exhaust fossil carbon dioxide using measured or compatible fuel-based evidence. Separate the fossil fraction by documented fuel carbon origin. Background supply-only burdens and full-use provider coverage follow `response_engine_and_service_coverage`.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use traceable emission measurement or multiply compatible attributable fossil diesel activity by a documented source-specific emission factor for the relevant activity and basis.
+- Amount rule: Attributable measured or calculated fossil carbon dioxide emitted for qualifying closed episodes divided by N.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
 - Sources: `us-epa-ghg-emission-factors`, `jrc-ilcd-inventory-2010`
+
+###### Biogenic carbon dioxide from response exhaust to air (`response_exhaust_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from response exhaust to air (`response_exhaust_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from response exhaust to air (`response_exhaust_n2o`)
+
+Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`
+
+###### Carbon monoxide from response exhaust to air (`response_exhaust_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from response exhaust to air (`response_exhaust_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Sulfur dioxide from response exhaust to air (`response_exhaust_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from response exhaust to air (`response_exhaust_pm25`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass for qualifying closed episodes divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_response_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
 
 ## 7. Allocation and Co-product Handling
 
@@ -263,16 +399,19 @@ Record direct fossil carbon dioxide from directly modelled response diesel combu
 | `cp_materials` | `immediate_diesel_response` | Physical supply and contractor evidence | Supplier, material issue and provider records | item identity and lot, issue and unused return, measured mass or units, metered water, provider scope and quantities, excluded case or phase, evidence of nonuse or missing fields | Match receipts and physical use to events. Use documented measurements, mass per supplied item or compatible provider records. Separate wholesale purchases, bundled charges and shared activity. | Native quantity per exchange | Each issue, return, documented use or contractor entry | Authorized dispatch through confirmed stand-down | Declared site and attributable separate provider activities | Net attributable quantities by distinct resource and episode after removing overlap. Place unassigned values in a separate discrepancy record. | Matched stock and return records, original unit evidence, contractual scope reconciled with actual use records |
 | `cp_custody` | `immediate_diesel_response` | Material fate and first custody | Lot ledger, signed manifests and receiving records | incident and lot IDs, material identity and classification, gross and tare or measured net mass and time, moisture or composition basis, holder and recipient, actual transfer time and signature, receiving record or on-site retention authority, later facility and fate, parent and child lot IDs and discrepancies | Reconcile actual lot movements to contemporaneous first custody and later receiving evidence. Record authorized retained stock, known fate gaps, and separate downstream owners. Use direct lot evidence for non-generation where applicable. | kg net by distinct documented fraction and lot | Each lot movement, split, correction or receipt | First in-scope record through verification of first custody, with later evidence kept separately | Declared response site and recorded custody interfaces | Deduplicate lot movement records. Count only the first qualifying transfer for each mass quantity, preserving balances for splits and on-site retention. | Authenticated first receiving record, matched scale evidence, actual facility receipt or declared onward gap |
 | `cp_releases` | `immediate_diesel_response` | Attributable direct environmental releases | Measurement, activity-factor and incident fate ledger | source and phase, fuel activity and numerator ownership, factor and version, original units, substance, receiving compartment, measurement and uncertainty, original incident quantity separately, included and excluded provider coverage | Read actual measurement or documented activity and a compatible factor. Establish cause, scope and compartment. Carry unresolved actual releases transparently without allocating original incident release to the service. | kg per substance and compartment | Each evidenced direct release or relevant activity period | Authorized dispatch through confirmed stand-down | Attributable directly modelled activity and actual receiving compartment | Sum matched, non-overlapping releases by substance and compartment and keep unquantified releases explicit. | Measurement trace or factor and unit evidence, provider overlap check, and substantiated uncertainty |
+| `cp_response_engine_exhaust` | `immediate_diesel_response` | Response fuel supply, engine activity and exhaust | Asset, engine and fuel ledger linked to service/test records | event, owner and asset/engine ID, operating interval and task, vehicle class and model year, independent engine type, rating and year, actual fuel grade, blend and sulfur, measured fuel with return/circulation and stocks, delivered or net-burning meter basis, documented recovery and unburned losses, dispatch distance, starts, idle, loaded PTO or separate engine time and load, exhaust controls, actual outlet, ambient conditions, method and its unit and coverage | Distinguish road travel and idle from stationary loaded truck-engine PTO and independent pump, vacuum or washer engines, where used. Identify whether the truck engine, separate engine or electric drive powered each item. Check counter scope, subtract bypass or return where metered and reconcile against supplies and actual engine records. Verify species mass or concentration with matching exhaust volume, or match emission model/factor to actual equipment and duty. Link contracted activity to specific dataset coverage. | kg by fuel or emission, L, km, h, starts and applicable work units | each covered duty mode, supply/stock change and release measurement | authorized dispatch through actual first valid stand-down and custody with attributable corrections | dispatch route, working area and actual outlet | per reference flow | work and meters, equipment/controls documentation, fuel properties, sampling or factor source, beneficiary and boundary checks, uncertainty and gaps |
+| `cp_synthetic_sorbent` | `immediate_diesel_response` | Polypropylene sorbent use and waste | Purchase, issue, scale and custody records | product composition and form, lot, net dry issue, usable returns, retained stock, incident, contaminated material and original spill fraction where separately supported, net and tare measured first-custody mass and receiver | Match actual deployed pads by lot to same incident. Preserve custody records and keep separately recovered diesel and water distinct. Identify actual mixed waste once if streams are inseparable. | kg dry supply and kg net waste | each issue, collection, stock close and first custody | matched response and traceable first transfer | working surface and verified first custodian | per reference flow | product specification, calibrated tare, receivers and link to usage ledger |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `episode_count` | closed_diesel_response | N is the count of distinct linked incident IDs that each pass paid authorization, site and diesel eligibility, confirmed first stand-down and first custody reconciliation in the declared cohort. N must be a positive integer. One qualifying case contributes one count. | cp_episode, cp_custody | Eligible incident count N in item | unsd-cpc-30-notes; irvine-diesel-incident-2016 |
-| `incident_normalization` | immediate_diesel_response | For each homogeneous exchange, intensity = reconciled attributable quantity for the same N closed episodes divided by N. Include within-phase rework and preserve native units. For compatible pools sum physically comparable numerators and distinct closure counts before division. | N, cp_energy, cp_materials, cp_custody, cp_releases | Exchange quantity per 1 item of verified closed response | jrc-ilcd-inventory-2010 |
+| `incident_normalization` | immediate_diesel_response | For each homogeneous exchange, intensity = reconciled attributable quantity for the same N closed episodes divided by N. Include within-phase rework and preserve native units. For compatible pools sum physically comparable numerators and distinct closure counts before division. | N, cp_energy, cp_materials, cp_custody, cp_releases, response_fuel_burn_split, direct_combustion, cp_synthetic_sorbent | Exchange quantity per 1 item of verified closed response | jrc-ilcd-inventory-2010 |
 | `shared_quantity` | shared foreground resources | In-scope use equals dedicated measured use plus the measured shared residual multiplied by the incident's measured causal driver divided by the matched total driver. Require a finite positive driver total and reconcile all beneficiary shares to the residual. | cp_energy, cp_materials | Reconciled attributable quantity and independently recorded unassigned share | jrc-ilcd-inventory-2010 |
 | `net_waste_quantity` | recovered material lots | Use measured net mass or net mass = gross mass minus same-lot measured tare. Retain separate streams and verified lot split lineage. With a measured composition basis, sum diesel content across disjoint measured lots. Keep unknowns and starting estimate uncertainty visible, without inferring an emission or forcing mass closure. | cp_episode, cp_custody, cp_releases | Net custody masses and qualified material fate ledger | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
-| `direct_combustion` | combustion_co2_air | Use direct measured emissions or compatible attributable fuel activity multiplied by the selected fossil carbon dioxide factor for that activity. Match mass, volume or energy basis and fuel composition with documented conversion before multiplying. Exclude direct releases already covered by the selected provider inventory. | cp_energy, cp_releases | Attributable direct fossil carbon dioxide in kg | us-epa-ghg-emission-factors; jrc-ilcd-inventory-2010 |
+| `response_fuel_burn_split` | response diesel supply and burn only | Reconcile beginning usable stock plus fuel received to ending usable stock, unused and outward returns, measured burn, separately evidenced unburned loss and unresolved difference. Transfers among covered tanks and repeat meter records cancel within the same physical supply. Use attributable burn plus documented attributable noncombustion loss once for the corresponding supplied fuel, excluding recovered usable stock carried or returned. Use burn alone for fuel-based exhaust factors. Record the actual fate of unburned losses independently, and keep original spill diesel and other incidents out of these fuel totals. Use auxiliary-engine and truck-engine fuel separately by verified grade. | cp_response_engine_exhaust, cp_energy, cp_releases | Attributable supplied and burned fuel by grade and documented loss fate, before incident normalization | epa-mobile-ghg; jrc-ilcd-inventory-2010 |
+| `direct_combustion` | directly modelled response exhaust | By asset, mode and pollutant use measured mass, representative concentration times compatible exhaust volume, or applicable activity times a documented compatible factor. Use matched road distance or starts/running/idle, measured fuel burn, or separately verified work or operating time and load according to the factor basis. Verify coverage by source class, engine year, temperature, load, aftertreatment and fuel. A driving or ordinary idle factor cannot represent loaded stationary truck PTO without demonstrated applicability. An independent engine requires its own category and activity, and electric drives use their documented supply. Keep fossil and biogenic CO2, NOx reporting basis, and particulate cut consistent and nonoverlapping. Keep measured and modelled results for the same source interval disjoint. Fuel surcharges and estimates of original spill volume supply no activity or emission quantity. | cp_response_engine_exhaust, cp_releases, response_fuel_burn_split | Attributable direct exhaust mass by pollutant and source before incident normalization | epa-mobile-ghg; ipcc-mobile-combustion-2006; epa-moves6-overview-2026; epa-nonroad-ci-exhaust |
 
 ### Data Quality Requirements
 
@@ -317,3 +456,8 @@ Record direct fossil carbon dioxide from directly modelled response diesel combu
 | uscg-east-windsor-claim | dataset | [U.S. Coast Guard National Pollution Funds Center, determination 909066-001, 5 March 2009](https://www.uscg.mil/Portals/0/npfc/Claims/2009/909066-001%20Unsigned%20determination%20RC%20Paid_Redacted.pdf) | Evidence from a paid contractor response and review of daily records and waste manifests. Storm-drain impact puts the complete East Windsor case outside the paved-only boundary. |
 | jrc-ilcd-inventory-2010 | handbook | [European Commission JRC, ILCD Handbook General Guide for Life Cycle Assessment, §§6.9.3 and 7.3](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | Allocation hierarchy, primary inventory measurements and single accounting of purchased and foreground burdens |
 | us-epa-ghg-emission-factors | method_factor | [U.S. EPA, GHG Emission Factors Hub, mobile and stationary combustion](https://www.epa.gov/climateleadership/ghg-emission-factors-hub) | Example of source- and activity-specific combustion factors with explicit input units. Dataset authors record the applicable edition and assumptions. |
+| ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-nonroad-ci-exhaust | method_factor | [U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated. |
+| epa-sorbent-guidance-2024 | official_guidance | [U.S. EPA, Guidance for Listing Products on the NCP Product Schedule and NCP Sorbent Product List, ch. 5, PDF p. 31](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31) | Polypropylene is one possible verified sorbent composition. The incident invoice identifies absorbent, but does not establish polymer identity, mass or efficacy. |

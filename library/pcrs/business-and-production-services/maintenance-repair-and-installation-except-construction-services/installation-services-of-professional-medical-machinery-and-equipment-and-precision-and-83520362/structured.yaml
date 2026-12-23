@@ -129,9 +129,9 @@ process_inventory:
           name: "Motor gasoline"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Use for an attributable leg in an installer-operated gasoline vehicle. Reconcile recorded consumption to the vehicle, fuel grade and trip."
+          description: "Use separately inventoried gasoline only for an actual attributable contractor trip and verified supplied grade and blend. Preserve the observed phase and visit boundary."
           amount:
-            expression: "Sum the attributed recorded litres of motor gasoline and divide by the accepted count."
+            expression: "Actual attributable litres burned plus documented attributable unburned losses, divided by N. Record the actual blend supply once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -140,6 +140,7 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
+                - epa-mobile-combustion-2023
                 - ghgp-product-standard-2011
             ranges: []
         - row_id: trip_diesel
@@ -147,9 +148,9 @@ process_inventory:
           name: "Road diesel"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Use for an attributable leg in an installer-operated diesel vehicle. Reconcile recorded consumption to the vehicle, fuel grade and trip."
+          description: "Use separately inventoried road diesel only for an actual attributable contractor trip and its verified supplied grade and blend. Preserve the observed phase and visit boundary."
           amount:
-            expression: "Sum the attributed recorded litres of road diesel and divide by the accepted count."
+            expression: "Actual attributable litres burned plus documented attributable unburned losses, divided by N. Record the actual blend supply once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -158,6 +159,7 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
+                - epa-mobile-combustion-2023
                 - ghgp-product-standard-2011
             ranges: []
         - row_id: trip_charging
@@ -211,7 +213,7 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Represent only independently inventoried direct combustion in installer-operated vehicles with a compatible measured value or verified factor. Account separately for other evidenced species. Check that upstream fuel or transport processes do not already cover these releases."
+          description: "Report measured or compatibly calculated fossil CO2 from actual attributable combustion. Match fuel grade and verified fossil carbon share for the burned fuel. Report verified biogenic CO2 separately and disclose an unresolved split with any supported total."
           amount:
             expression: "Sum attributable fossil CO₂ mass and divide by the accepted count."
             value_mode: "calculated_value"
@@ -222,7 +224,134 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
+                - epa-mobile-combustion-2023
                 - ghgp-product-standard-2011
+            ranges: []
+        - row_id: trip_methane
+          role: "Methane from road tailpipe to air"
+          name: "Methane from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: trip_nitrous_oxide
+          role: "Nitrous oxide from road tailpipe to air"
+          name: "Nitrous oxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: trip_biogenic_co2
+          role: "Biogenic carbon dioxide from road tailpipe to air"
+          name: "Biogenic carbon dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: trip_carbon_monoxide
+          role: "Carbon monoxide from road tailpipe to air"
+          name: "Carbon monoxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured or calculated CO mass matched to the attributable vehicle and operating phases."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: trip_nox
+          role: "Nitrogen oxides from road tailpipe to air"
+          name: "Nitrogen oxides from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: trip_exhaust_pm25
+          role: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          name: "Primary road tailpipe particulate matter ≤ 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-moves6-road
+            ranges: []
+        - row_id: trip_sulfur_dioxide
+          role: "Sulfur dioxide from road tailpipe to air"
+          name: "Sulfur dioxide from road tailpipe to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate."
+          amount:
+            expression: "Supported attributable quantity divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-road-fuel-sulfur
             ranges: []
   - id: projector_installation
     label: "Onsite projector handling, fit-up and optical verification"
@@ -252,7 +381,7 @@ process_inventory:
           name: "Portable material lift rental service"
           flow_type: "product"
           property_unit: "Time / h"
-          description: "Use a separately purchased and evidenced rental only for its attributable handling use, matching supplier coverage to onsite energy and operator travel records. Job-owned reusable equipment stays in the use ledger and its service share follows the applicable capital-equipment policy."
+          description: "Document actual rented lift and attributable use only if required inside the prepared-booth fit-up. Verify its prime energy, evidence of separately identifiable use and corresponding rental package scope. Retain energy included in a linked full-service boundary once."
           amount:
             expression: "Sum evidenced lift-use hours on the supplier-compatible basis and divide by the accepted count."
             value_mode: "calculated_value"
@@ -270,7 +399,7 @@ process_inventory:
           name: "Low-voltage grid electricity for local optical checks"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Use isolated metering of the projector and attributable test equipment for the local check, including test warm-up, cool-down and failed repeats where applicable. Retain the actual configuration and test interval."
+          description: "Use only measured and attributable electricity for the local in-gate optical check and its actual lit technology or device. Keep routine exhibition and unrelated booth loads separate."
           amount:
             expression: "Sum distinct attributed local check energy and divide by the accepted count."
             value_mode: "calculated_value"
@@ -289,7 +418,7 @@ process_inventory:
           name: "Low-voltage grid electricity for temporary booth ventilation"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include only an evidenced incremental temporary ventilation load due to the covered job. Keep it distinct from the measured test circuit and exclude routine booth conditioning."
+          description: "Include actual incremental temporary extraction electricity only when it is part of the defined local check and distinctly measured or supported by a matched attributable observation. Verify actual model, separate equipment and provider and meter coverage."
           amount:
             expression: "Sum the separately attributed temporary ventilation energy and divide by the accepted count."
             value_mode: "calculated_value"
@@ -483,7 +612,7 @@ dataset_production:
       flow_role: "Mobilization energy, transport and direct releases"
       record_type: "Trip, fuel, charging and supplier activity records"
       raw_fields: "trip leg and visit IDs, vehicle and mode, distance, purpose and other stops, recorded fuel grade or charging sessions, transport service coverage, fuel data and emission boundary, attribution driver"
-      collection_method: "Match timed trips and revisit logs to orders. Collect odometer or telemetry, relevant fuel or charging measurements and supplier mode data. Verify direct emission factor provenance, fuel basis and compartment only for a separately inventoried direct release."
+      collection_method: "Match timed trips and revisit logs to orders. Collect odometer or telemetry, relevant fuel or charging measurements and supplier mode data. Verify direct emission factor provenance, fuel basis and compartment only for a separately inventoried direct release. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed."
       unit: "km, L, kWh, kg"
       frequency: "Each relevant trip leg, charging or fuel record and revision"
       temporal_coverage: "All attributable outbound, return, shared and repeat activity across the closed cohort"
@@ -495,7 +624,7 @@ dataset_production:
       flow_role: "Handling and local optical-check power and equipment use"
       record_type: "Meter or submeter record, time log and lift record"
       raw_fields: "meter ID and precision, start and end readings or timed intervals, measured idle or unrelated load, site supply, test stage and attempt, duration, lift asset and utilization, rental scope and resources covered"
-      collection_method: "Isolate metered energy by load and time. If shared, document the independently measured or attributable test share and baseline. Check against tool, lift and test logs. Capture standby attributable to the attempt and incremental service-specific ventilation only if separated from routine demand."
+      collection_method: "Isolate metered energy by load and time. If shared, document the independently measured or attributable test share and baseline. Check against tool, lift and test logs. Capture standby attributable to the attempt and incremental service-specific ventilation only if separated from routine demand. Record actual projector model and light technology, approved local check phase, test and temporary extraction meter coverage and unrelated booth baseline. Confirm rented handling asset ID, actual prime energy and consumed amount or verified provider scope, and resolve rented supply, test and handling meter overlaps. Do not infer pollutant release or refrigerant loss from the existence of ventilation."
       unit: "kWh, h"
       frequency: "Each relevant power interval and handling asset movement or use"
       temporal_coverage: "First installation activity, all failed or repeat checks and subsequent applicable closeout"
@@ -550,12 +679,14 @@ dataset_production:
         - ghgp-product-standard-2011
     - id: calc_projector_trip_activity
       applies_to: "trips, fuel and direct combustion"
-      rule: "Sum dedicated travel plus evidenced shares by mode. In separate direct combustion modelling, apply only measured or verified factors on the compatible activity basis for each fuel and species, and reconcile to the vehicle ledger. With a purchased transport dataset, link verified supplier activity and account only for separate uncovered burdens."
+      rule: "Sum dedicated travel and evidenced shares per observed mode. For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence."
       inputs:
-        - "Trip and mode ledger"
-        - "attributable distance and fuel or charging"
-        - "selected supplier or measured/factor evidence"
-      output: "Travel activity by mode and independently supported direct release amounts"
+        - cp_projector_travel
+        - "actual trip and fuel"
+        - "grade and origin"
+        - "matched activity"
+        - "provider boundary and measurement or factor"
+      output: "Travel by actual representation and supported species kg before division by N"
       source_ids:
         - ghgp-product-standard-2011
     - id: calc_projector_material_balance
@@ -610,6 +741,15 @@ validation_rules:
     rule: "Recompute and compare the count and numerator data against closed cohort records. Reconcile kWh to MJ if required, fuel and travel scopes, shared and excluded loads, materials net of tare, and waste destinations. Verify that no supplier service duplicates covered power, fuel, direct release or treatment. Report inapplicability, uncertainty and missing evidence explicitly."
     source_ids:
       - ghgp-product-standard-2011
+  - rule_id: validate_projector_observed_sources
+    applies_to: "Actual road combustion, lift energy and test ventilation"
+    rule: "Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match the observed optical check, actual light technology and any separately measured temporary booth ventilation to the approved short handoff window. Verify any hired-lift supply and operating coverage and distinct measurements. Quantify onsite releases only if an identified actual source, receiving path and independently compatible mass evidence exist."
+    source_ids:
+      - epa-mobile-combustion-2023
+      - epa-moves6-road
+      - epa-road-fuel-sulfur
+      - christie-xe-extraction
+      - christie-cinema-setup-2025
   - rule_id: validate_projector_use
     applies_to: "downstream interpretation"
     rule: "Verify declared purpose, scope limits, data quality, native exchange support and site representativeness before downstream use. Do not use an unseparated aggregate contract price, manufacturer rating, exhibition runtime or an unsupported industry average to fill missing inventory."
@@ -658,9 +798,25 @@ data_sources:
     type: "standard"
     reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Boundary and primary activity data, subdivision and causal allocation, and transparent inventory coverage and reporting."
+  - id: "epa-mobile-combustion-2023"
+    type: "method_factor"
+    reference: "[US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O."
+  - id: "epa-moves6-road"
+    type: "method_factor"
+    reference: "[US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear."
+  - id: "epa-road-fuel-sulfur"
+    type: "method_factor"
+    reference: "[US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112)"
+    used_for: "On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources."
+  - id: "christie-xe-extraction"
+    type: "handbook"
+    reference: "[Christie, Xenon illumination, CineLife+ Xe model-specific exhaust extraction](https://www.christiedigital.com/solutions/cinema/xenon-illumination/)"
+    used_for: "Manufacturer distinguishes settings with optional or required model-specific external extraction. Use actual equipment and separately measured within-gate demand."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3c142465df464878616799e49da3dc5e403e20f5a2518f1dbc1e7fa4af0c317b"
+  source_sha256: "sha256:1fccb4382cbcc12a4044064b6f7dfef94d80cbc0b9f43d086486bf0d4f7ab660"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8279"
@@ -711,16 +867,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25407"
+    - unit_id: "normative_30310"
       family: "allocation"
       span:
         start:
-          offset: 25407
-          line: 345
+          offset: 30310
+          line: 443
           column: 1
         end:
-          offset: 28227
-          line: 355
+          offset: 33130
+          line: 453
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| direct_before_shared | resources shared with other installation or building activities | Assign by dedicated meter, instrumented activity window or separately tracked materials first. For residual shared energy, use measured draws and durations or another measured causal share, including the measured unrelated baseline. Allocation using a project's bundled fee or installed screen count alone is insufficient. Reconcile the total of eligible, excluded and unassigned shares to each source reading and disclose any unresolved load. | `ghgp-product-standard-2011`, `bensenville-r18-2013` |\n| travel_by_leg | dedicated and shared trip resources | Assign exclusive and uniquely caused legs directly, including return legs and unladen trips. Attribute an inseparable shared leg using a physical activity driver, such as recorded route detour distance or verified job-specific handling and travel time for comparable jobs. Include other demands in the denominator, disclose the driver and reconcile included, excluded and unassigned distance and energy. Where no causal share is defensible, disclose incomplete coverage. | `ghgp-product-standard-2011` |\n| scope_match_supplier | lift use and purchased onsite or transport services | Reconcile the supported usage share of lifts or subcontracted services by job and provider boundary. Use supplier-represented service or its constituent inventory for the same stage and scope, accounting separately only for evidenced burdens outside the purchased dataset. If using vehicle fuel, match upstream fuel to the direct combustion estimate and verify disjoint scopes. | `ghgp-product-standard-2011` |\n| retain_attempts | cohort selection and retries | Choose a stated site, installation class and closure period. Include all eligible closed orders and their in-scope attempts in that cohort. Revisions, retries and repeat tests linked to a job contribute resources, with no new reference item. Failed or cancelled closed jobs supply zero accepted items. Keep open orders and their activity together in a carryover ledger until closure and release them once into a cohort. A cohort with no accepted items cannot support per-item values. | `ghgp-product-standard-2011` |\n| no_equipment_coproduct | custody, residual fate and treatment | The installed projector, customer-owned accessories and reusable packaging or tools remain in custody accounting. Do not allocate service burdens to them as coproducts or award credits for saved equipment production, assumed recycling or future exhibition. Record measured and transferred waste by material and authorized recipient, and connect treatment once if within the stated responsibility. | `ghgp-product-standard-2011` |\n\n"
       headings:
@@ -739,12 +895,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25407
-              line: 345
+              offset: 30310
+              line: 443
               column: 1
             end:
-              offset: 25447
-              line: 345
+              offset: 30350
+              line: 443
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -759,18 +915,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38129"
+    - unit_id: "normative_44511"
       family: "validation"
       span:
         start:
-          offset: 38129
-          line: 386
+          offset: 44511
+          line: 484
           column: 1
         end:
-          offset: 40181
-          line: 395
+          offset: 47411
+          line: 494
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_projector_route | eligibility and boundary | Review the charge and work breakdown, prepared booth and authority from equipment owner. Reject a combined projector and system-wide activity if the paid physical scope or environmental burden cannot be separated at activity level. Keep building, infrastructure, equipment supply and content-related services outside the declared inventory. | `unsd-cpc3-projector-2025`, `bensenville-r18-2013`, `christie-signed-framework-2005`, `carmike-christie-service-2005` |\n| validate_projector_output | technical acceptance and quantity | Match order, serial or controlled asset ID, location, optical result, authorized signoff and first handoff timestamp. Reject repeat signoffs, failed checks without a later signed pass, and purchases as outputs. Verify that an actual positive accepted count supports the denominator. Verify native service and compatible count support before native data linkage. | `carmike-christie-service-2005`, `christie-acceptance-amendment-2007`, `christie-cinema-setup-2025` |\n| validate_projector_resources | cohort coverage, units and allocation | Recompute and compare the count and numerator data against closed cohort records. Reconcile kWh to MJ if required, fuel and travel scopes, shared and excluded loads, materials net of tare, and waste destinations. Verify that no supplier service duplicates covered power, fuel, direct release or treatment. Report inapplicability, uncertainty and missing evidence explicitly. | `ghgp-product-standard-2011` |\n| validate_projector_use | downstream interpretation | Verify declared purpose, scope limits, data quality, native exchange support and site representativeness before downstream use. Do not use an unseparated aggregate contract price, manufacturer rating, exhibition runtime or an unsupported industry average to fill missing inventory. | `ghgp-product-standard-2011`, `bensenville-r18-2013`, `christie-cinema-setup-2025` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_projector_route | eligibility and boundary | Review the charge and work breakdown, prepared booth and authority from equipment owner. Reject a combined projector and system-wide activity if the paid physical scope or environmental burden cannot be separated at activity level. Keep building, infrastructure, equipment supply and content-related services outside the declared inventory. | `unsd-cpc3-projector-2025`, `bensenville-r18-2013`, `christie-signed-framework-2005`, `carmike-christie-service-2005` |\n| validate_projector_output | technical acceptance and quantity | Match order, serial or controlled asset ID, location, optical result, authorized signoff and first handoff timestamp. Reject repeat signoffs, failed checks without a later signed pass, and purchases as outputs. Verify that an actual positive accepted count supports the denominator. Verify native service and compatible count support before native data linkage. | `carmike-christie-service-2005`, `christie-acceptance-amendment-2007`, `christie-cinema-setup-2025` |\n| validate_projector_resources | cohort coverage, units and allocation | Recompute and compare the count and numerator data against closed cohort records. Reconcile kWh to MJ if required, fuel and travel scopes, shared and excluded loads, materials net of tare, and waste destinations. Verify that no supplier service duplicates covered power, fuel, direct release or treatment. Report inapplicability, uncertainty and missing evidence explicitly. | `ghgp-product-standard-2011` |\n| validate_projector_observed_sources | Actual road combustion, lift energy and test ventilation | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match the observed optical check, actual light technology and any separately measured temporary booth ventilation to the approved short handoff window. Verify any hired-lift supply and operating coverage and distinct measurements. Quantify onsite releases only if an identified actual source, receiving path and independently compatible mass evidence exist. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; christie-xe-extraction; christie-cinema-setup-2025 |\n| validate_projector_use | downstream interpretation | Verify declared purpose, scope limits, data quality, native exchange support and site representativeness before downstream use. Do not use an unseparated aggregate contract price, manufacturer rating, exhibition runtime or an unsupported industry average to fill missing inventory. | `ghgp-product-standard-2011`, `bensenville-r18-2013`, `christie-cinema-setup-2025` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -787,12 +943,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38129
-              line: 386
+              offset: 44511
+              line: 484
               column: 1
             end:
-              offset: 38151
-              line: 386
+              offset: 44533
+              line: 484
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -863,119 +1019,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 25520
-          line: 349
+          offset: 30423
+          line: 447
           column: 1
         end:
-          offset: 26111
-          line: 349
+          offset: 31014
+          line: 447
           column: 592
     - pointer: "/allocation_rules/1"
       rule_id: "travel_by_leg"
       identity_kind: "explicit"
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 26112
-          line: 350
+          offset: 31015
+          line: 448
           column: 1
         end:
-          offset: 26671
-          line: 350
+          offset: 31574
+          line: 448
           column: 560
     - pointer: "/allocation_rules/2"
       rule_id: "scope_match_supplier"
       identity_kind: "explicit"
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 26672
-          line: 351
+          offset: 31575
+          line: 449
           column: 1
         end:
-          offset: 27161
-          line: 351
+          offset: 32064
+          line: 449
           column: 490
     - pointer: "/allocation_rules/3"
       rule_id: "retain_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 27162
-          line: 352
+          offset: 32065
+          line: 450
           column: 1
         end:
-          offset: 27729
-          line: 352
+          offset: 32632
+          line: 450
           column: 568
     - pointer: "/allocation_rules/4"
       rule_id: "no_equipment_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 27730
-          line: 353
+          offset: 32633
+          line: 451
           column: 1
         end:
-          offset: 28225
-          line: 353
+          offset: 33128
+          line: 451
           column: 496
     - pointer: "/validation_rules/0"
       rule_id: "validate_projector_route"
       identity_kind: "explicit"
-      unit_id: "normative_38129"
+      unit_id: "normative_44511"
       source_span:
         start:
-          offset: 38224
-          line: 390
+          offset: 44606
+          line: 488
           column: 1
         end:
-          offset: 38742
-          line: 390
+          offset: 45124
+          line: 488
           column: 519
     - pointer: "/validation_rules/1"
       rule_id: "validate_projector_output"
       identity_kind: "explicit"
-      unit_id: "normative_38129"
+      unit_id: "normative_44511"
       source_span:
         start:
-          offset: 38743
-          line: 391
+          offset: 45125
+          line: 489
           column: 1
         end:
-          offset: 39274
-          line: 391
+          offset: 45656
+          line: 489
           column: 532
     - pointer: "/validation_rules/2"
       rule_id: "validate_projector_resources"
       identity_kind: "explicit"
-      unit_id: "normative_38129"
+      unit_id: "normative_44511"
       source_span:
         start:
-          offset: 39275
-          line: 392
+          offset: 45657
+          line: 490
           column: 1
         end:
-          offset: 39755
-          line: 392
+          offset: 46137
+          line: 490
           column: 481
     - pointer: "/validation_rules/3"
-      rule_id: "validate_projector_use"
+      rule_id: "validate_projector_observed_sources"
       identity_kind: "explicit"
-      unit_id: "normative_38129"
+      unit_id: "normative_44511"
       source_span:
         start:
-          offset: 39756
-          line: 393
+          offset: 46138
+          line: 491
           column: 1
         end:
-          offset: 40179
-          line: 393
+          offset: 46985
+          line: 491
+          column: 848
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_projector_use"
+      identity_kind: "explicit"
+      unit_id: "normative_44511"
+      source_span:
+        start:
+          offset: 46986
+          line: 492
+          column: 1
+        end:
+          offset: 47409
+          line: 492
           column: 424
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1004,27 +1173,27 @@ normative_context:
           column: 242
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25407"
+      unit_id: "normative_30310"
       source_span:
         start:
-          offset: 25407
-          line: 345
+          offset: 30310
+          line: 443
           column: 1
         end:
-          offset: 25447
-          line: 345
+          offset: 30350
+          line: 443
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38129"
+      unit_id: "normative_44511"
       source_span:
         start:
-          offset: 38129
-          line: 386
+          offset: 44511
+          line: 484
           column: 1
         end:
-          offset: 38151
-          line: 386
+          offset: 44533
+          line: 484
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1033,5 +1202,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3c142465df464878616799e49da3dc5e403e20f5a2518f1dbc1e7fa4af0c317b"
-  generated_content_sha256: "sha256:1a68a98c8bc6f15e08cd53f5b86886a89c5358e323ff14b5d1ce0647f3f05d3c"
+    sha256: "sha256:1fccb4382cbcc12a4044064b6f7dfef94d80cbc0b9f43d086486bf0d4f7ab660"
+  generated_content_sha256: "sha256:47cf018943c151b9145a1f97a70b462955cfedc728fcd815d571bd969a8f5627"

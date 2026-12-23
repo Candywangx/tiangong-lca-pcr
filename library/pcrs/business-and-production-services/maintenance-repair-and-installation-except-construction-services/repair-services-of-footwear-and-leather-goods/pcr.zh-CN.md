@@ -135,6 +135,34 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-allocation`
 
+###### Vibram 07170 LISK 外底维修橡胶片材（`vibram_lisk_rubber_sheet`）
+
+用于合格车间工单确实领用经核实的 Vibram 07170 LISK 片材且已获准更换两片完整外底的情形。匹配供货制件及批次、获准外底规格和扣皮后的领用量。保留库存、可用退料、实际装用数量及另有依据的边角料记录。两片外底须装在同一原鞋对上方可确认服务数量，失败作业的可归属耗用仍留在队列内。片材投入只计一次。
+
+- 选定流：Vibram 07170 LISK 外底维修橡胶片材
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`vibram-repair-rubber-sheet`
+
+###### Barge All Purpose TF DA071/DA081 接触型胶黏剂（`barge_tf_contact_adhesive`）
+
+仅用于范围内鞋对实际净领用且经核实的该供货胶黏剂产品，关联相符的批次安全数据表和工单。同一实物配方只计一项投入，避免重复添加所含组分采购量或同笔领用的另一通用胶黏剂行。
+
+- 选定流：Barge All Purpose TF DA071/DA081 接触型胶黏剂
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`barge-tf-formulation`
+
 ###### 购入用于表面预处理的乙酸乙酯（`ethyl_acetate_cleaner`）
 
 乙酸乙酯单独供应于预处理时，实测净耗用量。购入配方所含的乙酸乙酯留在该配方的采购质量中。
@@ -313,6 +341,34 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-allocation`
 
+###### 单独捕集并送交废物处理的皮革外底粉尘（`captured_leather_outsole_dust`）
+
+仅用于范围内工序捕集、已独立识别且送至经核实接收方的皮革外底粉尘。实测扣皮后的净质量，并区分暂存量、混合捕集物和有凭据的接收。
+
+- 选定流：单独捕集并送交废物处理的皮革外底粉尘
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`ghgp-product-allocation`
+
+###### 废弃的可识别 Barge All Purpose TF 胶黏剂残余物（`discarded_barge_tf_residue`）
+
+仅在同一实际产品可从称量的残余物中单独核实且已实际交付有据废物接收方时采用。记录残余状态，任何留在混合擦拭材料上或暂存的物料按实际去向记录。
+
+- 选定流：废弃的可识别 Barge All Purpose TF 胶黏剂残余物
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`barge-tf-formulation`
+
 ###### 废弃的外底供货瓦楞纸板箱（`discarded_outsole_carton`）
 
 即使上游供货数据已包含纸箱，仍计量可归属的废弃纸箱。分别记录退回复用。
@@ -343,6 +399,76 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-allocation`
 
+###### 乙酸正丙酯排入空气（`n_propyl_acetate_air`）
+
+仅用于范围内实际工单中乙酸正丙酯（CAS 109-60-4）向匹配接收环境释放且有独立证据支持的质量。披露成分仅提供适用性依据，不能得出释放量。
+
+- 选定流：乙酸正丙酯排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`barge-tf-formulation`
+
+###### 正庚烷排入空气（`n_heptane_air`）
+
+仅用于实际核实释放的正庚烷（CAS 142-82-5），且有独立质量及接收环境证据。已捕集或送交处理的物料按实际去向记账。
+
+- 选定流：正庚烷排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`barge-tf-formulation`
+
+###### 乙酸甲酯排入空气（`methyl_acetate_air`）
+
+仅用于实际核实的乙酸甲酯（CAS 79-20-9）释放。核实所匹配的物质量及接收环境，排除捕集与处理已涵盖的重复数量。
+
+- 选定流：乙酸甲酯排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`barge-tf-formulation`
+
+###### 橡胶外底粉尘中排入空气的可过滤 PM10（`rubber_outsole_pm10_air`）
+
+记录有独立证据的橡胶外底修整实际残余释放质量，采用相容的名义空气动力学直径不超过 10 µm 的可过滤粒径口径，并有据标明实际排口。捕集粉尘与尺寸更宽或重叠粒级分别核对。
+
+- 选定流：橡胶外底粉尘中排入空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-pm-size-201a`
+
+###### 皮革外底粉尘中排入空气的可过滤 PM10（`leather_outsole_pm10_air`）
+
+采用相容的名义空气动力学直径不超过 10 µm 的可过滤粒径口径，记录可识别皮革外底粉尘的实际残余释放质量。仅在实际接收空气及排放源覆盖有据时，使用独立实测或有独立分配依据的皮革粉尘量。
+
+- 选定流：皮革外底粉尘中排入空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属 kg 除以原鞋对验收数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-pm-size-201a`
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -358,18 +484,19 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `job_ledger` | workshop_resole | 双靴保管、工作范围和合格交付 | 收件、作业尝试、检查和交还台账 | 去标识工单和左右原靴标签、顾客授权及收费、鞋款、尺码、构造、状态、批准规格、实际路线、作业尝试及附加任务编号、检查结果及时间、接收方、结案状态及交还时间 | 将车间标签或同等成对身份凭证关联至收件照片及工单。在各次尝试、最终检查和交还时核对两只靴。查验失败工单如何结案，并区分未结案工单。 | Item(s) 和历时 | 收件、各次尝试、检查及最终结案时 | 声明的连续收件队列及跟踪至结案 | 声明车间和有记录的授权交还节点 | 对同一队列内唯一且验收交还的服务周期计数。分别跟踪全部尝试以及失败、拒收和未结案工单。 | 匹配的收件、作业记录、带日期的检查记录及领取或发运凭证 |
-| `parts_ledger` | workshop_resole | 外底供应、安装和废弃材料 | 成对部件及库存台账 | 新旧材质证据、构造、左右、尺码、批次、件号、领用和退回量、新件安装与裁边质量、净库存及原拆除件质量 | 核实供应商规格和工单匹配。去皮称量，或以经核实的批次单件质量及件数计算领用质量。把旧件拆除质量与新件残余物分别记录，不按新件材质推断旧件材质。 | 件及 kg | 领用、退回、试配、拆除、丢弃和期末盘点时 | 匹配队列所有作业尝试，含后续返工 | 车间工位、分流残余物库存及声明的外底供货库存 | 按部件和批次核对领用、完好退回、安装、废弃和库存，记载失败工单。 | 供应商规格、校准称量记录、照片或等效工单证据及对账后的领用记录 |
-| `chemical_ledger` | workshop_resole | 胶粘及预处理制剂、附着留存和实测排放 | 化学品领用、耗用和归趋台账 | 配方及批次、供应资料、领用及退回、皮重和体积或质量、换算采用的密度、期初及期末库存、残余物质量、捕集或处理记录及厂内逐物质实测排放 | 按配方去皮称量领用并盘点，或采用有依据的密度换算。取得靴上留存、捕集、转移和排放各去向的独立证据。 | 配方 kg 及有证据支持的成分 kg | 领用、盘点、残余物移交及每次监测的作业时 | 与实际路线和测量期间匹配，含清理及后续尝试 | 声明的准备、施用和修整区域及其捕集系统 | 核对各配方库存。按分别有证据支持的路径分配已知成分归趋，并披露未核实部分。 | 供应商技术或安全资料、仪器检查记录、库存、废物凭证和适用排放测量 |
+| `parts_ledger` | workshop_resole | 外底供应、安装和废弃材料 | 成对部件及库存台账 | 新旧材质证据、构造、左右、尺码、批次、件号、领用和退回量、新件安装与裁边质量、净库存及原拆除件质量 | 核实供应商规格和工单匹配。去皮称量，或以经核实的批次单件质量及件数计算领用质量。把旧件拆除质量与新件残余物分别记录，不按新件材质推断旧件材质。 对已核实领用的橡胶片材，按同一基准记录制件、批次、扣皮后的领用或耗用量、实际装配鞋对、边角料及可用退料或暂存量。已购入的成品外底及用于该外底的原片材在实物供应上只计一次。 | 件及 kg | 领用、退回、试配、拆除、丢弃和期末盘点时 | 匹配队列所有作业尝试，含后续返工 | 车间工位、分流残余物库存及声明的外底供货库存 | 按部件和批次核对领用、完好退回、安装、废弃和库存，记载失败工单。 | 供应商规格、校准称量记录、照片或等效工单证据及对账后的领用记录 |
+| `chemical_ledger` | workshop_resole | 胶粘及预处理制剂、附着留存和实测排放 | 化学品领用、耗用和归趋台账 | 配方及批次、供应资料、领用及退回、皮重和体积或质量、换算采用的密度、期初及期末库存、残余物质量、捕集或处理记录及厂内逐物质实测排放 | 按配方去皮称量领用并盘点，或采用有依据的密度换算。取得靴上留存、捕集、转移和排放各去向的独立证据。 保留实际产品安全数据表版本及批次、成分身份及质量基准、按物质和时段的实测或经验证归趋平衡、捕集或移交量及实际空气接收介质。身份和量值未确定时保留为缺口。 | 配方 kg 及有证据支持的成分 kg | 领用、盘点、残余物移交及每次监测的作业时 | 与实际路线和测量期间匹配，含清理及后续尝试 | 声明的准备、施用和修整区域及其捕集系统 | 核对各配方库存。按分别有证据支持的路径分配已知成分归趋，并披露未核实部分。 | 供应商技术或安全资料、仪器检查记录、库存、废物凭证和适用排放测量 |
 | `power_ledger` | workshop_resole | 车间专用及共用用电 | 电表和设备活动台账 | 电表边界、时段读数、电压与供电、工位及设备使用、实测功率、时间、占用或服务面积及全部使用方 | 获取直接及共用电表数据和匹配的运行或占用记录。记录可归属的准备、抽排、待机及清理。 | kWh | 各计量时段及适用的任务或设备负荷变化时 | 覆盖队列活动的所有适用时段，包括交还前返工 | 场址电路及各共用负荷的全部使用方 | 直接读数仅使用一次，以实测的因果动因分摊剩余共用负荷。 | 电表记录及核查、动因观察和用电对账 |
-| `residual_ledger` | workshop_resole | 耗材使用、残余物存放和转移 | 领用、称量与接收台账 | 耗材身份及皮重、保留的可复用库存、废物身份及来源、净质量、期初及期末库存、单独捕集物、收运方、第一接收方及去向、向顾客退回情况 | 将实际物质流分流称量。核对领用和库存，并保留每条路径的接收凭证或保管移交证据。 | kg | 领用或报废、盘点、移交或交还时 | 队列全部作业及为完成平衡所需的后续保管移交 | 车间供货及残余物库存、交还节点和首个接收方 | 对每条物质流按直接归属或实测份额分配，并闭合平衡，避免重复计入移交。 | 产品规格、校准记录、库存核查、废物联单及签收或数字凭证 |
+| `residual_ledger` | workshop_resole | 耗材使用、残余物存放和转移 | 领用、称量与接收台账 | 耗材身份及皮重、保留的可复用库存、废物身份及来源、净质量、期初及期末库存、单独捕集物、收运方、第一接收方及去向、向顾客退回情况 | 将实际物质流分流称量。核对领用和库存，并保留每条路径的接收凭证或保管移交证据。 实际发生磨削时，保留源物料及工序、捕集或收集库存、所用磨具身份和状态、实际接收方，以及任何独立观测的释放质量和粒径口径。退役磨带按其实际供货制件及处置凭证登记，与捕集粉尘分开。 | kg | 领用或报废、盘点、移交或交还时 | 队列全部作业及为完成平衡所需的后续保管移交 | 车间供货及残余物库存、交还节点和首个接收方 | 对每条物质流按直接归属或实测份额分配，并闭合平衡，避免重复计入移交。 | 产品规格、校准记录、库存核查、废物联单及签收或数字凭证 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `divide_by_accepted_pairs` | 所有清单行 | 将匹配队列的每项可归属交换量除以队列内唯一、首次验收合格并交还的原靴双数，该数量须为正。分子保留符合条件但失败或取消的工单以及每次返工耗用。排除仅经收件筛查即判定不合格的工单耗用并单独披露。仍开放或记录不匹配的，按覆盖不完整报告直至结案。仅归一化一次。 | job_ledger; 匹配的可归属交换总量 | 每参考流的交换量 | danner-work-order; red-wing-repair-form; ghgp-product-allocation |
-| `reconcile_outsoles` | new_rubber_outsole, new_leather_outsole, removed_rubber_outsole, removed_leather_outsole, rejected_rubber_outsole, rejected_leather_outsole | 新材料净耗用量为已记录领用减去完好退回，并按工位尚存库存净变化调整。核对该量与合格和未成功工单中已安装新材料、新件废料及其他有记录损失的数量。独立统计拆下旧件，包括随原靴交还的旧件。披露未经解释的差异，旧件质量不冲减新购质量。 | parts_ledger; job_ledger; residual_ledger | 归一化前按实物流区分的匹配队列质量（kg） | danner-resole-service; ghgp-product-allocation |
-| `reconcile_chemical_fate` | polychloroprene_cement, ethyl_acetate_cleaner, discarded_cement, ethyl_acetate_air | 采用扣除完好退回与未用库存的实测净领用量。购入制剂按配方实物质量入账。仅在实际配方有证据支持时，采用成分比例分析该成分归趋。以实际测量和对应历时求得逐物质对空气排放，结合适用的捕集或处理记录。分开实测残余和未解决的质量差异。不得将所有配方损失计为排放或将已含成分重复计为采购。 | chemical_ledger; residual_ledger | 归一化前匹配的投入及实测废物或排放量（kg），附覆盖缺口 | ghgp-product-allocation |
+| `reconcile_outsoles` | new_rubber_outsole, new_leather_outsole, removed_rubber_outsole, removed_leather_outsole, rejected_rubber_outsole, rejected_leather_outsole, vibram_lisk_rubber_sheet | 新材料净耗用量为已记录领用减去完好退回，并按工位尚存库存净变化调整。核对该量与合格和未成功工单中已安装新材料、新件废料及其他有记录损失的数量。独立统计拆下旧件，包括随原靴交还的旧件。披露未经解释的差异，旧件质量不冲减新购质量。 | parts_ledger; job_ledger; residual_ledger | 归一化前按实物流区分的匹配队列质量（kg） | danner-resole-service; ghgp-product-allocation; vibram-repair-rubber-sheet |
+| `reconcile_chemical_fate` | polychloroprene_cement, ethyl_acetate_cleaner, discarded_cement, ethyl_acetate_air, barge_tf_contact_adhesive, discarded_barge_tf_residue, n_propyl_acetate_air, n_heptane_air, methyl_acetate_air | 采用扣除完好退料及未用库存的实测净领用量，实际供货制剂按实物只计一次。采用经核实的批次质量分数或有界的组分证据，并保留量值不确定性及无法核实的组成。对适用污染物采用实测释放质量，或使用独立涵盖暂存、鞋面或鞋底留存、捕集、回收、转移或处理量的同一组分平衡。核实实际接收环境介质并保留声明截止时点的影响。供应方配方、无法核对的库存差额及制剂总体损失都不能单独给出排放量。各实测释放、留存及处理路径仅计一次。 | chemical_ledger; residual_ledger | 归一化前匹配的投入及实测废物或排放量（kg），附覆盖缺口 | ghgp-product-allocation; barge-tf-formulation |
+| `calculate_outsole_dust` | captured_rubber_dust, captured_leather_outsole_dust, rubber_outsole_pm10_air, leather_outsole_pm10_air | 合格作业实际磨削已识别物料时，按源物料及可归属作业归集观测记录。单独捕集的物料扣除皮重称量，核实实际接收方或暂存。向空气释放要求实际排放源及接收环境介质，并有实测或其他有据的分粒径释放质量，捕集仅计一次。采用与排放源尺寸、干湿基准及采样覆盖相容的适用排口方法。混合样品保留为混合结果，各物料贡献仅在有独立证据时可拆分。拆下外底质量、磨具损耗、作业区浓度或捕集量均不能单独给出释放的颗粒物质量。未经量化的排放保留为缺口。 | parts_ledger；residual_ledger；排放源身份及作业、捕集及接收凭据、实际释放质量证据 | 按声明单位划分的归一化前各物料捕集量及释放量 | epa-pm-size-201a; ghgp-product-allocation |
 | `reconcile_shop_power` | workshop_electricity | 各时段以队列直接计量电量加上剩余共用电量乘以队列占全部使用方相应动因总量的比例。对各时段的分配量及未覆盖份额与时段总值对账，再汇总队列各时段归属电量。 | power_ledger; job_ledger | 归一化前匹配队列用电量（kWh） | ghgp-product-allocation |
 | `close_residual_stock` | workshop_resole | 分流核对残余物产生量与向接收人或所有人移交量加期末库存减期初库存，另列其他批次或内部转移的调整。核实材料确实在场址内部复用或交给独立接收方，避免同时计为丢弃。保持未确认去向的数量可见。 | residual_ledger; parts_ledger; chemical_ledger; job_ledger | 归一化前各实际物质流的匹配残余物净质量（kg） | ghgp-product-allocation |
 
@@ -388,6 +515,7 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 | `validate_pair_release` | accepted_resole | 要求有偿授权工单、两只匹配且符合条件并可保留原结构的顾客原靴、已装两个商定的外底、与实际工艺相符的检查记录及首次合格交还。每个合格双靴服务周期要求 1 Item(s) 服务输出。标记未交还、靴子调换、单靴作业和较大范围的翻修。 | unsd-cpc3-87210; danner-resole-service; danner-work-order; red-wing-repair-form |
 | `validate_matched_cohort` | workshop_resole | 核对收件、符合条件工单、结案失败工单、未结案工单、各次返工和唯一合格交还。分子和分母使用同一队列，分母大于零方可发布数据。标记无法解释的遗漏及重复服务周期。 | danner-work-order; ghgp-product-allocation |
 | `validate_balances_and_links` | workshop_resole | 检查新旧外底各自的平衡、实测化学品投入和有证据的归趋，确保用电无重复。核实各物料身份及供应方、各有证据的接收方，以及旧件是否已交还顾客。评估覆盖情况并在输出中明确列出缺口。 | ghgp-product-allocation |
+| `validate_formulation_and_abrasion` | 实际配方、领用外底及磨削去向 | 核实实际供货制件，以及装用、留存及移交的质量平衡。安全数据表成分与独立支持的释放量应分列。核实粒径、材质及空气接收口径，排除重复的捕集、转移、处理或重叠的颗粒物覆盖。披露未核清的量值、身份及实际去向。 | vibram-repair-rubber-sheet; barge-tf-formulation; epa-pm-size-201a; ghgp-product-allocation |
 | `validate_use_limit` | workshop_resole | 确认披露可比分层，并将质量验收限定在交还节点。延长使用寿命、避免新鞋生产或安全性能等声称在本数据集之外。 | unsd-cpc3-87210; danner-resole-service; ghgp-product-allocation |
 
 ## 10. 发布数据集画像
@@ -411,3 +539,6 @@ CPC 3.0 的 87210 说明将专业鞋类修理与行李箱、手提包修理列�
 | danner-work-order | handbook | Danner 翻修部门，翻修工单，第 1 页。https://global.danner.com/media/forms/recrafting_form.pdf | 靴款和尺码、分别授权换底或翻修、有偿服务和顾客自取或寄回 |
 | red-wing-repair-form | handbook | Red Wing Shoe Company 维修车间，维修表，2024 年，第 1 页。https://www.redwingshoes.com/on/demandware.static/-/Library-Sites-UnifiedRedWingSharedLibrary/default/RWRH_RepairForm_0924.pdf | 有偿收件和退还、换底与单换鞋跟选项的区分、附加服务和构造适用性 |
 | ghgp-product-allocation | standard | 世界资源研究所和世界可持续发展工商理事会，《产品生命周期核算与报告标准》，2011 年，第 8 和 9 章。https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 数据质量、过程拆分及基于物理因果关系的分配原则 |
+| vibram-repair-rubber-sheet | handbook | [Vibram 维修目录，07170 LISK 制件，印刷第 118 页（PDF 第 120 页）](https://eu.vibram.com/on/demandware.static/-/Sites-VibramEU-Library/default/dw8760b92c/pdfs/RepairCatalogue_EN.pdf#page=120) | 识别用于维修鞋底的橡胶片材。场址仍须具备实际获准的整片外底规格及匹配批次凭据。 |
+| barge-tf-formulation | handbook | [Barge Cements，All Purpose TF DA071/DA081 安全数据表，第 1 及 3 节，PDF 第 1–2 页](https://www.bargeadhesive.com/uploads/6/4/8/2/6482595/da071_da081.pdf#page=2) | 用于在批次匹配时核实胶黏剂产品和所披露的乙酸正丙酯、正庚烷及乙酸甲酯。安全数据表不提供车间释放量。 |
+| epa-pm-size-201a | method_factor | [美国 EPA，方法 201A，第 1–3 节（2020 年），固定源分粒径颗粒物计量](https://www.epa.gov/sites/default/files/2019-08/documents/method_201a_0.pdf#page=1) | 支持核实适用排口可过滤颗粒物的粒径口径，不确定本维修场址是否存在该排放、粒径分布或排放速率。 |

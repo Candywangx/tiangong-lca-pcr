@@ -121,17 +121,17 @@ Include grid-metered electricity attributable to the job, including associated t
 
 ###### Pipeline natural gas (`pipeline_natural_gas_in`)
 
-Include only where the records identify pipeline natural gas actually consumed for the covered work. Retain the supplier energy basis and the meter-to-job reconciliation.
+Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Attribute only the actual on-site still or service-heat equipment serving the covered distillation.
 
 - Selected flow: Pipeline natural gas
 - Flow property / unit: Energy / MJ
-- Amount rule: Attributable measured amount or amount derived from records for the matched cohort.
+- Amount rule: Attributable documented supply energy (MJ) divided by matched first accepted net bulk apple spirit mass (kg).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ec-jrc-food-drink-milk-bref-2019`
+- Sources: `ec-jrc-food-drink-milk-bref-2019`, `epa-ap42-natural-gas-2026`
 
 ###### Municipal potable water (`municipal_potable_water_in`)
 
@@ -269,17 +269,101 @@ Include only released ethanol attributable to activity within the gate, based on
 
 ###### Fossil carbon dioxide to air (`fossil_co2_air`)
 
-Include evidenced on-site fossil combustion carbon dioxide within the boundary. Keep upstream utility emissions in the linked supply inventory and retain the combustion measurement or applicable reported factor and basis.
+Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable measured amount or amount derived from records for the matched cohort.
+- Amount rule: Attributable fossil combustion CO₂ mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
-- Sources: `ec-jrc-food-drink-milk-bref-2019`, `ghg-protocol-product-standard-2011`
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Biogenic combustion carbon dioxide to air (`gas_combustion_biogenic_co2_air`)
+
+Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share.
+
+- Selected flow: Biogenic combustion carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Combustion methane to air (`gas_combustion_ch4_air`)
+
+Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence.
+
+- Selected flow: Combustion methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrous oxide to air (`gas_combustion_n2o_air`)
+
+Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty.
+
+- Selected flow: Combustion nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion carbon monoxide to air (`gas_combustion_co_air`)
+
+Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit.
+
+- Selected flow: Combustion carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrogen oxides as NO₂ to air (`gas_combustion_nox_air`)
+
+Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once.
+
+- Selected flow: Combustion nitrogen oxides as NO₂ to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Unburned gas methane to air (`gas_unburned_ch4_air`)
+
+Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass.
+
+- Selected flow: Unburned gas methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable outlet species mass (kg) divided by matched first accepted net bulk apple spirit mass (kg).
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
 
 ## 7. Allocation and Co-product Handling
 
@@ -299,6 +383,7 @@ Include evidenced on-site fossil combustion carbon dioxide within the boundary. 
 | cp_job_title_gate | toll_apple_distillation | Eligibility and release events | Commercial and custody ledger | Job, provider, site, authorization evidence, cider origin and state, title terms, conversion fee, lot links, specification, signatures, timestamps | Reconcile executed contract and invoice or payment with receipt, signed release and customer acceptance records | Record IDs and timestamps | Each job, receipt and release | Accepted receipt through first bulk acceptance | Named fixed premises and linked custody parties | Match each released lot to eligible receipts by genealogy and de-duplicate release events | Title clauses, segregated fee evidence, job order, status records and signed gate acceptance |
 | cp_bulk_mass | toll_apple_distillation | Reference liquid and custody quantities | Weighing, stock and release records | Receipt and release IDs, liquid mass or gross and tare, instrument and calibration, density and volume with temperatures if used, strength result and method, stock and movements | Read calibrated weighing records or verify matched volume and density conversion. Link original readings and retain strength report for same lot. | kg with original measurement and strength units | Every receipt, release and inventory cutoff | All covered lots, plus traceable opening and closing stock | Receipt and bulk release points within named premises | Sum net kg of unique first accepted bulk lots in the cohort only | Tare or validated conversion, calibration record, dated strength test and lot genealogy |
 | cp_resources | toll_apple_distillation | Utilities and materials | Meter, supplier and stock records | Job, resource identity, time, meter values and units, supplier basis, quantity, physical driver for shared totals, observed emissions and evidentiary basis | Reconcile readings, supply and actual consumption records against work periods and site totals. Document each material or emission separately. | kWh, MJ, m3 or kg as recorded | Per job or bounded meter interval with recorded reconciliation | Work tied to matched releases, including relevant work in progress and rework | Covered areas and shared meters serving the named premises | Assign direct and shared use to matched jobs, sum by atomic exchange, divide by accepted kg | Source records, timestamps, calibration and shared resource reconciliation |
+| cp_stationary_gas | toll_apple_distillation | Stationary gas supply, firing and distinct outlet or loss | Meter and burner log, supplier and stack or incident records | Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage | Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence. | MJ on declared basis or standard m3, kg emitted | Per firing, meter interval, test or incident | Covered lot and all loads sharing the same period | Actual in-boundary gas use and verified air release points | Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply. | Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence |
 | cp_residual_fates | toll_apple_distillation | Rework, residuals and wastewater | Lot movement, effluent and destination records | Parent lot, net quantity, state, transfer ID, destination, treatment, receiver acceptance, environmental compartment and constituent measurement where available | Reconcile the batch and waste ledgers with stock records, transfer tickets, recipient evidence and actual outlet monitoring | kg or m3 with constituent data where available | Each movement and discharge or documented measurement interval | Cohort-specific stock and attributable fates including delayed treatment records | Named premises and identified treatment or recovery destination | Count final outgoing exchanges once. Carry internal transfers in genealogy and assign only their incremental service resources. | Recipient tickets, acceptance or treatment proof, destination and discharge measurements |
 
 ### Calculation Rules
@@ -307,6 +392,7 @@ Include evidenced on-site fossil combustion carbon dioxide within the boundary. 
 | --- | --- | --- | --- | --- | --- |
 | net_release_mass | completed_apple_distilling_service | Sum the measured net liquid masses for unique lots with first signed acceptance at the documented gate. Verify density-volume derivation against the stated lot and temperature basis wherever used. | cp_job_title_gate; cp_bulk_mass | Positive accepted liquid mass in kg for the declared cohort | unsd-cpc-3-0-explanatory-notes-2025 |
 | inventory_per_kg | All inventory rows | Divide each exchange's total attributable quantity in its reported unit by the same cohort's total accepted liquid kg. Assign rework burdens through genealogy once. Leave a zero-acceptance cohort unnormalized and document the period's retained work or losses. | cp_bulk_mass; cp_resources; cp_residual_fates | Each attributable input or output per 1 kg reference flow | ghg-protocol-product-standard-2011 |
+| calc_stationary_gas | Metered supply, actual stationary firing and gas-side loss | Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. | cp_stationary_gas, applicable outlet, custody and activity evidence | Attributed MJ of supply and kg of independently identified species by source and fate before normalization | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
 | custody_reconciliation | Lot and residual accounts | Reconcile opening stock, receipts and documented additions against released, returned, discarded and recovered materials, measured emissions where relevant, and closing stock using comparable mass bases and evidenced losses. Cancel internal moves. Report the remaining difference and compare it with the declared measurement uncertainty. | cp_job_title_gate; cp_bulk_mass; cp_residual_fates | Matched lot ledger, mass reconciliation and unexplained difference with uncertainty | ec-jrc-food-drink-milk-bref-2019 |
 
 ### Data Quality Requirements
@@ -323,6 +409,7 @@ Include evidenced on-site fossil combustion carbon dioxide within the boundary. 
 | --- | --- | --- | --- |
 | validate_scope | service applicability | Require documented fixed-site eligibility, fee and customer title to feed and spirit. Compare job, incoming cider, conversion and first acceptance records. Hold an ambiguous lot out of the qualifying cohort. | unsd-cpc-3-0-explanatory-notes-2025, unsd-isic4-1101 |
 | validate_cohort_and_units | reference and normalization | Check for positive net accepted kg with valid tare or compatible volume-density evidence. Verify alcoholic strength basis and specification. Require the same included lots and window for attributed inventory and denominator, with reconciled opening and closing stock. Reject duplicate releases and rejects in the denominator. Report unexplained differences beyond documented measurement uncertainty for review. | ghg-protocol-product-standard-2011 |
+| validate_stationary_gas | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
 | validate_fates_and_links | inventory and integration | Require an evidenced exclusive fate for each residual, with shared quantities and treatment reconciled once. Confirm distinction between waste transfer and environmental outlet and between custody flows and reference service. Required missing evidence or unresolved identities remain disclosed and review-required. | ec-jrc-food-drink-milk-bref-2019, ghg-protocol-product-standard-2011 |
 
 ## 10. Published Dataset Profile
@@ -350,3 +437,5 @@ Include evidenced on-site fossil combustion carbon dioxide within the boundary. 
 | cazottes-distillation-services | extension_guidance | [Domaine Cazottes, Bouilleurs de cru](https://www.distillerie-domaine-cazottes.com/page-100083-Bouilleur-de-Cru.html) | Identifies separate service and input-acquisition routes for commercial work. |
 | ec-jrc-food-drink-milk-bref-2019 | official_guidance | [EC Joint Research Centre, Food, Drink and Milk BREF, §§2.1.5, 2.3.5 and 16.4](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf) | Environmental inventory screen for energy, water, residues and emissions. Distillery illustrations have a different feedstock or scale. Use actual site observations in this PCR. |
 | ghg-protocol-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8 and 9](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Foreground evidence quality, subdivision and allocation hierarchy as methodological support. |
+| epa-ap42-natural-gas-2026 | official_guidance | [US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf) | Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis. |
+| ipcc-gas-stationary-carbon | official_guidance | [IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4) | Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis. |

@@ -163,6 +163,20 @@ status: candidate
 - 证据类型：来源规则（`source_rule`）
 - 来源：lakeland-motor-itb
 
+###### Nomex 410 型芳纶纸槽衬（`nomex_410_slot_liner`）
+
+仅在实际重绕使用单独领用的单一材料 Nomex 410 型槽衬时采用。核对保留定子工单、槽衬图样或制备记录、制件厚度、供应方牌号、批次及库存凭证。层压材料或其他牌号分别处理。到货线圈总成已含的槽衬不再单独计入。将实物领用量与装用量、单独识别的裁切边角料及未用库存或退料核对。
+
+- 选定流：Nomex 410 型芳纶纸槽衬
+- 流属性/单位：质量 / kg
+- 数量规则：有据的合格领用质量扣减未用退料及结转库存后除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`dupont-nomex-rotating-equipment`
+
 ###### 返还公路货运（`outbound_road_freight`）
 
 该货运输入记录核验通过并验收的原机由服务方按合同返还的运输路段。
@@ -239,6 +253,20 @@ status: candidate
 - 证据类型：来源规则（`source_rule`）
 - 来源：lakeland-motor-itb; ghgp-product-allocation
 
+###### 废 Nomex 410 型芳纶纸槽衬（`discarded_nomex_410_slot_liner`）
+
+仅在 410 型槽衬实际废弃且单独识别时采用。台账区分原有拆下槽衬与新料裁切边角料。原槽衬须有针对该电机的物料身份证据。混合绕组废物、粘附树脂的废料或复合槽衬材料按其实际实物流另列。保留皮重及实际废物接收凭据。业主退回物和暂存物按实际保管状态记录。
+
+- 选定流：废 Nomex 410 型芳纶纸槽衬
+- 流属性/单位：质量 / kg
+- 数量规则：经核实且实际独立转出的废弃净质量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`dupont-nomex-rotating-equipment`; `easa-aemt-retained-core-2021`; `ghgp-product-allocation`
+
 ## 7. 分配与共产品处理
 
 | rule_id | Applies to | Rule | source_ids |
@@ -255,10 +283,10 @@ status: candidate
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_job | motor_rewind | 服务计数及保管 | 工单、财务和保管台账 | 资产键、原机序列号、客户所有权、类别和用途、故障记录、原铁芯确认、合同范围、核验日期和约定口径标识、结果状态、获授权返还、已结清收费凭据 | 匹配有签字或等效可追溯的工单、收件及返还记录、核验报告索引、验收和已核对的付款。共享去标识键及结果字段。 | item | 每次收件、尝试、核验及返还时，付款和队列结算时更新 | 按报告期间内返还验收日期纳入；追溯此前关联事件，核对未结、拒收及返还后质保记录 | 车间、核验场址、原所有者及获授权交接边界 | 每个贯通验收及付款的适用资产和根工单组合计一项；范围外、未结和失败状态单列。 | 签字或等效收据，以及留存的资产、范围、核验通过、保管及付款凭据 |
-| cp_meter | motor_rewind | 车间及核验用电 | 分表和用能台账 | 场址、电表、区间、阶段、工单、读数、单位、设备运行时长、实测负荷、计量池及缺失份额 | 将区间读数关联工单活动日志。优先采用直接分表读数，其余共享数量与母表核对且不重叠。 | kWh | 各计量区间、工单阶段及核验尝试 | 验收队列的全部关联活动，以及共享计量区间的全部用能方 | 维修及核验场址，包括提供可分数据的纳入分包方 | 分场址和阶段合计直接量及分摊量，保留未分配量和用能情境。 | 校准表计或公用事业记录、负荷与活动来源、计量总量及核对 |
-| cp_material | motor_rewind | 替换材料及库存 | 领料和质量台账 | 根工单、存货编号、配方、供应商或业主来源、单位、净领用量、退料、保留量、分类边角料和其他损失量 | 用校准称量或可追溯的对应物件质量，将领料、未用退料与工单实际使用核对。区分供应商组装的成品线圈及其组分。 | 各交换使用 kg 或 item | 每次领用、耗用、复用和退库 | 所有关联车间事件，包括验收前重复作业 | 车间和纳入的分包方 | 同一材料净用量等于领用量减未用退料，追踪装用和返工耗用份额及各材料平衡差。 | 来源库存资料、称量和皮重证据、工单与物料记录及签字或等效核对凭据 |
+| cp_meter | motor_rewind | 车间及核验用电 | 分表和用能台账 | 场址、电表、区间、阶段、工单、读数、单位、设备运行时长、实测负荷、计量池及缺失份额 | 将区间读数关联工单活动日志。优先采用直接分表读数，其余共享数量与母表核对且不重叠。 把范围内实际拆除、清理、浸渍和固化时段与相应设备及计量记录匹配。核实电热或燃料供热的实际能源及供应方作业覆盖范围。 | kWh | 各计量区间、工单阶段及核验尝试 | 验收队列的全部关联活动，以及共享计量区间的全部用能方 | 维修及核验场址，包括提供可分数据的纳入分包方 | 分场址和阶段合计直接量及分摊量，保留未分配量和用能情境。 | 校准表计或公用事业记录、负荷与活动来源、计量总量及核对 |
+| cp_material | motor_rewind | 替换材料及库存 | 领料和质量台账 | 根工单、存货编号、配方、供应商或业主来源、单位、净领用量、退料、保留量、分类边角料和其他损失量 | 用校准称量或可追溯的对应物件质量，将领料、未用退料与工单实际使用核对。区分供应商组装的成品线圈及其组分。 单独领用的槽衬须保留实际牌号、层压或单材形态、尺寸或厚度、批次、净领用及未用退库记录。将留在设备内的槽衬及有据的新料裁切边角料关联工单。单独领用的浸渍材料或清洗剂应核实实际供货品及配方文件。 | 各交换使用 kg 或 item | 每次领用、耗用、复用和退库 | 所有关联车间事件，包括验收前重复作业 | 车间和纳入的分包方 | 同一材料净用量等于领用量减未用退料，追踪装用和返工耗用份额及各材料平衡差。 | 来源库存资料、称量和皮重证据、工单与物料记录及签字或等效核对凭据 |
 | cp_freight | motor_rewind | 保管责任内运输 | 路段台账 | 路段键、阶段、起讫点、保管责任、货件总质量、有证据的公路里程、承运数据覆盖范围和分配驱动量 | 将称量或承运记录与运单及保管交接匹配。去除纳入承运过程重复项，另列排除的客户自运路段。 | tkm | 每次公路运输及重复运输 | 从首次纳入保管运输至返还验收，包括纳入的中转路段 | 服务方负责的公路段和收发点 | 按方向汇总不同纳入路段的归属质量距离。 | 匹配货件凭据、路线基准、服务方责任记录和共载核对 |
-| cp_residue | motor_rewind | 拆下物、废物和排放 | 称量、库存、发运和排放台账 | 工单键、物料或具名排放物质及介质、皮重、净量、阶段、贮存状态、废物属性、接收者及去向、移交日期、方法及不确定性 | 将原机拆下物和领料记录与分流、称量单、客户退料、库存复用或接收凭据配对。排放采用可归属监测或有依据的物料平衡，保留无法说明的损失。 | 各物料或物质以 kg 计 | 每次拆卸、移交或监测区间 | 各物流至首次有凭据的移交，包括返还验收之后 | 维修及核验场址和首个接收方 | 按实物流核算，区分新线边角料、原绕组和回收铜，区分移交质量及后续按成分申报的数据。 | 工单或核对后的混合废物记录、称量单、接收或客户回执、实测或有据的排放资料 |
+| cp_residue | motor_rewind | 拆下物、废物和排放 | 称量、库存、发运和排放台账 | 工单键、物料或具名排放物质及介质、皮重、净量、阶段、贮存状态、废物属性、接收者及去向、移交日期、方法及不确定性 | 将原机拆下物和领料记录与分流、称量单、客户退料、库存复用或接收凭据配对。排放采用可归属监测或有依据的物料平衡，保留无法说明的损失。 将单独识别的原槽衬、干净边角料及实际产生的废介质或截留残余物关联独立核实的保管或处置记录。对可能的直接释放保留实际设备或排口、工单及阶段、物质、监测基准及实际接收环境介质。适用时记录有据的燃料燃烧贡献。将排放控制、截留及其他去向与最终释放分开记录。 | 各物料或物质以 kg 计 | 每次拆卸、移交或监测区间 | 各物流至首次有凭据的移交，包括返还验收之后 | 维修及核验场址和首个接收方 | 按实物流核算，区分新线边角料、原绕组和回收铜，区分移交质量及后续按成分申报的数据。 | 工单或核对后的混合废物记录、称量单、接收或客户回执、实测或有据的排放资料 |
 
 ### 计算规则
 
@@ -268,6 +296,7 @@ status: candidate
 | job_energy | repair_electricity, verification_electricity | 每个区间的工单用电等于直接用电，加上不重复的可分配共享电量乘以工单驱动量除以驱动量总和。无有据的正驱动量时保留未解决份额。将直接、已分配、排除及未解决电量与电表总量核对。 | cp_meter; cp_job | 工单及阶段的可归属 kWh | ghgp-product-allocation |
 | material_reconciliation | motor_rewind | 对每种领用材料，将净领用量减未用退料，与同一口径下的保留量、有凭据的移交量、损失或排放核对。拆下原绕组与新料分别平衡。保留差额及测量不确定性。 | cp_material; cp_residue; cp_job | 分物料和凭据去向的净数量 | ghgp-product-allocation |
 | freight_work | inbound_road_freight, outbound_road_freight | 各纳入路段的归属货件总吨数与有证据的路段公路公里数相乘后求和，按保管和承运过程覆盖范围核对已计路段。 | cp_freight; cp_job | 分方向归属吨公里 | lakeland-motor-itb; ghgp-product-allocation |
+| measure_rewind_phase_releases | 按物质及接收环境介质划分的实际重绕阶段释放 | 范围内拆除、清理、浸渍或固化存在工艺释放时，采用相容的释放质量实测量，或将适用的具体物质因子乘以匹配的实际活动量。适用排口方法可在同一温度、压力及含湿基准下以污染物质量浓度乘体积流量并按实际时段积分。仅在组分质量、转化及去向覆盖有据时使用物料平衡。截留介质或液体列入物料去向台账。证实设备以燃料供热时，以实际燃烧量及源专属因子或实测质量核算燃烧释放。合并排口实测量只计一次，各源贡献仅在有证据时拆分。区分工序废气、燃料燃烧及关联承运活动。未核实量值及身份保留为缺口，包括尚未识别的树脂、旧绕组或槽衬损失。 | cp_meter；cp_material；cp_residue；实际工序、物质、环境介质及接收路径 | 除以 N 前按识别物质列示的可归属释放质量，单位 kg | easa-aemt-retained-core-2021; epa-stationary-sampling-2023; ipcc-stationary-combustion; ghgp-product-allocation |
 | per_service_quantity | motor_rewind | 各交换汇总验收队列的直接及分摊前景数量，保留关联的验收前尝试和可归属的首次残余物移交。按交换原单位除以 N。未形成验收服务的尝试保留在单列披露的尝试账。 | accepted_count; cp_job; cp_meter; cp_material; cp_freight; cp_residue | 各交换每参考流的数量 | ghgp-product-allocation |
 
 ### 数据质量要求
@@ -287,6 +316,7 @@ status: candidate
 | `validate_accepted_service` | accepted_motor_rewind | 要求唯一关联产品输出为 1 项，并具有兼容的参考流支持。匹配从收件至验收的资产和根工单、通过的核验及已结清收费凭据。未验收和重复记录不增加验收数量。 | lakeland-motor-itb; lakeland-motor-award; flint-motor-itb |
 | `validate_metrology` | motor_rewind | 要求有限非负数量、各自单位一致和正的验收分母。核对各阶段、共享计量池的全部受益工单、实测总量，并确保每一纳入公路路段或分包事件计一次。保留证据缺失和不确定性，不能填零或用铭牌值代替用电量。 | ghgp-product-allocation |
 | `validate_residuals` | motor_rewind | 分别按各自口径核对领用料和拆下物，声明有称量不确定性依据的差额容限。核实各部分的唯一实证去向、处理覆盖、成分声明和独立非废弃产出。标示无证据的铜抵扣或把客户退料重复算作废物与保管移交的处理。 | ghgp-product-allocation |
+| `validate_liner_and_releases` | 用于重绕的实际绝缘材料、去向及阶段排放 | 单列的槽衬质量须有实际牌号与形态、经核实的领用或接收及首次有据去向。将每项报告的排放量匹配实际工单阶段、物质、控制边界及接收环境介质。核对共用排放时段及分包活动数据，每项交换只计一次。披露无证据支持的配方、排放或去向。 | dupont-nomex-rotating-equipment; easa-aemt-retained-core-2021; ghgp-product-allocation |
 | `validate_dataset_linkage` | motor_rewind | 对数据集关联所需的服务流身份缺失、物料未识别或供应过程单位不兼容予以标示。采用不完整覆盖范围进行审查或比较时，必须披露局限及受影响交换。 | ghgp-product-allocation |
 
 ## 10. 发布数据集画像
@@ -313,3 +343,7 @@ status: candidate
 | mandc-stator-repair | literature | [Marthinusen & Coutts，泵用电动机定子重绕完工案例，2021 年](https://www.mandc.co.za/mc-breaks-new-ground-rewinding-large-submersible-pump-motor-stators/) | 服务商的一手证据表明较广范围维修存在故障、车间用料及原机返还。不转用其专用配置或数量。 |
 | sulzer-motor-repair | literature | [苏尔寿车间电动机维修完工案例](https://www.sulzer.com/en/shared/case-studies/mitigating-deadly-mining-risks) | 客户供料、已完成的车间作业及重新包装和交付前核验的一手证据；专用设备数据不转用于申报队列。 |
 | ghgp-product-allocation | standard | [WRI 和 WBCSD《产品生命周期核算与报告标准》，第 8–9 章](https://ghgprotocol.org/product-standard) | 数据质量、过程细分、物理负担分配及回收方法披露。 |
+| dupont-nomex-rotating-equipment | handbook | [杜邦，Nomex 绝缘纸及纸板，印刷第 12–13 页（旋转设备见 PDF 第 13 页）](https://www.dupont.com/content/dam/dupont/amer/us/en/safety/public/documents/en/NA_ES_K17461-1_Setting_the_Standard.pdf#page=13) | 识别 410 型芳香族聚酰胺绝缘纸及其电机槽衬应用。以实际核实的物料与领用记录为准。 |
+| easa-aemt-retained-core-2021 | handbook | [EASA 与 AEMT，《保持电机效率的良好实践指南》，2021 年，第 3.3–3.4、4.6 节](https://www.theaemt.com/static/7e1eebd2-b565-49d7-912e2d2722eee4c5/Good-Practice-Gd-v1021-UK.pdf#page=21) | 支持保留铁芯的拆除与清理、残余槽绝缘及浸渍或固化阶段的识别。未引用配方、排放因子或操作设定。 |
+| epa-stationary-sampling-2023 | method_factor | [美国 EPA，方法 1，固定源采样和速度测线，第 1–2 节](https://www.epa.gov/system/files/documents/2023-09/2023%20Final%20MS%20%20Method%201_0.pdf#page=1) | 用于核实实际管道或排口的适用性及流量与污染物观测的代表性。 |
+| ipcc-stationary-combustion | method_factor | [IPCC《2006 年指南》，第 2 卷第 2 章第 2.3 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | 实际设备符合条件时采用与排放源匹配的固定燃烧方法。 |

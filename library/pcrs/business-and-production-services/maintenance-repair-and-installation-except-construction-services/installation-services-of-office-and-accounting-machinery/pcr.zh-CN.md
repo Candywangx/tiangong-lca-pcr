@@ -230,7 +230,7 @@ Solmio 单独报价现场安装。Metropolitan Cash Register 要求在报价中�
 
 - 选定流：热敏小票纸
 - 流属性/单位：质量 / kg
-- 数量规则：归属热敏纸消耗净质量除以同一关闭工单组的验收安装数量。
+- 数量规则：归属热敏纸消耗净质量（扣除芯管）除以同一关闭工单组的验收安装数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
@@ -294,6 +294,21 @@ Solmio 单独报价现场安装。Metropolitan Cash Register 要求在报价中�
 - 采集协议：
 - 来源：`ghgp-product-standard-2011`
 
+###### 废弃小票纸卷纸板芯（`closeout_paperboard_roll_core`）
+
+仅用于合格本地实体核验专用纸卷耗尽后，已确认材质且实际移交废物管理的纸板芯。仍装在打印机中、退回、复用或待移交的芯管按实际去向记录。既往作业留下或材质未经识别的芯管不计入本行。
+
+- 选定流：小票纸卷纸板芯废物
+- 流属性/单位：质量 / kg
+- 数量规则：将归属于同一关闭工单组、有凭证的纸板芯废物移交净质量除以该组验收安装计数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_register_roll_core`
+- 来源：`kroonpak-cash-register-roll-cores`；`ghgp-product-standard-2011`
+
 ###### 废弃尼龙扎带（`closeout_nylon_tie`）
 
 适用于合格安装产生的已确认废尼龙扎带，包括实际产生且单独归集的边角余料。
@@ -330,6 +345,7 @@ Solmio 单独报价现场安装。Metropolitan Cash Register 要求在报价中�
 | cp_installer_trips | installer_mobilization | 归属安装人员行程 | 派工及行程记录、燃料或充电记录和承运方证明 | 工单、行程和路段标识、停靠点及方式、日期、派工往返地点、公里数、实际燃料或充电量、无关停靠点及供应方覆盖范围 | 核对司机或承运方行程证据、里程表或车载记录及对应的燃料或充电量。记录外购出行边界及份额的分配依据。 | km、L、kWh | 每个可归属的专用或共用路段 | 同一关闭工单组的去程、返程、重访及共用行程 | 派工出发地、零售场址及记录的中途停靠点 | 按方式归集专用路段与实测的因果份额，并核对各份额和全程。 | 与派工关联的行程、供应方及电量记录和分配对账 |
 | cp_fitup_activity | physical_register_fitup | 核验和辅助活动电量 | 含时间戳的活动台账、电表或分表读数及工具使用记录 | 尝试标识、作业阶段、电表或工具标识、起止时间及读数、核验实际状态、实际电源、并行负荷、工具和共用情况 | 可行时隔离读取装配和授权本地核验时段的可归属电量。共用负荷使用有记录的读数差值或有据物理归属。将工具记录关联到实际活动，留存证据不包含操作指令。 | kWh、min | 每个装配和核验时段，包括重试及未完成尝试 | 关闭工单组内的全部范围内现场工作 | 已备妥柜台、核验用插座及可识别的现场辅助电源 | 汇总可归属数量前核对工具和核验负荷及重叠读数。 | 表计核查、区域供电证据、经核实的活动时段、实测工具使用及分配余量 |
 | cp_material_fate | register_closeout | 耗材、留存设备、包装及残余物移交 | 库存台账、材料称量台账、实物交接记录及收据 | 工单、库存及材料标识、供应方、数量、原始质量和皮重、装入用途、期初和期末库存、复用或退回货物、状态和去向、接收方及责任、接收日期 | 核对库存领用和退回，按材料实测消耗净量。交回时核对已识别设备及包装。以有日期的收讫记录核实实际废物移交，识别留存或入库材料。 | kg、交管事件 | 每次领用、使用、退回、库存变化及交接 | 至可归属的收尾，跨期核对期初期末库存 | 暂存点、装配柜台、存放地和实际接收地点 | 按库存、附着、交回、留存及废弃去向平衡材料，汇总边界外转移前去除重复的内部移动。 | 可追溯的称量和库存记录、材料识别、接收凭证和交管与废物的区分记录 |
+| cp_register_roll_core | register_closeout | 小票纸卷纸板芯的识别和去向 | 纸卷规格或标识、专用领用与核验记录、称量和废物接收凭证 | 工单和核验尝试编号、纸卷批次、芯管材质、专用领用及耗尽记录、芯管净重或毛重和皮重、暂存和移交去向、接收方与日期 | 核对专用纸卷的消耗和芯管去向。单独识别并称量纸板芯、热敏纸和瓦楞纸板，核实实际移交。 | kg | 每次相关领用、耗尽及移交 | 合格现场核验及其可归属收尾 | 安装柜台、可归属暂存点与移交点 | 每参考流 | 纸卷批次和物料记录、可追溯实测质量及有日期的废物接收凭证 |
 
 ### 计算规则
 
@@ -340,6 +356,7 @@ Solmio 单独报价现场安装。Metropolitan Cash Register 要求在报价中�
 | calc_electricity | 场址和充电表计 | 核对基线或共享负荷后，汇总可追溯、可归属且互不重叠的 kWh 读数或对齐时段的差值。以 MJ 记录时乘以 3.6 一次。 | cp_fitup_activity, cp_installer_trips | 按过程归属的能量，单位 MJ | `ghgp-product-standard-2011` |
 | calc_trip_resources | 行程与直接排放 | 按方式汇总专用量和有据的路段份额。服务方自营车辆燃烧单独建模时，使用适于实际燃料、车辆和排放边界的经验证因子。使用综合运输过程时，其中已涵盖的燃料、能源和排放仅计一次。 | cp_installer_trips, 适用因子、经核实的运输过程边界 | 行程活动量及具有独立证据支持的直接排放 | `ghgp-product-standard-2011` |
 | calc_net_material_fate | 安装耗材、包装和废物 | 用毛重减皮重或可追溯的实测批次质量求净量。将期初库存和合格接收量与使用、退回、有记录的期末库存和外部转移量核对。关联耗材及其已识别残余物，设备及复用包装按其实际交管状态记录。 | cp_material_fate, 可追溯净重、归类和收讫证据 | 按材质区分的净供应量、留存量和对外移交废物量 | `vista-clinkard-installation-case`, `ghgp-product-standard-2011` |
+| calc_register_roll_core_waste | `closeout_paperboard_roll_core` | 仅汇总有凭证的外部废物移交中可归属纸板芯的净质量，按 calc_matched_inventory 除以同批正数 N。热敏纸和瓦楞纸板质量另行核算。核查纸卷供应数据是否包含芯管，已计入的供应只核算一次。 | cp_register_roll_core, 工单归属, N | 每参考流纸板芯废物 kg | `kroonpak-cash-register-roll-cores`, `ghgp-product-standard-2011` |
 
 ### 数据质量要求
 
@@ -381,4 +398,5 @@ Solmio 单独报价现场安装。Metropolitan Cash Register 要求在报价中�
 | epos-systems-installation-faq | literature | [EPoS Systems，常见问题第 1 和 3 项](https://www.epossystems.com/faq.php) | 服务方现场部件实体作业与场地布线及其他工种的区分。现场服务可包含培训。 |
 | nwbm-esthwaite-register-dispatch | literature | [North West Business Machines，Esthwaite Water（Hawkshead）案例](https://www.nwbm.co.uk/case-studies) | 分开的场外工作之后，到现场实际装配一套收银机、小票打印机和钱箱。案例包含更广活动，未披露单独收费、产权、本地签署和实测清单。 |
 | vista-clinkard-installation-case | literature | [Vista Technology Support，Charles Clinkard 全国电子收银系统升级案例](https://vistasupport.com/case-studies/charles-clinkard-nationwide-epos-systems-upgrade/) | 较广项目中的现场核验和实际包装处理。该项目及其时长未提供本路线的建模清单。 |
+| kroonpak-cash-register-roll-cores | literature | [Kroonpak，收银小票纸卷，定制性能中的芯管选项](https://kroonpak.com/cash-register-rolls-high-quality-and-sustainable-solutions-from-kroonpak/) | 生产商分别说明带纸板芯和无芯的热敏纸卷。工单适用性、芯管材质、数量和去向以实际记录为准。 |
 | ghgp-product-standard-2011 | standard | [温室气体核算体系产品生命周期核算与报告标准，第 8 至 10 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 边界内活动采集、数据质量、分配前细分和透明的清单对账。 |

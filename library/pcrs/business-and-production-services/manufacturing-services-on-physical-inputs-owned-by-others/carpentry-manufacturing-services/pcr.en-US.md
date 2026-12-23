@@ -165,6 +165,20 @@ Use this row only when the actual product documentation confirms this formulatio
 - Evidence kind: Method formula (`method_formula`)
 - Sources: fpl-wood-adhesive-2021
 
+###### Cotton-backed aluminium oxide sanding belt (`cotton_alumina_sanding_belt`)
+
+Use only when the actual optional sanding of the matched door leaf consumes a documented cotton-backed aluminium oxide abrasive belt. Identify the whole supplied article by specification and lot and retain its abrasive, backing and bond identity. Keep verified alternative media in their own supply records.
+
+- Selected flow: Cotton-backed aluminium oxide sanding belt
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: klingspor-ls318-jf-act
+
 #### Outputs
 
 ##### Product flows
@@ -339,6 +353,20 @@ Record discarded adhesive from this formulation at documented condition and trea
 - Evidence kind: Method formula (`method_formula`)
 - Sources: fpl-wood-adhesive-2021
 
+###### Separately discarded cotton-backed aluminium oxide sanding belt (`spent_cotton_alumina_sanding_belt`)
+
+Use verified separate net waste mass of the retired media at actual handover. Hold usable media in stock and count mixed receipts once. Do not assign the separately discarded spent belt to the clean wood residue or dust inventory.
+
+- Selected flow: Separately discarded cotton-backed aluminium oxide sanding belt
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: klingspor-ls318-jf-act
+
 ##### Elementary flows
 
 ###### Wood dust emitted to outdoor air (`wood_dust_to_air`)
@@ -375,6 +403,7 @@ These standalone typed ledgers join observations by order, component lot, leaf o
 | cp_release | door_conversion | accepted service count and physical leaf release | Inspection, rework and first-release register | Order, unique leaf ID, drawing revision, actual height, width and thickness, tolerances, flatness and squareness, joint and panel fit, grade, moisture method and readings, net mass, defect and rework status, disposition and timestamp | Check leaf against the agreed inspection plan and measure with suitable calibrated tools. Match first authorized approval to the unique leaf record and any reinspection, later shipment or nonconforming return. | item, mm, kg, % | Every release event, with sampling only as agreed and documented for individual measures | All attempted and first-released leaves reconciled to the same production and release cohort | Inspection and first release at the factory | Count each first accepted conforming leaf once. Total physical net mass separately and retain all hold and rejection results. | Signed release and rework register, inspection methods, tolerances, instrument calibration and sampling coverage |
 | cp_operations | door_conversion | factory operation and purchased energy | Metering and job log | Meter identifiers and intervals, supply and branch readings, job and machine IDs, load, idle, setup, clamping and rework time, shared extraction and compressor demand indicators | Log time-synchronized meter intervals and reconcile the electricity boundary to the total site supply. For shared loads, measure representative demand by occupied state and document the unmetered share. | kWh, h | Each run and metered interval including setup and idle | Entire relevant production and carry-in intervals for the matched cohort | All attributable equipment and auxiliary branches at the declared factory | Sum direct and defensibly attributed readings per cohort once. Reconcile allocation against the measured totals. | Meter boundary diagram, calibration, timestamps, reconciliation, allocation uncertainties |
 | cp_adhesive | door_conversion | adhesive consumption and adhesive-bearing outputs | Formulation and issue ledger | Supplier product and formulation, lot, solids fraction when relevant, issues and usable returns, package tare, opening and closing stock, trial losses, rework, retained solids and adhesive residue or cleaning route | Check actual bill of materials and product documentation. Weigh batches or containers before and after issue, reconcile usable returns and spoiled material, document any partition into bonded leaves, residue and evidenced water or air transfers. | kg, % | Every issue, return or discard, plus stock close | All issues and rework linked to the release cohort and its WIP changes | Assembly bench, related storage and clean-up through documented transfer | Compute net formulation used by job and keep documented residue mass and condition. Report gaps instead of assuming solids partition or equal glue application. | Scale checks, formulation documentation, material reconciliation and waste handover receipts |
+| cp_abrasive_media | door_conversion | Abrasive media consumed and retired | Machine, purchase, stock and waste transfer records | Sander and job, actual fitted belt SKU, mineral/backing/bond and dimensions, issue and usable return, condition at opening and closing, observed working time and replacement, verified separate receipt and net mass | Connect actual stock withdrawals, belt charges, maintenance and surrender receipts to the same operation. Confirm actual measured article mass and reconcile heterogeneous shared duties with documented physical support. | kg supplied and kg discarded, retain count or length where recorded | Each issue, change, stock cutoff and transfer | Matched cohort and documented useful-life interval for shared belts | Included fitting or sanding and actual receiver | Allocate each whole belt's consumed share over documented use only once. Keep measured separate receiver mass disjoint from mixed waste. | Supplier specification, logs/stock and receiver evidence |
 | cp_residuals | door_conversion | solid residuals, ownership and outdoor air | Residue movement and discharge register | Job and recipient, residual type, clean or adhesive-bearing state, net mass, moisture for wood, opening and closing containers, owner and disposition, return receipt, discharge compartment, measured particle definition and mass or concentration, air volume and monitored operating time | Weigh and segregate streams at removal and reconcile stock to exit receipts. Match measured or otherwise evidenced discharge to manufacturing operations and the actual extraction route. | kg, %, m3, h | Every collection and exit; representative emission intervals by state | Matched cohort including stored residues and its attributable emission intervals | Production line, extraction system, site exit and actual receiving or reporting boundary | Sum net residuals by material and verified fate. Keep captured fines and emitted dust distinct and report measurement coverage. | Calibrated scale and tare, handover documentation, operating and sampling logs, mass-balance residual and uncertainty |
 
 ### Calculation Rules
@@ -385,6 +414,7 @@ These standalone typed ledgers join observations by order, component lot, leaf o
 | dry_wood_balance | wood transfers and wood-bearing residuals | On a common dry-wood basis reconcile opening component and WIP stock plus receipts against accepted and rejected leaves or components handed back, residuals leaving custody, evidenced outdoor wood discharge and closing stock including WIP and retained residues. Track internal reuse as an offsetting movement. Separate water and adhesive mass from wood, give the supported measurement and partition for bonded leaves and mixed residues, and report unresolved balance with uncertainty. | cp_intake_stock; cp_release; cp_adhesive; cp_residuals | dry wood masses and unexplained difference in kg | fpl-door-2006; fpl-wood-moisture-2021; fpl-wood-adhesive-2021 |
 | adhesive_reconciliation | pvac_adhesive; waste_pvac_adhesive | Assign issued net formulation minus usable returns to the order or matched WIP and reconcile with opening stock plus receipts minus closing usable stock and separately recorded spoilage. Track material used in trials and rework once. Where reconciled on a solids basis, use evidence of actual formulation concentration and separate bonded and discarded solids from documented carrier releases. | cp_adhesive; cp_intake_stock; cp_residuals | attributable formulation mass, evidenced partitions, and unexplained difference in kg | fpl-wood-adhesive-2021 |
 | electricity_reconciliation | grid_electricity | Sum metered direct loads and measured or justified shared load shares during the relevant states. Include attributable setup, extraction, clamping and rework. Remove submetered amounts from the shared remainder before distributing it. Verify measured and allocated totals for the same meter boundary and window. | cp_operations; cp_release; cp_intake_stock | matched electricity total in kWh and meter reconciliation | fpl-door-2006 |
+| calc_abrasive_lifetime | Actual sanding belt used and retired belt waste | Reconcile issued belts by actual product to unused returns, unused closing stock, partly used installed stock, and verified retirement. For a shared belt with demonstrated use across orders, attribute its actual measured new mass by the documented causal share of its total supported usable work, for example matched sanding duty when comparable. Keep unresolved life and shares explicit. Use measured separate spent belt net mass at the verified handover. If the belt leaves in a mixed measured transfer, preserve the one verified mixed record. Count no emitted species from the belt's material alone. Normalize the resulting attributable raw amounts once. | cp_abrasive_media, cp_operations, cp_residuals | Attributed supplied whole-belt kg and independently supported separate spent mass kg | klingspor-ls318-jf-act |
 | normalize_cohort | all inventory rows | For each measured exchange with its native numerator unit, total the material or energy attributable to the matched cohort as A_i and report A_i / Q once. Carry open WIP separately and keep the service output equal to one item. Report the physical owner transfers independently of the service share. | first_release_count; dry_wood_balance; adhesive_reconciliation; electricity_reconciliation; cp_residuals | exchange quantity per accepted service item | unsd-cpc3-2025; fpl-door-2006 |
 
 ### Data Quality Requirements
@@ -403,6 +433,7 @@ These standalone typed ledgers join observations by order, component lot, leaf o
 | v_route_title | applicability | Verify customer ownership of the physical inputs and output, the service agreement, the specified construction and release before finishing or installation. Reject merchant output, the processing of unrelated timber and a different door configuration as evidence for this route. | unsd-cpc3-2025; unsd-isic4-2008; unsd-cpc3-installation; fpl-door-2006 |
 | v_count | door_leaf_service | Verify that Q is positive and reproducible from unique first acceptance records and that normalized output is one item. Audit hold, reject, rework and dispatch exceptions against the order. | fpl-door-2006; unsd-cpc3-2025 |
 | v_material | wood and adhesive | Confirm custody and separate dry-wood and adhesive ledgers. Check moisture basis, tare, stock movement, rework, transfer fate and material divides. Investigate balance deviations against documented measurement uncertainty. Retain unresolved quantities as findings. | fpl-wood-moisture-2021; fpl-wood-adhesive-2021 |
+| v_abrasive_media | Sanding consumables and distinct fates | Verify the actual installed abrasive, issue, status and matched share. Ensure spent media and observed mixed or separately received dust and other wastes are counted only at their verified interfaces. Require independently supported outdoor emissions with matching site evidence. | klingspor-ls318-jf-act |
 | v_meters | quantity attribution | Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities. | fpl-door-2006 |
 
 ## 10. Published Dataset Profile
@@ -428,3 +459,4 @@ These standalone typed ledgers join observations by order, component lot, leaf o
 | fpl-door-2006 | literature | [Hernandez and Wiemann, USDA Forest Products Laboratory FPL-GTR-167, 2006, pp. 7–8, Figs. 20 and 22](https://research.fs.usda.gov/download/treesearch/24553.pdf) | Observed solid-wood floating panels and rail-and-stile construction, unfinished condition and defect observations. Evidence of route and inspection context only. |
 | fpl-wood-moisture-2021 | handbook | [Glass and Zelinka, USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, ch. 4](https://research.fs.usda.gov/treesearch/62243) | Wood moisture basis and its influence on dimensions, with the dry-basis definition for mass reconciliation. |
 | fpl-wood-adhesive-2021 | handbook | [Frihart and Hunt, USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, ch. 10](https://research.fs.usda.gov/treesearch/62250) | Adhesive formulation and bond formation context for actual issue, cure and joint acceptance evidence. |
+| klingspor-ls318-jf-act | literature | [Klingspor LS 318 JF ACT, Properties and Applications](https://www.klingspor.dk/en/products/belts/ls-318-jf-act) | Manufacturer documents resin-bonded aluminium oxide on JF cotton fabric used for sanding wood doors. No amount or lifespan applies without matching use records. |

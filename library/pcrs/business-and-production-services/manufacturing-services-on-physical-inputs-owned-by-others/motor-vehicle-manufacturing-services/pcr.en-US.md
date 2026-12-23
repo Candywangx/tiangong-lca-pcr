@@ -167,11 +167,11 @@ Use this flow only for a verified compatible medium-voltage supply interface. At
 
 ###### Gasoline added within the factory boundary (`gasoline_in`)
 
-Use only on a gasoline cohort when actual factory issues supply the in-gate operation or remain in handed-back vehicles. Distinguish the combustion, retained and drained or returned fractions.
+Record actual attributable factory additions for the matching fuel type, net of any amount returned to usable stock. Track handback fuel, actual combustion and evidenced non-combustion losses separately.
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Mass / kg
-- Amount rule: Measured fuel added within the gate, divided by N. Identify the retained, consumed and drained or returned fractions without treating any as a new input.
+- Amount rule: Divide actual attributable factory fuel additions in kg, net of reusable returns, by the matched positive first accepted vehicle count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -181,11 +181,11 @@ Use only on a gasoline cohort when actual factory issues supply the in-gate oper
 
 ###### Diesel added within the factory boundary (`diesel_in`)
 
-Use only on a diesel cohort when actual factory issues supply the in-gate operation or remain in handed-back vehicles. Distinguish the combustion, retained and drained or returned fractions.
+Record actual attributable factory additions for the matching fuel type, net of any amount returned to usable stock. Track handback fuel, actual combustion and evidenced non-combustion losses separately.
 
 - Selected flow: Motor diesel fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Measured fuel added within the gate, divided by N. Identify the retained, consumed and drained or returned fractions without treating any as a new input.
+- Amount rule: Divide actual attributable factory fuel additions in kg, net of reusable returns, by the matched positive first accepted vehicle count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -274,17 +274,123 @@ Include only demonstrably segregated steel fasteners discarded during eligible f
 
 ###### Direct fossil carbon dioxide to air from in-gate vehicle fuel use (`factory_fossil_co2`)
 
-Report when actual in-gate vehicle fuel combustion and the receiving air compartment are established. Use valid measurements or a documented compatible fuel-specific factor for actual in-gate fuel consumed. Do not infer an amount from a road-use rating.
+Attribute fossil CO₂ to fuel actually burned during in-gate checks and moves. Resolve the fossil share when the physical fuel blend contains biogenic carbon. Count neither fuel carried over in the tank nor exhaust from post-gate use.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Verified or calculated compartment-specific emitted mass linked to the matched cohort, divided by N.
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
-- Basis kind: Process output (`process_output`)
-- Evidence kind: Method formula (`method_formula`)
-- Sources: `ghg-protocol-product-2011`
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from in-gate vehicle exhaust (`factory_biogenic_co2`)
+
+Record only the evidenced biogenic CO₂ from the fuel actually burned, such as the biogenic carbon in a verified ethanol or biodiesel blend. Separate it from fossil CO₂ and preserve the calculation basis.
+
+- Selected flow: Carbon dioxide, biogenic, to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-mobile-combustion-2023`
+
+###### Methane from in-gate vehicle exhaust (`factory_tailpipe_methane`)
+
+Quantify actual gasoline or diesel exhaust methane by matched engine configuration, duty and operating control. Use distinct evidence for any unburned fuel vent, leak or spill.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-mobile-combustion-2023`, `epa-moves-light-duty-2026`
+
+###### Nitrous oxide from in-gate vehicle exhaust (`factory_tailpipe_nitrous_oxide`)
+
+Quantify the actual mass of nitrous oxide for verified engine events with compatible fuel, engine and aftertreatment coverage.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-mobile-combustion-2023`, `epa-moves-light-duty-2026`
+
+###### Carbon monoxide from in-gate vehicle exhaust (`factory_tailpipe_carbon_monoxide`)
+
+Report material carbon monoxide with evidence covering the actual event, including applicable starts and idle and final outlet controls.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-moves-light-duty-2026`
+
+###### Nitric oxide from in-gate vehicle exhaust (`factory_tailpipe_nitric_oxide`)
+
+Report when material with resolved nitric oxide mass at the actual discharge or a demonstrably compatible species-specific calculation. A NOₓ total as NO₂-equivalent provides no separate nitric oxide mass.
+
+- Selected flow: Nitric oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-moves-light-duty-2026`
+
+###### Nitrogen dioxide from in-gate vehicle exhaust (`factory_tailpipe_nitrogen_dioxide`)
+
+Report when material using resolved nitrogen dioxide at the real outlet. Use a compatible species-specific factor only where justified. Keep total NOₓ as NO₂-equivalent distinct from this mass.
+
+- Selected flow: Nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-moves-light-duty-2026`
+
+###### Fine exhaust particulate matter to air from in-gate vehicle use (`factory_tailpipe_pm25`)
+
+Use only for material exhaust PM₂.₅ with verified size, filterable or condensable basis and outlet coverage. Maintain the separate fate of captured matter and support any additional non-overlapping fraction separately.
+
+- Selected flow: Exhaust particulate matter with aerodynamic diameter at most 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_tailpipe`
+- Sources: `epa-moves-light-duty-2026`
 
 ## 7. Allocation and Co-product Handling
 
@@ -304,7 +410,8 @@ Report when actual in-gate vehicle fuel combustion and the receiving air compart
 | cp_custody | minivan_final_assembly | Receipts, serial linkage and physical mass | Consignment, calibrated-scale, stock and custody records | site, assembly identity, received paint state, separately received versus attached content, relevant engine configuration, lot and vehicle linkage, gross and tare, retained-fluid state, stock movement | Match order-linked incoming lot or unit with assembly issue and vehicle identifier. Weigh with a verified scale or use matched archived readings and subtract actual tare. Include retained fluids in released mass once. Reconcile separate and embedded components with stock and handback records. Summarize measured mass by identity and compatible cohort per reference flow. Preserve opening and closing work and unused returns separately. | kg plus identifier and count fields | Each receipt, issue, substitution, physical handback and period close | Receipts and carry-over matched to handbacks and disposition | Final-assembly receiving gate to declared handback point | per reference flow | Confirmed condition, verified scale and tare, lot-to-vehicle chain and signed custody records |
 | cp_release | minivan_final_assembly | Work confirmation, first acceptance and handback | Order, line, release and handover records | unique vehicle identifier, order, complete new configuration, substantive assembly evidence, date and recipient, first accepted event, open holds and corrections, handback key | Match the vehicle and order against the actual factory work, check completion, and document authorized acceptance and first physical handback. Dedupe repeated checks, authorizations and moves. | item | Each completion, hold, correction, acceptance and handback | First accepted handbacks in the reporting window with matched earlier resources and later fee verification | Declared physical factory completion and handback gates | Count qualifying first events once. Preserve failures and still-open events outside the accepted count. | Actual work record, authorized acceptance or equivalent, custody receipt and closed exceptions |
 | cp_utilities | minivan_final_assembly | Electricity and associated final-line services | Submeter, supplier statement and line operation logs | supply interface, meter and zone, read intervals, batch and shift, direct and shared readings, line states, served time and excluded area use | Join operating dates and submeter intervals. Isolate final-line, staging, check and pre-release correction load. Reconcile relevant distribution without duplicate meter loads and remove body construction and paint-shop loads. Set out direct and shared causal attribution, coverage and unresolved demand per reference flow. Convert verified kWh to MJ once. | kWh, MJ and hours | Each metered interval and major line or supply change | Entire matched cohort, including attributable earlier work | Declared line, served zones and supply boundary | per reference flow | Meter verification, submeter hierarchy, supplier evidence and closed attribution by measured interval |
-| cp_fuel | minivan_final_assembly | Factory fuel consumption and retained fuel | Fuel stock, issue, release and actual emission records | fuel type and lot, measured quantity and original unit, density and conditions when needed, vehicles or shifts, additions, consumption, drains, transfers, remaining fuel, emission identity and evidence | Reconcile actual in-boundary quantities by fuel and receiving cohort from verified issue, return and movement or check records. Determine retained fuel from matched release measurement or a verified independent balance. Document any factor, applicability and actual fuel consumed. | kg, source unit and factor-specific unit where applicable | Each issue, in-factory consumption interval, drain and release | Matched period and actual factory events, with first handback state | Declared factory and final handback gate | Reconcile all fractions once by fuel and cohort, isolate in-boundary combustion and preserve actual recipient for drains or returns. Report amounts per reference flow. | Stock and measurement evidence, cohort match, fuel grade and density evidence, receiving compartment and site-compatible factor or measured emissions |
+| cp_fuel | minivan_final_assembly | Factory fuel additions, actual use and handback fuel | Fuel stock, issue, engine and release records | vehicle, order and fuel lot, grade, verified blend and carbon origin where applicable, raw unit, density and reference conditions or heating value, fuel present at receipt, additions, active use, drains, returned or retained fuel and actual losses | Reconcile matched supply, vehicle stock and fate records. Verify actual burned fuel from engine-event or specific fuel-use records and establish retained handback fuel from measured or independently reconciled data. | kg and original supply or activity units | Each issue, engine event, drain and handback | Matched factory events and opening and closing stock | Declared factory and handback gate | per reference flow | Calibrated quantities, lot composition, timed job and fuel-use records, evidence for return and loss fate |
+| cp_tailpipe | minivan_final_assembly | Actual in-gate vehicle exhaust | Vehicle and test or outlet monitoring record | order and vehicle, engine technology and model year, fuel, start and engine thermal state, mode, duty, duration or distance when applicable, aftertreatment, extraction and final outlet, species or size fraction, discharge concentration and flow or measured mass, factor and uncertainty | Match actual engine-on checks and moves to the factory cohort and document how representative measurements or compatible factors cover the final air outlet and the actual operating state. | kg by substance and original activity units | Each start, idle, test, move and documented outlet interval | In-gate operation including attributable pre-release repeats | In-scope vehicle test cells, extraction and in-gate moves | per reference flow | Vehicle event and meter logs, fuel/technology match, outlet evidence, measurement or factor validity |
 | cp_fates | minivan_final_assembly | Usable returns, rejects and waste | Disposition, inventory and receiver records | owner and item or material identity, lot or vehicle linkage, stock state, gross and tare, destination, evidence of acceptance and treatment responsibility | Weigh net material and verify signed or equivalent movement and receiver evidence. Distinguish usable returns, open inventory and discarded material. Classify a physical item as waste only with documented status and receiving route. Summarize net quantities by identity and actual fate per reference flow. Reconcile stored balances and document separate treatment, with uncertainties visible. | kg plus identity and count fields | Each movement or loss and period close | Matched cohort movements and documented later disposition | Declared site, any temporary custody and first recipient | per reference flow | Scale and tare, custody chain, waste receipt and reconciliation with stock |
 
 ### Calculation Rules
@@ -314,8 +421,9 @@ Report when actual in-gate vehicle fuel combustion and the receiving air compart
 | count_first_acceptances | assembly_service | N is the count of distinct vehicle identifiers with first accepted handback in the matched reporting cohort, evidenced continuing ownership and a verified separate settled fee. Later settlement confirms the original gate. If N is zero, report cohort balances without a normalized result. | cp_order, cp_custody, cp_release | N in item | unsd-cpc3-2025, magna-voyager-q3-2003 |
 | reconcile_physical_custody | Consigned in, incorporated, transferred and stored amounts | By material or identifiable assembly, reconcile opening stock and work in progress plus net receipts and actual in-scope added material against incorporation into handed-back vehicles, usable returns, verified losses or waste, and closing stock and work in progress. Separate fluids and verified emission losses when material. Do not add a subcomponent's mass a second time when it is already included in a parent, or add retained fuel a second time to measured handback mass. Investigate and record unclosed differences. | cp_custody, cp_release, cp_fuel, cp_fates | Measured physical balance and unresolved mass differences by identity | unsd-cpc3-2025, ghg-protocol-product-2011 |
 | attribute_electricity | mv_electricity_in | Sum verified directly metered electricity and measured causal shares of the eligible shared remainder for the matched site and operating intervals. Reconcile attributed, excluded and unassigned use to the actual supply record. Convert attributed kWh to MJ once if using the native MJ flow. | cp_utilities, cp_release | Attributed energy by supply and declared coverage | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |
-| reconcile_factory_fuel | Gasoline or diesel stock and flows | Reconcile opening fuel in relevant stock and assemblies and measured additions against closing stock, verified outflows, retained handback mass and actual in-gate consumption for each fuel. Where applied, calculate in-gate release by substance and compartment only from the corresponding verified consumed quantity and documented factor. Disclose any fuel-balance residual independently. | cp_fuel, cp_custody, cp_release | Attributed retained, consumed and outward fuel mass and evidenced emissions by compartment | ghg-protocol-product-2011 |
-| normalize_by_service | All non-reference inventory rows | Divide each reconciled attributable exchange total by positive N once, using the exchange's own numerator unit. Preserve matched site, line, reporting cohort, powertrain and received painted-body and component state. For compatible, non-overlapping cohorts pool summed exchange totals divided by summed N. Never average stand-alone line intensities without the corresponding accepted counts. | count_first_acceptances, reconcile_physical_custody, attribute_electricity, reconcile_factory_fuel, cp_fates | Exchange quantities per accepted assembly service item | unsd-cpc3-2025, ghg-protocol-product-2011 |
+| reconcile_factory_fuel | Gasoline or diesel stock and flows | Reconcile opening fuel in workshop stock and incoming assemblies plus actual additions with closing fuel, unused returns or verified outward transfers, retained handback fuel, evidenced non-combustion losses by actual fate and fuel actually burned. Preserve deliveries, drains and retained fuel separately from combustion. Count attributable factory additions once, net of amounts returned to usable stock. Fuel already present at receipt is a custody quantity. Fuel retained at handback is part of physical handback mass and its upstream supply is linked once across the factory and later vehicle model. Do not treat a balance difference as combustion or a release. | cp_fuel, cp_custody, cp_release, cp_fates | Reconciled additions, actual burned, retained and outward amounts by fuel | ghg-protocol-product-2011, epa-mobile-combustion-2023 |
+| calculate_factory_tailpipe | In-gate exhaust by species | Use measured mass at the final outlet or integrate representative named-species concentration times matched exhaust flow over actual covered events, on a common wet or dry and reference basis. Alternatively use matched actual activity times an applicable factor. Match fuel and blend, engine class and model year, start and thermal state, load, aftertreatment and control coverage. Fuel factors apply only to actual fuel burned. Time, starts and distance factors use matched actual durations, start counts or comparable mode distances. Convert to kg. Combine only disjoint source intervals and fractions, and exclude external or post-gate use. A fleet driving cycle or non-road equipment factor cannot substitute for an unverified factory mode. Normalize once by the matched first accepted vehicle count. Keep unsupported source, species or quantity unresolved. | cp_fuel, cp_tailpipe, cp_release | Attributed species mass for verified in-gate vehicle activity | epa-mobile-combustion-2023, epa-moves-light-duty-2026 |
+| normalize_by_service | All non-reference inventory rows | Divide each reconciled attributable exchange total by positive N once, using the exchange's own numerator unit. Preserve matched site, line, reporting cohort, powertrain and received painted-body and component state. For compatible, non-overlapping cohorts pool summed exchange totals divided by summed N. Never average stand-alone line intensities without the corresponding accepted counts. | count_first_acceptances, reconcile_physical_custody, attribute_electricity, reconcile_factory_fuel, calculate_factory_tailpipe, cp_fates | Exchange quantities per accepted assembly service item | unsd-cpc3-2025, ghg-protocol-product-2011 |
 
 ### Data Quality Requirements
 
@@ -362,4 +470,6 @@ Report when actual in-gate vehicle fuel combustion and the receiving air compart
 | fisker-magna-2021 | literature | [Fisker Group and Magna Steyr, 2021 manufacturing agreement, SEC Exhibit 10.1, Arts. 17–19](https://www.sec.gov/Archives/edgar/data/1720990/000119312521192732/d175606dex101.htm) | Excluded example where acceptance and consignment terms coexist with a transfer of finished-vehicle title at delivery. |
 | nio-jac-2022 | literature | [NIO and JAC, 2022 manufacturing cooperation agreement, SEC Exhibit 4.46, §§ 2.1, 2.5 and 2.6](https://www.sec.gov/Archives/edgar/data/1736541/000110465923051990/nio-20221231xex4d46.htm) | Excluded example with a processing fee alongside provider purchase of vehicle materials and a sale of the assembled vehicle. |
 | eu-car-manufacturing-bemp-2019 | official_guidance | [European Commission Decision (EU) 2019/62, Annex §§ 2 and 3.2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019D0062) | Automotive stage separation and impact of vertical integration on site-wide comparisons. Supports separate final-assembly utility evidence. |
+| epa-mobile-combustion-2023 | official_guidance | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf), Biofuels and GHG calculation sections | Physical fuel carbon origin and verified fuel or activity basis for CO₂, CH₄ and N₂O. No default factory-duty rate. |
+| epa-moves-light-duty-2026 | official_guidance | [US EPA, MOVES6 Light-Duty Onroad Exhaust Emission Rates, EPA-420-R-26-008](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf), start, running and particulate exhaust | Operating mode, fuel, controls and species/particle fraction distinctions. No imported default road-cycle factor. |
 | ghg-protocol-product-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Attributable scope, data quality, subdivision, physical allocation and documented collection for the declared conversion inventory. |

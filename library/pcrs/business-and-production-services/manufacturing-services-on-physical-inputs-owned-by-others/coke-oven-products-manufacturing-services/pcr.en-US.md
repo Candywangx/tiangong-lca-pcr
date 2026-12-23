@@ -124,7 +124,7 @@ Use matched electricity readings for in-gate conversion, dry quench, internal ha
 
 ###### Purchased natural gas (`purchased_natural_gas`)
 
-Include this carrier if bought and consumed within the modelled gate. Reconcile the meter basis and do not count on-site recirculated coke-oven gas as purchased natural gas.
+Use net attributable purchased natural gas, including evidenced in-gate losses, after applicable returns, transfers and unconsumed stock. Convert to MJ on a matched reference state and calorific basis. Reconcile actual burn independently and trace internal reused coke-oven gas within the system.
 
 - Selected flow: Purchased natural gas
 - Flow property / unit: Energy / MJ
@@ -314,7 +314,7 @@ Weigh any permanently rejected coke sent to waste treatment and record actual di
 
 ###### Fossil carbon dioxide to air (`emitted_fossil_carbon_dioxide`)
 
-Record the attributable reported or measured direct fossil carbon dioxide mass at the disclosed air boundary. Keep retained carbon in coke and transferred gas out of this atmospheric mass.
+Record verified attributable direct fossil carbon dioxide at the disclosed air boundary. Reconcile combustion and other direct releases by outlet and interval. Retain carbon in coke and transferred gas in their respective carbon-ledger terms.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -368,6 +368,76 @@ Record the measured filterable fraction at its actual outlet and its method. Kee
 - Evidence kind: `method_formula`
 - Sources: jrc-iron-steel-2013
 
+###### Fossil methane to air (`emitted_fossil_methane`)
+
+Record verified fossil methane from each applicable combustion outlet or independently evidenced direct gas release. Keep combustion slip and leaks or vents disjoint by source and interval.
+
+- Selected flow: Fossil methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable release in kg by the matched cohort’s first accepted net coke kg of the specified grade.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: jrc-iron-steel-2013, epa-ap42-natural-gas-combustion-supplement
+
+###### Combustion nitrous oxide to air (`emitted_combustion_nitrous_oxide`)
+
+Include only an actual in-gate firing source with compatible outlet measurement or a factor matched to the fuel, equipment, firing mode and controls.
+
+- Selected flow: Combustion nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable release in kg by the matched cohort’s first accepted net coke kg of the specified grade.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: epa-ap42-natural-gas-combustion-supplement
+
+###### Carbon monoxide to air (`emitted_carbon_monoxide`)
+
+Include material site-specific carbon monoxide supported by compatible outlet or firing evidence, or by an independently quantified raw-gas release and matched composition.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable release in kg by the matched cohort’s first accepted net coke kg of the specified grade.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: jrc-iron-steel-2013, epa-ap42-natural-gas-combustion-supplement
+
+###### Hydrogen sulfide to air (`emitted_hydrogen_sulfide`)
+
+Include a material in-gate hydrogen sulfide release only at a verified outdoor outlet or measured gas leak. Keep sulfide in recovered gas and combustion sulfur dioxide separate.
+
+- Selected flow: Hydrogen sulfide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable release in kg by the matched cohort’s first accepted net coke kg of the specified grade.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: jrc-iron-steel-2013
+
+###### Ammonia to air (`emitted_ammonia`)
+
+Include a material in-gate ammonia release only at a verified outdoor outlet or measured gas leak. Keep ammonia in recovered gas and wastewater out of the air release.
+
+- Selected flow: Ammonia to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable release in kg by the matched cohort’s first accepted net coke kg of the specified grade.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 kg reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: jrc-iron-steel-2013
+
 ###### Benzene to air (`emitted_benzene`)
 
 Where monitored or separately reported, attribute direct benzene releases to the documented site boundary and source class. Disclose any missing monitoring coverage.
@@ -401,7 +471,8 @@ Where monitored or separately reported, attribute direct benzene releases to the
 | cp_accepted_gate | toll_cokemaking | Reference mass and grade | Calibrated weighing and customer acceptance | Feed, stock, campaign and release IDs, scale ID, gross, tare, net, lot disposition, grade, moisture sample and test basis | Read traceable receipt, stock, gate and first acceptance records. Match each weight and sample to the lot and grade. | kg | Every matched receipt, stockcut and release | Opening stock, accounted campaign and closing stock until linked release | Scales at the selected coke works and nominated acceptance gate | Sum unique accepted net kg on the recorded as-released basis for qualifying lots. Carry stock and rework to the traced lots. | Calibration, sample trace, signed grade and disposition record, duplicate check |
 | cp_utilities | toll_cokemaking | Resources and shared loads | Carrier meter, purchase or issue record | Meter ID, carrier, unit, boundary, timestamps, state, reading, internal reuse, applicable utility totals and driver | Use calibrated meter intervals, bills and issue records matched to the service. Document the reason and data for each split of a shared load. | kWh, MJ, kg or m3 as recorded | Meter interval and campaign close | Same campaign and attributable stock and interruption intervals | In-gate users and mapped shared meters | Subtotal independently metered amounts per carrier. Reconcile the shared remainder before normalizing to accepted coke mass. | Meter diagram, calibration, reconciliation, driver records, documented outages |
 | cp_outputs | toll_cokemaking | Co-output, reject and residual disposition | Weight, transfer meter, stock and receiver record | Stream and outlet ID, time, net weight or meter reading, moisture or state, receiving actor, intended use and route, record of internal handling, steam delivery and return | Join meter, stock, disposal and purchaser records. Separate raw gas resale, exported heat or steam, internal use and residual fates. | kg, m3 or MJ on declared conditions | Every release, transfer or applicable meter interval | Matched production, storage and handoffs | Actual custody interfaces and waste reception | Keep disjoint subtotals for each stream, use, treatment, return and internal movement. | Custody sign-off, manifests, buyer acceptance, meter overlap check |
-| cp_releases | toll_cokemaking | Environmental emissions | Reported inventory or measurement and sampling log | Pollutant, outlet, compartment, interval, concentration, flow, basis, detection limit and actual control coverage | Retain measured or attributable reported loads and validated calculations for the site and campaign. Document uncovered sources and periods. | kg per pollutant and covered interval | Each report or sample interval and campaign close | Complete screened campaign with any uncovered intervals flagged | In-gate direct release points and independently identified wastewater handoffs | Reconcile unique mass by pollutant and compartment, including separately reported fugitive loads. | Source report, test method, instrument basis, coverage and uncertainty |
+| cp_gas_fate | toll_cokemaking | Fuel and coke-oven gas disposition | Gas meters, line map, firing interlocks and samples | stream and grade, measured composition and heating value, reference state and moisture basis, purchased or recovered supply, opening and closing inventory, sale and transfer, reuse, bypass, purge, actual firing interval, unit and outlet, control and leak evidence | Reconcile physical dispositions by stream using calibrated data and unit records. Match a burner reading to evidenced active firing and its outlet only after resolving downstream nonburn paths. | kg, reference m3 or MJ on matched basis | Each firing or release mode and campaign close | Matched campaign operation and stock intervals | In-gate oven heating or auxiliary firing, gas recovery outlet and actual leak point | Reconcile supply, recovery, transfer, actual firing and nonburn fates by stream | Meter and operating records, gas specification, custody and release evidence and control state |
+| cp_releases | toll_cokemaking | Environmental emissions | Reported inventory or measurement and sampling log | Pollutant, source and outlet, compartment, interval, concentration, flow, matched composition, measurement or factor basis, detection limit and actual control coverage | Retain measured or attributable reported loads and validated calculations for the site and campaign. Document uncovered sources and periods. | kg per pollutant and covered interval | Each report or sample interval and campaign close | Complete screened campaign with any uncovered intervals flagged | In-gate direct release points and independently identified wastewater handoffs | Reconcile unique mass by pollutant and compartment, including separately reported fugitive loads. | Source report, test method, instrument basis, coverage and uncertainty |
 | cp_comparison | toll_cokemaking | Alternative scenario evidence | Matched baseline or alternative inventory register | Site and dates, grade and moisture, ownership, boundaries, substitutions, source documents, linked treatment and uncertainties | Join the actual alternative dataset at the same accepted gate. Verify records and separate observed values from modeled substitutions. | record | Per comparison and scenario | Each observed and comparison cohort's own declared period | Paired sites and linked boundary interfaces | Record gaps by scenario and retain basis reconciliation alongside the observed result. | Site weights, release and meter records, boundary crosswalk and uncertainty |
 
 ### Calculation Rules
@@ -411,6 +482,8 @@ Where monitored or separately reported, attribute direct benzene releases to the
 | normalize_release | all inventory rows | Sum the attributable exchange within the matched cohort and divide by total unique net accepted coke kg on the recorded as-released moisture basis. | Matched exchange amounts, first acceptance records, any justified allocated amount | Exchange quantity per 1 kg reference flow | unsd-cpc3-notes-2025 |
 | dry_solids_reconciliation | Solids, stock and moisture | Multiply each as-weighed lot mass by one minus its matched wet-basis moisture mass fraction for the dry ledger. Compare each closing-minus-opening stock change and transfer with the actual event list. Record conversion of carbon and other constituents into measured non-solid streams separately from solid loss. | Feed and coke weights, lot moisture fractions, residuals, stock, measured non-solid outputs | Dry-basis solids ledger, stock adjustment and unresolved terms | jrc-iron-steel-2013 |
 | carbon_reconciliation | Carbon-bearing feed, fuel, products, gas, emissions and residuals | On a documented basis, compare carbon entering plus opening stock with carbon transferred, emitted or stored at close. Add nonoverlapping release records only. For a reported carbon dioxide mass use the corresponding carbon fraction for the carbon ledger and retain the original elementary carbon dioxide mass. | Measured amounts and carbon content, stock, fuel, raw gas, emissions and residue records | Attributable carbon ledger and closure difference | jrc-iron-steel-2013 |
+| gas_fate_and_firing | Purchased natural gas and recovered coke-oven gas | Reconcile purchases, recovery, sales or transfer, inventory, internal reuse, unburned discharge and actual burn by stream. Use matched burner readings for evidenced active firing intervals after resolving bypass, purge, returns and other nonburn paths. Internal reuse carries no second upstream supply burden. For actual in-gate firing, use matched outlet mass, or multiply actual burned activity by a factor compatible with gas grade, unit, firing mode, control and units. Natural gas factors apply only to supported equipment and gas. Coke-oven gas, mixed gases and other modes require matching evidence. | cp_gas_fate; cp_utilities; cp_releases; carbon_reconciliation | Actual gas consumption and disjoint in-gate combustion releases by source | jrc-iron-steel-2013, epa-ap42-natural-gas-combustion-supplement |
+| gas_leak_species | Evidenced in-gate vents or leaks | Use measured species mass, matched species concentration times released gas volume in compatible conditions converted to kg, or independently verified leaked gas mass times the matching species mass fraction. Gas generation, sales and typical composition cannot establish a leak quantity. If the basis is gross, deduct evidenced recovery for the same species, source and interval before calculating atmospheric mass. An already measured net outlet has no second deduction. Reconcile overlap with other release records. Report other supported material species separately. Preserve the status and coverage of unknown or below-detection amounts. | cp_gas_fate; cp_releases; carbon_reconciliation | Attributable mass by actual released gas species | jrc-iron-steel-2013 |
 | transfer_energy_reconciliation | Raw gas and exported heat or steam | Use a meter of useful energy or convert gas at its matching reference state and reported calorific basis. For a steam transfer with a return, reconcile net useful energy from measured delivery and return enthalpy amounts relative to the same baseline. Count only a separate measured heat stream and preserve both outlet identities. | Gas transfer readings and basis, steam and return readings, recorded state and direct heat metering | Disjoint measured useful energy by outlet | jrc-iron-steel-2013 |
 | normalize_releases | Environmental release load | Use site-reported mass or integrate aligned concentration and discharge flow over supported intervals before the campaign normalization. Keep detection limits and coverage metadata, with unknown intervals explicit. | Actual release inventory, coverage, concentration, flow and time | Quantity per separate pollutant and release compartment | jrc-iron-steel-2013 |
 | water_reconciliation | Water at the gate | Compare external water and water entering with material or any return against water leaving with coke, steam and other transfers, evaporative losses and measured stock change. Use observed periods and declare any unresolved term. Remove internal recirculation from crossing totals. | Supply and return meters, material moisture records, external liquid and steam transfers, stock and water release evidence | Water ledger and identified gaps | jrc-iron-steel-2013 |
@@ -454,4 +527,5 @@ Where monitored or separately reported, attribute direct benzene releases to the
 | antai-coke-continuation-2024 | literature | [Shanxi Antai Group, October 2024 shareholder meeting material, proposal 1, printed pp. 1–4](https://static.cninfo.com.cn/finalpage/2024-10-26/1221522278.PDF) | Earlier realized processing and separate terms for another customer, including independent gas billing and distinction between contractual all-coke quantity and physical grade acceptance. |
 | antai-annual-2024 | literature | [Shanxi Antai Group, 2024 annual report, pp. 11–12](https://www.antaigroup.com/uploads/ueditor/20250519/3340598a52fa644e21bf53c6bce7d09b.pdf) | Actual processing production and separately identified processing revenue, customer coke ownership and distinct own-account sales. |
 | suncoke-s1-2011 | literature | [SunCoke Energy, SEC Form S-1, Vitória Cokemaking Facility](https://www.sec.gov/Archives/edgar/data/1514705/000119312511075244/ds1.htm) | Independent evidence for customer-supplied coal, separated operating and licensing payments and steam delivery before power generation. |
-| jrc-iron-steel-2013 | official_guidance | [European Commission JRC, Iron and Steel Production BREF, chapter 5, doi:10.2791/97469](https://publications.jrc.ec.europa.eu/repository/handle/JRC69967) | Coke-oven environmental inventory, dry-quench and control perimeter, distinct material, energy and pollutant records. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2 | Applies to actual natural gas firing only where equipment, mode and control match. Offers no coke-oven-gas or mixed-gas factor. |
+| jrc-iron-steel-2013 | official_guidance | [European Commission JRC, Iron and Steel Production BREF, chapter 5, doi:10.2791/97469](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf#page=244) | Section 5.1.4.1, Table 5.1 and §5.2 distinguish gas composition, recovery and firing, dry quenching and release sources. Typical composition does not establish a leakage quantity. |

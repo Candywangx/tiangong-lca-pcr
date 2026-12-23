@@ -157,6 +157,27 @@ process_inventory:
                 - unsd-cpc3-notes
                 - tasc-box-build
             ranges: []
+        - row_id: issued_cr1220_cell
+          role: "Separately issued sealed CR1220 primary lithium coin cell"
+          name: "Separately issued sealed CR1220 primary lithium coin cell"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for a separate CR1220 sealed cell issued to an eligible apparatus under the approved bill of materials. Verify lot, supplied form, unit mass and ownership. A cell already incorporated in a purchased or received electrical module remains in that module's inventory. Another size or chemistry requires its own identity."
+          amount:
+            expression: "Attributed verified net quantity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cr1220
+              source_ids:
+                - fda-den180057-battery
+                - panasonic-cr1220-cell
+                - jrc-ilcd-2010
+            ranges: []
         - row_id: factory_electricity
           role: "Electricity at the factory meter"
           name: "Electricity at the factory meter"
@@ -294,6 +315,27 @@ process_inventory:
                 - unsd-cpc3-notes
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: returned_cr1220_cell
+          role: "Unused sealed CR1220 primary lithium coin cell returned to owner"
+          name: "Unused sealed CR1220 primary lithium coin cell returned to owner"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for unused intact cells actually returned as usable property and traceable to the separate intake. Storage or internal put-back remains in the stock ledger."
+          amount:
+            expression: "Attributed verified net quantity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cr1220
+              source_ids:
+                - fda-den180057-battery
+                - panasonic-cr1220-cell
+                - jrc-ilcd-2010
+            ranges: []
       waste:
         - row_id: rejected_electronic_module_waste
           role: "Segregated waste electronic module"
@@ -347,6 +389,27 @@ process_inventory:
             evidence:
               kind: "method_formula"
               source_ids:
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_cr1220_cell
+          role: "Discarded intact CR1220 primary lithium coin cell"
+          name: "Discarded intact CR1220 primary lithium coin cell"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately handled, identified intact cells actually dispatched as waste. Record net cell mass and documented receiver. A cell still in a discarded module or rejected whole device is part of that one physical waste and is not measured again as separate waste."
+          amount:
+            expression: "Attributed verified net quantity divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_cr1220
+              source_ids:
+                - fda-den180057-battery
+                - panasonic-cr1220-cell
                 - jrc-ilcd-2010
             ranges: []
       elementary:
@@ -448,6 +511,18 @@ dataset_production:
       site_scope: "Factory boundary and evidenced treatment handoff"
       aggregation_rule: "Sum each attributable waste material and destination or each substance and receiving compartment separately. Carry missing measurements explicitly."
       quality_evidence: "Waste tickets, treatment route evidence, monitoring records and authorized reconciliations"
+    - protocol_id: cp_cr1220
+      process_id: "contract_factory"
+      flow_role: "Separately handled CR1220 cells"
+      record_type: "Approved bill of materials, receiving, stock and waste ledger"
+      raw_fields: "Work order and lot, cell grade and supplied form, owner, count and calibrated net mass or independently verified mass per same-lot cell, installation, rework, stock changes, returns and actual receiver"
+      collection_method: "Join issue and transfer records to the apparatus cohort and trace each distinct fate. Identify module-integrated cells and intact rejected appliances to avoid duplication."
+      unit: "item and kg"
+      frequency: "Per issue, transfer and stock cut"
+      temporal_coverage: "Same accepted closed cohort, including retained stocks and related failures"
+      site_scope: "Factory custody and confirmed waste gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Storage, calibrated mass/count, actual physical receipt and recipient records"
   calculation_rules:
     - id: calc_count
       applies_to: "factory_conversion_service, accepted_external_apparatus"
@@ -468,6 +543,17 @@ dataset_production:
         - cp_waste
       output: "Signed lot-level mass reconciliation and unresolved difference, if any"
       source_ids:
+        - jrc-ilcd-2010
+    - id: calc_cr1220
+      applies_to: "issued_cr1220_cell, returned_cr1220_cell, discarded_cr1220_cell"
+      rule: "Reconcile each eligible separately issued cell lot by count: opening stock plus receipts net of packaging and tare equals closing stock (including cells embedded in work in progress) plus cells embedded in accepted or terminally rejected articles that actually left the gate, distinct unused handbacks, separate waste and other verified exits. Do not deduct owner returns from receipts or count installation as a gate exit. Convert to mass using calibrated weights or independently weighed matching-lot unit mass times count. Pass each distinct unnormalized gate exchange to calc_mass_per_service once. Retain unexplained differences without inventing electrolyte release."
+      inputs:
+        - cp_cr1220
+        - cp_first_handback
+      output: "Unnormalized attributed kg by disjoint gate exchange and signed stock difference"
+      source_ids:
+        - fda-den180057-battery
+        - panasonic-cr1220-cell
         - jrc-ilcd-2010
     - id: calc_utilities
       applies_to: "factory_electricity"
@@ -585,9 +671,17 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC ILCD Handbook, General Guide for Life Cycle Assessment, 2010, §§ 7.4, 7.8 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
     used_for: "Foreground inventory boundaries, data quality and subdivision or physical allocation."
+  - id: "fda-den180057-battery"
+    type: "official_guidance"
+    reference: "[U.S. FDA IB-Stim De Novo summary DEN180057](https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180057.pdf#page=3), Table 1."
+    used_for: "Identifies a CR1220 cell in the original described device configuration. Verify the actual approved model and supply at the factory."
+  - id: "panasonic-cr1220-cell"
+    type: "handbook"
+    reference: "[Panasonic Energy CR1220 product specification](https://energy.panasonic.com/na/business/products/lithium/coin-cr-standard/models/CR1220)."
+    used_for: "Identifies the sealed primary lithium coin-cell format. Catalogue quantities and supplier assignment are not adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:52e6427e4780372702d864d90310a58820b1230e11b8ab9ada75a73aacb415c9"
+  source_sha256: "sha256:980f770fa79446d31275e2a4efd6af12e0684c660d5aa676f5ea628b3c308880"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9688"
@@ -638,16 +732,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22833"
+    - unit_id: "normative_25488"
       family: "allocation"
       span:
         start:
-          offset: 22833
-          line: 280
+          offset: 25488
+          line: 325
           column: 1
         end:
-          offset: 25180
-          line: 289
+          offset: 27835
+          line: 334
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_trace_first | attributable site activity | Prefer a directly attributable submeter, weighing or job record. Partition production, integral checks, rechecks and site support into nonoverlapping pools. Assign each unmetered shared remainder only with an evidenced physical driver for the same measured interval, such as logged occupied station time among comparable users under similar loads. Reconcile all users and the unassigned remainder to the parent measured total. Report the measured and allocated portions and driver sensitivity. If no defensible driver is available, report an unresolved gap and withhold the result for that exchange. | jrc-ilcd-2010 |\n| alloc_owner_links | customer-owned physical stock and factory return | Retain custody masses and disposition for all principal materials, including rejected material. In the linked owner model include upstream principal stock and attributable losses once via its supplier datasets, and include the incremental foreground service once. Local material/waste balances retain those physical transfers. Configure the model so the service does not import the principal-stock supply burdens a second time. If software cannot distinguish custody exchanges from purchases or production outputs, use a supporting ledger and document the interface before use. | unsd-cpc3-notes; jrc-ilcd-2010 |\n| alloc_rework | repeated activity and terminal failures | Assign recorded rework and repeat verification to the original unit or lot. Deduplicate release attempts. Include associated terminal loss and attributable treatment for the closed cohort once. Keep paid conversion revenue and physical article value separate from allocation. | neuraxis-2025; jrc-ilcd-2010 |\n| alloc_disposition | intact returns, reuse, waste and actual co-products | Treat unused stock as a custody return and keep on-site reuse inside the ledger. Record offsite waste treatment by actual material and fate. If a separately documented functional co-product actually exists, subdivide the measured activity where possible and document any residual causal allocation and sensitivity before using the result. Apply no default scrap credit, and count only the qualifying handbacks in N. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -666,12 +760,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22833
-              line: 280
+              offset: 25488
+              line: 325
               column: 1
             end:
-              offset: 22873
-              line: 280
+              offset: 25528
+              line: 325
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -686,16 +780,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34800"
+    - unit_id: "normative_39169"
       family: "validation"
       span:
         start:
-          offset: 34800
-          line: 322
+          offset: 39169
+          line: 369
           column: 1
         end:
-          offset: 36306
-          line: 331
+          offset: 40675
+          line: 378
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_service_identity | order and lot eligibility | Require one independent performing factory, separately evidenced actual paid conversion charge, and continuing customer title to principal physical inputs, work in process and completed apparatus through authorized handback. Reject a title transfer on purchase or delivery, and hold unsubstantiated claims for review. | unsd-cpc3-notes; neuraxis-2025; dynatronics-2024 |\n| validate_first_count | reference and handback | Require a positive unique accepted count that matches the site, article and revision, closed cohort and signed gate. Deduplicate rework, revised releases and split handbacks and exclude rejected or open items from N. | neuraxis-2025; jrc-ilcd-2010 |\n| validate_coverage | foreground amount, interfaces and transfers | Require traceable units, compatible flow identities, complete applicable coverage, stock reconciliation, justified meter allocation and known material waste routes. If a material gap prevents an auditable total, flag it and withhold downstream use. Publish only permitted aggregate evidence and provenance metadata. | jrc-ilcd-2010 |\n| validate_no_double_count | model linkage | Verify that the owner-material supply, conversion service, physical handback and waste treatment each play their documented role. Reconcile once across links before combining owner and factory data. | unsd-cpc3-notes; jrc-ilcd-2010 |\n\n"
       headings:
@@ -714,12 +808,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34800
-              line: 322
+              offset: 39169
+              line: 369
               column: 1
             end:
-              offset: 34822
-              line: 322
+              offset: 39191
+              line: 369
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -803,106 +897,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_trace_first"
       identity_kind: "explicit"
-      unit_id: "normative_22833"
+      unit_id: "normative_25488"
       source_span:
         start:
-          offset: 22946
-          line: 284
+          offset: 25601
+          line: 329
           column: 1
         end:
-          offset: 23614
-          line: 284
+          offset: 26269
+          line: 329
           column: 669
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_owner_links"
       identity_kind: "explicit"
-      unit_id: "normative_22833"
+      unit_id: "normative_25488"
       source_span:
         start:
-          offset: 23615
-          line: 285
+          offset: 26270
+          line: 330
           column: 1
         end:
-          offset: 24300
-          line: 285
+          offset: 26955
+          line: 330
           column: 686
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_rework"
       identity_kind: "explicit"
-      unit_id: "normative_22833"
+      unit_id: "normative_25488"
       source_span:
         start:
-          offset: 24301
-          line: 286
+          offset: 26956
+          line: 331
           column: 1
         end:
-          offset: 24668
-          line: 286
+          offset: 27323
+          line: 331
           column: 368
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_22833"
+      unit_id: "normative_25488"
       source_span:
         start:
-          offset: 24669
-          line: 287
+          offset: 27324
+          line: 332
           column: 1
         end:
-          offset: 25178
-          line: 287
+          offset: 27833
+          line: 332
           column: 510
     - pointer: "/validation_rules/0"
       rule_id: "validate_service_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34800"
+      unit_id: "normative_39169"
       source_span:
         start:
-          offset: 34895
-          line: 326
+          offset: 39264
+          line: 373
           column: 1
         end:
-          offset: 35323
-          line: 326
+          offset: 39692
+          line: 373
           column: 429
     - pointer: "/validation_rules/1"
       rule_id: "validate_first_count"
       identity_kind: "explicit"
-      unit_id: "normative_34800"
+      unit_id: "normative_39169"
       source_span:
         start:
-          offset: 35324
-          line: 327
+          offset: 39693
+          line: 374
           column: 1
         end:
-          offset: 35623
-          line: 327
+          offset: 39992
+          line: 374
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_34800"
+      unit_id: "normative_39169"
       source_span:
         start:
-          offset: 35624
-          line: 328
+          offset: 39993
+          line: 375
           column: 1
         end:
-          offset: 36025
-          line: 328
+          offset: 40394
+          line: 375
           column: 402
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_34800"
+      unit_id: "normative_39169"
       source_span:
         start:
-          offset: 36026
-          line: 329
+          offset: 40395
+          line: 376
           column: 1
         end:
-          offset: 36304
-          line: 329
+          offset: 40673
+          line: 376
           column: 279
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -931,27 +1025,27 @@ normative_context:
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22833"
+      unit_id: "normative_25488"
       source_span:
         start:
-          offset: 22833
-          line: 280
+          offset: 25488
+          line: 325
           column: 1
         end:
-          offset: 22873
-          line: 280
+          offset: 25528
+          line: 325
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34800"
+      unit_id: "normative_39169"
       source_span:
         start:
-          offset: 34800
-          line: 322
+          offset: 39169
+          line: 369
           column: 1
         end:
-          offset: 34822
-          line: 322
+          offset: 39191
+          line: 369
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -960,5 +1054,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:52e6427e4780372702d864d90310a58820b1230e11b8ab9ada75a73aacb415c9"
-  generated_content_sha256: "sha256:47250ca4e7f6e3fd46b1213f4bb8a446e0f2df038c74330276034bb2b8806e46"
+    sha256: "sha256:980f770fa79446d31275e2a4efd6af12e0684c660d5aa676f5ea628b3c308880"
+  generated_content_sha256: "sha256:df59dfa122a01cf24122988e35ec8bbfd149ffd68029a551f890d193235f4c00"

@@ -156,7 +156,7 @@ process_inventory:
           name: "Natural gas at site supply"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Use recorded fuel volume and a matched reported heating value and gas reference state when gas is used. Retain the heating-value convention."
+          description: "Use recorded gas volume and matching reference state and heating value for net attributable external supply. Include evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Verify actual combustion separately."
           amount:
             expression: "Attributed measured or derived cohort amount / Q"
             value_mode: "calculated_value"
@@ -491,7 +491,7 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "For onsite fossil combustion, use attributable monitored mass or documented fuel-specific calculation with the correct heating value and evidence. Exclude upstream supplier emissions from this direct row."
+          description: "For onsite fossil combustion use matched emitted mass or a documented calculation using actual burned fuel, compatible calorific basis and evidence. Exclude upstream supplier emissions from this direct row."
           amount:
             expression: "Attributed measured or derived cohort amount / Q"
             value_mode: "calculated_value"
@@ -503,6 +503,80 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: heater_fossil_methane_air
+          role: "Fossil methane from actual heater combustion to air"
+          name: "Fossil methane from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matching source measurement or compatible factor for actual fired activity. Track independently verified unburned-gas loss by its actual outlet and composition."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: heater_nitrous_oxide_air
+          role: "Nitrous oxide from actual heater combustion to air"
+          name: "Nitrous oxide from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include only for an evidenced fuel-fired in-gate unit with a matching chemical measurement or applicable factor."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: heater_carbon_monoxide_air
+          role: "Carbon monoxide from actual heater combustion to air"
+          name: "Carbon monoxide from actual heater combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use matching post-control data or a compatible factor where the actual heater combustion source supports material CO."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: heater_nitrogen_oxides_air
+          role: "Heater nitrogen oxides reported as NO₂ to air"
+          name: "Heater nitrogen oxides reported as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material aggregate NOₓ on a verified NO₂-equivalent basis where the actual burner and outlet are supported. Distinguish any separately resolved species and prevent overlap."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
             ranges: []
         - row_id: hcl_air
           role: "Hydrogen chloride to air"
@@ -539,6 +613,42 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - jrc-ferrous-bref-2022
+            ranges: []
+        - row_id: kettle_zinc_particulate_air
+          role: "Zinc in kettle particulate to air, as Zn"
+          name: "Zinc in kettle particulate to air, as Zn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual identified post-control zinc in discharged kettle or flux particulate. Record mass as Zn and separately verify any named compound and its mass basis."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hot-dip-galvanizing-study
+            ranges: []
+        - row_id: flux_ammonium_chloride_air
+          role: "Ammonium chloride in flux particulate to air"
+          name: "Ammonium chloride in flux particulate to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual flux or finishing event and final discharge evidence establish ammonium chloride as a measured or otherwise verified particulate compound. Track gas-phase chemistry separately."
+          amount:
+            expression: "Divide verified attributable released mass by the matched positive cohort Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-hot-dip-galvanizing-study
             ranges: []
         - row_id: zinc_water
           role: "Zinc to receiving water"
@@ -609,6 +719,18 @@ dataset_production:
       site_scope: "Inspection and outbound gate at the galvanizer"
       aggregation_rule: "Count first eligible accepted coated net mass once for each eligible key. Maintain records for held, rejected and returned-uncoated states"
       quality_evidence: "Calibration, signed acceptance and return, traceable inspection records and uncertainty"
+    - protocol_id: cp_heater_flux
+      process_id: "batch_galvanizing"
+      flow_role: "Actual heater firing and flux fume"
+      record_type: "Branch meter, unit and job logs, final outlet sampling"
+      raw_fields: "unit and outlet, gas grade, reference state and heating value, net supply and active firing state and interval, nonburn paths and fates, duty and control, wet or dry flux arrangement and actual grade, immersion and finishing events, aerosol or gaseous species, capture and control, exhaust or fugitive volume and compatible sampling basis"
+      collection_method: "Separate actual fuel-fired kettle, drying or auxiliary units from pickling, fluxing, immersion and finishing outlets. Match firing, actual material and control coverage to the relevant job and interval."
+      unit: "kg, reference m3, MJ and kg per pollutant"
+      frequency: "Each relevant operating mode, actual control or release event and interval"
+      temporal_coverage: "Matched cohort including attributable start, stop, upset and rework"
+      site_scope: "In-gate heater, pickle, flux and kettle sources and their actual final outlets"
+      aggregation_rule: "Reconciled supply, actual burn, nonburn fate and nonoverlapping species releases"
+      quality_evidence: "Meter and fuel basis, work and material records, actual control and outlet evidence"
     - protocol_id: cp_utilities
       process_id: "batch_galvanizing"
       flow_role: "energy, water and shared site support"
@@ -691,12 +813,36 @@ dataset_production:
       output: "Per-stream attributed quantities and closure checks"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_heater_firing
+      applies_to: "Actual fuel-fired kettle, dryer and other relevant in-gate units"
+      rule: "Reconcile net external fuel supply, actual burn and nonburn fate. Use burner metering for actual burn only with verified active firing and after reconciling meter-downstream bypass, purge, recovery, returns and other unburned gas paths. Use matched net release measurement or actual burned activity times a species factor compatible with gas grade, equipment, mode, controls and units. Link external fuel and purchased heat once in their respective pathways. Trace unburned gas by actual species and fate."
+      inputs:
+        - cp_heater_flux
+        - cp_utilities
+        - c_share
+      output: "Actual device burn and attributable species releases by source"
+      source_ids:
+        - epa-ap42-natural-gas-combustion-supplement
+        - ipcc-stationary-fuel-2006
+    - id: c_flux_species
+      applies_to: "Actual flux, immersion and finishing fume"
+      rule: "Record actual wet or dry flux, immersion and finishing conditions and match ducted or fugitive final outlets and controls. Use matched species mass, or compatible concentration times discharged volume converted to kg. Without independent chemical evidence retain total chlorides, total PM, captured zinc dust and flux composition as evidence only. Trace measured particulate Zn and any separately resolved compound against their reporting bases and total particle coverage to avoid duplication. Keep kettle fume distinct from fired exhaust and pickling HCl, and use any common monitoring once for its covered sources."
+      inputs:
+        - cp_heater_flux
+        - cp_outlets
+        - c_zinc
+      output: "Attributable fume mass by actual species, phase and outlet"
+      source_ids:
+        - epa-hot-dip-galvanizing-study
+        - jrc-ferrous-bref-2022
     - id: c_release
       applies_to: "direct environmental release"
       rule: "Derive released mass for each monitored substance and matched interval from concentration times measured discharge volume in compatible units. Use representative coverage or a documented site calculation when direct measured mass is unavailable. For fuel factors retain factor scope, heating convention and unit conversion. Keep independently assessed fugitive coverage and detection-limit treatment explicit."
       inputs:
         - cp_utilities
         - cp_outlets
+        - c_heater_firing
+        - c_flux_species
       output: "Attributable discharge by substance and compartment with coverage and uncertainty"
       source_ids:
         - jrc-ferrous-bref-2022
@@ -709,6 +855,9 @@ dataset_production:
         - cp_utilities
         - cp_materials
         - cp_outlets
+        - cp_heater_flux
+        - c_heater_firing
+        - c_flux_species
       output: "Service inventory and a separately auditable chain of material custody"
       source_ids:
         - jrc-ilcd-2010
@@ -806,13 +955,25 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, Best Available Techniques Reference Document for the Ferrous Metals Processing Industry, 2022, §§6.2–6.3 and 9.10](https://publications.jrc.ec.europa.eu/repository/handle/JRC131649)"
     used_for: "Batch route and measured environmental stream categories, consumption and emission coverage, capture, residues and discharge pathways."
+  - id: "epa-hot-dip-galvanizing-study"
+    type: "official_guidance"
+    reference: "[US EPA, Emissions from Hot-Dip Galvanizing Processes, 1976](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94001BY2.TXT), §§1.2, 1.3, 3.2, 4 and 5"
+    used_for: "Fume and control from documented flux, immersion and optional chloride finishing. Actual site and chemically compatible evidence determine species and amounts."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2"
+    used_for: "Conditional combustion species where actual fuel, equipment, mode and control match."
+  - id: "ipcc-stationary-fuel-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Equation 2.3"
+    used_for: "Actual burned activity and compatible technology greenhouse gas factors."
   - id: "jrc-ilcd-2010"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, 2010, §§7.4 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf)"
     used_for: "LCI system documentation, subdivision and physical allocation, treatment of multifunctionality and evidence quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6647b74828b85d959122a1d1905fbf962cdab2c9dbe1484e1d5804442a098b25"
+  source_sha256: "sha256:13e417ef5af5f312d6ec103a55dede49289bf12a9217efd3978ec1dd1b30cabe"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6698"
@@ -863,16 +1024,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25738"
+    - unit_id: "normative_30275"
       family: "allocation"
       span:
         start:
-          offset: 25738
-          line: 437
+          offset: 30275
+          line: 521
           column: 1
         end:
-          offset: 27895
-          line: 446
+          offset: 32432
+          line: 530
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | batch_galvanizing | Use subdivision and direct meter, material and job records first. Attribute identifiable setup, idle, failed runs and rework to the causing orders. Keep open material and its attributable burdens with the eventual disposition. Include order-attributable terminal failures in the burdens of an otherwise qualifying closed order. A wholly failed order has zero service output and requires separate disclosure and an explicit study treatment. | jrc-ilcd-2010 |\n| a_shared | shared utilities, stocks and controls | Reconcile shared resources by time window and meter or stock boundary across all served orders and lines. Use an evidenced physical driver suited to the burden, such as observed hours times measured equipment load or documented heating demand. Use processed mass as a driver only after demonstrating it explains the shared burden across the served classes and states. Attribute idle, check sum of shares, and disclose unassigned quantities and sensitivity. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n| a_custody | customer material | Treat inbound substrate, returned articles and authorized losses as physical custody or fate records. Keep purchased zinc, consumables and applied-service burdens traceable to the service. In a linked product model count owner upstream fabrication and any attributable losses once. The fee and steel value do not partition environmental burdens. | unsd-cpc3-2025; bhel-galvanizing-2020; jrc-ilcd-2010 |\n| a_recovery | zinc residues and scrap | Track internal return as a closed loop with its stock change and actual attributable burdens. For material crossing the site gate document amount, composition if used, owner, recipient and final known treatment. Treat a demonstrable independently useful output as multifunctional only with evidence of quality, destination and use, and review subdivision or a justified allocation under the study method. A recycling receipt alone gives no substitution or avoided-treatment credit. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n\n"
       headings:
@@ -891,12 +1052,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25738
-              line: 437
+              offset: 30275
+              line: 521
               column: 1
             end:
-              offset: 25778
-              line: 437
+              offset: 30315
+              line: 521
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -911,16 +1072,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38296"
+    - unit_id: "normative_45643"
       family: "validation"
       span:
         start:
-          offset: 38296
-          line: 480
+          offset: 45643
+          line: 567
           column: 1
         end:
-          offset: 40147
-          line: 490
+          offset: 47494
+          line: 577
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_fit | dataset applicability | Verify the executed fee and customer property, new uncoated fabricated part class, identified batch route and first conforming onsite handback. Stop applicability review if the coating contribution cannot be separated from fabrication, field work or sale of parts. | unsd-cpc3-2025; unsd-isic4-2592; bhel-galvanizing-2020; signum-galvanizing-terms |\n| v_basis | galvanizing_service | Confirm one fixed 1 kg service reference normalized by positive and unique first-accepted coated net Q. Require mass and tare evidence for the accepted part or segregated sublot. Reject invoice, gross or estimated zinc-adjusted weights as substitutes. | asi-galv-cost-2018; hereford-galv-cost; bhel-galvanizing-2020 |\n| v_reconcile | attribution and traceability | Check common boundaries between the cohort and each allocated source interval. Require closure of custody and shared totals with documented differences and uncertainty. Check that internal returns, WIP, direct releases and separately linked upstream burdens are counted once. | jrc-ilcd-2010; jrc-ferrous-bref-2022 |\n| v_fate | emission and residual evidence | Check that paired weighing differences are not asserted as zinc deposition without supporting evidence and that residue destinations, composition and monitoring coverage justify any quantified releases or recovery treatment. Review all consequential gaps before declaring completeness. | jrc-ferrous-bref-2022 |\n| v_identity | native reuse and comparison | Verify each required native exchange identity and its compatibility before constructing a linked native dataset. Require equivalent part class, acceptance basis, cohort scope, metering, allocation and fate treatment before comparisons. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -939,12 +1100,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38296
-              line: 480
+              offset: 45643
+              line: 567
               column: 1
             end:
-              offset: 38318
-              line: 480
+              offset: 45665
+              line: 567
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1015,119 +1176,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_25738"
+      unit_id: "normative_30275"
       source_span:
         start:
-          offset: 25851
-          line: 441
+          offset: 30388
+          line: 525
           column: 1
         end:
-          offset: 26341
-          line: 441
+          offset: 30878
+          line: 525
           column: 491
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_25738"
+      unit_id: "normative_30275"
       source_span:
         start:
-          offset: 26342
-          line: 442
+          offset: 30879
+          line: 526
           column: 1
         end:
-          offset: 26892
-          line: 442
+          offset: 31429
+          line: 526
           column: 551
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_25738"
+      unit_id: "normative_30275"
       source_span:
         start:
-          offset: 26893
-          line: 443
+          offset: 31430
+          line: 527
           column: 1
         end:
-          offset: 27329
-          line: 443
+          offset: 31866
+          line: 527
           column: 437
     - pointer: "/allocation_rules/3"
       rule_id: "a_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_25738"
+      unit_id: "normative_30275"
       source_span:
         start:
-          offset: 27330
-          line: 444
+          offset: 31867
+          line: 528
           column: 1
         end:
-          offset: 27893
-          line: 444
+          offset: 32430
+          line: 528
           column: 564
     - pointer: "/validation_rules/0"
       rule_id: "v_fit"
       identity_kind: "explicit"
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 38391
-          line: 484
+          offset: 45738
+          line: 571
           column: 1
         end:
-          offset: 38774
-          line: 484
+          offset: 46121
+          line: 571
           column: 384
     - pointer: "/validation_rules/1"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 38775
-          line: 485
+          offset: 46122
+          line: 572
           column: 1
         end:
-          offset: 39126
-          line: 485
+          offset: 46473
+          line: 572
           column: 352
     - pointer: "/validation_rules/2"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 39127
-          line: 486
+          offset: 46474
+          line: 573
           column: 1
         end:
-          offset: 39490
-          line: 486
+          offset: 46837
+          line: 573
           column: 364
     - pointer: "/validation_rules/3"
       rule_id: "v_fate"
       identity_kind: "explicit"
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 39491
-          line: 487
+          offset: 46838
+          line: 574
           column: 1
         end:
-          offset: 39846
-          line: 487
+          offset: 47193
+          line: 574
           column: 356
     - pointer: "/validation_rules/4"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 39847
-          line: 488
+          offset: 47194
+          line: 575
           column: 1
         end:
-          offset: 40145
-          line: 488
+          offset: 47492
+          line: 575
           column: 299
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1156,27 +1317,27 @@ normative_context:
           column: 215
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25738"
+      unit_id: "normative_30275"
       source_span:
         start:
-          offset: 25738
-          line: 437
+          offset: 30275
+          line: 521
           column: 1
         end:
-          offset: 25778
-          line: 437
+          offset: 30315
+          line: 521
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38296"
+      unit_id: "normative_45643"
       source_span:
         start:
-          offset: 38296
-          line: 480
+          offset: 45643
+          line: 567
           column: 1
         end:
-          offset: 38318
-          line: 480
+          offset: 45665
+          line: 567
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1185,5 +1346,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6647b74828b85d959122a1d1905fbf962cdab2c9dbe1484e1d5804442a098b25"
-  generated_content_sha256: "sha256:28ab6a46426e2e90115b85ecb7326cb385074ca3b8de31092b7846843b895a54"
+    sha256: "sha256:13e417ef5af5f312d6ec103a55dede49289bf12a9217efd3978ec1dd1b30cabe"
+  generated_content_sha256: "sha256:44b1412c14a68a9f667d2e7d59156f795a8448c50dd6439acd6edd31f3b52e86"

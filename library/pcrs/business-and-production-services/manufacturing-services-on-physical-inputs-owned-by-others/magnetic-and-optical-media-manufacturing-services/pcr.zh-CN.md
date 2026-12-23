@@ -136,6 +136,34 @@ Metlon 对外提供收费委托分切，并记载将两家磁带制造商原有�
 - 证据类型：方法公式（`method_formula`）
 - 来源：`etchells-splices-2018`; `jrc-ilcd-2010`
 
+###### 开盘式录音带用未涂布聚酯引带（`polyester_open_reel_leader`）
+
+订单规定的合格成品盘实际装配有凭证的未涂布聚酯引带时纳入。独立于预涂带材核实实际宽度、等级及质量。
+
+- 选定流：开盘式录音带用未涂布聚酯引带
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组可归属且有凭证的净耗用量 kg（含该投入另有凭证的损耗）除以 L。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`american-recorder-polyester-leader`; `etchells-splices-2018`
+
+###### 开盘式录音带用聚酯基压敏接带胶带（`polyester_adhesive_splicing_tape`）
+
+实际装配单独领用且身份有凭证的聚酯基压敏接带胶带时纳入。按实测供货状态核算复合胶带整件，勿另加假定的胶粘剂或将其记作预涂磁带。
+
+- 选定流：开盘式录音带用聚酯基压敏接带胶带
+- 流属性/单位：质量 / kg
+- 数量规则：匹配批组可归属且有凭证的净耗用量 kg（含该投入另有凭证的损耗）除以 L。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`smith-kettlewell-reel-splice`; `etchells-splices-2018`
+
 ###### 用于成品录音带的空盘（`finishing_reel`）
 
 订单独立规定成品带盘配置和带材净长度。
@@ -254,6 +282,20 @@ Metlon 对外提供收费委托分切，并记载将两家磁带制造商原有�
 
 ##### 废物流
 
+###### 单独废弃的未涂布聚酯引带边料（`discarded_polyester_leader`）
+
+记录单独称量并确认移交作废物的未涂布引带。装在成品上、已退回或已计入同次混合废物的引带不计入该移交交换。
+
+- 选定流：废弃的开盘式录音带用未涂布聚酯引带
+- 流属性/单位：质量 / kg
+- 数量规则：可归属至批组且有凭证的单独引带废物移交净质量 kg 除以 L。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`american-recorder-polyester-leader`; `etchells-splices-2018`
+
 ###### 废弃磁带边料（`discarded_tape_trimmings`）
 
 按实测带材及实际废物去向记录边料。
@@ -304,7 +346,7 @@ Metlon 对外提供收费委托分切，并记载将两家磁带制造商原有�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_accept | tape_conversion | 权属、费用、未录制状态、长度和验收 | 已执行订单、发料、带盘计量、放行和交还台账 | 场址、订单及收费项、所有人、批号来源、未录制证据、母卷及成品宽度、等级和厚度、带盘标识及规格、计长原始读数、引带扣除量、放行、接收、验收及暂扣状态 | 将发料和权属凭证与订单和支付记录关联。以成品带盘标识、核实后的交还及验收记录核对计长和放行记录 | m、mm 及原始单位 | 每个进料批次、成品带盘及交还事件 | 自交接入库至批次闭合，含更早的可归属作业 | 收料、车间及所有人授权的交还点 | 根据带盘和带段追溯去重后，累计首次验收净长度，独立保留不合格去向 | 已执行计费和支付凭证、物料交接链、计长仪核验、带盘对应的放行和经核实的交还 |
 | cp_stock | tape_conversion | 预涂带材收料、验收、退回、库存及残余物 | 保管、皮重和净质量台账 | 订单、母卷及带盘、毛重、实际皮重、宽度、净长度、单位面积实测质量（如适用）、期初期末库存、试样、边料、不合格带材、退回、去向及不确定性 | 用核验称重和实际皮重或有记录的批次几何量及单位面积实测质量核对互斥状态。按实际状态追踪内部复用及暂扣带材 | 按记录使用 kg、m、mm 或 kg/m2 | 每次库存变化、移交或闭合 | 同一订单批次，含期初和期末结余 | 库房、车间和保管移交出口 | 按母卷批号及最终状态闭合预涂带材净质量，保留复用退回及后续去向 | 秤和计长仪核验、皮重登记、批次追溯、签收退回记录、处理或试样存放证据 |
-| cp_supplies | tape_conversion | 带盘和包装投入 | 领用、库存和移交台账 | 订单或共享库标识、投入品标识、件数、实际皮重或单件质量、期初、收入、期末、使用状态、退回及去向 | 按独立物品或材料追踪领用和实际净用量，分别核对带盘投入和周转包装 | 按记录使用 item 或 kg | 每次领用、移交及库存闭合 | 同一订单及可观测的结余期 | 车间、包装工位及出库交接点 | 匹配实际领用、复用和退回记录后，对各项可归属交换量独立归一化 | 领用和皮重记录、供应方凭证、收料或交还记录 |
+| cp_supplies | tape_conversion | 带盘和包装投入 | 领用、库存和移交台账 | 订单或共享库标识、投入品标识、件数、实际皮重或单件质量、期初、收入、期末、使用状态、退回及去向 记录装配的引带及接带胶带是否由订单实际领用、供应商及基材或胶带品类、使用宽度、装配或裁切长度、实测质量基准、未用退回、留存量及单独废弃或并入混合废料的去向。 | 按独立物品或材料追踪领用和实际净用量，分别核对带盘投入和周转包装 | 按记录使用 item 或 kg | 每次领用、移交及库存闭合 | 同一订单及可观测的结余期 | 车间、包装工位及出库交接点 | 匹配实际领用、复用和退回记录后，对各项可归属交换量独立归一化 | 领用和皮重记录、供应方凭证、收料或交还记录 |
 | cp_energy | tape_conversion | 外购电力及有证据的共享公用工程 | 计量、设备活动及共享用量台账 | 供应地点及类型、仪表编号及其边界、读数、设备状态、日期、匹配的订单时段、全部相关使用方、负荷证据及单位 | 核对供能仪表分级关系及账单，先识别直接用量，再按实测或证实具有代表性的设备活动与负荷记录归属余量 | 电力使用 kWh 或 MJ，其他公用工程保留原始单位 | 每个兼容的计量及作业时段 | 订单及共享设备使用时段，含可归属的验收前工作 | 车间来源仪表及可识别使用方 | 将实测直接用量与合格的共享余量份额相加，保留未归属用量 | 来源仪表图、校准、账单、时间和实测负荷、平衡及不确定性 |
 | cp_outlets | tape_conversion | 废物移交与可能的直接排放 | 去向和排放口清单 | 批次、来源、事件、试样或废物标识、物质、数量、接收方、处理方式、环境介质、采样期、检出状态和数据完整性 | 追踪真实废物去向。识别实际可能的排放口，确认物质、来源、环境介质及适用时段有相符证据才记录排放 | kg 或监测原始单位 | 每次移交及相关排放时段 | 同一批次或证实具有代表性的匹配监测时段 | 车间边界、收集点及有证据的排放口 | 按互斥去向分别归类，区分已量化、低于检出限、有证据不存在及数据缺失 | 移交和接收记录、监测和校准、检出限和覆盖证据 |
 
@@ -314,6 +356,7 @@ Metlon 对外提供收费委托分切，并记载将两家磁带制造商原有�
 | --- | --- | --- | --- | --- | --- |
 | c_length | audio_tape_conversion_service | 将各唯一合格带盘首次验收的预涂带材实测净长度以 m 求和得 L。由追溯记录核对各分切带条，引带和其他排除长度不计入 L。L 为零或未知时，不能归一化合格服务清单。 | cp_order_accept | 正值 L 及逐盘审计链 | metlon-toll-case; etchells-splices-2018 |
 | c_stock | 预涂带材质量平衡 | 期初带材净库存与净收料量之和等于验收带材净质量、完好退回带材、废弃边料、按证实去向记录的最终不合格带材、其他独立实测带材损失、含留样或在制品的期末净带材库存及未闭合差额之和。各实物按实际去向仅计一次，追踪不计入验收带材的所有记录试样。 | cp_order_accept; cp_stock; cp_outlets | 按互斥去向归类的净质量 kg，以及与测量不确定性比较的未闭合差额 | etchells-splices-2018; jrc-ilcd-2010 |
+| c_leader_splice | polyester_open_reel_leader; polyester_adhesive_splicing_tape; discarded_polyester_leader | 按各项已核实的独立材料核对期初库存及收料量，与期末库存、未用退回、装配用量、返工、边料或其他有凭证的损耗相符。采用直接称量的净质量，或同一材料的长度乘以宽度和已核实单位面积质量，得质量 kg。将单独废物与接收凭证关联，含引带的混合预涂带废料按接收记录只计一次。不得在预涂带材平衡或 L 中加入引带和胶带的质量或长度。各实际可归属总量分别除以正值 L 一次。 | cp_supplies; cp_outlets; c_length | 每米验收预涂带材对应的 kg | american-recorder-polyester-leader; smith-kettlewell-reel-splice; etchells-splices-2018 |
 | c_supplies | 带盘和包装投入及移交 | 用订单保管范围内的实际领用加可归属期初库存，再扣除期末库存和未用退回量，得到可归属消耗。跨边界的总投入、退回、周转移交和可识别废物分项保留。换算时以实测相应单件质量核对件数。 | cp_supplies; cp_stock; cp_outlets | 分物品及包装数量和有记录的去向 | jrc-ilcd-2010 |
 | c_shared | 公用工程和共享投入 | 在每个兼容的来源时间段，汇总可归属的直接数量和合格共享余量乘以有记录的全体使用方中的订单份额。保留未归属的数量。 | cp_energy; cp_supplies; cp_order_accept | 各交换单位的可归属分子、来源核对及覆盖情况 | jrc-ilcd-2010 |
 | c_normalize | 所有前景清单行 | 服务以外的各项同批次可归属交换总量，除以用米表示的正值验收长度 L 的数值一次。保留归一化前的数量，质量、物品件数和电力等各项归一化交换量均以各自的分子单位按每 1 m 报告。归一化清单中的服务行数量固定为 1 m。 | cp_order_accept; cp_stock; cp_supplies; cp_energy; cp_outlets | 每 1 m 参考流清单及匹配的未缩放量记录 | jrc-ilcd-2010 |
@@ -358,6 +401,8 @@ Metlon 对外提供收费委托分切，并记载将两家磁带制造商原有�
 | metlon-toll-case | literature | [Metlon，定制分切和转制，磁带案例](https://metlon.com/custom-slitting-converting/) | 对外提供收费分切，并报告将两家制造商的宽幅库存转制为较窄录音带盘。历史库存曾未通过数字格式化。 |
 | boyle-extreme-slitting | literature | [Edward Boyle，极窄分切，Metlon 转载的行业访谈](https://metlon.com/extreme-slitting/) | 据受托方陈述报告分切磁带卷的实际交付。 |
 | etchells-splices-2018 | literature | [Wayne Etchells，《Converting Quarterly》，2018 年第 2 季度，第 54–56 页](https://metlon.com/wp-content/uploads/2021/06/material-splices-1.pdf) | 受托方撰写的行业文章，描述客户或第三方供应母卷、订单和批次文件及质量记录。 |
+| american-recorder-polyester-leader | literature | [American Recorder Technologies，REC-1004 产品规格](https://www.americanrecorder.com/products/1-4-x-1000-ft-white-leader-tape) | 说明一种聚酯引带。实际供应、宽度和等级须与订单核对。 |
+| smith-kettlewell-reel-splice | literature | [Smith-Kettlewell 眼科研究所，《开盘式录音带的接带与编辑》](https://www.ski.org/sktf-spring-1982/) | 说明聚酯基开盘式接带胶带。不能据此确定实际宽度、胶层成分或作业用量。 |
 | metlon-custody | literature | [Metlon，关于我们](https://metlon.com/about/) | 报价、保管及代客户发货服务说明。 |
 | us-epa-tape-1977 | official_guidance | [美国环保署，EPA-600/2-77-160，1977 年，磁带制造说明](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100PHTX.TXT) | 区分上游涂布、分切收卷及后续录制。历史工艺实例不提供本服务的清单因子。 |
 | jrc-ilcd-2010 | official_guidance | [欧盟委员会联合研究中心，《ILCD 手册：详细指南》，2010 年，第 7.4 及 7.9 节](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | 前景清单细分、共享负担、数据质量及文档记录。 |

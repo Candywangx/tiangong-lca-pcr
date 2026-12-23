@@ -374,7 +374,7 @@ process_inventory:
           name: "Captured durum-semolina dust waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Weigh captured semolina dust sent to waste handling and document moisture as needed, source and receiver. Distinguish this weighed solid from a direct particulate release."
+          description: "Weigh captured semolina dust sent to waste handling and document moisture as needed, source and receiver. Distinguish this weighed solid from outdoor particulate releases estimated under semolina_air_load."
           amount:
             expression: "Attributable measured amount per 1 kg reference flow."
             value_mode: "foreground_record"
@@ -406,7 +406,26 @@ process_inventory:
                 - jrc-fdm-bref-2019
             ranges: []
       elementary:
-        []
+        - row_id: semolina_particulate_to_air
+          role: "Filterable particulate from dry semolina handling to outdoor air"
+          name: "Filterable particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for a verified outdoor release from actual dry semolina intake, transfer or dosing. Match the outlet after any control or the evidenced outdoor fugitive source and record the covered particle fraction."
+          amount:
+            expression: "Divide attributable net outdoor mass by positive first-accepted net bulk pasta mass N of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: site_semolina_air_release
+              source_ids:
+                - flts-semolina-dust-collection
+                - de-cecco-pasta-epd-2026
+            ranges: []
 allocation_rules:
   - rule_id: single_service_burden
     applies_to: "service and goods"
@@ -479,6 +498,18 @@ dataset_production:
       site_scope: "Dedicated stage, line and relevant site meters"
       aggregation_rule: "Assign by metered stage and justified site share per 1 kg reference flow"
       quality_evidence: "All covered operating modes and linked order windows. Record meter calibration, reading gaps, assignment basis and uncertainty."
+    - protocol_id: site_semolina_air_release
+      process_id: "line_utilities_cleanup"
+      flow_role: "Outdoor releases from dry semolina handling"
+      record_type: "Intake and dosing logs, outlet or source monitoring and collector records"
+      raw_fields: "stage, run and cohort, release point and compartment, capture and duty, fraction and method, detection limit, measured mass or paired concentration, flow and time, captured mass and fate"
+      collection_method: "Match representative monitoring to the actual outdoor source, activity and compatible volume and fraction. Verify common dust control and captured waste."
+      unit: "kg and recorded concentration, gas flow and runtime"
+      frequency: "Each representative operation or after control changes"
+      temporal_coverage: "Dry handling periods matched to first acceptance"
+      site_scope: "Actual intake, transfer and dosing points and outdoor source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Site source and controls, size basis, measured release, detection and attribution evidence"
   calculation_rules:
     - id: net_accepted_mass
       applies_to: "pasta_conversion_service_out"
@@ -528,6 +559,17 @@ dataset_production:
       output: "attributable electricity and documented meter reconciliation"
       source_ids:
         - jrc-fdm-bref-2019
+    - id: semolina_air_load
+      applies_to: "semolina_particulate_to_air"
+      rule: "For each verified outdoor source and particle fraction use measured net mass or multiply paired concentration, exhaust flow and duration on compatible reference bases and convert to kg. Use a factor only if the evidence matches this line, handling stage, capture and size basis, and establishes actual outdoor discharge. Reconcile shared outlets and nested size fractions, and keep captured material and dryer water vapor separate. Distinguish unmonitored, nondetect and verified absence. Keep dry-solids residuals separate. Normalize by positive N for the same cohort."
+      inputs:
+        - site_semolina_air_release
+        - site_custody_release
+        - site_water_residues
+      output: "Attributable kg by actual outdoor source and fraction"
+      source_ids:
+        - flts-semolina-dust-collection
+        - de-cecco-pasta-epd-2026
   data_quality_requirements:
     - id: quality_release_trace
       applies_to: "accepted denominator"
@@ -578,6 +620,10 @@ data_sources:
     type: "official_guidance"
     reference: "[United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)"
     used_for: "Division 88 ownership and fee criteria, subclass 88166 narrower relation, and distinction from grain mill and prepared meal services"
+  - id: "flts-semolina-dust-collection"
+    type: "literature"
+    reference: "[FLTS, food dust collection selection table, flour and semolina](https://www.filtresistemleri.com/en/applications/food-pharmaceutical-dust-collection/)"
+    used_for: "Documents potential capture at semolina handling points. Outdoor release, particle fraction and attributed mass require site evidence."
   - id: "de-cecco-pasta-epd-2026"
     type: "literature"
     reference: "[De Cecco, Durum wheat semolina pasta, EPD-IES-0000282:003, revision 19 May 2026, pp. 3–7](https://www.environdec.com/library/epd282)"
@@ -588,7 +634,7 @@ data_sources:
     used_for: "Measurement and record context for energy, dry cleanup before wet washing, water and residue separation, and verification at the particular site"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3f7b3a7e9bbbb221674d602d5d070a4b5e3dd39d0e5cb531db0cb90aecc2b1cc"
+  source_sha256: "sha256:9c3106a12d38e2d14385331fb002b0fa77bb2987d2e5b4ae46a5c163b41c97ef"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6006"
@@ -639,16 +685,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19010"
+    - unit_id: "normative_19996"
       family: "allocation"
       span:
         start:
-          offset: 19010
-          line: 304
+          offset: 19996
+          line: 321
           column: 1
         end:
-          offset: 20912
-          line: 313
+          offset: 21898
+          line: 330
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `single_service_burden` | service and goods | Assign all attributable conversion burdens to the service. Maintain a separate physical record of the customer-owned accepted pasta. The service price provides contract evidence and does not allocate burdens between the service and the customer's product. | `unsd-cpc3-2025` |\n| `shared_line_utilities` | utilities and common work | Subdivide by dedicated equipment, meter or interval first. Allocate only the unresolved common electrical remainder using logged duty and measured operating load for each beneficiary, with standby assigned to its cause. Assign a documented shared cleanup by measured use or compatible line duty. Reconcile the assigned total to the same meter, interval and other work, with a gap where a material share is unsupported. | `jrc-fdm-bref-2019` |\n| `failed_and_rework` | completed orders, holds and failed work | Keep the losses, repeat passes and their energy assigned to the completed order that caused them. A reworked quantity contributes to accepted mass once at the qualifying gate. Carry held work and its accumulated burdens with the lot until acceptance or separate disposition. Segregate canceled work that has no causal link to completed orders, and reconcile it in site totals. | `de-cecco-pasta-epd-2026` |\n| `residue_fates` | rejected and recovered material | Identify each stream once by actual fate. Confirm quantity, condition, authorization and receiver with evidence before treating a material as a useful output. Keep useful handover in the customer ledger and apply any separately justified product allocation in the customer goods model. Attach actual treatment once for discarded material and grant no assumed substitution credit in the service. | `unsd-cpc3-2025`; `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -667,12 +713,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19010
-              line: 304
+              offset: 19996
+              line: 321
               column: 1
             end:
-              offset: 19050
-              line: 304
+              offset: 20036
+              line: 321
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -687,16 +733,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30486"
+    - unit_id: "normative_33146"
       family: "validation"
       span:
         start:
-          offset: 30486
-          line: 344
+          offset: 33146
+          line: 363
           column: 1
         end:
-          offset: 32252
-          line: 353
+          offset: 34912
+          line: 372
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_release` | eligibility and product reference | Confirm retained customer title at intake and release, service fee, specified electrical drying and shape, contract conformity, actual release moisture and a positive net accepted mass copied from unique accepted events. Confirm the reference is the service output and check custody transfer separately. | `unsd-cpc3-2025`; `de-cecco-pasta-epd-2026` |\n| `validate_cohort_reconciliation` | mass and water closure | Check one cohort for the denominator and every applicable numerator. Validate weigh tare and compatible wet-basis moisture, openings and closings, physical transfers, evaporation and cleaning water separately. Require evidence for all material fates and investigate signed residuals beyond the site's supported tolerance. | `de-cecco-pasta-epd-2026`; `jrc-fdm-bref-2019` |\n| `validate_energy_and_rework` | drying, common loads and waste | Require measured drying electricity, a reconciled allocation from non-overlapping meter readings, traceable shared and standby loads, and documented responsibilities for each actual waste route. Check that internal rework generates no second intake or accepted output and no treatment link is repeated. | `jrc-fdm-bref-2019` |\n| `validate_native_links` | exchange data and downstream linkage | Check flow identity, unit compatibility, treatment destination or release compartment where relevant, and one downstream allocation of the conversion burden. Missing relevant data require investigation before claiming complete coverage. Record a zero only with evidence of monitored zero or demonstrated absence. | `unsd-cpc3-2025`; `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -715,12 +761,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30486
-              line: 344
+              offset: 33146
+              line: 363
               column: 1
             end:
-              offset: 30508
-              line: 344
+              offset: 33168
+              line: 363
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -778,106 +824,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "single_service_burden"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19996"
       source_span:
         start:
-          offset: 19123
-          line: 308
+          offset: 20109
+          line: 325
           column: 1
         end:
-          offset: 19447
-          line: 308
+          offset: 20433
+          line: 325
           column: 325
     - pointer: "/allocation_rules/1"
       rule_id: "shared_line_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19996"
       source_span:
         start:
-          offset: 19448
-          line: 309
+          offset: 20434
+          line: 326
           column: 1
         end:
-          offset: 19946
-          line: 309
+          offset: 20932
+          line: 326
           column: 499
     - pointer: "/allocation_rules/2"
       rule_id: "failed_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19996"
       source_span:
         start:
-          offset: 19947
-          line: 310
+          offset: 20933
+          line: 327
           column: 1
         end:
-          offset: 20419
-          line: 310
+          offset: 21405
+          line: 327
           column: 473
     - pointer: "/allocation_rules/3"
       rule_id: "residue_fates"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19996"
       source_span:
         start:
-          offset: 20420
-          line: 311
+          offset: 21406
+          line: 328
           column: 1
         end:
-          offset: 20910
-          line: 311
+          offset: 21896
+          line: 328
           column: 491
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_release"
       identity_kind: "explicit"
-      unit_id: "normative_30486"
+      unit_id: "normative_33146"
       source_span:
         start:
-          offset: 30581
-          line: 348
+          offset: 33241
+          line: 367
           column: 1
         end:
-          offset: 31000
-          line: 348
+          offset: 33660
+          line: 367
           column: 420
     - pointer: "/validation_rules/1"
       rule_id: "validate_cohort_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_30486"
+      unit_id: "normative_33146"
       source_span:
         start:
-          offset: 31001
-          line: 349
+          offset: 33661
+          line: 368
           column: 1
         end:
-          offset: 31435
-          line: 349
+          offset: 34095
+          line: 368
           column: 435
     - pointer: "/validation_rules/2"
       rule_id: "validate_energy_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_30486"
+      unit_id: "normative_33146"
       source_span:
         start:
-          offset: 31436
-          line: 350
+          offset: 34096
+          line: 369
           column: 1
         end:
-          offset: 31828
-          line: 350
+          offset: 34488
+          line: 369
           column: 393
     - pointer: "/validation_rules/3"
       rule_id: "validate_native_links"
       identity_kind: "explicit"
-      unit_id: "normative_30486"
+      unit_id: "normative_33146"
       source_span:
         start:
-          offset: 31829
-          line: 351
+          offset: 34489
+          line: 370
           column: 1
         end:
-          offset: 32250
-          line: 351
+          offset: 34910
+          line: 370
           column: 422
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -906,27 +952,27 @@ normative_context:
           column: 198
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19010"
+      unit_id: "normative_19996"
       source_span:
         start:
-          offset: 19010
-          line: 304
+          offset: 19996
+          line: 321
           column: 1
         end:
-          offset: 19050
-          line: 304
+          offset: 20036
+          line: 321
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30486"
+      unit_id: "normative_33146"
       source_span:
         start:
-          offset: 30486
-          line: 344
+          offset: 33146
+          line: 363
           column: 1
         end:
-          offset: 30508
-          line: 344
+          offset: 33168
+          line: 363
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -935,5 +981,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3f7b3a7e9bbbb221674d602d5d070a4b5e3dd39d0e5cb531db0cb90aecc2b1cc"
-  generated_content_sha256: "sha256:8ed6632dfea82911d5e7a088948b6f5954127b0a6704c64625f2e79bd97de91d"
+    sha256: "sha256:9c3106a12d38e2d14385331fb002b0fa77bb2987d2e5b4ae46a5c163b41c97ef"
+  generated_content_sha256: "sha256:b6b3fd42ab06b00295f8136adfe13d8db48f5baa1e0922c848d2fa4f54c479fa"

@@ -115,9 +115,9 @@ process_inventory:
           name: "Road diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include measured tank consumption for route movement, idling, and engine-powered lifting and compaction on the attributable legs."
+          description: "Include supplied grade-matched diesel attributable to directly modelled route movement, idling, and engine-powered lifting and compaction. Account for actual burn and documented attributable unburned losses separately, with compatible supply-only fuel background."
           amount:
-            expression: "Attributable diesel consumed from vehicle balances and duty records divided by eligible accepted net kilograms."
+            expression: "Reconciled attributable supplied diesel from matched balances and duty records divided by eligible accepted net kilograms."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
@@ -315,6 +315,86 @@ process_inventory:
               source_ids:
                 - ipcc-mobile-combustion-2006
             ranges: []
+        - row_id: collection_exhaust_co
+          role: "Carbon monoxide from collection vehicle exhaust to air"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate."
+          amount:
+            expression: "Attributable emitted mass divided by eligible accepted net kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-refuse-vehicle-duty
+            ranges: []
+        - row_id: collection_exhaust_nox
+          role: "Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air"
+          name: "Nitrogen oxides expressed as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage."
+          amount:
+            expression: "Attributable emitted mass divided by eligible accepted net kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-refuse-vehicle-duty
+            ranges: []
+        - row_id: collection_exhaust_so2
+          role: "Sulfur dioxide from collection vehicle exhaust to air"
+          name: "Sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released."
+          amount:
+            expression: "Attributable emitted mass divided by eligible accepted net kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-mobile-ghg
+            ranges: []
+        - row_id: collection_exhaust_pm25
+          role: "Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air"
+          name: "Exhaust particulate matter no larger than 2.5 micrometres to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice."
+          amount:
+            expression: "Attributable emitted mass divided by eligible accepted net kilograms."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_emissions
+              source_ids:
+                - epa-moves6-overview-2026
+                - epa-refuse-vehicle-duty
+            ranges: []
 allocation_rules:
   - rule_id: direct_first
     applies_to: "Multi-customer route and bundled collection contracts"
@@ -376,13 +456,13 @@ dataset_production:
       process_id: "collection_delivery"
       flow_role: "Diesel and operating activity"
       record_type: "Vehicle telemetry and tank and meter balance"
-      raw_fields: "Vehicle and duty, leg ID, payload, distance, event time, engine and lift/compactor duty, opening and closing fuel, issues or metered use, grade and density"
-      collection_method: "Reconcile route telemetry or metered consumption to fleet fuel balances. Tag shared and failed movements, haul and closing legs. Identify accessory/PTO fuel already in the vehicle meter."
+      raw_fields: "Vehicle/engine and model year, leg and route ID, load and payload mass, distance and speed, stop and work timestamps, starts, idling, engine load, lift and compactor cycle and PTO, actual independent drive where evidenced, opening and closing fuel, issue and return, measured burn and loss fate, grade, sulfur, blend and applicable density"
+      collection_method: "Reconcile route telemetry or net fuel measurements to fleet fuel balances. Tag shared stops and failed pickups, haul to first gate and covered closing legs. Distinguish travel and engine off, ordinary idle and loaded lift/compactor operation. Document what truck meter and route modes already cover before adding any independent auxiliary use."
       unit: "kg, km, min"
       frequency: "Each dispatch and leg, reconciled by vehicle and reporting period"
       temporal_coverage: "Same routes, vehicles and service window as gate ledger"
       site_scope: "Fleet, contractor segments where used and relevant dispatch depot"
-      aggregation_rule: "Assign direct and shared attributable consumption from matched resource evidence per 1 kg reference flow."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Fuel receipts, stock/tank logs, calibrated meter or telematics coverage and allocation worksheet"
     - protocol_id: cp_consumables
       process_id: "collection_delivery"
@@ -400,13 +480,13 @@ dataset_production:
       process_id: "collection_delivery"
       flow_role: "Route exhaust by species"
       record_type: "Direct measurement or calculated operating record"
-      raw_fields: "Matched fuel/activity, fuel grade and biogenic share, vehicle and controls, duty, factor version, units, source and scope, measured emission species when available"
-      collection_method: "Apply compatible diesel combustion factors or verified direct measurement by duty. Confirm whether aftertreatment and any biogenic exhaust require their own rows and check pollutant coverage."
+      raw_fields: "Matched fuel burn/activity, grade and biogenic and sulfur basis, vehicle/engine family and year, actual controls including regeneration where relevant, duty and load, factor version, units and scope, species and size basis, measured post-control exhaust and matched gas flow, detection limits and receiving compartment"
+      collection_method: "Pair each included duty with verified actual tailpipe measurements or an applicable factor. Document relevant sampling paths and coverage downstream of any controls. Distinguish observed absence, measurements below detection limits and missing results. Document outlet and basis for each reported constituent or allowed aggregate."
       unit: "kg"
       frequency: "Each homogeneous vehicle and duty cohort"
       temporal_coverage: "Same cohort and eligible resource allocation as fuel"
       site_scope: "Collection, haul, gate approach and attributable closing duty"
-      aggregation_rule: "Apply factors or direct measurement to attributable activity per 1 kg reference flow."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Factor tables and version, duty data, conversion workbook or calibrated measurement"
     - protocol_id: cp_exceptions
       process_id: "collection_delivery"
@@ -448,7 +528,7 @@ dataset_production:
         - ea-waste-intake-2023
     - id: material_reconciliation
       applies_to: "Collected customer waste and consumed operator sacks"
-      rule: "Reconcile measured loads or portions accepted, returned, diverted, spilled, retained or still unresolved. Apply the predeclared balance tolerance from meter and scale evidence. Document actual operator sack destination and ensure sack mass is counted once in the physical total."
+      rule: "Reconcile measured loads or portions accepted, returned, diverted, spilled, retained or still unresolved. Apply the predeclared balance tolerance from meter and scale evidence. Document actual operator sack destination and count sack mass once. Record captured spill solids, collected leachate or wash liquid when actually transferred and separately identified. Use an elementary exchange only where the actual released substance, mass and compartment are independently supported. Gross spill or refuse mass cannot specify emissions. Keep receiving-site and landfill releases outside the collection boundary."
       inputs:
         - cp_roster
         - cp_gate
@@ -458,15 +538,32 @@ dataset_production:
       source_ids:
         - ea-waste-intake-2023
         - defra-waste-duty
-    - id: direct_exhaust
-      applies_to: "Route exhaust"
-      rule: "Calculate each species using an applicable documented factor times matching attributable fuel or vehicle activity in compatible units, or use verified directly measured release. If required by the factor, convert fuel mass to energy with reported net calorific value. Separate fossil and biogenic carbon. Use factors that either represent accessory and idle loads or allow those loads to be accounted once."
+    - id: route_fuel_supply_and_burn
+      applies_to: "road_diesel and vehicle fuel balance"
+      rule: "For each vehicle, grade and matched route window reconcile opening stock and receipts against closing usable stock, returns and other external transfers, actual burn, separately documented attributable unburned losses and unresolved differences. Net internal transfers out of the consolidated ledger. Use attributable burn plus evidenced attributable unburned loss for supplied fuel once, excluding unused returned or carried-over stock. Treat actual unburned loss fate separately and keep it out of exhaust activity. Use net consumed fuel only when the meter excludes unburned return, circulation and bypass. Partition the total across eligible and other work on the verified duty basis; fuel delivery, billed charges or a loaded waste mass alone are insufficient."
       inputs:
         - cp_vehicle
         - cp_emissions
-      output: "Direct exhaust mass by species and route with reproducible factor provenance"
+        - cp_exceptions
+      output: "Attributed supplied fuel mass in kg, actually burned fuel by grade and duty, and separately recorded loss fates before normalization"
+      source_ids:
+        - epa-mobile-ghg
+        - ipcc-mobile-combustion-2006
+    - id: direct_exhaust
+      applies_to: "Route exhaust"
+      rule: "Use measured emitted mass, representative concentration times compatible exhaust volume, or a documented relevant factor times matching activity by engine, mode, period and pollutant. Use the factor's required unit and convert only actual burn using the documented net calorific value if needed. Match vehicle category/year, fuel, payload, duty and actual controls. Use loaded truck-engine PTO evidence or a supported loaded mode for lift and compactor where the running or idle estimate does not cover them. Do not add an accessory increment on top of an estimate that already covers it. An actual electrical or independent lift or compactor drive requires separate compatible data and allocation. Do not infer a commercial stop-and-go cycle from residential or roll-off truck tests. Distinguish fossil and bio CO2 fractions, match NOx and PM reporting bases, and keep tyre/brake/road dust external to the exhaust estimate. Assign data to the qualifying cohort once before route normalization."
+      inputs:
+        - cp_vehicle
+        - cp_emissions
+        - route_fuel_supply_and_burn
+      output: "Direct exhaust mass by species and route before normalization with reproducible source provenance"
       source_ids:
         - ipcc-mobile-combustion-2006
+        - epa-mobile-ghg
+        - epa-moves6-overview-2026
+        - epa-refuse-vehicle-duty
+        - epa-refuse-field-pto
+        - sandhu-refuse-emissions-2015
   data_quality_requirements:
     - id: qualifying_route
       applies_to: "Schedule, waste and authorization"
@@ -578,9 +675,29 @@ data_sources:
     type: "method_factor"
     reference: "[2006 IPCC Guidelines, Volume 2, Chapter 3, § 3.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
     used_for: "Mobile combustion methods and emission factor selection. The PCR adopts no numerical factor from this guide."
+  - id: "epa-mobile-ghg"
+    type: "official_guidance"
+    reference: "[U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf)"
+    used_for: "Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion."
+  - id: "epa-moves6-overview-2026"
+    type: "method_factor"
+    reference: "[U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf)"
+    used_for: "Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred."
+  - id: "epa-refuse-vehicle-duty"
+    type: "method_factor"
+    reference: "[U.S. EPA, Population and Activity of Onroad Vehicles in MOVES6, EPA-420-R-26-010, refuse truck drive cycles, PDF p. 87](https://www.epa.gov/system/files/documents/2026-09/420r26010.pdf#page=87)"
+    used_for: "Shows separate refuse stop-and-go, creeping and haul road modes and their limited source coverage. Local commercial stop and loading pattern requires independent fit; no U.S. default is transferred."
+  - id: "epa-refuse-field-pto"
+    type: "dataset"
+    reference: "[U.S. EPA and NHTSA, Heavy-Duty GHG and Fuel Efficiency Draft Regulatory Impact Analysis, discussion before table 3-14](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1008V2A.TXT)"
+    used_for: "Field evidence reported in the draft documents distinct lifting and compaction hydraulic traces on one measured refuse truck. No proposed test cycle, duty fractions or legal provisions are adopted."
+  - id: "sandhu-refuse-emissions-2015"
+    type: "literature"
+    reference: "[Sandhu et al., In-use activity, fuel use, and emissions of heavy-duty diesel roll-off refuse trucks, 2015, methods and results by duty and payload](https://www.tandfonline.com/doi/full/10.1080/10962247.2014.990587)"
+    used_for: "Primary on-vehicle measurements distinguish payload and aftertreatment effects. Roll-off results do not serve as factors for commercial compacting trucks."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:86094569ed8f216edab444b0c0ff3cbf9e299f5c02e386a1206dca02774b7a5c"
+  source_sha256: "sha256:c9946cfe4efb19b66dd22cdc537ae36e83681de8da71853287eeea217087d81f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6919"
@@ -631,16 +748,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19110"
+    - unit_id: "normative_22719"
       family: "allocation"
       span:
         start:
-          offset: 19110
-          line: 262
+          offset: 22719
+          line: 322
           column: 1
         end:
-          offset: 21855
-          line: 272
+          offset: 25464
+          line: 332
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_first` | Multi-customer route and bundled collection contracts | Assign dedicated vehicle segments, lift activity and consumables directly using dispatch events, actual duty and stock records. For remaining shared movements or stop work apply a measured causal driver for that activity. Use measured duty or lift time for shared stop work and use observed payload-distance or attributable running time for shared haul where the driver reflects actual resource use. For each shared activity, multiply its recorded total by the eligible driver quantity divided by the driver total for all services sharing it. Reconcile the assigned shares to the activity total. Document uncertainty and test a defensible alternative for material shares. | `uk-cma-ci-collection-2022`, `suez-retail-schedule` |\n| `weighed_stream_split` | Shared accepting ticket | Use logged calibrated bin or compartment weights, separate weighed unloads, or an equivalent observed mass split reconciled to the receiver net. Use a complete split with eligible, excluded, added and rejected portions and explain scale differences within documented resolution. The resource allocation driver does not establish an eligible mass split. Hold results with material unverified shares. | `defra-waste-duty`, `ea-waste-intake-2023` |\n| `shared_failure_burdens` | Unserved or rejected scheduled events | Carry resource use for attributable unserved events and rejected intake in the scheduled cohort even where they yield zero kg. Allocate shared unsuccessful legs across the served schedules from actual resource drivers. Exclude documented unrelated detours and separately contracted corrective services, with their resources recorded separately. | `ea-waste-intake-2023`, `uk-cma-ci-collection-2022` |\n| `no_transfer_credit` | Passed-through waste and downstream operations | The service is the sole reference output. Treat custodied waste and operator residues as distinct waste flows and record destination without assigning a co-product share or credit for the customer's waste or for later energy, recycling or disposal outcomes. | `unsd-cpc-2025`, `defra-waste-duty` |\n| `no_duplicate_transport` | Vehicle operation and contracted collection legs | For a given segment choose the foreground fuel, upstream fuel production and direct emissions route, or a separately reconciled contractor process covering the same resources. Keep segment boundaries and scope of each factor explicit. Avoid duplicating use-phase emissions, lift fuel or tonne-kilometre transport for the same measured segment. | `uk-cma-ci-collection-2022`, `ipcc-mobile-combustion-2006` |\n\n"
       headings:
@@ -659,12 +776,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19110
-              line: 262
+              offset: 22719
+              line: 322
               column: 1
             end:
-              offset: 19150
-              line: 262
+              offset: 22759
+              line: 322
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -679,16 +796,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31465"
+    - unit_id: "normative_37737"
       family: "validation"
       span:
         start:
-          offset: 31465
-          line: 304
+          offset: 37737
+          line: 366
           column: 1
         end:
-          offset: 33429
-          line: 313
+          offset: 39701
+          line: 375
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_service_scope` | Contract, roster and material | Require matched evidence of the paid scheduled commercial service at non-residential retail or office bins, one declared residual stream, and an authorized first receiver. Report out-of-scope or ambiguous sites and loads separately. | `unsd-cpc-2025`, `crawley-commercial-award-2025`, `doncaster-council-buildings-2025`, `surrey-office-waste-2018`, `suez-retail-schedule`, `defra-waste-duty` |\n| `validate_reference_mass` | Reference service and accepted gate data | Require one product output per 1 kg reference flow and a strictly positive unique eligible acceptance total. Verify kg conversion, actual matched tare and ticket signs, scale qualification, weighed exclusions and receiver authorization. A pickup receipt, a bin count, a zero-weight ticket or a rejected-load ticket does not establish completion. | `ea-waste-intake-2023`, `defra-waste-duty` |\n| `validate_exception_balance` | Missed stops, refusals, repeat trips and materials | Check each exception across schedule, load, ticket and activity ledgers. Require explained non-overlapping weight and resource splits, traceable carry-over and recorded actual custody and fate. Hold any material unresolved acceptance, split or missed burden. | `ea-waste-intake-2023`, `defra-waste-duty` |\n| `validate_exchange_and_coverage` | Inventory scope and native identity | Confirm each required exchange has appropriate identity, direction, property, unit, stage boundary and supporting evidence for the intended data package. Check direct and upstream exhaust scope, notably where any contractor transport is present. Document performed and skipped checks, unresolved identities, exclusions and uncertainty. Do not treat missing data as zero or infer downstream environmental performance. | `ipcc-mobile-combustion-2006`, `uk-cma-ci-collection-2022` |\n\n"
       headings:
@@ -707,12 +824,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31465
-              line: 304
+              offset: 37737
+              line: 366
               column: 1
             end:
-              offset: 31487
-              line: 304
+              offset: 37759
+              line: 366
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -783,119 +900,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 19223
-          line: 266
+          offset: 22832
+          line: 326
           column: 1
         end:
-          offset: 20025
-          line: 266
+          offset: 23634
+          line: 326
           column: 803
     - pointer: "/allocation_rules/1"
       rule_id: "weighed_stream_split"
       identity_kind: "explicit"
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 20026
-          line: 267
+          offset: 23635
+          line: 327
           column: 1
         end:
-          offset: 20524
-          line: 267
+          offset: 24133
+          line: 327
           column: 499
     - pointer: "/allocation_rules/2"
       rule_id: "shared_failure_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 20525
-          line: 268
+          offset: 24134
+          line: 328
           column: 1
         end:
-          offset: 20994
-          line: 268
+          offset: 24603
+          line: 328
           column: 470
     - pointer: "/allocation_rules/3"
       rule_id: "no_transfer_credit"
       identity_kind: "explicit"
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 20995
-          line: 269
+          offset: 24604
+          line: 329
           column: 1
         end:
-          offset: 21366
-          line: 269
+          offset: 24975
+          line: 329
           column: 372
     - pointer: "/allocation_rules/4"
       rule_id: "no_duplicate_transport"
       identity_kind: "explicit"
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 21367
-          line: 270
+          offset: 24976
+          line: 330
           column: 1
         end:
-          offset: 21853
-          line: 270
+          offset: 25462
+          line: 330
           column: 487
     - pointer: "/validation_rules/0"
       rule_id: "validate_service_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31465"
+      unit_id: "normative_37737"
       source_span:
         start:
-          offset: 31560
-          line: 308
+          offset: 37832
+          line: 370
           column: 1
         end:
-          offset: 32014
-          line: 308
+          offset: 38286
+          line: 370
           column: 455
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_31465"
+      unit_id: "normative_37737"
       source_span:
         start:
-          offset: 32015
-          line: 309
+          offset: 38287
+          line: 371
           column: 1
         end:
-          offset: 32480
-          line: 309
+          offset: 38752
+          line: 371
           column: 466
     - pointer: "/validation_rules/2"
       rule_id: "validate_exception_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31465"
+      unit_id: "normative_37737"
       source_span:
         start:
-          offset: 32481
-          line: 310
+          offset: 38753
+          line: 372
           column: 1
         end:
-          offset: 32872
-          line: 310
+          offset: 39144
+          line: 372
           column: 392
     - pointer: "/validation_rules/3"
       rule_id: "validate_exchange_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_31465"
+      unit_id: "normative_37737"
       source_span:
         start:
-          offset: 32873
-          line: 311
+          offset: 39145
+          line: 373
           column: 1
         end:
-          offset: 33427
-          line: 311
+          offset: 39699
+          line: 373
           column: 555
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -924,27 +1041,27 @@ normative_context:
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19110"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 19110
-          line: 262
+          offset: 22719
+          line: 322
           column: 1
         end:
-          offset: 19150
-          line: 262
+          offset: 22759
+          line: 322
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31465"
+      unit_id: "normative_37737"
       source_span:
         start:
-          offset: 31465
-          line: 304
+          offset: 37737
+          line: 366
           column: 1
         end:
-          offset: 31487
-          line: 304
+          offset: 37759
+          line: 366
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -953,5 +1070,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:86094569ed8f216edab444b0c0ff3cbf9e299f5c02e386a1206dca02774b7a5c"
-  generated_content_sha256: "sha256:e291afc15e335aabd15e22d3021c93e4ad4c1ce539e9dd755e334bf88a0137e4"
+    sha256: "sha256:c9946cfe4efb19b66dd22cdc537ae36e83681de8da71853287eeea217087d81f"
+  generated_content_sha256: "sha256:7edc577748a2327ad978707541e8031a2f8ca410892c96fbb9002877ed2c8fdf"

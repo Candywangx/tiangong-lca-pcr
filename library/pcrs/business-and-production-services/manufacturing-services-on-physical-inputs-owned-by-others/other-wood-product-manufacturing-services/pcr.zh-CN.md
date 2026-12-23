@@ -174,6 +174,48 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 - 采集协议：
 - 来源： `mulbury-faq`
 
+###### Libéron 纯桐油（`liberon_pure_tung_oil_in`）
+
+仅计入同一制作工单所包含合同内表面处理实际单独供应并领用的纯桐油。采用供货状态质量并核实产品、批号及已记录的其他添加物。其他实际使用的油品或稀释剂采用各自可识别交换。
+
+- 选定流：Libéron 纯桐油
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收框体件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`liberon-pure-tung-oil`
+
+###### Libéron Black Bison 中性抛光蜡膏（`liberon_black_bison_neutral_paste_in`）
+
+仅计入纳入框体表面处理、实际独立供应的中性蜡膏。按供货整体配方记录。另行领用的油或蜡按实际等级记录，区分其他膏体、液体及色调品种。
+
+- 选定流：Libéron Black Bison 中性抛光蜡膏
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收框体件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`liberon-black-bison-neutral`
+
+###### 框体工序内表面处理用棉布（`cotton_finish_applicator`）
+
+仅计入独立供应、有材质依据并实际用于该范围内表面处理的棉布。可复用棉布记入库存和使用台账，按有据用量或更换量分配一次。沾有涂饰剂的废布按实际状态及接收方识别。
+
+- 选定流：框体工序内表面处理用棉布
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收框体件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`liberon-pure-tung-oil`
+
 #### 输出
 
 ##### 产品流
@@ -270,6 +312,34 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 - 采集协议：
 - 来源： `hse-wood-dust`, `usda-fpl-moisture`
 
+###### 单独移交的纯桐油涂饰残余物（`separate_tung_oil_finish_residue`）
+
+实际接收证据保留涂饰油身份且单独移交时，计入实测量。可用退回留在库存；废含油布或混合残余物各按其已表征移交核算，不计入该油品数量。
+
+- 选定流：单独移交的纯桐油涂饰残余物
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收框体件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`liberon-pure-tung-oil`
+
+###### 单独移交的 Black Bison 中性涂饰蜡膏残余物（`separate_black_bison_wax_residue`）
+
+仅计入单独计量并由实际移交及接收方证实的废蜡膏。混有油的蜡、涂饰用具或清洁残渣按已表征接收物流核算。该含涂饰剂材料不得计入清洁木废物。
+
+- 选定流：单独移交的 Black Bison 中性涂饰蜡膏残余物
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收框体件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`liberon-black-bison-neutral`
+
 ##### 基本流
 
 ###### 排入室外空气的木尘（`outdoor_wood_dust`）
@@ -307,6 +377,7 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 | cp_stock_frame_mass | frame_fabrication | 客户木料和组装框体质量 | 批次台账、称重及含水率测量记录 | 订单及木料批号、框体编号、树种或分组、再利用状态、来料等级和形态、时间、仪器、毛重和皮重、净重、含水率基准、含水率测法、各组成部分用量、期末及期初库存 | 在收入及验收时分别称量投入和框体并剔除包装。测量有代表性的木材含水率及木材部件重量，保留原始含水率基准并分离接合材料及饰面。将组装前后记录与框体编号核对。 | kg、干基含水率百分数及 mm | 每次收料、交接及库存界点 | 每个匹配订单或批组及库存变动日期 | 声明车间及分开管理的订单、批次或有凭证的批组 | 分列实际净质量和木材等效绝干质量。计入库存变化后对合格批组的同基准量求和。 | 校准和分度、皮重和称重单、树种校正或干基取样记录、组成部件和保管记录追溯 |
 | cp_job_equipment | frame_fabrication | 电力及车间资源归属 | 表计及设备活动记录 | 成对表计读数、时间和单位、设备及状态、除尘支路、实际使用的压缩空气设备、订单编号、活动和待机时段、有依据的负荷因子、校准及计量层级、返工事件及作业记录 | 匹配局部计量、设备作业及除尘记录。先记录直接计量的能耗，再用覆盖所有使用方的已验证物理因子核对剩余共用量。 | kWh 和记录的分钟 | 每次运行或可归属的计量时段 | 匹配从来料到交接的作业以及返工和分配时窗 | 支持规定作业的车间设备 | 保留订单直接用量及不重叠的分配份额，披露未能解释或另行归属的能耗。 | 表计记录、经核实的因子和所有使用方的分配分母、计量池核对及局限 |
 | cp_job_consumables | frame_fabrication | 单独识别的消耗或留存材料 | 发料、消耗和退料台账 | 订单、供应商批号和物质或材料等级、用途工序、发放和退还数量、留存及废弃质量、适用时的件数及经核实单件重量、饰面及包装适用性 | 逐项核对每种购入材料的称重或可追溯发料、未用退回和废弃或留存数量。饰面与包装应独立于木材入账，同时维持透明面板的排除。 | kg 或换算前经核实件数 | 各次发料、退料和返工 | 从接收合格来料至交接 | 可归属的车间作业及交接包装 | 按实际材料及匹配订单汇总净用量，分别保留实际留存和废弃去向。 | 产品规格、经校准秤或单件质量凭证、发退料记录 |
+| cp_integrated_finish | frame_fabrication | 工序内表面处理供应与独立去向 | 供应商配方、库存、工单领用、涂饰及接收记录 | 工单、框体标识及批准涂饰、准确料号或版本及批次、实际净质量或体积及密度、期初期末库存、未用退回、实测施工与复用、有据的膜层留存、按接收方记录的残余物及媒介、存在独立证据时的排放方法和排口 | 将实际独立油、蜡及涂饰用具采购追溯到范围内工单。核对匹配的施工及实际废物去向，分别验证产品和排放属性。 | 供货 kg 或单独移交 kg，保留原始单位与捕集方法 | 每次纳入的涂饰、领退或有据移交，并核对期末库存 | 同一匹配制作及验收交接归集批次 | 范围内工坊表面处理及实际库存、接收及已核实的空气界面 | 实际配方或实物各自核对。合并移交只计一次，排放有独立出口证据才链接。 | 供应商等级及安全数据表、校准记录、成品批次及实际接收或排放证据 |
 | cp_residual_fates | frame_fabrication | 木质残余物、已捕集木尘及核实的排放途径 | 分流台账、接收凭证和环境测量 | 库存和物流编号、订单或批组、日期、木材或杂质份额、毛重与皮重、含水率基准、废物或再利用状态、接收方和凭证、待运库存、排风途径、测量及粒径基准、不确定性 | 分别称量已识别的物流，凭交接凭证核实状态和实际去向，保留待运库存记录。只有存在适用且有记录的测量或有依据的估算方法时才记录室外排放。 | kg，适用时记录干基含水率百分数 | 各次残余库存变化、转移或相关排放时段 | 车间作业周期及实测作业时段，另记有凭证的后续处置日期 | 车间及其有记录的接收与室外排放接口 | 按物流及批组匹配木材质量和流向，区分环境排放、已捕集木尘及待运库存。 | 校准称重、去向或库存凭证、含室外介质记录的浓度和流量或其他方法、计量限值 |
 
 ### 计算规则
@@ -317,6 +388,7 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 | wood_oven_dry | customer_solid_wood, finished_frame_transfer, returned_wood_offcut, waste_wood_offcut, rejected_frame_waste, captured_wood_dust, outdoor_wood_dust | 对每项已测的木材部分，在其实际含水条件下使用 m_dry = m_net_wood / (1 + MC_dry / 100)，MC_dry 为按绝干质量计算的含水率百分数。保留原始计量值和基准。木材份额或换算依据不足时，等效质量标为待确认。 | cp_stock_frame_mass, cp_job_consumables, cp_residual_fates | 各物流木材等效绝干 kg 和另行保留的实际净质量 | usda-fpl-moisture |
 | reconcile_owner_wood | 客户木材、验收框体、残余物及库存 | 在统一的干木质量基准上，将木料来料与期初库存相加，减去已验收框体中的木材、各项实测外流木材及期末库存。未用库存退料与边角料分别记录，经核实的木质环境排放单列。以同一截止点采用互不重叠的记录，即使期末库存后来运出。将质量差与合成测量不确定性比较，调查未匹配质量并披露未决量。胶黏剂、紧固件及饰面材料不纳入木材平衡。 | wood_oven_dry, cp_stock_frame_mass, cp_job_consumables, cp_residual_fates | 木材等效绝干质量差 kg 及其说明、不确定性和去向台账 | usda-fpl-moisture, hse-wood-dust |
 | attributed_power | grid_electricity | 将直接归属且未重复的电量与各合格订单在剩余计量池中的用电份额相加。对共用的活跃负荷，用计量池电量乘以合格对象的因子值并除以同一时间窗内所有合格及其他参与方的因子值之和。待机及公用负荷另按可靠凭证核对。每项表计边界只计一次。 | cp_job_equipment, cp_order_acceptance | 可归属的 kWh 以及各计量池未解或排除的量 | awisa-picture-frames, hse-wood-dust |
+| reconcile_integrated_finish | 实际工序内油饰、蜡饰、涂饰用具及已核实去向 | 核对供货净量、未用库存和退回、实际领用及同一归集批次内适用返工。需要时核实供货状态产品的体积到质量换算。涂饰施用量、剩余产品、经证实固化或留存涂饰及弃置残余量采用有记录的相容基准。留存涂饰与干木台账分开。可复用棉布按有据工况和实际更换核对。使用独立实测废物移交或一条有据合并移交，并区分含涂饰剂物料与清洁木材。披露未解决差额；实际某物种排放需要实测或其他有据的匹配出口、质量、工况和治理证据。各可归属原始总量按 per_accepted_frame 的首次验收件数归一化一次。 | cp_integrated_finish、cp_job_consumables、cp_residual_fates、eligible_frame_count | 可归属供货产品或实物 kg 和独立废物 kg，并记录有证据的各去向 | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |
 | per_accepted_frame | 所有清单行 | 单个合格框体使用实测或有依据的归属量。对匹配且 N 大于零的批组，每项有独立凭证的交换总量除以 N，计入可归属的交接前返工，并保留交换原有单位。库存、设备计量池、残余物及验收数量均对应相同订单。 | eligible_frame_count, reconcile_owner_wood, attributed_power, cp_job_consumables, cp_residual_fates | 每个已验收服务件数对应的原单位交换量，缺失时明确标示 | unsd-cpc30, mulbury-customer-wood, usda-fpl-moisture |
 
 ### 数据质量要求
@@ -336,6 +408,7 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 | validate_job_eligibility | 纳入订单及参考产出 | 核实实际执行订单、单列制作收费及主要木料和新框体持续归客户所有。每一参考件须对应一个已验收的矩形空框，关联所有权、尺寸、日期和合格交接。排除开放订单、自有木料销售和无法拆分的打包订单。 | unsd-cpc30, unsd-isic4-1629, mulbury-customer-wood |
 | validate_cohort_and_energy | 计算范围和计量 | 重建独立的已验收计数，并核对各活动时窗、拒收尝试、共用负荷分配、独立排除活动及物理分配因子。保留原始单位，防止分表、总表和空压设备用电重叠。 | awisa-picture-frames, hse-wood-dust |
 | validate_wood_and_fate | 木材平衡及残余物 | 对同一截止点检查净重、含水率基准与换算、在制库存和实物转移。核实接收方和实际去向。分别核查已捕集木尘和室外排放，调查超出记录不确定性的质量差。 | usda-fpl-moisture, hse-wood-dust |
+| validate_integrated_finish | 工序内表面处理及有证据的物料去向 | 核实合同纳入范围、实际订购涂饰、单独供应的配方和用具及有据匹配用量。将未用退回、涂饰留存、实际单独或合并废物及任何独立证实的排放追溯至正确的保管或接收路径。不得从产品安全数据表或未核平的涂饰台账推定释放。 | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |
 | validate_native_readiness | 覆盖度和所报告的完整性 | 区分服务和实物框体，分开记录服务方投入与客户交接。分别标明待核实的数量、物料去向和流标识。必要量测、流绑定或支持记录未解决时，应暂缓认定建模完整及原生交换验证通过。 | unsd-cpc30, usda-fpl-moisture, hse-wood-dust |
 
 ## 10. 发布数据集画像
@@ -363,3 +436,6 @@ Mulbury 明确接受符合条件的客户来料，其案例展示了用客户农
 | soho-customer-wood | extension_guidance | [Soho Frames，圆角画框页面关于客户来料的问答](https://www.sohoframes.co.uk/framing-services/rounded-corner-frames/) | 独立服务方对客户来料制作的直接说明。圆角框产品不属于本路线。 |
 | usda-fpl-moisture | handbook | [美国农业部林产品实验室，《木材手册》第 13 章，木材干燥、含水率控制与尺寸变化](https://research.fs.usda.gov/treesearch/62261) | 木材含水率的绝干质量基准与测量注意事项。 |
 | hse-wood-dust | official_guidance | [英国健康与安全执行局，木尘技术资料 WIS23 第 3 版](https://www.hse.gov.uk/pubns/wis23.pdf) | 木尘产生、捕集、除尘设备和监测注意事项。职业暴露浓度不能直接量化环境排放。 |
+| mulbury-integrated-frame-finish | extension_guidance | [Mulbury《相框：手工作业的耐心技艺》，表面处理说明](https://www.mulbury.com.au/blogs/general/picture-frames-the-patient-art-of-the-handmade-process) | 工坊确认天然、油饰及蜡饰框体选项，未确认所建模工单的实际配方和用量。 |
+| liberon-pure-tung-oil | literature | [Libéron 纯桐油产品资料](https://liberon.co.uk/product/pure-tung-oil/) | 识别一种裸露室内木材用供货油饰产品及可能的布擦涂方式。实际用量和其他供给由场址记录确定。 |
+| liberon-black-bison-neutral | literature | [Libéron Black Bison 中性抛光蜡膏安全数据表第 1 节](https://liberon.co.uk/wp-content/uploads/2016/11/LIBERON-WAX-POLISH-BLACK-BISON-PASTE-NEUTRAL-SDS.pdf#page=1) | 识别中性蜡膏供货品种。供应商资料仅用于判断可能适用，实际配方领用、组分损失和场址数量须验证。 |

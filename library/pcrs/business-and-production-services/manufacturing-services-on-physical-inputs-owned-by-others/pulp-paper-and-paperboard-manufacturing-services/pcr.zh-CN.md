@@ -84,7 +84,7 @@ sync_with: pcr.en-US.md
 | `mill_services` | 公用工程及残余物 | required | 每个适用批次 | 计量外供用量、冷凝水、废水及残余物处置 | 1 kg 参考流 |
 | `reel_release` | 纸卷整饰与放行 | required | 每个适用批次 | 约定复卷和修边、检验、验收及实物交接 | 1 kg 参考流 |
 
-流卡描述汇总厂界的交换，并归入使用或产生该流的活动。浆料、压榨湿纸幅、白水、复卷纸幅及可回用损纸库存均留在厂内。依据现场证据按实际情况为辅助化学品、卷芯、包装、其他电力或水源、实际排放和各类残余物增列原子交换。区分外部供水与直接取水，也区分废水转交处理方与直接环境排放。直接排放时，依据实测水量及代表性浓度，按实际物种及环境受纳介质单独记录基本流。区分处理污泥、筛渣及送出厂的损纸，并分别链接实际处理方。
+流卡描述汇总厂界的交换，并归入使用或产生该流的活动。浆料、压榨湿纸幅、白水、复卷纸幅及可回用损纸库存均留在厂内。依据现场证据按实际情况为辅助化学品、下文所列纸板之外的卷芯材料、包装、其他电力或水源、实际排放和各类残余物增列原子交换。区分外部供水与直接取水，也区分废水转交处理方与直接环境排放。直接排放时，依据实测水量及代表性浓度，按实际物种及环境受纳介质单独记录基本流。区分处理污泥、筛渣及送出厂的损纸，并分别链接实际处理方。
 
 ### 过程：纸浆收料与代管（`pulp_intake`）
 
@@ -276,6 +276,40 @@ sync_with: pcr.en-US.md
 
 ### 过程：纸卷整饰与放行（`reel_release`）
 
+#### 输入
+
+##### 产品流
+
+###### 加工厂供应的纸板卷芯（`paperboard_winding_core_in`）
+
+适用于匹配工单中实际从新料库存领用的加工厂采购纸板卷芯。核对领用、可用卷芯退库及仍在未完工批次中的新卷芯。将经核实的消耗归入对应批次，包括可归属的试机和废品用量。既有可重复使用卷芯的每次周转不计为新增供应。
+
+- 选定流：加工厂供应的纸板卷芯
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`record_winding_core`
+- 来源：`sonoco-paperboard-mill-core`；`fefco-reel-finishing-2017`
+
+###### 接收的客户自有纸板卷芯（`customer_paperboard_winding_core_in`）
+
+客户实际供应卷芯时，仅记录实物收料的保管转移。计量卷芯净质量并跟踪所有权，不计入加工厂采购的卷芯供应。仅在适用时在客户模型中链接卷芯的先前生产，且只计一次。
+
+- 选定流：接收的客户自有纸板卷芯
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`record_winding_core`
+- 来源：`sonoco-paperboard-mill-core`；`fefco-reel-finishing-2017`
+
 #### 输出
 
 ##### 产品流
@@ -308,7 +342,52 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`fefco-lci-2024-boundaries`
 
+###### 随验收纸卷交接的纸板卷芯（`paperboard_winding_core_with_reel`）
+
+记录随验收纸卷实际跨越厂界的已识别卷芯净质量。逐一关联验收卷号，记录卷芯所有权及供应方。卷芯质量不计入验收纸张质量及仅针对纸张的物料平衡。随卷交接不产生另一项服务量或共产品抵扣。
+
+- 选定流：随验收纸卷交接的纸板卷芯
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`record_winding_core`
+- 来源：`fefco-reel-finishing-2017`
+
+###### 单独退回所有者的纸板卷芯（`returned_paperboard_winding_core`）
+
+仅记录有退回凭据且已确认净质量、所有者和状态的未用或可重复使用卷芯的单独退回。排除随验收纸卷交接的卷芯、内部转移及等待下一次生产的周转库存。
+
+- 选定流：单独退回所有者的纸板卷芯
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`record_winding_core`
+- 来源：`fefco-reel-finishing-2017`
+
 ##### 废物流
+
+###### 废弃纸板卷芯（`discarded_paperboard_winding_core`）
+
+记录实际送往有凭据废物去向的分流报废纸板卷芯和单独收集的卷芯裁边，仅计量卷芯材料。所附纸张若无法分离或可靠计量，则按实际混合废物另行识别和称重，不再计为外送损纸或卷芯废物。
+
+- 选定流：废弃纸板卷芯
+- 流属性/单位：质量 / kg
+- 数量规则：每 1 kg 参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`record_winding_core`
+- 来源：`fefco-reel-finishing-2017`
 
 ###### 外送回收的不合格牛皮箱板纸（`exported_paper_broke`）
 
@@ -344,6 +423,7 @@ sync_with: pcr.en-US.md
 | `record_stock_and_broke` | `paper_machine` | 纸机与内部循环台账 | 生产运行及批次记录 | 纸机、运行区间、等级、配浆、助剂量及固含量、损纸产生、回用、储存或外送、白水循环及相关辅助负荷 | 匹配历史运行数据、批次、加料及库存或称重记录，保留跨核算期转移量 | kg、固含量、m3、机器工时 | 每次运行及盘点 | 同一批次或周期，含开机、清理和中断 | 湿部、纸机、损纸槽及复卷修边 | 每笔数据只归入一次有记录的批次，从厂界合计中抵销内部周转 | 运行记录、平衡核对、仪表及采样校验 |
 | `record_utilities` | `mill_services` | 电、水、蒸汽与冷凝水 | 仪表、供应商及运行记录 | 计量点、单位、时间戳、电量、水源和水量、进汽质量及状态、回水质量及状态、共用设备运行事件 | 匹配仪表与供方记录，排除重复计量，共用量采用有记录的物理驱动分配 | kWh、m3、kg，需要时换算为 MJ | 按计量区间汇集并与账单核对 | 同一周期及归属该周期的开机、清理、停机部分 | 本厂涵盖产线和分配到的共用设施 | 沿用同一计量基准，将分配总量与上级仪表及供应账单核对 | 仪表校准、计量层级和供汽回水记录 |
 | `record_effluent_residues` | `mill_services` | 废水、干燥排气水分及固态残余物 | 排放、采样和去向记录 | 排口、接收方、排水量、采样时刻、浓度及基准、残余物类别及重量、固含量、适用的蒸发估计、去向 | 按匹配的基准采集相应物流样品并计量流量，核对废物磅单、适用的厂内处理和外运记录 | m3、浓度、kg 和固含量 | 按排放区间及废物转移批次 | 同一生产周期及关联处理区间 | 实际下水管网或直排口及已识别的固体残余物接收方 | 按流量与代表性浓度计算负荷，分流残余物各合计一次 | 采样覆盖、校准、废物转移单和接收证据 |
+| `record_winding_core` | `reel_release` | 纸板卷芯收料及去向 | 采购、领用、库存及保管台账 | 卷芯材料、规格、标识或批号、供应方、所有者、核实的净质量或单件质量、收料、可用卷芯退库、新卷芯与周转卷芯的期初和期末库存、所附卷号、单独退回及报废量和接收方 | 将供应及保管记录与卷芯单件实测质量或同规格单件核实质量关联。追踪各卷芯的首次跨界交接或实际报废。核实材质，从废卷芯量中区分纸张。 | kg、件 | 每次收料、领用、交接、报废及盘点 | 同一卷取及验收批次，结转保留库存和未完工批次 | 卷取线及实际交接或废物流接口 | 每 1 kg 参考流 | 供应或保管凭据、盘点、核实的皮重、纸卷交接及废物凭据 |
 | `record_reel_acceptance` | `reel_release` | 验收纸卷净质量及合同完成 | 称重、检验和交接记录 | 卷号、批号、等级、毛重、各项皮重、幅宽、卷绕状况、定量和调湿条件、强度及缺陷验收结果、湿基水分、验收和交接时间、接收方 | 称量验收纸卷，将水分和性能样本匹配至指定卷号或代表性批次。单独记录失败试验、待放行和替换件。 | kg、g/m2 和 kg 水/kg 湿料 | 每验收一卷并实施代表性批次采样 | 已结清的批次和实际交接区间 | 约定的厂内卷取及复卷完成后的交接点 | 对同合同同等级的验收交接纸卷按唯一卷号汇总净质量 | 校准、试验记录及签收交接单 |
 
 ### 计算规则
@@ -352,6 +432,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | `sum_accepted_reel_mass` | `completed_papermaking_service` | 同一批次内，对经验收交接的纸卷逐卷以秤重扣除全部有记录的皮重后求和。采用实际净交接千克量之和作为正值服务分母。重复验收记录保留可审计的关联，最终有效交接只计一次。 | `record_reel_acceptance` | 批次净交接质量，单位 kg | `iso-287-2017`；`eu-pef-method-2021` |
 | `normalize_service` | 所有清单行 | 各可归属的批次交换总量除以该批次的净交接质量（kg）。汇总同等级、计量基准和范围一致的批次时，采用交换量之和除以验收质量之和。履约批次的可归属投入、返工及损失保留在分子，另述取消和未结工单的负荷。 | 净交接质量与匹配的交换总量 | 每 1 kg 参考流的交换量 | `eu-pef-method-2021` |
+| `reconcile_winding_core` | 纸板卷芯供应、保管转移及废物 | 在同一质量基准上按材料和所有权核对期初库存加收料与期末库存、唯一的随卷交接、向所有者单独退回、有凭据的废物及其他已核实的出项。从加工厂新购卷芯的领用量中扣除可用卷芯退库量，将净领用量归入匹配批次。将未完工批次的新卷芯领用量结转至其最终放行批次，原领用量只计一次。客户供料只按实物保管转移计量。抵销内部转移及重复使用周转。保留带符号的未解释差额。将卷芯质量与纸卷皮重关联，卷芯不计入验收纸重量分母、仅含纸张的水平衡或干固物平衡。 | `record_winding_core`、`record_reel_acceptance` | 各卷芯交换的可归属质量及单列库存差额 | `fefco-reel-finishing-2017`；`sonoco-paperboard-mill-core` |
 | `reconcile_dry_solids` | 物料和库存平衡 | 各物流湿净质量乘以一减去实测湿基水分所得的分数，或直接乘以有记录的干物质分数。将干物质投入与期初干库存相加，再减去干物质产出及期末干库存。纳入验收纸张、未用浆退回、外送残余物及废水携带的可追溯干固物质。固含量统计互不重叠，抵销回用损纸和白水的固体周转。名义服务产出不参与实物平衡。干固物质净消耗为干物质投入加期初干库存，再减期末干库存及退回的未用浆干物质。仅在净消耗为正时，用验收纸张干固物质除以该数量计算得率。保留带符号的未解释差额，并按场址不确定性证据支持的容差核验。 | `record_pulp_stock`、`record_stock_and_broke`、`record_reel_acceptance`、`record_effluent_residues` | 干固物质得率和带符号的平衡差额 | `iso-287-2017`；`iso-638-1-2022`；`jrc-pulp-paper-bref-2015` |
 | `reconcile_water` | 水台账 | 需要时按有记录的密度将同一核算期内的体积换算成质量。记录纸浆、助剂、外供用水、到厂蒸汽及期初库存的水量。减去验收纸张、退料、残余物、外送冷凝水、废水、有证据的蒸发量及期末库存中包含的水量。在内部核对循环量，每项跨界排放只计一次。报告带符号的差额，将未解释水量差额与干固物质差额分别调查。 | `record_pulp_stock`、`record_stock_and_broke`、`record_utilities`、`record_reel_acceptance`、`record_effluent_residues` | 水量差额及蒸汽和冷凝水核对结果 | `jrc-pulp-paper-bref-2015`；`iso-287-2017` |
 
@@ -370,6 +451,7 @@ sync_with: pcr.en-US.md
 | `validate_title_and_gate` | 适用性和参考量 | 要求有加工费，客户保有所有权，采用一种符合条件的浆纸等级路线，并有工厂验收及纸卷实物交接记录。核实唯一的已完成服务参考及正值验收净千克量，排除皮重、拒收品及未交接库存，并采用实测水分。 | `unsd-cpc3-papermaking-services-2025`；`iso-287-2017` |
 | `validate_matching_and_balance` | 数量、返工及库存 | 核实验收放行、物料库存和交换归属记录属于同一批次。核实湿基分数、干固物质、内部损纸回用不产生抵扣，且干固物质和水量分别核验。调查超出证据支持容差的带符号差额。重大未解决平衡应报告为不完整。 | `jrc-pulp-paper-bref-2015`；`iso-638-1-2022`；`eu-pef-method-2021` |
 | `validate_meters_and_residues` | 公用工程、废物和排放 | 核对仪表层级和分配总量，并核实蒸汽供回约定。单独核实降等纸卷和残余物的去向或处置，以及废水和直接排放的实际去向和受纳介质。避免在同一核算责任内重复计入废水转交和基本流排放。 | `jrc-pulp-paper-bref-2015`；`eu-pef-method-2021` |
+| `validate_winding_core` | 纸板卷芯与验收纸张 | 以配套的规格、库存及所有权记录核对纸卷皮重、首次对外交接及接收凭据。检查同一卷芯是否重复计作新增供应、单独退回或废物。核实卷芯质量与纸张分母分别计量，标记尚未确定的材料或处置去向。 | `fefco-reel-finishing-2017`；`sonoco-paperboard-mill-core` |
 | `validate_model_linkage` | 客户与工厂模型链接 | 要求服务、实物和有证据交换采用经核实的原生身份及单位，并披露未解决缺口。合并产品模型中，服务与客户纸浆生产各计一次，明确各项残余物处理的模型归属。 | `unsd-cpc3-papermaking-services-2025`；`eu-pef-method-2021` |
 
 ## 10. 发布数据集画像
@@ -391,6 +473,8 @@ sync_with: pcr.en-US.md
 | unsd-cpc3-papermaking-services-2025 | official_guidance | [联合国统计司《CPC 3.0 解释性说明》，2025 年 6 月 30 日，PDF 第 473 和 477 页，第 88 部及子类 88321 与 88322](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 加工收费与客户所有权的条件，造纸服务与瓦楞加工服务的区别 |
 | jrc-pulp-paper-bref-2015 | official_guidance | [欧盟联合研究中心《纸浆、纸和纸板生产最佳可行技术参考文件》，JRC95678，第 7 章 7.1.1–7.1.4、7.1.8、7.1.10–7.1.11 及 7.2 节](https://publications.jrc.ec.europa.eu/repository/handle/JRC95678) | 非一体化造纸、纸机与损纸循环、水、电与蒸汽、废水和残余物 |
 | fefco-lci-2024-boundaries | dataset | [FEFCO 及欧洲瓦楞原纸协会《欧洲瓦楞纸板生命周期研究数据库》，2024 年数据，边界与声明单位，图 9–10](https://www.fefco.org/lca/methodology-questions/boundaries) | 瓦楞加工前原纸、风干声明单位、边界比较限制、工厂投入和因果分配 |
+| fefco-reel-finishing-2017 | extension_guidance | [FEFCO 与 Cepi ContainerBoard《纸卷识别与整饰指南》，2017 年 12 月，第 3–4 节](https://www.fefco.org/sites/default/files/documents/GuidelinesReelIdentificationFinishing%282017%29.pdf#page=10) | 支持分别识别纸张与卷芯，并核实卷芯尺寸和用途。实际材料、质量、所有权及去向以现场证据为准。 |
+| sonoco-paperboard-mill-core | extension_guidance | [Sonoco Europe，M-Core 造纸厂卷芯](https://sonocoeurope.com/industrial-solutions/paper-tubes-and-cores/paper-mill-cores/m-core/) | 制造商证据说明造纸厂卷取机使用纸板卷芯。不提供批次特定数量或复用情况。 |
 | fefco-lci-definitions | extension_guidance | [FEFCO《欧洲瓦楞纸板生命周期研究数据库》，术语定义](https://www.fefco.org/lca/definitions) | 区分包含芯塞的可售净量基准与仅计纸张的交接基准 |
 | iso-287-2017 | standard | [ISO 287:2017《纸和纸板：批次水分的测定》](https://www.iso.org/standard/69063.html) | 纸批水分计量及适用限制 |
 | iso-638-1-2022 | standard | [ISO 638-1:2022《纸、纸板、纸浆及纤维素纳米材料：干物质含量测定，第 1 部分：固态材料》](https://www.iso.org/standard/83614.html) | 代表性固体浆样的干物质检验，区别于浆批可售质量 |

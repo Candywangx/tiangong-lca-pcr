@@ -72,7 +72,7 @@ Exclude provider-owned bottles and finished-goods sales, custom design alone, re
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | boundary_owner_acceptance | order, body and release | Require a separate manufacturing charge, continuous customer title, the identified bottle as principal body, and actual accepted handback after recorded conformance and safety disposition. Keep physical transfer distinct from the billed service. | `unsd-cpc3-notes-2025`; `wax-wine-custom-bottle`; `stage-left-conversion` |
-| boundary_workshop | workshop foreground | Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities. | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |
+| boundary_workshop | workshop foreground | Include actual receipt, handling, preparation, conversion, first inspection, pre-acceptance rework, attributable support and handback packaging. Segregate separately sold goods, design-only orders, repair work, other manufacturing and separately modelled freight or field activities. The order record identifies intact-bottle mounting, dry work or wet glass work actually performed. Classify the selected subroute using shop evidence. Do not assume any cut, coolant or environmental release from a bottle-lamp sale. | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |
 | boundary_residuals | residuals and release pathways | Link unused and rejected customer returns to actual custody and keep them distinct from disposal. Classify documented waste sent to a receiver by material and fate. Create separate atomic flows for actual wastewater to treatment and each evidenced direct release to a receiving compartment where applicable. | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |
 
 ## 6. Process Inventory Structure
@@ -118,6 +118,34 @@ Use for a bought-in cord set documented as a single stock item. If different par
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `wax-wine-custom-bottle`; `eu-ilcd-general-lca`
+
+###### Rubber bottle-neck lamp-holder adapter (`rubber_bottle_neck_adapter`)
+
+Use only when the actual neck holder is independently issued from stock as an identified rubber adapter. A kit component already represented with the supplied holder is not an additional product exchange.
+
+- Selected flow: Rubber bottle-neck lamp-holder adapter
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable and verified net amount in kg divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `westinghouse-bottle-adapter`
+
+###### Municipal water for wet bottle-glass work (`wet_glass_municipal_water`)
+
+Use only with documented wet glass work and municipal makeup water. Count new added water; internal recirculation is reconciled in the work ledger.
+
+- Selected flow: Municipal water for wet bottle-glass work
+- Flow property / unit: Volume / m3
+- Amount rule: Attributable and verified net amount in m3 divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `doe-glass-wet-work`
 
 ###### Purchased replaceable-bulb holder (`lamp_holder`)
 
@@ -223,6 +251,34 @@ Use for an actual usable bottle returned from an eligible but unsuccessful or ca
 
 ##### Waste flows
 
+###### Separated glass-drilling sludge sent to treatment (`glass_drilling_sludge`)
+
+Count only separately dewatered wet-drilling solids with a dedicated waste receipt and weighed wet mass basis. Glass chips or residue already included in the aggregate waste or liquid transfer are not counted again.
+
+- Selected flow: Separated glass-drilling sludge sent to treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable and verified net amount in kg divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `doe-glass-wet-work`
+
+###### Glass-drilling wastewater sent to treatment (`glass_wet_work_wastewater`)
+
+Count only measured process water actually handed over for treatment, including any suspended material carried by that transfer. Separate retained recirculation inventory, independently transferred solids, and any verified direct discharge.
+
+- Selected flow: Glass-drilling wastewater sent to treatment
+- Flow property / unit: Volume / m3
+- Amount rule: Attributable and verified net amount in m3 divided by N.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 item reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `doe-glass-wet-work`
+
 ###### Segregated glass residue sent to a waste receiver (`glass_waste`)
 
 Use for glass fragments, offcuts or broken bottles where segregated and actually transferred as waste. Document owner disposal authorization where applicable and record the receiver and treatment route.
@@ -282,7 +338,7 @@ Use when a failed assembled unit leaves as one waste article. If components are 
 | cp_order_release | bottle_luminaire_manufacture | reference service and owner custody | service order and handback ledger | order, itemized fee and payment or settlement record; customer title terms; bottle and fixture IDs; bottle condition; accepted configuration; inspection reference and disposition; authorized acceptance, time and first handback; rejected, cancelled, held and rework IDs | Link owner receipt and separate charge to the same fixture and approved conformance record. Verify actual first customer acceptance with signed handback or matched delivery and dated customer acceptance. | item | each receipt, status change and handback | receipt to first accepted handback or documented close of each eligible job | identified fixed workshop and its associated handbacks | count unique first acceptances for the closed cohort; retain other states separately | order terms, fee or settlement record, intake evidence, inspection record and accepted receipt reconciled by job and fixture ID |
 | cp_stock_mass | bottle_luminaire_manufacture | physical inputs, inventory and fixture transfer | stock and tare ledger | lot or item IDs; actual packages and components; opening, receipt, issue, stock return and closing records; net and tare weight; linked fixture and configuration | Reconcile component issues and unused shop stock returns against lot records. Weigh the bottle and released fixture separately with checked tare. Weigh packaging separately and retain actual supplier identification and measured or documented lot mass. | kg | each receipt, stock movement and packing or release event | all activity for matching closed jobs, including recorded carryover | identified site, assigned stores and outbound packing point | match transactions and net masses by job and material, separating owner property from purchased stock | stock tickets, supplier records, checked weighing and reconciliation report |
 | cp_meter | bottle_luminaire_manufacture | workshop electricity | electricity submeter and activity log | meter ID and scope; supply provider; opening and closing readings or interval kWh; timestamps; activities and job IDs; shared driver readings and other loads | Use a checked submeter or portable energy meter for actual activities including the first conformance assessment and retries. Match nonoverlapping intervals to activity and reconcile shared loads to total measured consumption. | kWh | each eligible metered activity or shared interval | logged work for the closed cohort, including recorded carryover | workshop supply and separately identified equipment or circuits | sum direct amounts and measured shared amounts attributed by documented physical driver | meter checks, raw readings, activity logs and share reconciliation |
-| cp_fates | bottle_luminaire_manufacture | returns, waste and observed releases | residual and discharge ledger | job and residual ID; form and composition; net mass; custody, held or reused status; receiver and fate; substance and compartment if released; date and quantity | Reconcile bottle, fixture and residual IDs to actual owner receipts and segregated waste receipts. Record recipient, fate and any evidenced direct release using site records. Document evidence for zero or unavailable coverage separately. | kg or measured flow unit | each movement or documented release interval | all activity and fate records attributed to the closed cohort | site storage, owner handback and licensed or otherwise documented receivers | sum distinct outward flows by identity, destination and fate; reconcile internal stock separately | tare records, custody log, waste receipts, discharge evidence and discrepancy register |
+| cp_fates | bottle_luminaire_manufacture | returns, waste and observed releases | residual and discharge ledger | job and residual ID; form and composition; net mass; custody, held or reused status; receiver and fate; substance and compartment if released; date and quantity; actual mount and glass-work mode, meter/reset, water additions and inventory, sludge tare and moisture where applicable, outflow, distinct receiver and known outlet | Reconcile bottle, fixture and residual IDs to actual owner receipts and segregated waste receipts. Record recipient, fate and any evidenced direct release using site records. Document evidence for zero or unavailable coverage separately. | kg or measured flow unit, m3 | each movement or documented release interval | all activity and fate records attributed to the closed cohort | site storage, owner handback and licensed or otherwise documented receivers | sum distinct outward flows by identity, destination and fate; reconcile internal stock separately | tare records, custody log, waste receipts, discharge evidence and discrepancy register |
 
 ### Calculation Rules
 
@@ -290,6 +346,7 @@ Use when a failed assembled unit leaves as one waste article. If components are 
 | --- | --- | --- | --- | --- | --- |
 | calc_first_accepted | reference_product | Count unique qualifying first accepted handbacks in the closed cohort as N. Deduplicate repeated releases and identify failures without service count. | cp_order_release | N, accepted item count | `unsd-cpc3-notes-2025`; `stage-left-conversion` |
 | calc_material_balance | material inputs, transfers and residues | For each material and owner or shop stock ledger, reconcile opening plus incoming amounts against closing stock, embodied material in accepted fixtures, owner returns, and physical waste or documented releases. Cancel internal movements. Reconcile accepted fixture net mass against constituent masses with packaging excluded. Record unexplained differences and measurement uncertainty separately. | cp_stock_mass, cp_order_release, cp_fates | distinct material mass totals and gaps | `eu-ilcd-general-lca` |
+| calc_mount_and_wet_glass | rubber_bottle_neck_adapter; wet_glass_municipal_water; glass_drilling_sludge; glass_wet_work_wastewater | Record the mount separately only if independently issued and reconcile installed, unused, and discarded amounts. For actual wet work reconcile metered additions and opening volume to closing volume, transfer and evidenced losses. Subtract tare from measured sludge transfer, retain its wet mass basis and moisture, and separate liquid or solids only as documented by mutually exclusive receiving records. If a combined liquid carries sludge, record one measured liquid transfer. Confirm any distinct direct release separately at its actual receiving compartment. Pass raw amounts to normalization by N. | cp_stock_mass; cp_fates; calc_first_accepted | raw attributed kg and m3 for matched orders | `westinghouse-bottle-adapter`; `doe-glass-wet-work` |
 | calc_meter_total | site_electricity | For each metered interval sum exclusive direct readings and the eligible share of common metered energy. Reconcile across all activities within the interval and retain separate unassigned quantities. | cp_meter, cp_order_release | attributable kWh and reconciliation | `eu-ilcd-general-lca` |
 | calc_per_accepted_item | all foreground inventory rows | Divide each reconciled exchange total by positive N once, preserving its numerator unit. Include measured burdens of attributable failed and reworked attempts and exclude pending job quantities until the closed cohort admits them. | N; cp_stock_mass; cp_meter; cp_fates | each exchange per 1 item reference flow | `eu-ilcd-general-lca` |
 
@@ -332,4 +389,6 @@ Use when a failed assembled unit leaves as one waste article. If components are 
 | shannon-bottle-lamps | literature | [Shannon Lamp Service, Custom Kentucky Bourbon Bottle Lamps](https://www.shannonlamp.com/ky-bourbon-lamps) | Workshop manufacture using the customer's bottle, distinguished from finished stock sales, and evidence of components and shade choices. |
 | stage-left-conversion | literature | [Stage Left Lux, Upcycled Lighting Conversion Service](https://www.stageleftlux.co.uk/lighting-conversion-upcycling-service) | Separate fee-based owner-object conversion, first inspection and return. The provider's wider technologies extend beyond this PCR. |
 | stage-left-whisky-bottle | literature | [Stage Left Lux, Johnnie Walker Whisky bespoke upcycled bottle lamp](https://www.stageleftlux.co.uk/recent-projects/jonnie-walker-bottle-lamp) | Completed commissioned bottle-based table light at a named workshop. The example includes a supporting frame, so confirm principal-body scope separately for each order. |
+| westinghouse-bottle-adapter | literature | [Westinghouse 7002500](https://westinghouse.com/products/lighting-accessories-light-fixture-accessories-lamp-accessories-and-hardware-make-a-lamp-kit-7002500-aspx) | Shows optional separately identifiable rubber adapters, without proving the actual trade order. |
+| doe-glass-wet-work | official_guidance | [U.S. DOE, Energy and Environmental Profile of the U.S. Glass Industry, p. 92 of PDF](https://www.energy.gov/sites/prod/files/2013/11/f4/glass2002profile.pdf#page=92) | Illustrates wet drilling using water and particulates; no workshop quantities provided. |
 | eu-ilcd-general-lca | official_guidance | [European Commission JRC, ILCD Handbook, General Guide for LCA, JRC48157, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | General foreground boundary, partitioning, data collection, inventory quality and allocation. |

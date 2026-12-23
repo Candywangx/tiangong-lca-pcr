@@ -191,6 +191,62 @@ Include only where purchased steam crossed the factory boundary for the declared
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `nistir-apparel-glossary-1995`, `sdf-cut-and-sew`
 
+###### Pipeline natural gas (`site_pressing_boiler_gas`)
+
+Use only when an actual on-site pipeline gas boiler generates steam for the covered ironing operation. Reconcile attributable metered supply as actual fired gas plus documented attributable unburned losses once. Exclude unused or unrelated fuel and retain supplier origin, heating value and unit conditions. Link supply-only data when modeling foreground combustion or loss.
+
+- Selected flow: Pipeline natural gas
+- Flow property / unit: Energy / MJ
+- Amount rule: Actual attributable MJ in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Fresh supplied water for on-site pressing steam (`site_pressing_steam_makeup`)
+
+Include metered fresh water entering an actual in-scope steam generator. Verify source and grade. Account for condensate or other internal return in the balance, with fresh external makeup counted once.
+
+- Selected flow: Fresh supplied water for on-site pressing steam
+- Flow property / unit: Volume / m3
+- Amount rule: Actual attributable m3 in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `us-doe-steam-sourcebook`
+
+###### JUKI New Defrix Oil No. 1 sewing-machine lubricant (`defrix_no1_sewing_oil`)
+
+Include only the documented actual as-supplied grade issued to compatible covered sewing equipment. Reconcile unused return and stock. Keep any other documented formulation individually identified. Stored or recirculating machine charge adds no new supply.
+
+- Selected flow: JUKI New Defrix Oil No. 1 sewing-machine lubricant
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `juki-ddl8700`
+
+###### DB × 1 industrial sewing needle (`dbx1_sewing_needle`)
+
+Include actual individually issued, compatible DB × 1 needles consumed in operating or correcting the matched work. Verify actual size, material and article identity. Usable held stock and returns do not enter net use.
+
+- Selected flow: DB × 1 industrial sewing needle
+- Flow property / unit: Number of items / item
+- Amount rule: Actual attributable item in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `juki-ddl8700`
+
 #### Outputs
 
 ##### Product flows
@@ -281,6 +337,134 @@ Track assembled shirts discarded from the order by net mass, and keep a separate
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ec-garment-traceability-2017`, `sdf-cut-and-sew`
 
+###### On-site pressing-steam blowdown sent to treatment (`site_pressing_steam_blowdown`)
+
+Record only separately evidenced blowdown transferred to treatment from included steam generation. Track recovered water within the system balance and identify any actual direct outlet separately by its measured constituents and receiving compartment.
+
+- Selected flow: On-site pressing-steam blowdown sent to treatment
+- Flow property / unit: Volume / m3
+- Amount rule: Actual attributable m3 in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `us-doe-steam-sourcebook`
+
+###### Separately discarded DB × 1 sewing needle material (`retired_dbx1_sewing_needle`)
+
+Use the measured net mass of separately received discarded needles or their fragments from the verified equipment and matches to the actual receiver. Keep mixed or attached material in its evidenced combined waste transfer rather than duplicating it.
+
+- Selected flow: Separately discarded DB × 1 sewing needle material
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `juki-ddl8700`
+
+##### Elementary flows
+
+###### Fossil carbon dioxide to air (`gas_combustion_fossil_co2_air`)
+
+Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately.
+
+- Selected flow: Fossil carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Biogenic combustion carbon dioxide to air (`gas_combustion_biogenic_co2_air`)
+
+Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share.
+
+- Selected flow: Biogenic combustion carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### Combustion methane to air (`gas_combustion_ch4_air`)
+
+Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence.
+
+- Selected flow: Combustion methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrous oxide to air (`gas_combustion_n2o_air`)
+
+Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty.
+
+- Selected flow: Combustion nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion carbon monoxide to air (`gas_combustion_co_air`)
+
+Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit.
+
+- Selected flow: Combustion carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Combustion nitrogen oxides as NO₂ to air (`gas_combustion_nox_air`)
+
+Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once.
+
+- Selected flow: Combustion nitrogen oxides as NO₂ to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
+###### Unburned gas methane to air (`gas_unburned_ch4_air`)
+
+Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass.
+
+- Selected flow: Unburned gas methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable kg in the matched cohort divided by the positive first accepted shirt count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-natural-gas-2026`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -297,7 +481,9 @@ Track assembled shirts discarded from the order by net mass, and keep a separate
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `shirt_order_and_release` | `woven_shirt_manufacture` | Ownership, quality and first service release | Contract, order, specification and release ledger | Fee and title terms; order, factory, line, style, size and lot or piece IDs; approved sample and technical specification; inspection method, actual test or measurement results and authorized disposition; release and custody dates and quantities | Reconcile approved measurements and tolerances, seam and appearance checks, button and buttonhole function, sampling or individual inspection, hold and reject status, and approved first releases. Use serialized pieces or nonoverlapping lot quantity and disposition events. Follow release, rework and eventual custody transfer using the same identifiers. | Item(s) of service; physical shirt counts by disposition | Each order setup, quality release and physical transfer, including later updates to disposition | From incoming custody to first accepted release, with eventual handoff and documented disposition closure | Declared factory and line and their inspection, release and handoff points | Count first authorized accepted releases once across all overlapping release events. Reconcile physical counts at handoff in a distinct custody ledger. | Signed or authenticated contract and release, approved technical specification, sampling plan when used, inspection data and handoff evidence |
 | `fabric_and_trim_stock` | `woven_shirt_manufacture` | Fabric custody, cutting and trim consumption | Batch stock, cutting and bill of materials ledger | Owner, supplier, roll or trim lot, weave and composition, finish, width and areal mass; marker, plies, lengths and panels; net receipts, issues and returns; opening and closing stock including work in process; trim counts or mass by type | Verify against the approved bill of materials. Use calibrated net weights for rolls, panels and residuals or lot-calibrated length conversion. Record actual thread, buttons, label and interlining issues and returns by type and lot, including material for rework and rejects. Match the cut record to sewing bundles and physical dispositions. | kg of net material and Item(s) for counted trims; m, g/m² and number of plies where measured | Each receipt, issue, cutting lay, trim movement, rework run and stock close | Matched stock cutoffs and actual lay or bundle records for the same release cohort | Declared factory fabric store, cutting room, sewing line and attributable stock | Reconcile each material separately, keeping receipts and issue movements distinct and counting internal transfers once. Use net quantities attributed to the service cohort. | Roll tags and batch specifications, bill of materials, calibration and tare, marker or cutting sheets, recounts and balance records |
-| `line_energy_and_steam` | `woven_shirt_manufacture` | Electricity, steam and attributable shared loads | Meter, circuit map and equipment duty ledger | Meter, circuit and supply IDs; units and timestamps; interval reads; cutter, sewing and pressing equipment and duty; setup, stop, cleaning and rework events; steam mass and state, condensate data and supply evidence if applicable | Meter stage loads and reconcile them against parent readings. Use measured or evidenced load and duty for shared equipment and support. Where steam is used, verify whether it is generated onsite or purchased and record actual energy and applicable water, fuel or steam flows on the correct boundary. | kWh, run hours, and kg of steam with declared state where applicable | Each meter interval and operation, setup, rework or shared-load event | Matched production cohort, including relevant startup, downtime and shutdown | Declared factory lines, equipment, utility meters and attributable support footprint | Sum nonoverlapping quantities once by source. Account for actual electricity used by internal steam generation or imported steam as applicable. Document the allocation tie to the source totals. | Timestamped meter records, calibration, circuit map, production events, duty and actual utility source documentation |
+| `line_energy_and_steam` | `woven_shirt_manufacture` | Electricity, steam and attributable shared loads | Meter, circuit map and equipment duty ledger | Meter, circuit and supply IDs; units and timestamps; interval reads; cutter, sewing and pressing equipment and duty; setup, stop, cleaning and rework events; steam mass and state, condensate data and supply evidence if applicable For actual on-site steam, identify generator and heat source; record each fresh makeup meter, internal condensate return, steam loads, separately documented discharge and fate, and actual billed delivery boundaries for external steam. | Meter stage loads and reconcile them against parent readings. Use measured or evidenced load and duty for shared equipment and support. Where steam is used, verify whether it is generated onsite or purchased and record actual energy and applicable water, fuel or steam flows on the correct boundary. | kWh, run hours, and kg of steam with declared state where applicable | Each meter interval and operation, setup, rework or shared-load event | Matched production cohort, including relevant startup, downtime and shutdown | Declared factory lines, equipment, utility meters and attributable support footprint | Sum nonoverlapping quantities once by source. Account for actual electricity used by internal steam generation or imported steam as applicable. Document the allocation tie to the source totals. | Timestamped meter records, calibration, circuit map, production events, duty and actual utility source documentation |
+| `sewing_maintenance` | `woven_shirt_manufacture` | Sewing oil and replaceable needle stocks and fates | Equipment, issue and treatment ledger | Equipment and work order IDs, actual oil grade and lot, as-supplied mass or volume and verified density, needle system and size, new issues, internal charge, opening and closing stock, returns, recovered used oil, retired or broken needles, waste mass and receipt | Match equipment service and issued part or oil grade to the covered activity and lot. Compare net stock changes with service, correction and transfer logs. | kg lubricant, item needles, kg verified waste | Per issue, maintenance or transfer and period closure | Matched work orders and documented shared machine service window | Covered sewing and observed receipt of separately collected service wastes | Keep each supplied grade and needle type distinct. Attribute direct issues first and shared stock losses or consumption by verified machine duty. | Manufacturer or supplier documentation, actual issue weights and count, confirmed receiver |
+| `cp_stationary_gas` | `woven_shirt_manufacture` | Stationary gas supply, firing and distinct outlet or loss | Meter and burner log, supplier and stack or incident records | Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage | Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence. | MJ on declared basis or standard m3, kg emitted | Per firing, meter interval, test or incident | Covered lot and all loads sharing the same period | Disclosed route’s existing on-site pressing-steam boiler and in-boundary gas source only. | Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply. | Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence |
 | `defects_and_material_fate` | `woven_shirt_manufacture` | Rework, usable returns, rejects and waste | Disposition, rework and waste shipment ledger | Roll, bundle or piece IDs; original and revised dispositions; replacement and repair materials; weighed net offcuts and rejected pieces; usable return, stored sample, treatable waste route and receiving party | Track rework and any later release to the original piece or controlled lot. Weigh and identify unusable offcuts, rejected work and destructive samples by fate. Record reuse, custody return as an article, retention, or transfer to treatment with documentary evidence. Distinguish separately collected residues from emissions and composite discarded garments. | Item(s) by shirt disposition; kg of net mass by material and route | Each defect, recut, rework, lot release, custody return and waste collection or shipment | Matched order from earliest cutting through rework and disposition closure | Declared factory and traceable custody or waste destinations from its gate | Reconcile both piece status and mass by unique disposition. Keep held stock as stock until resolved and avoid counting the same offcuts or assembled reject in multiple destinations. | Corrective-action and disposition records, calibrated weights, signed return evidence, transporter or treatment receipts |
 
 ### Calculation Rules
@@ -307,6 +493,9 @@ Track assembled shirts discarded from the order by net mass, and keep a separate
 | `first_release_count` | service denominator | Sum distinct quantities of eligible shirts at first authorized factory release to obtain N. Reconcile lot splits, reversals and rework release with the physical counts. The inspection sample and invoice are corroborating records where applicable. | unique piece or controlled lot, style and size, acceptance status and release history | N, first accepted shirt releases | `unsd-cpc-3-2025`, `ec-garment-traceability-2017`, `sdf-cut-and-sew` |
 | `fabric_stock_reconciliation` | poplin material and fate | Compare opening raw stock plus opening work in process and net measured incoming poplin with closing raw stock plus closing work in process, usable returns, poplin incorporated into pieces leaving the cohort, offcuts and other verified fabric losses. Define stock states consistently, count each destination once and report moisture-state differences on a comparable basis. Check the conversion from actual measured length and width in metres times measured areal mass in g/m², divided by 1000, if used. Keep whole shirt mass separate from its poplin mass. Use actual component or bundle mass, or a supported lot-specific constituent estimate for mixed outcomes. Report the unexplained difference. | allowable moisture state and scale uncertainty, stock and cutting records, weighed shipments and constituents, reusable returns and waste fates | kg of poplin by cohort and destination and unexplained mass difference | `nistir-apparel-glossary-1995`, `ec-garment-traceability-2017`, `sdf-cut-and-sew` |
 | `trim_reconciliation` | actual bill of materials | Reconcile each purchased or received trim on its original lot and unit basis with stock change, installed trim, unused returns and losses including rework. Stock and weighings, or counted units and documented per-unit conversion where used, establish consumption. | actual bill of materials, supplier, ownership, issues, returns, rejects, mass and counts | net cohort usage and reconciliation gap for each trim | `ec-garment-traceability-2017`, `nistir-apparel-glossary-1995` |
+| `calc_stationary_gas` | Metered supply, actual stationary firing and gas-side loss | Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. In-scope steam production is an internal use stage. For measured external steam use the supplier delivery record and keep the supplier’s boiler outside the direct foreground. | cp_stationary_gas, applicable outlet, custody and activity evidence | Attributed MJ of supply and kg of independently identified species by source and fate before normalization | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
+| `calc_sewing_maintenance` | Actual sewing-maintenance supply and discarded needles | Reconcile opening stores and receipts against closing stores, unused supplier returns and confirmed issues. Match issues to installed amounts and actual use including attributable rework. Separate usable carryover, internal machine charge and recovery. Assign shared use with documented causal operating data over all supported loads. Report independently measured and verified separate needles or fragments at waste handover. Add other observed waste or release only after confirming its identity, transferred or emitted quantity and fate. Normalize matched raw totals once. | sewing_maintenance, fabric_and_trim_stock, defects_and_material_fate | Actual attributable oil mass, needle count, and separate discarded mass in original units before normalization | `juki-ddl8700` |
+| `calc_pressing_steam_water` | Press-water supply and evidenced fates | Reconcile external fresh makeup, opening and closing generator stock, verified recovery or return and disjoint actual losses and discharges. Internal return adds no fresh supply. Match measured blowdown to its actual receiver and link any direct discharge only by measured compatible outlet and constituent. Attribute concurrent covered steam duty across verified users; normalize the matched input and separate discharge totals once. | line_energy_and_steam; defects_and_material_fate | Attributed fresh and transferred water in m3 and reconciled internal ledger | `us-doe-steam-sourcebook` |
 | `normalize_to_first_release` | all inventory rows | Divide each measured or supported and attributable cohort total by positive N. Preserve each exchange's numerator unit. Keep direct and allocated contributions traceable, and reconcile the supporting stock dispositions and site meter totals before division. | exchange amount with original unit, attributable portion and N | exchange quantity per reference flow | `unsd-cpc-3-2025`, `sdf-cut-and-sew` |
 
 ### Data Quality Requirements
@@ -324,6 +513,7 @@ Track assembled shirts discarded from the order by net mass, and keep a separate
 | `validate_route_and_contract` | applicability | Require the service contract, fabric title, manufacturing fee, fixed factory, approved woven cotton poplin and nonprotective shirt specification. Record missing evidence and check the actual site and route against the excluded activities and gate. | `unsd-cpc-3-2025`, `ec-garment-traceability-2017`, `sdf-cut-and-sew` |
 | `validate_reference_release` | count and release | Require one selected service reference and a positive count of unique first accepted releases. Check that holds, retained samples, unaccepted rejects, recuts, repeated inspections, return records and duplicate releases do not inflate that count. Reconcile actual inspection disposition, authorized released quantity and returned physical quantity. | `unsd-cpc-3-2025`, `sdf-cut-and-sew` |
 | `validate_balances_and_coverage` | physical inventory and utility coverage | Trace the cohort back to material bills, actual issue, carryover and cutting records. Reconcile measured fabric and trim masses or counts, net electricity and conditional pressing steam supply, reject and offcut routes, and responsibility for treatment. Flag incomplete rows or unmatched totals outside documented uncertainty. | `ec-garment-traceability-2017`, `nistir-apparel-glossary-1995`, `sdf-cut-and-sew` |
+| `validate_pressing_and_maintenance` | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. Independently check the matched steam water ledger and each documented maintenance grade, stock or retired-material receiver. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`, `us-doe-steam-sourcebook`, `juki-ddl8700` |
 | `validate_linkage_and_claims` | native identities and downstream use | Independently verify the native service flow and its count basis as well as the physical and utility exchange identities and compatible units. Record uncovered checks and verify that customer materials, actual waste treatment and shared loads are each linked once. Require separate evidence for full product footprint, wear performance, safety or certification claims. | `unsd-cpc-3-2025`, `unsd-cpc-apparel-goods-2025`, `ec-garment-traceability-2017` |
 
 ## 10. Published Dataset Profile
@@ -347,3 +537,7 @@ Track assembled shirts discarded from the order by net mass, and keep a separate
 | ec-garment-traceability-2017 | literature | [European Commission, Background Analysis on Transparency and Traceability in the Garment Value Chain](https://international-partnerships.ec.europa.eu/document/download/f39d9410-45e7-4b85-9176-ebf1be7d4356_en?filename=european_commission_study_on_background_analysis_on_transparency_and_traceability_in_the_garment_value_chain.pdf&prefLang=el) | Product ownership and contracting, printed p. iii, distinguishes buyer-supplied fabric and specifications in CMT from full-package manufacturing. |
 | nistir-apparel-glossary-1995 | handbook | [NISTIR 5572, Apparel Manufacturing Glossary for Application Protocol Development](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir5572.pdf) | Entries for marker, marker efficiency, bundle and tailoring inform cutting and sewing inventory and measurement terminology. |
 | sdf-cut-and-sew | literature | [SDF Clothing, Cut and Sew Service](https://sdfltd.com/cut-and-sew-service/) | Factory service example for buyer fabric, woven shirts, trim attachment, line checks, pressing, final inspection and a separate CMT price. Supplier values for pricing, quality and process performance are specific to its offer. |
+| juki-ddl8700 | literature | [JUKI DDL-8700 Instruction Manual, Specifications and §§6, 8](https://juki.com/pub/media/wysiwyg/products/DDL-8700_manual.pdf) | Documents a compatible separately supplied oil and needle system for an industrial lockstitch machine. Actual assembly equipment and article issue control applicability. |
+| us-doe-steam-sourcebook | official_guidance | [US Department of Energy, Improving Steam System Performance, 2nd ed., Section 2 and Appendix B glossary](https://www.energy.gov/sites/prod/files/2014/05/f15/steamsourcebook.pdf#page=59) | Distinguishes steam system makeup, condensate return and blowdown. Site records determine the actual configuration and fates. |
+| epa-ap42-natural-gas-2026 | official_guidance | [US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf) | Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis. |
+| ipcc-gas-stationary-carbon | official_guidance | [IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4) | Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis. |

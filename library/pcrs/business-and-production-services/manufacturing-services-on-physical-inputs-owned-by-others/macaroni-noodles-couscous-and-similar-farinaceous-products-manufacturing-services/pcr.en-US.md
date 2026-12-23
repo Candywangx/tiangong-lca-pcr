@@ -275,7 +275,7 @@ Where applicable, meter or measure supplied cleaning water separately from dough
 
 ###### Captured semolina dust sent to treatment (`discarded_semolina_dust`)
 
-Weigh captured semolina dust sent to waste handling and document moisture as needed, source and receiver. Distinguish this weighed solid from a direct particulate release.
+Weigh captured semolina dust sent to waste handling and document moisture as needed, source and receiver. Distinguish this weighed solid from outdoor particulate releases estimated under semolina_air_load.
 
 - Selected flow: Captured durum-semolina dust waste
 - Flow property / unit: Mass / kg
@@ -301,6 +301,23 @@ Use measured wastewater of attributable wet cleanup with the actual receiving tr
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
 
+##### Elementary flows
+
+###### Filterable particulate from dry semolina handling to outdoor air (`semolina_particulate_to_air`)
+
+Use only for a verified outdoor release from actual dry semolina intake, transfer or dosing. Match the outlet after any control or the evidenced outdoor fugitive source and record the covered particle fraction.
+
+- Selected flow: Filterable particulate matter to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net outdoor mass by positive first-accepted net bulk pasta mass N of the matched cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_semolina_air_release`
+- Sources: `flts-semolina-dust-collection`; `de-cecco-pasta-epd-2026`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -322,6 +339,7 @@ Maintain the following site evidence with stable work-order, lot, line, time win
 | `site_material_moisture` | `pasta_drying` | Semolina, work in progress and pasta state | Calibrated weights, sample and stock records | semolina and dough mass; pre- and post-dryer mass; acceptances and material exits; state and wet-basis moisture; method, sample id, time and location; opening and closing stock; reuse origins and destinations | Sample representative material by lot and stream at intake and relevant stage boundaries. Use measured stage masses or document a verified measurement proxy. Match moisture to the weigh time and state. Preserve net kg and the wet-basis fraction. | kg and wet-basis mass fraction | Each lot, stage transfer and inventory cut-off | Opening stock, all covered lot stages and closing stock | Covered intake, forming, drying and bulk stores | Match and reconcile by lot and stage per 1 kg reference flow | Each lot and every inventory cut-off. Tag open orders, cross-lot rework, calibration and sample representativeness. |
 | `site_water_residues` | `line_utilities_cleanup` | Water, residuals and treatment fate | Meter, sampling, receiver and cleanup records | water meters or dose records, known density and meter interval; weighed wet and dry rejects; residual moisture and composition; dryer air-side water or stage balance; condensate; washwater; dust; destination and responsible party | Measure process and cleanup additions separately. Record each measured or estimated outflow by point and fate, with the haul or treatment receipt. If wastewater solids are quantified with chemistry-specific loading, derive solids by compatible measurements and avoid adding the same constituent twice. | kg or m3 with density; wet-basis mass fraction | Each dose, cleanup, disposal and representative exhaust observation | Cohort operations and attributable cleanup, with opening and closing stocks | Covered process, cleaning areas and points of release or transfer | Reconcile attributable transfers by fate per 1 kg reference flow | Each covered lot or cleanup campaign, with meter records, weighing and sampling uncertainty, and source observations. |
 | `site_line_energy` | `line_utilities_cleanup` | Drying and other electricity | Meter hierarchy and equipment duty logs | opening and closing readings in kWh; parent and child meter ids; line load and interval; heater, fans and cooling; start-up, standby and failed passes; other users; measured duty and operating power | Measure heater, fan and other dryer energy at compatible intervals by installed or temporary calibrated metering. Sum only non-overlapping stages. Reconcile to the line and site meter hierarchy and allocate shared remainder using actual equipment duty. | kWh or MJ | Each run, assignment interval and applicable load category | Matched cohort meter windows, including attributable idle and failed runs | Dedicated stage, line and relevant site meters | Assign by metered stage and justified site share per 1 kg reference flow | All covered operating modes and linked order windows. Record meter calibration, reading gaps, assignment basis and uncertainty. |
+| site_semolina_air_release | line_utilities_cleanup | Outdoor releases from dry semolina handling | Intake and dosing logs, outlet or source monitoring and collector records | stage, run and cohort, release point and compartment, capture and duty, fraction and method, detection limit, measured mass or paired concentration, flow and time, captured mass and fate | Match representative monitoring to the actual outdoor source, activity and compatible volume and fraction. Verify common dust control and captured waste. | kg and recorded concentration, gas flow and runtime | Each representative operation or after control changes | Dry handling periods matched to first acceptance | Actual intake, transfer and dosing points and outdoor source | per 1 kg reference flow | Site source and controls, size basis, measured release, detection and attribution evidence |
 
 ### Calculation Rules
 
@@ -332,6 +350,7 @@ Maintain the following site evidence with stable work-order, lot, line, time win
 | `dry_solids_reconcile` | semolina, dough, pasta, residues and stock | Calculate each stream's dry solids from its own measured mass and moisture. Reconcile incoming solids and opening stock against accepted solids, unchanged returns, held closing stock, dry and wet rejects, captured solids, supported emissions and solids in actual wastewater transfers. Cancel internal rework. For yield, divide accepted dry solids by net accounted semolina solids charged after returns and stock adjustments, with documented transferred rework solids. Report the dry-solids residual separately. | `site_material_moisture`; `site_water_residues` | signed dry-solids difference and dry-solids yield | `de-cecco-pasta-epd-2026`; `jrc-fdm-bref-2019` |
 | `water_reconcile` | production and cleanup water | Reconcile incoming material water, water dosed, removal at the dryer and other measured sinks, physical handovers, and opening and closing material water. For a dryer-stage estimate, use formed-dough water and opening dryer stock water less water in cooled pasta, stage rejects, captured condensate, other identified losses and closing stock. Compare with net air-side evidence when available. Explicitly include conditioning water when added. Separately reconcile wet-cleanup supply against treatment transfers, reuse, stock, other measured exits and residual; account for process water carried into cleanup once. Keep the signed residual and uncertainty in each balance. | `site_material_moisture`; `site_water_residues` | vapor estimate if supported, process and cleanup water residuals, evidence of total wet-mass closure | `de-cecco-pasta-epd-2026`; `jrc-fdm-bref-2019` |
 | `reconcile_measured_energy` | `grid_electricity` | For the same meter and time basis, verify that measured direct loads, assigned common remainder, other work and documented unallocated energy reconcile to the controlling reading. Record separate dryer kWh and kWh per measured kg water removed for quality review when removal is defensible. Report unexplained loads as gaps. | `site_line_energy`; `site_water_residues` | attributable electricity and documented meter reconciliation | `jrc-fdm-bref-2019` |
+| semolina_air_load | semolina_particulate_to_air | For each verified outdoor source and particle fraction use measured net mass or multiply paired concentration, exhaust flow and duration on compatible reference bases and convert to kg. Use a factor only if the evidence matches this line, handling stage, capture and size basis, and establishes actual outdoor discharge. Reconcile shared outlets and nested size fractions, and keep captured material and dryer water vapor separate. Distinguish unmonitored, nondetect and verified absence. Keep dry-solids residuals separate. Normalize by positive N for the same cohort. | site_semolina_air_release; site_custody_release; site_water_residues | Attributable kg by actual outdoor source and fraction | flts-semolina-dust-collection; de-cecco-pasta-epd-2026 |
 
 ### Data Quality Requirements
 
@@ -367,5 +386,6 @@ Maintain the following site evidence with stable work-order, lot, line, time win
 | source_id | type | reference | used_for |
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [United Nations Statistics Division, CPC Version 3.0 Explanatory Notes, 30 June 2025, pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Division 88 ownership and fee criteria, subclass 88166 narrower relation, and distinction from grain mill and prepared meal services |
+| flts-semolina-dust-collection | literature | [FLTS, food dust collection selection table, flour and semolina](https://www.filtresistemleri.com/en/applications/food-pharmaceutical-dust-collection/) | Documents potential capture at semolina handling points. Outdoor release, particle fraction and attributed mass require site evidence. |
 | de-cecco-pasta-epd-2026 | literature | [De Cecco, Durum wheat semolina pasta, EPD-IES-0000282:003, revision 19 May 2026, pp. 3–7](https://www.environdec.com/library/epd282) | Primary process evidence for kneading, die forming and drying, and the distinction between those operations and integrated milling or the packaged goods life cycle |
 | jrc-fdm-bref-2019 | official_guidance | [European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, 2019, §§2.3.2.1.8, 2.3.3.1.4 and 2.3.3.2.1](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf) | Measurement and record context for energy, dry cleanup before wet washing, water and residue separation, and verification at the particular site |

@@ -198,6 +198,86 @@ process_inventory:
               source_ids:
                 - texense-sgda-catalog
             ranges: []
+        - row_id: m_bond_610_adhesive_in
+          role: "M-Bond 610 Adhesive"
+          name: "M-Bond 610 Adhesive"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the conventional resin formulation only where its container, lot and SDS match an actual issue for qualified force-transducer gauge bonding. Use the resin component mass on a component-level basis; keep any kit total as a custody cross-check."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-610-adhesive-sds
+            ranges: []
+        - row_id: m_bond_600_610_curing_agent_in
+          role: "M-Bond Curing Agent 600-610"
+          name: "M-Bond Curing Agent 600-610"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the actual conventional curing-agent formulation from the labeled receipt and its SDS, when qualified for the same bonded gauge build. Account for the measured curing-agent mass independently of the resin."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-600-610-agent-sds
+            ranges: []
+        - row_id: m_bond_610_adhesive_lvoc_in
+          role: "M-Bond 610 Adhesive LVOC"
+          name: "M-Bond 610 Adhesive LVOC"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the LVOC resin formulation when its labeled receipt and SDS match an actual issue and the approved transducer bonding specification. Keep formulation changes as separate lot accounts."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-610-lvoc-sds
+            ranges: []
+        - row_id: m_bond_600_610_curing_agent_lvoc_in
+          role: "M-Bond 600-610 Curing Agent LVOC"
+          name: "M-Bond 600-610 Curing Agent LVOC"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Record the separately identified LVOC curing-agent formulation only if verified on the actual job as approved and issued. Keep the issued and returned mass traceable to the curing-agent container."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - mm-600-610-agent-lvoc-sds
+            ranges: []
         - row_id: grid_electricity_in
           role: "Grid electricity"
           name: "Grid electricity"
@@ -242,8 +322,111 @@ process_inventory:
               source_ids:
                 - eu-pef-method-2021
             ranges: []
+        - row_id: m_bond_610_uncured_residue_out
+          role: "Segregated uncured M-Bond 610 bonding residue"
+          name: "Segregated uncured M-Bond 610 bonding residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply when identifiable mixed, uncured residue from the actual M-Bond 610 formulation combination is weighed as a separate waste. Keep different combinations in separate records, with inventory and first verified receiver. For residual unmixed products, document the actual individual formulation on its own waste row when applicable."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - eu-pef-method-2021
+            ranges: []
+        - row_id: m_bond_610_cured_residue_out
+          role: "Segregated cured M-Bond 610 bonding residue"
+          name: "Segregated cured M-Bond 610 bonding residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply to identifiable cured residue actually separated and weighed as its own waste stream. Leave adhesive retained on an intact instrument or in a mixed discard in that item's actual fate account. Track any separately held material to its verified disposition."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_materials
+              source_ids:
+                - mm-610-tds
+                - eu-pef-method-2021
+            ranges: []
       elementary:
-        []
+        - row_id: tetrahydrofuran_to_air
+          role: "Tetrahydrofuran to air"
+          name: "Tetrahydrofuran to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 109-99-9 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-adhesive-sds
+                - mm-610-lvoc-sds
+                - mm-600-610-agent-lvoc-sds
+                - us-epa-method-18
+            ranges: []
+        - row_id: butanone_to_air
+          role: "Butanone to air"
+          name: "Butanone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 78-93-3 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-adhesive-sds
+                - mm-610-lvoc-sds
+                - us-epa-method-18
+            ranges: []
+        - row_id: acetone_to_air
+          role: "Acetone to air"
+          name: "Acetone to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Apply only when the actual formulation and site evidence link CAS 67-64-1 to bonding or cure at the declared factory and the net amount crossing to air is independently quantified. Ingredient content or a total organic reading provides no species release amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_gauge_bond_air
+              source_ids:
+                - mm-610-lvoc-sds
+                - mm-600-610-agent-lvoc-sds
+                - us-epa-method-18
+            ranges: []
   - id: factory_release
     label: "First verification and accepted handback"
     inputs:
@@ -389,6 +572,30 @@ dataset_production:
       site_scope: "Factory release gate and first documented destination"
       aggregation_rule: "Deduplicate first accepted IDs; sum each actual output or residual fate once"
       quality_evidence: "Signed release or acceptance packet, custody note and applicable transfer or treatment ticket"
+    - protocol_id: cp_gauge_bond_materials
+      process_id: "factory_conversion"
+      flow_role: "Qualified bonding formulations and residues"
+      record_type: "Approved bonding specification, receipt and issue log, tared weights and waste ledger"
+      raw_fields: "Order, bonded gauge and specification, as-received product and SDS revision, component lot, tared issue and usable returns, inventory and work in progress, rework, retained mass where measurable, segregated residue by cure state, waste recipient"
+      collection_method: "Reconcile each received formulation and actual net issue. Distinguish internal mixed batches from supply and separately record measured residue and recipient."
+      unit: "kg"
+      frequency: "Each receipt, issue, return, attributable rework and waste transfer"
+      temporal_coverage: "Same closed cohort, including matched work in progress at the cutoffs"
+      site_scope: "Declared bonding and cure stations, stock and first receiver"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "As-received label, actual issue and tare, matching variant and accepted build, documented fates"
+    - protocol_id: cp_gauge_bond_air
+      process_id: "factory_conversion"
+      flow_role: "Species-specific bonding and cure releases to air"
+      record_type: "Matched process log and emission test"
+      raw_fields: "Job and lot, bonding or cure period, outlet, control and bypass status, identified compound, concentration and gas flow on a common basis, sampling coverage, detection limit and uncertainty"
+      collection_method: "Qualify the sampling method, such as Method 18 where its applicability and sensitivity are demonstrated. Quantify the species at the actual boundary after any control and assign results to the matched process periods. Use a suitable separate method for any diffuse release."
+      unit: "kg, mg/m3, m3/h, h"
+      frequency: "Each representative source and operating state over documented intervals"
+      temporal_coverage: "Same actual bonding and cure batches and matched factory intervals"
+      site_scope: "Actual external air boundary and documented control points"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Compound-specific validated method, time and flow match, control and bypass records, uncertainty and limits"
     - protocol_id: cp_carton_mass
       process_id: "factory_release"
       flow_role: "Corrugated board box"
@@ -423,6 +630,26 @@ dataset_production:
         - "material use and final disposition"
       output: "Steel and additions balance with documented residual and uncertainty"
       source_ids:
+        - eu-pef-method-2021
+    - id: calc_gauge_bond_materials
+      applies_to: "Recorded bonding components and residues"
+      rule: "For each issued formulation, reconcile opening stock and actual receipts to unused closing stock, usable returns and actual attributable consumption. Trace consumed material to bonded or rejected articles, segregated cured or uncured residue, other actual waste or verified release. Keep internal mixed batch transfers out of supplies and unresolved amounts open. Divide each attributable exchange by positive closed-cohort N."
+      inputs:
+        - cp_gauge_bond_materials
+        - calc_closed_order_count
+      output: "kg per reference flow for the actual formulation or separate residual"
+      source_ids:
+        - mm-610-tds
+        - eu-pef-method-2021
+    - id: calc_gauge_bond_air
+      applies_to: "Quantified individual gases to air"
+      rule: "Use a measured released mass or sum each matched analyte concentration in mg/m3 multiplied by emitted gas volume in m3 on the same reference conditions, then multiply by 10^-6 to obtain kg. Use post-control measurements, separate any quantified diffuse releases and assign only the matched activity. Divide each species mass by positive closed-cohort N. Preserve below-limit and unmeasured coverage explicitly."
+      inputs:
+        - cp_gauge_bond_air
+        - calc_closed_order_count
+      output: "kg of each substance to air per reference flow"
+      source_ids:
+        - us-epa-method-18
         - eu-pef-method-2021
     - id: calc_site_electricity
       applies_to: "grid_electricity_in"
@@ -467,6 +694,13 @@ validation_rules:
     rule: "Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete."
     source_ids:
       - eu-pef-method-2021
+  - rule_id: val_gauge_bond_inputs_and_releases
+    applies_to: "Bonding formulations, residue and measured releases"
+    rule: "Match approved formulation and as-received label, SDS and actual issue. Check stock, installed or held material and each actual residual fate without duplicating kit or internal mixture mass. Require an independently supported boundary mass for each chemically identified release. Treat unquantified applicable emissions and unexplained material differences as incomplete evidence."
+    source_ids:
+      - mm-610-tds
+      - us-epa-method-18
+      - eu-pef-method-2021
   - rule_id: val_native_and_disclosure
     applies_to: "dataset release"
     rule: "Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance."
@@ -505,13 +739,37 @@ data_sources:
     type: "literature"
     reference: "[Force Logic UK, Custom Load Cell and Force Measurement Solutions](https://www.force-logic.co.uk/custom-solutions/)"
     used_for: "Independent offer of manufacture on supplied structural components and complete transducer output distinguished from bonding alone"
+  - id: "mm-610-tds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 technical data sheet, pp. 78–79](https://docs.micro-measurements.com/?id=2372)"
+    used_for: "High-precision transducer bonding and separately supplied resin and curing agent."
+  - id: "mm-610-adhesive-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 Adhesive SDS, sections 1 and 3](https://docs.micro-measurements.com/?id=6501)"
+    used_for: "Conventional resin product identity and identified ingredients. Use the SDS matching the actual supply."
+  - id: "mm-600-610-agent-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond Curing Agent 600-610 SDS, section 1](https://docs.micro-measurements.com/?id=3689)"
+    used_for: "Distinct conventional curing-agent identity."
+  - id: "mm-610-lvoc-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 610 Adhesive LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17071)"
+    used_for: "Distinct LVOC resin identity and identified ingredients."
+  - id: "mm-600-610-agent-lvoc-sds"
+    type: "literature"
+    reference: "[Micro-Measurements, M-Bond 600-610 Curing Agent LVOC SDS, sections 1–3](https://docs.micro-measurements.com/?id=17051)"
+    used_for: "Distinct LVOC curing-agent identity and identified ingredients."
+  - id: "us-epa-method-18"
+    type: "official_guidance"
+    reference: "[US EPA, Method 18, sections 1 and 2](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf)"
+    used_for: "Example of outlet gas chromatography for applicable gaseous organic compounds, with species-specific sensitivity and method limits."
   - id: "eu-pef-method-2021"
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021H2279-20211230)"
     used_for: "Inventory quality, subdivision, allocation and treatment principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4341ef2fdeadf4ed474eb9ecc02910ccfd487daf90718b366e6f4b52b5eba27"
+  source_sha256: "sha256:9a39871e375862d324a1ca35202f9716accf0e6a75e9ec50f92db349620ba321"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7323"
@@ -562,16 +820,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18873"
+    - unit_id: "normative_26137"
       family: "allocation"
       span:
         start:
-          offset: 18873
-          line: 265
+          offset: 26137
+          line: 402
           column: 1
         end:
-          offset: 20545
-          line: 273
+          offset: 27809
+          line: 410
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_order_direct` | dedicated resources and attributable rejects | Assign direct resources, first verification, repeat checks, same-order rework and terminal rejects to the closed job or sublot that incurred them. Divide by accepted releases only after including those burdens. An order without any accepted release has no service denominator. Include its documented attributable failure losses only within the defined representative cohort for that same route, with the rationale disclosed. | `eu-pef-method-2021` |\n| `allocate_shared_equipment` | shared meters and equipment | Subdivide using direct readings first. For a genuinely shared residual, use matched measured power and equipment time or validated runtime fractions for comparable loads, using the same interval for covered and other jobs. Reconcile child measurements and residual to the parent total. Without a supported driver, leave the share unresolved and identify its coverage. Order price is evidence of the service boundary. | `eu-pef-method-2021` |\n| `allocate_custody_and_residuals` | physical handback, recovered steel and rejects | Keep the accepted physical return as the material result paired with the service. Assign no additional service count or co-product share to that return, unused customer steel or rejected articles. Document actual receiving parties and use the declared study waste method once for an applicable recovery or treatment route. A generic recycling outlet alone establishes no credit. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -590,12 +848,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18873
-              line: 265
+              offset: 26137
+              line: 402
               column: 1
             end:
-              offset: 18913
-              line: 265
+              offset: 26177
+              line: 402
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -610,18 +868,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26876"
+    - unit_id: "normative_37286"
       family: "validation"
       span:
         start:
-          offset: 26876
-          line: 300
+          offset: 37286
+          line: 441
           column: 1
         end:
-          offset: 28550
-          line: 309
+          offset: 39488
+          line: 451
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_route_eligibility` | applicability and records | Reject eligibility where title, distinct conversion fee, prior non-sensing status, completed wired force output, civilian industrial application or first accepted handback lacks matching evidence. Where only repairs or readings were delivered, route the record outside this PCR. | `unsd-cpc3-measurement-services-2025`; `unsd-isic4-measuring-equipment`; `texense-sgda-catalog` |\n| `val_service_count` | reference and normalization | Require one product-output service row for the reference and one independently traceable physical handback per service item. Reconcile unique accepted IDs with N and every normalized quantity. Flag duplicated IDs, unfinished items, omitted rework and denominator zero. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n| `val_energy_and_fates` | material and energy balances | Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete. | `eu-pef-method-2021` |\n| `val_native_and_disclosure` | dataset release | Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance. | `eu-pef-method-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_route_eligibility` | applicability and records | Reject eligibility where title, distinct conversion fee, prior non-sensing status, completed wired force output, civilian industrial application or first accepted handback lacks matching evidence. Where only repairs or readings were delivered, route the record outside this PCR. | `unsd-cpc3-measurement-services-2025`; `unsd-isic4-measuring-equipment`; `texense-sgda-catalog` |\n| `val_service_count` | reference and normalization | Require one product-output service row for the reference and one independently traceable physical handback per service item. Reconcile unique accepted IDs with N and every normalized quantity. Flag duplicated IDs, unfinished items, omitted rework and denominator zero. | `unsd-cpc3-measurement-services-2025`; `eu-pef-method-2021` |\n| `val_energy_and_fates` | material and energy balances | Check chronology, stock and actual destinations for accepted, returned, rejected and held parts. Compare material residuals to documented measurement uncertainty. Reconcile meter totals and subtract overlap. Flag a missing material fate, unsupported zero, missing build contribution or unexplained difference as incomplete. | `eu-pef-method-2021` |\n| val_gauge_bond_inputs_and_releases | Bonding formulations, residue and measured releases | Match approved formulation and as-received label, SDS and actual issue. Check stock, installed or held material and each actual residual fate without duplicating kit or internal mixture mass. Require an independently supported boundary mass for each chemically identified release. Treat unquantified applicable emissions and unexplained material differences as incomplete evidence. | mm-610-tds, us-epa-method-18, eu-pef-method-2021 |\n| `val_native_and_disclosure` | dataset release | Verify each selected native flow against actual direction, identity, property, unit and geographical scope before a native dataset release; record unresolved items and disclosure separately. The method supplies no generic inventory ranges, certification or use performance. | `eu-pef-method-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -638,12 +896,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26876
-              line: 300
+              offset: 37286
+              line: 441
               column: 1
             end:
-              offset: 26898
-              line: 300
+              offset: 37308
+              line: 441
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -701,93 +959,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_order_direct"
       identity_kind: "explicit"
-      unit_id: "normative_18873"
+      unit_id: "normative_26137"
       source_span:
         start:
-          offset: 18986
-          line: 269
+          offset: 26250
+          line: 406
           column: 1
         end:
-          offset: 19510
-          line: 269
+          offset: 26774
+          line: 406
           column: 525
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared_equipment"
       identity_kind: "explicit"
-      unit_id: "normative_18873"
+      unit_id: "normative_26137"
       source_span:
         start:
-          offset: 19511
-          line: 270
+          offset: 26775
+          line: 407
           column: 1
         end:
-          offset: 20014
-          line: 270
+          offset: 27278
+          line: 407
           column: 504
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_custody_and_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_18873"
+      unit_id: "normative_26137"
       source_span:
         start:
-          offset: 20015
-          line: 271
+          offset: 27279
+          line: 408
           column: 1
         end:
-          offset: 20543
-          line: 271
+          offset: 27807
+          line: 408
           column: 529
     - pointer: "/validation_rules/0"
       rule_id: "val_route_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_26876"
+      unit_id: "normative_37286"
       source_span:
         start:
-          offset: 26971
-          line: 304
+          offset: 37381
+          line: 445
           column: 1
         end:
-          offset: 27405
-          line: 304
+          offset: 37815
+          line: 445
           column: 435
     - pointer: "/validation_rules/1"
       rule_id: "val_service_count"
       identity_kind: "explicit"
-      unit_id: "normative_26876"
+      unit_id: "normative_37286"
       source_span:
         start:
-          offset: 27406
-          line: 305
+          offset: 37816
+          line: 446
           column: 1
         end:
-          offset: 27792
-          line: 305
+          offset: 38202
+          line: 446
           column: 387
     - pointer: "/validation_rules/2"
       rule_id: "val_energy_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_26876"
+      unit_id: "normative_37286"
       source_span:
         start:
-          offset: 27793
-          line: 306
+          offset: 38203
+          line: 447
           column: 1
         end:
-          offset: 28199
-          line: 306
+          offset: 38609
+          line: 447
           column: 407
     - pointer: "/validation_rules/3"
-      rule_id: "val_native_and_disclosure"
+      rule_id: "val_gauge_bond_inputs_and_releases"
       identity_kind: "explicit"
-      unit_id: "normative_26876"
+      unit_id: "normative_37286"
       source_span:
         start:
-          offset: 28200
-          line: 307
+          offset: 38610
+          line: 448
           column: 1
         end:
-          offset: 28548
-          line: 307
+          offset: 39137
+          line: 448
+          column: 528
+    - pointer: "/validation_rules/4"
+      rule_id: "val_native_and_disclosure"
+      identity_kind: "explicit"
+      unit_id: "normative_37286"
+      source_span:
+        start:
+          offset: 39138
+          line: 449
+          column: 1
+        end:
+          offset: 39486
+          line: 449
           column: 349
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -816,27 +1087,27 @@ normative_context:
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18873"
+      unit_id: "normative_26137"
       source_span:
         start:
-          offset: 18873
-          line: 265
+          offset: 26137
+          line: 402
           column: 1
         end:
-          offset: 18913
-          line: 265
+          offset: 26177
+          line: 402
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26876"
+      unit_id: "normative_37286"
       source_span:
         start:
-          offset: 26876
-          line: 300
+          offset: 37286
+          line: 441
           column: 1
         end:
-          offset: 26898
-          line: 300
+          offset: 37308
+          line: 441
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -845,5 +1116,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4341ef2fdeadf4ed474eb9ecc02910ccfd487daf90718b366e6f4b52b5eba27"
-  generated_content_sha256: "sha256:78df76d7f6393d4049cf95feae260294275b6e8f3dc2d196423f9d97d950794c"
+    sha256: "sha256:9a39871e375862d324a1ca35202f9716accf0e6a75e9ec50f92db349620ba321"
+  generated_content_sha256: "sha256:65eb0798f3c6a5fa3deb6ab20ccdc1713c4f5acf9c0a98e13f67eeff67a59e21"

@@ -253,6 +253,44 @@ process_inventory:
               source_ids:
                 - ivo-steel-string-demo
             ranges: []
+        - row_id: ebony_guitar_bridge_pins
+          role: "Ebony acoustic guitar bridge pins"
+          name: "Ebony acoustic guitar bridge pins"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separate ebony bridge pins identified in the actual instrument's bill of materials and issued to that order. Preserve the supplier part, documented wood species and provenance, counted units and verified net mass. Keep pins already present in an incoming assembly or made from previously inventoried stock in the job ledger without a second input."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
+        - row_id: rosewood_guitar_bridge_pins
+          role: "Rosewood acoustic guitar bridge pins"
+          name: "Rosewood acoustic guitar bridge pins"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for separate rosewood bridge pins identified and issued for this instrument. Verify actual wood species and provenance instead of substituting an inferred species from a trade name. Record the actual lot, supplier part, net mass and number, and match installation or return to the same order."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
         - row_id: bone_nut
           role: "Bone acoustic guitar nut"
           name: "Bone acoustic guitar nut"
@@ -401,6 +439,25 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - epa-coating-records
+            ranges: []
+        - row_id: side_bending_aluminium_foil
+          role: "Aluminium foil for side bending"
+          name: "Aluminium foil for side bending"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when a verified aluminium wrapping foil is actually issued for integral heat bending of the side stock. Weigh net foil, or use measured sheet area and a verified same-lot areal mass. Reused foil stays in the shop ledger. A repeat bend or another use of the same sheet does not create a fresh material input."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
             ranges: []
         - row_id: bending_water
           role: "Public-supply water"
@@ -579,6 +636,25 @@ process_inventory:
                 - epa-coating-records
                 - fpl-moisture-2021
             ranges: []
+        - row_id: discarded_side_bending_aluminium_foil
+          role: "Discarded side-bending aluminium foil"
+          name: "Discarded side-bending aluminium foil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record only separately collected aluminium foil that actually leaves for a documented waste destination. Determine net foil mass apart from water, wood or other materials. Keep foil held for reuse out of waste. Where foil cannot be separated from other residues, identify and weigh the actual combined waste and avoid a second separate foil amount."
+          amount:
+            expression: "Attributable recorded mass per reference flow."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_bending_and_pins
+              source_ids:
+                - savino-acoustic-build
+            ranges: []
         - row_id: spent_shellac_solution
           role: "Discarded shellac finishing solution"
           name: "Discarded shellac finishing solution"
@@ -727,6 +803,18 @@ dataset_production:
       site_scope: "Dust extraction system and direct release points in the workshop"
       aggregation_rule: "Disaggregate captured or otherwise contained dust and separately measured net releases. Reconcile particle fractions without overlapping bins."
       quality_evidence: "Extraction coverage, measured collector residues, sampling method and control-state records"
+    - protocol_id: cp_bending_and_pins
+      process_id: "contract_guitar_build"
+      flow_role: "Bending foil and separately issued bridge pins"
+      record_type: "Material issue, rework and fate ledger"
+      raw_fields: "Order and instrument, supplier article and lot, foil grade and tare or verified areal mass, pin wood species and provenance, issue, usable return, installed or held quantity, opening and closing stock, separate discard and receiver"
+      collection_method: "Weigh net amounts or convert traceable article counts or foil area using actual verified unit mass. Match issue to use, installation, return, reuse, discarded materials and actual receiving records. Trace reissues through the same stock ID."
+      unit: "kg, item and m2 where used"
+      frequency: "Per issue, reissue, return, installation and transfer"
+      temporal_coverage: "Matched complete build and stock cutoffs including attributable rework"
+      site_scope: "Bending station, article stores, order ledger and actual material handoff"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated weights, same-lot verification, exact installed parts, receipt and recipient"
     - protocol_id: cp_first_handoff
       process_id: "contract_guitar_build"
       flow_role: "completion, count and physical handback"
@@ -784,6 +872,16 @@ dataset_production:
       source_ids:
         - jrc-ilcd-2010
         - savino-acoustic-build
+    - id: reconcile_bending_and_pins
+      applies_to: "Aluminium foil and bridge pin reconciliation"
+      rule: "Reconcile each actual identified foil lot and bridge pin article opening stock and receipts to net issue, usable returns, installation, retained or discarded stock, and final physical handoff. Use measured issue less usable returns for the matched order with stock cutoff reconciliation. For shared reusable foil, allocate any physical new foil consumption once across evidenced jobs using supported use or another causal driver. Retain foil loops and same-job reissues as internal movements. Exclude parts already included in a supplied assembly or produced from previously counted wood stock from individual new supply. Carry open orders and unresolved quantity differences forward without assigning a default use."
+      inputs:
+        - cp_bending_and_pins
+        - cp_conversion
+        - cp_residuals
+      output: "Attributable foil and each issued pin article by actual use and destination"
+      source_ids:
+        - savino-acoustic-build
     - id: normalize_cohort
       applies_to: "all inventory rows"
       rule: "Select matching closed build records for the declared site, route and period. Assign actual raw quantities once, including prior-period effort for the same orders and allocated linked failure costs supported by evidence. Keep open work and unresolved failed attribution separate. For each supported exchange report attributable A_i / Q in the numerator unit per reference flow. With Q = 0 retain raw activity but issue no normalized factor."
@@ -836,6 +934,11 @@ validation_rules:
     source_ids:
       - fpl-moisture-2021
       - jrc-ilcd-2010
+  - rule_id: v_bending_and_pins
+    applies_to: "Aluminium foil and bridge pin reconciliation"
+    rule: "Match actual foil and pin supplier, species or grade to the linked order. Verify plant stock, retained or reused foil, installed pins and the documented waste receiver. Do not link another purchased article or treatment exchange for any amount already included in a supplied item or managed waste."
+    source_ids:
+      - savino-acoustic-build
   - rule_id: v_attribution
     applies_to: "energy, formulation and release"
     rule: "Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate."
@@ -880,7 +983,7 @@ data_sources:
   - id: "savino-acoustic-build"
     type: "literature"
     reference: "[A. R. Savino Custom Built Guitars, The System of building custom Acoustic guitars](https://www.arsave.com/system.html)"
-    used_for: "First-party flat-top custom build, prepared stock and observed neck, side, bracing, assembly and finishing examples. Supports process decomposition and sample material identities only."
+    used_for: "First-party flat-top build. Back selection item 6 describes wood bridge pins, principally ebony or rosewood. Heat bending the sides describes aluminium foil. Establish exact material, use and fate from the actual order."
   - id: "martin-first-setup"
     type: "literature"
     reference: "[C. F. Martin, Stringing and Setup at the Martin Factory, 2024](https://www.martinguitar.com/blog-categories/from-the-factory/blog-080724-stringing-and-setup-at-the-martin-factory.html)"
@@ -915,7 +1018,7 @@ data_sources:
     used_for: "Subdivision and resolution of multifunctionality, including causal allocation of shared process inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a9cb58ff05463450ae40fe1aa1674ef7535f152d73ed809854bf4bb446bccfb8"
+  source_sha256: "sha256:c8a1a36be9359af603b3531382677d92d58d96f454e16e184803ecd14d27a443"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8197"
@@ -966,16 +1069,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31278"
+    - unit_id: "normative_34820"
       family: "allocation"
       span:
         start:
-          offset: 31278
-          line: 484
+          offset: 34820
+          line: 544
           column: 1
         end:
-          offset: 33289
-          line: 492
+          offset: 36831
+          line: 552
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_assignment | atelier work and residuals | Subdivide attributable physical flows by order, lot, operation and measured interval. Assign dedicated machine, setup, trial, first inspection, repeat inspection and scrap treatment directly to the originating job where traceable. For shared intervals allocate the measured residual using a documented physically causal basis such as measured machine load and runtime for process equipment or airflow and service time for shared extraction. Show conservation across all benefiting jobs and test sensitivity when choices are material. | jrc-ilcd-2010; savino-acoustic-build |\n| a_rework_and_failure | rework, aborted builds and open work | Include first attempts and corrective work for the same eligible instrument, including newly issued blanks or consumables, in its final cohort. Keep open work and associated burdens identifiable until its closing disposition. Document a failed job's causally connected accepted cohort where evidenced and disclose any failed burden without an attributable positive cohort separately. Do not omit it from workshop reconciliation or create a successful unit for it. | jrc-ilcd-2010; unsd-cpc3-2025 |\n| a_custody_and_residues | accepted guitar, returned stock, offcuts and dust | The baseline has one service function. The owner's accepted or rejected guitar and returned stock are physical custody movements. Assign attributable handling and treatment to the job or its causal pool. Internal reuse transfers actual quantity and its attributable prior burden once. Use the actual waste or recovery path without a default credit. If the shop produces a distinct marketable co-product, substantiate its function and market status and review subdivision or system expansion, then physical causality and a justified alternative where needed before claiming a comparable result. | jrc-ilcd-2010; unsd-cpc3-2025 |\n\n"
       headings:
@@ -994,12 +1097,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31278
-              line: 484
+              offset: 34820
+              line: 544
               column: 1
             end:
-              offset: 31318
-              line: 484
+              offset: 34860
+              line: 544
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1014,18 +1117,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45825"
+    - unit_id: "normative_51279"
       family: "validation"
       span:
         start:
-          offset: 45825
-          line: 525
+          offset: 51279
+          line: 587
           column: 1
         end:
-          offset: 48001
-          line: 535
+          offset: 53851
+          line: 598
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible_order | applicability | Require evidence of a paid qualifying full-build order, prepared principal inputs, no installed electronics and continuing customer ownership of the inputs and output. Confirm separation from a finished article sale, repair or partial service. Require the same documented ownership and fee when a replacement or alternative principal set is used. Hold ambiguous contracts for evidence. | unsd-cpc3-2025; worland-ordering; wilborn-corkage; fay-own-tonewood |\n| v_gate_and_denominator | completed_guitar_fabrication | Reproduce positive Q from source-linked first accepted handbacks. Match the specification, recorded playability and finished custody return. Duplicate records, rejected or cancelled projects, in-process guitar parts and failed builds cannot be counted as service output. The model result is one service item. | unsd-cpc3-2025; martin-first-setup |\n| v_wood_mass | materials and residues | Reconcile actual tared input and output, moisture basis, customer versus provider inputs, offcuts, captured dust, donations or disposal and open or failed work. Audit representative lot evidence and judge differences against documented measurement uncertainty. A mixed residue or whole-instrument scale result does not by itself establish a species-specific wood mass. | fpl-moisture-2021; jrc-ilcd-2010 |\n| v_attribution | energy, formulation and release | Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate. | epa-coating-records; jrc-ilcd-2010 |\n| v_dataset_readiness | published dataset profile | Require each modeled exchange to have defensible identity, unit, quantity basis, provenance and applicable boundary. Review unresolved flow identities, missing measured values, control evidence or residual destinations before a data package is designated as suitable for downstream use. | jrc-ilcd-2010; unsd-cpc3-2025 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_eligible_order | applicability | Require evidence of a paid qualifying full-build order, prepared principal inputs, no installed electronics and continuing customer ownership of the inputs and output. Confirm separation from a finished article sale, repair or partial service. Require the same documented ownership and fee when a replacement or alternative principal set is used. Hold ambiguous contracts for evidence. | unsd-cpc3-2025; worland-ordering; wilborn-corkage; fay-own-tonewood |\n| v_gate_and_denominator | completed_guitar_fabrication | Reproduce positive Q from source-linked first accepted handbacks. Match the specification, recorded playability and finished custody return. Duplicate records, rejected or cancelled projects, in-process guitar parts and failed builds cannot be counted as service output. The model result is one service item. | unsd-cpc3-2025; martin-first-setup |\n| v_wood_mass | materials and residues | Reconcile actual tared input and output, moisture basis, customer versus provider inputs, offcuts, captured dust, donations or disposal and open or failed work. Audit representative lot evidence and judge differences against documented measurement uncertainty. A mixed residue or whole-instrument scale result does not by itself establish a species-specific wood mass. | fpl-moisture-2021; jrc-ilcd-2010 |\n| v_bending_and_pins | Aluminium foil and bridge pin reconciliation | Match actual foil and pin supplier, species or grade to the linked order. Verify plant stock, retained or reused foil, installed pins and the documented waste receiver. Do not link another purchased article or treatment exchange for any amount already included in a supplied item or managed waste. | `savino-acoustic-build` |\n| v_attribution | energy, formulation and release | Verify one-time assignment of separate meter intervals, treatment and custody transfers. Reconcile as-used formulations and actual collected residues to speciated releases, with documented conditions and uncertainty. Flag overlaps, missing chemistry and unknown fate. | epa-coating-records; jrc-ilcd-2010 |\n| v_dataset_readiness | published dataset profile | Require each modeled exchange to have defensible identity, unit, quantity basis, provenance and applicable boundary. Review unresolved flow identities, missing measured values, control evidence or residual destinations before a data package is designated as suitable for downstream use. | jrc-ilcd-2010; unsd-cpc3-2025 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1042,12 +1145,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45825
-              line: 525
+              offset: 51279
+              line: 587
               column: 1
             end:
-              offset: 45847
-              line: 525
+              offset: 51301
+              line: 587
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1118,106 +1221,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_31278"
+      unit_id: "normative_34820"
       source_span:
         start:
-          offset: 31391
-          line: 488
+          offset: 34933
+          line: 548
           column: 1
         end:
-          offset: 32018
-          line: 488
+          offset: 35560
+          line: 548
           column: 628
     - pointer: "/allocation_rules/1"
       rule_id: "a_rework_and_failure"
       identity_kind: "explicit"
-      unit_id: "normative_31278"
+      unit_id: "normative_34820"
       source_span:
         start:
-          offset: 32019
-          line: 489
+          offset: 35561
+          line: 549
           column: 1
         end:
-          offset: 32580
-          line: 489
+          offset: 36122
+          line: 549
           column: 562
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody_and_residues"
       identity_kind: "explicit"
-      unit_id: "normative_31278"
+      unit_id: "normative_34820"
       source_span:
         start:
-          offset: 32581
-          line: 490
+          offset: 36123
+          line: 550
           column: 1
         end:
-          offset: 33287
-          line: 490
+          offset: 36829
+          line: 550
           column: 707
     - pointer: "/validation_rules/0"
       rule_id: "v_eligible_order"
       identity_kind: "explicit"
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 45920
-          line: 529
+          offset: 51374
+          line: 591
           column: 1
         end:
-          offset: 46414
-          line: 529
+          offset: 51868
+          line: 591
           column: 495
     - pointer: "/validation_rules/1"
       rule_id: "v_gate_and_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 46415
-          line: 530
+          offset: 51869
+          line: 592
           column: 1
         end:
-          offset: 46820
-          line: 530
+          offset: 52274
+          line: 592
           column: 406
     - pointer: "/validation_rules/2"
       rule_id: "v_wood_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 46821
-          line: 531
+          offset: 52275
+          line: 593
           column: 1
         end:
-          offset: 47267
-          line: 531
+          offset: 52721
+          line: 593
           column: 447
     - pointer: "/validation_rules/3"
+      rule_id: "v_bending_and_pins"
+      identity_kind: "explicit"
+      unit_id: "normative_51279"
+      source_span:
+        start:
+          offset: 52722
+          line: 594
+          column: 1
+        end:
+          offset: 53117
+          line: 594
+          column: 396
+    - pointer: "/validation_rules/4"
       rule_id: "v_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 47268
-          line: 532
+          offset: 53118
+          line: 595
           column: 1
         end:
-          offset: 47626
-          line: 532
+          offset: 53476
+          line: 595
           column: 359
-    - pointer: "/validation_rules/4"
+    - pointer: "/validation_rules/5"
       rule_id: "v_dataset_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 47627
-          line: 533
+          offset: 53477
+          line: 596
           column: 1
         end:
-          offset: 47999
-          line: 533
+          offset: 53849
+          line: 596
           column: 373
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1246,27 +1362,27 @@ normative_context:
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31278"
+      unit_id: "normative_34820"
       source_span:
         start:
-          offset: 31278
-          line: 484
+          offset: 34820
+          line: 544
           column: 1
         end:
-          offset: 31318
-          line: 484
+          offset: 34860
+          line: 544
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45825"
+      unit_id: "normative_51279"
       source_span:
         start:
-          offset: 45825
-          line: 525
+          offset: 51279
+          line: 587
           column: 1
         end:
-          offset: 45847
-          line: 525
+          offset: 51301
+          line: 587
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1275,5 +1391,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a9cb58ff05463450ae40fe1aa1674ef7535f152d73ed809854bf4bb446bccfb8"
-  generated_content_sha256: "sha256:3f36f26b1adbbeedfa993aa259d3d0f5340d2a68d02be207e09966b717bc8f3f"
+    sha256: "sha256:c8a1a36be9359af603b3531382677d92d58d96f454e16e184803ecd14d27a443"
+  generated_content_sha256: "sha256:80430f635e3e16c4ecb91a52459c1ce18f71f33c974c24e956266491c682fec2"

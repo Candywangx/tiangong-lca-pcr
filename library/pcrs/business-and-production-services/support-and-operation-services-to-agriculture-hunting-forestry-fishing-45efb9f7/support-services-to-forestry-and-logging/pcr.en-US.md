@@ -99,12 +99,14 @@ This row covers fuel for dedicated or causally attributed diesel vehicle operati
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: Record reconciled diesel volume assigned to provider-operated field route legs, travel to checks and return. Use only where diesel is observed.
-- Value mode: `foreground_record`
+- Amount rule: Attributed diesel actually burned plus independently evidenced attributable unburned losses in L, divided by N
+- Value mode: Calculated (`calculated_value`)
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `source_rule`
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
 
 ###### Motor gasoline for survey vehicles (`field_motor_gasoline`)
 
@@ -112,12 +114,14 @@ Use this row only on applicable journeys controlled by the survey provider.
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Record reconciled gasoline volume for actual provider-operated gasoline legs, including scope-matched checks and return.
-- Value mode: `foreground_record`
+- Amount rule: Attributed motor gasoline actually burned plus independently evidenced attributable unburned losses in L, divided by N
+- Value mode: Calculated (`calculated_value`)
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `source_rule`
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
 
 ###### Purchased light-vehicle travel (`purchased_field_road_transport`)
 
@@ -276,12 +280,59 @@ This row accounts for a direct combustion emission from actual field travel.
 
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: For foreground vehicle combustion, use a verified fuel-specific factor covering direct fossil CO₂ only, matched to actual fuel quantity and units. Record factor version and fuel blend. Do not duplicate emissions covered by a linked vehicle-use dataset.
-- Value mode: `foreground_record`
+- Amount rule: Attributed direct fossil fuel CO2 kg divided by N
+- Value mode: Calculated (`calculated_value`)
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `source_rule`
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
+
+###### Biogenic carbon dioxide from survey vehicle combustion (`field_biogenic_co2_air`)
+
+Use origin-resolved measurements or the verified biogenic component of the blend actually burned with matching CO2 factors. Keep fossil fuel CO2 separate, and use disjoint component masses or a combined total for the common coverage. Leave unverified origin unresolved.
+
+- Selected flow: Biogenic carbon dioxide from survey vehicle combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct biogenic fuel CO2 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
+
+###### Methane from survey vehicle combustion (`field_ch4_air`)
+
+Use a result matched to the actual vehicle or engine, temperature, fuel, controls and duty. Preserve measured or factor carbon-origin coverage and bind a native fossil or biogenic flow only with appropriate evidence. Do not apportion CH4 based on blend volume alone.
+
+- Selected flow: Methane from survey vehicle combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct combustion CH4 kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
+
+###### Nitrous oxide from survey vehicle combustion (`field_n2o_air`)
+
+Use compatible measured emission or a vehicle or engine, fuel, controls and duty-matched N2O factor. Account for applicable starts and other operational effects without overlapping a cycle that already covers them.
+
+- Selected flow: Nitrous oxide from survey vehicle combustion
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct combustion N2O kg divided by N
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_field_travel`
+- Sources: `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion`
 
 ## 7. Allocation and Co-product Handling
 
@@ -298,9 +349,10 @@ This row accounts for a direct combustion emission from actual field travel.
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_plot_delivery | field_inventory | Survey design footprint, acceptance and exception evidence | Design register, field cases and digital delivery log | contract ID; cycle; site; stratum; design-unit and subplot IDs; design version; visit and parent IDs; nominal and measured area by variable group; accepted file version; disposition; approver and time | Freeze the design frame and retain its amendments. Link field forms, spatial records, failed attempts, repeat visits, corrections and accepted files to the unique case. Validate sampling and acceptance independently of billing. | Item(s); m2; ha | Each scheduled unit, visit, disposition and release | Design authorization through cohort acceptance and closeout | Stand, strata and named receiving party | One accepted count per unique contract-cycle-design unit. Measure horizontal footprint by group and retain represented stand area separately. | Contract, versioned design, spatial records, field forms, exception ledger, QA check results and authorized receipt |
-| cp_field_travel | field_inventory | Attributable mobilization and vehicle use | Dispatch, trip, fuel and provider ledger | date; vehicle ID; job; case or route-leg ID; outbound, between-plot and return distances; start and end tank or metered readings; fuel type and volume; covered provider legs | Read odometer or position logs. Reconcile refueling with fuel use or tank stock and link carrier receipts by leg. Record aborted and QA visits and any shared routes. | km; L | Each route leg and fuel event | Preparation travel through last in-scope return | Dispatch base, access points and actual itinerary | Sum dedicated legs and causal shared-activity fractions. Check coverage against depot totals without overlapping purchased service. | Dispatch sheets, fuel records, gauge or telematics evidence, carrier invoice and route reconciliation |
+| cp_field_travel | field_inventory | Attributable survey travel and direct combustion | Dispatch, vehicle, fuel, factor and provider records | Job, case and leg, vehicle or engine ID and verified road class, model year, local fuel grade or blend and carbon origin, controls, distance, starts, time and load, stocks, receipts, actual burn, unused losses and covered provider legs and exchanges | Link travel records and meters, direct measurement or match documented factor source, version, unit and covered duty, and verify provider coverage by leg. Record actual fuel transactions and vehicle return legs for the matched survey. | km, time, starts, L and kg by species | By leg, engine interval and fuel event | Preparation through last attributable return | Dispatch base, authorized access and survey travel | per reference flow | Confirm coverage of closed failed and repeat visits, shared resources and separate provider duties. Keep unresolved measurements and activity explicit. |
 | cp_devices_and_data | field_inventory | Field equipment, charging and processing loads | Asset, meter and run log | device and circuit IDs; meter dates and kWh; meter multiplier; dispatch and return; workflow revision; equipment time and lifetime basis; allocation driver; excluded load; supplier | Read meters or traceable monitored loads by interval and match them to charging and data-processing tasks. Reconcile shared circuit and equipment time. | kWh; h; Item(s) | Each meter interval, device issue and processing run | Preparation through rechecks, handoff and closeout | Field charging points and actual data-processing locations or suppliers | Reconcile dedicated and allocated quantities with overlapping intervals removed. Use independently evidenced device life for provisioning fractions. | Meter verification, raw task logs, processing history, asset inventory and service records |
 | cp_material_fates | field_inventory | Consumable and residual closure | Issue, recovery, stock and destination ledger | item, material and job ID; opening balance; receipts; issues; unused returns; reused or retained items; measured net quantity; closing stock; documented receiver; emission substance, compartment and factor basis if used | Inventory field use and recovered items by material. Reconcile retained markers with the authorized design and match outgoing waste to recipient records. Verify direct release measurements or compatible factors when used. | Item(s); kg where measured | Each issue, return, retention, waste transfer or recorded release | Setup through closeout with a traceable stock bridge to later transfer | Actual job, staging point and first receiver | Keep each material and its fate on a consistent unit basis and track observed loss separately from unresolved discrepancy. | Issue log, survey marker record, count or scale records, treatment receipt and release evidence |
+
 
 ### Calculation Rules
 
@@ -309,6 +361,8 @@ This row accounts for a direct combustion emission from actual field travel.
 | close_plot_cohort | accepted inventory service | U = N + R + I + W + P. U is the unique roster, including authorized replacement IDs. N is accepted; R is closed as rejected or failed for a reason other than access; I is closed inaccessible; W is withdrawn before field attempt; P is pending. Each ID has one disposition. Retries amend the same case. Link an authorized replacement to its original case and prevent counting both for one design slot. Use a closed cohort with P = 0 and N greater than zero for a final normalized dataset. | cp_plot_delivery | Accepted count N and reconciled cohort outcomes | `usfs-fia-national-field-guide-2025`; `fao-forest-inventory-qa-qc` |
 | determine_observed_area | horizontal sampling footprint | For each case and variable group, derive nominal horizontal area from the union of designed sampling geometry and actual horizontal area from the union of protocol-qualified observed portions. Check actual area against nominal coverage for that design. Exclude inaccessible portions from actual area and never add nested domains across variable groups. | cp_plot_delivery | Nominal and observed area by variable group, with coverage difference | `usfs-fia-national-field-guide-2025`; `fao-field-inventory-design` |
 | reconcile_resource_loads | service resource and waste ledgers | Sum direct activities and non-overlapping shared interval fractions. For a measured shared interval, multiply its total by the job's measured driver divided by the full corresponding driver; keep other jobs, excluded loads and unknown shares explicit. Reconcile physical stocks as opening plus receipts equals closing plus verified returns, use or outgoing fates, with any difference made explicit and each amount counted once. | cp_field_travel, cp_devices_and_data, cp_material_fates | Site-specific attributable exchange totals, allocation and closure record |  |
+| reconcile_field_fuel | field_diesel, field_motor_gasoline | By actual grade and metered boundary, reconcile opening stock plus receipts to closing stock, unused returns or transfers, actual burn and evidenced unburned losses on compatible volume bases. For upstream supply count attributed burn plus independently evidenced attributable unburned loss once. Document loss fate separately and leave unexplained differences unresolved. Exclude unrelated duties and unused carryover. Link verified grade supply or mutually exclusive constituent supplies with blending coverage. | cp_field_travel, fuel supply and stock records, actual burn, documented losses and purchased coverage | Attributed litres supplied and burned before normalization by N | `epa-field-mobile-ghg` |
+| calculate_field_exhaust | field_fossil_co2_air, field_biogenic_co2_air, field_ch4_air, field_n2o_air | Sum attributable measured species mass or disjoint activity × matched rate. For carbon dioxide use actual fuel burned and verified fossil or biogenic component and carbon basis. For CH4 and N2O match the documented factor basis to vehicle or engine class, age, fuel, controls and actual mode. For road-class vehicles use matched vehicle-km or other supported process activity. An unsealed access route does not by itself change the vehicle's class. For eligible, separately verified non-road-class survey travel use equipment-specific actual fuel at the factor basis or supported engine time and load. Match starts, idle and running distinctly or use one validated cycle. Include attributable closed failures, repeat visits and returns, and avoid duplicating purchased full-service coverage by leg and exchange. Leave unsupported coverage unresolved and pass raw attributable species mass to normalization by N. | cp_field_travel, actual burn, carbon origin, measurements or applicable source factors, and provider scope | Attributable direct species kg before normalization by N | `epa-field-mobile-ghg`; `ipcc-field-mobile-combustion` |
 | normalize_accepted_plot | material exchanges other than the reference | Divide each attributable exchange total by N once, including preparation, completed work, closed failures, necessary repeat work and closeout in the same service cohort. Combine comparable non-overlapping cohorts using summed exchange quantities divided by summed unique accepted counts; retain design strata and report materially different service profiles separately. | cp_plot_delivery, cp_field_travel, cp_devices_and_data, cp_material_fates | Inventory per accepted plot or cluster service |  |
 
 ### Data Quality Requirements
@@ -317,7 +371,7 @@ This row accounts for a direct combustion emission from actual field travel.
 | --- | --- | --- | --- |
 | document_design_and_coverage | `field_inventory` | Preserve the design version, plot type, strata, accessibility, population inclusion criteria, measurement tolerances, and protocol-based acceptance for each sampled case. Record how much of the plan was actually observed, why gaps occurred and whether deviations were allowed. | Versioned design, field and spatial records, independent or documented QA check and signed or logged client acceptance |
 | reconcile_resource_records | field and processing burdens | Show measured fuel, energy, devices and material coverage by source and period, including return legs, checks, rework and attributable failed visits. Report unknown, omitted, shared and directly measured portions distinctly. | Fuel and route reconciliation, meter calibration and logs, actual electrical provision, asset use, invoices and allocation worksheets |
-| verify_receivers_and_releases | material fate and direct emissions | Verify the receiver and material state for each material waste transfer. Include observed material direct emissions individually using the named substance, compartment, quantities and method. Record handling of other material exhaust substances if the actual foreground route requires them. Mark unsupported quantities or fates as missing. | Receipts, material ledger, direct measurement or applicable factor, and transport dataset coverage |
+| verify_receivers_and_releases | material fate and direct emissions | Verify the receiver and material state for each material waste transfer. Include observed material direct emissions individually using the named substance, compartment, quantities and method. Report fuel CO2 by verified carbon origin and CH4 and N2O on source-matched bases. Assess other evidenced material species and document unsupported coverage. Mark unsupported quantities or fates as missing. | Receipts, material ledger, direct measurement or applicable factor, and transport dataset coverage |
 | establish_claim_limits | external sources and site ranges | Use technical sources for procedure and quality evidence only. Report any resource ranges, uncertainty or coverage based on actual qualifying sites and surveys. Inaccessible plots or a failed QA check cannot be inferred to have consumed zero resources. | Source versions, site observation summaries and documented uncertainty and exclusions |
 
 ## 9. Validation Rules
@@ -349,3 +403,5 @@ This row accounts for a direct combustion emission from actual field travel.
 | usfs-fia-national-field-guide-2025 | official_guidance | [USDA Forest Service National Core Field Guide for the Nationwide Forest Inventory, v9.5, September 2025, §§ 0.0–0.1, 1.17, 1.19 and 2.0](https://research.fs.usda.gov/sites/default/files/2026-04/v9-5_sep2025_fg_nfi_natl.pdf) | Fixed-area plot and subplot geometry, inaccessible portions, field and positioning records, and quality statuses |
 | fao-field-inventory-design | handbook | [FAO National Forest Inventory Field Manual, template, §§ 2 and 4](https://www.fao.org/4/ae578e/AE578E00.htm) | Documented sampling design, plot forms and separated observations within a field survey |
 | fao-forest-inventory-qa-qc | official_guidance | [FAO quality assurance and quality control in a national forest inventory](https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/1661587/) | Quality procedures and documented independent checks in field collection and data management |
+| epa-field-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, Biofuels and §§2–4, Eqs. 1–5](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Distinguishes fuel actually burned, carbon origin, applicable road distance or other source-specific activity and upstream fuel from direct combustion. |
+| ipcc-field-mobile-combustion | method_factor | [IPCC 2006 Guidelines, Volume 2, Chapter 3, §§3.2.1.1–3.2.1.2 and 3.3.1.1–3.3.1.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Provides separate road and non-road combustion activity methods. National factors do not establish actual survey duty or unit ranges. |

@@ -205,6 +205,60 @@ process_inventory:
               source_ids:
                 - mulbury-faq
             ranges: []
+        - row_id: liberon_pure_tung_oil_in
+          role: "Libéron Pure Tung Oil"
+          name: "Libéron Pure Tung Oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only the actual separately supplied Pure Tung Oil issued for authorized in-contract finish under the same fabrication job. Use the as-supplied mass and verify product, lot and documented additions. Any other actual applied oil or thinner uses its own identifiable exchange."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
+        - row_id: liberon_black_bison_neutral_paste_in
+          role: "Libéron Black Bison Neutral wax polish paste"
+          name: "Libéron Black Bison Neutral wax polish paste"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only actual independently supplied Neutral paste for an included frame finish. Preserve the whole formulation as supplied. Track independently issued oil or wax by its actual grade and distinguish other paste, liquid and tinted variants."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-black-bison-neutral
+            ranges: []
+        - row_id: cotton_finish_applicator
+          role: "Cotton cloth for integrated frame finishing"
+          name: "Cotton cloth for integrated frame finishing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Count only independently supplied and actually used documented cotton cloth serving the included finish. Reusable cloth enters the stock and use ledger and receives one supported use or replacement allocation. A coated cloth leaving as waste is identified by its actual condition and receiver."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
       waste:
         []
       elementary:
@@ -324,6 +378,42 @@ process_inventory:
                 - hse-wood-dust
                 - usda-fpl-moisture
             ranges: []
+        - row_id: separate_tung_oil_finish_residue
+          role: "Separately transferred Pure Tung Oil finishing residue"
+          name: "Separately transferred Pure Tung Oil finishing residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count measured separately transferred material when receiver evidence retains the finishing oil identity. Keep usable returns in stock and any discarded oily cloth or mixed residues in their own characterized transfer rather than this oil quantity."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-pure-tung-oil
+            ranges: []
+        - row_id: separate_black_bison_wax_residue
+          role: "Separately transferred Black Bison Neutral wax paste finishing residue"
+          name: "Separately transferred Black Bison Neutral wax paste finishing residue"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only separately measured spent paste confirmed by the actual transfer and receiver. Mixed oily wax, applicators or cleaning residues remain with their characterized transfer. Keep this finish-bearing material out of any clean wood waste exchange."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted frame count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - liberon-black-bison-neutral
+            ranges: []
       elementary:
         - row_id: outdoor_wood_dust
           role: "Wood dust released to outdoor air"
@@ -413,6 +503,18 @@ dataset_production:
       site_scope: "attributable workshop operations and gate packing"
       aggregation_rule: "Aggregate net use by actual material and matching jobs, preserve embodied and waste destinations separately."
       quality_evidence: "product specification, calibrated balance or piece-mass evidence, issue and return records"
+    - protocol_id: cp_integrated_finish
+      process_id: "frame_fabrication"
+      flow_role: "Integrated finish supply and its distinct fates"
+      record_type: "Supplier formulation, stock, job issue, finish and receiver logs"
+      raw_fields: "Work order, frame key and approved finish, exact SKU/revision and lot, actual net mass or volume and density, opening/closing stock, unused return, measured application and reuse, supported retained finish, spent residue and media by receiver, release method and outlet if independently evidenced"
+      collection_method: "Trace actual separate oil, wax and applicator acquisitions to the covered job. Observe matched application and actual waste fates, and verify product/article and discharge properties separately."
+      unit: "kg as supplied or kg separately transferred, keeping original units and capture method"
+      frequency: "Each included application, issue/return or documented transfer, with closing stock"
+      temporal_coverage: "Same matched fabrication and accepted handoff cohort"
+      site_scope: "Included workshop finishing, actual stock, receipt and any verified receiving-air interface"
+      aggregation_rule: "Reconcile each actual formulation or article independently. Count combined transfers once and link released quantities only with separate outlet evidence."
+      quality_evidence: "Supplier grade and safety data sheet, calibrated records, finished lots and actual receiving or discharge evidence"
     - protocol_id: cp_residual_fates
       process_id: "frame_fabrication"
       flow_role: "residual wood, captured dust and verified emission pathway"
@@ -467,6 +569,19 @@ dataset_production:
       source_ids:
         - awisa-picture-frames
         - hse-wood-dust
+    - id: reconcile_integrated_finish
+      applies_to: "Actual integrated finishing oil, wax, applicators and verified fates"
+      rule: "Reconcile actual net supplied product against unused stock and returns, documented issues and applicable same-cohort rework. Verify volume-to-mass conversion for the as-supplied products when needed. Keep application, remaining product, verified cured or retained finish and discarded residues on documented compatible bases. Retained finish is tracked separately from the dry wood ledger. Reconcile reusable cloth through its documented duty and actual replacement. Use independently measured separate waste transfers or one documented combined transfer, keeping finish-bearing material and clean wood distinct. Disclose unresolved differences; an actual speciated release requires measured or supported matching outlet, mass, duty and control evidence. Divide each raw attributable total once by the first accepted count under per_accepted_frame."
+      inputs:
+        - cp_integrated_finish
+        - cp_job_consumables
+        - cp_residual_fates
+        - eligible_frame_count
+      output: "Attributed as-supplied product or article kg and distinct waste kg, with supported separate fates"
+      source_ids:
+        - mulbury-integrated-frame-finish
+        - liberon-pure-tung-oil
+        - liberon-black-bison-neutral
     - id: per_accepted_frame
       applies_to: "all inventory rows"
       rule: "For one qualifying frame use its measured or supported attributed amounts. For a matched cohort with N greater than zero, divide each separately evidenced exchange total by N, including attributable pre-handoff rework and keeping the original exchange units. Match stock, equipment pools, residuals and the accepted count to the same work orders."
@@ -522,6 +637,13 @@ validation_rules:
     source_ids:
       - usda-fpl-moisture
       - hse-wood-dust
+  - rule_id: validate_integrated_finish
+    applies_to: "Integrated finish and characterized material fates"
+    rule: "Verify contractual inclusion, actual ordered finish, separately supplied formulation and applicator and supported matched use. Trace unused returns, retained finish, actual separate or mixed waste and any independently substantiated release to the correct custody or receiving path. Do not infer a release from a product safety sheet or an unresolved finish balance."
+    source_ids:
+      - mulbury-integrated-frame-finish
+      - liberon-pure-tung-oil
+      - liberon-black-bison-neutral
   - rule_id: validate_native_readiness
     applies_to: "coverage and reported completeness"
     rule: "Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved."
@@ -574,9 +696,21 @@ data_sources:
     type: "official_guidance"
     reference: "[UK Health and Safety Executive, Wood dust, WIS23(rev3)](https://www.hse.gov.uk/pubns/wis23.pdf)"
     used_for: "Dust generation, capture, extraction equipment and monitoring considerations. Occupational exposure concentrations do not quantify environmental emissions."
+  - id: "mulbury-integrated-frame-finish"
+    type: "extension_guidance"
+    reference: "[Mulbury, Picture Frames: The patient art of the handmade process, finisher statement](https://www.mulbury.com.au/blogs/general/picture-frames-the-patient-art-of-the-handmade-process)"
+    used_for: "Workshop confirms natural, oiled and waxed frame alternatives, without identifying actual formulation or use for the modeled job."
+  - id: "liberon-pure-tung-oil"
+    type: "literature"
+    reference: "[Libéron Pure Tung Oil product profile](https://liberon.co.uk/product/pure-tung-oil/)"
+    used_for: "Identifies one supplied oil finish for bare interior wood and possible cloth application. Facility records control actual use and any other supply."
+  - id: "liberon-black-bison-neutral"
+    type: "literature"
+    reference: "[Libéron Black Bison Wax Polish Paste, Neutral, safety data sheet §1](https://liberon.co.uk/wp-content/uploads/2016/11/LIBERON-WAX-POLISH-BLACK-BISON-PASTE-NEUTRAL-SDS.pdf#page=1)"
+    used_for: "Identifies the as-supplied Neutral paste variant. Its supplier information establishes potential use, not a measured recipe, component loss or site quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:621e851f535b38a0446153b1d09a7264dfaa9fdbf364500081fb81e1fe835bbe"
+  source_sha256: "sha256:838230d1d7b93202663a84fbf189e31a777112cbd75ceef88b72f54b60da7ec3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6822"
@@ -627,16 +761,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19901"
+    - unit_id: "normative_24095"
       family: "allocation"
       span:
         start:
-          offset: 19901
-          line: 290
+          offset: 24095
+          line: 360
           column: 1
         end:
-          offset: 21708
-          line: 298
+          offset: 25902
+          line: 368
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | job-linked use and material | Assign individually measured wood, consumables, electricity, outputs and rework to the originating job or frame. Keep lost or rejected attempts that lead to a qualifying handoff in its numerator. Separately register cancelled, open and out-of-scope jobs and disclose the environmental quantities kept outside the completed cohort. | mulbury-customer-wood, awisa-picture-frames |\n| shared_equipment | overlapping uses of machinery, extraction or compressed air | Prefer disjoint submeter measurements. For a genuinely shared pool, use a physical driver validated for the same device and operating mode, such as logged active time under comparable load or logged extraction branch demand and duration where loads differ. Retain all users, operating modes, idle energy and common overhead in the reconciliation. Keep each pool exclusive of energy already counted at its child meters. If attribution is still unsubstantiated, disclose the unmatched amount and withhold a complete result. | awisa-picture-frames, hse-wood-dust |\n| transfers_and_fates | custody transfers, product and waste | Hold the fabrication service as the sole reference. Record the customer-owned frame and returned wood as physical transfers. Verify receiver, waste or reuse status and realized route. Keep workshop waste handling in scope, link any external treatment once at the interface if the study includes it, and assign no avoided wood production, treatment or fuel credit based on a proposed outlet. A distinct jointly produced saleable output outside the defined route requires separation or specific review. | unsd-cpc30, mulbury-customer-wood, hse-wood-dust |\n\n"
       headings:
@@ -655,12 +789,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19901
-              line: 290
+              offset: 24095
+              line: 360
               column: 1
             end:
-              offset: 19941
-              line: 290
+              offset: 24135
+              line: 360
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -675,18 +809,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32712"
+    - unit_id: "normative_39385"
       family: "validation"
       span:
         start:
-          offset: 32712
-          line: 332
+          offset: 39385
+          line: 404
           column: 1
         end:
-          offset: 34433
-          line: 341
+          offset: 41645
+          line: 414
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_job_eligibility | included jobs and reference | Confirm an executed standalone fabrication charge and continuous customer title to the principal stock and the new frame. Require one accepted rectangular bare frame per reference item and match title, dimensions, date and qualified handoff. Exclude open jobs, provider-stock sales and inseparable bundles. | unsd-cpc30, unsd-isic4-1629, mulbury-customer-wood |\n| validate_cohort_and_energy | calculation scope and measurement | Rebuild the unique accepted count and reconcile all activity windows, rejected work attempts, common load allocation, independently excluded activity and physical driver. Require original units and prevent overlapping submeter, parent meter and compressor-energy entries. | awisa-picture-frames, hse-wood-dust |\n| validate_wood_and_fate | wood balance and residuals | Check net weight, moisture basis and conversion, in-process stock and physical transfers for the same cutoff. Require actual evidence for receiver and route. Verify separate captured dust versus outdoor emissions and investigate mass differences beyond documented uncertainty. | usda-fpl-moisture, hse-wood-dust |\n| validate_native_readiness | coverage and reported completeness | Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved. | unsd-cpc30, usda-fpl-moisture, hse-wood-dust |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_job_eligibility | included jobs and reference | Confirm an executed standalone fabrication charge and continuous customer title to the principal stock and the new frame. Require one accepted rectangular bare frame per reference item and match title, dimensions, date and qualified handoff. Exclude open jobs, provider-stock sales and inseparable bundles. | unsd-cpc30, unsd-isic4-1629, mulbury-customer-wood |\n| validate_cohort_and_energy | calculation scope and measurement | Rebuild the unique accepted count and reconcile all activity windows, rejected work attempts, common load allocation, independently excluded activity and physical driver. Require original units and prevent overlapping submeter, parent meter and compressor-energy entries. | awisa-picture-frames, hse-wood-dust |\n| validate_wood_and_fate | wood balance and residuals | Check net weight, moisture basis and conversion, in-process stock and physical transfers for the same cutoff. Require actual evidence for receiver and route. Verify separate captured dust versus outdoor emissions and investigate mass differences beyond documented uncertainty. | usda-fpl-moisture, hse-wood-dust |\n| validate_integrated_finish | Integrated finish and characterized material fates | Verify contractual inclusion, actual ordered finish, separately supplied formulation and applicator and supported matched use. Trace unused returns, retained finish, actual separate or mixed waste and any independently substantiated release to the correct custody or receiving path. Do not infer a release from a product safety sheet or an unresolved finish balance. | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |\n| validate_native_readiness | coverage and reported completeness | Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved. | unsd-cpc30, usda-fpl-moisture, hse-wood-dust |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -703,12 +837,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32712
-              line: 332
+              offset: 39385
+              line: 404
               column: 1
             end:
-              offset: 32734
-              line: 332
+              offset: 39407
+              line: 404
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -779,93 +913,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_19901"
+      unit_id: "normative_24095"
       source_span:
         start:
-          offset: 20014
-          line: 294
+          offset: 24208
+          line: 364
           column: 1
         end:
-          offset: 20444
-          line: 294
+          offset: 24638
+          line: 364
           column: 431
     - pointer: "/allocation_rules/1"
       rule_id: "shared_equipment"
       identity_kind: "explicit"
-      unit_id: "normative_19901"
+      unit_id: "normative_24095"
       source_span:
         start:
-          offset: 20445
-          line: 295
+          offset: 24639
+          line: 365
           column: 1
         end:
-          offset: 21089
-          line: 295
+          offset: 25283
+          line: 365
           column: 645
     - pointer: "/allocation_rules/2"
       rule_id: "transfers_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_19901"
+      unit_id: "normative_24095"
       source_span:
         start:
-          offset: 21090
-          line: 296
+          offset: 25284
+          line: 366
           column: 1
         end:
-          offset: 21706
-          line: 296
+          offset: 25900
+          line: 366
           column: 617
     - pointer: "/validation_rules/0"
       rule_id: "validate_job_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_32712"
+      unit_id: "normative_39385"
       source_span:
         start:
-          offset: 32807
-          line: 336
+          offset: 39480
+          line: 408
           column: 1
         end:
-          offset: 33227
-          line: 336
+          offset: 39900
+          line: 408
           column: 421
     - pointer: "/validation_rules/1"
       rule_id: "validate_cohort_and_energy"
       identity_kind: "explicit"
-      unit_id: "normative_32712"
+      unit_id: "normative_39385"
       source_span:
         start:
-          offset: 33228
-          line: 337
+          offset: 39901
+          line: 409
           column: 1
         end:
-          offset: 33606
-          line: 337
+          offset: 40279
+          line: 409
           column: 379
     - pointer: "/validation_rules/2"
       rule_id: "validate_wood_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_32712"
+      unit_id: "normative_39385"
       source_span:
         start:
-          offset: 33607
-          line: 338
+          offset: 40280
+          line: 410
           column: 1
         end:
-          offset: 33976
-          line: 338
+          offset: 40649
+          line: 410
           column: 370
     - pointer: "/validation_rules/3"
-      rule_id: "validate_native_readiness"
+      rule_id: "validate_integrated_finish"
       identity_kind: "explicit"
-      unit_id: "normative_32712"
+      unit_id: "normative_39385"
       source_span:
         start:
-          offset: 33977
-          line: 339
+          offset: 40650
+          line: 411
           column: 1
         end:
-          offset: 34431
-          line: 339
+          offset: 41188
+          line: 411
+          column: 539
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_native_readiness"
+      identity_kind: "explicit"
+      unit_id: "normative_39385"
+      source_span:
+        start:
+          offset: 41189
+          line: 412
+          column: 1
+        end:
+          offset: 41643
+          line: 412
           column: 455
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -894,27 +1041,27 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19901"
+      unit_id: "normative_24095"
       source_span:
         start:
-          offset: 19901
-          line: 290
+          offset: 24095
+          line: 360
           column: 1
         end:
-          offset: 19941
-          line: 290
+          offset: 24135
+          line: 360
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32712"
+      unit_id: "normative_39385"
       source_span:
         start:
-          offset: 32712
-          line: 332
+          offset: 39385
+          line: 404
           column: 1
         end:
-          offset: 32734
-          line: 332
+          offset: 39407
+          line: 404
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -923,5 +1070,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:621e851f535b38a0446153b1d09a7264dfaa9fdbf364500081fb81e1fe835bbe"
-  generated_content_sha256: "sha256:1f22dbf993124da5b36af14819f10caf9624e450a928c88b20d4b9b8c8e02bc1"
+    sha256: "sha256:838230d1d7b93202663a84fbf189e31a777112cbd75ceef88b72f54b60da7ec3"
+  generated_content_sha256: "sha256:d806bdd37f7d51ebd7298843335df14d1bac5ea8f2b82363f5832d83280d70f2"

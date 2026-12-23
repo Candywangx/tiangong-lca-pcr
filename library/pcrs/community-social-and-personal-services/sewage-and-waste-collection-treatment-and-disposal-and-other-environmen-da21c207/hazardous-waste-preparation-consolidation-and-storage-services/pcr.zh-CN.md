@@ -74,6 +74,7 @@ sync_with: pcr.en-US.md
 | `eligible_paid_stage` | battery_holding_transfer | 用合同、运营费表、工单或发票证明付费的暂存与集并环节。捆绑服务须有互不重叠的付费范围分配凭据和独立场址活动记录。仅凭捆绑进场收费或场站受监管的事实，无法证明该环节的费用归属或批次属于危险废物。 | unsd-cpc-30-notes; columbia-transfer-fees; columbia-transfer-rfp-2025; oregon-ors-459; oregon-deq-waste-batteries |
 | `gate_cutoffs` | battery_holding_transfer | 纳入签收关口、可归属的保管、完整批次集并、场内移动和装载、记录核对及首次获授权出场交接。排除签收前的收集和产生者贮存、下游运输与加工，以及电池收购或分选处理交易。 | unsd-cpc-30-notes; columbia-battery-program-2026; ea-grange-mill-ar8-2026; oregon-ors-459 |
 | `failed_and_residual_scope` | battery_holding_transfer | 将可归属的尝试、被拒绝的发运和重复场内移动记入资源台账。拒收物不计入已收库存。签收后变为不合格的电池及有实测依据的残余物在台账中单独区分，跟踪其实际去向。未解释的库存差异不得作为废物输出或直接排放。 | ea-grange-mill-ar8-2026; jrc-ilcd-inventory-2010 |
+| `in_custody_electrolyte_exception` | 完好电池入场后意外泄漏 | 将保管中破损、受控泄漏或已核实的环境逸出与原合格批号关联。异常路径仅涵盖有记录的围护、留存废物及实际首次移交。主动排液、开启电池、以中和为目的的处理和发运后加工作业都不属于本服务。只有保持封闭且未经改变的电池构成合格发运。 | ea-grange-mill-ar8-2026; ea-battery-damage-exceptions; ea-battery-storage; ea-battery-chemistry |
 
 ## 6. 过程清单结构
 
@@ -104,6 +105,21 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
 - 来源：`jrc-ilcd-inventory-2010`
+
+###### 聚丙烯化学品泄漏吸附垫（`polypropylene_electrolyte_sorbent`）
+
+仅记录合格电池保管中电解液异常事件实际单独领用，且有证据核实聚丙烯材质及所用产品的垫材。核实批次、干基净质量和实际用量；排除未用库存及其他处置材料。其他产品按实际标识建模。
+
+- 选定流：聚丙烯化学品泄漏吸附垫
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`brady-polypropylene-chemical-pad`；`ea-battery-storage`
 
 ###### 新领用木托盘（`wooden_pallet_input`）
 
@@ -171,7 +187,7 @@ sync_with: pcr.en-US.md
 
 ###### 暂存期间破损且单独交接的废旧车用蓄电池（`damaged_vehicle_battery_waste`）
 
-初始合格的电池后来有记录显示破损并经独立异常路径出场时，保留其单独交接凭据。仅有场内状态变化并不构成出场交换。
+初始合格电池后续破损且经独立异常路径出场时，保留单独交接证据及电池实物剩余净质量。电池、捕集电解液和应急材料不可分离地移交时，实际混合废物仅计量一次。仅有场内状态变化不构成出场交换。
 
 - 选定流：破损废旧车用铅酸蓄电池废物
 - 流属性/单位：质量 / kg
@@ -182,6 +198,98 @@ sync_with: pcr.en-US.md
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
 - 来源：`jrc-ilcd-inventory-2010`
+
+###### 单独移交的铅酸蓄电池泄漏废电解液（`leaked_battery_electrolyte_waste`）
+
+适用于合格完好电池入场后意外泄漏而单独收集并实际移交给有记录接收方的液体。记录实测净液量、组成和去向，不将其直接当作纯酸质量。区分暂存、已收集液体及实际外部释放。捕集物流实际混合时，经核实的混合废物只计一次，后续处理排除在本阶段外。
+
+- 选定流：单独移交的铅酸蓄电池泄漏废电解液
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`ea-battery-chemistry`；`ea-battery-storage`
+
+###### 受铅酸蓄电池电解液污染的废聚丙烯吸附垫（`spent_electrolyte_sorbent_pad`）
+
+仅用于实际分开称量且首个接收方已核实的废吸附垫。采用湿基净质量，排除容器皮重和单独排出的液体。与破损电池或游离电解液混装且不可分离时，按已识别的混合废物实际净质量只计一次。经独立核实的组分量仅纳入物料台账。
+
+- 选定流：受铅酸蓄电池电解液污染的废聚丙烯吸附垫
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`brady-polypropylene-chemical-pad`；`ea-battery-storage`
+
+##### 基本流
+
+###### 蓄电池保管异常进入淡水的铅（`battery_exception_lead_to_freshwater`）
+
+仅用于保管异常中经独立证实、由设施导致且经有记录路径越过围护进入淡水的排放。采用有凭证且相容的元素铅质量基准。保留实测溶解态或可回收态范围，重叠部分不相加。废物质量或单独的受纳介质浓度均不能确定释放的铅质量。
+
+- 选定流：铅，排入淡水
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`ea-battery-chemistry`；`ea-battery-storage`；`epa-method-200-8`
+
+###### 蓄电池保管异常进入土壤的铅（`battery_exception_lead_to_soil`）
+
+仅用于保管异常中经独立证实、由设施导致且经有记录路径越过围护进入土壤的排放。采用有凭证且相容的元素铅质量基准。保留实测溶解态或可回收态范围，重叠部分不相加。废物质量或单独的受纳介质浓度均不能确定释放的铅质量。
+
+- 选定流：铅，排入土壤
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`ea-battery-chemistry`；`ea-battery-storage`；`epa-method-200-8`
+
+###### 蓄电池保管异常进入淡水的硫酸（`battery_exception_sulfuric_acid_to_freshwater`）
+
+仅用于保管异常中经独立证实、由设施导致且经有记录路径越过围护进入淡水的排放。须证实硫酸在实际外排物流中的质量和环境路径，考虑其到达受纳介质前的围护截留或化学变化。单凭 pH、硫酸根或电解液总质量均不能确定该量。
+
+- 选定流：硫酸，排入淡水
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`ea-battery-chemistry`；`ea-battery-storage`
+
+###### 蓄电池保管异常进入土壤的硫酸（`battery_exception_sulfuric_acid_to_soil`）
+
+仅用于保管异常中经独立证实、由设施导致且经有记录路径越过围护进入土壤的排放。须证实硫酸在实际外排物流中的质量和环境路径，考虑其到达受纳介质前的围护截留或化学变化。单凭 pH、硫酸根或电解液总质量均不能确定该量。
+
+- 选定流：硫酸，排入土壤
+- 流属性/单位：质量 / kg
+- 数量规则：经证实的可归属千克数除以 D。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_electrolyte_exception`
+- 来源：`ea-battery-chemistry`；`ea-battery-storage`
 
 ## 7. 分配与联产品处理
 
@@ -202,6 +310,7 @@ sync_with: pcr.en-US.md
 | `cp_handoff` | `battery_holding_transfer` | 合格装载净重及独立出场异常 | 出场称重及签署交接记录 | 唯一发运号、各组成批次及承运方；毛重、皮重、净重和合格部分的实测；时点；保管签收及授权；退回、拒收或回转标识；法律所有权人；拟定或随后确认去向 | 将衡器和保管交接凭据与进场及期初库存溯源匹配。拒收和退回与原发运记录关联。后续去向确认作为关口外的追踪凭据。 | kg 和交接记录 | 每次出场尝试和实际交接 | 至首次经核实的场站交接及后续凭证复核 | 申报场站的交接关口及首个获授权接收方 | 去重并对每笔完成的合格发运只计一次。已测异常量单独汇总，并核对边界修正。 | 衡器及皮重记录、唯一签收凭据、授权及可追溯的更正和退回记录 |
 | `cp_site_resources` | `battery_holding_transfer` | 场站资源、重复作业及共用量 | 仪表、活动和存货台账 | 仪表及单位；范围和时间戳；起止读数；采购、使用和退回；设备工作量和面积时间记录；重复事件号；投入共享池的全部使用及无关作业；缺失量证据 | 采集实际计量和可追踪的采购领用记录。将可归属活动与批次、环节和报告期匹配；重复作业计量一次并保留共用量的实物分配驱动量。 | 原交换单位及实测活动单位 | 每一计量区间、存货变化及可归属事件 | 同一批次及环节范围，追溯期初存量相关历史用量并核查有无此前归属 | 专用场址资源及共用场址资源的实测部分 | 归一化前按资源身份及匹配批次区分已归属量和未明确量。 | 经校准仪表或供应方读数、活动覆盖范围、采购及退回核对和共享池对账 |
 | `cp_exception_evidence` | `battery_holding_transfer` | 残余物及排放 | 异常、签收与计量台账 | 事件及时间；受影响批次；识别的物料或物质及受纳介质；实测质量或有凭据的计算及因子；实际获授权接收方或留存状态；不确定性和源记录 | 将独立证实的异常物料量或排放量与存量和交接台账核对。外加量、实际移交量和未解决差异各自记录。 | 按所识别物料或所排物质计 kg | 每个异常及后续核对 | 自签收入场至受影响物料的首次交接，含截止点有日期的存量 | 申报设施边界及有凭据的最终交接界面 | 按可归属的物料和受纳介质分别汇总一次，要求实测或其他有据用量。未知量分列。 | 可观察事件、衡器或可追溯的测量依据、受纳介质或保管凭据及缺失状态 |
+| `cp_electrolyte_exception` | `battery_holding_transfer` | 实际电解液异常及独立残余物 | 事件、批次、衡器、库存与监测台账 | 完好入场证据及受影响批号、时间、破损和围护路径、吸附材料规格及干基领用和退回、泄漏液净量、电池或吸附垫内留存物、混合库存、皮重和实际接收方、离开围护液量和化学基准、采样组分、控制措施、检出限及实际土壤或水体受纳证据 | 保留同期批号、围护及实际接收凭证。单独称量破损电池净质量及分存物流，或取得混装包件中经核实的净重分项。将实测排放与实际环境界面、采样条件和释放量配对。再次回收或留存部分须有独立实物去向记录以防重计。 | 按物料或经核实物种计 kg，配对液量采用 L 或 m3 | 每次保管异常、计量时段、库存截止及实际移交 | 首次入场至互不重叠的出口，含可追溯的后续凭证 | 实际贮存、围护、设施大门及观测受体 | 每参考流 | 授权和接收记录、校准计量、组成与路径证明、分析基准、不确定性与缺口日志 |
 
 ### 计算规则
 
@@ -210,7 +319,8 @@ sync_with: pcr.en-US.md
 | `net_qualified_dispatch` | completed_holding_service | 每笔匹配的首次获授权交接使用衡器净重，或以同一装载的实测毛重 G 减实测皮重 T 得到 N。扣除独立称量的不合格质量，混载时要求直接称量合格部分。D 为符合条件的唯一事件净重 N 的 kg 加总，并按凭据冲回过早登记的交接。要求 D 有限且大于零。 | cp_paid_scope; cp_stock; cp_handoff | 合格装载净重 D，单位 kg | unsd-cpc-30-notes; columbia-transfer-rfp-2025; ea-grange-mill-ar8-2026 |
 | `close_mass_ledger` | battery_holding_transfer | U = O + I − D − E − C。O 和 C 为经盘点并有 kg 净重记录的期初、期末存量，I 为已收进场净重，E 为独立证实的不合格出场质量或来自同一原电池存量且独立证实的实际损失。期初及期末库存都含单独标识的留存异常品。发运失败且截至期末仍在场的留在库存，剔除出 D。根据原事件关联更正重复票据。传递计量不确定性并明确保留未解释差异 U。 | cp_stock; cp_handoff; cp_exception_evidence; D | kg 对账结果、可追溯异常和带符号差异 U | columbia-transfer-rfp-2025; jrc-ilcd-inventory-2010 |
 | `allocate_metered_pools` | facility_grid_electricity; wooden_pallet_input | 对各已独立对账的共用池，用实测数量乘以本批次实物驱动量占所有用户同一驱动量之比例。直接实测量只加一次。记录期间、归属依据及不确定性，并核对分配量等于共用池实测总量。 | cp_site_resources; cp_paid_scope | 各独立交换按原单位计的可归属量 | jrc-ilcd-inventory-2010 |
-| `normalize_completed_cohort` | battery_holding_transfer | 每项实际交换用 Q / D，其中 Q 是匹配至同一已闭合批次、范围及原单位的可归属交换量。单独核对报告期实物移动。已完成的期初存量仅纳入其此前尚未归属的有据用量，未完成的期末存量用量结转。在完成批次中纳入归属于该批次的重复作业。合并相容且独立的批次时，先分别汇总其用量和合格净重再相除。披露缺失或无法对账的用量，不按收费或件数推估。 | D; cp_stock; cp_handoff; cp_site_resources; cp_exception_evidence | 每净装载并交接 1 kg 经核实合格废物的可归属交换量 | jrc-ilcd-inventory-2010 |
+| `exception_mass_and_release` | 单独处置的电解液异常及受纳介质 | 按事件和批号关联受影响物料及干基应急材料。在原电池平衡项 E 中，剩余电池净质量及各独立移交或损失物流中有单独证据的电池来源部分，各计一次。实际移交按扣除皮重后的物流实测质量记录。原电池来源量排除添加的吸附垫、稀释液及包装，留存物料在 C 中计量。混合物不能独立确定组分时，保留实际混合废物，并注明仅电池组分无法拆分。对于有证据的环境出口，采用实测污染物质量、代表性物质浓度乘以实际外排体积，或有依据的实际到达该介质的等效物料盘点。区分捕集废物、直接释放及送处理方的转移；已核实的环境释放后若又有收集，单独追踪物料返入及后续废物，原电池质量不在 E 中重复计入。本服务之外的回收仅作为后续去向证据。末端处理、未解释的电池平衡差额、pH 或单独的环境浓度不能量化释放。将各项未归一化的独立数量传给 normalize_completed_cohort。 | cp_handoff; cp_stock; cp_exception_evidence; cp_electrolyte_exception | 互不重叠的库存和移交数量及按物种和介质列示的实际环境释放质量，归一化前 | ea-battery-storage; ea-battery-chemistry; epa-method-200-8; jrc-ilcd-inventory-2010 |
+| `normalize_completed_cohort` | battery_holding_transfer | 每项实际交换用 Q / D，其中 Q 是匹配至同一已闭合批次、范围及原单位的可归属交换量。单独核对报告期实物移动。已完成的期初存量仅纳入其此前尚未归属的有据用量，未完成的期末存量用量结转。在完成批次中纳入归属于该批次的重复作业。合并相容且独立的批次时，先分别汇总其用量和合格净重再相除。披露缺失或无法对账的用量，不按收费或件数推估。 | D; cp_stock; cp_handoff; cp_site_resources; cp_exception_evidence; exception_mass_and_release | 每净装载并交接 1 kg 经核实合格废物的可归属交换量 | jrc-ilcd-inventory-2010 |
 
 ### 数据质量要求
 
@@ -252,3 +362,8 @@ sync_with: pcr.en-US.md
 | oregon-deq-waste-batteries | official_guidance | [俄勒冈州环境质量部《通用废物规则下的废电池管理》](https://www.oregon.gov/deq/FilterDocs/UWBatteryManagement.pdf) | 区分废物状态、铅酸蓄电池回收制度和其他豁免，说明通用废物规则并非一体适用。 |
 | ea-grange-mill-ar8-2026 | standard | [英国环境署许可修订 EPR/KB3902KR/V003，AR8 及表 S2.6](https://assets.publishing.service.gov.uk/media/6a86d5fab0504df9f2c89859/Permit_Review_-_Variation_Notice_-_14082026.pdf) | 多业务场址独立获授权的接收、暂存及出场转运环节，准入危险废物包括铅蓄电池。AR8 不含处理和重新包装。许可未给出商务条款或实测清单。 |
 | jrc-ilcd-inventory-2010 | handbook | [欧盟委员会联合研究中心 ILCD 生命周期评价通用指南，2010 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 实测清单采集、前景划界及实际投入、废物和排放的独立归属。 |
+| ea-battery-chemistry | official_guidance | [英格兰环境署，《许可设施废电池适当措施》，第 1 节铅酸蓄电池化学组成](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/1-when-appropriate-measures-apply) | 说明稀硫酸电解液及电池中的不同铅形态，不能据此确定泄漏液成分或设施数量。 |
+| ea-battery-storage | official_guidance | [英格兰环境署，《许可设施废电池适当措施》，第 4 节贮存与搬运的液体围护段落](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/4-waste-storage-and-handling-appropriate-measures) | 区分贮存或搬运中捕集的电解液与其他留存液体。不扩大本路径至电池处理，也不证明当地许可。 |
+| brady-polypropylene-chemical-pad | handbook | [Brady SPC BASIC 系列化学品吸附垫，材质及产品性质](https://www.bradyid.com/absorbents/chemical-spill-pads/basic-chemical-absorbent-pad-cps-brus-10844) | 第一方产品说明识别了聚丙烯化学品吸附垫材。须另行核实实际产品与投用。 |
+| ea-battery-damage-exceptions | official_guidance | [英格兰环境署，《许可设施废电池适当措施》，第 3 节预接收、验收与追踪，第 16 段](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/3-waste-pre-acceptance-acceptance-and-tracking) | 支持在贮存中发现破损电池时的独立保管，不能证明实际泄漏或破损电池进场资格。 |
+| epa-method-200-8 | official_guidance | [美国环保署方法 200.8，第 5.4 版，第 1.1 节及元素表](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017DGY.txt) | 列出按方法定义的铅计量，并按样品基质区分溶解态和总可回收元素基准。事件来源及实际转移量须另有证据。 |

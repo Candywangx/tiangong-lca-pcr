@@ -94,13 +94,28 @@ Use the actual fossil diesel grade consumed across included route activity. Matc
 
 - Selected flow: Fossil diesel fuel for on-road trucks
 - Flow property / unit: Volume / L
-- Amount rule: Attributed litres of fossil diesel consumed / Q
+- Amount rule: Attributed litres of fossil diesel burned plus separately evidenced attributable unburned losses, divided by Q
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `epa-mobile-combustion-guidance`
+
+###### Provider-supplied HDPE recycling cart (`provider_hdpe_recycling_cart`)
+
+Include an item-based share only for service-provider-provisioned curbside carts with verified HDPE body and documented model and useful service. Record the whole assembled cart, including applicable lid, wheels and fittings. Household-owned carts and cart burdens already covered by a provider are excluded.
+
+- Selected flow: Provider-supplied HDPE recycling cart
+- Flow property / unit: Number of items / item
+- Amount rule: Sum of attributable cart item shares / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_recycling_cart_stock`
+- Sources: `alexandria-residential-recycling`; `rehrig-hdpe-rollout-cart`
 
 ##### Waste flows
 
@@ -210,6 +225,111 @@ Estimate nitrous oxide directly for the actual fleet and operating modes and ret
 - Evidence kind: External source (`external_source`)
 - Sources: `epa-ghg-hub-2025`; `epa-mobile-combustion-guidance`
 
+###### Carbon monoxide from collection vehicle exhaust (`road_diesel_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_exhaust`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust (`road_diesel_nox`)
+
+Use only for an aggregate result with documented NO2-equivalent mass, a verified compatible native flow, and known species coverage. The aggregate cannot stand in for molecular NO2 or NO. If independently supported individual species are used in the same source windows, retain one representation for each overlapping portion.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrogen oxides expressed as nitrogen dioxide kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_exhaust`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-road-nox-basis`
+
+###### Sulfur dioxide from collection vehicle exhaust (`road_diesel_so2`)
+
+Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass.
+
+- Selected flow: Sulfur dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_exhaust`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-road-fuel-sulfur`
+
+###### PM2.5 from collection vehicle exhaust (`road_diesel_pm25`)
+
+Use only a compatible source-specific exhaust aerodynamic PM2.5 result with documented filterable or condensable coverage. Separate brake wear, tyre wear, other road dust and other size fractions when applicable. Do not add overlapping fractions or constituents.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust PM2.5 kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_exhaust`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
+
+###### Ammonia from collection road vehicle exhaust (`road_diesel_nh3`)
+
+Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Do not ascribe ammonia from the waste or downstream treatment to the road source.
+
+- Selected flow: Ammonia from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust ammonia kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_exhaust`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
+
+###### Airborne PM2.5 from truck brake wear (`road_brake_wear_pm25`)
+
+Match actual braking duty, vehicle class and wheel-brake characteristics to the measurement or factor. Exclude stationary lift/compaction intervals without braking wear and keep tire wear and tailpipe particles separate. Use an airborne aerodynamic PM2.5 result only and keep overlapping sizes or combined totals disjoint.
+
+- Selected flow: Airborne PM2.5 from truck brake wear
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed airborne brake wear PM2.5 kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_wear`
+- Sources: `epa-road-wear-2026`
+
+###### Airborne PM2.5 from truck tire wear (`road_tire_wear_pm25`)
+
+Match the mobile truck’s actual travel, speed and tire/wheel configuration. Separate brake wear, tailpipe particles and resuspended dust. Use an airborne aerodynamic PM2.5 result only and keep overlapping sizes or combined totals disjoint.
+
+- Selected flow: Airborne PM2.5 from truck tire wear
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed airborne tire wear PM2.5 kg / Q
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_road_wear`
+- Sources: `epa-road-wear-2026`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Rule | source_ids |
@@ -227,8 +347,11 @@ Retain the following records independently of exchange identity resolution. Join
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_dispatch_events | collection_route | Collection route activity | Dispatch and collection events | Shift, truck, date, cart stream, GPS or odometer by segment, stops serviced, missed stops or refused carts, retries, starts and stops, idling, engine and lift/compactor operation | Map the declared route and residential eligibility. Capture activity from dispatch logs and vehicle records. | Recorded distance and time units, event counts | Each shift and associated retry | Declared route-shift cohort and its associated retries, including empty legs | Dispatch depot, declared residential route, receiving approach and gate, and attributable return | Join activity by shift, truck and segment. Retain activity for missed or refused stops and subsequent retries. | Record coverage gaps and corroborate vehicle records with dispatch times and site entries. |
 | cp_load_acceptance | collection_route | Service completion and physical handoff | Load and acceptance ledger | Load, truck, route-shift, source stream, gate, times, receipt ID, gross, comparable tare, net, original unit, scale verification, acceptance or rejection, applicable partial acceptance weight, observed contamination, unloading and eventual receiver | Use receiving and weigh records. Prefer same-visit loaded and after-unload masses. | Original weighing units, converted to kg as received | Every weigh-in or handoff attempt | From the first collection shift through closure of each cohort load, including later handoffs | First receiving gate and any later receiver recorded for the same load | Link later redisposition or accepted unload to the original load. Sum each eligible accepted net portion once. | For an approved stored tare, document the matched vehicle configuration, date and revalidation. Quarantine conflicting or missing records pending reconciliation. |
-| cp_diesel_emissions | collection_route | Diesel consumption and direct vehicle emissions | Diesel and emissions records | Actual vehicle fuel consumption, fuel grade, opening and closing stock where applicable, fuel receipt, odometer, model year, vehicle class, operating modes, factor source and version, native factor unit, factor applicability and separately covered exhaust | Capture actual fuel consumption by shift or meter interval. Retain fuel, telemetry and applicable factor or direct measurement records. | L for diesel, recorded activity and native factor units, kg by direct emission constituent after conversion | Each shift or meter interval | Same route-shift cohort and its attributable activities | Declared dedicated route truck across included route activity | Close fuel in the same cohort and match attributed fuel or activity to the applicable emissions calculation. | Reconcile receipts, stock and telemetry for fuel sign and ownership. Check model or measurement coverage of idling and powered compaction. |
+| cp_diesel_emissions | collection_route | Diesel consumption and direct vehicle emissions | Diesel and emissions records | Actual vehicle fuel consumption, fuel grade, opening and closing stock where applicable, fuel receipt, odometer, model year, vehicle class, operating modes, factor source and version, native factor unit, factor applicability and separately covered exhaust | Capture fuel burned by shift or meter interval and reconcile deliveries, stocks, unused returns/transfers and evidenced unburned losses and fates. Keep provider supply and operation coverage by interval. | L for diesel, recorded activity and native factor units, kg by direct emission constituent after conversion | Each shift or meter interval | Same route-shift cohort and its attributable activities | Declared dedicated route truck across included route activity | Close fuel in the same cohort and match attributed fuel or activity to the applicable emissions calculation. | Reconcile receipts, stock and telemetry for fuel sign and ownership. Check model or measurement coverage of idling and powered compaction. |
 | cp_exceptions_pooled_activity | collection_route | Load exceptions and shared activity attribution | Exceptions and pooled activity records | Rejected or rerouted loads, carryover, receiving evidence, retries, shared resources, segment observations, allocation driver and attributed shares, vehicle, cart and other operating input coverage | Track exceptions by load with receiving and retry records. Track pooled activity through shift and segment observations and record driver and shares. | kg as received for load mass, recorded driver units and attribution shares | Each documented exception or recorded shared activity segment | Same cohort through closure of load exceptions and attributable pooled activity | Declared route, receiving or separate outlet used for exceptions, and shared depot, vehicle and return activities | Resolve each load outcome and allocate shared activity once. | Retain receiving evidence, segment observations and the documented allocation check. Disclose remaining data gaps and their effect on inventory completeness. |
+| cp_road_exhaust | collection_route | Direct exhaust | Vehicle and duty evidence | Truck, engine/model year, vehicle class, actual grade and sulfur, controls, starts, speed, engine time/load, lifted/compacted activity and powered vs ordinary idle flags, direct result or factor species, unit, source and coverage | Link telemetry and shift/event logs to fuel lot, sampled outlet or factor evidence. Record any purchased operation coverage. | Native activity and factor units, kg by species | Per truck, mode and interval | Same closed eligible route cohort, including retries | Included collection, transport, gate and return duty | per 1 kg reference flow | Check travel, starts and powered modes and identify absent or overlapping species/modes. |
+| cp_road_wear | collection_route | Brake and tire emissions | Road wear activity and evidence | Vehicle and wheel configuration, braking duration or representative detail, travel speed/distance, payload and wear source, size and factor basis | Join observed braking and rolling intervals to matched emission test or applicable model. | Native time or distance, emitted kg by source and particle size | Each representative segment or interval | Same route cohort and empty legs | Truck road duty | per 1 kg reference flow | Check applicability and exclude overlapping exhaust or mixed PM amounts. |
+| cp_recycling_cart_stock | collection_route | Cart provision | Provider cart and stock records | Cart model and assembly, documented material, owner, provider link coverage, service dates and useful service days, cart-days and allocation fraction | Match service-area assets and cohort dates to procurement and deployment and retirement registers. | Item and days | Per model and declared cohort | Route-shift enrolment period and attributable cart usage | Carts provided for the declared residential routes | per 1 kg reference flow | Keep ownership and model verified. Use documented lifetime and account for shared use without duplicate capital links. |
 
 ### Calculation Rules
 
@@ -236,7 +359,10 @@ Retain the following records independently of exchange identity resolution. Join
 | --- | --- | --- | --- | --- | --- |
 | `calc_accepted_mass` | reference_product, gate_stream | For each fully accepted unload, compute net = gross − tare after unit conversion. Use the verified accepted net portion of a partly rejected load. Assign each load and its attributable activity to the cohort by first collection shift. Follow later handoffs and retries through closure even when they occur after the enrolment period. Sum each eligible accepted unload portion once to obtain Q. Set acceptance to zero for failed or voided handoffs and retain the original load link after rerouting. | Paired weigh tickets, receiver acceptance, unloading event and traceable original load ID | Q in kg as received | `connecticut-transfer-weighing`; `north-st-paul-recycling` |
 | `calc_stream_balance` | curbside_stream, gate_stream, rejected_stream | Reconcile opening truck contents + newly lifted mass = Q + separately rejected mass leaving the boundary + closing truck contents + other separately measured route losses. Preserve the destination of any actual loss, explain residual differences against verified weighing uncertainty and keep unresolved outcomes explicit. | Lift records where available, dispatch and receiving ledgers, rejection tickets, carryover and measured loss records | Physical balance in kg as received | `connecticut-transfer-weighing` |
-| `calc_mobile_emissions` | fossil_co2, fossil_ch4, n2o | Multiply attributable fuel, distance or mode-specific activity by the matching pollutant factor and convert to kg. Prefer vehicle and duty-cycle specific measurements or models. EPA Table 2 and Table 4 illustrate different bases for on-road fossil diesel CO2 and CH4/N2O. Check fuel grade, fleet class, model year, geography, duty cycle and units before use. Apply road-average distance factors only where representative and account for any omitted idle or lift modes without overlap. For broader LCI coverage, add individually identified emissions where assessed, such as speciated exhaust or particulate size fractions. | Fuel and activity ledger, verified applicable emissions factors or direct measurements, and compatible native units | Direct mass by individual constituent in kg before normalization | `epa-ghg-hub-2025`; `epa-mobile-combustion-guidance` |
+| `calc_diesel_supply` | diesel | Reconcile opening stock and delivered fuel to closing stock, unused returns/transfers, actual burned fuel and independently evidenced noncombustion losses on a compatible volume basis. Use attributable burned volume plus attributable losses once for the upstream supply component. Document actual loss fate separately and hold unexplained residuals for review. Exclude unmatched stock and unrelated use, and check coverage of linked full-operation data before entering supply and combustion separately. | Stock, deliveries, unused returns/transfers, fuel meters, attributable losses and provider coverage | Attributable diesel supply in L before normalizing by Q | `epa-mobile-combustion-guidance` |
+| `calc_cart_provision` | provider_hdpe_recycling_cart | For each attributable cart, multiply cart-days deployed in the reporting cohort by the verified route share and divide by documented useful cart-days. Sum cart item shares and divide once by Q. Reconcile deployment and retirement to stock, and keep overlapping cart provision included only once. | Provider asset, deployment and repair/retirement records, actual count, useful cart-days and route shares | Attributed cart items per 1 kg reference flow | `alexandria-residential-recycling`; `rehrig-hdpe-rollout-cart` |
+| `calc_road_wear` | road_brake_wear_pm25, road_tire_wear_pm25 | Prefer measured airborne mass for each source. Otherwise multiply matched disjoint activity by a source- and size-matched wear factor, convert to kg and normalize once by Q. If only combined or incompatible particulate evidence exists, retain its coverage for review without inferring a split or zero. | Brake and tire activity and measurements or matched wear rates | Nonoverlapping airborne mass per 1 kg reference flow | `epa-road-wear-2026` |
+| `calc_mobile_emissions` | fossil_co2, fossil_ch4, n2o, road_diesel_co, road_diesel_nox, road_diesel_so2, road_diesel_pm25, road_diesel_nh3 | For each pollutant, sum direct measured mass or matched activity × species factor over disjoint source intervals. Match fleet class, engine/model year, geography, fossil diesel grade, controls and factor units. Use actual burned fuel only for fuel-based exhaust. Use comparable moving distance or load for transit and representative low-speed collection, matched start counts for starts, and engine time and load or separate measurement for queuing, idling, powered cart lifts and compaction. Use matched power take-off intervals only where installed; do not count those intervals again as ordinary idle. Use one composite estimate where it verifiably covers the same modes. Include attributable failed attempts and empty return. Keep upstream-only fuel supply or linked full-operation evidence disjoint by duty, activity, species and process. Record unsupported mode/species coverage as unresolved. | Route activity, direct measurements or matched factors and provider coverage | Mass in kg by species before normalizing by Q | `epa-ghg-hub-2025`; `epa-mobile-combustion-guidance`; `epa-heavy-road-2026` |
 | `calc_inventory_basis` | all foreground inventory rows | Sum corresponding attributed quantities by exchange over the same route cohort, including activity for incomplete pickups and rejected loads. Divide each total by Q once. The completed reference output is 1 kg of service. | Positive Q and reconciled route-cohort exchange totals | Exchange per 1 kg reference flow | `eu-ilcd-general-lca-2010`; `connecticut-transfer-weighing` |
 
 ### Data Quality Requirements
@@ -279,3 +405,9 @@ Retain the following records independently of exchange identity resolution. Join
 | epa-mobile-combustion-guidance | official_guidance | [US EPA, Greenhouse Gas Inventory Guidance: Direct Emissions from Mobile Sources](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10199ZN.TXT) | Fuel, distance, vehicle and direct-combustion method requirements |
 | epa-ghg-hub-2025 | method_factor | [US EPA, Emission Factors for Greenhouse Gas Inventories, January 2025, Tables 2 and 4](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf) | US fuel-volume CO2 and on-road CH4/N2O vehicle-distance factor bases, subject to route-specific applicability |
 | eu-ilcd-general-lca-2010 | official_guidance | [European Commission Joint Research Centre, ILCD Handbook: General Guide for Life Cycle Assessment, Detailed Guidance, §7.9.2](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf) | Subdivision and physically supported attribution principles, used here within the collection-service boundary |
+| uk-naei-road-emissions-2024 | official_guidance | [UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html) | Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates. |
+| epa-heavy-road-2026 | method_factor | [US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf) | Heavy-duty engine, controls and operating mode distinctions. Verify coverage of the actual local truck and powered lift or compactor separately. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf) | Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use. |
+| epa-road-nox-basis | official_guidance | [US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves) | Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model. |
+| epa-road-wear-2026 | method_factor | [U.S. EPA, Overview of MOVES6, §§3.5–3.6](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf#page=18) | Separate airborne brake and tire wear and their activity and vehicle applicability. Confirm local model fit for the collection truck and duty. |
+| rehrig-hdpe-rollout-cart | literature | [Rehrig Pacific, 65 Gallon EnviroCore Roll-Out Cart, Features & Benefits](https://www.rehrigpacific.com/waste-and-recycling/products/65-gallon-envirocore-roll-out-cart) | Manufacturer example of an HDPE collection cart with separately described parts. Verify the actual service cart, ownership and operating life. |

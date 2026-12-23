@@ -120,7 +120,7 @@ sync_with: pcr.en-US.md
 
 ###### 替换滤袋（`dedusting_bag`）
 
-滤袋证实为聚酯且消耗有实质影响时纳入。其他滤材各自单独建账，残余物核算中分开记录滤袋基材与捕集的粉尘。
+滤袋证实为聚酯且消耗有实质影响时纳入。其他滤材各自单独建账，按 filter_substrate_fate 分开记录滤袋基材与捕集粉尘的质量和去向。
 
 - 选定流：聚酯除尘滤袋
 - 流属性/单位：质量 / kg
@@ -224,6 +224,21 @@ sync_with: pcr.en-US.md
 - 证据类型：`method_formula`
 - 来源：jrc-waste-treatment-2018, eu-waste-treatment-bat-2018
 
+###### 废弃聚酯除尘滤袋基材（`spent_polyester_filter_bag`）
+
+确认聚酯滤袋曾用于本路线的干式除尘且已移交废物处理时纳入。单独记录清洁后复装、退回、暂存及可复用的部件。基材净质量与附着粉尘及支撑件分别核实。
+
+- 选定流：废聚酯除尘滤袋基材
+- 流属性/单位：质量 / kg
+- 数量规则：将匹配使用期间内可归属且已移交的基材实测净质量除以同批组验收净进料质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`filter_substrate_fate`
+- 来源：`cpe-metal-recycling-filter-media`；`epa-fabric-filter-bag-cake`；`eu-waste-treatment-bat-2018`
+
 ###### 处理后拒收的废钢铁（`offspec_ferrous`）
 
 记录破碎后因不符合规定等级而无法放行、并送废物处理的废钢铁。返工物料计入在制品，直至确定最终验收或废物去向。
@@ -272,6 +287,7 @@ sync_with: pcr.en-US.md
 | production_and_energy | contract_recovery | 生产与电力 | 生产线运行、计量、维护和外购作业记录 | 批组和生产线、运行和返工时间、含单位的起止电表读数、闲置或共享时段、设备功率、维护领用和更换活动 | 使用生产线运行台账、起止仪表读数和维护记录。外购作业收集供应方特定的消耗数据。 | 保留仪表原始单位，电量以 kWh 计，消耗的维护材料以 kg 计。 | 记录每次生产运行和计量区间，包括返工。 | 对应批组、计量区间和部件更换区间。 | 对应回收生产线、可归属的共享设备及外购作业。 | 将电力和操作方投入归属同一批组，或采用有记录的物理驱动因素。 | 保留仪表核查、生产线和维护台账、共享计量归属的运行时间和功率证据以及供应方数据。 |
 | product_release_and_residue | contract_recovery | 产品放行与残余物 | 进出场称重、在制品、等级验收和残余物出场记录 | 独立称量的毛重和皮重、库存与返工状态、接收方及货批、实际规格和质量实测、含水证据、承运方、废物分类、处理路线及签收 | 独立称量场址门交接的毛重和皮重。按同一边界称量期初及期末在制品。 | 进出场和库存质量以 kg 计。保留含水和等级证据的原始单位。 | 记录每项交接或出场及期初、期末在制品。 | 将交接和出场与对应批组关联，库存记录采用同一核算区间。 | 回收场址门及其库存边界，并关联客户或指定接收方及实际处理证据。 | 按对应批组记录每项交接或出场。分别记录验收废钢铁和各项残余物，并核对库存和返工。 | 取得操作方检验、关联的客户或指定接收方验收、实际处理凭证。保留含水证据及进出场和库存称重记录。 |
 | direct_releases | contract_recovery | 直接排放 | 场址监测和场址特定排放估算 | 控制设备、运行条件、排放点、监测日期、排气流量、代表性浓度与运行小时、无组织排放评估、检出界限、受纳环境介质 | 使用场址实测或有据的场址特定估算，评估间歇排放和检出限。 | 排气流量和浓度保留原始单位，运行时间以小时计，估算释放颗粒物质量以 kg 计。 | 记录各次监测或估算，并评估间歇排放。 | 对应批组的监测日期、代表性运行条件和运行小时。 | 回收生产线、其排放点和无组织排放，以及实际受纳环境介质。 | 合并对应批组内互不重叠的排气筒和无组织排放估计。将滤材捕集粉尘与排向环境的粉尘分开记录。 | 保留有日期的监测或估算依据及检出界限。披露实质性缺口，且不得用零代替。 |
+| filter_substrate_fate | contract_recovery | 已卸滤袋材质、使用期间及去向 | 部件规格、安装与更换记录、净重证据及处理接收凭证 | 除尘器及滤袋标识、聚酯材质、安装与拆下时间、服务的生产线和批组、拆卸与转移状态、毛重和皮重、粉尘与支撑件质量、接收方及处理方式 | 核对部件规格和实际使用。用安全的称量或可追溯成分记录确定基材净质量，核实去向并记录共用设备各批组的归属依据。 | kg | 各更换、暂存变化及移交事件 | 可核实的滤袋使用期间及相关废物移交 | 本路线的干式除尘设备及对应废物移交点 | 每 1 kg 参考流 | 实际材质与使用记录、基材质量依据、称量校准及接收凭证 |
 
 ### 计算规则
 
@@ -280,6 +296,7 @@ sync_with: pcr.en-US.md
 | completed_service_mass | 服务分母 | 汇总可归属于已核对完成批组、初始验收且未重复的来料接收态净质量。完成批组有接收方验收合格且质量大于零的产出，并记录所有其他物料去向。分列未结或全量失败批组并披露其物料和负荷。若影响所声明的代表性且无法合理归属，则暂缓数据集以待审查。 | 进料、库存、放行与出场记录 | 每个完成批组处理的验收进料 kg | unsd-cpc3-notes-2025, ec-environmental-footprint-2021 |
 | normalized_inventory | 批组清单与验收产率 | 将计量或重建的交换总量除以匹配的验收净进料质量。按同一分母计算验收废钢铁产出，报告每 kg 服务对应的验收废钢铁 kg。汇总可比较的已闭合批组时，以分子之和除以分母之和。保留原始单位并单独报告干固体衡算。 | 批组交换总量与验收净进料质量 | 每 1 kg 参考流的交换量与验收物料产率 | ec-environmental-footprint-2021, jrc-waste-treatment-2018 |
 | dry_solids_closure | 每个匹配批组或已核对会计期间 | 按一致的、来源于废钢铁进料的干质量口径，闭合残差等于进料加期初库存，减去验收废钢铁、各项出场残余物、空气颗粒物和期末库存。磨耗和其他操作方投入的固体有实质影响时，与进料来源的各项分开。排除内部返工移动，明确报告剩余残差。合并核算区间前核对任何含水修正、跨期库存或拆分。 | 称量的场址门物流与库存、含水证据、磨耗和粉尘估计 | 有正负号的质量残差和不确定性，单位 kg，单独区别于交换估计量报告 | jrc-waste-treatment-2018, eu-waste-treatment-bat-2018, ec-environmental-footprint-2021 |
+| net_spent_polyester_filter | spent_polyester_filter_bag | 用实测净质量或经核实的含尘毛重减去皮重、粉尘和支撑件质量求基材净质量。将可证实的移交质量按共同设备实测物理驱动量归属至服务期间各批组，再按 normalized_inventory 除以同批组验收净进料质量。滤袋基材属于操作方投入来源。附着粉尘仅计一次。若无法核实拆分，保留实际混合废物流及其去向，并将基材量记为未解决。 | filter_substrate_fate, production_and_energy, product_release_and_residue | 每 1 kg 参考流所归属的废聚酯滤袋基材 kg | eu-waste-treatment-bat-2018, cpe-metal-recycling-filter-media, epa-fabric-filter-bag-cake |
 
 ### 数据质量要求
 
@@ -319,4 +336,6 @@ sync_with: pcr.en-US.md
 | jrc-waste-treatment-2018 | official_guidance | [欧盟联合研究中心，《废物处理最佳可行技术参考文件》，表 2.8 及第 3.1 节金属废物的机械破碎处理](https://publications.jrc.ec.europa.eu/repository/handle/JRC113018) | 接收和受控处理阶段、物料产出、粉尘收集与排放及破碎残余物表征。本 PCR 不移用混合进料的性能数值。 |
 | eu-iron-steel-scrap-2011 | official_guidance | [欧盟理事会条例 (EU) No 333/2011，附录 I 第 1–3 节](https://eur-lex.europa.eu/eli/reg/2011/333/oj/eng) | 将接收等级、进料检验、分选和完成处理的记录用作证据模式。数值限值与法律地位只适用于其所属法域和范围。 |
 | eu-waste-treatment-bat-2018 | official_guidance | [欧盟委员会实施决定 (EU) 2018/1147，附录 BAT 8、25 和 26](https://eur-lex.europa.eu/eli/dec_impl/2018/1147/oj/eng) | 废物验收、空气排放监测及受控机械处理。 |
+| cpe-metal-recycling-filter-media | literature | [CPE Filter Systems，金属回收集中除尘案例，滤袋磨损与实际设备资料](https://cpef.com/multiple-ageing-collectors-replaced-by-one-central-system/) | 混合金属回收中的滤袋磨损及聚酯或芳纶选择。需核实本路线实际配置和去向。 |
+| epa-fabric-filter-bag-cake | official_guidance | [美国环保署，滤袋泄漏检测指南，第 2.1 节](https://www.epa.gov/sites/default/files/2021-01/documents/bagleakddetectionguidance.pdf#page=8) | 区分过滤织物与织物表面捕集的粉尘。 |
 | ec-environmental-footprint-2021 | method_factor | [欧盟委员会建议 (EU) 2021/2279，附录 I 第 3.2.1、4.4.8 和 4.5 节](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | 功能单位、按物理关系细分及区分过程清单与单独的研究级回收核算。不提供默认循环足迹因子或抵扣。 |

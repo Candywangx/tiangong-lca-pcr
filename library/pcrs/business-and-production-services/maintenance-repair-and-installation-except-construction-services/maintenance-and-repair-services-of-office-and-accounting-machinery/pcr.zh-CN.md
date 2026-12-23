@@ -95,17 +95,59 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 
 ###### 轻型服务厢式车技术人员出行（`technician_van_travel`）
 
-记录实际使用轻型服务厢式车上门的情形。共用及返程路段取自实际行程台账。免收出行费无法证明行驶距离为零。
+仅对有实际出行记录且以相容的完整厢式车运营数据集表示的路段计入分配后车辆公里数。共用及返程路段按实际记录核对。使用实测燃料或充电及单独前景使用模型表示的路段，采用以下适用的投入和排放行。免收出行费无法证明行驶距离为零。
 
 - 选定流：轻型服务厢式车技术人员出行
 - 流属性/单位：长度 / km
-- 数量规则：匹配服务队列中分配到本服务的车辆行驶公里数。
+- 数量规则：仅对采用相应完整运营活动的路段，将可归属车辆行驶公里数除以 N。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
 - 来源：`technical-office-solutions-ricoh`, `nlcog-ricoh-order-2024`
+
+###### 轻型服务厢式车出行用柴油（`van_diesel`）
+
+对以前景方式建模的实际车辆运行，采用核对后的实际供应柴油品级或调和燃料。保留供应方和实物品级记录，调和燃料或其有据组分计一次。
+
+- 选定流：轻型服务厢式车出行用柴油
+- 流属性/单位：体积 / L
+- 数量规则：可归属实际燃烧升数及有据的可归属未燃损失之和除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 轻型服务厢式车出行用车用汽油（`van_petrol`）
+
+对单独建模的车辆运行部分采用核对后的实际供应汽油品级或调和燃料。核实实际品级、供应方和成分。调和燃料或其有据组分计一次。
+
+- 选定流：轻型服务厢式车出行用车用汽油
+- 流属性/单位：体积 / L
+- 数量规则：可归属实际燃烧升数及有据的可归属未燃损失之和除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 轻型服务厢式车充电供应电力（`van_charging_electricity`）
+
+按可归属电动行驶使用经核实充电供应点的电量，充电损耗只计一次。按实际电网地区及电压匹配供应。分开记录电量存储变化及未匹配充电时段。
+
+- 选定流：轻型服务厢式车充电供应电力
+- 流属性/单位：能量 / kWh
+- 数量规则：充电供应端边界的可归属 kWh 除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`doe-epa-ev-charging`
 
 ###### 相容的复印机进纸辊（`replacement_feed_roller`）
 
@@ -267,6 +309,134 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 - 证据类型：`source_rule`
 - 来源：`nlcog-ricoh-order-2024`, `ricoh-hk-maintenance-terms`
 
+##### 基本流
+
+###### 道路车辆尾气排入空气的化石源二氧化碳（`van_fossil_co2`）
+
+采用实际燃料的化石源碳份额或区分碳来源的相容实测量。保留有据的 CO2 总量，披露未核实的来源差额。
+
+- 选定流：道路车辆尾气排入空气的化石源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的甲烷（`van_methane`）
+
+采用相容的 CH4 尾气实测或计算质量。蒸发释放在可识别且有据时另计。
+
+- 选定流：道路车辆尾气排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的一氧化二氮（`van_nitrous_oxide`）
+
+采用相容的 N2O 尾气实测或计算质量。与 NOx 分开记录。
+
+- 选定流：道路车辆尾气排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的生物源二氧化碳（`van_biogenic_co2`）
+
+采用实际燃烧调和燃料中有据的生物源碳含量，例如汽油中的生物乙醇或柴油中的生物柴油，或采用区分来源的相容实测数据。另计化石源份额。
+
+- 选定流：道路车辆尾气排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的一氧化碳（`van_carbon_monoxide`）
+
+采用与可归属车辆及运行阶段匹配的 CO 实测或计算质量。
+
+- 选定流：道路车辆尾气排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆尾气排入空气的氮氧化物（`van_nox`）
+
+将有据质量口径（例如以 NO2 当量计的质量）与实际因子、结果及选定流匹配。总量与已有相同覆盖范围的明确组分仅计一次。
+
+- 选定流：道路车辆尾气排入空气的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆一次尾气细颗粒物（≤ 2.5 µm）排入空气（`van_exhaust_pm25`）
+
+采用相容的一次尾气 PM2.5 质量及粒径切割口径。另行区分制动器和轮胎磨损及再悬浮粉尘。避免叠加重叠的颗粒物粒级或总量。
+
+- 选定流：道路车辆一次尾气细颗粒物（≤ 2.5 µm）排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆尾气排入空气的二氧化硫（`van_sulfur_dioxide`）
+
+采用 SO2 实测质量或与实际排放源相容的估算。采用燃料硫平衡时核实已燃燃料硫含量、气态排放份额和 S 至 SO2 的换算基准。排除已计为颗粒态硫酸盐的硫。
+
+- 选定流：道路车辆尾气排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-road-fuel-sulfur`
+
+###### 纳入范围的复印机检查排入空气的臭氧（`test_ozone_air`）
+
+本流仅用于已独立识别为纳入维修检查释放的臭氧，且有相应质量实测或有效的机型及阶段专属释放质量估算。核实实际接收环境介质，将室内生成、衰减及后续释放关联一次。仅有室内浓度或缺少转移证据时保留观测或缺口。
+
+- 选定流：纳入范围的复印机检查排入空气的臭氧
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`uba-office-device-chamber-2009`
+
 ## 7. 分配与共产品处理
 
 ### 分配规则
@@ -286,9 +456,9 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_job_gate | onsite_feed_repair | 维修订单、验收和队列分母 | 工单及交还台账 | 设备代号、机型及分类证据、受影响纸路、原故障标识、工单关联、单独收费证据、日期、磨损诊断、零件号及状态、复印模式、进给结果、授权验收及交还 | 按设备和周期关联订单及发票、服务报告、零件记录和客户签收或可追溯的等效记录。保留其他结果及重开日期。 | Item(s) | 每次下单、到访、检查及结果 | 自受理至交还，并纳入关联更正和收尾 | 用稳定代号识别的服务派工地点与客户服务现场 | 对队列中每个唯一维修周期仅统计一次合格的首次验收交还。保留重复和排除工单供审计。 | 脱敏后的设备记录、工单、复印检查及授权验收 |
-| cp_transport | onsite_feed_repair | 技术人员出行和可归属货运 | 派工、里程表及承运台账 | 路段、停靠点、受益工单标识、总距离、车辆及动力类型、已记录的实际燃料或电量、载荷、配送覆盖及日期 | 对照派工核对路线或里程记录，并加入可追溯的货运及接收路段记录。记录复原行程的依据。 | 按车型记录 km、燃料原单位、电量 kWh、货运采用所连接数据集单位 | 每个路段或每次配送 | 队列可归属的准备、维修、重复作业、返程及收尾出行 | 派工地点、客户现场及服务队列的承运方 | 将专用路段直接归属，按全部受益方拆分共享路段。同一路段的燃料法和距离法仅择一建模。 | 有时间戳的路线记录、计量或燃料记录、货运单、分摊核对 |
+| cp_transport | onsite_feed_repair | 技术人员出行和可归属货运 | 派工、里程表及承运台账 | 路段、停靠点、受益工单标识、总距离、车辆及动力类型、已记录的实际燃料或电量、载荷、配送覆盖及日期 | 对照派工核对路线或里程记录，并加入可追溯的货运及接收路段记录。记录复原行程的依据。 核对对应燃料的期初库存、交付、调拨和期末余额，分别核实实际燃烧量及有据的可归属未燃损失与去向。排除未用退回量和结转量。披露未解释差额。 实测值或因子应与实际车辆类别及车型年份、动力系统和配备的排放控制、燃料品级及掺混、活动阶段和当地条件匹配。仅按适用因子要求使用时长、里程、启动次数、已燃燃料量或其他单位。需要时依据核实的燃料属性换算体积或能量基准。 核实供应方活动覆盖范围及充电交付计量、电量存储变化及损耗。 | 按车型记录 km、燃料原单位、电量 kWh、货运采用所连接数据集单位 | 每个路段或每次配送 | 队列可归属的准备、维修、重复作业、返程及收尾出行 | 派工地点、客户现场及服务队列的承运方 | 将专用路段直接归属，按全部受益方拆分共享路段。同一路段的燃料法和距离法仅择一建模。 | 有时间戳的路线记录、计量或燃料记录、货运单、分摊核对 |
 | cp_parts | onsite_feed_repair | 材料及包装核对 | 零件领用、退回和材料台账 | 工单标识、机型及零件号、套件物料、相容性、批次、状态、出库及安装数量、净质量和皮重、未用退货、库存、另计包装和配送覆盖 | 将零件及包装记录与发票和安装说明核对。逐件称量或采用可追溯的同一零件质量规格。 | 按匹配的标识记录件数及 kg | 每次出库、安装及退回 | 全部可归属到访和收尾库存变动 | 服务方仓库、供应商及客户现场 | 扣除退回后按匹配的零件标识、状态和包装材料汇总可归属净消耗量，同一供货使用一种表示方式。 | 发票、库存流水、相容零件证明、称量或质量规格记录 |
-| cp_check | onsite_feed_repair | 可归属的电力、纸张及墨粉 | 场址计量及检查记录 | 工单和检查标识、受影响纸路、模式、结果、时间、电量读数或实测状态功率及持续时间、耗纸张数、尺寸和纸张定量、墨粉消耗量或有依据的因子 | 记录实际执行的检查及现场耗电，用时间和实测负荷拆分共用计量，并保留数据源和转换输入。使用通用测试介质，记录数量和结果。 | kWh 或 MJ、张数、m2、g/m2、kg | 每次尝试和检查 | 队列维修及验收相关的计量窗口 | 覆盖实际检查的场址设备或本地电路 | 剔除日常复印和维修期外无人值守负荷后，汇总同一周期的可归属计量值及材料消耗，包括未通过的检查。 | 电表观测、模式用时、纸张规格、墨粉实测依据及签认结果 |
+| cp_check | onsite_feed_repair | 可归属的电力、纸张及墨粉 | 场址计量及检查记录 | 工单和检查标识、受影响纸路、模式、结果、时间、电量读数或实测状态功率及持续时间、耗纸张数、尺寸和纸张定量、墨粉消耗量或有依据的因子 | 记录实际执行的检查及现场耗电，用时间和实测负荷拆分共用计量，并保留数据源和转换输入。使用通用测试介质，记录数量和结果。 核查直接释放时另记实际机型和成像技术、相容墨粉及纸张、预热、检查及可归属后续时段、实际测试张数或各阶段时长、实测或机型专属速率基准、直接捕集或通风路径、去向、检出限，以及环境或室内背景。保留所用因子的设置和工况条件。 | kWh 或 MJ、张数、m2、g/m2、kg | 每次尝试和检查 | 队列维修及验收相关的计量窗口 | 覆盖实际检查的场址设备或本地电路 | 剔除日常复印和维修期外无人值守负荷后，汇总同一周期的可归属计量值及材料消耗，包括未通过的检查。 | 电表观测、模式用时、纸张规格、墨粉实测依据及签认结果 |
 | cp_residual | onsite_feed_repair | 拆卸零件及废物 | 零件保管与转移台账 | 工单及交接编号、零件或材料、净质量、皮重、持有人、接收日期、接收方、去向或库存状态、关联出库运输 | 按实际交接、保管及废物记录核对拆下的设备或零件。追踪暂存并记录未知去向。 | 按材料或拆除部件记录件数及 kg | 每次拆卸、交接及收尾复核 | 从拆除到有记录的首次接收，后续已核实的出库关联原周期 | 客户现场、服务方仓库及接收设施 | 按已记录去向汇总实际数量。同一转移的出库和接收记录应去重。 | 零件退回或库存记录、接收凭据、废物转移单及去向缺口登记 |
 
 ### 计算规则
@@ -297,7 +467,9 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 | --- | --- | --- | --- | --- | --- |
 | count_accepted_cycles | accepted_feed_repair | N 为报告窗口内受影响纸路通过复印检查且经授权首次验收交还的不同合格设备和维修周期组合数。N 为零时无法计算每次交付的清单。 | cp_job_gate; 范围及日期筛选 | 已验收服务次数 N | `ricoh-hk-maintenance-terms`, `ny-courts-copier-service-history` |
 | distribute_travel | technician_van_travel | 按一致基准分配每段行程的可归属计量公里数，或另行建模其实际燃料或电耗。共享路段的活动量乘以有记录的工单份额，所有受益方的份额之和为一。以同一工单的分配路段计入队列分子。 | cp_transport; cp_job_gate; 路段活动量及份额 | 归属公里数，或作为替代方式单独建模的车辆消耗量 | `technical-office-solutions-ricoh` |
+| van_fuel_and_exhaust | van_diesel, van_petrol, van_charging_electricity, van_fossil_co2, van_methane, van_nitrous_oxide, van_biogenic_co2, van_carbon_monoxide, van_nox, van_exhaust_pm25, van_sulfur_dioxide | 按实际燃烧路段采用相容实测排放质量，或分别汇总各互不重叠且有据的活动量乘以物质专属因子所得结果。燃料基准因子仅使用实际已燃燃料量。区分启动、行驶及适用怠速的覆盖范围，避免重叠。按物质和接收环境介质记录。纯电动路段无燃料尾气，混合动力按实际动力模式记录。同一已覆盖路段使用一次含燃料和使用的完整车辆运营数据集，或结合仅供应数据与可归属的前景使用。将未能确认的重要物料量及排放作为缺口，零量须有据。 | cp_transport；cp_job_gate；匹配的库存、车辆和路线记录；实际测量或单项物质因子 | 归一化前的归属燃料 L、充电 kWh 或实测活动量以及单项物质 kg | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur`, `doe-epa-ev-charging` |
 | convert_test_consumption | site_test_electricity, test_copy_paper, test_black_toner | 将可归属电量 kWh 乘以 3.6 转换为 MJ。对实测的机型状态功率 kW 乘以该状态观测时长 h 得到 kWh，并对各状态求和。按张计量时，用张数乘以每张面积 m2 和实录定量 g/m2，再除以 1000。墨粉用量采用单独观测值或匹配因子。 | cp_check; 状态与持续时间、电量读数、张数、尺寸、定量及墨粉证据 | 每项交换可归属的电力 MJ 和纸张或墨粉 kg | `nlcog-ricoh-order-2024`, `ny-courts-copier-service-history` |
+| calculate_test_air | test_ozone_air, 其他实际识别的检查释放 | 对单独识别的物质或颗粒物粒级，按互不重叠的相关检查时段加总可归属实际释放质量。采用速率时，将与实际机型、墨粉、纸张及阶段相容的速率乘以实际匹配活动量。转换为 kg，并仅在捕集、衰减或转移有依据时校正至实际接收环境介质。仅有室内浓度、舱内浓度、颗粒计数或认证限值无法确定释放质量。将未表征的 VOC 混合物及颗粒计数作为独立观测保留。缺乏证据时留空量值，并披露可能的排放缺口。 | cp_check；实测数据或机型匹配速率、各阶段、单位及释放边界 | 归一化前按有据接收基准划分的物质质量 | `uba-office-device-chamber-2009` |
 | reconcile_materials | replacement_feed_roller, discarded_feed_roller, discarded_test_copy_paper, discarded_kit_carton, discarded_polyethylene_bag | 将领用量与安装或实际使用、已知损耗、未使用退回和期末库存核对。按唯一交接和来源将拆卸物核对为留存、交换旧件、暂存或实际废物。待处理数量与已知处理分开登记。对照相连处置及供应数据集检查所含运输和包装。 | cp_parts; cp_residual; 凭据及连接数据集范围 | 按供货对象及实际去向划分的可归属净质量 kg | `nlcog-ricoh-order-2024`, `ricoh-hk-maintenance-terms` |
 | normalize_to_service | 所有清单行 | 汇总相同合格维修周期的各交换可归属量，包括所关联的重复作业，再除以 N。各分子保留所声明的交换单位。参考产出等于 1 Item(s)。 | cp_job_gate; count_accepted_cycles; 分配并换算后的交换合计 | 每参考流的交换量 | `ricoh-hk-maintenance-terms`, `technical-office-solutions-ricoh` |
 
@@ -317,6 +489,7 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 | validate_reference_gate | accepted_feed_repair | 合格服务须有相互独立的证据证明设备分类、单独计费、所诊断的进给故障及相容部件已物理更换、受影响纸路单机复印成功，以及同一设备验收交还。缺少任一验收节点证据时标记为不完整。仅诊断、重复记录、整机调换及范围混杂的工单不适用此画像。 | `unsd-cpc-3-0-notes-2025`, `ricoh-hk-maintenance-terms`, `ny-courts-copier-service-history` |
 | validate_count_and_shares | onsite_feed_repair | 核实清单 N 大于零、全部交换使用相同的已验收队列和分子基准、重开工单未重复计数，且行程、计量和库存的分摊总量守恒。核查同一行程只纳入一次且实际的重复维修工作已计入。 | `technical-office-solutions-ricoh`, `ny-courts-copier-service-history` |
 | validate_actual_amounts | onsite_feed_repair | 保留原始测量、单位、换算输入及不确定性。实质性数量或交接缺失时声明缺口及其重要性。仅凭公开收费、计费时段、额定功率和标称印量无法确定归属清单。 | `technical-office-solutions-ricoh`, `tir-xerox-copier-repair`, `nlcog-ricoh-order-2024` |
+| validate_road_and_check_air | 实际道路排放与复印机检查释放 | 将覆盖的排放源及时段与实际行程、适用车辆类别和因子条件核对。核实燃料供应、实际燃烧与有据损失、碳来源、相容质量口径及供应方覆盖重叠情况。披露可能发生但缺量的排放。 所报告各项检查释放须有机型、介质和活动匹配记录，以及独立的质量和接收介质依据。区别检查和日常使用。物质、数量及释放路径未知时显式保留为缺口。 | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur`, `uba-office-device-chamber-2009` |
 | validate_disposition | onsite_feed_repair | 核实交接状态下的残余物、接收方和去向记录，确保废物转移和处理未重复计入。核对剩余库存和未确定的去向。采用本画像前复核缺乏依据的回收、整机替换或寿命声明。 | `nlcog-ricoh-order-2024`, `ricoh-hk-maintenance-terms` |
 
 ## 10. 发布数据集画像
@@ -341,3 +514,8 @@ Technical Office Solutions 提供收费上门维修并备有进纸辊。TIR 公�
 | ricoh-hk-maintenance-terms | standard | [理光香港，通用维护服务协议，SOD-STDMAI-002/20-06，第 2、8 条](https://www.ricoh.com.hk/en/support/-/media/rhk/files/warranties/general-maintenance-service-agreement.pdf) | 制造商的现场维修及零件条款，以及服务满意完成后的签署验收方式。 |
 | nlcog-ricoh-order-2024 | standard | [理光美国与路易斯安那州西北地区政府委员会的 33997282 号订单协议，2024 年 2 月 15 日，订单第 3–4 页](https://www.nlcog.org/pdfs/meetings/2024.03.15/RICOH_IMC3510.pdf) | 实际订单条款区别磨损维修、换件保管、安装及连接服务，不提供本服务的数量范围。 |
 | ny-courts-copier-service-history | dataset | [纽约州统一法院系统，OCA/CP-249，附件 F，维修呼叫历史，2016 年 9 月记录](https://www.nycourts.gov/solicitations/ocacp-249) | 客户方发布的复印机租赁项目历史报修记录，例示纸张进给故障和实际换件或检查。 |
+| epa-mobile-combustion-2023 | method_factor | [美国 EPA，移动燃烧源直接排放，2023 年 12 月，第 1–4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 燃料核对，区分化石源与生物源 CO2，并按实际车辆分别估算 CH4 和 N2O。 |
+| epa-moves6-road | method_factor | [美国 EPA，MOVES6 概述，第 1.1 节及第 3.1–3.4 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 将道路排放与实际车辆及工况匹配，区分行驶、启动、怠速和非尾气磨损。 |
+| epa-road-fuel-sulfur | method_factor | [美国 EPA，MOVES3 道路车辆燃油对尾气的影响，第 9 节（MOVES6 沿用）](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | 适用道路车辆的燃油含硫量、气态二氧化硫和颗粒态硫酸盐平衡。 |
+| uba-office-device-chamber-2009 | literature | [德国环境署，办公设备排放测试，Texte 16/2009，第 2 及 4 节，臭氧计算及分阶段结果](https://www.umweltbundesamt.de/system/files/medien/publikation/long/3807.pdf#page=25) | 用于分别判断办公设备臭氧、颗粒物及单项 VOC 观察的方法和数据质量。舱测数据对应其实测设备及试验基准。 |
+| doe-epa-ev-charging | official_guidance | [美国 DOE 与 EPA，电动汽车能量去向，充电损耗](https://fueleconomy.gov/feg/atv-ev.shtml) | 供应点充电电量包含因车辆、充电设备和观测条件而改变的损耗。采用实际计量。 |

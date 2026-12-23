@@ -95,7 +95,7 @@ The cards represent gate exchanges. Unwound webs, single-face board, bonded web,
 
 ###### Inner linerboard reel (`inner_liner_in`)
 
-Track customer-owned inner facing by reel ID, grade and net weight at accepted intake. Retain moisture and stock records for the lots in scope.
+Track customer-owned inner facing by reel ID, grade and paper-only net weight at accepted intake. Retain moisture and stock records for the lots in scope.
 
 - Selected flow: Inner linerboard reel
 - Flow property / unit: Mass / kg
@@ -134,6 +134,21 @@ Record customer-owned fluting medium before it enters the corrugating rolls. Ret
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `fefco-corrugator-process`
+
+###### Customer-owned paperboard core on an incoming reel (`customer_paperboard_reel_core_in`)
+
+Record the core of an accepted inner liner, outer liner or fluting reel when its paperboard material and customer ownership are confirmed. Record the net core-only mass as a custody input and reconcile it with the original reel tare. Do not include it in the net incoming paper mass or link it as converter-purchased material.
+
+- Selected flow: Customer-owned paperboard core on an incoming reel
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_reel_cores`
+- Sources: `sonoco-paperboard-mill-core`; `fefco-reel-finishing-2017`
 
 #### Outputs
 
@@ -181,6 +196,21 @@ Confirm custody and net weight of any unused medium returned before forming. Rec
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unsd-cpc3-corrugated-services-2025`
 
+###### Paperboard reel core returned to the owner (`returned_paperboard_reel_core`)
+
+Record the core-only mass on documented handback, whether the core is returned bare or still supports a usable partial reel. In the latter case assign the paper-only mass to the original paper grade return. Keep each core out of any separate waste or return total already recorded for that same movement.
+
+- Selected flow: Paperboard reel core returned to the owner
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_reel_cores`
+- Sources: `fefco-reel-finishing-2017`
+
 ### Process: Corrugation, bonding and cutting (`corrugation`)
 
 #### Inputs
@@ -204,6 +234,51 @@ Record supplied adhesive as wet mass and retain a matched solids fraction. Recor
 #### Outputs
 
 ##### Waste flows
+
+###### Discarded paperboard reel core (`discarded_paperboard_reel_core`)
+
+Record separately discarded paperboard cores net of separately collected paper tails or other material, using site weights and the confirmed waste receiver. Keep usable cores returned or retained on site out of this total.
+
+- Selected flow: Discarded paperboard reel core
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_reel_core_waste`
+- Sources: `fefco-reel-finishing-2017`
+
+###### Discarded corrugating base paper from a reel tail (`discarded_corrugating_base_paper_tail`)
+
+Record source-identified paper tails removed from cores and collected separately. Keep grade, layer, net mass and moisture traceable. A tail already included in a weighed combined waste must not also be entered as separate paper waste. Where separated grades or destinations have different waste identities, use a distinct row for each actual identity.
+
+- Selected flow: Discarded corrugating base paper from a reel tail
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_reel_core_waste`
+- Sources: `fefco-reel-finishing-2017`
+
+###### Discarded paperboard reel core with inseparable paper tail (`discarded_paperboard_core_with_adhered_tail`)
+
+Use only when the paperboard core and its adhered tail cross the gate together as one waste stream. Weigh that stream once and verify the receiver. Record a separately supported paper fraction for the paper-solids ledger and a separately supported core fraction for core reconciliation. If a constituent share cannot be verified, retain the measured combined quantity and flag the unresolved partition instead of posting component wastes or assigning the entire mass to either constituent.
+
+- Selected flow: Discarded paperboard reel core with inseparable paper tail
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_reel_core_waste`
+- Sources: `fefco-reel-finishing-2017`
 
 ###### Corrugated paperboard edge trim (`corrugator_edge_trim`)
 
@@ -398,6 +473,8 @@ Collect the following matched site records before normalizing the inventory. Est
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `record_reels` | `reel_intake` | liner and medium custody | reel tickets, work orders and stock ledger | reel ID, grade, layer, gross and tare, net mass, moisture, receipt, issue, opening and closing stock, unused return and recipient | Weigh with a calibrated scale and collect representative moisture. Match roll IDs from intake through issue and return. | kg; mass fraction | each reel transaction or stock cut | lot boundaries with recorded inventory state | defined reel receiving and stores | per 1 kg reference flow | contract, custody tickets, calibration, stock reconciliation and sample trace |
+| `record_reel_cores` | `reel_intake` | Reel-core custody and returns | Reel ticket, stock and owner transfer records | Order, reel ID, paper layer and grade, core ID or traceable reel link, material, owner, verified core mass, reel gross and tare by item, return status and receipt, opening and closing stock | Weigh or verify tare for cores of the same documented specification. Tie each core to the actual reel, matched stock and handback. Record paper-only mass separately at receipt and on partial reel return. | kg and item | Per reel receipt, handback and inventory cut | Matched closed cohort and linked opening or closing stock | Intake, stores and actual custody handoff | per 1 kg reference flow | Calibrated scale, same-specification tare, lot genealogy and receiving record |
+| `record_reel_core_waste` | `corrugation` | Core and paper tail waste from unwinding | Reel traveler, waste weights and receiving records | Reel ID, material, layer and grade, measured net mass, moisture where used, separation status, supported component masses for combined waste, actual disposition and receiver | Link identified waste at take-off to calibrated net weights and receiver evidence. Weigh segregated components separately. Where inseparable, record the measured combined waste and use supported component amounts only in the material balances. | kg and wet-basis moisture fraction as applicable | Each relevant reel change or waste movement | Matched campaign including staged waste and later disposition | Unwinder, waste containers and actual waste handoff | per 1 kg reference flow | Calibrated weighing, representative moisture where used, tare and waste receiver records |
 | `record_adhesive` | `corrugation` | ready-to-use starch adhesive | supply batch, weigh or metering log and solids certificate | batch ID, opening and closing stock, mass supplied, measured use, solids fraction, rework and waste transfer | Reconcile weighed deliveries, line draw and residuals. Where a volume meter is used, retain a batch density on the same basis. | kg; mass fraction | each adhesive batch and stock cut | matching covered campaign | adhesive delivery and corrugator | per 1 kg reference flow | formulation or batch solids evidence, calibration and reconciliation |
 | `record_utility` | `site_utilities` | grid electricity and purchased steam | supply meter, line submeter and machine logs | electricity kWh, steam and condensate kg, supply and return state, meter hierarchy and times, setup and running hours, carrier invoices | Verify meters, isolate covered loads and reconcile steam and returned condensate and any documented losses. Keep measured operating states if enthalpy conversion is used. | kWh; kg; pressure and temperature where relevant | synchronized meter intervals and campaigns | same production and supporting operating interval | covered line and attributable shared load | per 1 kg reference flow | meter calibration, invoice, provider boundary and allocation worksheet |
 | `record_sheet_acceptance` | `sheet_release` | accepted sheets and service completion | traveler, scale tickets, test and release records | order and input roll IDs, flute, sheet length and width, accepted count, acceptance tests, gross and tare, net handoff mass, moisture, grammage and conditioning, recipient and signoff | Weigh each accepted handoff or documented sublot on a calibrated scale. Sample representative sheets for moisture and grammage and reconcile to release and receipt records. | kg; m2; g/m2; count; mass fraction | each accepted handoff | only closed covered lots | defined inspection and handoff gate | per 1 kg reference flow | authorized acceptance, test results, scale tickets and calibration |
@@ -410,6 +487,7 @@ Collect the following matched site records before normalizing the inventory. Est
 | --- | --- | --- | --- | --- | --- |
 | `sum_accepted_mass` | `completed_sheet_service` | For the closed cohort, sum gross accepted handoff weights less measured tare at the same gate. Require a positive accepted net mass B in kg. Retain open, cancelled and rejected shipments separately. | `record_sheet_acceptance` | B, accepted net sheet mass as handed over | `fefco-corrugator-process`; `eu-pef-method-2021` |
 | `normalize_service` | all inventory rows | Divide each attributable exchange total for the same cohort by B in kg. Use the ratio of sums when aggregating lots. Assign setup, losses and repeat passes attributable to a completed lot to its numerator, with only accepted handoffs in B. Retain burdens for open or cancelled lots in the reconciliation and report how these were attributed or excluded. | B; matched exchange and lot totals | exchange per 1 kg reference flow | `eu-pef-method-2021` |
+| `reconcile_reel_cores` | Incoming cores, owner returns, stocks and waste | Match opening core stock and incoming core custody to closing stock, distinct owner returns, verified core waste and other evidenced exits. Count each original receipt and each return by reel or core ID and movement, including cores on returned partial reels. Carry stock and its linked receipts across open campaigns without recounting them as fresh supply. Cancel internal moves and reuse. Add converter-supplied new cores only as a separately evidenced material input. Reconcile core and paper tail by the same stock cuts. Include only supported paper fractions in paper water and dry-solids calculations. Record inseparable waste once by its measured combined mass and flag any unresolved allocation by material. Retain the signed balance difference. | `record_reel_cores`; `record_reel_core_waste`; `record_reels` | Net core and paper tail quantities by actual route and balance differences | `fefco-reel-finishing-2017`; `sonoco-paperboard-mill-core` |
 | `reconcile_yield` | paper and adhesive-solids balance | For each paper stream calculate dry solids as wet net mass multiplied by one minus its wet-basis moisture fraction. For adhesive use wet mass times measured solids fraction. Reconcile dry inflows plus opening stock against dry outflows plus closing stock, including customer returns, accepted sheets, trim, rejects and dry solids in measured wastewater or other releases. Cancel internal rework from the gate sum. Divide accepted dry sheet mass by net dry solids consumed (dry inflows plus opening stock less unused returns and closing stock) for dry yield when that denominator is positive. Keep the signed unexplained residual and check it against a site tolerance justified by scale, sampling and attribution uncertainty. | `record_reels`; `record_adhesive`; `record_sheet_acceptance`; `record_losses`; `record_cleanup` | dry yield, dry solids residual and qualifying tolerance | `iso-287-2017`; `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |
 | `reconcile_water` | water balance and steam | Calculate water carried in paper as wet net mass times wet-basis moisture, and in adhesive from its measured water fraction. Reconcile material water, supplied cleaning water, steam and stock changes against water in sheets, returns and residues, steam condensate, wastewater and supported air releases. Keep the signed unreconciled water residual visible and investigate it independently of dry-solids closure. | `record_reels`; `record_adhesive`; `record_sheet_acceptance`; `record_losses`; `record_utility`; `record_cleanup` | water residual and matched steam and condensate reconciliation | `iso-287-2017`; `fefco-lci-2024-boundaries` |
 
@@ -427,6 +505,7 @@ Collect the following matched site records before normalizing the inventory. Est
 | --- | --- | --- | --- |
 | `validate_handoff` | applicability and reference | Require retained customer title, fee-based work, single-wall unprinted sheet configuration, an accepted flat-sheet handoff and one completed-service reference. Require positive net measured handoff mass with tare excluded and moisture basis recorded. Keep rejects, packaging and work in progress out of the denominator. | `unsd-cpc3-corrugated-services-2025`; `fefco-corrugator-process`; `iso-287-2017` |
 | `validate_closure` | paper, adhesive, water, stocks and residuals | Check the same completed lot set in numerator and denominator. Verify moisture fractions, traceable dry solids, positive dry consumption where yield is reported, disposition of each reject or trim stream, and separate dry-solids and water closure. Investigate residuals beyond the documented measurement tolerance and mark material unresolved balances incomplete. | `iso-287-2017`; `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |
+| `validate_reel_core_fates` | Reel core custody, waste and paper-only basis | Verify tare and stock by reel ID and confirm actual handbacks and waste destinations. Check that core is excluded from net paper mass at intake and return and from the accepted flat-sheet amount. Prevent duplicate waste for the same combined and constituent masses, and flag unresolved material identity or component amounts. | `fefco-reel-finishing-2017`; `sonoco-paperboard-mill-core` |
 | `validate_utilities` | metered utilities and air or sewer transfers | Reconcile attributable utility quantities to their parent totals. Check purchased steam and return conventions, the observed basis of any energy conversion and supplier linkage, and actual wastewater or air destinations. Check that overlapping meters or aggregate reports have not been added twice. | `fefco-lci-2024-boundaries`; `eu-pef-method-2021` |
 | `validate_linkage` | dataset handoff | Require a single service link in the customer model and trace customer material and any treatment links with a clear allocation and responsibility register. Keep unresolved flow identities and significant evidence gaps explicit in the dataset status. | `unsd-cpc3-corrugated-services-2025`; `eu-pef-method-2021` |
 
@@ -448,6 +527,8 @@ Collect the following matched site records before normalizing the inventory. Est
 | --- | --- | --- | --- |
 | unsd-cpc3-corrugated-services-2025 | official_guidance | [UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 477, Division 88 and subclass 88322; p. 486, separate printing services](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), [subclass 88322](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88322), [Division 88](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88) and [goods subclass 32151](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/32151) | Fee-based outsourced route, title test, service classification and distinct goods output |
 | fefco-corrugator-process | extension_guidance | [FEFCO, Production process, The Corrugator and Converting of the corrugated board](https://www.fefco.org/technical-information/production-process) | Three-web single-wall construction, heat, starch bonding, cutting, flat sheet gate and subsequent conversion |
+| fefco-reel-finishing-2017 | extension_guidance | [FEFCO and Cepi ContainerBoard, Reel Identification and Finishing Guidelines, December 2017, §§3.2 and 4.2](https://www.fefco.org/sites/default/files/documents/GuidelinesReelIdentificationFinishing%282017%29.pdf#page=10) | Supports core-to-reel traceability and the paper attachment interface. Core composition, residual paper and fate follow actual records. |
+| sonoco-paperboard-mill-core | extension_guidance | [Sonoco Europe, M-Core paper mill cores](https://sonocoeurope.com/industrial-solutions/paper-tubes-and-cores/paper-mill-cores/m-core/) | Manufacturer evidence of paperboard cores as distinct reel carriers. Establishes no site quantity or universal composition. |
 | fefco-lci-2024-boundaries | dataset | [FEFCO and Containerboard Europe, European Database for Corrugated Board Life Cycle Studies, 2024 data, Boundaries and declared unit, Fig. 10 and accompanying scope](https://www.fefco.org/lca/methodology-questions/boundaries) | Identifies relevant support activities and the broader one-tonne finished-box inventory boundary |
 | fefco-basis-weight-method | standard | [FEFCO Testing Method No. 2, Determination of the basis weight of corrugated fibreboard, §§ 3 and 6–10](https://www.fefco.org/sites/default/files/documents/import_anglais.pdf) | Representative same-board specimens, conditioning and measured grammage |
 | iso-287-2017 | standard | [ISO 287:2017, Paper and board — Determination of moisture content of a lot — Oven-drying method](https://www.iso.org/standard/69063.html) | Representative paper and board lot moisture, wet-mass basis and use limitations |

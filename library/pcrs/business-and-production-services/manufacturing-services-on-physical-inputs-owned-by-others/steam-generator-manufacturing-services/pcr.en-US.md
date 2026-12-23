@@ -134,6 +134,20 @@ Use only where an actual steel electrode is documented. Keep other supplies in s
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `bhel-screen-box-2025`
 
+###### Purchaser-issued rust preventive oil (`purchaser_rust_preventive_oil`)
+
+Include the actual purchaser-issued oil where the covered work order documents workshop application. Reconcile approved attributable consumption and evidenced losses with the opened and unopened stock, receipts and returns.
+
+- Selected flow: Purchaser-issued rust preventive oil
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable as-supplied net oil mass before normalization, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `bhel-screen-box-2025`
+
 #### Outputs
 
 ##### Product flows
@@ -210,6 +224,34 @@ Use when the shop documents captured steel dust sent for treatment. Verify compo
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-ilcd-2010`
 
+###### Separated rust preventive oil sent to waste handling (`discarded_rust_preventive_oil`)
+
+Use only for an actual segregated and manifested oil residue, including an evidenced waste return where that is the actual destination. Track usable returns, retained film and spilled or captured oil by their actual distinct fates.
+
+- Selected flow: Separated rust preventive oil sent to waste handling
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable gross waste less tare on the segregated transfer, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `bhel-screen-box-2025`; `jrc-ilcd-2010`
+
+###### Oil-contaminated wipes sent to waste handling (`rust_preventive_oil_wipes_waste`)
+
+Include only separately transferred oil-contaminated wipes or an evidenced equivalent solid wiping medium. Use the actual waste identity and count the associated oil only as a constituent of the carrier in the oil balance.
+
+- Selected flow: Oil-contaminated wipes sent to waste handling
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured net transferred wipe waste mass, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `bhel-screen-box-2025`; `jrc-ilcd-2010`
+
 ##### Elementary flows
 
 ###### Measured particulate release to ambient air (`direct_pm10_air`)
@@ -225,6 +267,20 @@ Use only for a documented release of the specified particle size to ambient air.
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-ilcd-2010`
+
+###### Manganese in welding particulate to outdoor air, as Mn (`weld_manganese_air`)
+
+Use only when compatible actual final outlet evidence or a validated species-specific method supports a material release for the identified operation. Report elemental Mn mass; separately verify a named compound if available.
+
+- Selected flow: Manganese in welding particulate to outdoor air, as Mn
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable Mn mass actually discharged to outdoor air, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-ap42-electric-arc-welding`
 
 Record other evidenced purchases, purchaser-issued fitted parts, discarded builds, waste or emissions in separate actual exchange rows using verified identity, quantity and direction. Reconcile steel from discarded builds in the custody balance. Classify material still held as stock or work in progress until its actual fate is recorded. Apply zero or not applicable only where the actual data support that decision.
 
@@ -247,6 +303,7 @@ Keep these site evidence ledgers independently of native exchange linkage. Join 
 | cp_order_handback | shop_manufacture | title, fee and counted service | executed order, issue, dispatch and acceptance ledger | Shop, order, priced job-work line, owner and material lot, parent steam generator, part and revision, item key, release and receiving events, final state and timestamp | Link executed title and pricing, material issue, shop job record and purchaser acceptance for the same complete item. Record a freight split when applicable | item | Every material intake, item state change and handback | Complete closed cohort and attributable earlier attempts | Shop receipt and purchaser handback checkpoints | Count each first accepted eligible item once and retain the signed disposition of held, reworked and rejected items | Executed agreement and fee record, material issue, item-specific linkage and authenticated acceptance |
 | cp_custody | shop_manufacture | principal-sheet and assembly mass | net weighing and material-custody ledger | Lot and item keys, gross and tare weights, scale identity, actual material condition, receipt, carry-in, remaining stocks and unfinished items, net assembly mass and evidenced material composition | Reconcile scale and stock records by actual material basis without substituting full assembly mass for input sheet content. Record the actual recipient and fate of returns | kg | Each transfer and custody close | Same cohort with evidenced carry-in and carry-out | Shop material stores, workshop and handback | Close owner-sheet mass by origin and disposition and report total physical handback mass separately | Scale verification, actual tare, material trace and signed transfer records |
 | cp_utilities_supplies | shop_manufacture | electricity and as-used consumables | metering, usage and job issue ledger | Source and period, supply identity, nested readings, equipment duty, all shared users, shop activity, product and lot, issues, returns and stock change | Reconcile source meters and actual job issue records and retain all users of shared consumption. Link to accepted and attributable failed activity | kWh, MJ or kg as recorded | Each metered interval, stock close and issue record | Covered job periods, earlier attempts and shared intervals | Shop work areas and associated source meters | Attribute direct quantities first and reconcile compatible shared remainder, documented drivers, actual consumption and unexplained amounts | Meter map and calibration, issue records, load evidence, source invoices and reconciliation |
+| cp_oil_weld | shop_manufacture | Oil use and actual welding release | Purchaser issue and return, job, stock and release records | material and item IDs, oil lot and formulation, original units, opening and closing opened and unopened stock, receipts and issues, reusable returns, actual application, film, spent oil, wipe carrier and destination, base and filler grade and consumed amount, arc method and mode, controls, species fraction and outlet coverage | Reconcile oil to order, issue and actual stock with custody and fate evidence. Verify actual welding by consumable and job records and match measurements or validated calculation to the actual final source and interval. | kg, original supplier units, mg/m3 or m3 | Each issue, return, application, welding and release interval | Closed acceptance cohort and attributable pre-acceptance rework | Shop storage, oiling, welding and control points for the order | Reconciled usage, fate and species mass by lot and process, with unresolved quantities visible | Product specifications, issue/return and receiving proof, stock and scale, control state and actual source evidence |
 | cp_outlets | shop_manufacture | discarded, captured and direct outlet quantities | transfer and outlet ledger | Job and source, destination, material state, constituent or particle size, quantity, units, period, route, coverage and detection limits | Match verified waste transfers to their receiving route. Derive environmental releases only from measured released mass or compatible concentration and discharge records | kg, mg/m3 or m3 as recorded | Each transfer and observed outlet interval | Same cohort or a compatible attributable observation window | Shop exits, capture points and ambient releases | Count each transfer or emission by actual fate once and keep resulting stocks and unassigned portions visible | Receiver record, source map, calibration, actual monitoring or calculation records and uncertainty |
 
 ### Calculation Rules
@@ -256,8 +313,10 @@ Keep these site evidence ledgers independently of native exchange linkage. Join 
 | c_count | screen_box_service | Form N by counting distinct eligible item keys at first complete accepted handback under the same cohort. Retain each key's first accepted date and flag duplicates and open or failed statuses. | cp_order_handback | Positive N and matched accepted item list | bhel-screen-box-2025; bhel-drum-internals-2019 |
 | c_sheet | purchaser sheet balance | Opening tracked sheet and its portion in work in progress plus net received sheet equals its portion in accepted assemblies, reusable return, terminal rejects and offcuts, captured or other independently evidenced loss, and closing tracked sheet and work in progress, plus the unresolved difference. Use real trace records to distinguish contributions in mixed material. | cp_custody; cp_order_handback; cp_outlets | Origin-specific net sheet balance, separate net physical assembly mass, unclosed difference and assessment | bhel-screen-box-2025; jrc-ilcd-2010 |
 | c_share | shared utilities, supplies and outlet quantities | For each compatible source interval, sum attributable direct quantity and retained shared remainder multiplied by the evidenced cohort share among all relevant users. Retain unmatched or unattributable quantity separately. | cp_order_handback; cp_utilities_supplies; cp_outlets | Matched numerators, share and source reconciliation | jrc-ilcd-2010 |
+| c_rust_preventive_fate | Purchaser-issued rust preventive oil actually applied in the shop | Reconcile opening inventory plus attributable receipts less closing inventory, verified reusable returns and retransfers, by lot on an as-supplied basis. Distinguish opened and unopened containers at each stock close. Retain the raw unit and convert volume only with density matched to actual lot and temperature basis. Retain actual application as an activity record. Reconcile net oil to disjoint terminal fates including adherent film, separately transferred spent oil, oil in wipes and actual environmental release. Trace any spill to its final fate. Keep recovered reusable oil in the stock or return ledger, and preserve any unclosed difference. Distinguish waste by actual receiving destination and avoid adding the oil in wipes as a second liquid waste stream. Link attributable net oil supply once upstream across purchaser and processor. Record air species only with actual formulation, use and final discharge evidence for identified chemicals. | cp_oil_weld; cp_custody; cp_outlets; c_share | Attributable oil and disjoint material amounts and fates, with unresolved difference | bhel-screen-box-2025; jrc-ilcd-2010 |
+| c_weld_species | Particulate constituents of actual welding | Use representative final outlet species mass or compatible concentration times discharged volume. Apply a verified species factor only on matched base metal, filler, process mode, units and controls and multiply by actual electrode consumed. Exclude unused stock, unconsumed stubs and reusable returns, while deposited electrode remains part of consumption. Deduct actual matched capture only from an uncontrolled estimate for the same species, interval and fraction. Keep actual Mn chemical basis and matched PM10 coverage, without counting constituent mass again as total particulate. | cp_oil_weld; cp_outlets; c_share | Actual released welding species masses and resolved coverage | epa-ap42-electric-arc-welding |
 | c_release | direct release | Sum documented emitted mass or calculate it from compatible measured concentration and actual discharged volume using explicit unit conversion, common conditions, substance, particle size and environmental compartment. Report the measurement window and detection limit. | cp_outlets | Attributable direct release mass with coverage and uncertainty | jrc-ilcd-2010 |
-| c_normalize | all foreground exchange rows | Divide each same-cohort attributable numerator by positive N once. Report one service item and each physical flow in its own unit, with unscaled source quantities retained. | cp_order_handback; cp_custody; cp_utilities_supplies; cp_outlets | Per-service-item inventory and auditable source totals | jrc-ilcd-2010 |
+| c_normalize | all foreground exchange rows | Divide each same-cohort attributable numerator by positive N once. Report one service item and each physical flow in its own unit, with unscaled source quantities retained. | cp_order_handback; cp_custody; cp_utilities_supplies; cp_outlets; cp_oil_weld; c_rust_preventive_fate; c_weld_species | Per-service-item inventory and auditable source totals | jrc-ilcd-2010 |
 
 ### Data Quality Requirements
 
@@ -295,8 +354,9 @@ Keep these site evidence ledgers independently of native exchange linkage. Join 
 | unsd-cpc3-2025 | official_guidance | [UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, pp. 466, 473 and 480](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Division 88 title and fee conditions, steam-generator manufacturing services and distinct equipment maintenance or repair. |
 | unsd-isic4-2513 | official_guidance | [UNSD, ISIC Rev. 4, class 2513](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2513) | Independent activity classification for steam generating boilers and associated auxiliary plant. |
 | unsd-cpc3-parts | official_guidance | [UNSD, CPC 3.0, subclass 42342](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/42342) | Physical-parts category for steam-generating boilers and auxiliary plant, distinct from the shop service. |
-| bhel-screen-box-2025 | official_guidance | [BHEL, drum internals enquiry 002, 2 May 2025, §§2–8 and Annexes I–II](https://tenders.bhel.com/sites/default/files/NIT002-2025-05-02-03%3A57%3A08.pdf) | Named primary screen boxes and the Annex II item-count basis, complete new manufacture at vendor shop, purchaser-issued stock, reconciliation, documented return and job-work fees. A tender records offered terms. |
+| bhel-screen-box-2025 | official_guidance | [BHEL, drum internals enquiry 002, 2 May 2025, §§3.8 and 4.2, Annex I material returns and Annex II](https://tenders.bhel.com/sites/default/files/NIT002-2025-05-02-03%3A57%3A08.pdf) | Named primary screen boxes and the Annex II item-count basis, complete new manufacture at vendor shop, purchaser-issued oil, vendor application, stock and returns reconciliation, documented return and job-work fees. A tender records offered terms. |
 | bhel-drum-internals-2019 | official_guidance | [BHEL, drum internals enquiry 064, 5 October 2019, §§1–7 and GST annex](https://www.bhel.com/sites/default/files/tender-enquiry-64_-drum-internals-1570278437.pdf) | Separate boiler-project procurement with free-issue principal sheet, shop manufacture, accepted return and job-work invoices. A tender records offered terms. |
 | bhel-hrsg-2019 | official_guidance | [BHEL, NIT_45391, 4 April 2019](https://www.bhel.com/fabrication-hp-drum-internals-hrsg-and-auxiliary-boiler-projects-against-so-7843-7845-7846-and-7790) | Purchaser identifies dedicated drum internals for heat-recovery steam generators and auxiliary boilers under a work contract. |
 | seam-boiler-components | literature | [SEAM, projects, boiler parts and services](https://seamlimited.co.in/projects.php) | Supplier reports other dedicated boiler component work. Evidence is for related parts, with title conditions and any particular screen-box completion to be proven separately. |
+| epa-ap42-electric-arc-welding | official_guidance | [US EPA AP-42 §12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf), §12.19.2 and Tables 12.19-1 and 12.19-2 | Conditional process and consumed-electrode basis for measured or demonstrably compatible particulate and chemical species evidence. |
 | jrc-ilcd-2010 | official_guidance | [European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | Foreground inventory, subdivision, physical allocation, completeness and evidence quality. |

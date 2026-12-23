@@ -75,6 +75,7 @@ Declare the qualifiers in process or dataset metadata. The output measures how m
 | `collection_and_first_gate` | Include collector dispatch, pickup activity, loaded travel, gate waiting and carrier handoff work, plus the job's attributable return and corrective duties. Recognize delivery only after a weighed, documented acceptance at the first authorized receiver. Exclude the receiver's own facility operations and any independent transport after acceptance. A combined invoice needs separable collection scope and activity records. | `unsd-cpc3-94212`, `ea-consignment`, `slicker-collection`, `safety-kleen-sec` |
 | `chain_of_custody` | Record generator presentation, transfer into carrier custody, measured handoff and receiver acceptance as separately evidenced events. Record parties, related identifiers, dates and time, measured portion and status. Read authorization and contractual custody and title terms from the job file. The physical waste and any separate property interest in it stay distinct from the service. | `ea-consignment`, `aughinish-aer`, `aughinish-waste`, `slicker-accounts` |
 | `exception_closure` | Keep aborted pickups and failed or partial handoffs with the original assignment. Where eligible resubmission remains part of that assignment, count the accepted portion once on its later verified acceptance. Record a terminal return or reject transfer as a separate weighed disposition. Carry a held portion in the custody ledger until evidenced closure. Record observed residuals and losses separately and document their destination or compartment. | `ea-consignment`, `ea-rejected` |
+| `collection_vehicle_and_provider_coverage` | Attribute actual documented empty and loaded travel, starts, idle, powered collection duty and return or corrective work to the covered carrier scope. Distinguish truck-engine power-take-off from an independently fueled engine if present. Accept separately purchased operation only with evidence of its attributable activity, resources and species coverage. Count only the scope not already covered by the same provider dataset. Exclude the receiver's operation after first acceptance and activities belonging to separate collection or downstream services. | `eea-road-transport`, `epa-mobile-ghg`, `epa-heavy-road-2026`, `epa-nonroad-ci-exhaust-2021` |
 
 ## 6. Process Inventory Structure
 
@@ -90,33 +91,35 @@ Declare the qualifiers in process or dataset metadata. The output measures how m
 
 ##### Product flows
 
-###### Diesel consumed in collection duty (`collection_diesel`)
+###### Diesel supplied for collection duty (`collection_diesel`)
 
-Account for diesel used by the assigned vehicle during all attributable duty, including empty running and failed attempts.
+Account for upstream road diesel supply for the assigned vehicle's attributable burn and separately evidenced unburned losses, including empty running and failed attempts. Subtract unused returns and closing stock. Keep any verified independent engine and provider coverage separately identified.
 
-- Selected flow: Road diesel consumed by the collection vehicle
+- Selected flow: Road diesel supplied to the collection vehicle
 - Flow property / unit: Volume / L
-- Amount rule: Attributed consumed L divided by accepted cohort kg
+- Amount rule: Attributed upstream-only diesel supplied L divided by accepted cohort kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
 - Sources: `eea-road-transport`, `slicker-accounts`
 
 ###### Diesel exhaust reagent when used (`diesel_exhaust_fluid`)
 
-Record measured or stock-reconciled consumption for an equipped vehicle when this reagent is used.
+Record independently attributed actual solution supply for the equipped vehicle. Keep unused returns and stock separate from solution actually consumed in aftertreatment and from documented nonconverted losses.
 
 - Selected flow: Aqueous urea solution for diesel exhaust treatment
 - Flow property / unit: Volume / L
-- Amount rule: Attributed consumed L divided by accepted cohort kg
+- Amount rule: Attributed upstream-only aqueous urea solution supplied L divided by accepted cohort kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `eea-road-transport`
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `eea-road-transport`, `ipcc-mobile-urea-2006`
 
 ##### Waste flows
 
@@ -186,7 +189,7 @@ Use for a measured terminal reject leaving custody that still matches the modele
 
 ###### Fossil carbon dioxide from vehicle operation (`tailpipe_fossil_co2`)
 
-Use compatible measured or modelled emissions with the evidenced fossil share of the actual fuel grade. Keep the fuel production record distinct.
+Record measured fuel-origin fossil CO2 or apply a compatible factor to attributed actual burn with documented fossil-carbon basis. Keep fuel-carbon fractions disjoint from each other and from reagent-derived CO2 and linked provider coverage.
 
 - Selected flow: Fossil carbon dioxide emitted to air
 - Flow property / unit: Mass / kg
@@ -196,11 +199,12 @@ Use compatible measured or modelled emissions with the evidenced fossil share of
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
 - Sources: `epa-mobile-ghg`
 
 ###### Nitrogen oxides from vehicle exhaust (`tailpipe_nox`)
 
-Use the applicable vehicle technology and duty coverage, with a documented nitrogen dioxide equivalent mass convention.
+Use an aggregate only with compatible species coverage, actual vehicle duty, and verified NO2-equivalent mass convention. Do not infer molecular NO or NO2 from an aggregate or add separately resolved species over the same coverage.
 
 - Selected flow: Tailpipe nitrogen oxides to air as nitrogen dioxide equivalent
 - Flow property / unit: Mass / kg
@@ -210,11 +214,12 @@ Use the applicable vehicle technology and duty coverage, with a documented nitro
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
 - Sources: `eea-road-transport`
 
 ###### Fine particulate matter from vehicle exhaust (`tailpipe_pm25`)
 
-Use the evidenced exhaust size fraction. Account for relevant non-exhaust particles separately when supported.
+Use the evidenced exhaust aerodynamic fraction and applicable measurement basis, including filterable or condensable coverage where relevant. Keep brake wear, tyre wear and other non-exhaust particles separate. Do not sum the same measured mass in overlapping fractions.
 
 - Selected flow: Tailpipe particulate matter of aerodynamic diameter up to 2.5 micrometres emitted to air
 - Flow property / unit: Mass / kg
@@ -224,9 +229,115 @@ Use the evidenced exhaust size fraction. Account for relevant non-exhaust partic
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
 - Sources: `eea-road-transport`
 
-The listed exchanges are a core inventory. Assess material direct species beyond the listed cases, for example methane and nitrous oxide with compatible mobile factors. When applicable, record auxiliary water, energy, upkeep, releases and treatment of carrier-originated residues as separate exchanges. Retained oil still in custody is a stock. Observed loss requires disposition evidence. Unresolved native flow links require a dataset-specific identity check before use.
+The listed exchanges are a core inventory. Assess material releases for each actual operating source and report other distinct species only with evidence. When applicable, record auxiliary water, energy, upkeep, releases and treatment of carrier-originated residues as separate exchanges. Retained oil still in custody is a stock. Observed loss requires disposition evidence. Unresolved native flow links require a dataset-specific identity check before use.
+
+###### Biogenic carbon dioxide from oil collection vehicle exhaust (`tailpipe_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts. Apply to the actual attributed vehicle-engine source and duty, including separately evidenced pickup power where compatible and outside included provider coverage. Keep material-custody emissions separate.
+
+- Selected flow: Biogenic carbon dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust biogenic carbon dioxide kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Methane from oil collection vehicle exhaust (`tailpipe_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release. Apply to the actual attributed vehicle-engine source and duty, including separately evidenced pickup power where compatible and outside included provider coverage. Keep material-custody emissions separate.
+
+- Selected flow: Methane from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust methane kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Nitrous oxide from oil collection vehicle exhaust (`tailpipe_n2o`)
+
+Use a compatible road source measurement or a factor that explicitly covers this vehicle, fuel, aftertreatment and duties. An unrelated engine process or a coverage omission cannot provide an estimate. Apply to the actual attributed vehicle-engine source and duty, including separately evidenced pickup power where compatible and outside included provider coverage. Keep material-custody emissions separate.
+
+- Selected flow: Nitrous oxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust nitrous oxide kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `epa-mobile-ghg`; `uk-naei-road-emissions-2024`
+
+###### Carbon monoxide from oil collection vehicle exhaust (`tailpipe_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate. Apply to the actual attributed vehicle-engine source and duty, including separately evidenced pickup power where compatible and outside included provider coverage. Keep material-custody emissions separate.
+
+- Selected flow: Carbon monoxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust carbon monoxide kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
+
+###### Sulfur dioxide from oil collection vehicle exhaust (`tailpipe_so2`)
+
+Use a matched measurement of gaseous SO2 or an applicable method using actual fuel sulfur, actual fuel burned and the partition to emitted SO2. Distinguish particulate sulfate and other sulfur fates. A regulatory fuel sulfur limit or total measured sulfur alone does not establish SO2 mass. Apply to the actual attributed vehicle-engine source and duty, including separately evidenced pickup power where compatible and outside included provider coverage. Keep material-custody emissions separate.
+
+- Selected flow: Sulfur dioxide from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust sulfur dioxide kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`; `epa-road-fuel-sulfur`
+
+###### Ammonia from collection road vehicle exhaust (`tailpipe_nh3`)
+
+Use for measured or matched verified emissions of ammonia from actual road engine operation and exhaust control, including slip from documented selective catalytic reduction if relevant. A purchase or use of urea solution alone does not determine ammonia released. Do not ascribe ammonia from the waste or downstream treatment to the road source.
+
+- Selected flow: Ammonia from collection vehicle exhaust to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct exhaust ammonia kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `uk-naei-road-emissions-2024`; `epa-heavy-road-2026`
+
+###### Carbon dioxide from actual diesel exhaust reagent use (`urea_reagent_co2`)
+
+Use only for reagent-derived CO2 from an actual operated urea-based aftertreatment system. Record the mass of solution consumed in that system and the documented urea mass fraction, or use independently evidenced reagent-specific release. Keep fuel-carbon combustion and upstream solution manufacture disjoint. A combined measured tailpipe value cannot be added to its own estimated reagent share. Record verified reagent carbon origin for native binding and preserve an unresolved identity when it is unknown.
+
+- Selected flow: Carbon dioxide to air from urea-based exhaust aftertreatment
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed reagent-derived carbon dioxide kg divided by accepted cohort kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_vehicle_resources`
+- Sources: `ipcc-mobile-urea-2006`
 
 ## 7. Allocation and Co-product Handling
 
@@ -244,7 +355,8 @@ The listed exchanges are a core inventory. Assess material direct species beyond
 | `cp_scope_and_dispatch` | industrial_oil_collection | scope and carrier activity | procurement, classification, dispatch and custody register | order, fee line, oil transaction terms, job ID, origin class, equipment type, waste code, carrier and receiver authorizations, vehicle, consignment, load and portion IDs, event and status, timestamp, actual loaded and empty activity, retry links | Match service and classification records to every dispatched assignment. Cross-check vehicle duty with contemporaneous logs and use non-identifying site keys in shared records. | count, km, min | each order, attempt and custody event | original dispatch window through linked closures and attributable vehicle return | eligible manufacturing sites, carrier and authorized first receiver | Deduplicate assignments and visits separately. Keep cancelled and zero-acceptance attempts and link later closures to originating jobs. | contract or invoice line, authorization and classification record, dispatch and custody chain |
 | `cp_receiver_mass` | industrial_oil_collection | accepted net mass and physical transfer | witnessed weigh record and receiver decision | job and consignment, vehicle, load and portion IDs, timestamp, weight units, gross and tare or verified net reading, scale ID, calibration, witness, qualifying grade and portion, receiver disposition and revision | Match independently measured receiver tickets to the acceptance decision and the pickup record. Confirm comparable weight pairs or isolate accepted portions. Reconcile duplicated or corrected entries. | kg | each handoff and corrected or partial decision | same cohort, including first eligible acceptance after reattempt | carrier handoff and authorized receiving gate | Sum only unique, positively accepted net as-received eligible kg once over a closed cohort. Track reject and retained portions separately. | signed or authenticated acceptance, witnessed ticket, calibration and weighing-pair evidence |
 | `cp_exception_balance` | industrial_oil_collection | material closure and exceptions | carrier mass and exception ledger | source mass and uncertainty, initial and final retention, portion ID, terminal reject or return weight, corrections, measured additions, documented loss and destination, incident record | Match independent pickup and receiver evidence where available. Trace closed, transferred and outstanding portions to actual custody records and preserve evidence for a reconstructed pickup weight. | kg, count | each exception and cohort boundary | same dispatch cohort through exception closure | generator, carrier custody and terminal recipient | Count newly picked up material once and reconcile with accepted and separate terminal outputs and any evidenced stock change. | source weights or documented reconstruction, incident and signed rejected-load records, independent custody checks |
-| `cp_vehicle_resources` | industrial_oil_collection | attributable consumption and emission factors | telemetry, fuel and reagent records, verified measurement or model record | vehicle, fuel grade and blend, issued and returned L, opening and closing stocks, fuel use by activity, loaded and empty km, stationary engine minutes, engine and exhaust-control class, species, factor provenance, activity basis and uncovered modes | Reconcile measured consumption or issues and stock by vehicle. Match the receiver and dispatch cohort. Map factors to observed duty or review direct measurements. | L, km, min, kg | each duty and issue, stock boundary and model stratum | same dispatch cohort and all linked duties | carrier vehicle and depot | Sum attributed consumption and species masses after subdivision. Retain loaded, empty and stationary duty separately without duplicating uses. | meter checks, vehicle logs, stock reconciliation, factor documentation and coverage |
+| `cp_vehicle_resources` | industrial_oil_collection | attributable consumption and emission factors | telemetry, fuel and reagent records, verified measurement or model record | vehicle category and engine, emission tier or model year, fuel grade and blend and actual sulfur, issued and unused returned L, opening/closing stocks and independently evidenced loss fate, verified burn by activity, coarse loaded and empty km and start or idle events, attributable powered pickup, reagent concentration and density and actual consumed quantity with stock and losses, active controls, covered modes and pollutant factor/measurement basis, exact provider scope and uncovered activity | Reconcile supply and actual consumption separately for each resource and engine. Match the dispatch cohort. Verify real vehicle and pump duty classifications, relevant controls, tested periods, compatible measurement or factors and included provider coverage before attribution. | L, km, min, kg | each duty and issue, stock boundary and model stratum | same dispatch cohort and all linked duties | carrier vehicle and depot | per 1 kg reference flow | meter checks, vehicle logs, stock reconciliation, factor documentation and coverage |
+
 
 ### Calculation Rules
 
@@ -253,7 +365,9 @@ The listed exchanges are a core inventory. Assess material direct species beyond
 | `cohort_accepted_mass` | completed_collection, oil_accepted_at_receiver | Let A be the sum of corrected, unique net kg of eligible accepted portions of the same closed dispatch cohort, including later eligible closure on the original service. Require finite A greater than zero. Withhold normalized totals while material assignments, linked burdens or their disposition remain unresolved. | accepted portion evidence, paired net mass records, dispatch and exception ledger | accepted cohort kg | `ea-consignment`, `ea-rejected` |
 | `custody_mass_balance` | physical waste exchanges and retained material | Reconcile attributable opening stock plus new pickup and evidenced additions with accepted mass, terminal returns and rejects, documented losses and closing stock. Count no internal repeat as a fresh pickup or terminal transfer. Explain differences against scale and reconciliation uncertainty and label dependent reconstruction. | pickup records, receiving evidence, exception and stock ledger, incident records | net mass balance, uncertainty and unresolved difference | `ea-consignment`, `ea-rejected`, `aughinish-waste` |
 | `normalize_matched_inventory` | all included exchanges | Sum each attributable quantity over the assignments and closed exception work that determine A, including zero-acceptance activity in the same cohort, then divide by A. Use A divided by A for accepted physical waste and one separate reference service product. Use the ratio of totals and disclose job-group coverage. | attributable consumption and duty, physical exchanges, direct emission records, accepted cohort kg | exchange amount per reference flow | `ea-consignment`, `eea-road-transport` |
-| `distinct_species_totals` | direct emissions | Sum separately for each species the observed mass or compatible non-overlapping activity times corresponding factor, with correct units, fuel share, vehicle and duty. Include applicable loaded, empty, starting and stationary duty. Check any linked operation dataset for embedded direct releases and avoid duplicating them. | emitted mass or compatible factor and activity, source fuel and engine specification, dataset boundary | species kg before normalization and disclosure of missing mode coverage | `eea-road-transport`, `epa-mobile-ghg` |
+| `collection_diesel_supply_and_burn` | Road diesel and documented separate fuels | For each verified grade and source pool reconcile opening usable stock plus receipts and transfers in with closing stock, unused returns and transfers out, actual burn and evidenced noncombustion losses. A recorded issue is valid as fuel burn only after unused internal returns, drainage, bypass and recirculation and other noncombustion uses have been accounted for. Net attributable upstream supply for direct modeling equals actual burn plus separately documented attributable unburned loss once. Keep verified containment, managed waste or environmental fate of losses independent; an unexplained stock gap does not establish fuel burn or release. Handle actual fuel grade differences as separate supplier exchanges and source groups before combining compatible units. For vehicle-engine pickup power use the original engine inventory and disjoint duty intervals. Do not add the same fuel or source window for an assumed independent pump. Use an inclusive purchased operation only for its verified matching component. Keep all other service amounts and closure-related returns identified on the original cohort. | Actual grade, measured fuel and duty records, net stock, unused returns, loss and fate, scope and ownership attribution | Unnormalized attributable upstream supply L, net fuel burned or other relevant mode activity, and distinct fuel-loss fates | `eea-road-transport`, `epa-mobile-ghg`, `epa-heavy-road-2026`, `epa-nonroad-ci-exhaust-2021` |
+| `urea_solution_carbon_dioxide` | Direct CO2 from urea aftertreatment use | Use measured reagent-specific release or estimate from attributable solution actually consumed in the verified aftertreatment equipment. With compatible measured solution mass, multiply the consumed solution kg by its verified urea mass fraction and by 44/60 kg CO2 per kg urea on the IPCC stoichiometric basis. Convert recorded litres only using actual compatible solution density. Reconcile records to stock, consumed quantity, unused or returned solution, overflow and documented unburned or unreacted losses. Exclude any documented unused or unreacted portions. Do not infer urea concentration or usage from diesel litres, fleet class or purchase invoices alone. If a measured or modeled tailpipe CO2 mass already includes the reagent contribution, do not add the separate estimate to it. Use a verified disjoint partition for fuel and reagent origin and keep unsupported separation as a gap. Keep the upstream solution supply separate. | Verified actual solution mass or litres and density, actual delivered grade and urea fraction, evidenced operating aftertreatment consumption or compatible specific measurement, source and provider coverage | Unnormalized attributable reagent-derived CO2 kg, separate from fuel carbon and compatible covered scope | `ipcc-mobile-urea-2006`, `eea-road-transport` |
+| `distinct_species_totals` | direct emissions | Use measured source mass or sum compatible activity multiplied by corresponding species factors across disjoint loaded, empty, start, idling, pickup power and return duty. Match actual vehicle or independent engine class, fuel and controls, local geography and source window. Use actual burn for fuel-based rates and actual applicable mode-specific distance, start count, work or time for other rates. Verify powered pickup coverage separately. A generic ordinary idle rate applies only when compatible with the observed powered pickup source. For gaseous SO2 use matched measured mass or apply the verified actual sulfur fraction and compatible sulfur-to-SO2 partition to actual burned fuel mass. Distinguish particulate sulfate and document the sulfur conversion basis. Keep only one aggregate or disjoint constituent representation for the corresponding NOx source coverage. Separate fuel-origin fossil and biogenic CO2 on one carbon basis and distinguish evidenced reagent CO2 from fuel carbon. A provider total can replace only covered compatible activities and substances, and an estimate cannot overlap measured or provider mass. Keep outstanding actual material-custody release, stock, receiver fate and unquantified species distinct. | emitted mass or compatible factor and activity, source fuel and engine specification, dataset boundary | species kg before normalization and disclosure of missing mode coverage | `eea-road-transport`, `epa-mobile-ghg` |
 
 ### Data Quality Requirements
 
@@ -299,3 +413,9 @@ The listed exchanges are a core inventory. Assess material direct species beyond
 | aughinish-waste | handbook | [Aughinish Alumina, Waste Management Manual, rev. 09, section 6.33, 2019, as submitted to the Irish EPA, retrieved 2026-11-30](https://leap.epa.ie/docs/af28f2f5-6218-4233-8fd4-8e52a12fbd19.pdf#page=56) | Industrial buyer example requiring competitive contracted off-site waste oil service, shipment note and contractor weight, for a broader input and disposal scope |
 | eea-road-transport | method_factor | [EEA, EMEP/EEA Air Pollutant Emission Inventory Guidebook 2023, road transport chapter and appendices, retrieved 2026-11-30](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023) | Vehicle-specific road exhaust factor scope, species and activity basis |
 | epa-mobile-ghg | method_factor | [US EPA, Emission Factors for Greenhouse Gas Inventories, 2025, Tables 2 and 4, retrieved 2026-11-30](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf) | Examples of fuel-based and vehicle-activity-based greenhouse gas factors, subject to geography, grade and duty fit |
+| uk-naei-road-emissions-2024 | official_guidance | [UK National Atmospheric Emissions Inventory, Road Transport Emission Factors for the 2024 NAEI, process methods](https://naei.energysecurity.gov.uk/sites/default/files/2026-04/2024_Road_Transport_Emission_Factor_Note.html) | Explains vehicle-specific activity matching, distinctions between hot and cold-start exhaust and abrasion, and conditional diesel catalyst and sulfur effects. National fleet-weighted factors do not establish the actual service route rates. |
+| epa-heavy-road-2026 | method_factor | [US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, Table 1-1, §§2–5](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf) | Describes applicable engine, control and mode distinctions for heavy-duty vehicle evidence. A US dataset or averaged factor is not assumed to transfer to an England route. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9.7](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf) | Documents gaseous sulfur dioxide measurement-factor activity basis and a separate sulfur partition. Verify grade and actual road duty before use. |
+| epa-road-nox-basis | official_guidance | [US EPA, What pollutants are included in oxides of nitrogen in MOVES?](https://www.epa.gov/moves/what-pollutants-are-included-oxides-nitrogen-moves) | Clarifies aggregate NOx coverage and relationship to individually reported nitrogen compounds. Verify the actual conversion and coverage of the chosen model. |
+| ipcc-mobile-urea-2006 | method_factor | [IPCC 2006 Guidelines, Volume 2, Chapter 3, §§3.2.1.1 and 3.3.1.1, Eqs. 3.2.2 and 3.3.4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Separates noncombustive CO2 from consumed urea additive by documented mass purity. No default additive consumption or blend is transferred. |
+| epa-nonroad-ci-exhaust-2021 | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2, 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Supports checking the actual independent nonroad engine, duty, controls and fuel sulfur; its factors do not automatically apply to truck power-take-off operation. |

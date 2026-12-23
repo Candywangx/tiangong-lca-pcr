@@ -183,6 +183,38 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`jrc-fdm-bref-2019`
 
+###### 送处理的进料小麦粉捕集粉尘（`captured_flour_dust_to_treatment`）
+
+记录本路线进料段捕集且实际送废物处理的已识别小麦粉粉尘。复用、退回及暂存材料按实际去向分别记录。
+
+- 选定流：送处理的捕集小麦粉粉尘
+- 流属性/单位：质量 / kg
+- 数量规则：归属净质量除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_flour_intake_dust`
+- 来源：`jrc-fdm-bref-2019`；`hb-wheat-flour-silo-filtration`
+
+##### 基本流
+
+###### 小麦粉进料排入室外空气的可过滤颗粒物（`flour_intake_dust_to_air`）
+
+纳入预磨小麦粉卸料、料仓排气或送入湿法分离时经证实排至室外的释放。匹配捕集之后的实际排口或证实的无组织源，记录测定粒级。
+
+- 选定流：排入室外空气的可过滤颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：归属净质量除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_flour_intake_dust`
+- 来源：`jrc-fdm-bref-2019`；`hb-wheat-flour-silo-filtration`
+
 ### 过程：淀粉脱水、干燥及散装放行 (`drying_release`)
 
 #### 输出
@@ -251,7 +283,7 @@ sync_with: pcr.en-US.md
 
 ###### 排入空气的可过滤颗粒物（`dryer_particulate_to_air`）
 
-按源测试或其他有依据的数据核算干燥或散装装运排口的可归属排放，并记录粒径定义和环境介质。捕集粉尘保留在实物残余物或返工台账。
+按源测试或其他有依据的数据核算干燥或散装装运排口的可归属排放，并记录粒径定义和环境介质。捕集粉尘保留在实物残余物或返工台账。依据 flour_intake_dust_fate 核对共用排口覆盖。
 
 - 选定流：排入空气的可过滤颗粒物
 - 流属性/单位：质量 / kg
@@ -299,7 +331,7 @@ sync_with: pcr.en-US.md
 
 ###### 外购蒸汽（`purchased_steam`）
 
-仅在外购蒸汽供给已声明边界时记录，并依据已记录的返回界面作调整。若厂内产热，逐项记录实际燃料、装置投入和排放，合并时抵销内部蒸汽转移。
+仅在外购蒸汽供给已声明边界时记录，并依据已记录的返回界面作调整。厂内蒸汽保留为内部转移，按 onsite_gas_supply_balance 核对实际燃气供应与单独计量的外购蒸汽。
 
 - 选定流：外购蒸汽
 - 流属性/单位：能量 / MJ
@@ -310,6 +342,21 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`jrc-fdm-bref-2019`
+
+###### 实际厂内产热用管输天然气（`onsite_natural_gas`）
+
+纳入合格厂内产热实际耗用的管输天然气和有凭据的可归属未燃损失。识别实际设备、燃气组成和热值基准。其他燃料按证据另列。
+
+- 选定流：管输天然气
+- 流属性/单位：能量 / MJ
+- 数量规则：归属供气能量 MJ 除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_onsite_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
 
 #### 输出
 
@@ -343,6 +390,53 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`jrc-fdm-bref-2019`
 
+##### 基本流
+
+###### 厂内燃气燃烧排入空气的化石二氧化碳（`onsite_gas_fossil_co2`）
+
+依据实际燃烧排放及经核实的化石碳来源。经证实的非化石碳比例单独核算。
+
+- 选定流：排入空气的化石二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属净质量除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_onsite_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内燃气燃烧排入空气的甲烷（`onsite_gas_methane`）
+
+采用有代表性的燃烧尾气实测值或适用因子。另行追踪有凭据的未燃损失及其去向。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：归属净质量除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_onsite_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 厂内燃气燃烧排入空气的一氧化二氮（`onsite_gas_nitrous_oxide`）
+
+依据实燃排放中的一氧化二氮实测值，或与设备、负荷和控制匹配的因子。一氧化二氮与氮氧化物分开。
+
+- 选定流：排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：归属净质量除以同批正的验收放行粉末净质量 A。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`record_onsite_gas`
+- 来源：`epa-ap42-natural-gas-combustion`
+
 ## 7. 分配与联产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -366,6 +460,8 @@ sync_with: pcr.en-US.md
 | `record_utilities` | `site_utilities_residues` | 电力、热力及实际清洗投入 | 仪表、设备运行、燃料或供应及耗用记录 | 仪表层级；场址及适用产线份额；电量；供热来源及凭证；有蒸汽时的供应和返回条件；实际燃料及化学品身份与用量；生产、空转、清洗和返工时段 | 优先采用设备及支路仪表差值。否则采用实测负荷和配对运行时长，或其他有依据的物理因子，并与总供给核对。 | kWh；MJ；kg 或供应方单位 | 按批次或核算时段 | 相同批次及其可归属的停机和返工 | 湿法装置、干燥器、清洗及实际处理 | 每 1 kg 参考流 | 基准核对、负荷证据和共用分配记录 |
 | `record_residues` | `site_utilities_residues` | 各残余物去向及废水 | 称量、废物转移、流量计和混合样 | 废物流；净重或体积；固体含量；采样期间；适用污染物浓度；处置和处理；最终排口或接收方；责任方 | 称量各独立废物，将废水量与排口记录核对，并配对有代表性的样品和流量。区分内部排水、混合废水、厂外转移和任何直排环境的排口。 | kg；m3；kg/m3 或样品原始单位 | 每次外运或有代表性的废水配对时段 | 同批次或周期内的生产、清洗与处理 | 容器、排水、处理及有记录的外部界面 | 每 1 kg 参考流 | 转移凭证、采样质量、仪表检查和处理依据 |
 | `record_air` | `drying_release` | 大气尾气和粉末捕集 | 排放源测试、运行日志及过滤记录 | 排放源及环境介质；采样方法和粒径基准；浓度；尾气流量及时长或适用因子及活动量；固体捕集量；湿度或干燥失重 | 匹配测试和运行条件。使用经校准的观测或针对实际排放源有依据的计算，单独核对捕集量和实际排放量。 | kg；过程计量单位 | 代表性工况及工艺改变后 | 同一产线及可比运行期间 | 干燥器、粉末处理及实际排放点 | 每 1 kg 参考流 | 排放源测试、尾气记录、捕集物衡算及方法不确定性 |
+| record_flour_intake_dust | intake_fractionation | 进料粉尘捕集与对外排放 | 进料、排口监测及残余物记录 | 粉料和批号、出料点、捕集控制、外排与工况、粒级及实测质量或配对浓度和流量、捕集量和去向 | 匹配进料实际对外源、时段和粒级。称量捕集物并核实去向。 | 排放及废物 kg，原始浓度及流量 | 代表性运行及每次移交 | 匹配放行批组 | 实际进料设备、捕集和对外源 | 每 1 kg 参考流 | 排口和捕集称量、粒级及去向证据 |
+| record_onsite_gas | site_utilities_residues | 实际燃气供应、实燃及排放 | 供气、燃烧器计量及运行日志、排放实测或因子资料 | 实际燃气等级、组成和碳来源，设备、排口及批组，计量参比温压或热值、点火和负荷、控制设施、未燃去向及排放覆盖 | 核对供应和实燃，核查吹扫、旁路或退回，匹配排口实测或适用因子。 | MJ 或有基准的标准 m³，排放 kg | 每个运行和监测时段 | 同一放行批组及结转 | 实际产热设备和排口 | 每 1 kg 参考流 | 燃料与表计记录、工况、排放覆盖和因子匹配 |
 
 ### 计算规则
 
@@ -375,6 +471,9 @@ sync_with: pcr.en-US.md
 | `release_normalisation` | 所有清单行 | 将该批次组各交换的可归属总量除以以 kg 计的 A，报告每 1 kg 参考流的交换量。多个批次使用可归属量总和与合格放行量总和的比值。将实物发运量与服务参考流分列，两者使用同一份放行记录。 | 已验收放行质量 A；批次组可归属交换总量 | 每 1 kg 参考流的交换量 | `eu-pef-method-2021` |
 | `mass_water_solids_closure` | 所有配对投入、转移和库存 | 核对入料加期初库存与外部转移、实测或有依据支持的工艺损失及期末库存。分别检查总质量、干物质及水分。区分外部加水和内部循环水、尾气水分、产品与废物中水分、废水和实际返回的凝结水。以相同湿基计量口径记录小麦粉、淀粉粉末、面筋、水溶物、废物和有依据的损失中的干物质。不得以推算的蒸发量冲抵干物质差额。依据计量和采样不确定性确定场址容差，报告带正负号的平衡差并调查超限。 | `record_intake`; `record_fractions`; `record_release`; `record_water`; `record_residues`; `record_air` | 批次组的湿质量、干物质及水量闭合结果，以及以消耗小麦粉干物质为基准的粉末干物质收率 | `jrc-fdm-bref-2019`; `vito-starch-pcr-2015` |
 | `actual_driven_shares` | 共用负荷及分阶段核算截点 | 对每项共用负荷，以适用分支或工单的因子量除以同期全部使用方的因子总量。计算所得份额仅用于未能细分的余额。估算期间配对的废水负荷时，将实测废水体积与按流量配对的代表性污染物浓度用可相容单位相乘后汇总。单独报告采用的时长或干固体份额代理及归属结果的敏感性。 | `record_fractions`; `record_water`; `record_utilities`; `record_residues` | 已归属及剩余的能耗、用水及处理量和计算依据 | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |
+| flour_intake_dust_fate | flour_intake_dust_to_air; captured_flour_dust_to_treatment | 对证实的对外源采用实测质量或将同参比状态的代表性浓度与流量、时长相乘并换算为 kg。按净质量区分捕集物的复用、退还、留存及外送。对共有排口同一粒级仅核算一次，核对干燥和散装装运覆盖，披露未解决量。以正的 A 归一化。 | record_flour_intake_dust; record_air; eligible_release | 可归属的实际对外释放和捕集废物 kg | jrc-fdm-bref-2019; hb-wheat-flour-silo-filtration |
+| onsite_gas_supply_balance | onsite_natural_gas | 按燃料和设备核对期初库存、供应、实燃、其他用途、归属未燃损失、退回及期末库存。确认点火且核对计量下游吹扫、旁路及退回后，才把燃烧器读数作为实燃量。供应计入归属实燃及有凭据的归属未燃损失，另追踪其去向。厂内蒸汽为内部转移，外购蒸汽以外部交付界面计量。 | record_onsite_gas; record_utilities; eligible_release | 归属供应 MJ 和各设备及期间实燃量 | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
+| onsite_gas_release_load | 厂内实燃排放 | 优先采用各物种、排口与时段的代表性净实测质量，或将浓度与流量按相容温压、干湿及适用氧基积分。未覆盖的部分仅用实燃量乘匹配实际设备、燃料、负荷和控制的因子，以标准体积或相符高低位热值换算。仅当验证适用时才将锅炉因子用于干燥器。已测综合排口覆盖仅计一次，单列现场燃烧时选用仅供气的背景。另列有依据的实质物种和不确定性，按正的 A 归一化。 | record_onsite_gas; onsite_gas_supply_balance; eligible_release | 归属于各物种、设备和工况的释放 kg | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
 
 ### 数据质量要求
 
@@ -410,5 +509,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc3-manufacturing-services-2025 | official_guidance | [联合国统计司《中央产品分类》3.0 版解释说明，2025 年 6 月 30 日，PDF 第 473–474 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | 第 88 部类所有权和加工费用条件、88162 子类和相邻的 88161 谷物制粉 |
 | jrc-fdm-bref-2019 | official_guidance | [欧盟委员会联合研究中心《食品、饮料和乳品行业最佳可行技术参考文件》，JRC118627，2019 年，第 14.2.2 节及图 14.6、第 14.3 节](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf) | 小麦粉分离、淀粉精制、独立面筋和水溶物路线，以及公用工程与排放依据要求 |
+| hb-wheat-flour-silo-filtration | literature | [HB-Technik，小麦粉筒仓及空气分离过滤选项](https://www.hb-technik.at/en/products/silo-systems/indoor-silo-angular-fluidized-bed) | 说明潜在设备配置，实际安装、排放和去向须经现场核实。 |
+| epa-ap42-natural-gas-combustion | official_guidance | [美国环保署 AP-42，天然气燃烧第 1.4 节](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，第 1.4.3 节及表 1.4-1、1.4-2 | 实际燃气燃烧物种和匹配设备、燃料、工况及控制的因子依据。 |
 | vito-starch-pcr-2015 | literature | [Boonen 与 Vercalsteren 为 Starch Europe 编写的《淀粉行业产品类别规则》，2015 年，附录 A 第 20 页和第 24 页及附录 B 第 4.5.3 节](https://starch.eu/wp-content/uploads/2015/05/PCR-for-starch-industry-products-report-2015.pdf) | 区分湿法分离和原淀粉粉末后处理与改性及转化，为本服务分配提供干物质和过程细分依据 |
 | eu-pef-method-2021 | official_guidance | [欧盟委员会建议 (EU) 2021/2279，附录 I 第 3.2.1–3.2.2 节及第 4.5 节](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 参考流和系统边界原则及多功能过程处理 |

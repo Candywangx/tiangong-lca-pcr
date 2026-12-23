@@ -72,7 +72,7 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
 | boundary_owner_acceptance | 订单、主要实体及放行 | 核验单列制造费用、连续客户所有权、指定瓶体为主要实体，以及记录符合性和安全判定后的实际交还与验收。实体移交与计费服务分别记录。 | `unsd-cpc3-notes-2025`; `wax-wine-custom-bottle`; `stage-left-conversion` |
-| boundary_workshop | 工坊前景系统 | 纳入实际接收、内部搬运、准备、制造、首次检验、验收前返工、可归属辅助活动及交付包装。区分另行销售的货品、纯设计订单、维修、其他制造及单独建模的运输或现场活动。 | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |
+| boundary_workshop | 工坊前景系统 | 纳入实际接收、内部搬运、准备、制造、首次检验、验收前返工、可归属辅助活动及交付包装。区分另行销售的货品、纯设计订单、维修、其他制造及单独建模的运输或现场活动。 工单应识别实际采取的完整瓶体装配、干式作业或湿式玻璃作业，依据工坊凭证区分。不能因灯具销售推定进行切削、使用冷却水或发生环境排放。 | `unsd-isic4-lighting`; `shannon-bottle-lamps`; `stage-left-conversion`; `eu-ilcd-general-lca` |
 | boundary_residuals | 剩余物与排放途径 | 依据实际保管或交接记录追溯未用及拒收的客有返还物，并与处置分开。按材料和实际去向记录移交给接收方的废物。适用时，将外送处理废水及有证据的各项直接排放分别列为原子流，并记录直接排放的受纳环境介质。 | `unsd-cpc3-notes-2025`; `eu-ilcd-general-lca` |
 
 ## 6. 过程清单结构
@@ -118,6 +118,34 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`wax-wine-custom-bottle`；`eu-ilcd-general-lca`
+
+###### 灯座用橡胶瓶颈转接件（`rubber_bottle_neck_adapter`）
+
+有料号且实际单独领用橡胶转接件装配瓶颈灯座时纳入。已随灯座组件计入的套件部件不另设产品交换。
+
+- 选定流：灯座用橡胶瓶颈转接件
+- 流属性/单位：质量 / kg
+- 数量规则：经核实的可归属净量 kg 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 件参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`westinghouse-bottle-adapter`
+
+###### 瓶玻璃湿作业用市政供水（`wet_glass_municipal_water`）
+
+仅在有凭证的湿式玻璃作业实际补充市政水时纳入。只计新增供水，内部循环在作业台账核对。
+
+- 选定流：瓶玻璃湿作业用市政供水
+- 流属性/单位：体积 / m3
+- 数量规则：经核实的可归属净量 m3 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 件参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`doe-glass-wet-work`
 
 ###### 外购可换灯泡灯座（`lamp_holder`）
 
@@ -223,6 +251,34 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 
 ##### 废物流
 
+###### 送处理的单独分离玻璃钻孔污泥（`glass_drilling_sludge`）
+
+有单独废物接收凭证并实测湿净质量时，计入从湿钻孔液中单独分离的污泥。已计入混合玻璃废物或随废液移交的残余物不再计。
+
+- 选定流：送处理的单独分离玻璃钻孔污泥
+- 流属性/单位：质量 / kg
+- 数量规则：经核实的可归属净量 kg 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 件参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`doe-glass-wet-work`
+
+###### 送处理的玻璃湿钻孔废水（`glass_wet_work_wastewater`）
+
+仅计实测且实际移交处理的作业废水，含随该股废水转移的悬浮物。与内部循环留存量、已单独转移的固体和经核实的直接排放分开。
+
+- 选定流：送处理的玻璃湿钻孔废水
+- 流属性/单位：体积 / m3
+- 数量规则：经核实的可归属净量 m3 除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 件参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`doe-glass-wet-work`
+
 ###### 移交废物接收方的分类玻璃残余物（`glass_waste`）
 
 用于实际分类并作为废物移交的玻璃碎片、切余及破损瓶。适用时记录委托方处置授权，并记录接收方和处理路径。
@@ -282,7 +338,7 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 | cp_order_release | bottle_luminaire_manufacture | 参考服务和委托方产权保管 | 服务订单及交还台账 | 订单、单列费用及付款或结算记录；所有权条款；瓶体及灯具标识；瓶体状态；验收配置；检验引用及判定；授权验收、时间及首次交还；拒收、取消、暂存和返工标识 | 将客供物件接收和单列费用对应到同一灯具与批准的符合性记录。用签收验收记录，或匹配的送达记录与有日期的客户验收，核实实际首次验收。 | item | 每次接收、状态变更和交还 | 每个适用工单从接收到首次验收交还或其他有据的结案 | 指定固定工坊及对应交还活动 | 每组已结案订单按唯一灯具记录首次验收数量，其他状态分列 | 订单条款、费用凭证或结算记录、接收记录、检验记录及验收凭证按工单和灯具标识对账 |
 | cp_stock_mass | bottle_luminaire_manufacture | 实物投入、库存及灯具转移 | 库存和皮重台账 | 批次或物件标识；实际包装及部件；期初、收货、领用、退库及期末记录；净重和皮重；对应灯具及配置 | 依据批次记录核对部件领用和未用部件退库。分别称量瓶体和放行灯具并核验皮重。包装单独称量，保留实际供应方标识及实测或有凭证的批次质量。 | kg | 每次接收、库存移动、包装或放行 | 已结案工单的全部匹配活动，含有记录的继转量 | 指定工坊、分配库位及交付包装点 | 按工单和材料匹配交易及净质量，区分客户所有物与采购库存 | 出入库凭证、供应记录、核验后的称量结果及对账报告 |
 | cp_meter | bottle_luminaire_manufacture | 工坊电力 | 用电分表与作业日志 | 电表标识及范围；供应方；起止读数或分时 kWh；时间；活动及工单；共用驱动量及其他负荷 | 用经核验的分表或便携式电能表计量实际作业，含初次符合性检查和返工重检。使不重叠的计量时段与活动对应，并按实测总量核对共用负荷分配。 | kWh | 每个适用的计量活动或共用计量时段 | 已结案工单组的记录作业，含有据继转部分 | 工坊供电及单独识别的设备或线路 | 汇总直接量与按有据物理驱动量分配的共用实测量 | 电表核验、原始读数、作业日志及归属对账 |
-| cp_fates | bottle_luminaire_manufacture | 返还、废物和观测到的排放 | 剩余物及排放台账 | 工单和剩余物标识；形态及组成；净质量；保管、暂存或再利用状态；接收方和去向；如有排放则记物质和介质；日期及数量 | 将玻璃瓶、灯具、剩余物标识与实际业主签收记录和分类废物凭证核对。使用现场记录追溯接收方、去向及有证据的直接排放。分别记录有据的零与证据缺失。 | kg 或流的实测单位 | 每次移动或有记录的排放时段 | 已结案工单组的全部归属活动及去向记录 | 工坊暂存、向委托方交还以及持证或另有凭证的接收方 | 按标识、目的地及去向汇总不同外部流；内部库存单独对账 | 皮重记录、保管台账、废物凭证、排放证据和差异登记表 |
+| cp_fates | bottle_luminaire_manufacture | 返还、废物和观测到的排放 | 剩余物及排放台账 | 工单和剩余物标识；形态及组成；净质量；保管、暂存或再利用状态；接收方和去向；如有排放则记物质和介质；日期及数量；实际安装件和玻璃作业方式、计量及复位、补水及库存、含水污泥实测皮重及适用的水分、出流量、独立接收方及已证实的排口 | 将玻璃瓶、灯具、剩余物标识与实际业主签收记录和分类废物凭证核对。使用现场记录追溯接收方、去向及有证据的直接排放。分别记录有据的零与证据缺失。 | kg 或流的实测单位、m3 | 每次移动或有记录的排放时段 | 已结案工单组的全部归属活动及去向记录 | 工坊暂存、向委托方交还以及持证或另有凭证的接收方 | 按标识、目的地及去向汇总不同外部流；内部库存单独对账 | 皮重记录、保管台账、废物凭证、排放证据和差异登记表 |
 
 ### 计算规则
 
@@ -290,6 +346,7 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 | --- | --- | --- | --- | --- | --- |
 | calc_first_accepted | reference_product | 汇总已结案工单组中符合条件、首次实际交还并验收的唯一灯具计数为 N。去除重复放行；单列失败工单且不增加服务计数。 | cp_order_release | N，验收件数 | `unsd-cpc3-notes-2025`; `stage-left-conversion` |
 | calc_material_balance | 材料投入、转移与剩余物 | 按各材料及客有物料或工坊库存台账，以期初加流入对账期末库存、验收灯具中的材料、退还的客有物、废物及有据排放。抵消内部移动。以各组成质量核对不含包装的成品净质量。分别记录未解释差异和计量不确定性。 | cp_stock_mass, cp_order_release, cp_fates | 各类物料质量总量和差异 | `eu-ilcd-general-lca` |
+| calc_mount_and_wet_glass | rubber_bottle_neck_adapter; wet_glass_municipal_water; glass_drilling_sludge; glass_wet_work_wastewater | 单独领用的安装件独立计量，核对装配、未用及废弃量。湿作业按计量新增水及期初水量与期末量、移交和有凭证损失核对。分离污泥按实测毛重扣除皮重，保留湿质量和含水率。只有接收记录证明物料去向不重叠时才分别计量液相和固相。污泥混入废液一并移交时只计一次废液。直接排放按实际介质另行核实。各归属原始量统一交由 N 归一化。 | cp_stock_mass; cp_fates; calc_first_accepted | 匹配工单的可归属原始 kg 与 m3 | `westinghouse-bottle-adapter`; `doe-glass-wet-work` |
 | calc_meter_total | site_electricity | 按计量时段汇总互不重叠的直接电量与可归属共用电量。按照时段对全部活动对账，未归属量分列。 | cp_meter, cp_order_release | 可归属 kWh 及对账结果 | `eu-ilcd-general-lca` |
 | calc_per_accepted_item | 所有前景清单行 | 每项经对账的交换总量除以正数 N 一次并保留分子单位。纳入可归属失败工单及返工的实测负荷，未结案数量待纳入结案工单组时计入。 | N; cp_stock_mass; cp_meter; cp_fates | 每 1 件参考流的各项交换量 | `eu-ilcd-general-lca` |
 
@@ -332,4 +389,6 @@ CPC 3.0 第 88 部门规定加工费用、实体投入和产出所有权的条�
 | shannon-bottle-lamps | literature | [Shannon Lamp Service，定制肯塔基波本威士忌瓶台灯](https://www.shannonlamp.com/ky-bourbon-lamps) | 以客供玻璃瓶在工坊制灯，与销售库存灯具区分；支持部件与灯罩选项。 |
 | stage-left-conversion | literature | [Stage Left Lux，旧物改制照明服务](https://www.stageleftlux.co.uk/lighting-conversion-upcycling-service) | 独立收费的业主物品改制、首次检验与交还。其其他技术超出本规则范围。 |
 | stage-left-whisky-bottle | literature | [Stage Left Lux，尊尼获加威士忌瓶定制台灯](https://www.stageleftlux.co.uk/recent-projects/jonnie-walker-bottle-lamp) | 具名工坊完成的客委托瓶体台灯案例。案例含支撑框架，每单仍应另核实瓶体是否为主要实体。 |
+| westinghouse-bottle-adapter | literature | [Westinghouse 7002500](https://westinghouse.com/products/lighting-accessories-light-fixture-accessories-lamp-accessories-and-hardware-make-a-lamp-kit-7002500-aspx) | 说明可独立识别的橡胶转接件选项，不能证明实际贸易订单。 |
+| doe-glass-wet-work | official_guidance | [U.S. DOE, Energy and Environmental Profile of the U.S. Glass Industry, p. 92 of PDF](https://www.energy.gov/sites/prod/files/2013/11/f4/glass2002profile.pdf#page=92) | 说明用水进行玻璃湿钻孔及其颗粒物，不提供工坊用量。 |
 | eu-ilcd-general-lca | official_guidance | [欧盟委员会联合研究中心，ILCD 手册，生命周期评价通用详细指南，JRC48157，2010 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 通用前景边界、过程拆分、数据采集、清单质量及分配。 |

@@ -120,7 +120,7 @@ Use measured purchased electricity for the line and attributable support. Reconc
 
 ###### Natural gas at site supply (`natural_gas`)
 
-Use recorded fuel volume and a matched reported heating value and gas reference state when gas is used. Retain the heating-value convention.
+Use recorded gas volume and matching reference state and heating value for net attributable external supply. Include evidenced in-gate nonburn losses after returns, retransfers and unconsumed stock. Verify actual combustion separately.
 
 - Selected flow: Natural gas at site supply
 - Flow property / unit: Energy / MJ
@@ -380,7 +380,7 @@ Record actual volume sent offsite for treatment and link receiving treatment evi
 
 ###### Fossil carbon dioxide to air (`fossil_co2_air`)
 
-For onsite fossil combustion, use attributable monitored mass or documented fuel-specific calculation with the correct heating value and evidence. Exclude upstream supplier emissions from this direct row.
+For onsite fossil combustion use matched emitted mass or a documented calculation using actual burned fuel, compatible calorific basis and evidence. Exclude upstream supplier emissions from this direct row.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -391,6 +391,62 @@ For onsite fossil combustion, use attributable monitored mass or documented fuel
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-ferrous-bref-2022
+
+###### Fossil methane from actual heater combustion to air (`heater_fossil_methane_air`)
+
+Use matching source measurement or compatible factor for actual fired activity. Track independently verified unburned-gas loss by its actual outlet and composition.
+
+- Selected flow: Fossil methane from actual heater combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Nitrous oxide from actual heater combustion to air (`heater_nitrous_oxide_air`)
+
+Include only for an evidenced fuel-fired in-gate unit with a matching chemical measurement or applicable factor.
+
+- Selected flow: Nitrous oxide from actual heater combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Carbon monoxide from actual heater combustion to air (`heater_carbon_monoxide_air`)
+
+Use matching post-control data or a compatible factor where the actual heater combustion source supports material CO.
+
+- Selected flow: Carbon monoxide from actual heater combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement
+
+###### Heater nitrogen oxides reported as NO₂ to air (`heater_nitrogen_oxides_air`)
+
+Include material aggregate NOₓ on a verified NO₂-equivalent basis where the actual burner and outlet are supported. Distinguish any separately resolved species and prevent overlap.
+
+- Selected flow: Heater nitrogen oxides reported as NO₂ to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement
 
 ###### Hydrogen chloride to air (`hcl_air`)
 
@@ -419,6 +475,34 @@ Use this row for site monitoring reported as total particulate matter at a docum
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-ferrous-bref-2022
+
+###### Zinc in kettle particulate to air, as Zn (`kettle_zinc_particulate_air`)
+
+Use actual identified post-control zinc in discharged kettle or flux particulate. Record mass as Zn and separately verify any named compound and its mass basis.
+
+- Selected flow: Zinc in kettle particulate to air, as Zn
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-hot-dip-galvanizing-study
+
+###### Ammonium chloride in flux particulate to air (`flux_ammonium_chloride_air`)
+
+Use only when the actual flux or finishing event and final discharge evidence establish ammonium chloride as a measured or otherwise verified particulate compound. Track gas-phase chemistry separately.
+
+- Selected flow: Ammonium chloride in flux particulate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide verified attributable released mass by the matched positive cohort Q.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-hot-dip-galvanizing-study
 
 ###### Zinc to receiving water (`zinc_water`)
 
@@ -453,6 +537,7 @@ These are standalone site record requirements. Preserve the primary records and 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_custody | batch_galvanizing | order, title and substrate reconciliation | fee order and custody ledger | Order, accepted part class and grade designation, supplier and owner, lot and trace keys, issued net mass and state, actual gross and tare, stock movement, pricing basis, reject and return keys, WIP and carried burdens | Join signed job terms, the owner's issues and the site intake, inspection and return records by order and part or segregated sublot | kg, item for reconciliation | Each intake, issue, disposition or period close | Receipt through returned or other documented final disposition, including carry-in | At-site receiving, custody and handback | Reconcile all unique custody quantities by key and state. Keep invoice and measured intake and handback mass separately | Signed terms, custody tickets, calibrated scale, material journal and disposition records |
 | cp_acceptance | batch_galvanizing | inspection, claim resolution and first accepted handback | inspection results, weigh and handback record | Part or sublot IDs, grade and item class, gross and observed tare, scale, coated weighing state, coating specification and revision, required inspection results, sampling coverage, failed attempts, reservations and final accepted time and handback signature | Match weighed coated parts and inspection findings to signed acceptance and handback. Weigh segregated accepted parts if only part of a lot qualifies | kg, item for checks, inspection-specific units | Each eligible handback and related retest | Declared closure window plus earlier attempts attributable to that cohort | Inspection and outbound gate at the galvanizer | Count first eligible accepted coated net mass once for each eligible key. Maintain records for held, rejected and returned-uncoated states | Calibration, signed acceptance and return, traceable inspection records and uncertainty |
+| cp_heater_flux | batch_galvanizing | Actual heater firing and flux fume | Branch meter, unit and job logs, final outlet sampling | unit and outlet, gas grade, reference state and heating value, net supply and active firing state and interval, nonburn paths and fates, duty and control, wet or dry flux arrangement and actual grade, immersion and finishing events, aerosol or gaseous species, capture and control, exhaust or fugitive volume and compatible sampling basis | Separate actual fuel-fired kettle, drying or auxiliary units from pickling, fluxing, immersion and finishing outlets. Match firing, actual material and control coverage to the relevant job and interval. | kg, reference m3, MJ and kg per pollutant | Each relevant operating mode, actual control or release event and interval | Matched cohort including attributable start, stop, upset and rework | In-gate heater, pickle, flux and kettle sources and their actual final outlets | Reconciled supply, actual burn, nonburn fate and nonoverlapping species releases | Meter and fuel basis, work and material records, actual control and outlet evidence |
 | cp_utilities | batch_galvanizing | energy, water and shared site support | utility, fuel and time logs | Utility type, meter location and opening and closing readings, reading time, period losses and nested meters, measured load, duration, served job keys, gas conditions and heating value, water source, recirculation and stock | Synchronize line, site and branch measurements with the covered workload. Check meter hierarchy, representativeness and time-matched physical drivers | kWh, MJ, m3, h, kW | Each measured interval, job and statement period | Operating, standby and attributable failed and reworked operations of the cohort, including carry-in | Declared line and common site infrastructure within the gate | Attribute direct data first. Distribute shared measured amounts across all causal users, reconcile to source totals and retain unassigned differences | Meter map and calibration, invoices, gas basis, operating logs and physical-driver measurements |
 | cp_materials | batch_galvanizing | consumables, coating and zinc stock | receipts, issues, inventories and material evidence | Consumable identity, supplier and lot, as-supplied mass and basis, jobs served, opening and closing stock and bath estimates, metallic zinc additions, internal returns, available coating and residue zinc mass fractions and non-coating mass changes | Reconcile deliveries, inventories and issues. Use validated composition data and paired masses where supported. Keep accounting entries separate from internal recirculation | kg, kg/kg | Each delivery, issue, linked work batch and inventory close | Stock and consumption intervals covering the same service and shared users | Consumable stores, line, identifiable onsite circuits and held residue stock | Compute net attributable external use and matched stock changes by material. Track internal returns separately and avoid double counting | Supplier and stock records, scale evidence, composition analyses and estimated stock uncertainty |
 | cp_outlets | batch_galvanizing | residuals, external treatment and direct releases | weigh manifests and air or water monitoring | Stream identity and physical state, opening and closing held mass, gross and tare, recipient and route, source or outfall, compartment, measurement duration and flow, matched concentration, reference conditions and detection limits, applicable fuel data | Link actual physical movements to manifests and receipts. Match site monitoring or supported estimate to the source and period. Identify captured, direct, indirect, unobserved and absent pathways separately | kg, m3, mg/m3 or mg/L as recorded, h | Each transfer and monitoring interval or reporting period | Complete matched cohort on an evidenced allocation basis | Declared control equipment, stack or fugitive source, sewer connection and actual discharge boundary | Sum attributable net transfers and release mass once by stream and compartment. Keep captured residues separate from releases | Weigh tickets, outlet and receiver records, monitoring and laboratory evidence and period linkage |
@@ -465,8 +550,10 @@ These are standalone site record requirements. Preserve the primary records and 
 | c_substrate | substrate custody and coating uptake | Reconcile unique incoming parts and opening WIP with accepted, held, returned and scrapped dispositions in a custody ledger. Compare paired incoming and outgoing net masses only on matching keys and compatible measurement states. Report their difference as net mass change. Quantify deposited zinc separately from verified composition or a validated balance that accounts for substrate and contamination loss, residual moisture and other mass changes with uncertainties. | cp_custody; cp_acceptance; cp_materials; cp_outlets | Count-based custody closure, matched measured masses, evidence-qualified zinc deposition and unexplained difference | bhel-galvanizing-2020; jrc-ferrous-bref-2022 |
 | c_zinc | zinc balance | At a common site boundary and period compare external zinc-bearing inputs plus opening zinc stock with zinc in finished, rejected or otherwise returned items, external residue transfers, direct releases and closing stock. Convert stream mass to zinc mass only with traceable composition and basis. Treat internal recovery as an internal movement. Report unresolved terms and the balance difference without forcing closure. | cp_custody; cp_acceptance; cp_materials; cp_outlets | Zinc reconciliation by compartment and stream with uncertainty and gaps | jrc-ferrous-bref-2022 |
 | c_share | attributable utilities, material and outlets | For each compatible interval add directly traced amounts and each unduplicated shared total multiplied by the target cohort's supported driver share of all users. Reconcile all shares, idle and unattributed amounts to the measured or reconciled source total. | cp_custody; cp_utilities; cp_materials; cp_outlets | Per-stream attributed quantities and closure checks | jrc-ilcd-2010 |
-| c_release | direct environmental release | Derive released mass for each monitored substance and matched interval from concentration times measured discharge volume in compatible units. Use representative coverage or a documented site calculation when direct measured mass is unavailable. For fuel factors retain factor scope, heating convention and unit conversion. Keep independently assessed fugitive coverage and detection-limit treatment explicit. | cp_utilities; cp_outlets | Attributable discharge by substance and compartment with coverage and uncertainty | jrc-ferrous-bref-2022 |
-| c_normalize | all inventory rows | Divide each attributable numerator by Q in kg once, retaining source values and units. Keep the service at 1 kg and return custody at Q divided by Q. Include closed-order reject and rework burdens and exclude open WIP burdens from this cohort until resolved. | cp_custody; cp_acceptance; cp_utilities; cp_materials; cp_outlets | Service inventory and a separately auditable chain of material custody | jrc-ilcd-2010 |
+| c_heater_firing | Actual fuel-fired kettle, dryer and other relevant in-gate units | Reconcile net external fuel supply, actual burn and nonburn fate. Use burner metering for actual burn only with verified active firing and after reconciling meter-downstream bypass, purge, recovery, returns and other unburned gas paths. Use matched net release measurement or actual burned activity times a species factor compatible with gas grade, equipment, mode, controls and units. Link external fuel and purchased heat once in their respective pathways. Trace unburned gas by actual species and fate. | cp_heater_flux; cp_utilities; c_share | Actual device burn and attributable species releases by source | epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006 |
+| c_flux_species | Actual flux, immersion and finishing fume | Record actual wet or dry flux, immersion and finishing conditions and match ducted or fugitive final outlets and controls. Use matched species mass, or compatible concentration times discharged volume converted to kg. Without independent chemical evidence retain total chlorides, total PM, captured zinc dust and flux composition as evidence only. Trace measured particulate Zn and any separately resolved compound against their reporting bases and total particle coverage to avoid duplication. Keep kettle fume distinct from fired exhaust and pickling HCl, and use any common monitoring once for its covered sources. | cp_heater_flux; cp_outlets; c_zinc | Attributable fume mass by actual species, phase and outlet | epa-hot-dip-galvanizing-study; jrc-ferrous-bref-2022 |
+| c_release | direct environmental release | Derive released mass for each monitored substance and matched interval from concentration times measured discharge volume in compatible units. Use representative coverage or a documented site calculation when direct measured mass is unavailable. For fuel factors retain factor scope, heating convention and unit conversion. Keep independently assessed fugitive coverage and detection-limit treatment explicit. | cp_utilities; cp_outlets; c_heater_firing; c_flux_species | Attributable discharge by substance and compartment with coverage and uncertainty | jrc-ferrous-bref-2022 |
+| c_normalize | all inventory rows | Divide each attributable numerator by Q in kg once, retaining source values and units. Keep the service at 1 kg and return custody at Q divided by Q. Include closed-order reject and rework burdens and exclude open WIP burdens from this cohort until resolved. | cp_custody; cp_acceptance; cp_utilities; cp_materials; cp_outlets; cp_heater_flux; c_heater_firing; c_flux_species | Service inventory and a separately auditable chain of material custody | jrc-ilcd-2010 |
 
 ### Data Quality Requirements
 
@@ -512,4 +599,7 @@ These are standalone site record requirements. Preserve the primary records and 
 | hereford-galv-cost | extension_guidance | [Hereford & Shropshire Galvanizers, How much will my hot dip galvanizing cost?](https://galvanizers.co.uk/faq/how-much-will-my-hot-dip-galvanizing-cost/) | Distinction between pre-coating quotation and application of the rate to coated weight. |
 | gaa-performance | extension_guidance | [Galvanizers Association of Australia, Statement of Performance](https://gaa.com.au/statement-of-performance/) | Sample-based inspection and reporting of measured coating thickness when agreed. |
 | jrc-ferrous-bref-2022 | official_guidance | [European Commission JRC, Best Available Techniques Reference Document for the Ferrous Metals Processing Industry, 2022, §§6.2–6.3 and 9.10](https://publications.jrc.ec.europa.eu/repository/handle/JRC131649) | Batch route and measured environmental stream categories, consumption and emission coverage, capture, residues and discharge pathways. |
+| epa-hot-dip-galvanizing-study | official_guidance | [US EPA, Emissions from Hot-Dip Galvanizing Processes, 1976](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=94001BY2.TXT), §§1.2, 1.3, 3.2, 4 and 5 | Fume and control from documented flux, immersion and optional chloride finishing. Actual site and chemically compatible evidence determine species and amounts. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2 | Conditional combustion species where actual fuel, equipment, mode and control match. |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Equation 2.3 | Actual burned activity and compatible technology greenhouse gas factors. |
 | jrc-ilcd-2010 | official_guidance | [European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, 2010, §§7.4 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf) | LCI system documentation, subdivision and physical allocation, treatment of multifunctionality and evidence quality. |

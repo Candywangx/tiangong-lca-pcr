@@ -124,7 +124,7 @@ Account for measured rolling, cooling, extraction, pumping, treatment, handling 
 
 ###### Metered annealing fuel (`anneal_natural_gas`)
 
-Where used, record dedicated or physically attributed gas before combustion, by meter and reference conditions. Record any other actual supplied fuel or purchased heat on its own row.
+Where used, record attributable net external natural gas supply on matched meter and reference conditions, including documented in-gate nonburn losses after returns, retransfers and unused stock. Reconcile actual burn separately, and record evidenced other fuel and purchased heat separately.
 
 - Selected flow: Natural gas for on-site annealing
 - Flow property / unit: Volume / m3
@@ -398,7 +398,7 @@ Use the sewer transfer meter and representative analyses where this fate applies
 
 ###### Direct fossil carbon dioxide (`fossil_co2_air`)
 
-For on-site combustion, use actual measured releases or calculate from verified metered fuel and appropriate disclosed site factors. Keep purchased energy generation in its linked dataset.
+For onsite combustion, use matching measured releases or calculate from verified actual burned fuel and a compatible factor. Keep purchased energy production in its linked dataset.
 
 - Selected flow: Carbon dioxide, fossil, emitted to air
 - Flow property / unit: Mass / kg
@@ -409,6 +409,76 @@ For on-site combustion, use actual measured releases or calculate from verified 
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-fmp-bref-2022; eu-fmp-bat-2022
+
+###### Fossil methane from the annealing furnace (`anneal_fossil_methane_air`)
+
+Use combustion methane from an evidenced in-gate furnace and separately trace any actual unburned leak or vent against the same source and interval.
+
+- Selected flow: Fossil methane emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable cohort release A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Nitrous oxide from the annealing furnace (`anneal_nitrous_oxide_air`)
+
+Use a matching discharge measurement or compatible factor only for the actual in-gate firing unit and mode.
+
+- Selected flow: Nitrous oxide emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable cohort release A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006
+
+###### Carbon monoxide from the annealing furnace (`anneal_carbon_monoxide_air`)
+
+Include material CO with evidence matching the actual fuel, equipment, operating mode and controls.
+
+- Selected flow: Carbon monoxide emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable cohort release A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-ap42-natural-gas-combustion-supplement
+
+###### Annealing furnace nitrogen oxides reported as NO₂ (`anneal_nitrogen_oxides_as_no2_air`)
+
+Use an actual material aggregate on the documented NO₂-equivalent basis. Resolve compatibility with the native aggregate and count any separately verified NO and NO₂ inventory flows only for disjoint coverage.
+
+- Selected flow: Nitrogen oxides as nitrogen dioxide equivalent emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable cohort release A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: idem-intek-2004; epa-ap42-natural-gas-combustion-supplement
+
+###### Filterable particulate from the annealing furnace (`anneal_filterable_particulate_air`)
+
+Include material filterable particulate only where the actual outlet measurement or matched factor resolves that fraction. Keep other or unresolved PM conventions in the evidence and reconcile overlapping fractions.
+
+- Selected flow: Filterable particulate matter emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable cohort release A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: idem-intek-2004; epa-ap42-natural-gas-combustion-supplement
 
 ###### Direct hydrogen chloride release (`pickling_hcl_air`)
 
@@ -459,6 +529,7 @@ Use these independent site ledgers to produce the quantities and substantiate ap
 | cp_release | toll_roll_line | released reference cohort | release ledger and inspection record | Unique output coil, linked input, gate and timestamp, specification revision, gauge and width, flatness and surface condition, edge, anneal and temper state, required mechanical results, test method and sampling, scale, gross and actual tare and measured free liquid if any, signer and disposition | Weigh at the acceptance gate on a calibrated scale; link signed first conforming release to the inspection and metrology records; retain failed, repeat and reversed events under original genealogy | kg; mm; property units in the contract | Each release and contract test interval | First accepted releases in the cohort including records of prior attempts | Inspection and first handoff gate | Sum Q once across positive first conforming release masses; segregate holds, rejects, retests and later dispatch | Scale calibration and tare trace, measured and accepted specification, signed release and status history |
 | cp_utilities | toll_roll_line | energy and stage utilities | interval metering and equipment-state ledger | Parent and submeter IDs, served zones, timestamps and readings, kWh, fuel, metered volume and reference conditions, heating-value basis, purchased heat, nitrogen and any other gas, water by source and purpose, meter coverage, load and time of all users, standby and treatment loads | Synchronize meters and coil/line events including stop and rework; check served populations against meter maps and supply totals; identify make-up water and internal recirculation separately | kWh; MJ; m3; h | At meter intervals and material changes of equipment state | All intervals supplying the matched release cohort including preparation and carried WIP | Line zones and served shares of utility and treatment equipment | Assign independently measured amounts and physically justified shared remainder; reconcile recipients and residual with supply | Meter map and checks, original readings and interval coverage, causal shares and uncertainty |
 | cp_materials | toll_roll_line | chemicals, rejected steel and solid or liquid residues | consumable issue, residual assay and disposition ledger | Acid and oil identity, concentration and net issue, stocks, strapping and other individually evidenced supplies, trims, samples and rejects, separated scale, actual sludge wet mass and solids and iron content, spent acid and emulsion, net weights and tare, container, custody and actual destination | Reconcile measured tank or warehouse issues to stock; weigh segregated residuals and match representative analyses and actual manifests or transfer receipts; assign each quantity to one category and destination | kg; kg/kg; m3 | Each issue or transfer, representative samples by stream, and period close | Cohort movements, opening and closing stocks including held material, and actual residue destinations | Line, relevant treatment and residual holding or handoff | Aggregate by specific stream, stage, wet/dry and composition basis and disposition; keep steel cuts, oxide, solids and liquid fractions distinct | Scale, sampling and assay records, stock ledger, signed destination and custody |
+| cp_anneal_firing | toll_roll_line | Annealing furnace fuel and releases | Independent meter, line map, furnace state and monitoring | furnace and outlet ID, gas grade, heating value and reference state, metered supply, ignition and active firing interval, duty and starts/stops, control state, returns, unused stock, bypass, purge, losses and fate, species coverage | Verify firing from dedicated or reconciled branch measurement and furnace state. Match outlet measurements to the same source and interval. Distinguish pickling control, adjacent coating, external heat and in-gate annealing, and reconcile any shared fuel or release coverage | reference m3, MJ and kg per species | Each meter interval and material state change | Matched cohort including attributable starts, stops and rework | Actual in-gate annealing furnace and its outlet | Attribute supply, actual burn and nonburn fate by unit and disjoint measured species | Meter, operating, gas, controls and species measurement evidence |
 | cp_releases | toll_roll_line | actual external effluent and direct releases | discharge, stack and fuel evidence ledger | Outfall or stack ID, receiving medium, control boundary, time, volume and conditions, concentration or measured mass by substance, analytical method and detection limit, site combustion factor and provenance when used, data gaps | Match monitored post-control concentrations and relevant measured flows in a common interval and basis, or use validated integrated records; separate sewer transfer and direct discharge and capture | m3; mg/L; mg/m3; kg | Meter interval and representative monitoring or justified factor coverage | All attributable release intervals including treatment and documented stock carryover | Actual stack, sewer transfer or outfall serving the reported line | Attribute compatible loads to the cohort and sum each release and compartment once; document representativeness and unmeasured coverage | Sampling plan, laboratory report, meter or validated factor, actual receiving medium and completeness |
 
 ### Calculation Rules
@@ -469,7 +540,8 @@ Use these independent site ledgers to produce the quantities and substantiate ap
 | iron_reconcile | all steel and iron-bearing material | Opening stock and WIP iron plus incoming iron equal closing stock and WIP iron plus accepted coil, returned steel, separately treated residuals and direct releases expressed as iron, within documented measurement uncertainty. Use net mass times matched iron fraction for dry solids, wet mass times dry-solids fraction times dry-solids iron fraction for wet solids, and measured liquid volume times matching iron concentration with unit conversion for liquid. Include other confirmed iron inputs if material. Compute the residual rather than forcing closure. Keep stages, including waste transfer to external treatment, counted once. | cp_orders; cp_release; cp_materials; cp_releases | Iron reconciliation in kg, unresolved residual and closure uncertainty | jrc-fmp-bref-2022; eu-fmp-bat-2022 |
 | coil_yield | matched steel cohort | Report accepted net coil Q divided by matched net hot-band feed released to the processing cohort. Derive feed from attributable net receipts plus opening raw stock and input-basis WIP minus closing raw stock and input-basis WIP and unused returns, all in kg on the recorded net hot-band input basis. Trace WIP back to its input-equivalent mass with coil genealogy and measured splits. Report grade or oxide effects on comparability; leave yield unresolved if matching fails. | cp_orders; cp_release; cp_materials | Accepted net coil yield in kg/kg and accountable reject and return mass | |
 | utility_assignment | attributed utility, treatment and shared loads | For each interval, add independently metered draws and a share of the reconciled remainder. Compute that share using the cohort's measured causal driver divided by the sum of that driver for all served users. A nonpositive or missing driver denominator requires review. Carry incurred burdens with traced WIP and check balances against site supply. | cp_orders; cp_utilities; cp_materials; cp_releases | Attributable exchange numerator A_i by stage and original unit, plus reconciliation | jrc-fmp-bref-2022; eu-fmp-bat-2022 |
-| release_load | evidenced foreground releases | Calculate pollutant mass from the verified matched concentration and volume intervals or use verified integrated mass. For mg/m3 times m3 divide by 1,000,000 for kg. For mg/L times m3 divide by 1,000 for kg. Where justified for fossil combustion, multiply metered fuel by the approved matching factor on its declared quantity basis. Report below-detection treatment, method coverage and discharge destination. | cp_utilities; cp_releases | Attributable pollutant mass in kg by substance and receiving medium | eu-fmp-bat-2022 |
+| anneal_combustion | Actual in-gate fuel-fired annealing | Reconcile dedicated or independently supported branch metering by furnace and interval. Use furnace readings for actual gas burned only during evidenced active firing after resolving meter-downstream bypass, unburned purge, returns and other nonburn paths. Use matched measured release or multiply actual fuel burned by a factor compatible with the gas, furnace technology, start or load mode, control and units. Match reference conditions and gross or net heating-value basis. Permit conditions identify equipment and controls. Treat any verified unburned leak or vent according to its final fate and compatible species evidence. Link purchased annealing heat upstream once. | cp_anneal_firing; cp_utilities; cp_releases; utility_assignment | Attributable net supply, actual fuel burned and measured or calculated releases by furnace | idem-intek-2004; epa-ap42-natural-gas-combustion-supplement; ipcc-stationary-fuel-2006 |
+| release_load | evidenced foreground releases | Calculate pollutant mass from the verified matched concentration and volume intervals or use verified integrated mass. For mg/m3 times m3 divide by 1,000,000 for kg. For mg/L times m3 divide by 1,000 for kg. Reconcile joint measurement and separate components by species, source, outlet and interval. Keep annealing exhaust distinct from pickling HCl, other evidenced process releases and water outfalls. Use joint measurements once for covered releases. Report below-detection treatment, method coverage and discharge destination. | cp_utilities; cp_releases; anneal_combustion | Attributable pollutant mass in kg by substance and receiving medium | eu-fmp-bat-2022 |
 | normalize | all inventory rows | After assigning each actual exchange to the matched cohort, divide its attributable numerator A_i by Q once. Retain each exchange direction, numerator and original unit. The separately reported accepted steel transfer is Q / Q, or 1 kg per 1 kg reference flow, with custody recorded independently of the service. | cp_orders; cp_release; cp_utilities; cp_materials; cp_releases | Inventory quantities per 1 kg reference flow | |
 
 ### Data Quality Requirements
@@ -511,7 +583,9 @@ Use these independent site ledgers to produce the quantities and substantiate ap
 | unsd-isic4-2410 | official_guidance | [UNSD, ISIC Rev. 4 class 2410](https://unstats.un.org/unsd/classifications/Econ/Detail/EN/27/2410) | Activity inclusion of cold-rolled flat steel and distinction of the chosen route within basic steel production. |
 | intek-sec-2020 | literature | [I/N Tek, SEC-filed financial statements at September 30, 2020](https://www.sec.gov/Archives/edgar/data/764065/000076406521000045/ex996-intek2020930.htm), Notes 1 and 4 | Actual hot-band toll processing arrangement, supply, retained input title and risk, earned fees, and separate adjacent galvanizing operation. |
 | usitc-intek-1990 | official_guidance | [USITC Publication 2316, Joint Venture Developments](https://www.usitc.gov/publications/332/pub2316.pdf), pp. G-14–G-15 | I/N Tek's linked pickling, tandem reduction, continuous annealing, temper rolling and inspection, and the separate downstream galvanizing at I/N Kote. |
-| idem-intek-2004 | official_guidance | [Indiana Department of Environmental Management, I/N Tek and I/N Kote Part 70 permit T141-7316-00159](https://permits.air.idem.in.gov/7316f.pdf), technical support pp. 2–3, and Response 37 | Distinguishes cold rolling from adjacent coating; corroborates acid pickling with hydrogen chloride control, rolling, and gas-fired annealing boundaries. |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2 | Species, control and particulate basis for applicable natural gas firing only. |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Eq. 2.3 | Actual burned fuel and technology-specific greenhouse gas attribution. |
+| idem-intek-2004 | official_guidance | [Indiana Department of Environmental Management, I/N Tek and I/N Kote Part 70 permit T141-7316-00159](https://permits.air.idem.in.gov/7316f.pdf), PDF pp. 9 and 33–35 (EU7-1 and EU22), and Response 37 | Distinguishes cold rolling from adjacent coating; corroborates acid pickling with hydrogen chloride control, rolling, and gas-fired annealing boundaries. |
 | usitc-cold-rolled-2002 | official_guidance | [USITC Publication 3536, Certain Cold-Rolled Steel Products](https://www.usitc.gov/publications/701_731/pub3536_1.pdf#page=36), pp. 22–23 | Actual downstream tolling example with retained title to the cold-rolled feed and distinction from merchant transfers. |
 | jrc-fmp-bref-2022 | official_guidance | [European Commission JRC, Ferrous Metals Processing Industry BREF](https://eippcb.jrc.ec.europa.eu/reference/ferrous-metals-processing-industry), 2022, cold rolling | Carbon steel cold-rolling operations and relevant energy, water, consumables, waste and emission boundaries. |
 | eu-fmp-bat-2022 | standard | [Commission Implementing Decision (EU) 2022/2110](https://eur-lex.europa.eu/eli/dec_impl/2022/2110/oj/eng), Annex sections 1.1 and 1.3 | Separate monitoring of water, energy, materials, residues and releases, including hydrochloric-acid pickling, cold rolling and treatment. |

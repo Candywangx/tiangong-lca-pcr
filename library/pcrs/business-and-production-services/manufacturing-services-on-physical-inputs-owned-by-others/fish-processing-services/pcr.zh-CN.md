@@ -154,6 +154,20 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 - 采集协议：
 - 来源：alaska-sausage-custom-fish; homer-custom-pricing
 
+###### 制冷补充用无水氨（`refrigerant_ammonia_makeup`）
+
+仅用于有凭据的新无水氨（R717）实际补入为声明鱼片加工及冻结提供可归属冷量的既有现场制冷回路。核实供应品级、充注事件及所服务负荷。可用的存库采购量、回收后复用的充注量及设备初始充注量分别按相应库存或资产记录保留。
+
+- 选定流：制冷补充用无水氨
+- 流属性/单位：质量 / kg
+- 数量规则：匹配放行队列的可归属新充注量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eu-fdm-bat-refrigeration`
+
 #### 输出
 
 ##### 产品流
@@ -310,6 +324,22 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 - 采集协议：
 - 来源：ak-dec-seafood-wastewater; epa-seafood-effluent
 
+##### 基本流
+
+###### 制冷过程释放到空气中的氨（`refrigerant_ammonia_air`）
+
+仅列已识别 R717 回路中有单独证据支持的向空气释放氨。采用相容的实际实测量，或使用闭合的设备平衡和实际空气接收路径的证据。分别记录回收物料、其他有证据的去向及不明的缺失充注量。实际新增充注量与实测释放量分别核算。
+
+- 选定流：制冷过程释放到空气中的氨
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属空气氨释放质量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-food-refrigerant-fates`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -331,7 +361,7 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 | cp_utilities | halibut_conversion | 过程用电和供水 | 仪表、设备及作业台账 | 总表与分表标识、读数和时间、设备状态、订单、冻结作业时间、负荷和容量占用、清洁过程、水的用途及现场制冰记录 | 按同步时段读取有归属的电表和水表。将分表与总供给核对，记录用于归属共用制冷及公用工程的实测负荷。 | kWh, m3, h | 每个计量区间、作业及相关准备或清洗 | 为放行批次及可追溯库存服务的区间 | 指定厂址、加工线、冷冻设备、供水和辅助系统 | 按资源汇总直接用量与有依据的共用分担量，各计一次，并保留资源来源及终端用途。 | 仪表核查、设备和边界日志、总量核对和分配不确定性 |
 | cp_pack | halibut_conversion | 初级真空袋及废袋 | 包装领用、库存和废物台账 | 袋规格和批号、领用与退回件数、期初期末库存、核实的单件皮重、试封和失败封口、废弃件数及去向 | 核实每个声明配置所用的袋型，实称空袋或核实该批次单件质量，并将耗用、随货和废弃库存关联到订单及处置记录。 | item, kg | 每次领用、归还、盘点和废物收集 | 同一批次作业及有关试制、返工和交接 | 加工厂包装及关联库房 | 核对耗用与随货袋质量、实际废弃和有记录的库存变化。其他包装部件另计。 | 供应商规格或核实后的单件质量、发料、库存及废物记录 |
 | cp_residuals | halibut_conversion | 鱼料残余物及加工废水 | 称量、处理和交接台账 | 批次、残余物类别和状态、净重和皮重、期初期末库存、交还或废弃、接收处理设施、实测废水体积、计量边界、实测的单项物质负荷和实际接收介质 | 称量各类沥水后的物料，追踪所有者、保管交接和经核实的去向。单独计量排放或转移废水，按适用情况用接收票据、排水资料或监测证据核实实际处理。 | kg, m3 | 每次残余物流转及每个计量或代表性废水区间 | 匹配批次组，包括相关暂存残余物及转运处理 | 加工线、分流残余物暂存点和处理或交接点 | 按核实的用途与处置去向汇总不同残余物。核对废水交接，分列截留固体与实测排放负荷。 | 皮重和称重票据、存量记录、签认交接或处理文件与采样覆盖 |
-| cp_additional | halibut_conversion | 其他投入和相关排放 | 物料领用、设备检修和排放记录 | 物料或物质身份、领用与退回、净量、批次、设备、始末充注量或库存、回收或转移量、监测仪表、事件时间及接收介质 | 依据场址记录逐项记录其他流。制冷剂泄漏只据有依据的设备平衡或有记录的实测泄漏量计算。区分未发生和缺少证据。 | 按适用情况用 kg、m3、kWh | 每次领用、检修或观测到的排放 | 边界内时段及有依据的共用设备份额 | 加工厂及相关仪表、设备或接收环境边界 | 按实物流、过程和去向将有凭据的量计入对应批次一次。未核实数量作为缺口保留。 | 计量、保管和采购记录、检修报告、物质身份及平衡不确定性 |
+| cp_additional | halibut_conversion | 其他投入和相关排放 | 物料领用、设备检修和排放记录 | 物料或物质身份、领用与退回、净量、批次、设备、始末充注量或库存、回收或转移量、监测仪表、事件时间及接收介质 | 依据场址记录逐项记录其他流。制冷剂泄漏只据有依据的设备平衡或有记录的实测泄漏量计算。区分未发生和缺少证据。 对适用制冷回路，记录实际回路标识及品级、服务时段、未用库存、新补充量、此前内部回收和复用量、回路期初期末充注量、实际回收或转移库存、直接释放及接收介质。核对冻结、放行前冷却、其他所服务负荷及外购冷量范围。分别记录有据的未发生和缺少计量。 | 按适用情况用 kg、m3、kWh | 每次领用、检修或观测到的排放 | 边界内时段及有依据的共用设备份额 | 加工厂及相关仪表、设备或接收环境边界 | 按实物流、过程和去向将有凭据的量计入对应批次一次。未核实数量作为缺口保留。 | 计量、保管和采购记录、检修报告、物质身份及平衡不确定性 |
 
 ### 计算规则
 
@@ -340,7 +370,8 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 | first_release_net | halibut_service, accepted_fish_return | 汇总所有唯一的首次合格放行分切件的冷冻鱼肉实测净质量，得 Q。用实测毛重时，先扣除实测包装皮重和另有证据的可移除冰，再求和。必须有未挂冰衣的状态记录且 Q 为正。台账单列非正产出批次及排除物料。 | cp_intake_stock; cp_first_release | Q，单位为验收鱼料净重 kg | codex-fillet-standard; unsd-cpc3-2025 |
 | fish_reconciliation | 鱼料投入、返还、库存与残余物 | 将期初鱼料与收货净鱼料之和同验收净鱼肉、其他客户返还、单独称重的鱼料残余物、有证据的鱼源损失和含在制品的期末鱼料核对。统一物料状态，或说明实测状态修正及不确定性。仅在有测量时记录滴液和截留固体，并各计一次。保留待解释差额，不用通用出成率，也不以差额估测废水有机物。 | cp_intake_stock; cp_first_release; cp_residuals | 按状态和去向的净鱼料量及未解释差额，单位 kg | codex-fish-practice; ak-dec-seafood-wastewater |
 | utility_and_pack_totals | grid_electricity, tap_water, vacuum_pouch, pouch_waste, process_wastewater | 在同一作业和放行边界汇总直接量与有依据的共用量。分配共用余量前扣除已直接计量部分。单设包装台账核对到货袋质量、经核实的消耗量、库存和废袋。保留独立测量或有凭据的废水量和实际处理去向。 | cp_utilities; cp_pack; cp_residuals; cp_additional | 以各交换原生单位计量的归属总量及书面核对结果 | codex-fish-practice; ak-dec-seafood-wastewater |
-| normalize_cohort | 所有清单行 | 对匹配批次中每笔有归因依据的交换量 A_i，只除一次正值 Q，得每参考流交换量。实物放行流与服务流分别识别，定量参考为 1 千克服务。 | first_release_net; fish_reconciliation; utility_and_pack_totals; cp_additional | 用该行单位表示的每参考流归一化交换量及其证据覆盖 | unsd-cpc3-2025; codex-fillet-standard |
+| reconcile_actual_r717 | refrigerant_ammonia_makeup, refrigerant_ammonia_air | 按各已识别回路及匹配时段，以期初可用未使用库存及采购量与期末可用库存、未用退回、新充注及有据的独立转移或损失量核对。另以回路期初充注量和实际新充注及复用充注量与期末充注、回收量和独立有据的其他去向核对。仅在实测相容或有闭合的组分平衡及实际进入环境空气的路径证据时量化空气释放。同一释放仅采一次实测量或平衡推算量。分别保留回收、转入水体或其他路径、未分配存量及未解释损失。对可归属回路细分，或按匹配的全部受冷负荷采用有据份额。区分外购冷量与现场充注、电力及释放，对供应方已覆盖阶段仅计一次。可归属队列原始量只传给 normalize_cohort 一次。 | cp_additional；cp_utilities；回路身份、负荷关联、库存、释放或接收证据及供应方边界 | 按去向及接收环境介质列示的匹配原始 R717 补充量及氨释放量 kg | eu-fdm-bat-refrigeration; epa-food-refrigerant-fates |
+| normalize_cohort | 所有清单行 | 对匹配批次中每笔有归因依据的交换量 A_i，只除一次正值 Q，得每参考流交换量。实物放行流与服务流分别识别，定量参考为 1 千克服务。 | first_release_net; fish_reconciliation; utility_and_pack_totals; cp_additional; reconcile_actual_r717 | 用该行单位表示的每参考流归一化交换量及其证据覆盖 | unsd-cpc3-2025; codex-fillet-standard |
 
 ### 数据质量要求
 
@@ -358,6 +389,7 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 | v_applicability | 费用、来源批次和边界 | 核实采用同一条符合条件的商业委托路线，客户对从冷藏去头去内脏来料入厂到首次未挂冰衣冷冻放行的鱼料持续拥有所有权。混合所有权、单独包装、来源不可追溯或混合放行状态均不符合本路线。 | unsd-cpc3-2025; unsd-cpc3-packaging; adfg-coar-custom; alaska-sea-grant-marketing |
 | v_reference | halibut_service, accepted_fish_return | 核对首次放行正值 Q 的唯一性，且 Q 以实际冷冻鱼肉净重的 kg 表示，排除所有包装和可移除冰。核实服务与实物交还独立标识，发运和复检不重复增加服务产出。 | codex-fillet-standard; unsd-cpc3-2025 |
 | v_cohort | 物料及作业台账 | 按同一批次和时间范围复算鱼料、包装袋、电、水和废物，明示直接与共用负荷、放行前暂存、返工、期初期末库存及失败批次。未证实数量与无支持的分配列为校验发现。 | codex-fish-practice; alaska-sea-grant-marketing |
+| v_refrigerant_and_cold_source | 制冷排放源、同一放行关口及供应方覆盖 | 核实实际 R717 供应及回路、充注与回收区别、空气接收介质及涵盖所有受冷负荷的分配依据。核对供应方阶段重叠，未证实的库存去向和其他去向留作待核。将可归属冷媒活动与已验收的无冰衣冻结放行队列关联。 | eu-fdm-bat-refrigeration; epa-food-refrigerant-fates |
 | v_residuals | 有记录的废物与排放 | 核实残余物身份、保管、实际接收去向和体积或质量。区分送交处理的废物与环境排放，检查废物总量、实测组分及处理负荷之间的重复核算。将重大的未计量缺口提交复核。 | ak-dec-seafood-wastewater; epa-seafood-effluent |
 
 ## 10. 发布数据集画像
@@ -392,3 +424,5 @@ CPC 3.0 子类 88120 适用第 88 部门的条件，即为他人所有的实物�
 | codex-fillet-standard | standard | [粮农组织与世界卫生组织食品法典 CXS 190-1995，第 2、6 和 7 节，修订截至 2024 年](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/ua/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B190-1995%252FCXS_190e.pdf) | 冷冻鱼片形态并区分鱼肉、包装和冰衣的质量，为环境清单计量提供语境。 |
 | ak-dec-seafood-wastewater | official_guidance | [阿拉斯加州环境保护署水产品加工和孵化场部门](https://dec.alaska.gov/water/wastewater/seafood/) | 场址特定的水产加工废水实际排放路线和处理证据。 |
 | epa-seafood-effluent | official_guidance | [美国环境保护署水产加工废水指南概览](https://www.epa.gov/eg/seafood-processing-effluent-guidelines) | 废水可能产生于加工的不同步骤，实际数量及路线采用适用场址记录。 |
+| eu-fdm-bat-refrigeration | official_guidance | [欧盟委员会执行决定 (EU) 2019/2031，附件第 1.5 节 BAT 9，官方公布文本](https://www.legislation.gov.uk/eudn/2019/2031/annex/division/1/division/1.5/division/1/adopted?view=extent) | 说明氨可用于冷却和冻结制冷。以实际安装和已观测使用为条件。 |
+| epa-food-refrigerant-fates | official_guidance | [美国 EPA，《食品加工厂 EPCRA 第 313 节申报指南》，第 4.1.4.2 和 4.2.2 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20001IWZ.TXT) | 支持区分实际制冷剂投入、空气释放和其他有据接收去向。实际数量以相应场址证据为准。 |

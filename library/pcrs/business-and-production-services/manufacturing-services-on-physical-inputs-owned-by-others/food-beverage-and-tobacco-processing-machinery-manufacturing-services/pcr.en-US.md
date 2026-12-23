@@ -165,6 +165,36 @@ Include a crate only if supplied and used inside the workshop gate for the quali
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `sb-food-tank-auger-case`
 
+###### Argon for integral assembly welding (`joining_argon_in`)
+
+Use only if the actual prepared shaft and flight assembly requires welding and verified pure argon is metered or reconciled for that joining. Record actual supply identity for mixtures. Bolted assembly or the supplier case alone provides no evidence for gas use.
+
+- Selected flow: Argon
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net mass actually delivered to covered welds divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_integral_joining`
+- Sources: `niosh-stainless-joining-measurements`; `ghg-protocol-product-standard-2011`
+
+###### Stainless-steel weld filler issued for integral joining (`stainless_filler_in`)
+
+Use for the actual documented filler grade and form issued to join the prepared shaft and flight sections or for qualifying pre-release correction. Autogenous joining uses no filler. Keep deposited metal, usable returns and separately documented unusable discard traceable.
+
+- Selected flow: Stainless-steel welding filler metal
+- Flow property / unit: Mass / kg
+- Amount rule: Actual attributable net filler drawn into work after stock and usable returns are reconciled, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_integral_joining`
+- Sources: `epa-welding-ap42`; `ghg-protocol-product-standard-2011`
+
 ##### Waste flows
 
 ##### Elementary flows
@@ -259,7 +289,37 @@ Use this exchange if an intact rejected assembly is disposed of with documented 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `rely-assembly-ownership-faq`, `ghg-protocol-product-standard-2011`
 
+###### Separately transferred stainless-steel welding fume solids (`captured_weld_fume_waste_out`)
+
+Use when extraction at the covered joining operation collects identifiable welding fume solids that are weighed and separately dispatched for documented treatment. Shared collector solids require defensible attribution. If residue remains with a used filter or other mixed waste, record the actual transferred material once. Keep stock and steel offcuts separate.
+
+- Selected flow: Captured stainless-steel welding fume solids waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed net measured mass of the separate waste transfer divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_integral_joining`
+- Sources: `niosh-stainless-joining-measurements`; `ghg-protocol-product-standard-2011`
+
 ##### Elementary flows
+
+###### Particulate nickel from integral joining released to ambient air (`joining_particulate_nickel_air`)
+
+Use only where constituent-specific monitoring establishes particulate nickel reported as Ni at the actual final outdoor outlet of in-scope stainless-steel welding. Match the actual joining method, base metal, filler if used, extraction state and sampled particle fraction. Occupational samples and measured collector solids remain outside this release quantity. A total Ni result cannot identify a particular nickel compound.
+
+- Selected flow: Particulate nickel as Ni to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributed mass of particulate Ni discharged at the final outlet divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_integral_joining`
+- Sources: `niosh-stainless-joining-measurements`; `ghg-protocol-product-standard-2011`
 
 ## 7. Allocation and Co-product Handling
 
@@ -282,6 +342,7 @@ Use this exchange if an intact rejected assembly is disposed of with documented 
 | `cp_material` | `auger_workshop` | Assembly and custody mass | Part and material movement ledger with weigh records | part revision, material, owner, lot, opening stock, receipts, issues, releases, returns, discarded or other dispositions, closing stock, gross and tare, scale and time | Reconcile actual lot identity, stock and exclusive fates. Use calibrated net measurements, or gross minus matched measured tare, for actual transfers. | kg | Each transfer and cohort endpoints | Include matched opening and closing inventory at cycle cutoffs | Same workshop and custody area | Record receipts, accepted articles, returns and discard by material and lot | Calibrated scale or validated weigh records, tare evidence and signed material records |
 | `cp_electricity` | `auger_workshop` | Purchased power and shared loads | Meter, activity and allocation ledger | meter and parent IDs, interval endpoints, readings, units and multipliers, site and order, load and duration for shared users, gaps and resets | Align activity and acceptance cohorts. Trace direct loads, then reconcile total shared fractions against parent measurements and all users. | kWh, MJ | Interval sufficient to distinguish attributable activity | Same work cycles and documented shared meter intervals | Identified shop meters and supply boundary | Sum direct and allocated shared use for included orders | Original meter readings, validated load evidence, accounted fractions and uncertainty |
 | `cp_rework_fates` | `auger_workshop` | Rework, rejection, returns and waste | Nonconformance and recipient ledger | unit or lot, original event and correction or rejection, effort, release status, material, weight, custody owner, recipient and actual treatment or return authority | Link repeat activity to the original identity. Reconcile repair-before-first-release events and route each disposition to a verified release, stock, signed usable return or waste receipt. | record, kg | Each event and affected lot | Work through first gate or cohort close, with treatment evidence linked when available | Matching shop and attributed receipt or treatment | Aggregate only evidenced qualifying activity and distinct physical fates | Hold and reinspection history, disposition approval, weights and actual receipt or treatment evidence |
+| `cp_integral_joining` | `auger_workshop` | Covered joining inputs and post-control fates | Work order, weld, supply, collector and outlet records | Part, observed method, base material, filler grade and form, gas identity and delivery, stocks, returns, joint use and discard, capture and outlet state, separated waste weight and handoff, Ni mass or concentration and discharge volume, particle fraction, operating interval and detection limits | Match the eligible joint or pre-release correction to actual records and the final outlet. Reconcile a shared collector or outlet over all users on a compatible physical basis. Exclude frame work and upstream preparation. | kg, source gas volume unit or mg/m3 and m3 | Each material use, separate transfer and monitored interval | Matched cohort and time coverage | Assembly bench or cell, actual waste handoff and outdoor outlet | per reference flow | Weld log, stock and calibration records, source partition, chemical and discharge measurements, treatment receipt |
 
 ### Calculation Rules
 
@@ -290,7 +351,8 @@ Use this exchange if an intact rejected assembly is disposed of with documented 
 | `calc_service_count` | `auger_assembly_service_out` | Count the unique complete first accepted handbacks under the verified orders as N. Require N greater than zero. Preserve attributable unsuccessful attempts in inventory while omitting them from N unless they later achieve a first accepted handback. | `cp_order_title`, `cp_first_gate`, `cp_rework_fates` | First accepted service items N | `unsd-cpc3-food-machinery-services-2025`, `sb-food-tank-auger-case` |
 | `calc_mass_balance` | inbound custody, actual incorporation, stock and residuals | Net recorded weight equals gross weight less matched tare. Per identified material and provenance, reconcile opening stock plus external receipts with net accepted assembly mass attributable to that material, unused returns, discards, closing stock and any other documented outward disposition. Cancel internal movements. Verify the independently measured accepted total against the matched material contributions, and report any variance with the site's evidenced measurement tolerance. | `cp_material`, `cp_first_gate`, `cp_rework_fates` | Reconciled physical net quantities and disclosed variance | `rely-assembly-ownership-faq`, `ghg-protocol-product-standard-2011` |
 | `calc_electricity_per_service` | `grid_electricity_in` | Sum attributable direct electricity and the allocated balance of measured shared electricity, then divide by the same positive N. Preserve the original meter unit and multiply a kWh result by 3.6 only to express that same result in MJ. | `cp_electricity`, `cp_first_gate`, `cp_rework_fates` | Electricity per reference flow | `ghg-protocol-product-standard-2011` |
-| `calc_exchange_per_service` | attributed materials, physical transfers and waste | Divide each independently observed, attributed exchange by the same positive N, keeping its unit, material identity, direction and fate. Include pre-release corrective burdens and assign mutually exclusive stock, reuse and discard dispositions. | `cp_material`, `cp_first_gate`, `cp_rework_fates` | Atomic measured or derived exchange quantities per reference flow | `ghg-protocol-product-standard-2011`, `rely-assembly-ownership-faq` |
+| `calc_integral_joining` | joining_argon_in, stainless_filler_in, captured_weld_fume_waste_out and joining_particulate_nickel_air | Measure actual net argon delivery in mass or convert compatible metered volume using verified density. Filler draw equals attributable opening stock plus issues less closing stock and usable returns. Keep separately measured unusable discards, deposited metal and fume fates distinct. Use the separately transferred net captured mass and the independently measured outlet Ni mass where each applies. For concentration data multiply compatible Ni concentration by discharge volume on the same interval and convert mg to kg. Keep Ni composition and particle basis, with no duplicate addition to a total particulate or equivalent-Ni quantity. Retain unmonitored intervals and non-detects separately. | `cp_integral_joining`, `cp_rework_fates` | Attributable kg by distinct flow before ordinary normalization | `epa-welding-ap42`, `niosh-stainless-joining-measurements`, `ghg-protocol-product-standard-2011` |
+| `calc_exchange_per_service` | attributed materials, physical transfers, waste and direct releases | Divide each independently observed, attributed exchange by the same positive N, keeping its unit, material identity, direction and fate. Include pre-release corrective burdens and assign mutually exclusive stock, reuse and discard dispositions. | `cp_material`, `cp_first_gate`, `cp_rework_fates`, `cp_integral_joining` | Atomic measured or derived exchange quantities per reference flow | `ghg-protocol-product-standard-2011`, `rely-assembly-ownership-faq` |
 
 ### Data Quality Requirements
 
@@ -334,4 +396,6 @@ Use this exchange if an intact rejected assembly is disposed of with documented 
 | `sb-food-tank-auger-case` | literature | [S&B Metal Products, Food Industry Stainless Steel Tank Auger Assembly case study](https://www.sbmetal.com/case-studies/custom-metal-fabrication-of-a-stainless-steel-tank-auger-assembly-for-the-food-industry/) | Completed workshop assembly, inspection and shipment, and separate procurement of ancillary hardware. Exact application, principal input ownership and fee are unverified. |
 | `rely-assembly-ownership-faq` | literature | [RELY Contract Manufacturing FAQ, questions 8, 13 and 14](https://relycm.com/frequently-asked-questions/) | Separate commercial evidence for assembly quotes, consignment and inventory ownership, and food-equipment component assembly. No specific auger delivery or legal-title chain is established by the offer. |
 | `falcon-auger-assembly` | literature | [Falcon Industries, Custom Auger Screw Manufacturing and Assembly](https://falconindustries.com/products/screw-auger-flights/) | Separate offer for a complete assembly, actual customer-supplied shafts, tubes or pipes, and quotations. A generic auger offer supplies no evidence for the study's dedicated fitment, title or fee. |
+| `epa-welding-ap42` | official_guidance | [US EPA AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf) | §§12.19.1–2 distinguish joining with or without separately supplied filler and process-specific emissions. No table factor is transferred to uncharacterized GTAW. |
+| `niosh-stainless-joining-measurements` | literature | [Personal and Area Exposure Assessment at a Stainless Steel Fabrication Facility](https://stacks.cdc.gov/view/cdc/249293/cdc_249293_DS1.pdf#page=7) | Reported argon use on actual GTAW shifts and particulate metal observations, including Ni. Personal and area monitoring here is occupational evidence and supplies no outdoor outlet rate. |
 | `ghg-protocol-product-standard-2011` | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8 and 9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Primary records, avoidance of duplicate allocation and justified causal physical partitioning |

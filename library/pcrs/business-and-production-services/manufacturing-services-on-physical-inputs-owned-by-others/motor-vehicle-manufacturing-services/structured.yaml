@@ -231,9 +231,9 @@ process_inventory:
           name: "Motor gasoline"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only on a gasoline cohort when actual factory issues supply the in-gate operation or remain in handed-back vehicles. Distinguish the combustion, retained and drained or returned fractions."
+          description: "Record actual attributable factory additions for the matching fuel type, net of any amount returned to usable stock. Track handback fuel, actual combustion and evidenced non-combustion losses separately."
           amount:
-            expression: "Measured fuel added within the gate, divided by N. Identify the retained, consumed and drained or returned fractions without treating any as a new input."
+            expression: "Divide actual attributable factory fuel additions in kg, net of reusable returns, by the matched positive first accepted vehicle count."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -249,9 +249,9 @@ process_inventory:
           name: "Motor diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use only on a diesel cohort when actual factory issues supply the in-gate operation or remain in handed-back vehicles. Distinguish the combustion, retained and drained or returned fractions."
+          description: "Record actual attributable factory additions for the matching fuel type, net of any amount returned to usable stock. Track handback fuel, actual combustion and evidenced non-combustion losses separately."
           amount:
-            expression: "Measured fuel added within the gate, divided by N. Identify the retained, consumed and drained or returned fractions without treating any as a new input."
+            expression: "Divide actual attributable factory fuel additions in kg, net of reusable returns, by the matched positive first accepted vehicle count."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -371,18 +371,154 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report when actual in-gate vehicle fuel combustion and the receiving air compartment are established. Use valid measurements or a documented compatible fuel-specific factor for actual in-gate fuel consumed. Do not infer an amount from a road-use rating."
+          description: "Attribute fossil CO₂ to fuel actually burned during in-gate checks and moves. Resolve the fossil share when the physical fuel blend contains biogenic carbon. Count neither fuel carried over in the tank nor exhaust from post-gate use."
           amount:
-            expression: "Verified or calculated compartment-specific emitted mass linked to the matched cohort, divided by N."
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
               text: "per reference flow"
-              kind: "process_output"
+              kind: "reference_flow"
             evidence:
-              kind: "method_formula"
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
               source_ids:
-                - ghg-protocol-product-2011
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: factory_biogenic_co2
+          role: "Biogenic carbon dioxide from in-gate vehicle exhaust"
+          name: "Carbon dioxide, biogenic, to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Record only the evidenced biogenic CO₂ from the fuel actually burned, such as the biogenic carbon in a verified ethanol or biodiesel blend. Separate it from fossil CO₂ and preserve the calculation basis."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-mobile-combustion-2023
+            ranges: []
+        - row_id: factory_tailpipe_methane
+          role: "Methane from in-gate vehicle exhaust"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify actual gasoline or diesel exhaust methane by matched engine configuration, duty and operating control. Use distinct evidence for any unburned fuel vent, leak or spill."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-mobile-combustion-2023
+                - epa-moves-light-duty-2026
+            ranges: []
+        - row_id: factory_tailpipe_nitrous_oxide
+          role: "Nitrous oxide from in-gate vehicle exhaust"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Quantify the actual mass of nitrous oxide for verified engine events with compatible fuel, engine and aftertreatment coverage."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-mobile-combustion-2023
+                - epa-moves-light-duty-2026
+            ranges: []
+        - row_id: factory_tailpipe_carbon_monoxide
+          role: "Carbon monoxide from in-gate vehicle exhaust"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report material carbon monoxide with evidence covering the actual event, including applicable starts and idle and final outlet controls."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-moves-light-duty-2026
+            ranges: []
+        - row_id: factory_tailpipe_nitric_oxide
+          role: "Nitric oxide from in-gate vehicle exhaust"
+          name: "Nitric oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report when material with resolved nitric oxide mass at the actual discharge or a demonstrably compatible species-specific calculation. A NOₓ total as NO₂-equivalent provides no separate nitric oxide mass."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-moves-light-duty-2026
+            ranges: []
+        - row_id: factory_tailpipe_nitrogen_dioxide
+          role: "Nitrogen dioxide from in-gate vehicle exhaust"
+          name: "Nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report when material using resolved nitrogen dioxide at the real outlet. Use a compatible species-specific factor only where justified. Keep total NOₓ as NO₂-equivalent distinct from this mass."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-moves-light-duty-2026
+            ranges: []
+        - row_id: factory_tailpipe_pm25
+          role: "Fine exhaust particulate matter to air from in-gate vehicle use"
+          name: "Exhaust particulate matter with aerodynamic diameter at most 2.5 µm to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for material exhaust PM₂.₅ with verified size, filterable or condensable basis and outlet coverage. Maintain the separate fate of captured matter and support any additional non-overlapping fraction separately."
+          amount:
+            expression: "Divide the verified discharged species mass in kg by the matched positive first accepted vehicle count."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tailpipe
+              source_ids:
+                - epa-moves-light-duty-2026
             ranges: []
 allocation_rules:
   - rule_id: a_direct_shared
@@ -454,16 +590,28 @@ dataset_production:
       quality_evidence: "Meter verification, submeter hierarchy, supplier evidence and closed attribution by measured interval"
     - protocol_id: cp_fuel
       process_id: "minivan_final_assembly"
-      flow_role: "Factory fuel consumption and retained fuel"
-      record_type: "Fuel stock, issue, release and actual emission records"
-      raw_fields: "fuel type and lot, measured quantity and original unit, density and conditions when needed, vehicles or shifts, additions, consumption, drains, transfers, remaining fuel, emission identity and evidence"
-      collection_method: "Reconcile actual in-boundary quantities by fuel and receiving cohort from verified issue, return and movement or check records. Determine retained fuel from matched release measurement or a verified independent balance. Document any factor, applicability and actual fuel consumed."
-      unit: "kg, source unit and factor-specific unit where applicable"
-      frequency: "Each issue, in-factory consumption interval, drain and release"
-      temporal_coverage: "Matched period and actual factory events, with first handback state"
-      site_scope: "Declared factory and final handback gate"
-      aggregation_rule: "Reconcile all fractions once by fuel and cohort, isolate in-boundary combustion and preserve actual recipient for drains or returns. Report amounts per reference flow."
-      quality_evidence: "Stock and measurement evidence, cohort match, fuel grade and density evidence, receiving compartment and site-compatible factor or measured emissions"
+      flow_role: "Factory fuel additions, actual use and handback fuel"
+      record_type: "Fuel stock, issue, engine and release records"
+      raw_fields: "vehicle, order and fuel lot, grade, verified blend and carbon origin where applicable, raw unit, density and reference conditions or heating value, fuel present at receipt, additions, active use, drains, returned or retained fuel and actual losses"
+      collection_method: "Reconcile matched supply, vehicle stock and fate records. Verify actual burned fuel from engine-event or specific fuel-use records and establish retained handback fuel from measured or independently reconciled data."
+      unit: "kg and original supply or activity units"
+      frequency: "Each issue, engine event, drain and handback"
+      temporal_coverage: "Matched factory events and opening and closing stock"
+      site_scope: "Declared factory and handback gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated quantities, lot composition, timed job and fuel-use records, evidence for return and loss fate"
+    - protocol_id: cp_tailpipe
+      process_id: "minivan_final_assembly"
+      flow_role: "Actual in-gate vehicle exhaust"
+      record_type: "Vehicle and test or outlet monitoring record"
+      raw_fields: "order and vehicle, engine technology and model year, fuel, start and engine thermal state, mode, duty, duration or distance when applicable, aftertreatment, extraction and final outlet, species or size fraction, discharge concentration and flow or measured mass, factor and uncertainty"
+      collection_method: "Match actual engine-on checks and moves to the factory cohort and document how representative measurements or compatible factors cover the final air outlet and the actual operating state."
+      unit: "kg by substance and original activity units"
+      frequency: "Each start, idle, test, move and documented outlet interval"
+      temporal_coverage: "In-gate operation including attributable pre-release repeats"
+      site_scope: "In-scope vehicle test cells, extraction and in-gate moves"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Vehicle event and meter logs, fuel/technology match, outlet evidence, measurement or factor validity"
     - protocol_id: cp_fates
       process_id: "minivan_final_assembly"
       flow_role: "Usable returns, rejects and waste"
@@ -512,14 +660,27 @@ dataset_production:
         - ghg-protocol-product-2011
     - id: reconcile_factory_fuel
       applies_to: "Gasoline or diesel stock and flows"
-      rule: "Reconcile opening fuel in relevant stock and assemblies and measured additions against closing stock, verified outflows, retained handback mass and actual in-gate consumption for each fuel. Where applied, calculate in-gate release by substance and compartment only from the corresponding verified consumed quantity and documented factor. Disclose any fuel-balance residual independently."
+      rule: "Reconcile opening fuel in workshop stock and incoming assemblies plus actual additions with closing fuel, unused returns or verified outward transfers, retained handback fuel, evidenced non-combustion losses by actual fate and fuel actually burned. Preserve deliveries, drains and retained fuel separately from combustion. Count attributable factory additions once, net of amounts returned to usable stock. Fuel already present at receipt is a custody quantity. Fuel retained at handback is part of physical handback mass and its upstream supply is linked once across the factory and later vehicle model. Do not treat a balance difference as combustion or a release."
       inputs:
         - cp_fuel
         - cp_custody
         - cp_release
-      output: "Attributed retained, consumed and outward fuel mass and evidenced emissions by compartment"
+        - cp_fates
+      output: "Reconciled additions, actual burned, retained and outward amounts by fuel"
       source_ids:
         - ghg-protocol-product-2011
+        - epa-mobile-combustion-2023
+    - id: calculate_factory_tailpipe
+      applies_to: "In-gate exhaust by species"
+      rule: "Use measured mass at the final outlet or integrate representative named-species concentration times matched exhaust flow over actual covered events, on a common wet or dry and reference basis. Alternatively use matched actual activity times an applicable factor. Match fuel and blend, engine class and model year, start and thermal state, load, aftertreatment and control coverage. Fuel factors apply only to actual fuel burned. Time, starts and distance factors use matched actual durations, start counts or comparable mode distances. Convert to kg. Combine only disjoint source intervals and fractions, and exclude external or post-gate use. A fleet driving cycle or non-road equipment factor cannot substitute for an unverified factory mode. Normalize once by the matched first accepted vehicle count. Keep unsupported source, species or quantity unresolved."
+      inputs:
+        - cp_fuel
+        - cp_tailpipe
+        - cp_release
+      output: "Attributed species mass for verified in-gate vehicle activity"
+      source_ids:
+        - epa-mobile-combustion-2023
+        - epa-moves-light-duty-2026
     - id: normalize_by_service
       applies_to: "All non-reference inventory rows"
       rule: "Divide each reconciled attributable exchange total by positive N once, using the exchange's own numerator unit. Preserve matched site, line, reporting cohort, powertrain and received painted-body and component state. For compatible, non-overlapping cohorts pool summed exchange totals divided by summed N. Never average stand-alone line intensities without the corresponding accepted counts."
@@ -528,6 +689,7 @@ dataset_production:
         - reconcile_physical_custody
         - attribute_electricity
         - reconcile_factory_fuel
+        - calculate_factory_tailpipe
         - cp_fates
       output: "Exchange quantities per accepted assembly service item"
       source_ids:
@@ -631,13 +793,21 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission Decision (EU) 2019/62, Annex §§ 2 and 3.2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019D0062)"
     used_for: "Automotive stage separation and impact of vertical integration on site-wide comparisons. Supports separate final-assembly utility evidence."
+  - id: "epa-mobile-combustion-2023"
+    type: "official_guidance"
+    reference: "[US EPA, Direct Emissions from Mobile Combustion Sources, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf), Biofuels and GHG calculation sections"
+    used_for: "Physical fuel carbon origin and verified fuel or activity basis for CO₂, CH₄ and N₂O. No default factory-duty rate."
+  - id: "epa-moves-light-duty-2026"
+    type: "official_guidance"
+    reference: "[US EPA, MOVES6 Light-Duty Onroad Exhaust Emission Rates, EPA-420-R-26-008](https://www.epa.gov/system/files/documents/2026-09/420r26008.pdf), start, running and particulate exhaust"
+    used_for: "Operating mode, fuel, controls and species/particle fraction distinctions. No imported default road-cycle factor."
   - id: "ghg-protocol-product-2011"
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 7–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Attributable scope, data quality, subdivision, physical allocation and documented collection for the declared conversion inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1316fed33c20605ff9e4a5dfd53aae1cd4a451bb04bdf5025ad57e68d4494847"
+  source_sha256: "sha256:e09cfa3450b7061d2b4939abafc8ee34b4af089ec26abfb1622dd4be555cfb4f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6803"
@@ -688,16 +858,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23128"
+    - unit_id: "normative_28891"
       family: "allocation"
       span:
         start:
-          offset: 23128
-          line: 289
+          offset: 28891
+          line: 395
           column: 1
         end:
-          offset: 25098
-          line: 297
+          offset: 30861
+          line: 403
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Final-line utilities | Use direct meters or traceable order- or line-specific use first. For a meter covering both final assembly and other stages, identify and subtract the independently measured excluded activity and any already assigned submeter quantity. For only the remaining physically linked pool, use measured demand by line or zone and matched hours under comparable operating states. Attribute actual shared base demand with measured load and served time, and retain its unresolved share rather than allocating the plant residual by vehicle count. Verify that the sum of scopes, periods and allocated shares closes to the meter. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| a_custody | Finished minivan, owner stock returns and waste | Assign the conversion inventory to the single paid service. Record the physical vehicle and usable returned stock in the custody balance. Amounts and prices of owner material do not create co-product shares or credits. Attribute handling, documented losses and assigned waste treatment once, using actual responsibility and fate. Assess any independently produced commercial output in a subdivided process before combining results. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_cohort | Pre-release correction and closed unsuccessful orders | Attribute pre-release repeat moves, checks and correction to the original or documented recipient order. Carry open or held work and its resources forward. A closed unsuccessful attempt can add burden only when assigned to the same eligible program, received state, site and comparable release cohort with a documented causal basis. It adds zero accepted service items. List unrelated and unassignable amounts separately, and withhold comparable intensity when a material share is unresolved. | ghg-protocol-product-2011 |\n\n"
       headings:
@@ -716,12 +886,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23128
-              line: 289
+              offset: 28891
+              line: 395
               column: 1
             end:
-              offset: 23168
-              line: 289
+              offset: 28931
+              line: 395
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -736,16 +906,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36388"
+    - unit_id: "normative_44245"
       family: "validation"
       span:
         start:
-          offset: 36388
-          line: 329
+          offset: 44245
+          line: 437
           column: 1
         end:
-          offset: 38381
-          line: 338
+          offset: 46238
+          line: 446
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_title | Work order and input state | Verify an actual new conventional combustion passenger minivan first manufactured to completion from consigned principal prepared inputs and an already painted body. Verify customer ownership through completed handback and a separately paid conversion line for the same order. Reject provider-owned principal inputs or finished output, a vehicle-sale price, a commercial bus or truck, a used vehicle or a mere custody or check-only activity. | unsd-cpc3-2025, unsd-isic4-2910, unsd-cpc3-passenger-goods, fisker-magna-2021, nio-jac-2022 |\n| v_reference | assembly_service | Require 1 item as the quantitative reference. Reproduce the denominator from verified first accepted handback and payment evidence for unique vehicle identifiers. Reject repeat counts and unresolved titles, fees or acceptance. Keep physical custody mass, service count and price in distinct fields. | unsd-cpc3-2025, magna-voyager-q3-2003 |\n| v_meter_and_cohort | Electricity, custody and resource totals | Verify the identity and received state of each cohort and the matching of metering intervals and earlier attributable work. Check excluded paint or body load, submeter overlap, shared energy evidence, embedded parts, pre-release rework and work-in-progress reconciliation. Material amounts without a supported physical attribution keep the inventory incomplete. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| v_fuel_and_fates | Finished vehicle, factory fuel and actual residuals | Reproduce net handback mass and actual fuel and material balances. Reject duplicate attribution of retained fuel, later tailpipe emissions, unresolved waste described as credited recovery, false zero and mass inferred from a model catalogue. Confirm actual recipients, indicated supply and flow identities, and unit support. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
       headings:
@@ -764,12 +934,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36388
-              line: 329
+              offset: 44245
+              line: 437
               column: 1
             end:
-              offset: 36410
-              line: 329
+              offset: 44267
+              line: 437
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -853,93 +1023,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_23128"
+      unit_id: "normative_28891"
       source_span:
         start:
-          offset: 23241
-          line: 293
+          offset: 29004
+          line: 399
           column: 1
         end:
-          offset: 23962
-          line: 293
+          offset: 29725
+          line: 399
           column: 722
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_23128"
+      unit_id: "normative_28891"
       source_span:
         start:
-          offset: 23963
-          line: 294
+          offset: 29726
+          line: 400
           column: 1
         end:
-          offset: 24504
-          line: 294
+          offset: 30267
+          line: 400
           column: 542
     - pointer: "/allocation_rules/2"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_23128"
+      unit_id: "normative_28891"
       source_span:
         start:
-          offset: 24505
-          line: 295
+          offset: 30268
+          line: 401
           column: 1
         end:
-          offset: 25096
-          line: 295
+          offset: 30859
+          line: 401
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_title"
       identity_kind: "explicit"
-      unit_id: "normative_36388"
+      unit_id: "normative_44245"
       source_span:
         start:
-          offset: 36483
-          line: 333
+          offset: 44340
+          line: 441
           column: 1
         end:
-          offset: 37067
-          line: 333
+          offset: 44924
+          line: 441
           column: 585
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_36388"
+      unit_id: "normative_44245"
       source_span:
         start:
-          offset: 37068
-          line: 334
+          offset: 44925
+          line: 442
           column: 1
         end:
-          offset: 37443
-          line: 334
+          offset: 45300
+          line: 442
           column: 376
     - pointer: "/validation_rules/2"
       rule_id: "v_meter_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_36388"
+      unit_id: "normative_44245"
       source_span:
         start:
-          offset: 37444
-          line: 335
+          offset: 45301
+          line: 443
           column: 1
         end:
-          offset: 37933
-          line: 335
+          offset: 45790
+          line: 443
           column: 490
     - pointer: "/validation_rules/3"
       rule_id: "v_fuel_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_36388"
+      unit_id: "normative_44245"
       source_span:
         start:
-          offset: 37934
-          line: 336
+          offset: 45791
+          line: 444
           column: 1
         end:
-          offset: 38379
-          line: 336
+          offset: 46236
+          line: 444
           column: 446
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -968,27 +1138,27 @@ normative_context:
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23128"
+      unit_id: "normative_28891"
       source_span:
         start:
-          offset: 23128
-          line: 289
+          offset: 28891
+          line: 395
           column: 1
         end:
-          offset: 23168
-          line: 289
+          offset: 28931
+          line: 395
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36388"
+      unit_id: "normative_44245"
       source_span:
         start:
-          offset: 36388
-          line: 329
+          offset: 44245
+          line: 437
           column: 1
         end:
-          offset: 36410
-          line: 329
+          offset: 44267
+          line: 437
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -997,5 +1167,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1316fed33c20605ff9e4a5dfd53aae1cd4a451bb04bdf5025ad57e68d4494847"
-  generated_content_sha256: "sha256:ca4a8977b7db22c29aa96462ea30b9b229d87dd12ad09725ff04db96c771406f"
+    sha256: "sha256:e09cfa3450b7061d2b4939abafc8ee34b4af089ec26abfb1622dd4be555cfb4f"
+  generated_content_sha256: "sha256:00fccb5320f1f3b263596879538133833f86ddda0986b66e727c684ac3a8ad20"

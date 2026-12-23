@@ -109,7 +109,7 @@ Match supplier grade, resin lot, customer title and net external input to the in
 
 ###### Calcium carbonate mineral filler (`calcium_carbonate_in`)
 
-Use for this specific customer-supplied mineral when the grade calls for it. Use as-supplied mass and distinguish treated or carrier-bound formulations by their actual identities.
+Use the net as-supplied mass for the verified customer-supplied calcium carbonate needed by the declared PP grade. Identify its untreated or surface-treated state and whether it is separately dosed as a powder. A carrier-bound concentrate supplied as one material uses its actual material identity and mass once, with embedded filler on the formulation ledger.
 
 - Selected flow: Calcium carbonate mineral filler
 - Flow property / unit: Mass / kg
@@ -119,7 +119,7 @@ Use for this specific customer-supplied mineral when the grade calls for it. Use
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: green-plast-pp-compounding
+- Sources: green-plast-pp-compounding; omya-pp-mineral-filler
 
 ###### PP-carrier colour masterbatch (`colour_masterbatch_in`)
 
@@ -255,7 +255,7 @@ Weigh and identify generated purge that is sent to waste management. Trace the t
 
 ###### Captured PP compound fines waste (`captured_fines_waste`)
 
-Use for retained PP compound fines sent to waste management, by actual net collection weight and documented fate. Report a different constituent or environmental compartment as its own exchange.
+Use for retained PP compound fines sent to waste management, by actual net collection weight and documented fate. Keep reused fines in the stock ledger. Treat independently quantified particulate reaching outside air as a separate release. Report other captured materials by their actual stream identity and disposition.
 
 - Selected flow: Captured PP compound fines waste
 - Flow property / unit: Mass / kg
@@ -311,6 +311,36 @@ Use only when evidence identifies pellet mass actually reaching freshwater. Docu
 - Evidence kind: Method formula (`method_formula`)
 - Sources: lyb-jackson-pp; ec-environmental-footprint-2021
 
+###### Calcium carbonate particulate from PP compounding to air (`calcium_carbonate_particulate_to_air`)
+
+Apply where independently measured or chemically characterized outlet particulate is attributable to the charged calcium carbonate filler and actually reaches outside air after any controls. Verify actual dry dosing or other observed release source. A carrier-bound filler, raw product particle size, total dust or collected baghouse weight alone cannot establish this emitted species and fraction.
+
+- Selected flow: Calcium carbonate particulate from PP compounding to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass A_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pp_air_release`
+- Sources: omya-pp-mineral-filler, us-epa-filterable-pm-method-5
+
+###### Polypropylene polymer in emitted particulate to air (`pp_polymer_particulate_to_air`)
+
+Apply where the actual outlet or separately quantified fugitive release contains independently identified and quantified PP polymer as solid particulate. Use mass of the measured PP polymer fraction on the actual discharge basis. Keep composite particles and bulk particulate measurements traceable. Captured fines, an input formulation and pellets reaching water do not provide this atmospheric quantity.
+
+- Selected flow: Polypropylene polymer in emitted particulate to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass A_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_pp_air_release`
+- Sources: us-epa-filterable-pm-method-5, airborne-polymer-analytical-pyrolysis
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -332,6 +362,7 @@ Maintain the following standalone site ledgers. Join them by site, line, order, 
 | cp_solids | pp_compounding | External feed, opening and closing stocks and internal rework | Lot-level material and rework ledger | Item and lot, owner, net mass at actual condition, documented solids correction if applicable, material location, movement status, source and recipient lot, rejected or returned amount | Join calibrated receipt, feeder issue and stock quantities to weighbacks, purge events, authorized rework and stocktake; distinguish external crossings and internal movement | kg | Each movement and start and end of campaign or reporting window | Entire cohort including traced earlier stock and closing held stock | Named line, in-scope storage and actual inventory location | Reconcile per item and lot before aggregating on a common solids basis; count each internal transfer once in both movement records and net it out of external totals | Scale and feeder checks, stocktake and source-to-recipient genealogy |
 | cp_power | pp_compounding | Electricity and shared auxiliaries | Meter and run-state register | Meter and supply ID, timestamps, integrated reading and unit, load, state, common equipment and recipient, allocation driver and gaps | Use reconciled line submeters or a synchronized observed load trace and run-state log; measure shared branch demand or substantiate its physical driver | kWh or MJ | Per meter interval and production state | Setup through release including stopped, trial and rework states and cross-period burden | Site supply, named line, relevant common equipment and nonproduction metering coverage | Sum direct and allocated interval electricity over the same cohort, reconciling to the supply meter | Meter calibration and reset logs, reconciliation and uncertainty check |
 | cp_water | pp_compounding | Cooling circuit and effluent | Water meter and wastewater register | Supply and circuit ID, external intake or makeup, blowdown, recipient, observation interval, measurements of cooling-water quality where applicable | Check intake and outlet readings or documented measured volumes and receiving records; differentiate water held in circuit and closed-loop circulation | m3 | Meter interval and each distinct disposal or discharge event | Match production, cleanup and any carry-over water stock to the cohort | In-scope line and shared cooling boundary, known wastewater outlet | Sum external water and separately sum net effluent by destination; attribute shared volumes on measured duty or another substantiated physical basis | Checked meter records, wastewater receipt or release monitoring and stock adjustment |
+| cp_pp_air_release | pp_compounding | Actual emitted solids and independently identified gases | Line, extraction and control records, sample and test reports | Facility, line and formulation lot, dry or carrier-bound charge, transfer and pelletization operation, melt or degassing vent, actual atmospheric outlet or verified fugitive path, active and bypass state, air volume and gas conditions, analyte and sampling fraction, compatible concentration or measured mass, detection limit, captured or recovered material and receiver | Map each included operation to its actual exhaust and control. Use representative post-control outlet or supported fugitive measurements for the same order and operating state. Identify each species or polymer in the actual sample and log incompatible, unmeasured and non-detect cases. Measure and track captured or recovered solids separately. | kg, mg/m3, m3, h | Each applicable source, test and matched state | Matched lot operations and first conforming release cohort, including attributable startups and rework | Actual external air boundary, extraction, control and associated stock points | per 1 kg reference flow | Actual lot and material form, representative operating and control evidence, valid species and fraction method, calibrated flow, blank checks and detection limits |
 | cp_residual | pp_compounding | Rejected pellets, purges, fines and physical pellet loss | Residual, spill and fate register | Origin lot and event, material identity and condition, measured net mass, captured or escaped status, recipient or environmental compartment, incident and sampling basis, fate, uncertainty and unaccounted mass | Trace each event to stock or a handoff, weigh segregated residues, and follow actual escape via incident and monitoring evidence | kg | Every residual movement, waste transfer or spill event | All attributable processing, release and residual handoff events for the cohort | Named line, collection points, containment and first documented recipient or environmental compartment | Differentiate reuse, custody return, waste treatment and environmental loss; account for captured and escaped fractions without overlap | Waste or recovery receipt, incident log, calibrated weighing or supported site measurement, and balance reconciliation |
 
 ### Calculation Rules
@@ -341,6 +372,7 @@ Maintain the following standalone site ledgers. Join them by site, line, order, 
 | calc_accepted_q | pp_compounding_service; accepted_pellets_return | Q = sum of net kg over unique portions with first authorized conforming release for the declared grade. Use verified net scale readings or matched gross less tare at release condition. Exclude free water, discard, held stock and duplicate events. Q must be positive for normalization. | cp_contract_lot; cp_release | Accepted release net mass Q | green-plast-pp-compounding; unsd-cpc3-2025 |
 | calc_solids_close | Solid materials and residuals | On a common documented solids basis, compute the difference between external feed plus opening stock and accepted pellets plus external returns, managed solids, observed direct releases and closing stock. Keep the service entry and recirculating water outside the solids sum and cancel internal transfers. Preserve the difference with uncertainty as unresolved unless evidence identifies its fate. | cp_solids; cp_release; cp_residual; cp_water | Cohort mass balance, completeness and unresolved difference | green-plast-pp-compounding; lyb-jackson-pp; ec-environmental-footprint-2021 |
 | calc_energy_share | grid_electricity | Add measured line energy and each synchronized shared interval energy multiplied by the supported order share in that interval. Reconcile fractions for all users, including explicit idle attribution, to the metered total. Convert between kWh and MJ only on the declared output basis. | cp_contract_lot; cp_power | Attributable electrical energy A_i | green-plast-pp-compounding; ec-environmental-footprint-2021 |
+| calc_pp_air_releases | Actual emitted solids and independently established melt-vent species | Use separately measured release mass or sum representative measured concentration in mg/m3 times actual discharged m3 for matched operating intervals on the same gas basis. Multiply by 10^-6 for kg. Identify particle composition and sampled fraction with actual outlet tests. For each individually evidenced gaseous compound use its own validated method and emitted mass. Keep captured or recovered solids and freshwater pellets independent. Record supporting overlapping total and component observations without adding the same emitted fraction twice. Divide each eligible assigned mass by positive Q. | cp_pp_air_release, cp_solids, cp_residual, calc_accepted_q | kg of each supported air release per reference flow | us-epa-filterable-pm-method-5, airborne-polymer-analytical-pyrolysis, us-epa-organic-compounds-method-18, pp-copolymer-extrusion-experiment |
 | calc_exchange_basis | all inventory rows | Normalize each attributable numerator A_i in its native measurement unit as A_i / Q for the matched cohort. Include linked carry-in burdens once and assign the burden of unreleased closing stock to its future cohort. Use separately traced accepted, returned, wasted and emitted mass rather than throughput. The physical accepted pellet quantity is Q / Q and is recorded independently from the unit service. | cp_release; cp_contract_lot; cp_solids; cp_power; cp_water; cp_residual | Each exchange per 1 kg reference flow and separately traced stock burdens | unsd-cpc3-2025; green-plast-pp-compounding; lyb-jackson-pp; ec-environmental-footprint-2021 |
 
 ### Data Quality Requirements
@@ -360,6 +392,7 @@ Maintain the following standalone site ledgers. Join them by site, line, order, 
 | v_scope_order | scope and fee | Check declared customer title and service fee, prepared PP feed with identified additives, and a single grade of bulk primary-form pellet output. Flag own-account transactions, resin synthesis, waste reprocessing or flows measured beyond the pellet release gate for separate study. | unsd-cpc3-2025; unsd-isic4-resin; unsd-isic4-articles; ccc-toll-compounding |
 | v_reference_reconciliation | pp_compounding_service; accepted_pellets_return | Confirm 1 kg reference flow and a unique positive matched Q. Reconcile accepted mass to the signed release and measured net weight. Flag nonconforming output, any duplicate release and incomplete acceptance evidence in Q. Exclude the service exchange from the solids sum. | green-plast-pp-compounding; ec-environmental-footprint-2021 |
 | v_loss_and_rework | stock and residuals | Reconcile net feed and opening inventory against accepted and other outbound solids and closing inventory, checking the actual weighing and solids bases. Verify internal rework and captured pellets against movements and destinations. Record material imbalance as unresolved unless corroborated; an unreconciled difference alone cannot establish a release. | lyb-jackson-pp; green-plast-pp-compounding; ec-environmental-footprint-2021 |
+| v_pp_air_and_fate | PP compounding particulate and melt vent releases | Verify actual formulation and source state, post-control or separately quantified fugitive exit, sample fraction and emitted mass for each applicable species or material. Confirm dry versus carrier-bound filler. Keep recovered and captured solid stock, environmental media and overlapping air fractions separate in the evidence. Flag unmatched or unquantified applicable releases. A total VOC reading, an experimental volatile signal or an upstream resin-synthesis factor does not establish a named release. | omya-pp-mineral-filler, pp-copolymer-extrusion-experiment, us-epa-filterable-pm-method-5 |
 | v_utility_and_identity | energy, water and exchange records | Check measured coverage, synchronization, allocation and unit conversion, positive matched denominator and complete native flow identities for any native dataset claim. Flag unsupported fills, untraced stock burdens, mismatched cohorts and inferred zeros. | green-plast-pp-compounding; ec-environmental-footprint-2021 |
 
 ## 10. Published Dataset Profile
@@ -384,4 +417,9 @@ Maintain the following standalone site ledgers. Join them by site, line, order, 
 | green-plast-pp-compounding | literature | [Green Plast, Polyethylene and polypropylene compounding, process overview and phases 02–05](https://www.greenplastsrl.com/en/produzione/compoundazione-di-polietilene-o-polipropilene) | Primary commercial example of toll pelletization of virgin feed, feed traceability and weighing, and batch quality and release. |
 | ccc-toll-compounding | literature | [CCC Plastics, Toll Compounding and Custom Blending](https://www.ccc-group.com/plastics/services/toll-compounding-and-custom-blending/) | Primary commercial evidence of customer-supplied formulations, specifications and material in a toll compounding route that includes PP. |
 | lyb-jackson-pp | literature | [LyondellBasell, Jackson site](https://www.lyondellbasell.com/en/locations/north-america/united-states/jackson-site/) | Industrial PP resin compounding and pellet-loss prevention context. The site's objective supplies no loss measurement. |
+| omya-pp-mineral-filler | literature | [Omya, Polyolefin masterbatch and Omyafiber 800 powder description](https://www.omya.com/Documents/POL%20Microsites/POL_Article_IndustryEurope_Omyafiber.pdf#page=1) | Manufacturer distinguishes the mineral supplied as powder from calcium carbonate incorporated into PP carrier pellets. It supports the material state decision and not an emission quantity. |
+| pp-copolymer-extrusion-experiment | literature | [Cáceres, Zborowski and Canevarolo (2011), Thermo-mechanical degradation and VOC emission of polypropylene copolymer during multiple extrusions, §§2.2 and 3.2.1](https://www.scielo.br/j/mr/a/p8TkWytHhNSfMhkSMn7q8nq/?lang=en) | Instrumented extrusion of a PP copolymer identifies a possible degassing pathway. Experimental collected volatile signals do not quantify this service's actual facility discharge. |
+| us-epa-filterable-pm-method-5 | official_guidance | [US EPA, Method 5, §§1–2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | Atmospheric outlet test example for filterable particulate, requiring an additional compatible identification of the measured component. |
+| airborne-polymer-analytical-pyrolysis | literature | [Development and validation of an analytical pyrolysis method for determination of microplastic polymers in atmospheric aerosols, abstract and method validation](https://doi.org/10.1016/j.jaap.2025.107423) | Primary aerosol matrix method validation shows polymer-specific PP quantification is possible. Validate matrix, recovery and suitability independently for the actual process outlet and sampling fraction. |
+| us-epa-organic-compounds-method-18 | official_guidance | [US EPA, Method 18, §§1–2](https://www.epa.gov/system/files/documents/2025-04/m-18-04012025_0.pdf) | Example of individually quantified gaseous compounds where suitable. The method requires compound-specific applicability and sensitivity. |
 | ec-environmental-footprint-2021 | method_factor | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | General inventory principles for subdivision and justified allocation, and measured data quality and coverage. |

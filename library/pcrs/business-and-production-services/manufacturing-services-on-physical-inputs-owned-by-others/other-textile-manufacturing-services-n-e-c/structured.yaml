@@ -298,7 +298,7 @@ process_inventory:
           name: "Captured flax fibre fines"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "When extraction or equipment cleanout yields segregated flax fines, record the collected mass, source and verified destination. Measure or substantiate any separate airborne release after controls independently."
+          description: "When extraction or equipment cleanout yields segregated flax fines, record the collected mass, source and verified destination. Use independent source evidence under c_flax_air_release for any separate outdoor release after controls."
           amount:
             expression: "Attributable captured fines sent to waste management / Q"
             value_mode: "calculated_value"
@@ -331,7 +331,27 @@ process_inventory:
                 - jrc-ilcd-2010
             ranges: []
       elementary:
-        []
+        - row_id: flax_filterable_particulate_to_air
+          role: "Filterable flax-process particulate to outdoor air"
+          name: "Filterable particulate matter to outdoor air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for verified outdoor release from actual opening, airlay formation, needle punching or edge trimming. Record the outlet after any installed controls or the evidenced fugitive source, the reported particle fraction and receiving outdoor air."
+          amount:
+            expression: "Divide attributable net outdoor release mass by the same cohort's positive first-accepted net conditioned roll mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_flax_air_release
+              source_ids:
+                - cormatex-airlay
+                - hysek-flax-2016
+                - hse-textile-dust
+            ranges: []
 allocation_rules:
   - rule_id: a_direct
     applies_to: "flax_airlay"
@@ -417,6 +437,18 @@ dataset_production:
       site_scope: "Winding and needle-punch stations through tracked transfer"
       aggregation_rule: "Attribute consumption from actual inventory change and use history, keeping core tare and spent needle output separate"
       quality_evidence: "Supplier identity, issue and recovery logs, actual weights and receiver receipts"
+    - protocol_id: cp_flax_air_release
+      process_id: "flax_airlay"
+      flow_role: "Actual environmental particulate release from airlay"
+      record_type: "Equipment and duct map, operating logs, sampling and capture ledger"
+      raw_fields: "stage, cohort and interval, outdoor outlet or fugitive source, return air and capture paths, operation and controls, particle fraction and method, detection limit, measured mass or paired concentration, reference flow and runtime, capture and fate"
+      collection_method: "Verify environmental discharge from actual duct and operating records. Pair observed mass or concentration, flow and time by representative conditions and reconcile capture, return air and common branches."
+      unit: "kg with original concentration, gas flow and operating time"
+      frequency: "Each representative operating state and change in control"
+      temporal_coverage: "Matched qualified release cohort"
+      site_scope: "Covered flax stages, installed controls and actual outdoor outlet or fugitive source"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Actual paths, site monitoring, fraction and detection basis, capture and allocation evidence"
   calculation_rules:
     - id: c_release_mass
       applies_to: "flax_airlay_service"
@@ -466,6 +498,19 @@ dataset_production:
       output: "Service inventory quantities and separately auditable custody"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_flax_air_release
+      applies_to: "flax_filterable_particulate_to_air"
+      rule: "For each verified outdoor source, fraction and interval use measured net mass or multiply representative concentration (mg/m³) by compatible flow (m³/h), operating hours and 0.000001 for kg. Match dry or wet and reference temperature and pressure bases. Estimates require matching stage, control state, particle fraction and an evidenced environmental path. Sum disjoint channelled and fugitive loads only. Keep return air and collected fines for reuse or waste outside the outdoor load, and avoid adding nested fractions. Do not infer releases from indoor dust or a fibre balance residual. Distinguish unmeasured, nondetect and verified absence. Normalize under c_normalize with positive Q of the same cohort."
+      inputs:
+        - cp_flax_air_release
+        - cp_equipment
+        - cp_disposition
+        - c_release_mass
+      output: "Attributable kg of outdoor release by actual path and particle fraction"
+      source_ids:
+        - cormatex-airlay
+        - hysek-flax-2016
+        - hse-textile-dust
   data_quality_requirements:
     - id: dq_fit
       applies_to: "order and grade"
@@ -544,6 +589,10 @@ data_sources:
     type: "handbook"
     reference: "[Cormatex Lap Formair H](https://cormatex.it/en/machinery/lap-formair-h/) and [airlay line and bonding equipment](https://cormatex.it/en/lines/airlay-line-needle-punching-and-thermobonding/)"
     used_for: "Manufacturer evidence of dry aerodynamic formation and subsequent needle punching as a bonding route. Equipment and collection boundaries are verified at the site."
+  - id: "hse-textile-dust"
+    type: "official_guidance"
+    reference: "[UK Health and Safety Executive, textile dust and control measures](https://www.hse.gov.uk/textiles/dust.htm)"
+    used_for: "Context for verifying capture and local extraction. Occupational results do not quantify environmental discharge."
   - id: "hysek-flax-2016"
     type: "literature"
     reference: "[Hýsek, Wimmer and Böhm, Optimal Processing of Flax and Hemp Fibre Nonwovens, 2016](https://bioresources.cnr.ncsu.edu/resources/optimal-processing-of-flax-and-hemp-fibre-nonwovens/)"
@@ -570,7 +619,7 @@ data_sources:
     used_for: "Relating measured inputs and outputs to the reference flow, operating-condition coverage, subdivision and physical attribution."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:02df7d2a40708c9dccc7e840d0e5448b98906e5594a24b46e9aaec6eb56fd67a"
+  source_sha256: "sha256:cfde2f906dde9cefcd6840743d48ace31a53307d5912293612b731eab8442d24"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7359"
@@ -621,16 +670,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18618"
+    - unit_id: "normative_19619"
       family: "allocation"
       span:
         start:
-          offset: 18618
-          line: 253
+          offset: 19619
+          line: 270
           column: 1
         end:
-          offset: 20278
-          line: 262
+          offset: 21279
+          line: 279
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | flax_airlay | Subdivide by meter, line and order records first. Assign attributable setup, trials, stoppages and rework including failed runs to the order that caused them, including intervals with no accepted mass. Keep remaining WIP amounts and associated burdens linked to later release. | jrc-ilcd-2010 |\n| a_shared | grid_electricity | Use synchronized direct readings where possible. For shared fans, extraction or room services use an evidenced physical driver such as metered branch demand or actual run time multiplied by measured load for each operating state. Include all served lines and attributable idle, reconcile the shares to measured supply and disclose uncertainty and unassigned energy. | cormatex-airlay; jrc-ilcd-2010 |\n| a_custody | flax_roll_transfer; unused_flax_return | Customer custody transfers carry material quantities. Keep service impacts with the service while linking actual material production and losses once in the owner's product system. Service fee and material value establish accounting context, with no fee-based allocation to customer material. | unsd-cpc3-2025; green-fox-toll |\n| a_fate | external residuals | Report actual documented receipt and treatment, recovery or return. A residual with an independent commercial function requires specific ownership, specification and fate evidence and review of subdivision or justified allocation before use. Do not assume displacement, avoided disposal or carbon storage from flax content or a claimed recycling destination. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -649,12 +698,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18618
-              line: 253
+              offset: 19619
+              line: 270
               column: 1
             end:
-              offset: 18658
-              line: 253
+              offset: 19659
+              line: 270
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -669,16 +718,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29535"
+    - unit_id: "normative_32490"
       family: "validation"
       span:
         start:
-          offset: 29535
-          line: 295
+          offset: 32490
+          line: 314
           column: 1
         end:
-          offset: 31370
-          line: 305
+          offset: 34325
+          line: 324
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | dataset | Require documented toll fee, customer title to staple and textile, prepared flax feed, dry web formation and binder-free needle punching, and the first accepted textile roll gate. An own-account sale, flooring product, paper or wood-pulp stock, wadding, sanitary article, or later converted product is outside the scope. | unsd-cpc3-2025; unsd-cpc3-nonwovens; unsd-isic-other-textiles; green-fox-toll |\n| v_reference | flax_airlay_service | Confirm one service reference of 1 kg, positive direct-weighed conditioned Q, and all qualifiers. Reject gross, invoice, scheduled or dispatch mass and unaccepted or duplicate releases as the denominator. Review a same-basis geometry and grammage difference beyond justified measurement uncertainty. | iso-9073-1; iso-139 |\n| v_reconcile | material and utilities | Verify matching order, site, grade, equipment and release cohort, reconcile stock and WIP on a common basis, and require explained or explicitly unresolved fibre and meter differences. Verify rework and internal recovery are not boundary inputs or outputs and no owner material or utility supplier burden is linked twice. | unsd-cpc3-2025 |\n| v_outlet | residues and emissions | Check trim, rejected web and captured fines against distinct records and actual dispositions. Require specific monitoring or traceable site evidence before claiming any released mass. Review unsubstantiated substitutions, emission factors, yields or recovery credits. | |\n| v_native | service and exchange identities | Review unresolved identities and compatibility before using native links or claiming dataset completion. Require evidence for equivalent grade, release condition and allocation before comparative use. | |\n\n"
       headings:
@@ -697,12 +746,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29535
-              line: 295
+              offset: 32490
+              line: 314
               column: 1
             end:
-              offset: 29557
-              line: 295
+              offset: 32512
+              line: 314
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -773,119 +822,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_18618"
+      unit_id: "normative_19619"
       source_span:
         start:
-          offset: 18731
-          line: 257
+          offset: 19732
+          line: 274
           column: 1
         end:
-          offset: 19052
-          line: 257
+          offset: 20053
+          line: 274
           column: 322
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_18618"
+      unit_id: "normative_19619"
       source_span:
         start:
-          offset: 19053
-          line: 258
+          offset: 20054
+          line: 275
           column: 1
         end:
-          offset: 19485
-          line: 258
+          offset: 20486
+          line: 275
           column: 433
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_18618"
+      unit_id: "normative_19619"
       source_span:
         start:
-          offset: 19486
-          line: 259
+          offset: 20487
+          line: 276
           column: 1
         end:
-          offset: 19867
-          line: 259
+          offset: 20868
+          line: 276
           column: 382
     - pointer: "/allocation_rules/3"
       rule_id: "a_fate"
       identity_kind: "explicit"
-      unit_id: "normative_18618"
+      unit_id: "normative_19619"
       source_span:
         start:
-          offset: 19868
-          line: 260
+          offset: 20869
+          line: 277
           column: 1
         end:
-          offset: 20276
-          line: 260
+          offset: 21277
+          line: 277
           column: 409
     - pointer: "/validation_rules/0"
       rule_id: "v_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 29630
-          line: 299
+          offset: 32585
+          line: 318
           column: 1
         end:
-          offset: 30062
-          line: 299
+          offset: 33017
+          line: 318
           column: 433
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 30063
-          line: 300
+          offset: 33018
+          line: 319
           column: 1
         end:
-          offset: 30424
-          line: 300
+          offset: 33379
+          line: 319
           column: 362
     - pointer: "/validation_rules/2"
       rule_id: "v_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 30425
-          line: 301
+          offset: 33380
+          line: 320
           column: 1
         end:
-          offset: 30806
-          line: 301
+          offset: 33761
+          line: 320
           column: 382
     - pointer: "/validation_rules/3"
       rule_id: "v_outlet"
       identity_kind: "explicit"
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 30807
-          line: 302
+          offset: 33762
+          line: 321
           column: 1
         end:
-          offset: 31116
-          line: 302
+          offset: 34071
+          line: 321
           column: 310
     - pointer: "/validation_rules/4"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 31117
-          line: 303
+          offset: 34072
+          line: 322
           column: 1
         end:
-          offset: 31368
-          line: 303
+          offset: 34323
+          line: 322
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -914,27 +963,27 @@ normative_context:
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18618"
+      unit_id: "normative_19619"
       source_span:
         start:
-          offset: 18618
-          line: 253
+          offset: 19619
+          line: 270
           column: 1
         end:
-          offset: 18658
-          line: 253
+          offset: 19659
+          line: 270
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29535"
+      unit_id: "normative_32490"
       source_span:
         start:
-          offset: 29535
-          line: 295
+          offset: 32490
+          line: 314
           column: 1
         end:
-          offset: 29557
-          line: 295
+          offset: 32512
+          line: 314
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -943,5 +992,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:02df7d2a40708c9dccc7e840d0e5448b98906e5594a24b46e9aaec6eb56fd67a"
-  generated_content_sha256: "sha256:496280f24952184cce595d4841a951343859ee1ad6d8fbbb2ae5764089b8e07e"
+    sha256: "sha256:cfde2f906dde9cefcd6840743d48ace31a53307d5912293612b731eab8442d24"
+  generated_content_sha256: "sha256:e886c876e946b6bc41c99492c97522e4284e55a082bf87b1a78b224797e51eb8"

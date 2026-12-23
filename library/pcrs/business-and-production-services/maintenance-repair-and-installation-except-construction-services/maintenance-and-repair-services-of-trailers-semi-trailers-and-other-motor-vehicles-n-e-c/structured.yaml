@@ -168,6 +168,63 @@ process_inventory:
               source_ids:
                 - xpo-composite-panel-2019
             ranges: []
+        - row_id: seam_foam_tape
+          role: "Self-adhesive foam seam tape"
+          name: "Self-adhesive foam seam tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the job actually issues this tape for the covered seam. Verify the carrier, adhesive and approved article. Keep separately supplied PVC tape distinct and avoid counting tape already included in a received preassembled panel."
+          amount:
+            expression: "Attributable verified amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tapes_air
+              source_ids:
+                - xpo-composite-panel-2019
+            ranges: []
+        - row_id: base_rail_pvc_tape
+          role: "PVC base-rail tape"
+          name: "PVC base-rail tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for separately issued PVC tape applied in the covered repair. Verify the article specification and actual quantity, and record carrier and product supply as one whole tape."
+          amount:
+            expression: "Attributable verified amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tapes_air
+              source_ids:
+                - xpo-composite-panel-2019
+            ranges: []
+        - row_id: purchased_pneumatic_air
+          role: "Purchased compressed air"
+          name: "Purchased compressed air"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only where the compressed air crosses from an external supplier. Verify metered delivered quantity and supply basis. For an onsite compressor record the attributable electricity as part of direct or shared power, with each parent-meter load matched once."
+          amount:
+            expression: "Attributable verified amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tapes_air
+              source_ids:
+                - xpo-composite-panel-2019
+            ranges: []
         - row_id: shop_grid_electricity
           role: "Grid electricity"
           name: "Grid-supplied low-voltage electricity"
@@ -270,6 +327,44 @@ process_inventory:
                 - xpo-composite-panel-2019
                 - ec-environmental-footprint-2021
             ranges: []
+        - row_id: discarded_seam_foam_tape
+          role: "Discarded self-adhesive foam seam tape"
+          name: "Discarded self-adhesive foam seam tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record when separately identified foam seam tape is actually dispatched as waste. Measure net tape mass and document the receiver. Tape still attached to a discarded complete panel or contained in a mixed residue has one evidenced combined fate."
+          amount:
+            expression: "Attributable verified amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tapes_air
+              source_ids:
+                - xpo-composite-panel-2019
+            ranges: []
+        - row_id: discarded_base_rail_pvc_tape
+          role: "Discarded PVC base-rail tape"
+          name: "Discarded PVC base-rail tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately identified PVC tape actually transferred as waste. Keep trim, integral panel mass, used wipes, other materials and stock held onsite out of this separate transfer."
+          amount:
+            expression: "Attributable verified amount divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_tapes_air
+              source_ids:
+                - xpo-composite-panel-2019
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -351,6 +446,18 @@ dataset_production:
       site_scope: "shop, receiver and contracted treatment interface"
       aggregation_rule: "reconcile by material identity, origin and fate with staged stock carried forward"
       quality_evidence: "scale record, dated manifest or receipt, verified release measurement or disclosed gap"
+    - protocol_id: cp_tapes_air
+      process_id: "shop_panel_repair"
+      flow_role: "Issued tapes, removed tape and pneumatic source"
+      record_type: "Job issue, material specification, power/air meters and receiver ledger"
+      raw_fields: "Original episode, tape article and base material, opening and closing work, quantity, documented density or mass per length, unused returns, attached versus independent waste, actual receiver, compressor or purchased air source, interval mass or volume/reference conditions and parent meter overlap"
+      collection_method: "Match net issue and actual waste by physical article and job. Use the actual exterior supply meter or the appropriate onsite compressor load once."
+      unit: "kg or source unit with measured basis"
+      frequency: "Disjoint issue, transfer and meter intervals"
+      temporal_coverage: "Same closed repair cohort"
+      site_scope: "Store, repair bay and physical receiver or air supply point"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated meters, grade and quantity evidence, job and actual receiver receipt"
     - protocol_id: cp_external
       process_id: "shop_panel_repair"
       flow_role: "attributable external activities and logistics"
@@ -392,6 +499,16 @@ dataset_production:
       output: "attributable kWh by episode, driver and interval plus unassigned kWh"
       source_ids:
         - ec-environmental-footprint-2021
+    - id: reconcile_tapes_air
+      applies_to: "Separately issued tapes, actual waste and compressed air"
+      rule: "Use confirmed net issue after returning usable stock and preserving open work. Convert actual tape length to mass only with a measured matching lot mass per length. Record net separately weighed tape waste and combined waste once by actual fate. For external air use delivered net mass or a compatible verified volume and actual reference density. For internal compressed air use the measured or allocated compressor electricity, excluding meter overlaps and the purchased-air exchange. Pass each raw cohort quantity to normalize_cohort only once."
+      inputs:
+        - cp_tapes_air
+        - cp_energy
+        - cp_fate
+      output: "Attributable distinct quantities before normalization"
+      source_ids:
+        - xpo-composite-panel-2019
     - id: normalize_cohort
       applies_to: "non-reference exchanges"
       rule: "Divide each closed-cohort attributable exchange total in its own unit by N. Include activity from closed eligible failures and linked retries, with distinct waste routes and supplier or shop boundaries. Account for actual grouped haulage using documented mass-distance by leg and a justified allocation for shared shipments."
@@ -492,7 +609,7 @@ data_sources:
     used_for: "Method support for system boundaries, primary activity data, processes and physically grounded allocation, stock and flows, and disclosure of waste and utility model coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6789257ae2b9eb8c2111024cd92f1cba382a1b1db3ca2932c6ee0c115f9283ef"
+  source_sha256: "sha256:461f13e5f07a981daa826c9792848442369beefa2a3211ef66b8c34de21d9d29"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6732"
@@ -543,16 +660,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17471"
+    - unit_id: "normative_21279"
       family: "allocation"
       span:
         start:
-          offset: 17471
-          line: 214
+          offset: 21279
+          line: 289
           column: 1
         end:
-          offset: 20179
-          line: 226
+          offset: 23987
+          line: 301
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n### Allocation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct` | materials, residues and dedicated utilities | Assign direct records to the actual episode and attempt. Subdivide work bundles and meter footprints wherever direct measurement can identify repair activities. Include customer-supplied new material consumed for the repair with its source and responsibility recorded. Reconcile upstream material linkage with any owner's model to include each incremental production burden once. | `xpo-composite-panel-2019`, `ec-environmental-footprint-2021` |\n| `allocate_shared` | common workshop load | After subtracting mapped dedicated readings from their parent reading, allocate the remaining measured pool over eligible and other beneficiary jobs using observed equipment run time weighted by measured representative input power when loads differ. For an evidenced uniform bay load, use metered service-zone occupied time if it represents consumption. Reconcile the residual pool, document standby and common loads and the sensitivity of any proxy. If site records cannot justify a driver or reconcile the pool, mark allocation incomplete. | `ec-environmental-footprint-2021` |\n| `allocate_failure_fate` | scoped attempts, retries and nonreturned trailers | Keep attributable attempts in the order episode, including failed attempts before eventual acceptance. Include actually consumed amounts for in-scope episodes that closed without acceptance in the cohort numerator and give them zero reference output. Record held or open episodes and associated quantities separately through closure. Disclose true cancellations with no measured activity separately from missing data. | `iloca-sidewall-service`, `ec-environmental-footprint-2021` |\n| `allocate_residual_fate` | removed parts and recovery | Record recovered or discarded material by measured mass and transfer or treatment evidence. The customer trailer and any owner-returned removed panel remain custody items. Attribute the repair's sorting and evidenced treatment burdens once. Any displacement or recycling benefit belongs to a separately declared downstream scenario. | `ec-environmental-footprint-2021` |\n| `allocate_subcontract` | subcontracted portions of eligible fixed-shop work | Document the site, order, transport, supplied material and portions covered by contractor records. Use primary disjoint contractor activity or a justified stand-alone inventory for that portion with coverage disclosed. Count contractor and shop records for overlapping operations or material once. | `freighter-shop-repairs`, `ec-environmental-footprint-2021` |\n\n"
       headings:
@@ -571,12 +688,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17471
-              line: 214
+              offset: 21279
+              line: 289
               column: 1
             end:
-              offset: 17511
-              line: 214
+              offset: 21319
+              line: 289
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -591,16 +708,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28655"
+    - unit_id: "normative_34113"
       family: "validation"
       span:
         start:
-          offset: 28655
-          line: 257
+          offset: 34113
+          line: 334
           column: 1
         end:
-          offset: 30490
-          line: 268
+          offset: 35948
+          line: 345
           column: 1
       markdown: "## 9. Validation Rules\n\n### Dataset Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `verify_class_and_handoff` | applicability and acceptance | Reject a work record as a reference output if it lacks the same asset and panel episode key, actual bounded repair, evidence of service payment or settlement, recorded check, authorization or first physical handback. Require a resolved scope for bundled services and keep held or unaccepted episodes out of the count. | `unsd-cpc3-2025`, `iloca-sidewall-service`, `xpo-composite-panel-2019`, `crestwood-vouchers-2024`, `crestwood-voucher-approval-2024` |\n| `verify_count_and_boundaries` | cohort and normalization | Require a positive integer N and matching numerator membership, time and site or contractor coverage. Verify duplicate, failed and pending episodes and review unexplained exclusions or flows with incompatible reference units. | `ec-environmental-footprint-2021` |\n| `verify_utility_mass_fate` | inventory quantities, completeness and fates | Require finite quantities and evidence for conversions, stock and mass reconciliation, non-overlapping utilities and supplied services, and each material residual fate. Review differences against documented measurement uncertainty, undetermined routes, unknown inputs and any releases without a verified identity. | `ec-environmental-footprint-2021`, `xpo-composite-panel-2019` |\n| `verify_native_and_uses` | dataset identity and reuse | Before native dataset acceptance, verify specific exchange identities and their property and unit compatibility. Keep native identity, missing inventory evidence, and assessment of study representativeness as separate findings. The recorded check and handback document service delivery. | `ec-environmental-footprint-2021`, `iloca-sidewall-service` |\n\n"
       headings:
@@ -619,12 +736,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28655
-              line: 257
+              offset: 34113
+              line: 334
               column: 1
             end:
-              offset: 28677
-              line: 257
+              offset: 34135
+              line: 334
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -695,119 +812,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct"
       identity_kind: "explicit"
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 17606
-          line: 220
+          offset: 21414
+          line: 295
           column: 1
         end:
-          offset: 18119
-          line: 220
+          offset: 21927
+          line: 295
           column: 514
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 18120
-          line: 221
+          offset: 21928
+          line: 296
           column: 1
         end:
-          offset: 18744
-          line: 221
+          offset: 22552
+          line: 296
           column: 625
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_failure_fate"
       identity_kind: "explicit"
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 18745
-          line: 222
+          offset: 22553
+          line: 297
           column: 1
         end:
-          offset: 19306
-          line: 222
+          offset: 23114
+          line: 297
           column: 562
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_residual_fate"
       identity_kind: "explicit"
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 19307
-          line: 223
+          offset: 23115
+          line: 298
           column: 1
         end:
-          offset: 19735
-          line: 223
+          offset: 23543
+          line: 298
           column: 429
     - pointer: "/allocation_rules/4"
       rule_id: "allocate_subcontract"
       identity_kind: "explicit"
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 19736
-          line: 224
+          offset: 23544
+          line: 299
           column: 1
         end:
-          offset: 20177
-          line: 224
+          offset: 23985
+          line: 299
           column: 442
     - pointer: "/validation_rules/0"
       rule_id: "verify_class_and_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_28655"
+      unit_id: "normative_34113"
       source_span:
         start:
-          offset: 28780
-          line: 263
+          offset: 34238
+          line: 340
           column: 1
         end:
-          offset: 29296
-          line: 263
+          offset: 34754
+          line: 340
           column: 517
     - pointer: "/validation_rules/1"
       rule_id: "verify_count_and_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_28655"
+      unit_id: "normative_34113"
       source_span:
         start:
-          offset: 29297
-          line: 264
+          offset: 34755
+          line: 341
           column: 1
         end:
-          offset: 29621
-          line: 264
+          offset: 35079
+          line: 341
           column: 325
     - pointer: "/validation_rules/2"
       rule_id: "verify_utility_mass_fate"
       identity_kind: "explicit"
-      unit_id: "normative_28655"
+      unit_id: "normative_34113"
       source_span:
         start:
-          offset: 29622
-          line: 265
+          offset: 35080
+          line: 342
           column: 1
         end:
-          offset: 30079
-          line: 265
+          offset: 35537
+          line: 342
           column: 458
     - pointer: "/validation_rules/3"
       rule_id: "verify_native_and_uses"
       identity_kind: "explicit"
-      unit_id: "normative_28655"
+      unit_id: "normative_34113"
       source_span:
         start:
-          offset: 30080
-          line: 266
+          offset: 35538
+          line: 343
           column: 1
         end:
-          offset: 30488
-          line: 266
+          offset: 35946
+          line: 343
           column: 409
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -836,27 +953,27 @@ normative_context:
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17471"
+      unit_id: "normative_21279"
       source_span:
         start:
-          offset: 17471
-          line: 214
+          offset: 21279
+          line: 289
           column: 1
         end:
-          offset: 17511
-          line: 214
+          offset: 21319
+          line: 289
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28655"
+      unit_id: "normative_34113"
       source_span:
         start:
-          offset: 28655
-          line: 257
+          offset: 34113
+          line: 334
           column: 1
         end:
-          offset: 28677
-          line: 257
+          offset: 34135
+          line: 334
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -865,5 +982,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6789257ae2b9eb8c2111024cd92f1cba382a1b1db3ca2932c6ee0c115f9283ef"
-  generated_content_sha256: "sha256:a43892146775fd721774e57ca76cb4a2cded24131f4aa58339d969ebfe5c0abd"
+    sha256: "sha256:461f13e5f07a981daa826c9792848442369beefa2a3211ef66b8c34de21d9d29"
+  generated_content_sha256: "sha256:f071c8e995bfe059ebf5b0771fe94da62ed85bada7a0a974c2f9512156932aff"

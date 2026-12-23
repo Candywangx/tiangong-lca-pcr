@@ -126,7 +126,7 @@ Record the electricity supplied to the actual site and equipment. Reconcile mete
 
 ###### Natural gas (`natural_gas`)
 
-Include only when a distinct actual ancillary operation such as ladle preheating uses natural gas. Preserve metered gas basis, supplier composition and any needed mass conversion; electric induction remains the melting route. Carry separately measured combustion releases in the air ledger.
+Include only when a distinct actual ancillary operation such as ladle preheating uses natural gas. Reconcile burn, documented attributable nonburn losses, returns and retained stock under calc_ancillary_gas_balance, preserving metering basis, composition and mass conversion. Melting uses electric induction.
 
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
@@ -372,7 +372,7 @@ Include only if liquid is discharged to treatment from the cooling circuit. Reco
 
 ###### Carbon monoxide to air (`carbon_monoxide`)
 
-Quantify measured, representative carbon monoxide from actual pouring, cooling, shake-out or ancillary combustion sources, separating monitored outlets and fugitive estimates.
+Quantify measured, representative carbon monoxide from actual pouring, cooling, shake-out or ancillary combustion sources, separating monitored outlets and fugitive estimates. Count carbon monoxide captured in a measured common-outlet total once.
 
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass / kg
@@ -386,7 +386,7 @@ Quantify measured, representative carbon monoxide from actual pouring, cooling, 
 
 ###### Fossil carbon dioxide to air (`fossil_co2`)
 
-Assign only measured or otherwise evidence-supported carbon dioxide whose fossil origin is established for the actual casting and ancillary combustion. Disclose separate source and accounting basis for other carbon fractions.
+Assign only measured or otherwise evidence-supported carbon dioxide whose fossil origin is established for the actual casting and ancillary combustion. Apply calc_ancillary_gas_release to actual firing with evidenced fossil origin and reconcile with casting sources and common-outlet readings. Disclose separate source and accounting basis for other carbon fractions.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -397,6 +397,81 @@ Assign only measured or otherwise evidence-supported carbon dioxide whose fossil
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
 - Sources: `jrc-foundries-2024`; `eu-foundries-bat-2024`
+
+###### Methane from actual ancillary gas firing (`gas_combustion_methane`)
+
+Use for actual gas-fired ancillary equipment when representative firing exhaust or a compatible combustion factor supports methane. Track evidenced unburned gas losses and their actual fate separately.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_ancillary_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from actual ancillary gas firing (`gas_combustion_nitrous_oxide`)
+
+Use for actual ancillary gas firing when measured or supported on the actual equipment, firing duty and control basis. Keep the substance distinct from nitrogen oxides as NO2.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_ancillary_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrogen oxides from actual ancillary gas firing (`gas_combustion_nox`)
+
+Use for evidenced ancillary gas firing and a source result reported or compatibly converted as NO2. Keep casting-source records and combustion-source records distinct before aggregation by compatible basis.
+
+- Selected flow: Nitrogen oxides as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_ancillary_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Formaldehyde measured from green-sand operations (`green_sand_formaldehyde`)
+
+Use when site records identify formaldehyde in an attributable outdoor release from uncored green-sand pouring, cooling or shake-out. Use representative species-specific measurements for the actual outlet or source.
+
+- Selected flow: Formaldehyde to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_green_sand_species`
+- Sources: `epa-iron-foundry-pcs-2012`; `eu-foundries-bat-2024`
+
+###### Phenol measured from green-sand operations (`green_sand_phenol`)
+
+Use when site records specifically identify phenol at an attributable outdoor release from the uncored green-sand operations. Preserve detection limits and avoid inferring phenolic binder or borrowing its BAT values.
+
+- Selected flow: Phenol to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `site_green_sand_species`
+- Sources: `epa-iron-foundry-pcs-2012`
 
 ###### Benzene to air (`benzene`)
 
@@ -462,6 +537,8 @@ These collections produce the physical and service accounts. Keep the recorded c
 | `site_energy` | `casting_route` | Metered electricity and any auxiliary fuel | Incomer, submeter and fuel records | Meter IDs, coverage, reading times and raw kWh or kW time series, heat or product IDs, operating state and coverage of holding, cooling, sand plant, shake-out, cleaning, extraction and set-up or downtime, and metered quantity and reference conditions for any actual auxiliary fuel | Keep timed incomer and submeter readings and link coverage to heats or operations. Preserve actual auxiliary fuel readings and reference conditions. | kWh or kW for raw electricity records and the metered unit for actual auxiliary fuel | Each heat or interval supported by the instrument | Timed readings covering the documented operating states and operations, including set-up or downtime | Casting-line submeters and the site incomer | Reconcile line submeters to the site total, separating other routes and isolating estimated allocations. | Meter IDs, stated coverage, reading times, calibration and any fuel reference conditions |
 | `site_consumables` | `casting_route` | Alloy additions, cleaning media and linings | Supplier, receipt, consumption and stock records | Supplier and specification, receipts, actual usage or stock changes, as-received and relevant dry mass of alloy additions, cleaning media and furnace or ladle lining | Record actual usage or stock change from receipt, material and usage records. | kg as received and on the applicable dry basis | Direct additions by heat and other usage by documented maintenance batch or campaign, with no fixed interval specified | Matched heats or documented maintenance and production periods | Casting operations served by the recorded consumables | Match direct additions to heats and allocate documented maintenance batches or campaigns to the operations served. Avoid counting assay fractions as separate purchases. | Supplier and material specification, receipt and usage or stock records |
 | `site_air_waste` | `casting_route` | Air releases and captured residues | Sampling, monitoring, residue weighing and treatment records | Sampling location, phase and load, controls, dates and method, analyte and fraction, detection limits, paired flow and concentration, wet or dry and volume reference state, corresponding runtime, fugitive basis and captured-residue weights | Sample representative operations stratified by phase or control state. Pair flow and concentration and retain actual runtime, fugitive estimation basis and captured-residue weights. | Recorded concentration, flow and operating-time units and kg residue mass | Representative operations by phase or control state, with no fixed sampling interval specified | Corresponding monitored operating times within the same period, with coverage gaps disclosed | Same casting line and recorded sampling locations and controls | Reconcile net releases and captured residues separately. State gaps for unmonitored sources and nonrepresentative sampling. | Sampling dates and method, detection limits, reference state, fugitive estimation basis and treatment receipts |
+| site_ancillary_gas | casting_route | Ancillary supply, fuel burned and release | Supply and burner meter, operating and monitoring logs and applicable factor documentation | supply, equipment, outlet and heat IDs, grade and composition, metering window, standard-volume temperature and pressure or heating-value basis, firing times and load, controls, nonburn fates, measured release or factor and source category | Align gas supply, active firing and heat records and reconcile downstream purge, bypass, return and losses. Verify emissions measurement and coverage or the factor's fit to operation. | kg or convertible standard m³ or MJ, and kg emission | Each traceable operation interval | Firing, rework and carryover matched to acceptance cohort | Actual gas-fired ancillary device and associated outlet | per 1 kg reference flow | Meter checks, gas supply and composition records and operating and release coverage evidence |
+| site_green_sand_species | casting_route | Formaldehyde and phenol from uncored green sand | Mould batch and site air sampling records | mould recipe and batch, heat and stage, source, capture and control state, analyte, method, detection limit, concentration, paired gas volume or flow, wet or dry and reference conditions, runtime | Match speciated measurements to the actual mould route, release point, operating state and compatible air volume. Record fugitive coverage and monitoring gaps. | Documented concentration, gas volume and time, or measured kg released | Each representative operating interval and outlet | Corresponding pouring, cooling and shake-out and matched acceptance cohort | Declared line and actual outdoor outlet or verified fugitive source | per 1 kg reference flow | Speciation method and detection limits, paired gas flow, and attribution evidence |
 
 ### Calculation Rules
 
@@ -473,6 +550,9 @@ These collections produce the physical and service accounts. Keep the recorded c
 | `calc_electricity` | electrical work | Use meter differences or observed power integrated over the same interval. Reconcile non-overlapping submeter totals plus demonstrated shared and unassigned loads with the incomer difference. Assign substantiated shares to eligible heats/operations and transfer the matched burden with work in process. Quantify observed meter residual and uncertainty. Preserve MJ and the original readings in kWh when applicable. | site_energy; site_acceptance | Matched site electricity and unassigned residual | `jrc-foundries-2024`; `eu-foundries-bat-2024` |
 | `calc_emission` | measured channelled air emissions | Multiply paired concentration in mg per reference cubic metre by gas flow in equivalent reference cubic metres per hour and matched operating hours, then multiply by 0.000001 to obtain kg. Sum compatible intervals. Apply a separately justified estimate and uncertainty for fugitive releases. Do not add nested particulate fractions or species already represented by an aggregate. | site_air_waste; site_energy | Attributable kg released by analyte, outlet and interval | `jrc-foundries-2024`; `eu-foundries-bat-2024` |
 | `calc_service` | inventory exchanges | Divide the attributed exchange quantity by accepted net blank kg of the same cohort exactly once. Preserve the raw quantity and separate physical customer-transfer view. Do not divide by charged, poured, shipped or gross casting mass. With zero accepted kg retain the load and withhold a normalized result. | Accepted cohort and attributed numerators from calc_cohort | Exchange per 1 kg reference flow | `jrc-ilcd-2010` |
+| calc_ancillary_gas_balance | `natural_gas` | Reconcile opening stock and supply against fuel burned, other uses, documented nonburn losses, returns and ending stock on a common basis. Use burner readings as burn only during evidenced active firing with downstream nonburn fates resolved. Assign fuel burned and documented attributable losses to supply and trace loss fate separately. | site_ancillary_gas; site_acceptance | Attributed kg of supply and actual burn by equipment and interval | `epa-ap42-natural-gas-combustion`; `jrc-ilcd-2010` |
+| calc_ancillary_gas_release | Air releases from gas firing | Use representative measured mass for the same outlet, species and interval, or derive it under calc_emission. For gaps, multiply actual fuel burned by a factor matched to equipment, fuel, load and controls after converting to its standard volume or higher/lower heating-value basis. Count the combustion fraction already covered by a measured common outlet once and trace it separately from casting sources and gas controls. Use supply-only background when compiling direct firing releases separately. Track nonburn loss fate separately and leave missing evidence unresolved. Normalize under calc_service. | site_ancillary_gas; site_air_waste; calc_ancillary_gas_balance | Attributed kg released by species, outlet and operating state | `epa-ap42-natural-gas-combustion`; `jrc-ilcd-2010` |
+| calc_green_sand_species | `green_sand_formaldehyde`; `green_sand_phenol` | Attribute measured species mass or mass calculated under calc_emission with compatible wet or dry, reference temperature and pressure and, where relevant, oxygen reporting bases. Record detection limits and coverage gaps separately. Exclude estimates based on BAT limits, total VOC or other mould profiles. Normalize under calc_service. | site_green_sand_species; site_acceptance; calc_emission | Outdoor release by species in kg | `epa-iron-foundry-pcs-2012`; `eu-foundries-bat-2024` |
 
 ### Data Quality Requirements
 
@@ -511,4 +591,6 @@ These collections produce the physical and service accounts. Keep the recorded c
 | unsd-cpc3-2025 | official_guidance | [UNSD CPC 3.0 Explanatory Notes (30 June 2025)](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=487), pp. 480, 487–488 | Grey iron casting inclusion and typical inability to identify the intermediate casting by future use under HS; scope distinction from basic metal manufacture, nonferrous casting, forming and standalone recovery |
 | jrc-foundries-2024 | official_guidance | [European Commission JRC, Smitheries and Foundries BREF (2024), JRC140209](https://publications.jrc.ec.europa.eu/repository/handle/JRC140209), Fig. 2.5, Table 2.15 and §§ 2.2.4.3.1, 2.2.5.3.1, 2.2.5.5, 2.2.6.1, 2.2.7.1–2.2.7.2, 2.3.1.2, 2.3.2.9, 2.3.8.2, 3.2.1.4.2.1 | Supports unit operations, condition-specific material and energy tracking, sand reuse, measured emissions and yield evidence. Report values have different plant and process bases and are not matched defaults for this service |
 | eu-foundries-bat-2024 | official_guidance | [Commission Implementing Decision (EU) 2024/2974, Annex](https://eur-lex.europa.eu/eli/dec_impl/2024/2974/oj/eng), BAT 2, 6, 12, 18, 25, 27 and 30 | Input/output inventory, monitored channelled releases from lost moulds and cleaning, applicable dust capture and green-sand controls. Use process and monitoring distinctions; concentration limits are not per-kg emission factors |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.3, 1.4.5 and Tables 1.4-1 and 1.4-2 | Actual gas combustion species, influencing conditions and factor bases. Apply factors only when equipment, fuel, operation and controls match. |
+| epa-iron-foundry-pcs-2012 | official_guidance | [US EPA draft Emission Estimation Protocol for Iron and Steel Foundries, §5.3.1 and Table 5-3](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101H8DZ.TXT) | Screens formaldehyde and phenol in green-sand pouring, cooling and shake-out. Actual species release requires site data and uses no tabulated profile values. |
 | jrc-ilcd-2010 | official_guidance | [European Commission JRC, ILCD Handbook, General Guide for LCA, detailed guidance (2010)](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157), §§ 6.4 and 7.9 | Functional unit and matching reference flow, subdivision and justified treatment of multifunctional exchanges |

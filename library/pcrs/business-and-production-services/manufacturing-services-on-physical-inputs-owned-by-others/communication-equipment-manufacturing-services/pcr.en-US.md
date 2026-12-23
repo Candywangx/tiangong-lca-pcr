@@ -168,7 +168,7 @@ Record the supplied site grid electricity associated with physical work, attribu
 
 ###### Tin-silver-copper solder alloy (`shop_solder_in`)
 
-Record the attributable net consumption only when that material identity is verified. Separate stock returned unused and waste quantities.
+Record net consumption when this alloy is supplied separately and verified. Track unused returns and wastes separately. Model actual flux-cored wire or other combined solder once under its verified as-supplied identity. Factory-installed solder and retained flux stay with the incoming board assembly.
 
 - Selected flow: Tin-silver-copper solder alloy
 - Flow property / unit: Mass / kg
@@ -179,6 +179,20 @@ Record the attributable net consumption only when that material identity is veri
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: dx-kit-service, ghg-product-standard
+
+###### Separately issued hand-soldering flux (`bench_flux_in`)
+
+Include the actual separately issued flux, with verified lot, form and amount, only when applied during this workshop build or eligible correction. Account for flux already incorporated in the used wire or other documented combined solder supply at the single as-supplied product level.
+
+- Selected flow: Separately issued hand-soldering flux
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured attributable net mass for the matched closed cohort by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: rosin-solder-primary-aldehyde-experiment, ghg-product-standard
 
 ###### New provider-supplied corrugated fibreboard box (`shop_box_in`)
 
@@ -309,7 +323,7 @@ Include the actual discarded box when its waste destination is documented. Recon
 
 ###### Discarded tin-silver-copper solder residue (`spent_solder_waste`)
 
-Use when this residue is separately collected and characterized, with its mass and actual disposition recorded. Keep discarded assemblies on their own balance.
+Use only for characterized alloy residue collected separately with actual mass and disposition. Material remaining on the discarded or returned board follows that assembly's actual disposition.
 
 - Selected flow: Discarded tin-silver-copper solder residue
 - Flow property / unit: Mass / kg
@@ -320,6 +334,34 @@ Use when this residue is separately collected and characterized, with its mass a
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: ghg-product-standard
+
+###### Separately removed hand-solder fume residue sent to treatment (`captured_hand_solder_residue_waste`)
+
+Use only where actual separately removed extractor deposits or condensate are weighed and transferred for treatment. Track each documented material state and fate separately from tip solder residue and terminal board assemblies.
+
+- Selected flow: Separately removed hand-solder fume residue sent to treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured attributable net mass for the matched closed cohort by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: dguv-solder-fume-capture
+
+###### Spent hand-solder capture filter sent to treatment (`spent_hand_solder_filter_waste`)
+
+Use the measured mass of actual removed and separately transferred filter media or similar capture material. Retained capture on that medium remains in the same measured waste quantity.
+
+- Selected flow: Spent hand-solder capture filter sent to treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide measured attributable net mass for the matched closed cohort by positive N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: dguv-solder-fume-capture
 
 ## 7. Allocation and Co-product Handling
 
@@ -337,6 +379,7 @@ Use when this residue is separately collected and characterized, with its mass a
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_gate | radio_assembly | Job eligibility and delivered service count | Work order, ownership, payment and accepted receipt ledger | Work order and unit ID, kit identity and prior purchase, owner and title evidence for kit and article, intake condition and date, conformance and holds, separate assembly line and payment evidence, workshop release, actual receipt, acceptance and recipient | Match prior acquisition and title evidence to the same identified intake and output article. Reconcile the agreed scope and paid fee with the dated and authenticated handback and acceptance records. | item | Every intake, condition change and final disposition | Reporting window and all related prior events or reliable later corroboration | One declared workshop, declared comparable kit scope and documented recipient | Assign completed jobs to the later of actual receipt and acceptance, after first complete conformance. Record and reconcile final non-delivery dates, open orders and diverted orders. Keep a received and accepted unit with payment still unverified pending, and retain its receipt and acceptance dates for later reconciliation. | Same-order purchase and title documents, paid invoice or settlement, dated conformance release, pickup receipt or delivery proof, owner acceptance and authorization where relevant |
 | cp_scope | radio_assembly | Physical work coverage and repeats | Work order and station event ledger | Station, kit or article ID, physical scope, event time and status, conformance result, hold and correction IDs, overlap and meter intervals | Match each retrospective event to job and measured time coverage. Record conformance outcome only and link corrections to the original job. Check for overlaps with excluded work. | h, item | Every recorded work interval, hold and closure | All events associated with the closed cohort, including carryover | Declared workshop stations | Attribute each evidenced physical interval once. Keep any materially unresolved shared or excluded scope explicit. | Authorized event logs, timestamps, matched closure, overlap and coverage review |
+| cp_hand_solder | radio_assembly | Hand-solder material, extraction and final release | Station, job, actual supply and monitoring records | kit and order, active joining and correction interval, solder chemistry and supplied form, separate flux and lot, weighing, issues, returns and stock, preassembled board and retained solder, terminal board rejection or return, separate residues, extraction and filter status, recirculation and net exhaust path, actual outdoor outlet or fugitive coverage, chemical basis, concentration, matched discharge volume and detection limit | Match attributable physical hand soldering and correction to use, actual control and final fates. Verify whether extracted air returns indoors, is captured or actually passes outdoors. | kg, h, mg/m3, m3 | Each actual station interval, capture transfer and representative monitoring period | Matched closed jobs and evidenced failed attempts or rework | In-gate hand-soldering station, traced extraction and actual external outlets | Separate actual usage and treatment records and verified final emitted species masses | Job and lot use records, source map and coverage, control status, waste receipts and sampling evidence |
 | cp_material | radio_assembly | Kit inputs, parts, complete article, rejects and material disposition | Owner custody, workshop stock, weighing and fate ledgers | Job and part IDs, titled owner, integral items, starting and ending holdings, received and issued amounts, net mass and tare, used and unused stock, installed parts, transfer, loss, actual waste receiver and treatment | Trace identified materials through intake, work in progress and fate. Use calibrated net scales or traceable item-specific mass evidence. Verify the recipient and responsibility for material sent for treatment. | kg, item | Each intake, stock change, placement or outward transfer | Beginning holdings through closure for the cohort, plus treatment corroboration | Workshop stores and the evidenced first recipient or treatment facility | Balance customer custody and provider material separately. Cross-check accepted net radio mass against incorporated parts and provider material retained in the article. | Matched tally, scale checks, ownership and custody evidence, treatment and authorized disposition records |
 | cp_packaging | radio_assembly | Packaging receipts, issue, reuse and discard | Packaging stock, weighing and handback ledger | Container and material ID, owner or supplier, inbound condition, net mass, issue, returned stock, handover, reuse, discard and actual receiver | Match actual packing use, source and net quantities to the job, then record its handover or disposal. Separate each packaging material and avoid repeating nested weights. | kg | Each packaging receipt, issue and fate | Same closed cohort, with retained package stock reconciled across periods | Workshop receipt, store and release areas | Reconcile receipts and opening stock to transfers, actual loss or disposal and closing stock by identified material and owner. | Recorded tare, stock balance, return or receiver evidence |
 | cp_meter | radio_assembly | Attributable workshop electricity | Meter and station interval records | Supply geography and voltage, meter boundary and ID, calibration, clock, start/end readings, job and load state, separately measured circuits, shared load and overlap | Read net attributable increments from reconciled job or branch meters and join to the work event log. Subtract verified submeter overlap from the shared pool before any causal allocation. | kWh, h | Each attributable interval and supply reconciliation period | Full physical work history for the closed cohort, including earlier-period effort | Declared workshop and documented meter coverage | Sum attributable direct increments and supported shares from the residual metered pool. Reconcile against the measured boundary, including out-of-scope and unresolved increments. | Original readings, device or calibration check, matched interval timestamps, supply reconciliation and uncertainty record |
@@ -346,8 +389,9 @@ Use when this residue is separately collected and characterized, with its mass a
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | count_closed_services | radio_assembly_service | N is the count of unique eligible work order and completed unit pairs with verified payment, first complete conformance and actual accepted return assigned to the declared site, route and closure period. Use final closure in that period for eligible attempts with no delivered item. Preserve all prior attributable work for those closed jobs. Keep open jobs and their loads in a carryover ledger. | cp_gate, cp_scope | N in item and reconciled matched job cohort | unsd-cpc3-notes, dx-kit-service |
-| normalize_exchange | all inventory rows | Divide each applicable numerator measured for the matched closed cohort by N. Use the closed eligible jobs and their matched history for both the exchange totals and service count. If N equals zero or a material boundary remains unresolved, preserve absolute observations and withhold the normalized dataset. | cp_gate, cp_scope, cp_material, cp_packaging, cp_meter, N | Exchange quantity per reference flow | ghg-product-standard |
+| normalize_exchange | all inventory rows | Divide each applicable numerator measured for the matched closed cohort by N. Use the closed eligible jobs and their matched history for both the exchange totals and service count. If N equals zero or a material boundary remains unresolved, preserve absolute observations and withhold the normalized dataset. | cp_gate, cp_scope, cp_material, cp_packaging, cp_meter, cp_hand_solder, reconcile_hand_solder_fates, N | Exchange quantity per reference flow | ghg-product-standard |
 | reconcile_material | radio_assembly | Reconcile opening holdings plus receipts against installed or transferred amounts, actual waste or losses and closing holdings for each material and owner. For mass of the accepted radio, compare the measured net amount with the sum of installed customer parts and retained provider inputs. Reconcile integrated or nested items only at their documented accounting level. Investigate differences beyond stated combined uncertainty. | cp_material, cp_packaging | Separate custody, shop material, radio and packaging balances with explained differences | ghg-product-standard |
+| reconcile_hand_solder_fates | Actual hand soldering and final release | Reconcile opening stock and issues less unused returns and closing stock by actual supplied form. Track retained joint material, complete returned or discarded boards, separate solder residues, loaded media, removed deposits and verified final emissions on compatible bases. Recirculation stays internal. Captured material still held by discarded media follows the same transferred waste. Check whether indoor return air later leaves through a documented external ventilation path. Use only actual eligible soldering events, formulation and controls. Obtain representative final outdoor species mass or multiply matching concentration by net discharged volume for the same conditions and interval, converted to kg. An estimate must match the hand process, solder and flux system, activity and actual control coverage. Room readings, totals expressed as formaldehyde, laboratory identification, alloy or formulation composition do not establish individual outdoor species mass. Add an individual elementary flow only with verified compound or particle basis and actual environmental discharge evidence. Preserve detection limits, uncovered periods and unresolved differences. | cp_hand_solder, cp_scope, cp_material | Physical station intervals, raw material use, disjoint fates and verified final species masses | rosin-solder-primary-aldehyde-experiment, niosh-rosin-solder, dguv-solder-fume-capture |
 | attribute_electricity | grid_electricity_in | Sum direct measured job increments and causal shares from independently measured remaining physical load. Use mutually exclusive meter intervals or branches and account for all in-scope, excluded and unresolved shares. Divide by N, preserving kWh or converting once to MJ with the stated factor. | cp_meter, cp_scope, N | Attributable electricity and reconciliation, per delivered service | ghg-product-standard |
 
 ### Data Quality Requirements
@@ -391,4 +435,7 @@ Use when this residue is separately collected and characterized, with its mass a
 | dx-kit-service | extension_guidance | https://dxrepair.com/kit-assembly/ | Independent provider terms and actual offering for customer-supplied kit assembly, condition screening, quoted work, complete-article inspection and arranged return. |
 | qrp-qmx-product | extension_guidance | https://qrp-labs.com/qmx/ | Manufacturer evidence of the physical kit and complete enclosed article distinction, including separately available case and the presence of factory-fitted hardware in an unstarted kit. |
 | qrp-assembled-orders | extension_guidance | https://www.qrp-labs.com/qcxmini/assembled.html | Manufacturer assembled-goods order evidence, as commercial context separate from the continuous-owner service. |
+| rosin-solder-primary-aldehyde-experiment | literature | https://pubmed.ncbi.nlm.nih.gov/10772621/ | Smith et al. (2000) heated rosin-core wire and liquid rosin flux and identified conditional gas-phase compounds. Actual formulation, analytical blanks and site discharge require independent evidence. |
+| niosh-rosin-solder | official_guidance | https://www.cdc.gov/niosh/npg/npgd0547.html | Formulation-dependent rosin products. The occupational “as formaldehyde” convention is not an emitted formaldehyde mass. |
+| dguv-solder-fume-capture | literature | https://www.dguv.de/ifa/forschung/projektverzeichnis/bia_3060-2.jsp | BIA 3060 standardized manual soldering study distinguishes capture, gas and particle filters and the influence of actual equipment. Assigns no workshop configuration or release rate. |
 | ghg-product-standard | standard | https://ghgprotocol.org/product-standard | Product Life Cycle Accounting and Reporting Standard as general support for boundary, metered inventory, physical attribution, allocation and uncertainty principles. |

@@ -77,6 +77,7 @@ sync_with: pcr.en-US.md
 | `facility_activities` | 预处理和贮存 | 纳入设施侧接收和搬运、分拣、归集、临时贮存、打包、适用的返工、检验及设施装车作业，直至实际放行。计入可归属的实际运行和辅助投入，包括待机及贮存期间的用电。依据设施运行记录确定作业顺序和位置。 | `unsd-cpc3-notes-2025`；`ea-sr2021-15` |
 | `documented_release` | 出场交接 | 按约定等级和质量检查批准放行，并通过纸包或批次标识、发运称重、承运方、去向及管控责任的变更记录实际出场。待发纸包仍属场内存货。本情景仅适用于以废物身份交付回收的纸包。场外运输与下游加工独立于场内作业。 | `unsd-cpc3-notes-2025`；`cepi-pfr-quality-2016` |
 | `residual_destinations` | 设施拒料和损失 | 将每项分拣拒料或不合格纸包追踪至返工、单独记录的废物流转或留置存量。记录实物质量、废物身份、去向和拟采用的处理方式。已记录的处理应关联独立的处理提供方。场址实际损失或排放应凭独立证据核实，不以未解释的平衡差额代替。 | `ea-sr2021-15`；`cepi-pfr-quality-2016` |
+| `source_duties_and_capture` | 场内设备、捕集及实际释放 | 从卸料至设施侧装载按实际人工或电动作业计。设备与实际运行抽风系统的专用电量或有因果依据的分摊电量纳入同一电网供应一次。承运方到场、承运方卸料及后续外运均排除。辅助材料、捕集细粉、留存粉尘及经独立证实的排放分别记录。本规则不提供燃料或湿法回收的替代量。 | `ea-sr2021-15`；`ea-nonhazardous-emissions`；`eu-ilcd-general-lca-2010` |
 
 ## 6. 过程清单结构
 
@@ -107,6 +108,21 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-ilcd-general-lca-2010`
+
+###### 电动打包机用矿物油型液压油（`baler_mineral_hydraulic_oil`）
+
+仅在设备和工单记录表明对范围内打包机或电动搬运设备单独供给矿物油型液压液时采用。核实配方及净领用量。内部循环仅为设备状态；已计入其他清单的初装油或外包服务不纳入本交换。其他液压液采用实际标识。
+
+- 选定流：电动打包机用矿物油型液压油
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节的可归属液压油供应量 kg 除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_baler_hydraulic_fluid`
+- 来源：`hsm-cardboard-baler-hydraulics`；`shell-mineral-hydraulic-oil`
 
 ###### 新捆扎钢丝（`steel_binding_wire`）
 
@@ -228,6 +244,53 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`cepi-pfr-quality-2016`
 
+###### 电动打包机产生的废矿物油型液压油（`spent_baler_mineral_hydraulic_oil`）
+
+仅用于实际单独移交给有凭证接收方的已识别排出或捕集废油。区分暂存油液、沾污固体以及经独立确认的环境释放。实际移交废物为混合物时仅记录一次。
+
+- 选定流：电动打包机产生的废矿物油型液压油
+- 流属性/单位：质量 / kg
+- 数量规则：经证实且实际移交的可归属废油净质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_baler_hydraulic_fluid`
+- 来源：`hsm-cardboard-baler-hydraulics`；`ea-nonhazardous-emissions`
+
+###### 单独移交的捕集废瓦楞纸纤维细粉（`captured_corrugated_fines_waste`）
+
+仅用于已单独称量且实际移交给有凭证接收方的捕集瓦楞纸纤维细粉。记录实际净质量及组成。在台账中保留暂存细粉及内部再用。与滤材或其他分拣残余不可分离时按实际混合废物只计一次，有证据的纤维含量仅用于物料对账。
+
+- 选定流：单独移交的捕集废瓦楞纸纤维细粉
+- 流属性/单位：质量 / kg
+- 数量规则：经证实且实际移交的可归属纤维细粉净质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_corrugated_dust`
+- 来源：`ea-nonhazardous-emissions`；`ea-sr2021-15`
+
+##### 基本流
+
+###### 瓦楞包装预处理排入环境空气的 PM10（`corrugated_process_pm10_air`）
+
+仅用于范围内卸料、搬运、分拣、贮存或打包的实际空气释放中有凭证且可归属的 PM10。采用相容的空气动力学粒径截点及可过滤或其他实测基准，核对实际使用的控制装置。有组织及无组织路径互不重叠。室内暴露、捕集质量、单独的室内浓度、道路车辆排放及未匹配粒径区间均不可用于本交换。
+
+- 选定流：空气动力学粒径不大于 10 微米的颗粒物，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：经核实且实际排入空气的可归属工艺 PM10 质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_corrugated_dust`
+- 来源：`ea-nonhazardous-emissions`；`epa-method-201a-pm`；`barkhordari-cardboard-sorting-pm`
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -248,15 +311,19 @@ sync_with: pcr.en-US.md
 | `cp_release` | corrugated_preparation | 检验和发运台账 | 纸包及发运记录 | 来料批次、纸包标识、等级、检验、水分读数和基准、发运毛重、皮重、包装和捆扎质量、放行时间、承运方、去向、物料属性和所有权 | 将纸包标识匹配至来源批次，核对合同等级及适用的水分检测方法，核验称重并识别实际离场的纸包。 | kg 和含水率 | 每批料、每次打包和发运 | 跟踪接收批群至结清 | 纸包贮存区和出场交接点 | 对有记录且符合范围的发运，分别汇总净物料和捆扎钢丝 | 唯一的纸包与发运关联、检验记录、放行授权及出场交接凭证 |
 | `cp_stock_residuals` | corrugated_preparation | 物料和钢丝台账 | 盘点、返工日志及出口凭证 | 批次或纸包标识、期初和期末未打包与已打包物料、拒料存量、存量基准、返工拆并批、钢丝领用和退库、纸包内钢丝及废钢丝、损失证据、废物出场质量及去向 | 按申报的截止时点核对期初和期末存量，按标识追踪内部流转。称量单独转出的拒料，与接收凭证和包装用量核对。 | kg | 每次流转和外运，在各截止时点盘点 | 各核算窗口及批群跨期追踪 | 场内搬运、贮存、打包和各出口 | 批群总量归一化前核对实物与钢丝平衡 | 实物盘点、领用或采购台账、有日期的接收凭证、记录的损失或计量不确定性 |
 | `cp_power` | corrugated_preparation | 场址活动及用电台账 | 电表、生产和设备记录 | 电表标识、日期、电压、读数和倍率、供方、运行和待机时段、设备、批次、分配驱动因子、其他场址用电 | 使用可得的分表读数及场址供电记录。将可归属电量按时间匹配入场至结清的作业和存量活动，记录共用负荷分配的物理因子。 | kWh | 每个计量区间和生产班次 | 自接收至结清，包括跨期作业 | 设备、充电、贮存和适用的共用场址负荷 | 无重复地汇总已归属的 kWh 后除以 Q 纳入清单 | 电表核验、用电发票、生产线日志并与场址总量核对 |
+| `cp_corrugated_dust` | corrugated_preparation | 捕集细粉及实际颗粒物排口 | 粉尘收集、称量、作业和排放源监测 | 进料批群和作业、位置和源项、局部捕集和循环、细粉实测质量和其他成分、容器皮重、存量及移交质量和接收方、边界路径、有组织或无组织、粒径截点和分析基准、控制状态、时段和工况、浓度及实测排气量或针对源项的无组织方法、检出限 | 将粉尘库存及交接记录与工艺阶段配对。已核实的空气出口采用代表实际源项和控制状态的方法，配对数量和时间。独立量化有证据且互不重叠的有组织和无组织路径。 | 各捕集流或颗粒物范围计 kg，适用时为质量浓度及相容排气体积 | 每次移出或报告的监测时段 | 原进料批群，含分摊所涉作业及返工 | 工艺源、设备和排口界面，独立环境路径及废物接收方 | 每 1 kg 参考流 | 同批实物凭证、粒径及方法出处、实测或有据活动、控制装置及分摊对账 |
+| `cp_baler_hydraulic_fluid` | corrugated_preparation | 实际打包机用油及管理残余 | 设备维修和领用台账、称量及接收凭证 | 设备和供应商牌号、化学组成、期初及期末可用库和机内存量、加入和补充量、实际排出或捕获损失、领用和可用退回、实测量或体积和经核实密度、维修范围和接收方 | 识别所涵盖设备和有记录的油品。分别记录运行存油、内部退回、废油及其他实际去向，仅分摊有观测依据的责任范围。 | kg 或实测 L 及实际密度 | 各次经核实领用、维修或废物移交 | 与同批群匹配的可归属设备服务期间 | 实际范围内电动设备及接收方 | 每 1 kg 参考流 | 接收凭证、维修范围和归属证据、实测量及废物实际交接界面 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `cohort_accepted_mass` | reference_product | Q = 接收批群内，最终验收纳入本服务且凭证去重后的净质量之和，单位 kg。纳入随物流验收的少量杂质。剔除拒收部分和撤销的验收量。将验收物料追踪至有记录的放行和各单独拒料出口，再结清批群。批群中至少有一次符合要求的纸包放行。纳入服务范围内接收及放行尝试的活动。 | 入场称重票据、验收及撤销证据、存量及批次去向核对 | 有效的正数 Q，单位为接收状态净千克 | `ea-sr2021-15`；`cepi-pfr-quality-2016` |
-| `material_balance` | accepted_corrugated, released_corrugated, rejected_corrugated, rejected_stretch_film | 每个场址核算窗口内，期初存量 + 外部来料 = 放行的打包物料净质量 + 单独转出的拒料 + 期末存量 + 有证据的物料净损失。采用统一的实物称量口径，对观测到的水分变化、增量或损失使用独立证据并保留正负符号。已接管后拒收的外部来料与合格料流分别核对。按物料状态核对存量，并将跨期流转追溯至原始批群。内部回用及返工各在台账中记录一次。保留差额并作为偏差，依据实际称量不确定性及盘点误差确定场址特定容差。 | 配对称重票据、盘点、发运和废物交接凭证、包装记录及独立水分变化或损失观测 | 核对后的实物质量 kg 和未解释的差额 | `ea-sr2021-15`；`cepi-pfr-quality-2016` |
+| `material_balance` | accepted_corrugated, released_corrugated, rejected_corrugated, rejected_stretch_film | 每个场址核算窗口内，期初存量 + 外部来料 = 放行的打包物料净质量 + 单独转出的拒料 + 期末存量 + 有证据的物料净损失。采用统一的实物称量口径，对观测到的水分变化、增量或损失使用独立证据并保留正负符号。细粉或直接损失中仅独立计量的瓦楞纸来源质量纳入本平衡。捕集物的其他成分、液压油和滤材排除在瓦楞纸库存平衡之外。已接管后拒收的外部来料与合格料流分别核对。按物料状态核对存量，并将跨期流转追溯至原始批群。内部回用及返工各在台账中记录一次。保留差额并作为偏差，依据实际称量不确定性及盘点误差确定场址特定容差。 | 配对称重票据、盘点、发运和废物交接凭证、包装记录及独立水分变化或损失观测 | 核对后的实物质量 kg 和未解释的差额 | `ea-sr2021-15`；`cepi-pfr-quality-2016` |
 | `wire_balance` | steel_binding_wire, released_binding_wire, binding_wire_scrap | 场址期初钢丝存量 + 新入库钢丝 = 随纸包发出的钢丝 + 发出的废钢丝 + 场址期末钢丝存量 + 已核实的损失。将未用钢丝、在制品和库存纸包内的钢丝及留置废钢丝分别计入场址存量。将实际消耗的钢丝归入对应批群，包括重复打包新消耗的钢丝。记录净纸包物料质量前，核对纠正发运毛重差异。 | 钢丝采购与领用、盘点、纸包及包装计量、废钢丝发运记录 | 钢丝投入、随纸包及废料转出量和结转量，单位 kg | `cepi-pfr-quality-2016` |
-| `inventory_normalization` | 所有前景清单行 | 将各非参考交换归属总量分别除以 Q 一次。按运行或贮存活动将消耗归入原接收批群。其他批群的存量出库不计入所选批群的放行总量，所选批群期末存量跟踪至后续窗口。并批难以逐批追踪时，使用有记录并保持质量守恒的批次份额，并与盘点核验。重要存量、出口去向或用电仍未解决时，暂缓使用数据集并提交审查。 | 正数 Q，已核对的批群物料、钢丝和电力总量 | 每 1 kg 参考流的交换量 | `ea-sr2021-15`；`eu-ilcd-general-lca-2010` |
+| `calc_corrugated_dust_fates` | 单独管理的细粉与 PM10 | 捕集细粉用经核实的实测移交净质量记录，或按证据记为留存或再用。实际有组织排口采用实测 PM10 质量，或将代表性质量浓度乘以同一干湿和参考条件、同一时段的排气体积。已独立核实的无组织路径采用具有代表性活动及控制依据的场址排放估算，记录实测背景和覆盖。共用实物来源仅按已有证据的活动及经核对的计量量分摊。细粒径区间、循环粉尘、捕集及无关工序排放保持独立，不得从未知库存差额或职业暴露推断排放。将互不重叠的归属原量传给 inventory_normalization。 | cp_corrugated_dust, material_balance, subdivide_site | 已归属捕集废物净量及实际环境 PM10 kg，归一化前 | `ea-nonhazardous-emissions`；`epa-method-201a-pm`；`barkhordari-cardboard-sorting-pm` |
+| `calc_baler_oil_fates` | 单独供应与捕集的矿物型液压油 | 各油品期初库存和新领用与可用退回及库存对账。将独立证实的可归属设备补充量与实际取出、损失或库存变化对应。废油按实际移交计量或按留存库存记录，与领用分开。已计入设备供应的初装油保留在设备供应中。外购全包维修及废物服务的，对相同作业和去向只表示一次。将互不重叠的未归一化数量传给 inventory_normalization。 | cp_baler_hydraulic_fluid, cp_power | 归属的供应及废物净质量和单列缺口 | `hsm-cardboard-baler-hydraulics`；`eu-ilcd-general-lca-2010` |
+| `inventory_normalization` | 所有前景清单行 | 将各非参考交换归属总量分别除以 Q 一次。按运行或贮存活动将消耗归入原接收批群。其他批群的存量出库不计入所选批群的放行总量，所选批群期末存量跟踪至后续窗口。并批难以逐批追踪时，使用有记录并保持质量守恒的批次份额，并与盘点核验。重要存量、出口去向或用电仍未解决时，暂缓使用数据集并提交审查。 | 正数 Q，已核对的批群物料、钢丝和电力总量，calc_corrugated_dust_fates，calc_baler_oil_fates | 每 1 kg 参考流的交换量 | `ea-sr2021-15`；`eu-ilcd-general-lca-2010` |
 
 ### 数据质量要求
 
@@ -295,3 +362,8 @@ sync_with: pcr.en-US.md
 | ea-sr2021-15 | official_guidance | [英格兰环境署，SR2021 第 15 号《废纸、纸板和塑料回收前的贮存和机械处理》，第 2.1–2.3 节](https://www.gov.uk/government/publications/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery/sr2021-no-15-storage-and-mechanical-treatment-of-waste-paper-cardboard-and-plastic-for-recovery) | 英格兰固定场址作业、许可材料描述及入场验收文件的实例 |
 | cepi-pfr-quality-2016 | handbook | [欧洲造纸工业联合会，《回收用纸质量控制指南》，第 6.4 节](https://www.cepi.org/wp-content/uploads/2022/02/PaperforRecyclingQuality-Control-GuidelinesWITHANNEX.pdf) | 纸厂接收时的等级、纸包标识、纸包状态、捆扎钢丝、含水及杂物检查。作为依据设施实际放行规格实施检查的证据。 |
 | eu-ilcd-general-lca-2010 | official_guidance | [欧盟委员会联合研究中心，《国际生命周期数据系统手册：生命周期评价总指南（详细指南）》，第 7.9.2–7.9.3 节](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | 过程细分及基于可证实的物理关系归属负荷 |
+| ea-nonhazardous-emissions | official_guidance | [英格兰环境署，《非危险废物及惰性废物适当措施》，第 6.2–6.3 节](https://www.gov.uk/guidance/non-hazardous-and-inert-waste-appropriate-measures-for-permitted-facilities/6-emissions-control) | 说明有组织和无组织排放路径以及抽取和减排。场址及方法适用性需另行核实。 |
+| epa-method-201a-pm | official_guidance | [美国环保署方法 201A，第 1–3 节，有组织排口可过滤 PM10 和 PM2.5](https://www.epa.gov/emc/method-201a-pm10-and-pm25-constant-sampling-rate-procedure) | 支持相容排气筒测试的空气动力学截点及可过滤基准。不能移用于室内浓度、无组织排放或可凝结质量。 |
+| barkhordari-cardboard-sorting-pm | literature | [Barkhordari 等，《废物分拣厂颗粒物的特征及健康影响》，2022 年，纸及纸板分作业采样](https://uknowledge.uky.edu/chemistry_facpub/200/) | 纸与纸板处理的现场原始观测支持筛查悬浮颗粒。职业和室外受体监测均不能确定清单排放质量。 |
+| hsm-cardboard-baler-hydraulics | handbook | [HSM VK 7215 瓦楞纸板打包机制造商案例，PDF 第 3 页](https://eu.hsm.eu/media/pdf/93/3c/85/EN_HSM_Case-Study_VK-7215_2015-07.pdf#page=3) | 证明纸板打包机采用液压系统且流体配方取决于设备。该相邻案例不能给出首接设施液压液用量或默认为同一配方。 |
+| shell-mineral-hydraulic-oil | handbook | [壳牌 Tellus S2 MX 46 安全数据表，第 1–2 节](https://www.epc.shell.com/DocumentRetrieve?documentId=130081697#page=1) | 说明一种矿物油型液压油产品类别；实际供货产品及设备记录须经核实。 |

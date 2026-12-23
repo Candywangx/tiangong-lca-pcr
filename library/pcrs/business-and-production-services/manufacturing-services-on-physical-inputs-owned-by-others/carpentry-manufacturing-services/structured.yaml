@@ -225,6 +225,24 @@ process_inventory:
               source_ids:
                 - fpl-wood-adhesive-2021
             ranges: []
+        - row_id: cotton_alumina_sanding_belt
+          role: "Cotton-backed aluminium oxide sanding belt"
+          name: "Cotton-backed aluminium oxide sanding belt"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual optional sanding of the matched door leaf consumes a documented cotton-backed aluminium oxide abrasive belt. Identify the whole supplied article by specification and lot and retain its abrasive, backing and bond identity. Keep verified alternative media in their own supply records."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klingspor-ls318-jf-act
+            ranges: []
       waste:
         []
       elementary:
@@ -456,6 +474,24 @@ process_inventory:
               source_ids:
                 - fpl-wood-adhesive-2021
             ranges: []
+        - row_id: spent_cotton_alumina_sanding_belt
+          role: "Separately discarded cotton-backed aluminium oxide sanding belt"
+          name: "Separately discarded cotton-backed aluminium oxide sanding belt"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use verified separate net waste mass of the retired media at actual handover. Hold usable media in stock and count mixed receipts once. Do not assign the separately discarded spent belt to the clean wood residue or dust inventory."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted door-leaf count Q."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - klingspor-ls318-jf-act
+            ranges: []
       elementary:
         - row_id: wood_dust_to_air
           role: "Wood dust emitted to outdoor air"
@@ -542,6 +578,18 @@ dataset_production:
       site_scope: "Assembly bench, related storage and clean-up through documented transfer"
       aggregation_rule: "Compute net formulation used by job and keep documented residue mass and condition. Report gaps instead of assuming solids partition or equal glue application."
       quality_evidence: "Scale checks, formulation documentation, material reconciliation and waste handover receipts"
+    - protocol_id: cp_abrasive_media
+      process_id: "door_conversion"
+      flow_role: "Abrasive media consumed and retired"
+      record_type: "Machine, purchase, stock and waste transfer records"
+      raw_fields: "Sander and job, actual fitted belt SKU, mineral/backing/bond and dimensions, issue and usable return, condition at opening and closing, observed working time and replacement, verified separate receipt and net mass"
+      collection_method: "Connect actual stock withdrawals, belt charges, maintenance and surrender receipts to the same operation. Confirm actual measured article mass and reconcile heterogeneous shared duties with documented physical support."
+      unit: "kg supplied and kg discarded, retain count or length where recorded"
+      frequency: "Each issue, change, stock cutoff and transfer"
+      temporal_coverage: "Matched cohort and documented useful-life interval for shared belts"
+      site_scope: "Included fitting or sanding and actual receiver"
+      aggregation_rule: "Allocate each whole belt's consumed share over documented use only once. Keep measured separate receiver mass disjoint from mixed waste."
+      quality_evidence: "Supplier specification, logs/stock and receiver evidence"
     - protocol_id: cp_residuals
       process_id: "door_conversion"
       flow_role: "solid residuals, ownership and outdoor air"
@@ -598,6 +646,16 @@ dataset_production:
       output: "matched electricity total in kWh and meter reconciliation"
       source_ids:
         - fpl-door-2006
+    - id: calc_abrasive_lifetime
+      applies_to: "Actual sanding belt used and retired belt waste"
+      rule: "Reconcile issued belts by actual product to unused returns, unused closing stock, partly used installed stock, and verified retirement. For a shared belt with demonstrated use across orders, attribute its actual measured new mass by the documented causal share of its total supported usable work, for example matched sanding duty when comparable. Keep unresolved life and shares explicit. Use measured separate spent belt net mass at the verified handover. If the belt leaves in a mixed measured transfer, preserve the one verified mixed record. Count no emitted species from the belt's material alone. Normalize the resulting attributable raw amounts once."
+      inputs:
+        - cp_abrasive_media
+        - cp_operations
+        - cp_residuals
+      output: "Attributed supplied whole-belt kg and independently supported separate spent mass kg"
+      source_ids:
+        - klingspor-ls318-jf-act
     - id: normalize_cohort
       applies_to: "all inventory rows"
       rule: "For each measured exchange with its native numerator unit, total the material or energy attributable to the matched cohort as A_i and report A_i / Q once. Carry open WIP separately and keep the service output equal to one item. Report the physical owner transfers independently of the service share."
@@ -649,6 +707,11 @@ validation_rules:
     source_ids:
       - fpl-wood-moisture-2021
       - fpl-wood-adhesive-2021
+  - rule_id: v_abrasive_media
+    applies_to: "Sanding consumables and distinct fates"
+    rule: "Verify the actual installed abrasive, issue, status and matched share. Ensure spent media and observed mixed or separately received dust and other wastes are counted only at their verified interfaces. Require independently supported outdoor emissions with matching site evidence."
+    source_ids:
+      - klingspor-ls318-jf-act
   - rule_id: v_meters
     applies_to: "quantity attribution"
     rule: "Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities."
@@ -691,9 +754,13 @@ data_sources:
     type: "handbook"
     reference: "[Frihart and Hunt, USDA Forest Products Laboratory Wood Handbook FPL-GTR-282, 2021, ch. 10](https://research.fs.usda.gov/treesearch/62250)"
     used_for: "Adhesive formulation and bond formation context for actual issue, cure and joint acceptance evidence."
+  - id: "klingspor-ls318-jf-act"
+    type: "literature"
+    reference: "[Klingspor LS 318 JF ACT, Properties and Applications](https://www.klingspor.dk/en/products/belts/ls-318-jf-act)"
+    used_for: "Manufacturer documents resin-bonded aluminium oxide on JF cotton fabric used for sanding wood doors. No amount or lifespan applies without matching use records."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:76ff7cc6ef83c4a3b3ce3682cf691b0e35948de6a6a2b141164b58da47ef8c49"
+  source_sha256: "sha256:37910408f1cc83e00507b57166cb55bf882ca9cfbed6bfe24864750512227234"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7872"
@@ -744,16 +811,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24980"
+    - unit_id: "normative_26695"
       family: "allocation"
       span:
         start:
-          offset: 24980
-          line: 358
+          offset: 26695
+          line: 386
           column: 1
         end:
-          offset: 26578
-          line: 366
+          offset: 28293
+          line: 394
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | production orders and shared utilities | Directly assign measured runs, issues, setup, rework and utilities to causal orders. Submeter shared loads where possible. For remaining shared electricity use synchronized measured load and occupied demand by process state, such as branch airflow and justified electricity response for extraction. Document idle load, users and time window, reconcile assigned totals to the supply meter and report sensitivity. | fpl-door-2006 |\n| a_loss_and_stock | cohort and work in progress | Link prior-period WIP burdens and setup losses, replacement parts used in rework, and failed units to the causal order or a documented common production cohort. Deduct closing WIP and trace its burdens to a future release. Show an order with zero accepted output and retained burdens separately if it cannot be causally attributed to a positive cohort. | fpl-door-2006 |\n| a_custody_and_residuals | processed leaf and recovered wood | Attribute the contracted conversion to the service. Preserve accepted and nonconforming goods and unused components as custody transfers with no second allocation to the customer's leaf. Verify whether a recoverable stream is a transferred material, waste or independent co-product. Subdivide genuine co-product operations where possible and justify any remaining partition with evidence, preserving the underlying physical balance. Apply no assumed avoided-burden credit. | unsd-cpc3-2025; unsd-cpc3-door-goods |\n\n"
       headings:
@@ -772,12 +839,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24980
-              line: 358
+              offset: 26695
+              line: 386
               column: 1
             end:
-              offset: 25020
-              line: 358
+              offset: 26735
+              line: 386
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -792,18 +859,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36899"
+    - unit_id: "normative_40517"
       family: "validation"
       span:
         start:
-          offset: 36899
-          line: 399
+          offset: 40517
+          line: 429
           column: 1
         end:
-          offset: 38300
-          line: 408
+          offset: 42287
+          line: 439
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_route_title | applicability | Verify customer ownership of the physical inputs and output, the service agreement, the specified construction and release before finishing or installation. Reject merchant output, the processing of unrelated timber and a different door configuration as evidence for this route. | unsd-cpc3-2025; unsd-isic4-2008; unsd-cpc3-installation; fpl-door-2006 |\n| v_count | door_leaf_service | Verify that Q is positive and reproducible from unique first acceptance records and that normalized output is one item. Audit hold, reject, rework and dispatch exceptions against the order. | fpl-door-2006; unsd-cpc3-2025 |\n| v_material | wood and adhesive | Confirm custody and separate dry-wood and adhesive ledgers. Check moisture basis, tare, stock movement, rework, transfer fate and material divides. Investigate balance deviations against documented measurement uncertainty. Retain unresolved quantities as findings. | fpl-wood-moisture-2021; fpl-wood-adhesive-2021 |\n| v_meters | quantity attribution | Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities. | fpl-door-2006 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_route_title | applicability | Verify customer ownership of the physical inputs and output, the service agreement, the specified construction and release before finishing or installation. Reject merchant output, the processing of unrelated timber and a different door configuration as evidence for this route. | unsd-cpc3-2025; unsd-isic4-2008; unsd-cpc3-installation; fpl-door-2006 |\n| v_count | door_leaf_service | Verify that Q is positive and reproducible from unique first acceptance records and that normalized output is one item. Audit hold, reject, rework and dispatch exceptions against the order. | fpl-door-2006; unsd-cpc3-2025 |\n| v_material | wood and adhesive | Confirm custody and separate dry-wood and adhesive ledgers. Check moisture basis, tare, stock movement, rework, transfer fate and material divides. Investigate balance deviations against documented measurement uncertainty. Retain unresolved quantities as findings. | fpl-wood-moisture-2021; fpl-wood-adhesive-2021 |\n| v_abrasive_media | Sanding consumables and distinct fates | Verify the actual installed abrasive, issue, status and matched share. Ensure spent media and observed mixed or separately received dust and other wastes are counted only at their verified interfaces. Require independently supported outdoor emissions with matching site evidence. | klingspor-ls318-jf-act |\n| v_meters | quantity attribution | Verify the matching cohort, all attributable meter coverage, shared load basis, count, and numerator conversions before issuing per-item data. Flag duplicates, gap-filled intervals, unmatched WIP, and incomplete real-world measurements or flow identities. | fpl-door-2006 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -820,12 +887,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36899
-              line: 399
+              offset: 40517
+              line: 429
               column: 1
             end:
-              offset: 36921
-              line: 399
+              offset: 40539
+              line: 429
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -896,93 +963,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_24980"
+      unit_id: "normative_26695"
       source_span:
         start:
-          offset: 25093
-          line: 362
+          offset: 26808
+          line: 390
           column: 1
         end:
-          offset: 25576
-          line: 362
+          offset: 27291
+          line: 390
           column: 484
     - pointer: "/allocation_rules/1"
       rule_id: "a_loss_and_stock"
       identity_kind: "explicit"
-      unit_id: "normative_24980"
+      unit_id: "normative_26695"
       source_span:
         start:
-          offset: 25577
-          line: 363
+          offset: 27292
+          line: 391
           column: 1
         end:
-          offset: 25998
-          line: 363
+          offset: 27713
+          line: 391
           column: 422
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody_and_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_24980"
+      unit_id: "normative_26695"
       source_span:
         start:
-          offset: 25999
-          line: 364
+          offset: 27714
+          line: 392
           column: 1
         end:
-          offset: 26576
-          line: 364
+          offset: 28291
+          line: 392
           column: 578
     - pointer: "/validation_rules/0"
       rule_id: "v_route_title"
       identity_kind: "explicit"
-      unit_id: "normative_36899"
+      unit_id: "normative_40517"
       source_span:
         start:
-          offset: 36994
-          line: 403
+          offset: 40612
+          line: 433
           column: 1
         end:
-          offset: 37381
-          line: 403
+          offset: 40999
+          line: 433
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_36899"
+      unit_id: "normative_40517"
       source_span:
         start:
-          offset: 37382
-          line: 404
+          offset: 41000
+          line: 434
           column: 1
         end:
-          offset: 37637
-          line: 404
+          offset: 41255
+          line: 434
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "v_material"
       identity_kind: "explicit"
-      unit_id: "normative_36899"
+      unit_id: "normative_40517"
       source_span:
         start:
-          offset: 37638
-          line: 405
+          offset: 41256
+          line: 435
           column: 1
         end:
-          offset: 37988
-          line: 405
+          offset: 41606
+          line: 435
           column: 351
     - pointer: "/validation_rules/3"
-      rule_id: "v_meters"
+      rule_id: "v_abrasive_media"
       identity_kind: "explicit"
-      unit_id: "normative_36899"
+      unit_id: "normative_40517"
       source_span:
         start:
-          offset: 37989
-          line: 406
+          offset: 41607
+          line: 436
           column: 1
         end:
-          offset: 38298
-          line: 406
+          offset: 41975
+          line: 436
+          column: 369
+    - pointer: "/validation_rules/4"
+      rule_id: "v_meters"
+      identity_kind: "explicit"
+      unit_id: "normative_40517"
+      source_span:
+        start:
+          offset: 41976
+          line: 437
+          column: 1
+        end:
+          offset: 42285
+          line: 437
           column: 310
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1011,27 +1091,27 @@ normative_context:
           column: 281
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24980"
+      unit_id: "normative_26695"
       source_span:
         start:
-          offset: 24980
-          line: 358
+          offset: 26695
+          line: 386
           column: 1
         end:
-          offset: 25020
-          line: 358
+          offset: 26735
+          line: 386
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36899"
+      unit_id: "normative_40517"
       source_span:
         start:
-          offset: 36899
-          line: 399
+          offset: 40517
+          line: 429
           column: 1
         end:
-          offset: 36921
-          line: 399
+          offset: 40539
+          line: 429
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1040,5 +1120,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:76ff7cc6ef83c4a3b3ce3682cf691b0e35948de6a6a2b141164b58da47ef8c49"
-  generated_content_sha256: "sha256:1987da2e1862f0ee02e1d2860cb37ee9af6474faf406931c7df4b5bb9619c552"
+    sha256: "sha256:37910408f1cc83e00507b57166cb55bf882ca9cfbed6bfe24864750512227234"
+  generated_content_sha256: "sha256:d953199e75316f14074d4098c86a15a7929d11f9c21eb0631a87cdc24289f9a5"

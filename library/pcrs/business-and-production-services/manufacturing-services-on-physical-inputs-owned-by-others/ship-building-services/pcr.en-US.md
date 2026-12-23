@@ -180,11 +180,11 @@ Retain grid location and reporting period for the background supply link.
 
 ###### Diesel fuel (`diesel_fuel`)
 
-This card covers provider-operated stationary or yard equipment.
+This card covers provider-operated stationary or yard equipment for in-gate fabrication. Assign each activity interval to that equipment or its verified custody freight leg once.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Use actual issues less documented returns and reconcile stock for directly operated site equipment. Directly operated road or water fuel belongs to the leg ledger and a separate row under custody transport.
+- Amount rule: Use actual net diesel supplied to site equipment, including documented attributable non-combustion losses. Deduct reusable returns and unconsumed stock. Reconcile fuel actually burned separately. Road or water fuel belongs in the custody leg ledger.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -338,6 +338,21 @@ Record the elemental substance mass attributable to this site and cohort.
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `epa-arc-emissions`
 
+###### Manganese in welding particulate emitted to outdoor air (`air_welding_manganese`)
+
+Apply to independently supported welding particulate manganese reported as mass of Mn. Verify the actual welding process and electrode grade, analytical reporting basis, and discharge after controls. Use a native mass-as-Mn identity only when compatible. An elemental Mn measurement or factor cannot establish a specific oxide mass.
+
+- Selected flow: Manganese in welding particulate to air, as Mn
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_welding_manganese`
+- Sources: `epa-arc-emissions`
+
 ###### Toluene emitted to outdoor air (`air_toluene`)
 
 The elementary flow applies only when evidence identifies this solvent.
@@ -358,13 +373,73 @@ Confirm the origin and direct release point of each included source.
 
 - Selected flow: Fossil carbon dioxide emitted to outdoor air
 - Flow property / unit: Mass / kg
-- Amount rule: For direct fuel combustion and any released fossil-origin process gas, add verified facility emissions with a disjoint source classification. Use direct measurements or matching documented factors and amounts. Keep upstream fuel and electricity emissions on their background datasets.
+- Amount rule: Record separately supported plant combustion fossil CO₂ from actual burned fuel and any actually emitted fossil-origin process gas, such as shielding CO₂. Use measured or compatible calculation coverage once per source interval. Keep supply-chain emissions upstream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard-2011`
+
+###### Methane from plant diesel exhaust to outdoor air (`air_site_diesel_methane`)
+
+Use for matched stationary or yard diesel equipment that actually serves block fabrication. Preserve separate records for the source class, engine state and final exhaust.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_site_diesel`
+- Sources: `epa-mobile-combustion-2023`, `ipcc-stationary-fuel-2006`
+
+###### Nitrous oxide from plant diesel exhaust to outdoor air (`air_site_diesel_nitrous_oxide`)
+
+Quantify by actual plant engine category, duty and verified aftertreatment or compatible source-specific measurement.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_site_diesel`
+- Sources: `epa-mobile-combustion-2023`, `ipcc-stationary-fuel-2006`
+
+###### Carbon monoxide from plant diesel exhaust to outdoor air (`air_site_diesel_carbon_monoxide`)
+
+Use when material with matched measurements or applicable evidence for stationary or nonroad yard engine operation and controls.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_site_diesel`
+- Sources: `epa-stationary-diesel-engines`, `epa-nonroad-diesel-moves`
+
+###### Fine particulate matter from plant diesel exhaust to outdoor air (`air_site_diesel_pm25`)
+
+Use when material for verified diesel exhaust PM₂.₅ with matching particle size, filterable or condensable fraction and final discharge evidence. Keep welding sources and any collected mass separate.
+
+- Selected flow: Exhaust particulate matter with aerodynamic diameter at most 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_site_diesel`
+- Sources: `epa-stationary-diesel-engines`, `epa-nonroad-diesel-moves`
 
 ### Process: Attributable freight during provider custody (`custody_transport`)
 
@@ -406,7 +481,7 @@ Use a physical fuel amount for transport performed directly.
 
 - Selected flow: Diesel fuel for provider-operated road freight
 - Flow property / unit: Mass / kg
-- Amount rule: When the provider directly operates the road vehicle within the custody gate, assign measured fuel by leg including attributable empty travel. Record direct exhaust separately and use no purchased road freight amount on that leg.
+- Amount rule: When the provider directly operates the road vehicle within the custody gate, assign measured net fuel by leg including attributable empty travel. Reconcile any unburned loss separately. Link fuel supply upstream once and report direct exhaust separately. Use one haulage model per leg.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -424,13 +499,73 @@ This direct release belongs to hauling during provider custody.
 
 - Selected flow: Fossil carbon dioxide emitted by provider-operated road freight
 - Flow property / unit: Mass / kg
-- Amount rule: For the directly operated in-boundary road leg only, use verified direct emission measurements or documented fuel-based factors. Record any further gases as distinct exchanges.
+- Amount rule: For the eligible directly operated road leg use verified measured fossil CO₂ or a fuel-carbon calculation for actual diesel burned. Preserve the evidenced fuel carbon split and attribute the exhaust to the same leg.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard-2011`
+
+###### Methane from provider-operated road diesel exhaust (`custody_road_methane`)
+
+Use only for actual eligible provider-operated road legs. Match vehicle configuration, fuel and duty including attributable loaded and empty travel within custody.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_road_diesel`
+- Sources: `epa-mobile-combustion-2023`, `epa-heavy-road-diesel-moves`
+
+###### Nitrous oxide from provider-operated road diesel exhaust (`custody_road_nitrous_oxide`)
+
+Use the actual eligible road vehicle’s duty, model year, fuel and aftertreatment. Purchased road carriage has its own dataset boundary.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_road_diesel`
+- Sources: `epa-mobile-combustion-2023`, `epa-heavy-road-diesel-moves`
+
+###### Carbon monoxide from provider-operated road diesel exhaust (`custody_road_carbon_monoxide`)
+
+Report when material from representative actual road emissions or a compatible diesel-vehicle factor covering actual operation.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_road_diesel`
+- Sources: `epa-heavy-road-diesel-moves`
+
+###### Fine particulate matter from provider-operated road diesel exhaust (`custody_road_pm25`)
+
+Report when material for independently supported direct exhaust PM₂.₅ with matching filterable or condensable basis. Brake, tyre and road dust are distinct sources.
+
+- Selected flow: Exhaust particulate matter with aerodynamic diameter at most 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable outdoor mass in kg by the matched positive first accepted block count.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_road_diesel`
+- Sources: `epa-heavy-road-diesel-moves`
 
 ### Process: Accepted block custody return (`block_handoff`)
 
@@ -498,7 +633,10 @@ A physical return can occur without qualifying acceptance.
 | cp_material_fates | block_conversion | Attribution, WIP and metal terminal fates | Job register, material issue, scale ticket, waste manifest | Job or pool; owner; origin family; lot; event ID; state and previous state; wet and tare condition; gross and net amount; documented metal fraction; receiver and fate; rework or transfer link | Join issue and reuse events to work orders and independent receiving evidence; record opening and closing inventories; record metal content from traceable source or justified sample | kg | Each event and reporting close | Full block work history, including prior-period work allocated to the cohort | Conversion site and documented receiving sites | Record terminal destinations once and carry forward open stock and WIP by order and event | Scale calibration, stock count, signed receiving slips, triplets of origin, owner and fate |
 | cp_site_loads | block_conversion | Utilities and consumables | Meter, stock, job and equipment logs | Meter or lot ID; parent meter; readings, intervals and units; issues and returns; equipment job time and validated load; other users; control-equipment attribution; uncertainty | Obtain submeter or job data and reconcile against parent meter and stock totals; subtract overlapping evidence and reconcile the residual pool before attributing it | kWh, kg and hours as applicable | Each reading or issue with interval close | Full conversion and pre-gate inspections, setup and rework for the cohort | Operating and auxiliary equipment within the documented site perimeter | Only unique allocated readings and material issues across included jobs, with whole shared pool reconciliation | Meter calibration, job log, unit and stock reconciliation |
 | cp_air_controls | block_conversion | Air release, capture and surface treatment | Emission monitoring or risk-reviewed factor calculation, material and residue record | Substance; site emission point; interval; exhaust or fugitive; source kind; activity and factor provenance if used; reported factor control basis; retained solids; captured or transferred fraction; direct measurement and units | Prefer attributable site monitoring; otherwise document the reason a matched factor or constituent balance represents the actual activity and controls. Keep captured dust and solvent outputs with their waste records | kg of each substance or residue | Per relevant source and interval | Active work and attributable controls before qualifying handoff | Documented discharge points including measured or justified fugitive releases | Restrict release to verified outdoor mass, retaining captured material and overlapping summary totals outside elementary rows | Monitoring coverage, analytical species and basis, consumable composition and fate documentation |
+| cp_site_diesel | block_conversion | Direct stationary and yard diesel activity and exhaust | Fuel issue and stock, engine operation and outlet records | equipment ID and source class, actual engine rating and operation, fuel grade, blend and heating value or compatible standard basis, net issues, actual active burned fuel and use interval, returns and non-combustion loss/fate, duty or work, control state, outlet, species/fraction, measurements and factor basis | Reconcile site diesels to active duty and separate evidence of non-combustion fate. Select a stationary or matched nonroad source basis according to actual class. Match measured or applicable calculated release to final outdoor outlet and reconcile shared equipment attribution. | kg fuel and species, MJ, h or kWh as applicable | Each metered or evidenced engine interval | Attributable in-boundary site work and related stock period | In-gate site diesel equipment only | per reference flow | Fuel stock and engine logs, operating/control state and documented outlet or factor compatibility |
+| cp_welding_manganese | block_conversion | Manganese in actual welding particulate | Electrode records and specific air monitoring or applicable factor | job and arc method, electrode grade and actual mass consumed, substrate and other source coverage, control and outlet, concentration or mass and conditions, fraction and reporting as Mn or identified compound, detected or unresolved status | Prefer matched substance-specific final outlet data. If using a demonstrably matching factor verify its electrode and process, activity units and controlled or uncontrolled basis. Keep actual captured Mn and overlapping PM totals in the source reconciliation. | kg of electrode and kg as Mn on applicable output basis | Each relevant welding and outlet interval | Matched attributable work before first acceptance | Actual welding source and outdoor discharge point | per reference flow | Consumable and job logs, measurement or factor documentation and matched capture and species reporting evidence |
 | cp_freight_legs | custody_transport | Provider-controlled freight and direct fuel | Waybill, carrier record or direct vehicle fuel log | Custody timestamps; departure, destination and distances; mode; operator; job; loaded mass; shared payload; empty travel; fuel if directly operated; accounting basis | Reconcile each leg against signed custody events, carrier statement and actual route. For provider-operated transport record actual attributable fuel or other direct activity | km, t, t·km, kg fuel if applicable | Each leg | Only between initial material custody and accepted return | Declared transport perimeter and receiving site | Each distinct leg uses purchased freight work or provider direct activity, preserving the measured shares and empty-travel convention | Signed waybills and measured mass, route evidence, fuel logs and scope checks |
+| cp_road_diesel | custody_transport | Direct provider-operated road diesel fuel and exhaust | Direct fleet logs, waybills, duty and emission records | unique leg and operator, vehicle type, model year, actual diesel grade/blend and aftertreatment, net issued and burned fuel, idle or active interval, route and load, attributable empty travel, returns and loss fate, actual emission coverage and factor basis | Join active duty, fuel and source evidence to the custody leg. Reconcile each included loaded or empty interval and sharing driver to all actual loads. Use direct monitoring or a factor from a compatible on-road vehicle and duty. Exclude purchased freight operations. | kg fuel and species, km, h or other applicable activity unit | Each leg and materially different duty interval | Initial custody through accepted return, limited to eligible provider road duty | Actual attributable road legs and documented receiving air compartment | per reference flow | Operator status and trip logs, reconciled fuel and activity and relevant engine/control and factor evidence |
 | cp_gate | block_handoff | Qualifying service and accepted physical block | Work completion, signed custody receipt and scale evidence | Order and fee line; vessel and block ID; acceptance disposition and times; nonconformance clearance; scale ID and status; gross or net reading and tare basis; state; receiver; custody timestamp; erection boundary | Cross-check the positive order-specific release, verified scale ticket and signed return for the same unchanged block and record the last qualifying event | item, kg and timestamp | Each acceptance and custody attempt | Actual events before erection, including failed or deferred attempts | Named site and customer custody point | Count first qualifying distinct order and block pairs and sum accepted net mass separately | Release evidence, scale certificate, original signed custody receipt and invoice or service entry cross-reference |
 
 ### Calculation Rules
@@ -508,9 +646,11 @@ A physical return can occur without qualifying acceptance.
 | calc_gate | block_fabrication_service; accepted_block_return | Q = count of unique first qualifying order and block pairs. Calculate net physical mass as gross less verified tare for each unchanged accepted configuration, then retain the unrounded sum separately. Require Q > 0 for a service inventory. | cp_gate; acceptance and custody joins; matched tare and gross readings | Accepted service count and independent net physical mass in kg | mdl-mpv-tender-2025 |
 | calc_origin_balance | Steel origin, operational stock and all physical fates | For each owner and origin pool, opening stock and WIP plus boundary receipts and attributed inflows equal closing stock and WIP plus attributed outflows, accepted embedded metal, usable returns, rejected asset return, scrap, captured metal and released metal. Post each internal or cross-job movement to its linked event pair and cancel internal events at the combined boundary. Reconcile accepted gross material composition separately to the net weighed block, including nonmetal material retained at handoff. Show unmatched balance and measurement uncertainty. | cp_order_steel; cp_material_fates; cp_gate; metal mass by owner and origin; measured mass and coating evidence | Origin-specific and whole-block mass reconciliation with unclosed difference | mdl-mpv-tender-2025, ghg-product-standard-2011 |
 | calc_common_load | Metered or stocked activities shared across blocks | Use directly measured amounts plus the unassigned shared remainder multiplied by the job share of the validated load driver over all users in the same time interval. After adding the direct portion and all allocated shares, compare their sum with the original total. | cp_site_loads; unique event keys; meter or stock total; direct observations; validated driver totals | Attributable non-overlapping activity totals | ghg-product-standard-2011 |
-| calc_transport | Provider-controlled legs | For purchased carriage, sum loaded tonnes multiplied by verified carried kilometres for each eligible leg by mode. Explanations for empty travel or shared loads follow the selected freight dataset and raw evidence. A direct leg uses attributable measured fuel and resulting direct emissions in its separate rows. | cp_freight_legs; loaded mass; route distance; scope and transport mode; direct activity records | Disjoint freight work and direct activity amounts | mdl-mpv-tender-2025, ghg-product-standard-2011 |
+| calc_transport | Provider-controlled legs | For purchased carriage, sum loaded tonnes multiplied by verified carried kilometres for each eligible leg by mode. Explanations for empty travel or shared loads follow the selected freight dataset and raw evidence. A direct road leg uses net attributable fuel with a fuel-supply-only upstream dataset plus its direct exhaust. A purchased carriage leg uses its matching freight service and has no added plant or provider fuel or exhaust for the same movement. Exclude a complete transport dataset when a directly operated leg is represented by fuel and exhaust. | cp_freight_legs; loaded mass; route distance; scope and transport mode; direct activity records | Disjoint freight work and direct activity amounts | mdl-mpv-tender-2025, ghg-product-standard-2011 |
 | calc_release | Direct releases and captured materials | Use site measured releases first. If quantifying a generated mass from traceable activity and a matching factor, deduct measured capture only when the factor is uncontrolled. For a solvent balance, subtract verified retained, captured and transferred substance before recording the remainder as outdoor emission, provided all other losses are reconciled. Qualify any unresolved release. | cp_air_controls; associated activity and formulation; applicable release point; factor control basis; residue or captured constituent | Outdoor amount per individual emitted substance, separated from retained or captured mass | epa-arc-emissions, epa-marine-coating-emissions, ghg-product-standard-2011 |
-| calc_item_basis | all inventory rows | For each exchange, total the attributable quantities for the closed cohort and divide by Q once. Preserve each raw amount and unit, allocated share and denominator. Record one service item per reference flow. | calc_gate; cp_order_steel; cp_material_fates; cp_site_loads; cp_air_controls; cp_freight_legs | Exchange quantities per reference flow | ghg-product-standard-2011 |
+| calc_diesel_exhaust | Stationary/yard plant or direct custody road diesel | Reconcile each source's net supply and verified actual burned quantity. Include documented attributable non-combustion loss in fuel supply and recognize its actual fate separately. Use representative released mass or multiply covered actual activity by a compatible factor. Match fuel grade and blend, unit basis, engine class, duty or load and control. Use actual energy or work for matching stationary or nonroad factors, and actual road distance or fuel/time as applicable to the factor. Keep plant and road source events disjoint, even when one vehicle serves both. For measured gas discharge use same-basis substance concentration times matched exhaust volume or an integrated mass. For applicable material additional local pollutants, verify chemical species or particle fraction and outlet. Retain aggregate NOₓ reporting as evidence when no compatible separate NO or NO₂ mass exists. Count each measured or calculated scope once, keep fossil and evidenced biogenic carbon origins separate, and carry unsupported amounts as unknown. | cp_site_diesel; cp_road_diesel; cp_freight_legs; cp_air_controls | Distinct emissions per actual site and direct road source | epa-mobile-combustion-2023, ipcc-stationary-fuel-2006, epa-stationary-diesel-engines, epa-nonroad-diesel-moves, epa-heavy-road-diesel-moves |
+| calc_welding_manganese | Welding particulate manganese as Mn | Use representative outlet mass as Mn or multiply compatible concentration as Mn by matching discharged volume and convert to kg. For a compatible factor per kg electrode consumed, multiply by actual electrode consumed, excluding unused returns and remaining stock. Match arc method, electrode grade, reported constituent and control basis. Subtract independently evidenced capture of the same constituent only from an uncontrolled estimate. Do not add total PM and its measured constituent as two full releases, or convert Mn to an asserted oxide species. | cp_welding_manganese; cp_air_controls; cp_site_loads | Outdoor particulate manganese mass as Mn, with separate capture and non-overlap documented | epa-arc-emissions |
+| calc_item_basis | all inventory rows | For each exchange, total the attributable quantities for the closed cohort and divide by Q once. Preserve each raw amount and unit, allocated share and denominator. Record one service item per reference flow. | calc_gate; cp_order_steel; cp_material_fates; cp_site_loads; cp_air_controls; cp_site_diesel; cp_road_diesel; cp_freight_legs; cp_welding_manganese | Exchange quantities per reference flow | ghg-product-standard-2011 |
 
 ### Data Quality Requirements
 
@@ -555,5 +695,10 @@ A physical return can occur without qualifying acceptance.
 | dnv-navi-merchants-mpv | literature | [DNV, DNV to class MPV newbuilds at Mazagon Dock Shipbuilders](https://www.dnv.com/article/dnv-to-class-mpv-newbuilds-at-mazagon-dock-shipbuilders/) | Independent project corroboration of civilian shipowner and multipurpose newbuilds. |
 | mdl-navi-merchants-cargo-2024 | literature | [Mazagon Dock Shipbuilders, Navi Merchants multipurpose cargo vessel project, 24 September 2024](https://mazagondock.in/images/pdf/PRESS%20RELEASE%20OF%20PLATE%20CUTTING%20CEREMONY_24092024.pdf) | Confirms dry-cargo vessel function and actual civilian vessel program, distinct from the proposed fabrication service package. |
 | ghg-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 6–10, 2011](https://ghgprotocol.org/product-standard) | General inventory boundary, primary activity data, attributable allocation and uncertainty principles. This gate-to-gate PCR applies these principles without claiming whole-life standard conformance. |
-| epa-arc-emissions | official_guidance | [US EPA, AP-42, section 12.19 Electric Arc Welding](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-12-metallurgical-0) | Identification of process-specific outdoor pollutants and applicability of factor and control basis. No universal factor is adopted. |
+| epa-arc-emissions | official_guidance | [US EPA, AP-42, section 12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf) | §12.19.2 and Tables 12.19-1 and 12.19-2 classify fume and Mn by arc process and mass of electrode consumed. Use actual control and a chemically compatible reporting basis. |
+| epa-mobile-combustion-2023 | official_guidance | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf), biofuels and CO₂, CH₄ and N₂O methods | Fuel carbon origin and on-road versus non-road activity bases. The actual fuel burned and verified duty determine applicability. |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2, Chapter 2, Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1, Equations 2.1 and 2.3 | Stationary combustion greenhouse gases use actual fuel burned and compatible fuel and technology factors. |
+| epa-stationary-diesel-engines | official_guidance | [US EPA AP-42, Chapter 3, Stationary Internal Combustion Sources](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0), §§3.3–3.4 | Conditional combustion and local pollutants for applicable stationary diesel engines and size classes. |
+| epa-nonroad-diesel-moves | official_guidance | [US EPA, MOVES3.0.2 Nonroad Compression-Ignition Engine Exhaust and Crankcase Emission Factors](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Nonroad diesel local exhaust source classes and controls. Keep actual exhaust distinct from crankcase and road vehicles. |
+| epa-heavy-road-diesel-moves | official_guidance | [US EPA, MOVES6 Heavy-Duty Onroad Exhaust Emission Rates, EPA-420-R-26-007](https://www.epa.gov/system/files/documents/2026-09/420r26007.pdf), start, idling and running exhaust | On-road diesel source and duty distinctions, pollutant and particle basis. No fleet default or complete freight dataset is adopted. |
 | epa-marine-coating-emissions | official_guidance | [US EPA, Shipbuilding and Ship Repair Surface Coating Emission Standards](https://www.epa.gov/stationary-sources-air-pollution/shipbuilding-and-ship-repair-surface-coating-national-emission) | Identifies relevant solvent constituents for confirmed integral coating only. Regulatory emission limits are outside the inventory’s quantity basis. |

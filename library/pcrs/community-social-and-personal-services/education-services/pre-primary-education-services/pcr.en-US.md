@@ -76,6 +76,7 @@ Declare the qualifiers in the dataset metadata, process notes, exchange comment 
 | `include_supply` | supplies and food | Include upstream provision and freight for actually consumed materials, food and other operator-provided inputs. Where parents provide food, include site storage, service and treatment and disclose the excluded upstream household-supplied food. Treat kitchen activities and leftovers as programme inputs and wastes where evidenced. | `sfusd-tk`, `ec-pef-2021` |
 | `include_transport` | logistics and transport | Include operator-provided or contracted pupil transport serving the eligible programme, including attributable empty legs. Household travel and ordinary staff commuting are outside this product boundary. Disclose transport modes, excluded travel and shared route attribution. | `ec-pef-2021` |
 | `include_treatment` | emissions and residues | Record on-site combustion and refrigerant release as direct elementary flows when present. Transfer collected waste and sewered wastewater to their verified routes. Include attributable collection and actual treatment once, at the modelled discharge point for each elementary release. | `kousovista-kindergarten-2025`, `ec-pef-2021` |
+| `inventory_applicability` | inventory exchanges across all processes | The flow cards identify specific possible exchanges. A product example is applicable only when the site's measured carrier, material, formulation or disposal route matches it. Record each additional material, refrigerant, emission, packaging component or treatment route that occurs as its own physical exchange. Document the reason for every material exclusion. A blank record is an evidence gap, distinct from a demonstrated absence. Use site records for quantities. | `ec-pef-2021` |
 
 ## 6. Process Inventory Structure
 
@@ -743,8 +744,6 @@ Direct nitrous oxide from operator-run diesel bus combustion when a vehicle- and
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport`
 - Sources: `ec-pef-2021`
-
-The flow cards identify specific possible exchanges. A product example is applicable only when the site's measured carrier, material, formulation or disposal route matches it. Record each additional material, refrigerant, emission, packaging component or treatment route that occurs as its own physical exchange. Document the reason for every material exclusion. A blank record is an evidence gap, distinct from a demonstrated absence. Use site records for quantities.
 - Range: IPCC road diesel factor screen
   - Range role: QA guardrail (`qa_guardrail`)
   - Lower: 1.3

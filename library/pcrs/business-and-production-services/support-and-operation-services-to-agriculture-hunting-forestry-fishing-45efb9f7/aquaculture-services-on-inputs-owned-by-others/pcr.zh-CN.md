@@ -169,6 +169,51 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 - 证据类型：来源规则（`source_rule`）
 - 来源：`radaqua-management`
 
+###### 循环水养殖调水用碳酸氢钠供应（`ras_sodium_bicarbonate_supply`）
+
+用于实际发放至纳入过程水调节的碳酸氢钠品级。保留产品纯度和供应状态用于原生匹配。排除未用退回、延续库存及独立疾病护理物资。供应质量不能确定排放组分浓度或气体释放量。
+
+- 选定流：循环水养殖调水用碳酸氢钠供应
+- 流属性/单位：质量 / kg
+- 数量规则：可归属供应的碳酸氢钠产品 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_auxiliaries`
+- 来源：`davidson-trout-ras-2019`
+
+###### 循环水生物滤池用过滤砂（`ras_filter_sand_supply`）
+
+仅用于实际纳入单位经记录的过滤级砂滤料。核实材料品级及干基。归属实见换料量或按记录的工况归属跨批次用料份额，核查设备清单覆盖互不重叠。
+
+- 选定流：循环水生物滤池用过滤砂
+- 流属性/单位：质量 / kg
+- 数量规则：可归属过滤砂供应干 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_auxiliaries`
+- 来源：`davidson-trout-ras-2019`
+
+###### 范围内实际备用发电用柴油（`ras_backup_diesel_supply`）
+
+仅用于经核实的燃烧发电机实际向纳入装置供电或进行声明作业范围内可归属的运行测试。记录燃料牌号，将供应与实际燃烧分开核对。供应方已覆盖的外购发电机运营或发电量不得重复。
+
+- 选定流：范围内实际备用发电用柴油
+- 流属性/单位：质量 / kg
+- 数量规则：可归属实际柴油燃烧量加独立证实的可归属未燃烧损失 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_backup`
+- 来源：`srac-ras-backup`；`ipcc-ras-stationary-2006`
+
 ##### 基本流
 
 ###### 单位取水口抽取的地下水（`groundwater_withdrawal`）
@@ -275,6 +320,21 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ifremer-trout-ras`
 
+###### 移交为废物的循环水废过滤砂（`ras_replaced_filter_sand_waste`）
+
+仅用于独立证实的废砂终端废物移交。记录实际装载湿基或干基、接收状态和实测质量。留存或复用砂计入物料存量。若废滤料混入已报告污泥移交，不再单列同一质量。
+
+- 选定流：移交为废物的循环水废过滤砂
+- 流属性/单位：质量 / kg
+- 数量规则：可归属单独接收的废过滤砂 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_auxiliaries`
+- 来源：`davidson-trout-ras-2019`；`epa-ras-solids-2006`
+
 ##### 基本流
 
 ###### 直接排口退回的淡水（`ras_direct_freshwater_return`）
@@ -319,6 +379,156 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ifremer-trout-ras`
 
+###### 直接淡水排放中的总悬浮固体（`ras_outfall_tss`）
+
+采用实际处理后直接排口实测的代表性总悬浮固体，按实验室定义的过滤和干燥基准，纳入有证据且可归属的旁路时段。不包括沉降或捕集污泥、存量或移交场外处理的废水。
+
+- 选定流：直接淡水排放中的总悬浮固体
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接排放总悬浮固体 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`epa-ras-solids-2006`；`vfa-ras-effluent`
+
+###### 直接淡水排放中的五日生化需氧量（`ras_outfall_bod5`）
+
+采用直接排口代表性的五日生化需氧量，以氧当量质量报告，保留实际培养和抑制方法。除非检验方法及原生基准相符，CBOD5 及其他检测时长另计。不得将 BOD5 和 COD 作为独立污染物质量相加。
+
+- 选定流：直接淡水排放中的五日生化需氧量
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接 BOD5 以 O2 计的 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`vfa-ras-effluent`；`cardenas-trout-ras-effluent`
+
+###### 直接淡水排放中的化学需氧量（`ras_outfall_cod`）
+
+采用实际直接排口的 COD 检测规程、分析分级及氧当量基准证据。作为独立分析指标报告并核实原生相容性。不与 BOD5 合并，也不凭 COD 推定有机化合物。
+
+- 选定流：直接淡水排放中的化学需氧量
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接 COD 以 O2 计的 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`cardenas-trout-ras-effluent`
+
+###### 直接淡水排放中的总氨氮（以氮计）（`ras_outfall_total_ammonia_n`）
+
+采用配对实测体积和总氨氮，即 NH3 及 NH4 的氮合计结果。以规定检验覆盖的合计量报告，不能确定 NH3 分子或铵离子的质量。与已报总氮及经核实的单列氨物种覆盖不重叠。
+
+- 选定流：直接淡水排放中的总氨氮（以氮计）
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接总氨氮 kg N 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`vfa-ras-effluent`；`epa-ras-solids-2006`
+
+###### 直接淡水排放中的亚硝酸盐氮（以氮计）（`ras_outfall_nitrite_n`）
+
+采用直接排口独立实测的亚硝酸盐，保留声明的以氮计或可换算的分子基准。不由总溶解氮推定，不将硝酸盐和亚硝酸盐合计检验值视作亚硝酸盐。
+
+- 选定流：直接淡水排放中的亚硝酸盐氮（以氮计）
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接亚硝酸盐 kg N 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`vfa-ras-effluent`；`cardenas-trout-ras-effluent`
+
+###### 直接淡水排放中的硝酸盐氮（以氮计）（`ras_outfall_nitrate_n`）
+
+采用排口实测硝酸盐及经核实的以氮计基准。硝酸盐与亚硝酸盐合计结果单列，直至组分覆盖和方法允许不重叠表征。不凭饲料氮或池内测量推定硝酸盐。
+
+- 选定流：直接淡水排放中的硝酸盐氮（以氮计）
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接硝酸盐 kg N 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`vfa-ras-effluent`；`cardenas-trout-ras-effluent`
+
+###### 直接淡水排放中的正磷酸盐磷（以磷计）（`ras_outfall_orthophosphate_p`）
+
+仅采用分级过滤状态有记录且磷质量基准经核实的直接排口正磷酸盐结果。相同覆盖的总磷、溶解态或分子结果互斥。
+
+- 选定流：直接淡水排放中的正磷酸盐磷（以磷计）
+- 流属性/单位：质量 / kg
+- 数量规则：可归属直接正磷酸盐 kg P 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_outfall`
+- 来源：`trout-ras-orthophosphate`；`ifremer-trout-ras`
+
+###### 实际备用发电排放的化石二氧化碳（`ras_backup_fossil_co2_air`）
+
+采用与实际燃烧柴油牌号匹配的化石碳因子或源项相容的实测。混配燃料保留碳来源，仅单独量化经核实的非化石碳。
+
+- 选定流：实际备用发电排放的化石二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属实际备用发电排放的化石二氧化碳 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_backup`
+- 来源：`ipcc-ras-stationary-2006`
+
+###### 实际备用发电机尾气排放的甲烷（`ras_backup_ch4_air`）
+
+仅采用与已核实燃料、负荷、技术及运行区间匹配的固定发电机因子或排口结果。记录碳来源是否可辨，与生物来源分开。
+
+- 选定流：实际备用发电机尾气排放的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属实际备用发电机尾气排放的甲烷 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_backup`
+- 来源：`ipcc-ras-stationary-2006`
+
+###### 实际备用发电机尾气排放的氧化亚氮（`ras_backup_n2o_air`）
+
+采用匹配固定发动机及控制基准的实测质量，或有证据的负荷和燃料活动量。水处理系统氮转化与备用发电机尾气分开。
+
+- 选定流：实际备用发电机尾气排放的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：可归属实际备用发电机尾气排放的氧化亚氮 kg 除以 D
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_ras_backup`
+- 来源：`ipcc-ras-stationary-2006`
+
 ## 7. 分配与共产品处理
 
 | rule_id | Applies to | Rule | source_ids |
@@ -341,7 +551,9 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 | cp_feed | ras_cycle | 跨越批次边界的声明商品饲料 | 交货、库存和领用台账 | 产品、供应商批号、接收量、期初期末存量、领用质量、未用退回、损失、日期、鱼批及所有方 | 将交付凭证与仓库及批次领用台账匹配，包含未用退回和单独库存调整 | kg | 每次交付、领用、退回及盘点 | 全部服务时段及期初、期末库存 | 边界内库房与声明循环水单位 | 按声明产品及实际使用批次核对。已知损耗及未解释差异分别记录 | 供应商净量凭证、有日期的盘存及带批次标识的领用记录 |
 | cp_supply | ras_cycle | 场址电力、外部进水及独立交付物资 | 场址计量及供应台账 | 表号、来源、读数、时间戳、倍率、单位、账单或交付凭证、期间、库存、上下级计量关系、设备用量证据和中断 | 获取实际读数及账单或实收量凭证。匹配总分表读数，识别各公用工程的影响时段及边界 | 依资源用 kWh、m3 或 kg | 各计量时段、交货、停供及统计时段起止 | 全部边界内运行时段及可归属的空载时段 | 声明单位及分别有证据的共享供应 | 按来源计算各时段。先归属直接量，再归属有证据的因果份额。保留空载量并防止总表重复使用 | 计量表标识和检查、时间覆盖、供应凭证、核对及差额 |
 | cp_residual | ras_cycle | 死亡鱼、收集的污泥及移交废水 | 场址废物、排口去向和接收方记录 | 批次、流标识、事件日期、湿重或净重基准或水体积、存量、处理保管、去向及票据 | 将场内称量或体积读数与废物联单、存储及接收方实收记录匹配 | 依流用 kg 或 m3 | 每次移除或移交及期初期末盘查 | 自接收入场至可归属的场内残余处置及批次结案 | 单位、指定物料存储点和首个接收方或移交关口 | 逐流结案，内部回用库存不计作对外转移 | 匹配的去向凭证、皮重核查、库存记录及异常轨迹 |
-| cp_outfall | ras_cycle | 直接排放体积及分析物记录 | 排口台账及实验室结果 | 终点、接收介质、批次和期间、排放体积、分析物、单位、浓度、采样时间、覆盖率、报告限、限定信息及质控 | 按排口和时段匹配实测排放体积与代表性分析记录。核实相关受纳介质并与移交废水区分 | 按分析物用 m3、mg/L 及 kg | 每个有证据的排放时段及适用样品 | 声明批次经实际现场边界的可归属排放 | 每一实际直接排口单独记录 | 仅汇总相容时段、体积及分析物数据。披露缺测时段、分析限和未表征排放 | 流量表和实验室质控、排口及保管记录、匹配理由及不确定性 |
+| cp_outfall | ras_cycle | 直接排口体积及实验室记录 | 排口、处理、计量和分析证据 | 实际直接排口及淡水受纳介质、批次、时段、实测体积、采样位置和时间、分批或连续及旁路、分析物、确切方法、分级或过滤、原报 mg/L、适用的 N、P、化合物或 O2 基准、检出或报告限、不确定性及合计和组分覆盖 | 按同一排口和时段配对处理后的代表性流量及实验室结果。记录合计和组分检验覆盖的样品和排放时段。区分直接排放与转送废物路径。 | 按报告分析基准的 m3、mg/L 及 kg | 各排放时段及对应代表性检测 | 同一归属批次覆盖及单位边界的实际流出 | 单独核实的直接淡水终点，与场外处理及内部循环分开 | 每 1 kg 参考流 | 核查计量及实验室质控，标记缺测时段、旁路和未检出值，识别重叠的覆盖和原生单位限定。 |
+| cp_ras_auxiliaries | ras_cycle | 日常调水供应及单独滤料 | 凭证、库存、发放、滤料维护及废物日志 | 批次、运行单位、实际供应产品及牌号、结案收货和发放记录、设备身份、更换和滤料实际工况及寿命、废物状态和重量、库存或复用物、供应方及接收方覆盖 | 将计量或称量的实际投入及另有证据的产出关联至所识别装置、批次和接收记录。保留实物状态和供应方计量基准。 | 按记录质量基准的 kg，共用耐用滤料的使用时长单位 | 每次接收、发放、更换或废物移交 | 适用的单位运行及归属批次期间 | 已有的纳入循环水单位和实际终端接收方 | 每 1 kg 参考流 | 核查实际调水和滤料边界，对照库存、品种及接收方，排除无关服务及与设备、污泥和链接供应方的重叠。 |
+| cp_ras_backup | ras_cycle | 实际备用燃料及固定源尾气 | 燃料、发电机、负荷及经核实的排放证据 | 发电机及额定类别或型号、燃料牌号及碳来源、仪表、小时数、实测发电与负荷、供应和燃烧量、未使用退回及未燃烧损失、经核实的排放口及排放单位、共用及服务方覆盖 | 将停电及测试记录对应实际供电或有归属的单位测试与实测燃料；尾气证据关联至同一发电机及时段。 | 分牌号 L 或 kg、kWh、h、各物种 kg | 每个合格运行或燃料时段 | 同一归属生产闭环时段及工况 | 实际纳入固定发电机及运行单位 | 每 1 kg 参考流 | 核查无燃料使用的待机、计量边界及独立外购电力、直接排放、维护测试与无关工况覆盖。 |
 
 ### 计算规则
 
@@ -351,7 +563,9 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 | calc_fate | 批次完整性 | 核对接收个体数与验收交付、未验收退回、死亡、其他有凭证终末去向及结案时未解决存量。成对匹配场内调动，记录差异和量化不确定性。 | 入场及带时间标记的去向、库存和调拨台账 | 核对后的个体数及已记录质量、去向缺口和质量标记 | nith-contract, aca-trout-gate, ifremer-trout-ras |
 | calc_feed | 声明的单种外购饲料 | 批次编码的领用量减有记录的未用退回量得到净领用质量。对照期初库存加交付量减期末库存，单列遗撒、供应商退货及其他批次领用量。边界内实际损失只计一次。 | 实际领用、退回、采购、库存及归属损失 | 按产品记录可归属的饲料净质量，kg | ifremer-trout-ras |
 | calc_site_share | 共享公用工程和物料量 | 用计量表读数差乘倍率或用实际净交付量得到分时段用量。先分配直测量。有因果关系时，以本单位驱动量除以覆盖的各使用方与空载活动驱动量之和，再将份额乘对应待分配量。核对份额量与时段合计，按需将 kWh 转为 MJ。 | 时段匹配的计量读数或账单、单位换算及所有份额的实测因果记录 | 分批次、时段和供应来源的可归属用量及未解释差额 | ifremer-trout-ras |
-| calc_outfall | 经核实的直接淡水排口 | 对匹配时段，用实测 m3 乘相应代表性浓度 mg/L，再乘组合单位的换算因子 0.001，得到 kg。按分析物和报告质量基准求和。保留流量及实验覆盖，并标记缺测、未检出及不确定时段，仅在适用且有记录时使用未检出值处理规则。 | 匹配的水体积、实验室浓度、报告限及实际排放终点 | 按实测分析物和时段记录观察或估算的直接排放负荷及不确定性，kg | ifremer-trout-ras |
+| calc_ras_auxiliaries | ras_sodium_bicarbonate_supply、ras_filter_sand_supply、ras_replaced_filter_sand_waste | 将实际发放物料与分类品级库存核对：期初加收货等于期末、退回、本单位发放、其他用途及另有证据损失之和。首先将相容发放量归属实际批次；耐用滤料跨批次供应时采用有记录的寿命期工况份额。终端废物采用实测并保留自身湿基或干基。核对干砂平衡时仅采用独立核实的砂干重，水分及其他残余物另计。分开在用或复用存量、留存废物、单独交接的砂及混入已有污泥交接的砂。 | cp_ras_auxiliaries、存量和实际供应记录及异常去向 | 按 D 归一化前各产品或废物基准的可归属原始质量 | ifremer-trout-ras, davidson-trout-ras-2019, epa-ras-solids-2006 |
+| calc_ras_backup | ras_backup_diesel_supply 及分项备用发电尾气 | 对纳入发电机实际运行时段，将燃油供应与油箱存量、未使用退回与转拨、另有证据的未燃烧损失及实测实际燃烧量核对。所归属燃烧量及经证实损失仅一次计入上游供应，另记实际损失去向。体积转质量采用相容密度。各尾气物种采用实际相容排口实测，或对不重叠区间采用实际燃烧质量或燃料净能量 × 匹配的固定源因子；有证据时可采用相容做功量 × 发动机专项排放率。仅计入实际负荷下及其他有代表性的源项工况。匹配经证实的化石碳，有依据的其他碳来源另计。区分实测发电、外购电力及适用的完整运行服务。另建模燃料和排放时，发电量为内部活动记录。披露不支持的污染物或源项覆盖，包括独立的生物或脱气排放，不单凭水分损失估算。 | cp_ras_backup、cp_supply、实际固定源活动量及经核实的排放证据 | 同一批次按供应柴油牌号及直接尾气物种区分的原始 kg | ipcc-ras-stationary-2006, srac-ras-backup |
+| calc_outfall | 经核实的直接淡水排口及分项报告分析物 | 按记录的排口和时段配对实测出水体积 V（m3）和代表性浓度 C（mg/L）。按声明基准的直接原始质量 kg = V × C × 0.001。仅对已核实物种且有化学计量依据的分子浓度换算为 N 或 P 质量，准确保留以 O2 计当量的方法作为指标。按排口和基准汇总不重叠时段。相同物流的合计量与其包含的组分在链接清单中互斥，平行监测结果可留作证据。不将 BOD5 和 COD 或重叠固体和营养盐指标相加为单独质量。保留采样方法、检测限、未检出处理及未观测的排口时段。区分内部循环、留存污泥、转送场外废水及经核实直接旁路或排口。各原始 kg 合计传给 D 归一化。 | 实际排放体积和去向、代表性实验方法及分析结果、分配与质控 | 按经核实直接排放分析物分列原始 kg、基准及未解决时段 | ifremer-trout-ras, epa-ras-solids-2006, vfa-ras-effluent, cardenas-trout-ras-effluent |
 | calc_per_reference | 最终清单 | 各实测或计算的可归属批次用量除以 D，按每 1 kg 参考流报告。保留原分子属性及单位。为产品保管保留独立追踪链接，为废物移交保留单独处理方。 | D、场址总量、可归属存量与废物交换、直接排放及所用分配 | 按每 kg 经核实受托运营交付的活鱼计的归一化交换量及覆盖标记 | unsd-cpc30, ifremer-trout-ras |
 
 ### 数据质量要求
@@ -370,7 +584,7 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 | --- | --- | --- | --- |
 | validate_scope | 路线选择 | 若核实为排除路线、销售方自有鱼或仅提供咨询或支持，则判定不适用。缺少经签署的所有权、收费工作范围或履约证据时，路线暂列未解决。 | unsd-cpc30, asc-group, nith-contract, alberta-contract-growing, aca-trout-gate, uae-hatchery-operation |
 | validate_match | 服务分母与匹配批次 | 验收入场、运营、去向及交接须对应同一单位和批次。D 缺失或非正值时拒绝归一化。重复验收、重复称量、鱼重包含外部水、净重基准未经证实或存量未结案时，标记待纠正。 | nith-contract, aca-trout-gate, ifremer-trout-ras |
-| validate_exchange | 公用工程、残余物及直接排放 | 记录零值或不适用之前须有确证。核查来源标识、计量边界、实际去向、单位一致性和路径互斥性。重要测量、流标识或排放时段缺失仍列未解决，若已知则披露其在审查中的重要程度。 | ifremer-trout-ras |
+| validate_exchange | 公用工程、残余物及直接排放 | 记录零值或不适用之前须有确证。核查来源标识、计量边界、实际去向、单位一致性和路径互斥性。重要测量、流标识或排放时段缺失仍列未解决。核查营养盐、固体及耗氧指标的分析定义、合计和组分覆盖互斥、备用发电机实际工况及独立外购电力。披露已知的重要程度。 | ifremer-trout-ras |
 | validate_link | 客户保管及下游连接 | 交接仅向接收方研究匹配一次。服务作为定量参考，保管作为非参考流转。明确幼鱼生产、链接的供应商和场外处理范围，避免重复相关上游清单。 | unsd-cpc30, asc-group |
 | validate_review | 完整性 | 报告执行的适用检查、未解决及跳过事项、证据引用及理由。不完整、证据不足或不适用的案例不能作为本路线的完整表征数据集。 | unsd-cpc30, ifremer-trout-ras |
 
@@ -399,3 +613,10 @@ RADAQUA 和 Jentan 公开描述了外包养殖运营服务。Nith Valley Trout �
 | uae-hatchery-operation | official_guidance | [阿联酋通讯社，谢赫哈利法海洋研究中心孵化场运营协议签署，2021 年 4 月 8 日](https://www.wam.ae/en/article/hszrc3rf-agreement-signed-operate-sheikh-khalifa-marine) | 证明另一孵化路线已签订商业运营协议，其披露条款明确了生产责任。 |
 | asc-group | standard | [水产养殖管理委员会《养殖场团体要求》1.0 版，第 9 页，团体方案 1 第 6 项](https://programme-centre.asc-aqua.org/app/uploads/2025/04/ASC-CAR-005-ASC-Group-Requirements-For-Farms-V1.0-May-2025.pdf#page=9) | 区分场址安排与产品所有权，为判定证据提供背景，不引入该计划的规则或认证要求。 |
 | ifremer-trout-ras | literature | [Roque d’Orbcastel、Blancheton 和 Aubin，Aquacultural Engineering 40（2009）113–119，第 2–3 节](https://archimer.ifremer.fr/doc/00000/6510/5710.pdf) | 以法国 Murgat 鱼场实测的虹鳟循环水试验装置研究为依据确定环境清单的数据类别。扩展的生产情景使用外推试验数据。个案数量及系统边界与本合同参考基准不同。 |
+| davidson-trout-ras-2019 | literature | [Davidson 等，《淡水循环水养殖系统与膜生物反应器的结合》，2019 年，第 2 节方法](https://doi.org/10.1016/j.aquaeng.2019.102022) | 记录虹鳟循环水试验采用流化砂生物滤池及实际投入碳酸氢钠的案例。配置及数量取决于受研究装置。 |
+| epa-ras-solids-2006 | official_guidance | [美国环保署《集约化水生动物生产指南》，EPA-821-B-05-001，第 9 节，印刷版第 9-3–9-7 页](https://www.epa.gov/sites/default/files/2015-11/documents/caap-aquaculture_compliance-guide_2006.pdf#page=55) | 美国环保署技术实例区分捕集固体、送处理的反洗水及实际排放。适用性取决于实际设备、采样及终端去向。 |
+| vfa-ras-effluent | official_guidance | [维多利亚州渔业管理局《循环水养殖系统环境管理指南》，表 4–5](https://vfa.vic.gov.au/aquaculture/publications/best-pratice-environmental-management-guidelines-for-recirculating-aquaculture-systems) | 循环水尾水中固体、耗氧量和氮物种及不同报告基准的技术实例。仅采用实际直接排口数据。 |
+| cardenas-trout-ras-effluent | literature | [Cárdenas-Calvachi 与 Sánchez-Ortiz，《三相流化床反应器循环水养殖系统》，第 2–3 节及表 3](https://revistas.udea.edu.co/public/journals/recursos_html/RFIUA-Html/rfiua-n97/0120-6230-rfiua-97-93.html) | 记录一项虹鳟试验中各真实物流的生化及化学需氧量实测值。过程水数据和研究数值不移用作受研究服务的受纳负荷。 |
+| trout-ras-orthophosphate | literature | [《饲料磷对虹鳟循环水养殖系统正磷酸盐积累的影响》，方法](https://doi.org/10.1016/j.aquaeng.2023.102363) | 虹鳟过程水按磷计正磷酸盐的独立分析基准。不能确定直接排口或适用数量。 |
+| srac-ras-backup | extension_guidance | [美国南部区域水产养殖中心《循环水养殖池系统管理》，第 452 号出版物，备用电源讨论，第 2 页](https://shellfish.ifas.ufl.edu/wp-content/uploads/Handout-2_SRAC_0452_Management-of-Recirculating-Systems_Recirculating-Aquaculture-Systems.pdf#page=2) | 识别发电机备用电力为可能的循环水养殖资源。核实实际发动机、运行及供电单位覆盖，不推定燃料或采购。 |
+| ipcc-ras-stationary-2006 | method_factor | [IPCC《2006 年指南》第 2 卷第 2 章第 2.2.1–2.2.2 节，固定源燃烧](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | 支持按实际发动机及活动量匹配固定源燃烧质量、能量、燃料碳和独立 CH4/N2O 因子。不设缺省用量。 |

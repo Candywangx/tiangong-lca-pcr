@@ -210,7 +210,7 @@ process_inventory:
           name: "Externally delivered refrigeration energy"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include only documented metered external cooling. Exclude the supplying plant's electricity from the foreground exchange for the same cooling."
+          description: "Include only documented metered external cooling. Exclude the supplying plant's electricity, refrigerant makeup and refrigerant releases for the same cooling when the supplier data already include those stages. Record absent stage coverage separately and require matched evidence before adding an exchange."
           amount:
             expression: "Attributable cohort total divided by accepted net cut mass"
             value_mode: "foreground_record"
@@ -222,6 +222,24 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - ec-jrc-fdm-bref-2019
+            ranges: []
+        - row_id: refrigeration_ammonia_makeup
+          role: "Anhydrous ammonia supplied as refrigeration makeup"
+          name: "Anhydrous ammonia refrigerant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for verified new anhydrous ammonia, R717, added to a documented on-site cooling circuit serving eligible chilled staging. Link to production and delivery of the verified grade, accounting for those stages once. Reused recovered charge and a stock purchase held for later use do not constitute makeup. Distinguish actual added ammonia from air release, recovery and transfer."
+          amount:
+            expression: "Attributable net kg of new anhydrous ammonia actually charged, divided by the matched accepted net cut mass in kg."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - eu-fdm-bat-2019
             ranges: []
       waste:
         []
@@ -446,7 +464,7 @@ process_inventory:
           name: "Ammonia released to air from refrigeration"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include only if ammonia is the installed refrigerant and service records or a reconciled charge and recovery balance verify an attributable release to air. Record any other actual refrigerant release separately."
+          description: "Include only verified ammonia released from the documented circuit to air. A new charge or unmatched balance alone does not prove air loss. Use reconcile_ammonia and disclose measured or evidenced fate, including recovery and any purchased cooling coverage. Record distinct verified refrigerant species separately."
           amount:
             expression: "Attributable cohort total divided by accepted net cut mass"
             value_mode: "foreground_record"
@@ -625,6 +643,18 @@ dataset_production:
       site_scope: "scoped line, room and actual chilled utility circuits"
       aggregation_rule: "assign and sum by separate carrier and use on the cohort basis"
       quality_evidence: "meter calibration, interval coverage, duty log and reconciled energy and service records"
+    - protocol_id: cp_refrigerant_balance
+      process_id: "cut_wrap_release"
+      flow_role: "R717 charge, retained stock and measured or otherwise evidenced release"
+      record_type: "refrigerant purchase and stores records, charge/service logs, recovered charge disposition and signed provider coverage"
+      raw_fields: "actual refrigerant and supply grade, circuit ID, served loads, date and calibrated kg, opening and closing unused stock, new receipts and cylinder returns, new charge, reused recovered mass, circuit opening and closing charge, recovery and receipt, documented emission compartment"
+      collection_method: "Reconcile stores separately from the installed circuit. Trace recovery to reuse, retained stock or verified external receipt and distinguish unallocated differences from confirmed atmospheric loss. Check cooling provider boundaries against each circuit and period."
+      unit: "kg refrigerant, MJ delivered cooling or other validated load basis"
+      frequency: "per service event and reporting period"
+      temporal_coverage: "matched cohort and all served loads in the reconciled period"
+      site_scope: "actual on-site circuit and individually identified purchased cooling coverage"
+      aggregation_rule: "assign direct events first or apportion common events to independently evidenced served-load share"
+      quality_evidence: "refrigerant safety data or equipment records, metered loads and weights, circuit and recovery ledger, site and supplier disclosure"
     - protocol_id: cp_residuals
       process_id: "cut_wrap_release"
       flow_role: "separated bone, fat, trim, and nonaccepted cut disposition"
@@ -674,6 +704,17 @@ dataset_production:
       source_ids:
         - ec-jrc-fdm-bref-2019
         - epa-meat-effluent-2004
+    - id: reconcile_ammonia
+      applies_to: "refrigeration_ammonia_makeup; refrigeration_ammonia_release"
+      rule: "Reconcile opening unused stock plus receipts less closing unused stock and returns to new charge and any separately documented fate. Reconcile opening circuit charge plus new and reused charges to closing charge plus distinct recovered and released amounts. Report direct air loss when measured or when a closed balance and event evidence identify the receiving compartment. Keep unreconciled loss unknown and avoid counting measured and balance-derived releases for the same event. Allocate common circuit quantities using a validated share of total served cooling load, then divide each by accepted net cut kg. Exclude stages already represented for the same delivered cooling."
+      inputs:
+        - cp_refrigerant_balance
+        - cp_utilities
+        - net_released_kg
+      output: "kg new anhydrous ammonia and kg verified ammonia to air per accepted net cut kg, with gaps disclosed separately"
+      source_ids:
+        - eu-fdm-bat-2019
+        - ec-jrc-fdm-bref-2019
     - id: side_reconciliation
       applies_to: "beef material ledger"
       rule: "Compare net input plus opening beef stock with accepted cut mass, separate transfers and wastes, closing stock, and independently observed purge or other losses. Remove internal rework movements and do not assign the difference to any output. Investigate differences against a documented uncertainty tolerance reflecting scales, tare and observed chilled conditions."
@@ -755,13 +796,17 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, 2019, §§ 10.2.1–10.2.2 and 10.3.1.1–10.3.1.5](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)"
     used_for: "Technical context for cutting, trimming, refrigeration, cleaning, water, solid outputs and emissions. The installations and denominators are broader than this service."
+  - id: "eu-fdm-bat-2019"
+    type: "official_guidance"
+    reference: "[Commission Implementing Decision (EU) 2019/2031, Annex BAT 9](https://eur-lex.europa.eu/eli/dec_impl/2019/2031/oj/eng)"
+    used_for: "Identifies ammonia as a food-industry refrigeration option. Actual refrigerant grade and circuit as well as quantities require site evidence."
   - id: "epa-meat-effluent-2004"
     type: "official_guidance"
     reference: "[U.S. EPA, Technical Development Document for Meat and Poultry Products Effluent Guidelines, 2004, §§ 4, 5 and 8](https://www.epa.gov/sites/default/files/2015-11/documents/meat-poultry-products_tdd_2004_0.pdf)"
     used_for: "Independent technical evidence distinguishing plant-only cutting from slaughter and documenting cleanup water, solid residues, and treatment pathways. Plant figures and regulatory applicability depend on the facility and jurisdiction."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ae7bb78f9dc24bd4f8a717e250fc2c88c127966c2b9bfd4671a0f56984132fb1"
+  source_sha256: "sha256:59d2dc50ba9eb2be757ecd371f44eca8eac67d39ffca9fd960fd9dec82037871"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5938"
@@ -812,16 +857,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27010"
+    - unit_id: "normative_28242"
       family: "allocation"
       span:
         start:
-          offset: 27010
-          line: 436
+          offset: 28242
+          line: 450
           column: 1
         end:
-          offset: 28768
-          line: 444
+          offset: 30000
+          line: 458
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | job and stage attribution | Subdivide with order measurements, activity logs and submeters first. Match cutting, wrapping and cleaning to measured job use or causal occupied equipment time, and chilling to measured use or documented compartment occupancy, duration and actual operating load. Validate the proxy against the shared metered total, include attributable idle and cleanup loads, and reconcile all assigned shares without double counting. If the driver is unsupported, disclose the gap and sensitivity. | `ec-jrc-fdm-bref-2019` |\n| `allocation_returns` | physical customer returns and residues | Distinguish finished cuts and retained wrap, accepted owner-returned separated material, and waste using actual custody and destination evidence. The owner's returned materials do not alone establish a co-function or earn a credit. If an independent co-function is documented, first subdivide, then justify the causal physical relationship for any remaining shared burden. Report any documented fallback separately with sensitivity. Assign verified waste treatment to the attributable service with no presumed recovery or substitution credit. | `unsd-cpc-3-2025`, `usda-custom-preparation`, `ec-jrc-fdm-bref-2019`, `epa-meat-effluent-2004` |\n| `allocation_rework` | rejected, held or repeated work | Retain actual utility, wrap, cleanup and residual burdens for held, rejected or reworked units in their order or a justified compatible cohort. Track rework and release identity without duplicating physical input or service output. Unattributable failure loads remain a disclosed issue. | `ec-jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -840,12 +885,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27010
-              line: 436
+              offset: 28242
+              line: 450
               column: 1
             end:
-              offset: 27050
-              line: 436
+              offset: 28282
+              line: 450
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -860,16 +905,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36517"
+    - unit_id: "normative_40014"
       family: "validation"
       span:
         start:
-          offset: 36517
-          line: 472
+          offset: 40014
+          line: 488
           column: 1
         end:
-          offset: 38395
-          line: 481
+          offset: 41892
+          line: 497
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_service` | contract and boundary | Reject a service claim without evidence of the fee, unchanged customer title, eligible prepared chilled beef intake, and first plant release of the agreed raw chilled cut assortment. Reject stand-alone packing, own-account goods and jobs that combine external stages without a documented separation of their inventories. | `unsd-cpc-3-2025`, `usda-custom-preparation`, `mda-custom-processing`, `cdfa-cut-and-wrap` |\n| `validate_release_mass` | reference flow and calculated exchanges | Require one service reference with the accepted net kg basis, separate physical return, verified tare or direct net weight, unique releases and a positive denominator. Check that rejects and rework loads remain in scope and that no unqualified or repeat-release mass enters the denominator. | `usda-custom-preparation`, `mda-custom-processing` |\n| `validate_fates_and_units` | inventory consistency | Check separate meat and wrap reconciliations, supporting meter or causal allocation evidence, unique external exchanges and dated treatment or recipient records. Flag missing load, material disposition or outfall evidence as incomplete. Reject conversion to a default yield, assumed disposal or recovery, or direct emissions inferred from wastewater transfer alone. | `ec-jrc-fdm-bref-2019`, `epa-meat-effluent-2004` |\n| `validate_coverage` | result and disclosure | Identify each check performed, skipped or inconclusive and the supporting evidence. Disclose major inventory gaps and resulting limits on use as a representative dataset. A schema, balance or documentation check does not establish regulatory eligibility or satisfy the plant's release decision. | `usda-custom-preparation`, `cdfa-cut-and-wrap`, `epa-meat-effluent-2004` |\n\n"
       headings:
@@ -888,12 +933,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36517
-              line: 472
+              offset: 40014
+              line: 488
               column: 1
             end:
-              offset: 36539
-              line: 472
+              offset: 40036
+              line: 488
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -964,93 +1009,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_27010"
+      unit_id: "normative_28242"
       source_span:
         start:
-          offset: 27123
-          line: 440
+          offset: 28355
+          line: 454
           column: 1
         end:
-          offset: 27686
-          line: 440
+          offset: 28918
+          line: 454
           column: 564
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_returns"
       identity_kind: "explicit"
-      unit_id: "normative_27010"
+      unit_id: "normative_28242"
       source_span:
         start:
-          offset: 27687
-          line: 441
+          offset: 28919
+          line: 455
           column: 1
         end:
-          offset: 28394
-          line: 441
+          offset: 29626
+          line: 455
           column: 708
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_27010"
+      unit_id: "normative_28242"
       source_span:
         start:
-          offset: 28395
-          line: 442
+          offset: 29627
+          line: 456
           column: 1
         end:
-          offset: 28766
-          line: 442
+          offset: 29998
+          line: 456
           column: 372
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_service"
       identity_kind: "explicit"
-      unit_id: "normative_36517"
+      unit_id: "normative_40014"
       source_span:
         start:
-          offset: 36612
-          line: 476
+          offset: 40109
+          line: 492
           column: 1
         end:
-          offset: 37083
-          line: 476
+          offset: 40580
+          line: 492
           column: 472
     - pointer: "/validation_rules/1"
       rule_id: "validate_release_mass"
       identity_kind: "explicit"
-      unit_id: "normative_36517"
+      unit_id: "normative_40014"
       source_span:
         start:
-          offset: 37084
-          line: 477
+          offset: 40581
+          line: 493
           column: 1
         end:
-          offset: 37499
-          line: 477
+          offset: 40996
+          line: 493
           column: 416
     - pointer: "/validation_rules/2"
       rule_id: "validate_fates_and_units"
       identity_kind: "explicit"
-      unit_id: "normative_36517"
+      unit_id: "normative_40014"
       source_span:
         start:
-          offset: 37500
-          line: 478
+          offset: 40997
+          line: 494
           column: 1
         end:
-          offset: 37973
-          line: 478
+          offset: 41470
+          line: 494
           column: 474
     - pointer: "/validation_rules/3"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_36517"
+      unit_id: "normative_40014"
       source_span:
         start:
-          offset: 37974
-          line: 479
+          offset: 41471
+          line: 495
           column: 1
         end:
-          offset: 38393
-          line: 479
+          offset: 41890
+          line: 495
           column: 420
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1079,27 +1124,27 @@ normative_context:
           column: 235
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27010"
+      unit_id: "normative_28242"
       source_span:
         start:
-          offset: 27010
-          line: 436
+          offset: 28242
+          line: 450
           column: 1
         end:
-          offset: 27050
-          line: 436
+          offset: 28282
+          line: 450
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36517"
+      unit_id: "normative_40014"
       source_span:
         start:
-          offset: 36517
-          line: 472
+          offset: 40014
+          line: 488
           column: 1
         end:
-          offset: 36539
-          line: 472
+          offset: 40036
+          line: 488
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1108,5 +1153,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ae7bb78f9dc24bd4f8a717e250fc2c88c127966c2b9bfd4671a0f56984132fb1"
-  generated_content_sha256: "sha256:e333e4f0aa51cba5ecfafe0ddeae6558adcc47ad69094b5863608ab73aedf370"
+    sha256: "sha256:59d2dc50ba9eb2be757ecd371f44eca8eac67d39ffca9fd960fd9dec82037871"
+  generated_content_sha256: "sha256:2ff71da67db3560814bb0cb10d586032e2664faba40544f0b1d43e19a919113c"

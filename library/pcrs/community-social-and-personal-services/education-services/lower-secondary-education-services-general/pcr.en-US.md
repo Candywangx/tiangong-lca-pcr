@@ -75,6 +75,8 @@ Declare the delivered subject and mode composition as percentages of the same el
 | `separate_other_users` | shared campuses and routes | Subdivide school stages and general/vocational programmes using actual governance, rosters and teaching schedules before attributing shared resources. Retain unrelated entities in the allocation ledger, including after-hours clubs and external room users. Distinguish support to the eligible school day before and after lessons from lessons themselves. | `un-cpc3-2025`, `oecd-england-isced-2023`, `wilmslow-school-day`, `ec-pef-2021` |
 | `support_boundaries` | catering and school-managed journeys | Include attributable support for school-day meals, practical food lessons, and school-arranged regular or curriculum trip transport. Differentiate teaching food from cafeteria food. Include actual preparation, vehicle journey stages and catering waste. Treat independently arranged pupil journeys, household food production and ordinary employee commuting as outside this product boundary. Record site handling of pupil-brought food. | `wilmslow-ks3`, `wilmslow-catering`, `wilmslow-visits`, `ec-pef-2021` |
 | `practical_residues` | instructional exchanges and final routes | Follow returned stock, reusable apparatus, retained pupil project products, sorted offcuts, captured dust, spent solutions and cafeteria residues to distinct destinations. Offcuts and projects going home remain attributable to the teaching activity unless independently supplying a verified co-product. Record direct releases at their real point of emission, and link collected material to its separate treatment. Select a sewer discharge only with route-specific authorization and identity evidence. | `wilmslow-ks3`, `dfe-school-estates`, `ec-pef-2021` |
+| `inventory_applicability` | inventory exchanges across all processes | The cards specify potential exchanges, each requiring local identity and route evidence. For other materials used in practical lessons, record each chemical, product, packaging component, fuel, waste and direct emission separately. Verify physical identity, concentration and destination with the actual stock, equipment and treatment records. | `ec-pef-2021` |
+| `transport_exchanges` | operated vehicles and purchased services | For an operated vehicle, record the actual fuel or electricity and direct releases as separate exchanges. Subdivide purchased transport or other supplier services and check their inventories before adding exchanges to avoid double counting. | `ec-pef-2021` |
 
 ## 6. Process Inventory Structure
 
@@ -729,8 +731,6 @@ Where replaced, track used filter to its identified collector and treatment rout
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residues`
 - Sources: `dfe-school-estates`, `ec-pef-2021`
-
-The cards specify potential exchanges, each requiring local identity and route evidence. For other materials used in practical lessons, record each chemical, product, packaging component, fuel, waste and direct emission separately. Verify physical identity, concentration and destination with the actual stock, equipment and treatment records. For an operated vehicle, model its actual fuel or electricity and direct releases in separate exchanges. Subdivide purchased transport or supplier services before adding any exchange already counted in their inventories.
 
 ## 7. Allocation and Co-product Handling
 

@@ -174,6 +174,48 @@ This wrap protects the frame through workshop handoff.
 - Collection protocol:
 - Sources: `mulbury-faq`
 
+###### Libéron Pure Tung Oil (`liberon_pure_tung_oil_in`)
+
+Count only the actual separately supplied Pure Tung Oil issued for authorized in-contract finish under the same fabrication job. Use the as-supplied mass and verify product, lot and documented additions. Any other actual applied oil or thinner uses its own identifiable exchange.
+
+- Selected flow: Libéron Pure Tung Oil
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted frame count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `liberon-pure-tung-oil`
+
+###### Libéron Black Bison Neutral wax polish paste (`liberon_black_bison_neutral_paste_in`)
+
+Count only actual independently supplied Neutral paste for an included frame finish. Preserve the whole formulation as supplied. Track independently issued oil or wax by its actual grade and distinguish other paste, liquid and tinted variants.
+
+- Selected flow: Libéron Black Bison Neutral wax polish paste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted frame count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `liberon-black-bison-neutral`
+
+###### Cotton cloth for integrated frame finishing (`cotton_finish_applicator`)
+
+Count only independently supplied and actually used documented cotton cloth serving the included finish. Reusable cloth enters the stock and use ledger and receives one supported use or replacement allocation. A coated cloth leaving as waste is identified by its actual condition and receiver.
+
+- Selected flow: Cotton cloth for integrated frame finishing
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted frame count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `liberon-pure-tung-oil`
+
 #### Outputs
 
 ##### Product flows
@@ -270,6 +312,34 @@ Record fine wood dust captured by extraction or collected in associated cleanup.
 - Collection protocol:
 - Sources: `hse-wood-dust`, `usda-fpl-moisture`
 
+###### Separately transferred Pure Tung Oil finishing residue (`separate_tung_oil_finish_residue`)
+
+Count measured separately transferred material when receiver evidence retains the finishing oil identity. Keep usable returns in stock and any discarded oily cloth or mixed residues in their own characterized transfer rather than this oil quantity.
+
+- Selected flow: Separately transferred Pure Tung Oil finishing residue
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted frame count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `liberon-pure-tung-oil`
+
+###### Separately transferred Black Bison Neutral wax paste finishing residue (`separate_black_bison_wax_residue`)
+
+Count only separately measured spent paste confirmed by the actual transfer and receiver. Mixed oily wax, applicators or cleaning residues remain with their characterized transfer. Keep this finish-bearing material out of any clean wood waste exchange.
+
+- Selected flow: Separately transferred Black Bison Neutral wax paste finishing residue
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable evidenced net kg divided by the matched positive first accepted frame count N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `liberon-black-bison-neutral`
+
 ##### Elementary flows
 
 ###### Wood dust released to outdoor air (`outdoor_wood_dust`)
@@ -307,6 +377,7 @@ Preserve the following standalone evidence records even while an exchange's nati
 | cp_stock_frame_mass | frame_fabrication | owner wood and assembled frame mass | lot ledger, scale and moisture readings | job and stock lot, frame key, species or grouping, reuse state, stock grade and geometry, time, instrument, gross and tare, net, moisture convention, moisture method, component quantities, closing and opening stock | Weigh intake and accepted frame at the corresponding events, excluding packaging. Obtain representative wood-only moisture and wood component quantities, retain actual moisture basis and separate joint materials and finish from wood. Reconcile pre- and post-assembly records with the frame key. | kg, percent dry-basis moisture and mm | each receipt, release and inventory boundary | each matched order or cohort, with date and stock change | declared workshop, segregated order, lot or evidenced cohort | Preserve actual net and oven-dry-equivalent wood masses separately. Sum like masses over the qualifying cohort after accounting for inventory change. | calibration and resolution, tare and scale tickets, species correction or dry-basis sampling records, component and custody trace |
 | cp_job_equipment | frame_fabrication | electricity and workshop resource attribution | meter and equipment activity log | meter pair, time and units, equipment and device state, extraction branches, pressure-air equipment when used, job keys, active/idle times, supported load factors, calibration and pool hierarchy, rework event and operator log | Match local metering, equipment operation and extraction records. Record directly measured energy, then reconcile only the remaining shared pool with a validated physical driver covering all users. | kWh and minutes as recorded | each run or attributable meter interval | matched intake-to-handoff operations including rework and allocation windows | workshop equipment supporting the scoped work | Retain job-direct values and exclusive allocated shares, with remaining unexplained or separately assigned energy disclosed. | meter logs, verified driver and all-user denominator, pool reconciliation and limits |
 | cp_job_consumables | frame_fabrication | separately identified consumed or embodied inputs | issuance, consumption and return ledger | job, supplier lot and substance or material grade, use phase, issued and returned quantities, retained mass and waste, pieces and verified piece mass where applicable, finishing and packaging applicability | Reconcile weighed or otherwise traceable issue, unused return and waste or retention amounts for each specific purchased input. Track applied finish and packaging independently of the wood and glass exclusion. | kg or verified pieces before conversion | each issue, return and rework | from eligible receipt through release | attributable workshop operations and gate packing | Aggregate net use by actual material and matching jobs, preserve embodied and waste destinations separately. | product specification, calibrated balance or piece-mass evidence, issue and return records |
+| cp_integrated_finish | frame_fabrication | Integrated finish supply and its distinct fates | Supplier formulation, stock, job issue, finish and receiver logs | Work order, frame key and approved finish, exact SKU/revision and lot, actual net mass or volume and density, opening/closing stock, unused return, measured application and reuse, supported retained finish, spent residue and media by receiver, release method and outlet if independently evidenced | Trace actual separate oil, wax and applicator acquisitions to the covered job. Observe matched application and actual waste fates, and verify product/article and discharge properties separately. | kg as supplied or kg separately transferred, keeping original units and capture method | Each included application, issue/return or documented transfer, with closing stock | Same matched fabrication and accepted handoff cohort | Included workshop finishing, actual stock, receipt and any verified receiving-air interface | Reconcile each actual formulation or article independently. Count combined transfers once and link released quantities only with separate outlet evidence. | Supplier grade and safety data sheet, calibrated records, finished lots and actual receiving or discharge evidence |
 | cp_residual_fates | frame_fabrication | residual wood, captured dust and verified emission pathway | segregated stream ledger, receiver record and environmental measurement | stock and stream keys, order or cohort, date, wood or contaminant fraction, gross and tare, moisture basis, waste or reuse status, receiver and receipts, holding stock, exhaust pathway, measurement and particle basis, uncertainties | Weigh separately identified streams, verify actual status and destination from receipts, retain pending stocks, and record outdoor emissions only by a documented applicable measurement or supported estimation method. | kg and percent dry-basis moisture where applicable | each residual stock change, transfer or relevant release interval | workshop cycle and measured operating intervals, plus separately dated disposition evidence | workshop and its documented receiver and outdoor-release interfaces | Match wood mass and fate by stream and cohort, distinguish environmental release from captured dust and pending stocks. | calibrated weights, destination or holding evidence, concentration and flow or other method with documented outdoor compartment, measurement limits |
 
 ### Calculation Rules
@@ -317,6 +388,7 @@ Preserve the following standalone evidence records even while an exchange's nati
 | wood_oven_dry | customer_solid_wood, finished_frame_transfer, returned_wood_offcut, waste_wood_offcut, rejected_frame_waste, captured_wood_dust, outdoor_wood_dust | For each measured wood-only stream at its actual condition, use m_dry = m_net_wood / (1 + MC_dry / 100), where MC_dry is the moisture percentage based on oven-dry mass. Preserve the original measured amount and basis. If the wood fraction or conversion is unsupported, report the equivalent mass as unresolved. | cp_stock_frame_mass, cp_job_consumables, cp_residual_fates | stream kg of oven-dry-equivalent wood and separately retained actual net mass | usda-fpl-moisture |
 | reconcile_owner_wood | customer wood, accepted frame, residuals and stock | On the common dry wood basis, add incoming wood and opening stock, then subtract accepted frame wood, each measured onward wood stream and closing stock. Include returned unused stock separately from offcuts and incorporate verified wood-only environmental release on its own line. Use disjoint rows at one cutoff, even if stock later ships. Compare the difference to combined measurement uncertainty, investigate unmatched mass and disclose unresolved quantities. Keep adhesive, fasteners and finishes out of the wood-only balance. | wood_oven_dry, cp_stock_frame_mass, cp_job_consumables, cp_residual_fates | balance difference in kg oven-dry-equivalent wood with explanation, uncertainties and fate ledger | usda-fpl-moisture, hse-wood-dust |
 | attributed_power | grid_electricity | Add direct exclusive kWh to each eligible job's share of residual metered pools. For the shared active portion, multiply pool kWh by the eligible driver's value divided by the sum of eligible and all other contributing users' driver values in that same window. Reconcile idle and overhead separately on defensible evidence. Sum each meter boundary once. | cp_job_equipment, cp_order_acceptance | attributable kWh and unresolved or excluded quantities by pool | awisa-picture-frames, hse-wood-dust |
+| reconcile_integrated_finish | Actual integrated finishing oil, wax, applicators and verified fates | Reconcile actual net supplied product against unused stock and returns, documented issues and applicable same-cohort rework. Verify volume-to-mass conversion for the as-supplied products when needed. Keep application, remaining product, verified cured or retained finish and discarded residues on documented compatible bases. Retained finish is tracked separately from the dry wood ledger. Reconcile reusable cloth through its documented duty and actual replacement. Use independently measured separate waste transfers or one documented combined transfer, keeping finish-bearing material and clean wood distinct. Disclose unresolved differences; an actual speciated release requires measured or supported matching outlet, mass, duty and control evidence. Divide each raw attributable total once by the first accepted count under per_accepted_frame. | cp_integrated_finish, cp_job_consumables, cp_residual_fates, eligible_frame_count | Attributed as-supplied product or article kg and distinct waste kg, with supported separate fates | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |
 | per_accepted_frame | all inventory rows | For one qualifying frame use its measured or supported attributed amounts. For a matched cohort with N greater than zero, divide each separately evidenced exchange total by N, including attributable pre-handoff rework and keeping the original exchange units. Match stock, equipment pools, residuals and the accepted count to the same work orders. | eligible_frame_count, reconcile_owner_wood, attributed_power, cp_job_consumables, cp_residual_fates | exchange quantity in its own unit per accepted service item, or explicit missing quantity | unsd-cpc30, mulbury-customer-wood, usda-fpl-moisture |
 
 ### Data Quality Requirements
@@ -336,6 +408,7 @@ Preserve the following standalone evidence records even while an exchange's nati
 | validate_job_eligibility | included jobs and reference | Confirm an executed standalone fabrication charge and continuous customer title to the principal stock and the new frame. Require one accepted rectangular bare frame per reference item and match title, dimensions, date and qualified handoff. Exclude open jobs, provider-stock sales and inseparable bundles. | unsd-cpc30, unsd-isic4-1629, mulbury-customer-wood |
 | validate_cohort_and_energy | calculation scope and measurement | Rebuild the unique accepted count and reconcile all activity windows, rejected work attempts, common load allocation, independently excluded activity and physical driver. Require original units and prevent overlapping submeter, parent meter and compressor-energy entries. | awisa-picture-frames, hse-wood-dust |
 | validate_wood_and_fate | wood balance and residuals | Check net weight, moisture basis and conversion, in-process stock and physical transfers for the same cutoff. Require actual evidence for receiver and route. Verify separate captured dust versus outdoor emissions and investigate mass differences beyond documented uncertainty. | usda-fpl-moisture, hse-wood-dust |
+| validate_integrated_finish | Integrated finish and characterized material fates | Verify contractual inclusion, actual ordered finish, separately supplied formulation and applicator and supported matched use. Trace unused returns, retained finish, actual separate or mixed waste and any independently substantiated release to the correct custody or receiving path. Do not infer a release from a product safety sheet or an unresolved finish balance. | mulbury-integrated-frame-finish, liberon-pure-tung-oil, liberon-black-bison-neutral |
 | validate_native_readiness | coverage and reported completeness | Keep the service distinct from the physical surround and keep provider inputs separate from customer transfers. Record unverified quantities, material fates and flow identities separately. Withhold complete modelling and native exchange validation where their required measurements, identity bindings or supporting records are unresolved. | unsd-cpc30, usda-fpl-moisture, hse-wood-dust |
 
 ## 10. Published Dataset Profile
@@ -363,3 +436,6 @@ Preserve the following standalone evidence records even while an exchange's nati
 | soho-customer-wood | extension_guidance | [Soho Frames, customer wood FAQ on rounded-corner frames](https://www.sohoframes.co.uk/framing-services/rounded-corner-frames/) | Independent first-party confirmation of customer-wood manufacture. Rounded-corner products remain outside the stated route. |
 | usda-fpl-moisture | handbook | [USDA Forest Products Laboratory, Wood Handbook, Chapter 13, Drying and Control of Moisture Content and Dimensional Changes](https://research.fs.usda.gov/treesearch/62261) | Wood moisture on an oven-dry-mass basis and measurement considerations. |
 | hse-wood-dust | official_guidance | [UK Health and Safety Executive, Wood dust, WIS23(rev3)](https://www.hse.gov.uk/pubns/wis23.pdf) | Dust generation, capture, extraction equipment and monitoring considerations. Occupational exposure concentrations do not quantify environmental emissions. |
+| mulbury-integrated-frame-finish | extension_guidance | [Mulbury, Picture Frames: The patient art of the handmade process, finisher statement](https://www.mulbury.com.au/blogs/general/picture-frames-the-patient-art-of-the-handmade-process) | Workshop confirms natural, oiled and waxed frame alternatives, without identifying actual formulation or use for the modeled job. |
+| liberon-pure-tung-oil | literature | [Libéron Pure Tung Oil product profile](https://liberon.co.uk/product/pure-tung-oil/) | Identifies one supplied oil finish for bare interior wood and possible cloth application. Facility records control actual use and any other supply. |
+| liberon-black-bison-neutral | literature | [Libéron Black Bison Wax Polish Paste, Neutral, safety data sheet §1](https://liberon.co.uk/wp-content/uploads/2016/11/LIBERON-WAX-POLISH-BLACK-BISON-PASTE-NEUTRAL-SDS.pdf#page=1) | Identifies the as-supplied Neutral paste variant. Its supplier information establishes potential use, not a measured recipe, component loss or site quantity. |

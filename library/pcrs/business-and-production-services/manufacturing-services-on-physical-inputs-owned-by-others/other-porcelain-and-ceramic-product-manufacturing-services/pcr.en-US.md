@@ -231,6 +231,62 @@ Conditional on substantiated carbonate-derived release from the declared clay bo
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `jrc-ceramic-bref`
 
+###### Clay-body hydrogen fluoride to air (`body_hydrogen_fluoride_air`)
+
+Use this HF-specific row only for a material atmospheric release supported by the declared body and the actual electric firing and identified outlet. Aggregate fluoride or fluorine in the clay alone does not establish HF mass.
+
+- Selected flow: Clay-body hydrogen fluoride to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable atmospheric mass by the matched net accepted cooled mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `jrc-ceramic-bref`; `monfort-electric-firing-fluorine-2008`
+
+###### Clay-body sulfur dioxide to air (`body_sulfur_dioxide_air`)
+
+Include material SO₂ where the sulfur-bearing body, firing evidence and identified species at the actual outlet support it. Preserve aggregate SOₓ reporting as evidence if the SO₂ share is unresolved.
+
+- Selected flow: Clay-body sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable atmospheric mass by the matched net accepted cooled mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `jrc-ceramic-bref`
+
+###### Clay-body carbon monoxide to air (`body_carbon_monoxide_air`)
+
+Include material CO where the body chemistry or organic constituents actually produce an independently supported outlet load during the electric bisque cycle.
+
+- Selected flow: Clay-body carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable atmospheric mass by the matched net accepted cooled mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `jrc-ceramic-bref`
+
+###### Clay-body hydrogen chloride to air (`body_hydrogen_chloride_air`)
+
+Include material HCl only when the actual chloride-bearing body, firing and outlet evidence support a species-specific atmospheric release.
+
+- Selected flow: Clay-body hydrogen chloride to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified attributable atmospheric mass by the matched net accepted cooled mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `jrc-ceramic-bref`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -249,7 +305,7 @@ Conditional on substantiated carbonate-derived release from the declared clay bo
 | `cp_order_handoff` | `bisque_order` | Eligibility, paid service and net acceptance denominator | Contract, fee receipt, intake, inspection and handback | Order and cohort IDs, customer title through output, fee and payment ID, body and lot, dry condition and geometry, piece IDs or count, accepted appearance and integrity, net cooled acceptance mass and tare, first release date and recipient | Join the actual order, continuous-title evidence, fee receipt, checked net scale records, signed or equivalently authenticated inspection and authorized receipt | kg, item | Each intake, inspection and actual handback | One matched order from first receipt through first accepted releases and cohort closeout | Same workshop, declared body and ornament configuration | Sum unique net accepted cooled handbacks and record counts separately | Order and payment receipts, traceable scale checks, authenticated release and recipient |
 | `cp_clay_ledger` | `bisque_order` | Dry and fired custody, stock and fates | Scale records, kiln manifest, disposition ledger and receiver receipts | Dry receipt and loaded masses, piece IDs, cooled accepted and rejected masses, return, transfer and retained masses by state, tare, observed damage, incomplete or unexplained changes, destination and receipt ID | Reconcile checked scale tickets and piece or segregated lot IDs at each event. Tie fragments to parent pieces and preserve actual measured physical states, stock changes and exclusive fates | kg, item | Each receipt, load, unload, return and treatment transfer and at closeout | Same order cohort and separately identified later movements of retained stock | In-gate owner work and traceable external destinations | Keep sums by state, event and fate before normalization, including opening and closing stock | Dated scale checks, lot and piece trace, recipient evidence and reconciliation |
 | `cp_kiln_energy` | `bisque_order` | Electricity and shared load attribution | Interval meter records, appliance boundary and batch logs | Meter and site IDs, start and end readings, equipment and interval, supply region and voltage, run and order IDs, all job masses and occupied load space if used, support circuits, setup and failed or empty intervals, meter overlap | Match event intervals to checked watt-hour readings and the parent/submeter map. Collect a complete physical load roster and evidence linking the chosen driver to the shared measured burden | kWh, kg, m3 where occupied volume is used | Each kiln run and applicable support interval | Entire matched cohort with related electricity intervals | One kiln and attributable workshop support boundaries for each recorded run | Sum dedicated and nonoverlapping shared shares with meter-total reconciliation | Meter checks, complete event and user roster, causal share evidence and allocation sensitivity |
-| `cp_release_and_support` | `bisque_order` | Conditional site exchanges, treatment and direct releases | Issue, stock, disposal, sampling and analytical records | Item identity, mass or native unit, actual consumption, captured and direct release quantities by substance, origin and compartment, body and run link, downstream receiver and uncertainty | Link nonoverlapping measurements, batch-specific analysis or compatible documented evidence to each material or release. Distinguish captured waste, direct air releases and upstream power emissions | kg or recorded compatible unit | Each material issue and disposition, and representative verified measurements for relevant releases | The same cohort or a demonstrably comparable documented sampling interval | Attributable in-gate activities and documented outgoing route | Keep actual atomic exchanges and evidence gaps distinct and aggregate by compatible identity and route | Issue and receiver records, sampling and composition evidence, source representativeness and uncertainty |
+| `cp_release_and_support` | `bisque_order` | Conditional site exchanges, treatment and direct releases | Issue, stock, disposal, sampling and analytical records | Item identity, mass or native unit, actual consumption, captured and direct release quantities by substance, origin and compartment, body grade and lot chemistry, loaded mass and kiln position, firing curve and atmosphere, sampling and vent coverage, control and final outlet, species concentration and matched exhaust volume and bases, downstream receiver, uncertainty and detection limits | Match body lot, measured or demonstrably comparable run, and discharge interval to species and control. Distinguish retention in the body, captured waste, direct air releases and upstream power emissions | kg or recorded compatible unit | Each material issue and disposition, and representative verified measurements for relevant releases | The same cohort or a demonstrably comparable documented sampling interval | Attributable in-gate activities and documented outgoing route | Keep actual atomic exchanges and evidence gaps distinct and aggregate by compatible identity and route | Issue and receiver records, sampling and composition evidence, source representativeness and uncertainty |
 
 ### Calculation Rules
 
@@ -258,7 +314,8 @@ Conditional on substantiated carbonate-derived release from the declared clay bo
 | `calc_accepted_mass` | `bisque_service`; `accepted_bisque_custody` | Sum measured net cooled mass of unique pieces meeting the documented order criteria and handed back for the first time. Keep count as a separate field. A positive sum is required for normalization. | `cp_order_handoff`; `cp_clay_ledger` | Accepted cooled net kg and separately traced accepted piece count | `georgies-bisque-intake`; `yuniku-stoneware-firing` |
 | `calc_meter_share` | `grid_electricity` | Sum dedicated measured loads and the attributable share of each reconciled shared load. Multiply each shared measured load by the verified physical driver for the job divided by the same driver summed over all users. Verify the total shared assignment against the same interval and retain failed batches and separately attributed support. | `cp_kiln_energy`; `cp_clay_ledger` | Reconciled attributable grid kWh | `viva-electric-bisque`; `jrc-ef-bisque` |
 | `calc_clay_reconcile` | Physical clay custody and firing-state change | First reconcile dry receipts and opening stock to dry loaded mass, returns, disposal and closing dry stock. For fired material reconcile cooled mass with accepted handback, rejected returns, waste transfer and retained fired stock. Compare measured dry loaded mass with the cooled mass of the same loaded pieces, with captured solids separately identified. Quantify the remaining difference and measurement uncertainty. Use verified composition and release evidence for any assignment to emissions. | `cp_clay_ledger`; `cp_release_and_support` | Dry and fired ledgers, measured firing-state difference, recorded destinations and any unresolved residual | `jrc-ceramic-bref`; `jrc-ef-bisque` |
-| `calc_reference_intensity` | Attributable inventory of the same cohort | Divide each attributable exchange total by the matched positive net accepted cooled kg. Carry the original numerator unit, any verified conversion, the accepted mass and covered period with the result. | `cp_order_handoff`; `cp_clay_ledger`; `cp_kiln_energy`; `cp_release_and_support` | Separately normalized exchanges per 1 kg reference flow | `unsd-cpc30-ceramic`; `jrc-ef-bisque` |
+| `calc_kiln_body_release` | Clay-body releases during actual electric bisque | Use a representative species mass from the final air outlet, or multiply concentration by net discharged volume for the same outlet and interval on matching reference conditions and convert to kg. Use a comparable event factor times measured dry loaded mass or its documented activity only where body composition, loading, firing curve, kiln atmosphere and outlet control match. Deduct evidenced retention or capture only from a gross estimate on a matching species and interval basis, and avoid a second deduction from monitored net mass. Reconcile shared runs using a supported species-specific physical driver and retain unresolved shares. Convert the confirmed HF fraction of a fluorine mass using the molecular mass ratio only when chemical evidence establishes its HF form and fraction. Keep other evidenced material releases by actual species and air outlet. Retain unresolved aggregate fluoride, total VOC and below-detection results as evidence. Trace dehydroxylation water, other moisture, mineral CO₂, organic carbon release and solid residues separately. No species quantity follows from the unexplained firing mass difference. | `cp_release_and_support`; `cp_clay_ledger`; `cp_kiln_energy` | Attributable verified atmospheric species masses for the cohort | `jrc-ceramic-bref`; `monfort-electric-firing-fluorine-2008` |
+| `calc_reference_intensity` | Attributable inventory of the same cohort | Divide each attributable exchange total by the matched positive net accepted cooled kg. Carry the original numerator unit, any verified conversion, the accepted mass and covered period with the result. | `cp_order_handoff`; `cp_clay_ledger`; `cp_kiln_energy`; `cp_release_and_support`; `calc_kiln_body_release` | Separately normalized exchanges per 1 kg reference flow | `unsd-cpc30-ceramic`; `jrc-ef-bisque` |
 
 ### Data Quality Requirements
 
@@ -304,5 +361,6 @@ Conditional on substantiated carbonate-derived release from the declared clay bo
 | yuniku-stoneware-firing | extension_guidance | [Atelier Yuniku, Firing Service](https://www.atelier-yuniku.ch/en/firing-service) | Outside stoneware, payable first bisque and the drop-off and collection workflow. Alternative intake states and stages on that page fall outside this scope. |
 | embassy-ornament-firing | extension_guidance | [Pottery Embassy, Firing Services](https://potteryembassy.com/firing-services) | Outside makers' completely dry greenware, declared clay and separately priced bisque for decorative pieces. |
 | clayandnature-dry-electric | extension_guidance | [Clay&Nature, Kiln Firing Service](https://www.clayandnature.com/kiln-firing-service) | Independent electric first bisque for completely dry external work with a separate charge and distinct glaze service. |
-| jrc-ceramic-bref | official_guidance | [European Commission JRC, Ceramic Manufacturing Industry BREF, 2007](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/cer_bref_0807.pdf), sections 1.4, 3.1.1.2.3 and 3.3.6 | Industrial qualitative context for body-related emissions and energy. Use workshop-specific records for any emission or quantity. |
+| jrc-ceramic-bref | official_guidance | [European Commission JRC, Ceramic Manufacturing Industry BREF, 2007](https://mepr.gov.ua/wp-content/uploads/2023/05/cer_bref_eng.pdf#page=117), §§3.1.1.2.1–3.1.1.2.7, printed pp. 89–91 | Conditional HF, SO₂, CO, HCl and other body-release mechanisms. Workshop quantities require compatible species and outlet evidence. Industrial fuel factors do not apply to the electric kiln. |
+| monfort-electric-firing-fluorine-2008 | literature | [Monfort et al., Evolution of fluorine emissions during the fast firing of ceramic tile, 2008](https://doi.org/10.1016/j.clay.2007.03.001), electric laboratory batch trials | Qualitative evidence of fluoride evolution in electrically heated bodies. Tile trial composition, species fractions, conditions and quantities do not substitute for workshop data. |
 | jrc-ef-bisque | official_guidance | [European Commission JRC, Understanding Product Environmental Footprint and Organisation Environmental Footprint Methods, 2022](https://publications.jrc.ec.europa.eu/repository/handle/JRC129907) | Exchange-specific attribution, preference for subdivision, physical allocation and data quality. |
