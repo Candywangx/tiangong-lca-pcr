@@ -43,8 +43,8 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "blood products"
-    uuid: "04caea53-a455-4adc-b7d2-3bc102bf7971"
+    name: "Human plasma-derived albumin 25% (mass/volume) aqueous solution at plant dispatch"
+    uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -500,12 +500,10 @@ process_inventory:
       product:
         - row_id: finished_solution
           role: "Net supplied finished solution"
-          name: "blood products"
+          name: "Human plasma-derived albumin 25% (mass/volume) aqueous solution at plant dispatch"
           flow_type: "product"
-          flow_ref:
-            uuid: "04caea53-a455-4adc-b7d2-3bc102bf7971"
           property_unit: "Mass / kg"
-          description: "The terminal reference exchange is exclusively the human plasma-derived 25% albumin solution, complete wet formulation, newly net supplied at the manufacturer dispatch gate. Packaging mass is excluded from reference mass but its burdens are included. No other component shares this reference row. Required qualifiers must be supplied in the concrete data package. Native identity limitations: the full selected name is \"blood products; Production mix, at plant\"; its comment includes human plasma-derived medicinal products. Geography/location of supply is unspecified, CAS is absent, route and grade fields are empty, and its sole property is reference Mass with factor1. The native CPC35260 label differs from target35272; retain this classification debt for data-owner review. This broad identity supports only a qualified human product exchange; it does not establish the 25% formulation, a manufacturing technology, supplier quantities or a CN/HK/global geography. Restrict this reference to the declared at-plant gate. Native comment distinguishes blood-centre whole blood/components and fractionation-centre plasma derivatives from artificially produced blood substitutes. All native name components are retained here: basename blood products, no name-property qualifier, no treatment/standards/route qualifier, production mix at plant. There are no secondary flow properties or density factors. The record establishes neither a donor geography nor clinical product comparability."
+          description: "The terminal reference exchange is exclusively the human plasma-derived 25% albumin solution, complete wet formulation, newly net supplied at the manufacturer dispatch gate. Packaging mass is excluded from reference mass but its burdens are included. No other component shares this reference row. Verify the product against supplier and batch release records. Keep the UUID unassigned until a matching human formulation is confirmed. Use measured density for any volume-to-mass conversion."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -909,7 +907,7 @@ dataset_production:
   data_quality_requirements:
     - id: q_identity
       applies_to: "reference product"
-      requirement: "Match human origin, exact formulation/strength, full wet supplied state and plant gate; native family UUID alone cannot define any of these qualifiers. Site and supply geography must be measured, not inferred from the native blank geography or historical label."
+      requirement: "Verify human plasma origin, formulation, strength, full wet supplied state and plant gate. Document actual site and supply geography independently of the historical label."
       evidence: "Original supplier specification and anonymised batch release/dispatch records"
     - id: q_complete
       applies_to: "all inventory rows"
@@ -922,7 +920,7 @@ dataset_production:
 validation_rules:
   - rule_id: v_reference
     applies_to: "finished_solution"
-    rule: "Require one terminal Product output finished_solution, 1 kg complete wet solution, with the declared UUID and at-plant gate in both languages. Other real intermediates/co-products stay separate; no renaming or UUID hiding to imply another reference. No efficacy or generic blood-unit conversion."
+    rule: "Require one terminal Product output finished_solution of 1 kg complete wet solution at the same plant gate in both languages. Require manual review before linking any unresolved identity. Reject mismatched UUIDs and substitutions. Keep intermediates and co-products separate. Do not convert by efficacy or generic blood units."
     source_ids:
       - csl-albuminar25-label-2013
   - rule_id: v_period
@@ -942,7 +940,7 @@ published_dataset_profile:
   allowed_use: "Matched formulation, human source, strength, route, site, gate and period with complete upstream and carry-over accounting"
   excluded_use: "Clinical dosing, therapeutic equivalence, generic blood units, other species/fractions, recombinant route or packaging-only representation of manufacture"
   required_metadata: "Product formulation and assay; original supply specification; period; site/geography; plant dispatch gate; Q and P distinction; upstream boundary; allocation; temperatures; all actual protocols and provider identities"
-  required_quality_disclosure: "Uncertainty, sampling, exclusions, native broad-identity/classification limits, auxiliary UUID/provider gaps, zero-output/rework and inventory carry-over; no methodology approval implied"
+  required_quality_disclosure: "Uncertainty, sampling, exclusions, unresolved reference product identity, auxiliary UUID/provider gaps, zero-output/rework and inventory carry-over; no methodology approval implied"
   update_trigger: "Change in human source, formulation/strength, route, site, supply state, temperature chain, provider boundary, allocation, reference gate or inventory method"
 data_sources:
   - id: "csl-albuminar25-label-2013"
@@ -959,18 +957,18 @@ data_sources:
     used_for: "Attributional subdivision, physical causality and justified exact-gate economic allocation. PCR-specific raw-period, return and carry-over rules operationalise mass/burden consistency; no blood-specific fixed share, clinical value or physiological burden factor is derived."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:54bb94d2f612819b6590db3540e5e7ffb6ef613c7783a43ed0e21b96b8370b3f"
+  source_sha256: "sha256:a30da487b620c5fbcd52f04aaf12d6e317b5e00b976c82770e13fd73576863c2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6142"
+    - unit_id: "normative_5753"
       family: "system_boundary"
       span:
         start:
-          offset: 6142
+          offset: 5753
           line: 59
           column: 1
         end:
-          offset: 8906
+          offset: 8517
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable human plasma collection and supply, or a purchased plasma dataset with the complete declared upstream burden; no zero-burden donation assumption |\n| starting_condition_role | Actual external human-plasma input; expand collection/testing/cold-chain processes when not already covered upstream |\n| product_classification_scope | One specified human albumin solution only; the CPC leaf is broader than the methodology |\n| recursive_input_rule | A purchased albumin intermediate carries its own complete upstream dataset and exact identity; do not recurse infinitely or apply a zero manufacturing burden |\n| upstream_dataset_requirement | Match human origin, supplied state, route, geography, period, collection/testing, shared-plasma allocation, temperature-controlled transport and boundary coverage; disclose gaps |\n| disclosure | Cradle to actual net plant dispatch; all manufacturing, QC, consumables, utilities, water preparation, packaging, storage, rework, waste treatment and loading included. Customer transport/use is a separate extension. Public black boxes conceal no environmental burden. |\n\n### Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_complete | albumin_supply | Inventory every actual material, energy carrier, water stream, disposable, packaging component, co-product, waste and elementary emission as separate atomic exchanges. Extend this initial card set for any additional real exchange; absence requires evidence, not a cut-off. Supplier datasets may carry upstream units but must be boundary checked against foreground meters. | ifc-pharma-biotech-2007 |\n| b_thermal | albumin_supply | Retain actual plasma cold-chain collection, transport and storage, manufacturing cooling/heating, clean utilities and final warehousing/handling/loading. The cited final label specifies controlled room temperature, so do not impose a refrigerated final product by default. Record actual temperature-control history, time, site, electricity and refrigerant losses without publishing manufacturing operating parameters. | csl-albuminar25-label-2013; ifc-pharma-biotech-2007 |\n| b_gate | albumin_supply | The terminal gate is actual unique net dispatch of accepted complete solution at plant. Newly quality-released mass P is an internal production-to-store transfer, not Q. Keep production, finished-store and dispatch ledgers with internal transfers cancelled in the combined ledger. Closing undelivered finished goods and their carried burdens are excluded from Q and carried forward; opening finished goods retain their prior manufacturing burdens when dispatched. | jrc-ilcd-2010 |\n\n"
@@ -990,11 +988,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6142
+              offset: 5753
               line: 59
               column: 1
             end:
-              offset: 6163
+              offset: 5774
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -1010,15 +1008,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32884"
+    - unit_id: "normative_31525"
       family: "allocation"
       span:
         start:
-          offset: 32884
+          offset: 31525
           line: 586
           column: 1
         end:
-          offset: 34127
+          offset: 32768
           line: 593
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_hierarchy | albumin_supply | First separate attributable collection/testing, product-specific manufacturing, QC, packaging, cold storage and handling by physical records. For shared plasma and shared manufacturing, retain every actual co-product and the unallocated physical inventory. Use justified physical causality where demonstrated; otherwise use explicitly justified actual allocation-gate economic values, with same-period quantities/prices and sensitivity against another defensible basis. No universal albumin allocation share, zero-burden donated plasma or automatic clinical-value allocation is supplied. | jrc-ilcd-2010 |\n| a_ledger | albumin_supply | Allocate shared burdens only after raw physical closure; product-specific burdens stay with that product. Fractions leaving at different intermediate/final states use values at that exact shared gate, never final retail prices uncorrected for later processing. Allocation shares sum to one for the shared pool. Separate wastes, recirculation and co-products; no double avoided-product credit. Preserve both allocated and unallocated ledgers. | jrc-ilcd-2010 |\n\n"
@@ -1038,11 +1036,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32884
+              offset: 31525
               line: 586
               column: 1
             end:
-              offset: 32924
+              offset: 31565
               line: 586
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1058,18 +1056,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45476"
+    - unit_id: "normative_44027"
       family: "validation"
       span:
         start:
-          offset: 45476
+          offset: 44027
           line: 625
           column: 1
         end:
-          offset: 46713
+          offset: 45295
           line: 633
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | finished_solution | Require one terminal Product output finished_solution, 1 kg complete wet solution, with the declared UUID and at-plant gate in both languages. Other real intermediates/co-products stay separate; no renaming or UUID hiding to imply another reference. No efficacy or generic blood-unit conversion. | csl-albuminar25-label-2013 |\n| v_period | albumin_supply | Require positive Q, matched full raw period/cohort, complete failed/zero-output and rework burdens, physical closure and opening/closing WIP/finished-goods carry-over. Prove one normalize_dispatch division only. Do not equate P release with Q dispatch or include undelivered finished stock in Q. | jrc-ilcd-2010 |\n| v_inventory | all inventory rows | Every actually present exchange must be represented atomically with complete native restrictions where selected, compatible provider boundaries, real amounts/units and a protocol owner. Missing material burdens, unresolved physical closure, unsupported species or omitted carry-over prevent a complete foreground dataset; unknowns cannot be zero-filled. | ifc-pharma-biotech-2007; jrc-ilcd-2010 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | finished_solution | Require one terminal Product output finished_solution of 1 kg complete wet solution at the same plant gate in both languages. Require manual review before linking any unresolved identity. Reject mismatched UUIDs and substitutions. Keep intermediates and co-products separate. Do not convert by efficacy or generic blood units. | csl-albuminar25-label-2013 |\n| v_period | albumin_supply | Require positive Q, matched full raw period/cohort, complete failed/zero-output and rework burdens, physical closure and opening/closing WIP/finished-goods carry-over. Prove one normalize_dispatch division only. Do not equate P release with Q dispatch or include undelivered finished stock in Q. | jrc-ilcd-2010 |\n| v_inventory | all inventory rows | Every actually present exchange must be represented atomically with complete native restrictions where selected, compatible provider boundaries, real amounts/units and a protocol owner. Missing material burdens, unresolved physical closure, unsupported species or omitted carry-over prevent a complete foreground dataset; unknowns cannot be zero-filled. | ifc-pharma-biotech-2007; jrc-ilcd-2010 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1086,11 +1084,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45476
+              offset: 44027
               line: 625
               column: 1
             end:
-              offset: 45498
+              offset: 44049
               line: 625
               column: 23
           text: "## 9. Validation Rules"
@@ -1110,154 +1108,154 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_complete"
       identity_kind: "explicit"
-      unit_id: "normative_6142"
+      unit_id: "normative_5753"
       source_span:
         start:
-          offset: 7458
+          offset: 7069
           line: 76
           column: 1
         end:
-          offset: 7889
+          offset: 7500
           line: 76
           column: 432
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_thermal"
       identity_kind: "explicit"
-      unit_id: "normative_6142"
+      unit_id: "normative_5753"
       source_span:
         start:
-          offset: 7890
+          offset: 7501
           line: 77
           column: 1
         end:
-          offset: 8394
+          offset: 8005
           line: 77
           column: 505
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6142"
+      unit_id: "normative_5753"
       source_span:
         start:
-          offset: 8395
+          offset: 8006
           line: 78
           column: 1
         end:
-          offset: 8904
+          offset: 8515
           line: 78
           column: 510
     - pointer: "/allocation_rules/0"
       rule_id: "a_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_32884"
+      unit_id: "normative_31525"
       source_span:
         start:
-          offset: 32997
+          offset: 31638
           line: 590
           column: 1
         end:
-          offset: 33635
+          offset: 32276
           line: 590
           column: 639
     - pointer: "/allocation_rules/1"
       rule_id: "a_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_32884"
+      unit_id: "normative_31525"
       source_span:
         start:
-          offset: 33636
+          offset: 32277
           line: 591
           column: 1
         end:
-          offset: 34125
+          offset: 32766
           line: 591
           column: 490
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_45476"
+      unit_id: "normative_44027"
       source_span:
         start:
-          offset: 45571
+          offset: 44122
           line: 629
           column: 1
         end:
-          offset: 45933
+          offset: 44515
           line: 629
-          column: 363
+          column: 394
     - pointer: "/validation_rules/1"
       rule_id: "v_period"
       identity_kind: "explicit"
-      unit_id: "normative_45476"
+      unit_id: "normative_44027"
       source_span:
         start:
-          offset: 45934
+          offset: 44516
           line: 630
           column: 1
         end:
-          offset: 46277
+          offset: 44859
           line: 630
           column: 344
     - pointer: "/validation_rules/2"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_45476"
+      unit_id: "normative_44027"
       source_span:
         start:
-          offset: 46278
+          offset: 44860
           line: 631
           column: 1
         end:
-          offset: 46711
+          offset: 45293
           line: 631
           column: 434
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6142"
+      unit_id: "normative_5753"
       source_span:
         start:
-          offset: 6142
+          offset: 5753
           line: 59
           column: 1
         end:
-          offset: 6163
+          offset: 5774
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6142"
+      unit_id: "normative_5753"
       source_span:
         start:
-          offset: 6191
+          offset: 5802
           line: 63
           column: 1
         end:
-          offset: 7365
+          offset: 6976
           line: 70
           column: 286
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32884"
+      unit_id: "normative_31525"
       source_span:
         start:
-          offset: 32884
+          offset: 31525
           line: 586
           column: 1
         end:
-          offset: 32924
+          offset: 31565
           line: 586
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45476"
+      unit_id: "normative_44027"
       source_span:
         start:
-          offset: 45476
+          offset: 44027
           line: 625
           column: 1
         end:
-          offset: 45498
+          offset: 44049
           line: 625
           column: 23
 projection_metadata:
@@ -1267,5 +1265,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:54bb94d2f612819b6590db3540e5e7ffb6ef613c7783a43ed0e21b96b8370b3f"
-  generated_content_sha256: "sha256:8b2023f2eb284ea507407510d8edd598fb7d1c91995775bb32896cfd89462dec"
+    sha256: "sha256:a30da487b620c5fbcd52f04aaf12d6e317b5e00b976c82770e13fd73576863c2"
+  generated_content_sha256: "sha256:8862e297b2b51a7a869e62a984b69e7cd4f09ca3bc9b0567d4101e8a04948a0b"

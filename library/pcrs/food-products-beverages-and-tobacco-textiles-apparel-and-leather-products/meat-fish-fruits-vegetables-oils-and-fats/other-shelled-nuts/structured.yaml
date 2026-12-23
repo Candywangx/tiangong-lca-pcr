@@ -5,8 +5,8 @@ product_category_identity:
   canonical_pcr_id: "pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.meat-fish-fruits-vegetables-oils-and-fats.other-shelled-nuts"
   classification_refs: "CPC 3.0: 21429, Other shelled nuts"
   covered_products: "Product-specific shelled nuts, fresh or dried, within CPC 3.0 subclass 21429; UNSD examples include coconuts, Brazil nuts, cashew nuts, chestnuts, pistachios, macadamia nuts, betel nuts, ginkgo nuts, pecan nuts, water chestnuts, kola nuts, and pine nuts (Pinus pinea)."
-  excluded_products: "Nuts in shell; groundnuts and separately classified products unless CPC 21429 applicability is explicitly confirmed; mixtures; products roasted, salted, sugared, flavoured, or otherwise prepared outside the fresh-or-dried shelled state; nut ingredients in composite foods; unverified use of the Almond flow for another nut."
-  representative_product: "Narrow database representative: Almond 05bb565f-a834-4543-8d65-dd4029d5deea. This reference does not expand the product category to all almonds and does not represent non-almond products."
+  excluded_products: "Nuts in shell; groundnuts and separately classified products unless CPC 21429 applicability is explicitly confirmed; mixtures; products roasted, salted, sugared, flavoured, or otherwise prepared outside the fresh-or-dried shelled state; nut ingredients in composite foods; use of the apricot kernel flow for a different species."
+  representative_product: "Apricot kernels from shelling and seed extraction at plant, conditional on species, state and classification."
   production_route: "Declared receipt state followed by applicable shelling or separation, cleaning or conditioning, defect removal and grading, optional product-specific food-safety treatment, packing, and controlled on-site storage."
   market_state: "Net shelled nut product at facility dispatch, fresh or dried as declared, with species, form, moisture basis, grade or specification, treatment state, origin, and lot identity disclosed."
 functional_unit:
@@ -43,14 +43,14 @@ system_boundary:
 boundary_abstraction:
   declared_starting_condition: "Nut material received at the first foreground-controlled operation, identified by species, origin, crop year or lot, in-shell or shelled state, moisture basis, prior treatment, and supplier."
   starting_condition_role: "Foreground gate input. Include shelling when in-shell material is received; treat already-shelled material as a same-category recursive input rather than recreating its upstream production."
-  product_classification_scope: "Output product must be confirmed within CPC 3.0 subclass 21429. The Almond UUID is an almond-only representative and is not a scope-equivalent identity for the subclass."
-  recursive_input_rule: "Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the Almond UUID."
+  product_classification_scope: "Verify CPC 21429 for the actual shelled product. The representative flow is restricted to apricot kernels."
+  recursive_input_rule: "Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the apricot kernel UUID."
   upstream_dataset_requirement: "Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review."
   disclosure: "Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions."
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Almond"
+    name: "Apricot kernels"
     uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
@@ -59,7 +59,7 @@ reference_flow_definition:
   reference_unit: "kg"
   required_qualifiers:
     - "common and scientific product name"
-    - "confirmation that the Almond UUID is applicable or replacement product-flow UUID and review decision"
+    - "verified product-flow UUID for the declared species and the review decision"
     - "whole kernel or pieces"
     - "fresh or dried state"
     - raw
@@ -102,7 +102,7 @@ measurement_rules:
       name: "Mass and measured moisture fraction"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg and percent by mass"
-    rule: "Apply the DDP-06 moisture and commercial-quality rules only to sweet whole almond kernels within the standard's stated scope. Do not apply its 6.5% moisture ceiling to non-almond nuts or excluded almond forms and treatments. unece-ddp-06-almond-kernels-2024"
+    rule: "Apply the DDP-06 moisture and commercial-quality rules only to sweet whole almond kernels within the standard's stated scope. Do not apply its 6.5% moisture ceiling to apricot kernels, other non-almond nuts or excluded almond forms and treatments. unece-ddp-06-almond-kernels-2024"
 process_map:
   - id: lot_receipt
     name: "Lot receipt and identity control"
@@ -138,7 +138,7 @@ process_inventory:
           name: "Product-specific received nut material; UUID required when a verified Tiangong flow exists"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the lot entering foreground control. The selected flow must describe the actual species and in-shell or shelled state; the Almond UUID is not used for non-almond inputs. Source basis — per lot and per 1 kg reference product after calculation."
+          description: "Record the lot entering foreground control. Verify the species and whether the purchased material is in shell or shelled before linking the input. Source basis — per lot and per 1 kg reference product after calculation."
           amount:
             expression: "measured net mass accepted at receipt, with moisture basis recorded"
             value_mode: "foreground_record"
@@ -416,10 +416,8 @@ process_inventory:
       product:
         - row_id: graded_shelled_nuts
           role: "Graded shelled nuts"
-          name: "Product-specific graded shelled nut; use Almond only for the confirmed almond representative"
+          name: "Product-specific graded shelled nuts"
           flow_type: "product"
-          flow_ref:
-            uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record the product mass meeting the declared species-specific and buyer or regulatory specification. Source basis — per conditioning and grading batch."
           amount:
@@ -501,10 +499,8 @@ process_inventory:
       product:
         - row_id: product_for_packing
           role: "Graded shelled nuts for packing"
-          name: "Product-specific graded shelled nut; use Almond only for the confirmed almond representative"
+          name: "Product-specific graded shelled nuts"
           flow_type: "product"
-          flow_ref:
-            uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record the released product lot transferred to packing. Source basis — per packing lot."
           amount:
@@ -567,12 +563,12 @@ process_inventory:
       product:
         - row_id: reference_shelled_nut_product
           role: "Reference shelled nut product"
-          name: "Almond for the almond representative only; otherwise verified product-specific flow"
+          name: "Apricot kernels"
           flow_type: "product"
           flow_ref:
             uuid: "05bb565f-a834-4543-8d65-dd4029d5deea"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference. The Almond UUID is valid only for the confirmed almond representative; every non-almond product requires a verified product-specific flow or manual review. Output measurement — 1 kg net dispatched product after tare subtraction, normalized from foreground release records."
+          description: "Use the quantitative reference flow only for documented apricot kernels at plant dispatch. Other products require a matching species-specific flow or manual review. Output measurement — 1 kg net dispatched product after tare subtraction, normalized from foreground release records."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -763,7 +759,7 @@ dataset_production:
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "every foreground data package"
-      requirement: "Resolve the actual product identity and CPC 21429 applicability. Retain the Almond UUID only for the confirmed almond representative; otherwise store a verified product-specific UUID or a manual-review decision before publication."
+      requirement: "Confirm the actual species, shelled form, dispatch gate and CPC 21429 applicability. Require a verified species-specific flow or documented manual review before publication."
       evidence: "lot identity; product description; Tiangong flow decision; unsd-cpc-3-0-explanatory-notes-2025"
     - id: dq_traceability
       applies_to: "all product and material flows"
@@ -788,7 +784,7 @@ dataset_production:
 validation_rules:
   - rule_id: val_identity_scope
     applies_to: "product identity"
-    rule: "Fail automated validation if CPC 21429 applicability, species, and product state are missing, or if the Almond UUID is used for a non-almond product. A missing verified product-specific flow for another nut requires manual review."
+    rule: "Reject missing species, product state or classification evidence. Reject the apricot kernel UUID for other species. Require manual review if a product-specific flow remains unresolved."
     source_ids:
       - unsd-cpc-3-0-explanatory-notes-2025
   - rule_id: val_reference_flow
@@ -812,8 +808,8 @@ validation_rules:
     source_ids:
       - eu-recommendation-2021-2279-pef
   - rule_id: val_almond_ddp06
-    applies_to: "claimed DDP-06 almond product"
-    rule: "When and only when DDP-06 conformity is claimed, confirm the product is a qualifying sweet whole almond kernel, excluded forms and treatments are absent, moisture does not exceed 6.5% by mass using the applicable method, and required quality, presentation, and marking evidence is retained."
+    applies_to: "DDP-06 claims"
+    rule: "Reject DDP-06 claims for apricot kernels or other non-almond products. For qualifying sweet whole almond kernels, route the assessment to the shelled almond PCR and verify the applicable treatment, moisture limit, quality, presentation and marking there."
     source_ids:
       - unece-ddp-06-almond-kernels-2024
   - rule_id: val_data_quality
@@ -825,7 +821,7 @@ published_dataset_profile:
   dataset_role: "Product- and route-specific foreground production data package for a declared CPC 21429 shelled nut at facility dispatch."
   downstream_use: "secondary_dataset; background_dataset after review, product-flow resolution, completion of upstream links, and quality disclosure."
   allowed_use: "Product-specific process or cradle-to-gate modelling for the declared species, origin, product state, facility, technology, period, and packaging; aggregation only where representativeness and weighting are documented."
-  excluded_use: "Automatic representation of the full CPC 21429 subclass by the Almond UUID; substitution among nut species without review; use for in-shell, roasted, salted, sugared, flavoured, composite, or otherwise out-of-scope products; comparative claims or claims of PEF conformity without the additional applicable rules, life-cycle stages, verification, and harmonized scenarios."
+  excluded_use: "Automatic representation of the full CPC 21429 subclass by the apricot kernel UUID; substitution among nut species without review; use for in-shell, roasted, salted, sugared, flavoured, composite, or otherwise out-of-scope products; comparative claims or claims of PEF conformity without the additional applicable rules, life-cycle stages, verification, and harmonized scenarios."
   required_metadata: "PCR id; CPC coordinate and scope decision; product common and scientific names; selected product-flow UUID and representative limitation; origin; crop year or lot; facility; technology; receipt and market states; form; treatment; moisture value, method, and basis; grade or specification; time period; geography; process coverage; yield; allocation; packaging; storage; linked upstream datasets."
   required_quality_disclosure: "Data sources and collection coverage; calibration and test methods; mass-balance residuals; missing important-flow ranges; product-flow review status; technological, geographical, time representativeness, and precision; exclusions; allocation method and sensitivity; commodity-standard applicability."
   update_trigger: "Change of species or product identity, route, facility, technology, product state, moisture or grade basis, treatment, packaging, storage system, allocation relationship, reporting period, legal or commercial specification, Tiangong product-flow resolution, or material source evidence."
@@ -848,21 +844,21 @@ data_sources:
     used_for: "Functional or declared unit, reference flow, supply-chain boundary disclosure, multifunctionality hierarchy, company-specific data, and data-quality dimensions; not nut process evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4d3b0bbb81852f18cc121db75bc3d7bf2c703f2415b945b2e6fa9271de406161"
+  source_sha256: "sha256:842b2925dee322092d01df783f4c66317b7c3774a77f84c4ff0323857442dde4"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6961"
+    - unit_id: "normative_6387"
       family: "system_boundary"
       span:
         start:
-          offset: 6961
+          offset: 6387
           line: 62
           column: 1
         end:
-          offset: 10151
+          offset: 9522
           line: 82
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Nut material received at the first foreground-controlled operation, identified by species, origin, crop year or lot, in-shell or shelled state, moisture basis, prior treatment, and supplier. |\n| starting_condition_role | Foreground gate input. Include shelling when in-shell material is received; treat already-shelled material as a same-category recursive input rather than recreating its upstream production. |\n| product_classification_scope | Output product must be confirmed within CPC 3.0 subclass 21429. The Almond UUID is an almond-only representative and is not a scope-equivalent identity for the subclass. |\n| recursive_input_rule | Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the Almond UUID. |\n| upstream_dataset_requirement | Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review. |\n| disclosure | Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate` | foreground production | Include lot receipt and identity control, applicable shelling and separation, cleaning or conditioning, sorting and grading, optional product-specific safety treatment, packing, and controlled on-site storage through dispatch. An omitted listed operation must be marked not applicable with the product and route reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `sb_upstream_links` | cradle-to-gate projection | Keep agricultural production, supplier processing, purchased energy and materials, and inbound transport outside the foreground gate only when their product-specific upstream datasets are linked and the exclusion from direct foreground collection is disclosed. | `eu-recommendation-2021-2279-pef` |\n| `sb_downstream_limit` | dataset use | Distribution beyond facility dispatch, retail, consumer preparation or consumption, and end-of-life are outside this foreground dataset. A full life-cycle study must add and justify the applicable downstream stages and may not present this gate-to-gate dataset alone as a complete PEF study. | `eu-recommendation-2021-2279-pef` |\n| `sb_standard_scope` | product-specific standard use | Use CXC 6-1972 process and hygiene provisions only for tree nuts covered by its scope. Use DDP-06 only for qualifying sweet whole almond kernels. For non-tree nuts and other product forms, apply verified product-specific legal or technical rules or require manual review. | `codex-cxc-6-1972-tree-nuts`; `unece-ddp-06-almond-kernels-2024`; `unsd-cpc-3-0-explanatory-notes-2025` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Nut material received at the first foreground-controlled operation, identified by species, origin, crop year or lot, in-shell or shelled state, moisture basis, prior treatment, and supplier. |\n| starting_condition_role | Foreground gate input. Include shelling when in-shell material is received; treat already-shelled material as a same-category recursive input rather than recreating its upstream production. |\n| product_classification_scope | Verify CPC 21429 for the actual shelled product. The representative flow is restricted to apricot kernels. |\n| recursive_input_rule | Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the apricot kernel UUID. |\n| upstream_dataset_requirement | Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review. |\n| disclosure | Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate` | foreground production | Include lot receipt and identity control, applicable shelling and separation, cleaning or conditioning, sorting and grading, optional product-specific safety treatment, packing, and controlled on-site storage through dispatch. An omitted listed operation must be marked not applicable with the product and route reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `sb_upstream_links` | cradle-to-gate projection | Keep agricultural production, supplier processing, purchased energy and materials, and inbound transport outside the foreground gate only when their product-specific upstream datasets are linked and the exclusion from direct foreground collection is disclosed. | `eu-recommendation-2021-2279-pef` |\n| `sb_downstream_limit` | dataset use | Distribution beyond facility dispatch, retail, consumer preparation or consumption, and end-of-life are outside this foreground dataset. A full life-cycle study must add and justify the applicable downstream stages and may not present this gate-to-gate dataset alone as a complete PEF study. | `eu-recommendation-2021-2279-pef` |\n| `sb_standard_scope` | product-specific standard use | Use CXC 6-1972 process and hygiene provisions only for tree nuts covered by its scope. Use DDP-06 only for qualifying sweet whole almond kernels. For non-tree nuts and other product forms, apply verified product-specific legal or technical rules or require manual review. | `codex-cxc-6-1972-tree-nuts`; `unece-ddp-06-almond-kernels-2024`; `unsd-cpc-3-0-explanatory-notes-2025` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -879,11 +875,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6961
+              offset: 6387
               line: 62
               column: 1
             end:
-              offset: 6982
+              offset: 6408
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -899,15 +895,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31642"
+    - unit_id: "normative_30698"
       family: "allocation"
       span:
         start:
-          offset: 31642
+          offset: 30698
           line: 552
           column: 1
         end:
-          offset: 33232
+          offset: 32288
           line: 561
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | all multifunctional foreground processes | First avoid allocation by collecting subdivided process data or, when consistent with the study goal, by system expansion. Keep directly attributable inputs and emissions with the product or function that causes them. | `eu-recommendation-2021-2279-pef` |\n| `alloc_physical` | unavoidable allocation among kernels, shells, hulls, downgraded products, or services | When subdivision or system expansion is not possible, use a documented, quantifiable physical relationship relevant to the functions delivered. Mass allocation is not automatic; justify why mass reflects the underlying relationship and use aligned moisture bases. | `eu-recommendation-2021-2279-pef` |\n| `alloc_economic` | multifunctionality with no defensible physical relationship | If economic allocation is used, document product status, market, price source, averaging period, currency, and calculation; apply the method consistently and disclose a sensitivity check. Do not assign zero burden solely because an output has low value. | `eu-recommendation-2021-2279-pef` |\n| `alloc_disposition` | shells, hulls, rejects, fines, and downgraded product | Classify each output once as reference product, co-product, or waste from documented disposition. Do not duplicate it between product and waste rows. Waste treatment burdens remain linked to the process unless the chosen reviewed method states otherwise. | `eu-recommendation-2021-2279-pef` |\n\n"
@@ -927,11 +923,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31642
+              offset: 30698
               line: 552
               column: 1
             end:
-              offset: 31682
+              offset: 30738
               line: 552
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -947,18 +943,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42222"
+    - unit_id: "normative_41221"
       family: "validation"
       span:
         start:
-          offset: 42222
+          offset: 41221
           line: 596
           column: 1
         end:
-          offset: 44563
+          offset: 43464
           line: 608
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Fail automated validation if CPC 21429 applicability, species, and product state are missing, or if the Almond UUID is used for a non-almond product. A missing verified product-specific flow for another nut requires manual review. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `val_reference_flow` | reference product | Confirm exactly 1 kg net product on the declared moisture basis, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must be excluded. | `eu-recommendation-2021-2279-pef` |\n| `val_process_coverage` | foreground boundary | Confirm all four process-map entries are addressed, `shelling_separation` is included for in-shell receipt, and every omitted conditional operation has a documented product- and route-specific reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | each process and full route | Confirm aligned moisture and unit bases, reconcile product, co-product, waste, wastewater, emissions, and inventory change, and report every unexplained residual; this PCR supplies no invented acceptance tolerance. |  |\n| `val_allocation` | multifunctional processes | Confirm allocation was avoided where possible; otherwise verify the selected physical or economic relationship, input records, factor calculation, completeness, consistent application, and disclosure. | `eu-recommendation-2021-2279-pef` |\n| `val_almond_ddp06` | claimed DDP-06 almond product | When and only when DDP-06 conformity is claimed, confirm the product is a qualifying sweet whole almond kernel, excluded forms and treatments are absent, moisture does not exceed 6.5% by mass using the applicable method, and required quality, presentation, and marking evidence is retained. | `unece-ddp-06-almond-kernels-2024` |\n| `val_data_quality` | dataset release | Confirm lot traceability, measurement evidence, calibration, temporal coverage, site and technology coverage, linked upstream datasets, exclusions, and representativeness disclosure. An unresolved product-flow identity or missing major foreground record makes validation inconclusive. | `eu-recommendation-2021-2279-pef` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Reject missing species, product state or classification evidence. Reject the apricot kernel UUID for other species. Require manual review if a product-specific flow remains unresolved. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `val_reference_flow` | reference product | Confirm exactly 1 kg net product on the declared moisture basis, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must be excluded. | `eu-recommendation-2021-2279-pef` |\n| `val_process_coverage` | foreground boundary | Confirm all four process-map entries are addressed, `shelling_separation` is included for in-shell receipt, and every omitted conditional operation has a documented product- and route-specific reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | each process and full route | Confirm aligned moisture and unit bases, reconcile product, co-product, waste, wastewater, emissions, and inventory change, and report every unexplained residual; this PCR supplies no invented acceptance tolerance. |  |\n| `val_allocation` | multifunctional processes | Confirm allocation was avoided where possible; otherwise verify the selected physical or economic relationship, input records, factor calculation, completeness, consistent application, and disclosure. | `eu-recommendation-2021-2279-pef` |\n| `val_almond_ddp06` | DDP-06 claims | Reject DDP-06 claims for apricot kernels or other non-almond products. For qualifying sweet whole almond kernels, route the assessment to the shelled almond PCR and verify the applicable treatment, moisture limit, quality, presentation and marking there. | `unece-ddp-06-almond-kernels-2024` |\n| `val_data_quality` | dataset release | Confirm lot traceability, measurement evidence, calibration, temporal coverage, site and technology coverage, linked upstream datasets, exclusions, and representativeness disclosure. An unresolved product-flow identity or missing major foreground record makes validation inconclusive. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -975,11 +971,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42222
+              offset: 41221
               line: 596
               column: 1
             end:
-              offset: 42244
+              offset: 41243
               line: 596
               column: 23
           text: "## 9. Validation Rules"
@@ -999,245 +995,245 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 8556
+          offset: 7927
           line: 77
           column: 1
         end:
-          offset: 8992
+          offset: 8363
           line: 77
           column: 437
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 8993
+          offset: 8364
           line: 78
           column: 1
         end:
-          offset: 9343
+          offset: 8714
           line: 78
           column: 351
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_downstream_limit"
       identity_kind: "explicit"
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 9344
+          offset: 8715
           line: 79
           column: 1
         end:
-          offset: 9713
+          offset: 9084
           line: 79
           column: 370
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_standard_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 9714
+          offset: 9085
           line: 80
           column: 1
         end:
-          offset: 10149
+          offset: 9520
           line: 80
           column: 436
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_30698"
       source_span:
         start:
-          offset: 31755
+          offset: 30811
           line: 556
           column: 1
         end:
-          offset: 32071
+          offset: 31127
           line: 556
           column: 317
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_30698"
       source_span:
         start:
-          offset: 32072
+          offset: 31128
           line: 557
           column: 1
         end:
-          offset: 32482
+          offset: 31538
           line: 557
           column: 411
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_economic"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_30698"
       source_span:
         start:
-          offset: 32483
+          offset: 31539
           line: 558
           column: 1
         end:
-          offset: 32857
+          offset: 31913
           line: 558
           column: 375
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_30698"
       source_span:
         start:
-          offset: 32858
+          offset: 31914
           line: 559
           column: 1
         end:
-          offset: 33230
+          offset: 32286
           line: 559
           column: 373
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 42317
+          offset: 41316
           line: 600
           column: 1
         end:
-          offset: 42633
+          offset: 41586
           line: 600
-          column: 317
+          column: 271
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 42634
+          offset: 41587
           line: 601
           column: 1
         end:
-          offset: 42933
+          offset: 41886
           line: 601
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 42934
+          offset: 41887
           line: 602
           column: 1
         end:
-          offset: 43251
+          offset: 42204
           line: 602
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 43252
+          offset: 42205
           line: 603
           column: 1
         end:
-          offset: 43524
+          offset: 42477
           line: 603
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 43525
+          offset: 42478
           line: 604
           column: 1
         end:
-          offset: 43812
+          offset: 42765
           line: 604
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "val_almond_ddp06"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 43813
+          offset: 42766
           line: 605
           column: 1
         end:
-          offset: 44197
+          offset: 43098
           line: 605
-          column: 385
+          column: 333
     - pointer: "/validation_rules/6"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 44198
+          offset: 43099
           line: 606
           column: 1
         end:
-          offset: 44561
+          offset: 43462
           line: 606
           column: 364
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 6961
+          offset: 6387
           line: 62
           column: 1
         end:
-          offset: 6982
+          offset: 6408
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6961"
+      unit_id: "normative_6387"
       source_span:
         start:
-          offset: 7010
+          offset: 6436
           line: 66
           column: 1
         end:
-          offset: 8483
+          offset: 7854
           line: 73
           column: 295
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31642"
+      unit_id: "normative_30698"
       source_span:
         start:
-          offset: 31642
+          offset: 30698
           line: 552
           column: 1
         end:
-          offset: 31682
+          offset: 30738
           line: 552
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42222"
+      unit_id: "normative_41221"
       source_span:
         start:
-          offset: 42222
+          offset: 41221
           line: 596
           column: 1
         end:
-          offset: 42244
+          offset: 41243
           line: 596
           column: 23
 projection_metadata:
@@ -1247,5 +1243,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4d3b0bbb81852f18cc121db75bc3d7bf2c703f2415b945b2e6fa9271de406161"
-  generated_content_sha256: "sha256:944f403f305a220366f8b3993450a916def90c444428dd7bc28b4e8f5af91146"
+    sha256: "sha256:842b2925dee322092d01df783f4c66317b7c3774a77f84c4ff0323857442dde4"
+  generated_content_sha256: "sha256:2fafacbbfa386fb6f09ba677dfdb70d0767ec7923ac2e6a516ca2f82b0dbcb0a"

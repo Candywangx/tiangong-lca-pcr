@@ -40,13 +40,13 @@ Use batch/cohort environmental records only; collect no donor personal identifie
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | blood products `04caea53-a455-4adc-b7d2-3bc102bf7971` |
+| Reference product flow | Human plasma-derived albumin 25% (mass/volume) aqueous solution at plant dispatch |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | human source; plasma-derived route; 25% mass/volume strength; full supplied formulation; brand and specification; 100 mL vial presentation and actual fill; batch/cohort; quality release; actual net dispatch gate; opening/closing WIP and finished-goods burdens; site and supply geography; temperature history; primary/secondary packaging; allocation-gate products; upstream dataset boundaries |
 
-Required qualifiers must be supplied in the concrete data package. Native identity limitations: the full selected name is "blood products; Production mix, at plant"; its comment includes human plasma-derived medicinal products. Geography/location of supply is unspecified, CAS is absent, route and grade fields are empty, and its sole property is reference Mass with factor1. The native CPC35260 label differs from target35272; retain this classification debt for data-owner review. This broad identity supports only a qualified human product exchange; it does not establish the 25% formulation, a manufacturing technology, supplier quantities or a CN/HK/global geography. Restrict this reference to the declared at-plant gate.
+Declare all required qualifiers in the data package. The reference product has no verified platform UUID. Confirm human plasma origin, the 25% mass/volume formulation, net solution mass and plant dispatch gate before linking a product flow. Reject animal blood, recombinant proteins and unverified substitutes.
 
 ## 4. Measurement and Unit Rules
 
@@ -386,9 +386,9 @@ Only if actually consumed; complete disposable item and verified composition. Ev
 
 ###### Net supplied finished solution (`finished_solution`)
 
-The terminal reference exchange is exclusively the human plasma-derived 25% albumin solution, complete wet formulation, newly net supplied at the manufacturer dispatch gate. Packaging mass is excluded from reference mass but its burdens are included. No other component shares this reference row. Required qualifiers must be supplied in the concrete data package. Native identity limitations: the full selected name is "blood products; Production mix, at plant"; its comment includes human plasma-derived medicinal products. Geography/location of supply is unspecified, CAS is absent, route and grade fields are empty, and its sole property is reference Mass with factor1. The native CPC35260 label differs from target35272; retain this classification debt for data-owner review. This broad identity supports only a qualified human product exchange; it does not establish the 25% formulation, a manufacturing technology, supplier quantities or a CN/HK/global geography. Restrict this reference to the declared at-plant gate. Native comment distinguishes blood-centre whole blood/components and fractionation-centre plasma derivatives from artificially produced blood substitutes. All native name components are retained here: basename blood products, no name-property qualifier, no treatment/standards/route qualifier, production mix at plant. There are no secondary flow properties or density factors. The record establishes neither a donor geography nor clinical product comparability.
+The terminal reference exchange is exclusively the human plasma-derived 25% albumin solution, complete wet formulation, newly net supplied at the manufacturer dispatch gate. Packaging mass is excluded from reference mass but its burdens are included. No other component shares this reference row. Verify the product against supplier and batch release records. Keep the UUID unassigned until a matching human formulation is confirmed. Use measured density for any volume-to-mass conversion.
 
-- Selected flow: blood products `04caea53-a455-4adc-b7d2-3bc102bf7971`
+- Selected flow: Human plasma-derived albumin 25% (mass/volume) aqueous solution at plant dispatch
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg
 - Value mode: `fixed_value`
@@ -618,7 +618,7 @@ The aggregation column states only the final report basis. Every collection_meth
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| q_identity | reference product | Match human origin, exact formulation/strength, full wet supplied state and plant gate; native family UUID alone cannot define any of these qualifiers. Site and supply geography must be measured, not inferred from the native blank geography or historical label. | Original supplier specification and anonymised batch release/dispatch records |
+| q_identity | reference product | Verify human plasma origin, formulation, strength, full wet supplied state and plant gate. Document actual site and supply geography independently of the historical label. | Original supplier specification and anonymised batch release/dispatch records |
 | q_complete | all inventory rows | Retain complete actual black-box manufacturing, upstream collection/testing, energy/water, packaging, QC, storage/loading, failure and rework burdens. Never claim packaging-only records cover manufacturing. Ordinary auxiliary UUID/provider matching is disclosed separately from final-reference identity. | Complete material/utility/waste ledger and upstream coverage matrix |
 | q_inventory | all inventory rows | Opening stocks carry prior burdens, closing undelivered stocks carry burdens forward. Returns remain linked to original batch/dispatch; reverse prior dispatch and burdens when required, carry subsequent rework/storage, and count final net supplied mass once. Reacceptance does not create new production or a second delivery. | Separate production, store and dispatch reconciliations with transaction linkage and burden vectors |
 
@@ -626,7 +626,7 @@ The aggregation column states only the final report basis. Every collection_meth
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
-| v_reference | finished_solution | Require one terminal Product output finished_solution, 1 kg complete wet solution, with the declared UUID and at-plant gate in both languages. Other real intermediates/co-products stay separate; no renaming or UUID hiding to imply another reference. No efficacy or generic blood-unit conversion. | csl-albuminar25-label-2013 |
+| v_reference | finished_solution | Require one terminal Product output finished_solution of 1 kg complete wet solution at the same plant gate in both languages. Require manual review before linking any unresolved identity. Reject mismatched UUIDs and substitutions. Keep intermediates and co-products separate. Do not convert by efficacy or generic blood units. | csl-albuminar25-label-2013 |
 | v_period | albumin_supply | Require positive Q, matched full raw period/cohort, complete failed/zero-output and rework burdens, physical closure and opening/closing WIP/finished-goods carry-over. Prove one normalize_dispatch division only. Do not equate P release with Q dispatch or include undelivered finished stock in Q. | jrc-ilcd-2010 |
 | v_inventory | all inventory rows | Every actually present exchange must be represented atomically with complete native restrictions where selected, compatible provider boundaries, real amounts/units and a protocol owner. Missing material burdens, unresolved physical closure, unsupported species or omitted carry-over prevent a complete foreground dataset; unknowns cannot be zero-filled. | ifc-pharma-biotech-2007; jrc-ilcd-2010 |
 
@@ -639,7 +639,7 @@ The aggregation column states only the final report basis. Every collection_meth
 | allowed_use | Matched formulation, human source, strength, route, site, gate and period with complete upstream and carry-over accounting |
 | excluded_use | Clinical dosing, therapeutic equivalence, generic blood units, other species/fractions, recombinant route or packaging-only representation of manufacture |
 | required_metadata | Product formulation and assay; original supply specification; period; site/geography; plant dispatch gate; Q and P distinction; upstream boundary; allocation; temperatures; all actual protocols and provider identities |
-| required_quality_disclosure | Uncertainty, sampling, exclusions, native broad-identity/classification limits, auxiliary UUID/provider gaps, zero-output/rework and inventory carry-over; no methodology approval implied |
+| required_quality_disclosure | Uncertainty, sampling, exclusions, unresolved reference product identity, auxiliary UUID/provider gaps, zero-output/rework and inventory carry-over; no methodology approval implied |
 | update_trigger | Change in human source, formulation/strength, route, site, supply state, temperature chain, provider boundary, allocation, reference gate or inventory method |
 
 ## 11. Data Sources

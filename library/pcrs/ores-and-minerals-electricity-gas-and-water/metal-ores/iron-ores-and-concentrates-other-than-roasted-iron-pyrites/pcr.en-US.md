@@ -38,13 +38,13 @@ The reference is a declared product quantity, not an assertion that different or
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Concentrate powder `3d8f36b6-aab1-4687-ac75-00bf966ed458` |
+| Reference product flow | iron ore `eadf15b3-19b7-4917-a37a-2196484727f5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | mine and plant location; reporting period; gate; extraction or purchased-feed start; product form; ore mineralogy; route; dry-basis Fe assay; moisture basis and sampling method; particle size; SiO2; Al2O3; P; S; saleable dry mass; upstream-link coverage; allocation method |
 
-The object above represents the concentrate route. An ore/lump/fines dataset must use the matching product identity in both the reference object and `final_product`; confirmed Iron ore `aa72a314-73ed-4400-95a0-a8f9f837a27f` is an ore candidate, not an automatic concentrate substitute. Preserve the 1 kg dry basis and declare the actual grade/form. A linked provider must use the same moisture convention; if its flow mass is as-received, convert the exchange to wet mass with the measured moisture and expose 1 kg dry equivalent in metadata. Never reinterpret a provider flow silently. Required qualifiers must appear in the foreground data package.
+The selected product flow covers beneficiated iron ore at the plant gate. Use it for the concentrate route only when lot records confirm dewatered, non-agglomerated concentrate, dry-basis Fe assay and moisture. The flow name alone does not establish form or grade. An ore/lump/fines dataset must use the matching product identity in both the reference object and `final_product`; confirmed Iron ore `aa72a314-73ed-4400-95a0-a8f9f837a27f` is an ore candidate, not an automatic concentrate substitute. Preserve the 1 kg dry basis and declare the actual grade/form. A linked provider must use the same moisture convention; if its flow mass is as-received, convert the exchange to wet mass with the measured moisture and expose 1 kg dry equivalent in metadata. Never reinterpret a provider flow silently. Required qualifiers must appear in the foreground data package.
 
 ## 4. Measurement and Unit Rules
 
@@ -356,11 +356,11 @@ Issued formulated polyacrylamide mass / D only where used; disclose ionic form a
 
 ##### Product flows
 
-###### Concentrate powder (`final_product`)
+###### Dewatered iron concentrate (`final_product`)
 
-1 kg
+Report 1 kg dry equivalent of the qualified non-agglomerated concentrate. Confirm the beneficiation gate, Fe assay and measured moisture before converting a wet dispatch mass.
 
-- Selected flow: Concentrate powder `3d8f36b6-aab1-4687-ac75-00bf966ed458`
+- Selected flow: iron ore `eadf15b3-19b7-4917-a37a-2196484727f5`
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg
 - Value mode: `fixed_value`

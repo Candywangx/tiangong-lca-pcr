@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 | 字段 | 值 |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510` |
+| Reference product flow | 其他养殖甲壳类，活、鲜或冷藏 |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
@@ -422,7 +422,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　进入最终处理的收获规格生物量。
 
-- 选定流：Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- 选定流：收获的养殖活甲壳类
 - 流属性/单位：质量 / kg
 - 数量规则：投放、生长、死亡、逃逸、蜕壳或壳损失和分级后的收获规格生物量计算值
 - 数值来源模式：计算值（`calculated_value`）
@@ -602,7 +602,7 @@ sync_with: pcr.en-US.md
 
 产出计量　在声明分级、冷藏、沥水、包装皮重排除和产品形态归一化后的固定参考输出。
 
-- 选定流：Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- 选定流：可销售的其他养殖甲壳类，活、鲜或冷藏
 - 流属性/单位：质量 / kg
 - 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
@@ -753,7 +753,7 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
-- 选定流：Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- 选定流：其他养殖甲壳类，活、鲜或冷藏
 - 流属性/单位：质量 / kg
 - 数量规则：声明边界处的交付质量，不包括运输包装皮重和冰，除非合同将其作为产品基准的一部分
 - 数值来源模式：计算值（`calculated_value`）
@@ -818,7 +818,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | Rule | Severity | Failure message |
 | --- | --- | --- | --- |
-| `val_reference_flow_uuid` | 参考产品流 UUID 等于 `429a82ee-b7ad-437e-9cfb-4c4530d82510`，除非记录了更具体的 Tiangong CPC 04392 养殖甲壳类产品流。 | error | 参考流必须使用候选 CPC 04392 甲壳类身份，或记录经审查的替代项。 |
+| `val_reference_flow_uuid` | 绑定 UUID 前须有证据确认养殖物种适用、活鲜或冷藏状态及声明交付门一致。未解析的身份须人工复核。排除干制品和已有更具体 PCR 的物种。 | error | 拒绝未经核实或不相容的产品流关联。 |
 | `val_fallback_scope` | 数据集说明为什么没有更具体的养殖甲壳类 PCR 适用。 | error | 其他养殖甲壳类兜底 PCR 需要物种和 PCR 选择理由。 |
 | `val_farmed_proof` | 数据集具有超过野捕和捕后处理的受控养殖、苗种培育、养成或育肥证据。 | error | 仅野捕属于野生甲壳类 PCR，不属于本养殖产品 PCR。 |
 | `val_product_state` | 产品状态为活、鲜或冷藏，并排除冷冻、干制、盐渍、盐水浸渍、预制、保藏、观赏或加工产品。 | error | 产品状态超出其他养殖甲壳类活、鲜或冷藏 PCR 范围。 |

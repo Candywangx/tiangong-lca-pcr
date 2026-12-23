@@ -38,7 +38,7 @@ status: candidate
 | 字段 | 值 |
 | --- | --- |
 | 参考数量 | 1 |
-| 参考产品流 | 毛布 `b7478885-d1a2-4ced-9240-4737fc0b8020` |
+| 参考产品流 | 毯子 `e26ce9c0-4486-48c4-9483-c4d23b48df03` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
@@ -527,9 +527,9 @@ status: candidate
 
 这是最终检验后的参考产品，采用干燥净质量，并单独披露包装状态。
 
-产出计量　质量放行毯输出的实测干燥净质量。
+产出计量　质量放行毯输出的实测干燥净质量。 所选流适用于工厂端常规织造家用毯。其他结构或用途须另行核实匹配。
 
-- 选定流：毛布 `b7478885-d1a2-4ced-9240-4737fc0b8020`
+- 选定流：毯子 `e26ce9c0-4486-48c4-9483-c4d23b48df03`
 - 流属性/单位：Mass / kg
 - 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
@@ -595,7 +595,7 @@ status: candidate
 
 | rule_id | 适用对象 | 规则 | source_ids |
 | --- | --- | --- | --- |
-| `validate_reference_identity` | 参考流 | 要求流 UUID `b7478885-d1a2-4ced-9240-4737fc0b8020`、公开 state 100 Product flow 证据、精确 CPC 27110 范围、Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`、Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66` 和 kg。 | `un-stats-cpc-3-2025` |
+| `validate_reference_identity` | 参考流 | 常规织造并整理的家用毯采用流 UUID `e26ce9c0-4486-48c4-9483-c4d23b48df03`。其他结构或旅行毯应在绑定前核实对应的产品流。核实公开状态 100、产品流类型、CPC 27110 范围、质量 `93a60a56-a3c8-11da-a746-0800200b9a66`、质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` 和 kg。 | `un-stats-cpc-3-2025` |
 | `validate_required_qualifiers` | 参考产品元数据 | 任何必需限定信息缺失或产品含电气装置/电路时判定完整性失败。 | `eu-ecolabel-textiles-2014` |
 | `validate_atomic_inventory` | 过程清单 | 要求每张清单卡表示一项交换，只保留直读核验 UUID，并为每个无 UUID 行保留明确未解决原因。 | `iso-14048-2002` |
 | `validate_process_route` | 过程边界 | 要求全部必需过程和每项适用条件过程；将外包操作核对至链接数据集。 | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |

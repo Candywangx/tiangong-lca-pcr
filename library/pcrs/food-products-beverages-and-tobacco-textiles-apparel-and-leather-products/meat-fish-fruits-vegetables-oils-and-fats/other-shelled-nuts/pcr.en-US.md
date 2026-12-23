@@ -13,7 +13,7 @@ sync_with: pcr.zh-CN.md
 
 This PCR supports production of product-specific foreground data packages for shelled nuts within CPC 3.0 subclass 21429, whether fresh or dried, from receipt of declared nut material through the dispatch of the shelled product. It is intended for identified species, product states, lots, sites, and processing routes; it does not authorize a generic average to be applied across the entire heterogeneous subclass.
 
-The Tiangong product flow named Almond, UUID `05bb565f-a834-4543-8d65-dd4029d5deea`, is the only resolved product-flow identity supplied for this PCR. Its supplied CPC 3.0:21429 classification has been precisely verified and is accepted as correct for this task, but that classification does not make the UUID category-wide. It is a narrow representative that may be used only when the foreground product is actually the almond representative and the intended product boundary has been confirmed. It must not be selected automatically for coconut, Brazil nut, chestnut, pistachio, macadamia, betel nut, ginkgo nut, pecan, water chestnut, kola nut, pine nut, or any other non-almond product. For those products, replace it with a product-specific Tiangong product flow; if none is verified, stop automated identity selection and send the dataset to manual review.
+Use the representative product flow only for verified apricot kernels extracted from apricot stones at the plant. Confirm botanical species, shelling route, product state and CPC 21429 applicability. Shelled sweet almonds have a separate PCR under CPC 21422. For other nuts, verify a species-specific product flow or require manual identity review.
 
 UNSD defines the subclass. Codex CXC 6-1972 supports the process and hygiene abstraction only for tree nuts within its scope; it does not establish requirements for non-tree-nut members of CPC 21429. UNECE DDP-06 applies only to the whole sweet almond kernels described by that standard and must not be extrapolated to other nuts, excluded almond forms, or other processing states. Commission Recommendation (EU) 2021/2279 supplies general Environmental Footprint method principles; this PCR is not by itself a complete PEF study or an endorsed EU PEFCR.
 
@@ -24,8 +24,8 @@ UNSD defines the subclass. Codex CXC 6-1972 supports the process and hygiene abs
 | canonical_pcr_id | pcr.food-products-beverages-and-tobacco-textiles-apparel-and-leather-products.meat-fish-fruits-vegetables-oils-and-fats.other-shelled-nuts |
 | classification_refs | CPC 3.0: 21429, Other shelled nuts |
 | covered_products | Product-specific shelled nuts, fresh or dried, within CPC 3.0 subclass 21429; UNSD examples include coconuts, Brazil nuts, cashew nuts, chestnuts, pistachios, macadamia nuts, betel nuts, ginkgo nuts, pecan nuts, water chestnuts, kola nuts, and pine nuts (Pinus pinea). |
-| excluded_products | Nuts in shell; groundnuts and separately classified products unless CPC 21429 applicability is explicitly confirmed; mixtures; products roasted, salted, sugared, flavoured, or otherwise prepared outside the fresh-or-dried shelled state; nut ingredients in composite foods; unverified use of the Almond flow for another nut. |
-| representative_product | Narrow database representative: Almond `05bb565f-a834-4543-8d65-dd4029d5deea`. This reference does not expand the product category to all almonds and does not represent non-almond products. |
+| excluded_products | Nuts in shell; groundnuts and separately classified products unless CPC 21429 applicability is explicitly confirmed; mixtures; products roasted, salted, sugared, flavoured, or otherwise prepared outside the fresh-or-dried shelled state; nut ingredients in composite foods; use of the apricot kernel flow for a different species. |
+| representative_product | Apricot kernels from shelling and seed extraction at plant, conditional on species, state and classification. |
 | production_route | Declared receipt state followed by applicable shelling or separation, cleaning or conditioning, defect removal and grading, optional product-specific food-safety treatment, packing, and controlled on-site storage. |
 | market_state | Net shelled nut product at facility dispatch, fresh or dried as declared, with species, form, moisture basis, grade or specification, treatment state, origin, and lot identity disclosed. |
 
@@ -42,13 +42,13 @@ UNSD defines the subclass. Codex CXC 6-1972 supports the process and hygiene abs
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Almond `05bb565f-a834-4543-8d65-dd4029d5deea` |
+| Reference product flow | Apricot kernels `05bb565f-a834-4543-8d65-dd4029d5deea` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | common and scientific product name; confirmation that the Almond UUID is applicable or replacement product-flow UUID and review decision; whole kernel or pieces; fresh or dried state; raw, blanched, pasteurized, or other declared treatment; moisture content and wet or dry measurement basis; quality grade or buyer specification; country and region of origin; crop year or lot; facility and route; packaging state |
+| Required qualifiers | common and scientific product name; verified product-flow UUID for the declared species and the review decision; whole kernel or pieces; fresh or dried state; raw, blanched, pasteurized, or other declared treatment; moisture content and wet or dry measurement basis; quality grade or buyer specification; country and region of origin; crop year or lot; facility and route; packaging state |
 
-When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The Almond UUID must never be retained merely because no product-specific alternative is available.
+When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The apricot kernel UUID must never be retained merely because no product-specific alternative is available.
 
 ## 4. Measurement and Unit Rules
 
@@ -57,7 +57,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `reference_net_mass` | reference shelled nut product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net product mass after subtracting tare and packaging. State whether the mass is as-received or adjusted to a declared moisture basis; do not apply an undeclared dry-matter conversion. |
 | `lot_mass_consistency` | each foreground process | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record input, product, co-product, reject, and waste masses on the same lot and moisture basis, or document each conversion used to align the bases. |
 | `resource_normalization` | water, energy, and packaging records | recorded physical property | recorded native unit and normalized unit | Preserve native meter, invoice, or issue-record units and document conversion factors before normalizing resource use to 1 kg reference product. |
-| `almond_ddp06_applicability` | product claiming UNECE DDP-06 conformity | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` and measured moisture fraction | kg and percent by mass | Apply the DDP-06 moisture and commercial-quality rules only to sweet whole almond kernels within the standard's stated scope. Do not apply its 6.5% moisture ceiling to non-almond nuts or excluded almond forms and treatments. `unece-ddp-06-almond-kernels-2024` |
+| `almond_ddp06_applicability` | product claiming UNECE DDP-06 conformity | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` and measured moisture fraction | kg and percent by mass | Apply the DDP-06 moisture and commercial-quality rules only to sweet whole almond kernels within the standard's stated scope. Do not apply its 6.5% moisture ceiling to apricot kernels, other non-almond nuts or excluded almond forms and treatments. `unece-ddp-06-almond-kernels-2024` |
 
 ## 5. System Boundary
 
@@ -67,8 +67,8 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- |
 | declared_starting_condition | Nut material received at the first foreground-controlled operation, identified by species, origin, crop year or lot, in-shell or shelled state, moisture basis, prior treatment, and supplier. |
 | starting_condition_role | Foreground gate input. Include shelling when in-shell material is received; treat already-shelled material as a same-category recursive input rather than recreating its upstream production. |
-| product_classification_scope | Output product must be confirmed within CPC 3.0 subclass 21429. The Almond UUID is an almond-only representative and is not a scope-equivalent identity for the subclass. |
-| recursive_input_rule | Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the Almond UUID. |
+| product_classification_scope | Verify CPC 21429 for the actual shelled product. The representative flow is restricted to apricot kernels. |
+| recursive_input_rule | Record purchased or transferred shelled nuts of the same category as a technosphere input with an upstream dataset. Do not re-run the generic shelling route or silently substitute the apricot kernel UUID. |
 | upstream_dataset_requirement | Link product-specific upstream datasets for received nut material, electricity, fuels, water supply, packaging materials, transport, and treatment services needed by the study boundary. Unresolved product identity requires manual review. |
 | disclosure | Declare species, product-flow decision, origin, lot or crop year, receipt state, processing and treatment route, mass and moisture bases, yield, reject and co-product disposition, packaging, storage conditions, geography, technology, time period, and all foreground exclusions. |
 
@@ -98,7 +98,7 @@ When constructing a foreground data package, the items listed in `Required quali
 
 ###### Received nut material (`received_nut_material`)
 
-Record the lot entering foreground control. The selected flow must describe the actual species and in-shell or shelled state; the Almond UUID is not used for non-almond inputs.
+Record the lot entering foreground control. Verify the species and whether the purchased material is in shell or shelled before linking the input.
 
 Source basis — per lot and per 1 kg reference product after calculation.
 
@@ -367,7 +367,7 @@ Record the product mass meeting the declared species-specific and buyer or regul
 
 Source basis — per conditioning and grading batch.
 
-- Selected flow: Product-specific graded shelled nut; use Almond `05bb565f-a834-4543-8d65-dd4029d5deea` only for the confirmed almond representative
+- Selected flow: Product-specific graded shelled nuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured compliant product mass at the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
@@ -445,7 +445,7 @@ Record the released product lot transferred to packing.
 
 Source basis — per packing lot.
 
-- Selected flow: Product-specific graded shelled nut; use Almond `05bb565f-a834-4543-8d65-dd4029d5deea` only for the confirmed almond representative
+- Selected flow: Product-specific graded shelled nuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured product mass entering packing
 - Value mode: Foreground record (`foreground_record`)
@@ -498,11 +498,11 @@ Source basis — per 1 kg net reference product.
 
 ###### Reference shelled nut product (`reference_shelled_nut_product`)
 
-This is the quantitative reference. The Almond UUID is valid only for the confirmed almond representative; every non-almond product requires a verified product-specific flow or manual review.
+Use the quantitative reference flow only for documented apricot kernels at plant dispatch. Other products require a matching species-specific flow or manual review.
 
 Output measurement — 1 kg net dispatched product after tare subtraction, normalized from foreground release records.
 
-- Selected flow: Almond `05bb565f-a834-4543-8d65-dd4029d5deea` for the almond representative only; otherwise verified product-specific flow
+- Selected flow: Apricot kernels `05bb565f-a834-4543-8d65-dd4029d5deea`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
@@ -586,7 +586,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `dq_product_identity` | every foreground data package | Resolve the actual product identity and CPC 21429 applicability. Retain the Almond UUID only for the confirmed almond representative; otherwise store a verified product-specific UUID or a manual-review decision before publication. | lot identity; product description; Tiangong flow decision; `unsd-cpc-3-0-explanatory-notes-2025` |
+| `dq_product_identity` | every foreground data package | Confirm the actual species, shelled form, dispatch gate and CPC 21429 applicability. Require a verified species-specific flow or documented manual review before publication. | lot identity; product description; Tiangong flow decision; `unsd-cpc-3-0-explanatory-notes-2025` |
 | `dq_traceability` | all product and material flows | Maintain lot genealogy from receipt through dispatch, including origin, crop year or lot, receipt state, treatment state, moisture basis, specification, and disposition of removed material. | receiving, transfer, inspection, and dispatch records |
 | `dq_completeness` | all foreground processes | Cover all listed applicable processes and reconcile major material, water, energy, packaging, waste, co-product, wastewater, and direct-emission records. Mark non-applicable rows with a route-specific reason. | process map; meter and mass-balance reconciliation; exclusion log |
 | `dq_representativeness` | activity data and linked datasets | Assess and disclose technological, geographical, time representativeness, and precision for the actual species, facility, technology, and reporting period; do not average different nut products without a documented representativeness and weighting decision. | foreground records and DQR disclosure; `eu-recommendation-2021-2279-pef` |
@@ -597,12 +597,12 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `val_identity_scope` | product identity | Fail automated validation if CPC 21429 applicability, species, and product state are missing, or if the Almond UUID is used for a non-almond product. A missing verified product-specific flow for another nut requires manual review. | `unsd-cpc-3-0-explanatory-notes-2025` |
+| `val_identity_scope` | product identity | Reject missing species, product state or classification evidence. Reject the apricot kernel UUID for other species. Require manual review if a product-specific flow remains unresolved. | `unsd-cpc-3-0-explanatory-notes-2025` |
 | `val_reference_flow` | reference product | Confirm exactly 1 kg net product on the declared moisture basis, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must be excluded. | `eu-recommendation-2021-2279-pef` |
 | `val_process_coverage` | foreground boundary | Confirm all four process-map entries are addressed, `shelling_separation` is included for in-shell receipt, and every omitted conditional operation has a documented product- and route-specific reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |
 | `val_mass_balance` | each process and full route | Confirm aligned moisture and unit bases, reconcile product, co-product, waste, wastewater, emissions, and inventory change, and report every unexplained residual; this PCR supplies no invented acceptance tolerance. |  |
 | `val_allocation` | multifunctional processes | Confirm allocation was avoided where possible; otherwise verify the selected physical or economic relationship, input records, factor calculation, completeness, consistent application, and disclosure. | `eu-recommendation-2021-2279-pef` |
-| `val_almond_ddp06` | claimed DDP-06 almond product | When and only when DDP-06 conformity is claimed, confirm the product is a qualifying sweet whole almond kernel, excluded forms and treatments are absent, moisture does not exceed 6.5% by mass using the applicable method, and required quality, presentation, and marking evidence is retained. | `unece-ddp-06-almond-kernels-2024` |
+| `val_almond_ddp06` | DDP-06 claims | Reject DDP-06 claims for apricot kernels or other non-almond products. For qualifying sweet whole almond kernels, route the assessment to the shelled almond PCR and verify the applicable treatment, moisture limit, quality, presentation and marking there. | `unece-ddp-06-almond-kernels-2024` |
 | `val_data_quality` | dataset release | Confirm lot traceability, measurement evidence, calibration, temporal coverage, site and technology coverage, linked upstream datasets, exclusions, and representativeness disclosure. An unresolved product-flow identity or missing major foreground record makes validation inconclusive. | `eu-recommendation-2021-2279-pef` |
 
 ## 10. Published Dataset Profile
@@ -612,7 +612,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | dataset_role | Product- and route-specific foreground production data package for a declared CPC 21429 shelled nut at facility dispatch. |
 | downstream_use | `secondary_dataset`; `background_dataset` after review, product-flow resolution, completion of upstream links, and quality disclosure. |
 | allowed_use | Product-specific process or cradle-to-gate modelling for the declared species, origin, product state, facility, technology, period, and packaging; aggregation only where representativeness and weighting are documented. |
-| excluded_use | Automatic representation of the full CPC 21429 subclass by the Almond UUID; substitution among nut species without review; use for in-shell, roasted, salted, sugared, flavoured, composite, or otherwise out-of-scope products; comparative claims or claims of PEF conformity without the additional applicable rules, life-cycle stages, verification, and harmonized scenarios. |
+| excluded_use | Automatic representation of the full CPC 21429 subclass by the apricot kernel UUID; substitution among nut species without review; use for in-shell, roasted, salted, sugared, flavoured, composite, or otherwise out-of-scope products; comparative claims or claims of PEF conformity without the additional applicable rules, life-cycle stages, verification, and harmonized scenarios. |
 | required_metadata | PCR id; CPC coordinate and scope decision; product common and scientific names; selected product-flow UUID and representative limitation; origin; crop year or lot; facility; technology; receipt and market states; form; treatment; moisture value, method, and basis; grade or specification; time period; geography; process coverage; yield; allocation; packaging; storage; linked upstream datasets. |
 | required_quality_disclosure | Data sources and collection coverage; calibration and test methods; mass-balance residuals; missing important-flow ranges; product-flow review status; technological, geographical, time representativeness, and precision; exclusions; allocation method and sensitivity; commodity-standard applicability. |
 | update_trigger | Change of species or product identity, route, facility, technology, product state, moisture or grade basis, treatment, packaging, storage system, allocation relationship, reporting period, legal or commercial specification, Tiangong product-flow resolution, or material source evidence. |
