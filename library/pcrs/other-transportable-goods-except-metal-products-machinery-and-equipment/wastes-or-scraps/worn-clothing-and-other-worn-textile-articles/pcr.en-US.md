@@ -140,7 +140,7 @@ The contracted road-freight service UUID and its mass-distance property UUID rem
 Metered alternating-current electricity; actual grid, voltage and provider flow UUID remain unresolved. Energy/MJ describes the metered quantity only; it is not a verified native supplier flow property. A shared Units of energy group does not establish Net calorific value. Include real receiving, weighing, lighting, conveying and idle electricity. A different grid/voltage/technology needs a compatible identity/provider, not this UUID by name alone.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use the single §8 normalization calculation on this row’s raw attributable A_i and matched Q; do not renormalize. Physical transfer/dispatch/attachment diagnostics are not another supply.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -210,7 +210,7 @@ Receive exactly the matched T lot from collected_shirts; retain inherited vector
 Verify actual grid, voltage and supplier flow identity; Energy/MJ is the metered quantity, not the unverified native supplier property. Meter actual washing, electrically heated drying, minor sewing, sealing, conveying, idle and cleanup separately enough to allocate them; add no fuel-fired dryer or steam default. The actual dry endpoint and moisture are recorded, not a universal cycle.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use the single §8 normalization calculation on this row’s raw attributable A_i and matched Q; do not renormalize. Physical transfer/dispatch/attachment diagnostics are not another supply.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -404,7 +404,7 @@ Receive the original Q cohort with its complete vector; stock is a physical gate
 Verify actual grid, voltage and supplier flow identity; Energy/MJ is the metered quantity only. Keep raw actual electricity H_i by original cohort and occupied duration/space or other demonstrated causal driver; include idle and cleanup. Join H_i before that cohort’s single normalization, not another division by current dispatch or Q.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use the single §8 normalization calculation on this row’s raw attributable A_i and matched Q; do not renormalize. Physical transfer/dispatch/attachment diagnostics are not another supply.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

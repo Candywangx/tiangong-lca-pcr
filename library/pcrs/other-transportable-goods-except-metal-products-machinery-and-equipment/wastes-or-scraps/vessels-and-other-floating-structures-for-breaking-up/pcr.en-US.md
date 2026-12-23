@@ -490,7 +490,7 @@ Conditional actual whole supplied or inherited residual fuel oil for own-vessel 
 Conditional actual shore supply for ventilation, pumps, monitoring and care, recorded as meter differences. Record actual voltage, geography, period and provider; a CN-only grid record cannot be silently bound to an Indian case. Own-generated electricity is an internal conversion of separately measured fuel, not a second grid purchase. The metered quantity uses technical Energy and Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, with MJ as reference and kWh factor 3.6. This measurement support does not bind a supplier flow or establish its native property: verify that separately, and never infer net calorific value merely from a shared energy unit group.
 
 - Selected flow: Low-voltage alternating current at the declared site
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_utilities.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

@@ -53,7 +53,7 @@ Declare every required qualifier in metadata, product/reference-flow description
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | meas_reference | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured as-released net fibre mass excluding packaging; declare water and retained dye/finish separately. Do not assume a dry basis or cotton-regain percentage; Q is first release, not gross shipment. |
-| meas_energy | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Preserve original meter kWh; convert to MJ by 3.6 once before attribution. Energy is a collection interface, not an adopted supplier reference property; verify actual voltage, geography, provider and native property/unit chain before linking. A common energy unit group alone cannot establish Net calorific value. |
+| meas_energy | electricity | Energy | MJ | Preserve original meter kWh; convert to MJ by 3.6 once before attribution. Energy is a collection interface, not an adopted supplier reference property; verify actual voltage, geography, provider and native property/unit chain before linking. A common energy unit group alone cannot establish Net calorific value. |
 | meas_water | water and moisture | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use separate measured liquid, sorbed-water, ambient-uptake, vapour and drain records. Independent density at recorded state supports volume conversion; a secondary coefficient or assumed water value does not. |
 
 ## 5. System Boundary
@@ -147,7 +147,7 @@ Conditional municipal potable treated water used for actual fabric conditioning 
 Metered alternating-current electricity for actual sorting, cutting, opener drives, suction, filtration, compressors and attributable idle/start-stop/cleanup. Collect voltage, geography, supplier and consumption mix without assuming a CN provider. The collection interface uses Technical flow property Energy and MJ; preserve meter kWh and convert once by 3.6. The supplier flow UUID and its native reference property remain unresolved. Verify the actual provider property/unit chain before linking; sharing Units of energy does not establish a Net calorific value reference property.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use this exchange value from the sole §8.2 normalized result; perform no further division.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -388,7 +388,7 @@ Internal transfer of released_fibre to the original cohort service ledger. Qc is
 Metered alternating-current electricity for actual baling, storage, handling and dispatch services, including failed and zero-dispatch intervals, attributed to the original cohort. Collect voltage, geography, supplier and consumption mix without assuming a CN provider. The collection interface uses Technical flow property Energy and MJ; preserve meter kWh and convert once by 3.6. The supplier flow UUID and its native reference property remain unresolved. Verify the actual provider property/unit chain before linking; sharing Units of energy does not establish a Net calorific value reference property.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use this exchange value from the sole §8.2 normalized result; perform no further division.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

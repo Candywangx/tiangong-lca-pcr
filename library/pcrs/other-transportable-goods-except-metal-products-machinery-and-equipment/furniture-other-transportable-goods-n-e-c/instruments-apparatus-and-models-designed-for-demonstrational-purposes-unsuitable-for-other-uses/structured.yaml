@@ -127,7 +127,7 @@ measurement_rules:
     applies_to: "assembly_electricity; service_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "MJ"
     rule: "Retain metered kWh and convert once using 1 kWh = 3.6 MJ. Rated equipment power is not measured energy. Energy is the physical meter-quantity property, not an asserted native property of an unresolved supply flow. Verify the actual provider flow and all native properties independently; if its compatible accounting convention differs, document the bridge and unit equivalence separately. Net calorific value is not a meter reading."
   - id: supplied_article
@@ -610,7 +610,7 @@ process_inventory:
           role: "Alternating current"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          property_unit: "Energy; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record actual purchased alternating-current electricity at the site voltage, geography and supply gate. Its flow UUID and provider remain unresolved; no CN grid identity is prescribed. Include actual tooling, inspection, ventilation, idle, start/stop and cleanup; raw kWh converts once to MJ. The stated Energy property describes physical metering only; resolve the actual supply flow and its native property convention independently, documenting any compatible conversion without treating calorific value as metered electricity."
           amount:
             expression: "Use the single section 8 normalization result for this atomic exchange; preserve raw quantity and make no further division."
@@ -857,7 +857,7 @@ process_inventory:
           role: "Alternating current"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          property_unit: "Energy; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record actual purchased alternating-current electricity at the site voltage, geography and supply gate. Its flow UUID and provider remain unresolved; no CN grid identity is prescribed. Include actual tooling, inspection, ventilation, idle, start/stop and cleanup; raw kWh converts once to MJ. The stated Energy property describes physical metering only; resolve the actual supply flow and its native property convention independently, documenting any compatible conversion without treating calorific value as metered electricity. Here record only actual post-release increments during H for original Qc, including held FG and failed repair."
           amount:
             expression: "Use the single section 8 normalization result for this atomic exchange; preserve raw quantity and make no further division."
@@ -1497,18 +1497,18 @@ data_sources:
     used_for: "Independent model-form corroboration and counterexample to material, weight and component transfer; no factory inventory"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b6addf88ca029a2426284ec128ea1e9c16758ba8cccf94d503dfa4f637367f7f"
+  source_sha256: "sha256:30bb6d651b3ce844033894e2e847521073b49668a28c4d177a5952774cf47794"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9592"
+    - unit_id: "normative_9553"
       family: "system_boundary"
       span:
         start:
-          offset: 9592
+          offset: 9553
           line: 66
           column: 1
         end:
-          offset: 16442
+          offset: 16403
           line: 95
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Burden-bearing finished synthetic replica subassemblies and specified connecting/support articles received at the assembly plant |\n| starting_condition_role | Observed foreground input gate; upstream material extraction, forming and finishing remain linked once |\n| product_classification_scope | Narrow complete teaching-model subset of CPC38996 |\n| recursive_input_rule | Do not buy a complete model and call it new manufacture. Supplied subassemblies replace their embedded constituent purchases and local completed operations. Match internal transfer identities and cancel them. |\n| upstream_dataset_requirement | Actual synthetic material, forming/finish, subassembly contents, supply gate, geography and period; no unverified polymer substitution or recycled content |\n| disclosure | Factory, cohort, make/buy map, Q, stock/inherited vectors, separate service H, actual packaging and gross physical balances; all deviations and missing providers |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| b_complete | all processes | Carry the actual supplied component boundary through manual joint fitting, pole/base mounting, complete-model function inspection and first quality release. Include actual receipt/storage/handling, failures, start/stop, idle, test, cleanup and rework. Do not assume a boiler, steam system, wet process or chemical emission. Any actual omitted exchange requires a new physically specific card. | 3b-stan; 3b-assembly |\n| b_supply | component inputs | Only separately supplied components cross the purchase boundary. For a complete supplied skull, already inserted teeth, jaw fittings and magnets are not bought again. For a supplied wheeled base, embedded casters and coatings are not bought again. Do not combine distinct purchased articles into an unspecified hardware bundle. Customer setup diagrams establish alternatives, not mandatory duplicate fittings. | 3b-assembly; 3b-base; 3b-stan |\n| b_release | released_model; fg_service | The unique Q gate is first whole quality release. An accepted unit held in closing FG already belongs to Q. Preserve subsequent storage, packing, handling, dispatch, reinspection and actual repair in a separate original-cohort service ledger. Its internal incoming Q cancels the manufacturing Q output at the combined physical gate. Never add closing FG to Q again. | 3b-stan; 3b-assembly |\n| b_conservation | physical ledgers | Independently reconcile whole physical mass and any relevant element/species. Use measured gross events V, not economically allocated burdens. Distinguish real free, adsorbed, structural and reaction water; this dry assembly route implies no reaction water. Never fit two unknown moisture flows to one residual. COD, TOC and total VOC are indicators, not a named molecular mass. Retain unresolved balances as data holds. | 3b-stan; 3b-assembly |\n| b_actual_work | all processes | Route eligibility and authorization are quality decisions only. All actually performed rejected, trial, failed, off-route or unauthorized repair work remains in physical and environmental records, including removed components and cleanup. Extend the inventory with each actual formulation, energy carrier, external service, waste stream and emission species before issuing a dataset. | 3b-stan; 3b-assembly |\n| b_heat | actual utility extensions | If purchased heat or steam actually occurs, retain its measured MJ with the actual carrier mass, temperature/pressure, enthalpy and supplier water/energy boundary. Record external condensate or heat-transfer-water return separately as Product return when applicable. Use one energy account and non-additive carrier bridge; invent neither boiler fuel nor a nonexistent return. | 3b-stan; 3b-assembly |\n| b_package | packaging_pool | For each package separately, opening empty plus attached-WIP/FG plus reusable stock plus purchases plus external returns received equals closing stocks plus packages leaving with gross shipments plus external returns sent plus waste. Internal reuse cancels and creates neither another purchase nor product Q nor an automatic coproduct. Record physical gross shipments even if net product delivery is smaller. | 3b-safety |\n| b_classification | all processes | UN38996 defines demonstration-only articles unsuitable for other uses; the selected complete synthetic skeleton teaching model is a narrower subset. Distinguish38963 natural collections,38991 festive articles,38999 ordinary display articles and39110 natural bone material. Classification supplies neither a resin recipe nor manufacturing proof. | un-cpc3; 3b-safety |\n\n| b_custody | packaging_pool | For each actual packaging article, separate purchase, first non-purchase external receipt and true return matched to this site’s earlier outbound article. Include receipts attached to goods, loans and free transfers regardless of supplier inventory coverage. Assign every physical receipt, dispatch, return, waste and stock to one account. Charge actual procurement, transport and service burdens once to the responsible event/cohort; a non-purchase receipt is not evidence of zero upstream burden. Verify supplier inclusions and retain missing data explicitly. Add a separate atomic card for every actual pallet or additional package; do not presume their use. | ilcd-2010 |\n| b_provider | model_assembly; fg_service | Identify actual subcontractor, operations, site, custody gate, first-release location and handover record. Assembly evidence does not prove outsourcing. If supplier already releases the complete finished model, this site’s transfer, inspection, repacking or resale cannot create another first production Q. Link actual supplier production and transport once; separate service increments without erasing supplier burdens. | 3b-stan; 3b-assembly; ilcd-2010 |\n\n| b_configuration_states | model_assembly; fg_service | Distinguish the complete first-release configuration, protective disassembled packing configuration and teaching-site setup configuration. A model already first-released as complete does not become new production when limbs or support are removed for shipping and refitted by the recipient. Customer setup is outside factory manufacture. Verify actual order, release record and custody handover to establish who fits the pole, base and casters and whether they are delivered in the complete set. Catalogue accessories and setup drawings alone do not prove the supplier’s manufacturing gate. Apply this supplied-component manufacturing route only when actual records demonstrate component inputs and pre-first-release factory assembly; otherwise retain the gap and do not label recipient setup as factory production. | 3b-stan; 3b-assembly; 3b-base; 3b-pole |\n\n"
@@ -1528,11 +1528,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9592
+              offset: 9553
               line: 66
               column: 1
             end:
-              offset: 9613
+              offset: 9574
               line: 66
               column: 22
           text: "## 5. System Boundary"
@@ -1548,15 +1548,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67769"
+    - unit_id: "normative_67652"
       family: "allocation"
       span:
         start:
-          offset: 67769
+          offset: 67652
           line: 911
           column: 1
         end:
-          offset: 69991
+          offset: 69874
           line: 921
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_dedicated | all processes | Use attributional modelling only when that framing and allocation need are justified. First assign dedicated articles and operations to their actual model/cohort; use physical or virtual subdivision for separately identifiable functions. Manufacturer assembly evidence does not prescribe LCA allocation. | ilcd-2010 |\n| a_causal | all processes | For any genuinely inseparable remainder, determine exchange-specific physical causality: how the particular input/output changes with each function. Document the determining relation, actual driver, occupied capacity and duration where relevant. Do not use one mass, time or economic ratio indiscriminately for every exchange. | ilcd-2010 |\n| a_residual | all processes | Only the remaining unresolved joint-process burdens use actual contemporaneous market values at the common process gate in the actual supplied state and quantity. Remove later product-specific transport, conditioning and packaging from unlike market-price observations; document price period and sensitivity. Do not apply retail prices or fixed allocation percentages. Shares and allocated vectors must sum to the pre-allocation burden. | ilcd-2010 |\n| a_no_credit | all processes | No automatic recycling, reuse or displacement credit is granted. Internal component/model transfers cancel; a return, failed sample, unused carton or reusable cover is not automatically a co-product. Keep waste management with one real provider; further recycling claims need their own system-boundary method. The present method is not QFD allocation among teaching functions or a general recycling formula. | ilcd-2010 |\n| a_physical | all processes | Allocation changes attributed environmental vectors, not what physically happened. Preserve each gross waste, molecular release, return, replacement and utility-carrier movement V with the true cohort denominator Q or original Qc. Do not shrink the physical register by economic shares, FG stock attribution, net dispatch or a service allocation. Report gross and allocated views without adding them twice. | ilcd-2010 |\n\n"
@@ -1576,11 +1576,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67769
+              offset: 67652
               line: 911
               column: 1
             end:
-              offset: 67809
+              offset: 67692
               line: 911
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1596,15 +1596,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_84169"
+    - unit_id: "normative_84052"
       family: "validation"
       span:
         start:
-          offset: 84169
+          offset: 84052
           line: 962
           column: 1
         end:
-          offset: 86364
+          offset: 86247
           line: 973
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_terminal | all processes | Verify one complete synthetic full-body teaching model with actual connections, support base/pole and configured accessories; exclude a single joint, natural bone, ordinary stand, clinical device or toy. Selected native finished demonstration-only identity and measured M must match the same object. | 3b-stan; 3b-assembly; 3b-safety |\n| v_reference | all processes | The explicit reference link selects released_model only. Q counts unique first releases and includes released closing FG once. Reinspection, dispatch and repairs cannot create Q; Q0 prevents a normalized unit result while retaining all real events. | 3b-stan; 3b-assembly; 3b-safety |\n| v_physics | all processes | Check manufacturing, FG and combined gross physical gates plus each packaging article balance. Cancel internal Q exactly. Independently check species/elements when relevant; no residual fitting of multiple unknowns or economic shrinking of physical outputs. | 3b-stan; 3b-assembly; 3b-safety |\n| v_once | all processes | Verify raw collection remains undivided, conversions and justified allocation precede the sole A/Q operation, and cards reuse that result. Keep gross V/Q separate and non-additive with the burden view. Original services use original Qc and H is not a divisor. | ilcd-2010 |\n| v_atomic | all processes | Every actual raw material, complete purchased formulation, article, energy carrier, external service, waste and molecular emission must be individually identified. Embedded constituents are non-additive. Native restrictions and unresolved UUID/provider gaps remain consumable context; missing entries cannot be hidden in other or zero. | 3b-stan; 3b-assembly; 3b-safety |\n| v_boundaries | all processes | Factory moulding, coating or chemical repair actually performed outside the selected dry assembly route requires source-backed method extension and complete factual inventory. No quality gate deletes unauthorized or unsuccessful physical work. Preserve actual provider/carrier returns and every original-cohort service. | 3b-stan; 3b-assembly; 3b-safety |\n\n"
@@ -1624,11 +1624,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 84169
+              offset: 84052
               line: 962
               column: 1
             end:
-              offset: 84191
+              offset: 84074
               line: 962
               column: 23
           text: "## 9. Validation Rules"
@@ -1648,323 +1648,323 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_complete"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 10731
+          offset: 10692
           line: 81
           column: 1
         end:
-          offset: 11179
+          offset: 11140
           line: 81
           column: 449
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_supply"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 11180
+          offset: 11141
           line: 82
           column: 1
         end:
-          offset: 11655
+          offset: 11616
           line: 82
           column: 476
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_release"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 11656
+          offset: 11617
           line: 83
           column: 1
         end:
-          offset: 12089
+          offset: 12050
           line: 83
           column: 434
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 12090
+          offset: 12051
           line: 84
           column: 1
         end:
-          offset: 12573
+          offset: 12534
           line: 84
           column: 484
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_actual_work"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 12574
+          offset: 12535
           line: 85
           column: 1
         end:
-          offset: 13016
+          offset: 12977
           line: 85
           column: 443
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_heat"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 13017
+          offset: 12978
           line: 86
           column: 1
         end:
-          offset: 13456
+          offset: 13417
           line: 86
           column: 440
     - pointer: "/system_boundary/rules/6"
       rule_id: "b_package"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 13457
+          offset: 13418
           line: 87
           column: 1
         end:
-          offset: 13910
+          offset: 13871
           line: 87
           column: 454
     - pointer: "/system_boundary/rules/7"
       rule_id: "b_classification"
       identity_kind: "explicit"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 13911
+          offset: 13872
           line: 88
           column: 1
         end:
-          offset: 14315
+          offset: 14276
           line: 88
           column: 405
     - pointer: "/system_boundary/rules/8"
       rule_id: "system_boundary_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 14317
+          offset: 14278
           line: 90
           column: 1
         end:
-          offset: 15524
+          offset: 15485
           line: 91
           column: 501
     - pointer: "/system_boundary/rules/9"
       rule_id: "system_boundary_rule_10"
       identity_kind: "snapshot_local"
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 15526
+          offset: 15487
           line: 93
           column: 1
         end:
-          offset: 16440
+          offset: 16401
           line: 93
           column: 915
     - pointer: "/allocation_rules/0"
       rule_id: "a_dedicated"
       identity_kind: "explicit"
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 67882
+          offset: 67765
           line: 915
           column: 1
         end:
-          offset: 68231
+          offset: 68114
           line: 915
           column: 350
     - pointer: "/allocation_rules/1"
       rule_id: "a_causal"
       identity_kind: "explicit"
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 68232
+          offset: 68115
           line: 916
           column: 1
         end:
-          offset: 68601
+          offset: 68484
           line: 916
           column: 370
     - pointer: "/allocation_rules/2"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 68602
+          offset: 68485
           line: 917
           column: 1
         end:
-          offset: 69083
+          offset: 68966
           line: 917
           column: 482
     - pointer: "/allocation_rules/3"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 69084
+          offset: 68967
           line: 918
           column: 1
         end:
-          offset: 69537
+          offset: 69420
           line: 918
           column: 454
     - pointer: "/allocation_rules/4"
       rule_id: "a_physical"
       identity_kind: "explicit"
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 69538
+          offset: 69421
           line: 919
           column: 1
         end:
-          offset: 69989
+          offset: 69872
           line: 919
           column: 452
     - pointer: "/validation_rules/0"
       rule_id: "v_terminal"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 84264
+          offset: 84147
           line: 966
           column: 1
         end:
-          offset: 84630
+          offset: 84513
           line: 966
           column: 367
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 84631
+          offset: 84514
           line: 967
           column: 1
         end:
-          offset: 84947
+          offset: 84830
           line: 967
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "v_physics"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 84948
+          offset: 84831
           line: 968
           column: 1
         end:
-          offset: 85271
+          offset: 85154
           line: 968
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "v_once"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 85272
+          offset: 85155
           line: 969
           column: 1
         end:
-          offset: 85572
+          offset: 85455
           line: 969
           column: 301
     - pointer: "/validation_rules/4"
       rule_id: "v_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 85573
+          offset: 85456
           line: 970
           column: 1
         end:
-          offset: 85973
+          offset: 85856
           line: 970
           column: 401
     - pointer: "/validation_rules/5"
       rule_id: "v_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 85974
+          offset: 85857
           line: 971
           column: 1
         end:
-          offset: 86362
+          offset: 86245
           line: 971
           column: 389
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 9592
+          offset: 9553
           line: 66
           column: 1
         end:
-          offset: 9613
+          offset: 9574
           line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9592"
+      unit_id: "normative_9553"
       source_span:
         start:
-          offset: 9641
+          offset: 9602
           line: 70
           column: 1
         end:
-          offset: 10658
+          offset: 10619
           line: 77
           column: 179
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67769"
+      unit_id: "normative_67652"
       source_span:
         start:
-          offset: 67769
+          offset: 67652
           line: 911
           column: 1
         end:
-          offset: 67809
+          offset: 67692
           line: 911
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_84169"
+      unit_id: "normative_84052"
       source_span:
         start:
-          offset: 84169
+          offset: 84052
           line: 962
           column: 1
         end:
-          offset: 84191
+          offset: 84074
           line: 962
           column: 23
 projection_metadata:
@@ -1974,5 +1974,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b6addf88ca029a2426284ec128ea1e9c16758ba8cccf94d503dfa4f637367f7f"
-  generated_content_sha256: "sha256:cea10e2ea2dfd9388dfc7941848c297afa55731a8f90de257153ddde81017071"
+    sha256: "sha256:30bb6d651b3ce844033894e2e847521073b49668a28c4d177a5952774cf47794"
+  generated_content_sha256: "sha256:e0ba39f73209cac5c644c7d2553975af79cf6a2a08d9d203222521b2516b5ee5"

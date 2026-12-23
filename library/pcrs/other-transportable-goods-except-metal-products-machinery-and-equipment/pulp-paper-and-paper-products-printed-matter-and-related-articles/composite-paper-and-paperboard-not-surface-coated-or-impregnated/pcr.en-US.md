@@ -62,7 +62,7 @@ Every required qualifier must be declared in the actual data package. The 1 kg i
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is same-period newly accepted net board kg at the first flat-board supply gate, measured gross less actual packing tare and including declared moisture. Reconcile acceptance IDs and stocks; normalize once. Historical finished-board return/reinspection creates no Q; new closing FG is not added again to measured accepted production. |
 | moisture_basis | paper/glue/product/waste | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Retain wet mass, measured solids/moisture and volatile-loss applicability for each stream; wet adhesive mass is not dry adhesive or oven-dry paper mass. |
-| electric_conversion | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Use the dimensional conversion 1 kWh = 3.6 MJ. Convert actual electricity meter readings only; this does not establish thermal efficiency or delivered steam heat. |
+| electric_conversion | electricity | Energy | MJ | Use the dimensional conversion 1 kWh = 3.6 MJ. Convert actual electricity meter readings only; this does not establish thermal efficiency or delivered steam heat. |
 | water_volume | tap water and water balance | Volume | m3 | Input uses measured m3; water-balance mass conversion uses actual density and temperature, without an assumed density. |
 | pm_bins | particles released outdoors | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | The three rows are mutually exclusive fractions; cumulative differences require comparable tests at the same conditions. Unknown particle splits remain pending; no default fractions. |
 
@@ -209,7 +209,7 @@ Quantity-method context: `normalize_exchange` together with the complete section
 Record actual low-voltage electricity supplied at the converter meter. Meter drives, press, ventilation, cutting, packing and electrical drying without overlapping meters; retain region/year/voltage/loss and background basis. The heat source must be collected, not inferred from a product example.
 
 - Selected flow: Low-voltage alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Energy; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect nonoverlapping meter kWh differences or integrate actual power over time under cp_energy, including drying, starts/stops, idle and cleaning. Convert kWh to MJ with the metered kWh-to-MJ conversion (3.6 MJ/kWh); subdivide actual drive/operation scope, transfer stock vectors and assign only genuine shared residuals before one final normalization once per reference flow. Direct same-reference amount is q_i = A_i / Q; A_i is this row attributed quantity after those steps, Q is new accepted net board kg.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -227,7 +227,7 @@ Quantity-method context: `normalize_exchange`; `electricity_mj` together with th
 Record actual purchased steam for indirect heating only. Collect supplier technology, pressure, temperature, steam quality, enthalpy datum, delivered heat and condensate paths. Energy in MJ, steam kg and useful heat are distinct ledgers; provider compatibility and conversion remain required. Other heat routes need their own atomic identity and complete units.
 
 - Selected flow: Purchased steam process heat
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Energy; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Integrate actual steam mass-rate and matched enthalpy difference, or verify heat-meter MJ, under cp_steam; reconcile the same gate/interval/condensate basis through the same-gate steam/condensate heat ledger to the provider native heat quantity. Retain separate carrier-water kg; subdivide drying duty, stock and coupled heat/electricity/water burdens before one final normalization once per reference flow. Direct same-reference amount is q_i = A_i / Q; A_i is this row attributed quantity after those steps, Q is new accepted net board kg.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

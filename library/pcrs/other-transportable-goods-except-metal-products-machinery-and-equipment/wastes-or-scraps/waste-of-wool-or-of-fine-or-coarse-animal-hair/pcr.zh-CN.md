@@ -60,7 +60,7 @@ Ellis于2013年的实地设计研究记载收到Woolyarns已纺纱硬废料，�
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q为各份回丝首次有记录质量放行时净质量之和，排除全部包装实物，采用cp_acceptance采集。同批期末成品已包含于Q，不再次增加。 |
 | moisture_mass | all fibre gates | Mass | kg | 保留实测湿质量及独立测得的湿基含水率、继承油与干羊毛物质。采用独立化验从干羊毛质量中排除游离水、油与非羊毛物质；不假定化学转化、反应水或固定回潮率。 |
-| energy_units | electricity rows | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | 原始千瓦时按3.6换算为兆焦，再归属并应用normalize_once。此为电表技术能量，关联Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`，并非未决供方流的原生属性断言。连接前独立核对其原生属性；共用能量单位组不能证明净热值。不推断电力质量。 |
+| energy_units | electricity rows | Energy | MJ | 原始千瓦时按3.6换算为兆焦，再归属并应用normalize_once。此为电表技术能量，关联Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`，并非未决供方流的原生属性断言。连接前独立核对其原生属性；共用能量单位组不能证明净热值。不推断电力质量。 |
 | air_volume | splicing_air | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 积分式体积表累计量按实测压力／温度／湿度状态只取一次，仅真实速率才按时间积分。状态换算须有实测绝对压力、温度与该气体压缩性；体积转质量须有该状态下独立空气密度，不套水密度或不相关次级属性。 |
 | emission_quantity | external_pm; water_vapour_release | Mass | kg | 浓度乘已积分出口体积即为质量，不再乘时间；只有浓度乘体积速率才对运行时间积分。保留独立物种、粒径、空白修正及水分证据。 |
 | packaging_mass | packaging articles | Mass | kg | 对每种空实物配置校准称重并计数，件数转质量须采用该实物测量，不用标称填装容量或猜测单件质量。细纱管、锥管、袋子逐种单独建账。 |
@@ -135,7 +135,7 @@ Ellis于2013年的实地设计研究记载收到Woolyarns已纺纱硬废料，�
 数量执行：在raw_units、inventory_carry及allocation_gate之后，采用cp_winding_energy并引用normalize_once；采用归属量A_j，原始总V_j独立保留。
 
 - 选定流： 交流电
-- 流属性/单位： Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- 流属性/单位： Energy / MJ
 - 数量规则： 每参考流采集交换量。
 - 数值来源模式： `calculated_value`
 - 适用范围： `site_specific`
@@ -472,7 +472,7 @@ Ellis于2013年的实地设计研究记载收到Woolyarns已纺纱硬废料，�
 数量执行：在raw_units、inventory_carry及allocation_gate之后，采用cp_sort_energy并引用normalize_once；采用归属量A_j，原始总V_j独立保留。
 
 - 选定流： 交流电
-- 流属性/单位： Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- 流属性/单位： Energy / MJ
 - 数量规则： 每参考流采集交换量。
 - 数值来源模式： `calculated_value`
 - 适用范围： `site_specific`
@@ -588,7 +588,7 @@ Ellis于2013年的实地设计研究记载收到Woolyarns已纺纱硬废料，�
 数量执行：在raw_units、inventory_carry及allocation_gate之后，采用cp_service_energy并引用normalize_once；采用归属量A_j，原始总V_j独立保留。
 
 - 选定流： 交流电
-- 流属性/单位： Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- 流属性/单位： Energy / MJ
 - 数量规则： 每参考流采集交换量。
 - 数值来源模式： `calculated_value`
 - 适用范围： `site_specific`

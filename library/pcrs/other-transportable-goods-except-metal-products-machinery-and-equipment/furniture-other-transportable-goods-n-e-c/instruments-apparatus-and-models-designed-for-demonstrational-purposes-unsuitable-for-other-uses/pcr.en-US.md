@@ -59,7 +59,7 @@ The selected exchange is one complete synthetic human skeleton teaching model wi
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
 | release_basis | released_model | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is the sum of measured net masses of unique newly first-released complete models. It includes released closing FG. Delivery, reinspection, returns and repair do not add production. |
-| electric_energy | assembly_electricity; service_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Retain metered kWh and convert once using 1 kWh = 3.6 MJ. Rated equipment power is not measured energy. Energy is the physical meter-quantity property, not an asserted native property of an unresolved supply flow. Verify the actual provider flow and all native properties independently; if its compatible accounting convention differs, document the bridge and unit equivalence separately. Net calorific value is not a meter reading. |
+| electric_energy | assembly_electricity; service_electricity | Energy | MJ | Retain metered kWh and convert once using 1 kWh = 3.6 MJ. Rated equipment power is not measured energy. Energy is the physical meter-quantity property, not an asserted native property of an unresolved supply flow. Verify the actual provider flow and all native properties independently; if its compatible accounting convention differs, document the bridge and unit equivalence separately. Net calorific value is not a meter reading. |
 | supplied_article | component inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh each supplied article in its received condition. A supplied subassembly includes embedded hardware, coatings and adhesive once; decomposition is a non-additive composition bridge. Count needs the same article’s measured mass, never a natural-bone count or catalogue weight. |
 | fluid_state | water; service_water; cleaning_effluent; water_to_air | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Mass requires weighing or independent substance-specific density at the measured state. Already integrated liquid/gas volume is not multiplied by time; integrate only a genuine rate. Do not infer density from a secondary flow property or use water density for another substance. |
 
@@ -445,7 +445,7 @@ Conditional on actual physical inclusion. One printed leaflet as supplied, inclu
 Record actual purchased alternating-current electricity at the site voltage, geography and supply gate. Its flow UUID and provider remain unresolved; no CN grid identity is prescribed. Include actual tooling, inspection, ventilation, idle, start/stop and cleanup; raw kWh converts once to MJ. The stated Energy property describes physical metering only; resolve the actual supply flow and its native property convention independently, documenting any compatible conversion without treating calorific value as metered electricity.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Energy; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Use the single section 8 normalization result for this atomic exchange; preserve raw quantity and make no further division.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -643,7 +643,7 @@ The selected exchange is one complete synthetic human skeleton teaching model wi
 Record actual purchased alternating-current electricity at the site voltage, geography and supply gate. Its flow UUID and provider remain unresolved; no CN grid identity is prescribed. Include actual tooling, inspection, ventilation, idle, start/stop and cleanup; raw kWh converts once to MJ. The stated Energy property describes physical metering only; resolve the actual supply flow and its native property convention independently, documenting any compatible conversion without treating calorific value as metered electricity. Here record only actual post-release increments during H for original Qc, including held FG and failed repair.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Energy; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Use the single section 8 normalization result for this atomic exchange; preserve raw quantity and make no further division.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

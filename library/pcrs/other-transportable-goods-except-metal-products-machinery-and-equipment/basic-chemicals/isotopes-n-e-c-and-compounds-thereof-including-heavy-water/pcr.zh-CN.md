@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 采用 cp_mass，以经校准质量记录或有依据的毛重减组件皮重记录称量同批整体化学品净质量。Q 定义为本队列本期首次放行的正净质量；发运重量或容器数量不能代替 Q。 |
 | isotope_basis | reference product | Mass | kg | 分别保留同位素原子分数、化学含量和整体产品质量。不得将净质量乘以99原子百分数、delta 值或假设的化学纯度；不得把分母改成碳-13的质量。 |
 | small_mass | reference product | Mass | kg | 保留可追溯的称量、精度及不确定性；g 乘以0.001换算为 kg。销售包装规格不是实测批次质量或制造批量；放行前移除的样品不属于 Q。 |
-| electricity_basis | release_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | 电表读数保留 kWh；Units of energy 中1 kWh = 3.6 MJ。此技术属性只描述计量；链接前须验证所选供方流本身的属性链，能量单位相同不证明净热值属性或供方适用性。此计量支撑指向 Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`。 |
+| electricity_basis | release_electricity | Energy | kWh | 电表读数保留 kWh；Units of energy 中1 kWh = 3.6 MJ。此技术属性只描述计量；链接前须验证所选供方流本身的属性链，能量单位相同不证明净热值属性或供方适用性。此计量支撑指向 Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`。 |
 
 ## 5. 系统边界
 
@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 仅在实际电力可归属收货、质量评估和放行前储存时适用。记录实际电表与供方范围及共享分配依据；外部质量服务已含的电力不得再计入本地。
 
 - 选定流：质量放行场址供电
-- 流属性/单位：Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- 流属性/单位：Energy / kWh
 - 数量规则：本放行队列可归属的实测电量；除以 Q 前保留期初期末读数、日期、表计范围与 cp_burdens 分配；用量未知不等于零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -261,7 +261,7 @@ sync_with: pcr.en-US.md
 仅为实际放行后储存、退回评估或再发运用电，且未被其他供方、服务或电表分配重复包含。这是新增服务，不是新制造。
 
 - 选定流：质量放行场址供电
-- 流属性/单位：Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- 流属性/单位：Energy / kWh
 - 数量规则：用 cp_released_activity 采集可归属放行后电量；本期 Q 为零时仍保留原量，仅归属其原队列或单独披露的服务结果。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

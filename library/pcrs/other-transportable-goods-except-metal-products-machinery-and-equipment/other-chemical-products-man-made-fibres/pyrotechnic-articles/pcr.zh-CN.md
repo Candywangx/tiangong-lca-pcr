@@ -57,7 +57,7 @@ PYReO 2022 和 2024 年市场统计表将手持类单列，以类别平均质量
 | reference_net_mass | 参考产品 | 质量（Mass）`93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 通过 cp_cohort 使用完整密封整品的既有可追溯净质量记录；仅排除具有独立证据的外包装，不减去未经证明属于外包装的整品部分。数据采集不开展实物操作。 |
 | cohort_mass_basis | 所有清单行 | 质量 | kg | 分母为正的原始队列净质量 Qc。按件数转质量时须有整品实测或同质批次实测及抽样依据；全国类别平均质量不是本地实测值。 |
 | separate_outer_pack | box_purchased, box_first_nonpurchase, box_true_return, box_outward, discarded_outer_box | 质量 | kg | 每种实际包装分别具有实测质量及实物和负担账；不得假定每件商品一个箱，也不得减去估算包装质量。 |
-| accounting_energy | accounting_electricity | 能量（Energy）`f6811440-ee37-11de-8a39-0800200c9a66` | kWh | 保留既有核算用电电表记录的 kWh。能量单位组 `93a60a57-a3c8-11da-a746-0800200c9a66` 支持 1 kWh = 3.6 MJ。这只是计量依据，未来具体供方流的原生属性另行核实；相同能量单位组不能推出净热值属性。 |
+| accounting_energy | accounting_electricity | 能量（Energy） | kWh | 保留既有核算用电电表记录的 kWh。能量单位组 `93a60a57-a3c8-11da-a746-0800200c9a66` 支持 1 kWh = 3.6 MJ。这只是计量依据，未来具体供方流的原生属性另行核实；相同能量单位组不能推出净热值属性。 |
 | zero_current_placement | 参考产品 | 质量 | kg | 当期首次投放为零时不生成新的当期投放强度，不除以零。保留已投放库存及其负担；单独报告后续服务强度须具有有证据且为正的原始队列分母。 |
 
 ## 5. 系统边界

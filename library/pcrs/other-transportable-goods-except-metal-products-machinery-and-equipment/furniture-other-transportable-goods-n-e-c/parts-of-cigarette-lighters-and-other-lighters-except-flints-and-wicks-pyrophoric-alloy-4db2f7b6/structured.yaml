@@ -96,7 +96,7 @@ measurement_rules:
     applies_to: "release_electricity; post_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "kWh"
     rule: "Metered electrical energy is measured Energy, not a declaration of a supplier flow native property. Verified Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 has MJ reference and kWh factor 3.6: convert only if the actual provider requires MJ. Verify its native flow/property separately; shared units do not imply Net calorific value."
   - id: transport_units
@@ -839,18 +839,18 @@ data_sources:
     used_for: "General declared-unit, life-cycle completeness, primary-data, electricity/transport and allocation reasoning only. The explicit stock/cohort equations are this PCR collection protocol, not quoted Commission formulas or full-PEF certification."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85bc430932caa8b4938380d786ae1c8f6c258d8cd09d1a2ecc5ff28e2d33a384"
+  source_sha256: "sha256:dce6100a45f78cfb5edb683e19dbd4b0bb504daae37a1fac6ffcd569c933372f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8697"
+    - unit_id: "normative_8658"
       family: "system_boundary"
       span:
         start:
-          offset: 8697
+          offset: 8658
           line: 65
           column: 1
         end:
-          offset: 11679
+          offset: 11640
           line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A specified commissioned passive plastic cap received before its first standalone release; actual upstream fabrication and delivery are linked black boxes. |\n| starting_condition_role | Foreground collection boundary, not a burden-free life-cycle start. |\n| product_classification_scope | Only the dedicated passive replacement-cap subset of CPC 3.0 38995 / HS 9613.90. |\n| recursive_input_rule | An already released cap is merchandise/return with original burdens, not new production. Retain original identity; do not recursively claim another first release. Unreleased supplier caps need one bounded upstream inventory. |\n| upstream_dataset_requirement | One compatible inventory per actual supplier lot, including cap fabrication burdens, scrap treatment and declared upstream materials/energy. Require coverage of supplier packaging and transport or add uncovered activities once. No recipe or operational disassembly is required. |\n| disclosure | Declare supplier, physical gate, first release, inherited stock burdens, excluded downstream function and each unresolved coverage field. Show manufacturing and post-release services separately. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_first_release | first_release | Verify original producer and actual standalone first release using commissioned-production/acceptance records. If the supplier already released the cap as a saleable standalone part, use that original gate and dataset; a later receipt, relabelling, inspection, transfer or resale does not create Q. Do not omit real intervening activities: disclose a separate service layer. | `cbp-n334329` |\n| boundary_upstream | unreleased_cap | Keep manufacture opaque but burdened: supplier inventory must identify the same cap/material/lot and actual included gate. Do not infer resin processing, numerical yields or internal emissions from the classification source. Missing upstream activity stays unresolved; it is not an empty zero inventory. | `eu-pef-2021` |\n| boundary_perimeter | all processes | Use one explicit physical site perimeter for stocks. Goods outside it are outbound and cannot simultaneously remain inside closing stock merely because the producer retains ownership. Keep off-site ownership as a separate memorandum and include actual transport/services once. Internal movements cancel on consolidation. |  |\n| boundary_completeness | all processes | Include actual inspection, handling, packing, losses and waste treatment to first release, together with upstream provider inventories. Survey for additional utilities and direct emissions; add each actual species and compartment separately. Operational testing, ignition work and downstream appliance/use/end-of-life are outside this component dataset. Do not imply full-life-cycle PEF or component performance equivalence. | `eu-pef-2021` |\n\n"
@@ -870,11 +870,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8697
+              offset: 8658
               line: 65
               column: 1
             end:
-              offset: 8718
+              offset: 8679
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -890,15 +890,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32662"
+    - unit_id: "normative_32623"
       family: "allocation"
       span:
         start:
-          offset: 32662
+          offset: 32623
           line: 494
           column: 1
         end:
-          offset: 35881
+          offset: 35842
           line: 504
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | all processes | Subdivide by actual lot and activity before allocation. Do not invent co-products or avoided manufacture of a complete lighter. For shared burdens test subdivision/system expansion first; where infeasible use a justified underlying physical relationship, and only then another justified relationship. Document causal basis, all recipients, factors summing to one and sensitivity. Metered runtime/activity can support inspection electricity; cap mass alone does not prove causality. | `eu-pef-2021` |\n| allocation_inherited | all processes | For each physical original, cohort and exchange i, preserve B_open,i + B_external,i + B_new,i = B_current,i + B_close,i + B_transfer,i + B_other,i. B_external is only the remaining previously incurred share entering from outside, not a second original production. Closing, transfer and other destinations are mutually exclusive; each share is retired once. Maintain production and later-service layers separately and carry zero-output burdens forward with evidence. |  |\n| allocation_release_bridge | first_release; post_gate; packaging | Apply the burden identity separately to unassigned pre-release burden and later released-item custody/service books. The production result is the burden assigned to the whole first-release cohort divided by Q, including its justified share of rejects and handling; closing newly released goods are already inside that Q. The same assigned vector is carried as an internal handover into released-item history, not charged a second time. Physical closing stock can contain already assigned embodied burdens: retain them as non-additive history, distinct from the still-unassigned B_close share. In the later book, dispatch transfers embodied history to its original cohort recipient, never to new Q. For packaging the same principle prevents charging full manufacture on first use and again as closing stock/return. Do not remove reject burdens merely because the physical waste leaves; attribute actual losses and treatment to their production cohort or retain an evidenced pending share when Q=0. |  |\n| allocation_packaging | packaging | Physical receipt never proves a new environmental burden. For each carton/bag, including free or loaned receipts, document whether supplier coverage already includes production, delivery or service. Add each actually borne uncovered burden once; unknown supplier coverage is pending, not free. True returns keep their remaining original share, with only new transport/service added. No assumed reuse cycles, depreciation fractions or recycling credits; use actual service/cohort records and justify the allocation. | `eu-pef-2021` |\n| allocation_returns | post_gate | Original embodied production of opening released goods, returned goods and repeat dispatch belongs to original cohorts. Do not add it to current Q or re-charge it for each shipment. Any actual new storage/inspection/repacking and waste treatment is a separately measured service burden assigned to the appropriate cohort/recipient; it must not disappear or be charged twice. |  |\n\n"
@@ -918,11 +918,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32662
+              offset: 32623
               line: 494
               column: 1
             end:
-              offset: 32702
+              offset: 32663
               line: 494
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -938,15 +938,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47208"
+    - unit_id: "normative_47169"
       family: "validation"
       span:
         start:
-          offset: 47208
+          offset: 47169
           line: 539
           column: 1
         end:
-          offset: 49050
+          offset: 49011
           line: 549
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validation_scope | reference_product | Reject complete empty lighters, sleeves, multipurpose cases, packing boxes and metal casings as this reference product. Verify the loose dedicated plastic cap and actual first-release evidence; a customs code or supplier listing alone does not establish dataset applicability. | `cbp-n334329`; `cbp-m82869`; `cbp-i88260` |\n| validation_reference | all inventory rows | Require unique reference_product output, Q>0, bare mass excluding packaging and a single per 1 kg reference flow denominator. Explain before/after stock residuals; Q cancels between adjacent books. Old returns, released opening stock and dispatch do not create Q. |  |\n| validation_packaging | packaging | For each actual packaging material verify purchases, first non-purchase external receipts and same-item true returns independently, regardless of supplier inventory coverage. Close all physical destinations and stock. A missing supplier burden declaration is a data gap; actual borne transport, purchase and service burdens are counted once. |  |\n| validation_burdens | all processes | Verify exchange-wise inherited/new burden closure and mutually exclusive recipients, reverse same-period return transfers once and preserve original cohorts. Do not combine manufacturing and subsequent service layers without explicit boundaries and removal of duplicate embodied production. |  |\n| validation_identity | all inventory rows | A named unresolved candidate is not a verified provider. Keep unresolved UUIDs and support fields explicit, preserve bilingual atomic names and verify supplier native electricity property separately from metering Energy. Incomplete actual inventories cannot be represented as complete or approved. |  |\n\n"
@@ -966,11 +966,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47208
+              offset: 47169
               line: 539
               column: 1
             end:
-              offset: 47230
+              offset: 47191
               line: 539
               column: 23
           text: "## 9. Validation Rules"
@@ -990,232 +990,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_first_release"
       identity_kind: "explicit"
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 10031
+          offset: 9992
           line: 80
           column: 1
         end:
-          offset: 10466
+          offset: 10427
           line: 80
           column: 436
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 10467
+          offset: 10428
           line: 81
           column: 1
         end:
-          offset: 10827
+          offset: 10788
           line: 81
           column: 361
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_perimeter"
       identity_kind: "explicit"
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 10828
+          offset: 10789
           line: 82
           column: 1
         end:
-          offset: 11192
+          offset: 11153
           line: 82
           column: 365
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 11193
+          offset: 11154
           line: 83
           column: 1
         end:
-          offset: 11677
+          offset: 11638
           line: 83
           column: 485
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 32775
+          offset: 32736
           line: 498
           column: 1
         end:
-          offset: 33312
+          offset: 33273
           line: 498
           column: 538
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_inherited"
       identity_kind: "explicit"
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 33313
+          offset: 33274
           line: 499
           column: 1
         end:
-          offset: 33824
+          offset: 33785
           line: 499
           column: 512
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_release_bridge"
       identity_kind: "explicit"
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 33825
+          offset: 33786
           line: 500
           column: 1
         end:
-          offset: 34894
+          offset: 34855
           line: 500
           column: 1070
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 34895
+          offset: 34856
           line: 501
           column: 1
         end:
-          offset: 35464
+          offset: 35425
           line: 501
           column: 570
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_returns"
       identity_kind: "explicit"
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 35465
+          offset: 35426
           line: 502
           column: 1
         end:
-          offset: 35879
+          offset: 35840
           line: 502
           column: 415
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 47303
+          offset: 47264
           line: 543
           column: 1
         end:
-          offset: 47666
+          offset: 47627
           line: 543
           column: 364
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 47667
+          offset: 47628
           line: 544
           column: 1
         end:
-          offset: 47981
+          offset: 47942
           line: 544
           column: 315
     - pointer: "/validation_rules/2"
       rule_id: "validation_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 47982
+          offset: 47943
           line: 545
           column: 1
         end:
-          offset: 48365
+          offset: 48326
           line: 545
           column: 384
     - pointer: "/validation_rules/3"
       rule_id: "validation_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 48366
+          offset: 48327
           line: 546
           column: 1
         end:
-          offset: 48700
+          offset: 48661
           line: 546
           column: 335
     - pointer: "/validation_rules/4"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 48701
+          offset: 48662
           line: 547
           column: 1
         end:
-          offset: 49048
+          offset: 49009
           line: 547
           column: 348
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 8697
+          offset: 8658
           line: 65
           column: 1
         end:
-          offset: 8718
+          offset: 8679
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8697"
+      unit_id: "normative_8658"
       source_span:
         start:
-          offset: 8746
+          offset: 8707
           line: 69
           column: 1
         end:
-          offset: 9958
+          offset: 9919
           line: 76
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32662"
+      unit_id: "normative_32623"
       source_span:
         start:
-          offset: 32662
+          offset: 32623
           line: 494
           column: 1
         end:
-          offset: 32702
+          offset: 32663
           line: 494
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47208"
+      unit_id: "normative_47169"
       source_span:
         start:
-          offset: 47208
+          offset: 47169
           line: 539
           column: 1
         end:
-          offset: 47230
+          offset: 47191
           line: 539
           column: 23
 projection_metadata:
@@ -1225,5 +1225,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85bc430932caa8b4938380d786ae1c8f6c258d8cd09d1a2ecc5ff28e2d33a384"
-  generated_content_sha256: "sha256:5ba57e5405bd1b49b4715c358375904050af938f25390902bb5bef897fdd1e4e"
+    sha256: "sha256:dce6100a45f78cfb5edb683e19dbd4b0bb504daae37a1fac6ffcd569c933372f"
+  generated_content_sha256: "sha256:89f39c531160f10df704bc8ad035838114113747f1cb8f61f4e2d0c0e8ece128"

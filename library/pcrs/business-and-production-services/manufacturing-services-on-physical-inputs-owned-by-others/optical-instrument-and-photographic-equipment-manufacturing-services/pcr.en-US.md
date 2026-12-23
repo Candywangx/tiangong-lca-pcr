@@ -57,7 +57,7 @@ The service count and the physical glass inventory have separate roles. Retain t
 | --- | --- | --- | --- | --- |
 | accepted_item | finishing_service | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Count each distinct, positively accepted and handed-back completed window once in Q. A signed lot release must identify the accepted quantity and covered piece keys or segregated traceable sublot. Dispatch, invoice, rejected, open and still-held units are separate statuses. |
 | comparable_glass_mass | blank, returns, residuals and stock | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record comparable net glass mass. Preserve tare, calibration, state and uncertainty. For residues containing liquid or abrasive use only the supported glass mass in the glass balance. |
-| energy_basis | grid_power | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh or MJ | Keep the original units and time boundaries for measured electricity. Convert measured kWh to MJ only when needed using 1 kWh = 3.6 MJ. |
+| energy_basis | grid_power | Energy | kWh or MJ | Keep the original units and time boundaries for measured electricity. Convert measured kWh to MJ only when needed using 1 kWh = 3.6 MJ. |
 | water_basis | tap_water and wastewater_transfer | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Reconcile on the actual meter or transfer volume basis with source units retained. Convert litres to m3 by dividing by 1,000. Use a measured or supported density only where converting a confirmed liquid mass to volume. |
 
 ## 5. System Boundary

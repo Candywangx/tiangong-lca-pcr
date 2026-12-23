@@ -120,7 +120,7 @@ measurement_rules:
     applies_to: "electricity rows"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "MJ"
     rule: "Convert raw kWh to MJ using 3.6 before attribution and normalize_once. This is metered technical energy, linked to Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, not a claim about an unresolved supplier flow's native property. Verify that property independently before linkage; shared unit groups do not prove net calorific value. Do not infer electricity mass."
   - id: air_volume
@@ -198,7 +198,7 @@ process_inventory:
           role: "Winding and clearing electricity"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Meter this stage including suction, start/stop, failed runs, idle operation and cleanup. Metered AC is recorded at the point of use; its supplier flow UUID and native reference property remain unresolved; voltage, supply technology, generation mix, provider geography, delivery boundary and line-loss allocation are unspecified. Link actual supply separately; exclude compressor electricity already included in purchased compressed air and assign other-function exclusive equipment separately. Quantity execution: Use normalize_once with cp_winding_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently."
           amount:
             expression: "Collected exchange per reference flow."
@@ -557,7 +557,7 @@ process_inventory:
           role: "Cut collection and sorting electricity"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Meter this stage including suction, start/stop, failed runs, idle operation and cleanup. Metered AC is recorded at the point of use; its supplier flow UUID and native reference property remain unresolved; voltage, supply technology, generation mix, provider geography, delivery boundary and line-loss allocation are unspecified. Link actual supply separately; exclude compressor electricity already included in purchased compressed air and assign other-function exclusive equipment separately. Quantity execution: Use normalize_once with cp_sort_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently."
           amount:
             expression: "Collected exchange per reference flow."
@@ -684,7 +684,7 @@ process_inventory:
           role: "Released-cohort packing and storage electricity"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Meter this stage including suction, start/stop, failed runs, idle operation and cleanup. Metered AC is recorded at the point of use; its supplier flow UUID and native reference property remain unresolved; voltage, supply technology, generation mix, provider geography, delivery boundary and line-loss allocation are unspecified. Link actual supply separately; exclude compressor electricity already included in purchased compressed air and assign other-function exclusive equipment separately. Quantity execution: Use normalize_once with cp_service_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently."
           amount:
             expression: "Collected exchange per reference flow."
@@ -1320,18 +1320,18 @@ data_sources:
     used_for: "Independent field observation of received hard spun-yarn waste, auto-winder fault removal and coexistence of wool/blended streams; not proof of this lot's species, finish, modern quantities or receiver/legal acceptance"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8823d9b5b51c02b06b0600023497b36a0e9f8defe4536ee4af4fd4f629422cf0"
+  source_sha256: "sha256:ba7572093d8e58628918a5dffba43af1ad65dfe9b3d04b2066418a3ca35f4c90"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8900"
+    - unit_id: "normative_8861"
       family: "system_boundary"
       span:
         start:
-          offset: 8900
+          offset: 8861
           line: 69
           column: 1
         end:
-          offset: 13777
+          offset: 13738
           line: 94
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Already manufactured undyed unwaxed 100% sheep-wool singles, steam-relaxed upstream and supplied on spinning bobbins; prior oil/moisture disclosed |\n| starting_condition_role | Actual feed to the winding source process that forms yarn cuts; not purchased finished recovery feedstock |\n| product_classification_scope | A narrow non-garnetted spun-wool-yarn waste candidate under39212; noils26140 and garnetted stock39213 excluded |\n| recursive_input_rule | Do not replace the declared manufactured-yarn feed by purchased cuts or a zero-burden recycled-fibre average. Rework and returns preserve their original history and cancel internal transfers. |\n| upstream_dataset_requirement | One compatible supplier chain for wool husbandry/shearing/scouring/top-making/spinning/prior relaxation; actual utility, maintenance and packaging/treatment suppliers with no duplicated unit operation |\n| disclosure | Site, period, source winding gate, initial supply condition, first-release gate, service cohorts, gross and attributed ledgers, all stocks, excluded routes, utilities, legal/receiver status and evidence gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_source | joint_winding | Include receipt, bobbin handling, winding, sensing, actual clearing cuts, rejoining, suction and source segregation. Preserve the full main-yarn/cuts/reject output ledger even when only a small share of burdens is attributed to cuts. | woolmark-spinning-2020 |\n| boundary_acceptance | cut_acceptance | Include dedicated collection, identified closed-container transfer, manual sorting, contamination tests, net weighing and first-release decision against a named receiver specification. A market description alone is not proof of legal or technical acceptance. | woolmark-spinning-2020; nfc-hard-waste |\n| boundary_service | release_service | Retain all actual packing, storage, handling, dispatch, external returns and incremental rework. Attribute these to original released cohorts using Q_c; do not rename dispatch or reinspection as manufacture. |  |\n| boundary_utilities | all processes | This selected route has upstream steam-relaxed feed, no new steam setting, no dyeing/washing/waxing and no garnetting. Retain existing grease/oil and moisture in the feed. Actual in-boundary steam, fuel, humidification, coolant, cleaning formulation, compressor or additional material requires an explicit process extension with each purchased preparation, utility, waste and emission species; preserve its real load while reporting uncovered scope. Never copy an assumed boiler or silently zero a real operation. | woolmark-spinning-2020 |\n| boundary_inheritance | raw and intermediate stocks | Retain failed lots, Q0 periods, starts/stops, idle/cleanup, rework and all opening/closing WIP and unused non-WIP material. Each physical transfer carries its own inherited exchange vector. Document whether raw records are gross or already net; do not deduct stock a second time. No Q0 inventory is erased or converted into a fabricated per-kg value. |  |\n| boundary_gates | manufacturing; FG; combined system | Q is an internal first-release transfer from manufacture to FG, not a second external production term. Reconcile manufacture through Q and closing WIP, FG through openingFG+Q+returns and closingFG+gross shipments+real losses, then cancel internal Q/transfers at the combined physical gate. Production, FG and combined gates use identical moisture/tare/cohort definitions. |  |\n| boundary_legal | dataset function and receiver | Declare the recovered-material supply function separately from any waste-treatment service. Verify the actual legal waste/product state, receiver permissions, acceptance tests, contract, ownership and common-gate value. Do not assume exemption, end-of-waste status, a positive price, an eligible treatment service or an avoided virgin-wool credit. Negative-value treatment routes require their own functional boundary before use. | ilcd-allocation-2010 |\n| boundary_atomic | inventory and upstream interfaces | Each row is one actual supplied article/preparation/material or one waste/emission. Whole purchased preparations are acquired once; constituent, moisture and oil assays are non-additive subledgers. Add a separate card for every real unlisted input/output. A mixed-output total and its source partitions cannot be overlapping additional providers. |  |\n| boundary_handover | cut_acceptance; release_service | Verify source-site manufacture, contractor identity/processes and actual first-release/receiver handovers. First release and handover retain spun-yarn offcuts; garnetting, mixed fibre and recovered articles are excluded. Transfers, resale and reinspection cannot create Q. | unido-hard-waste |\n\n"
@@ -1351,11 +1351,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8900
+              offset: 8861
               line: 69
               column: 1
             end:
-              offset: 8921
+              offset: 8882
               line: 69
               column: 22
           text: "## 5. System Boundary"
@@ -1371,15 +1371,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52085"
+    - unit_id: "normative_51929"
       family: "allocation"
       span:
         start:
-          offset: 52085
+          offset: 51929
           line: 759
           column: 1
         end:
-          offset: 54768
+          offset: 54612
           line: 769
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_applicability | attributional multi-output winding | Use this hierarchy only where attributional multifunctionality genuinely requires allocation. First establish the functions, physical source operation and recovery/treatment status; the shared waste category or existence of a buyer alone does not decide allocation. Keep full gross V_j separately from attributed A_j. | ilcd-allocation-2010 |\n| allocation_subdivision | all exchanges | First use actual subdivision and independent metering, then defensible virtual subdivision. Dedicated cut collection/sorting goes to cuts; main-yarn-only cones and finishing go to main yarn. For each remaining exchange test the determining physical causal relationship to each function, including actual machine time, tension/control or other evidenced drivers; mass fraction by itself is not proof. | ilcd-allocation-2010 |\n| allocation_residual | only remaining common-process exchanges | Only genuinely remaining exchanges use a justified second criterion: contemporaneous market values for every real co-function in the exact state and at the same common-process exit/entry gate. Remove downstream sorting/packing/transport value added; document derivation when that gate has no traded price. For residual exchange j only, a_cuts,j = gate_value_cuts / sum(gate_value_functions). Keep currencies, period, quantities, negative-value cases, representativeness and sensitivity; do not select physical or economic allocation arbitrarily or apply a single universal share to causally distinct exchanges. | ilcd-allocation-2010 |\n| allocation_upstream | feed and inherited activity | Apply the evidenced per-exchange attribution once to the received yarn supplier vector and included common-stage activities; do not acquire cut feed a second time or repeat the supplier spinning/relaxation process. Preserve shares summing to one across the real functions, direct burdens, generating-stage waste treatment and gross physical yields. Existing allocated supplier burdens are not allocated again as if newly unallocated data. | ilcd-allocation-2010 |\n| allocation_services | released cohorts | Assign exclusive service events directly to their original released cohort; shared services require the same exchange-specific causality hierarchy. Actual residence exposure H may inform storage allocation but normalization still uses original Q_c. No re-release or returned shipment creates Q. Do not credit avoided wool, energy or waste treatment without a separately justified model outside this PCR. | ilcd-allocation-2010 |\n\n"
@@ -1399,11 +1399,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52085
+              offset: 51929
               line: 759
               column: 1
             end:
-              offset: 52125
+              offset: 51969
               line: 759
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1419,15 +1419,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_76665"
+    - unit_id: "normative_76509"
       family: "validation"
       span:
         start:
-          offset: 76665
+          offset: 76509
           line: 814
           column: 1
         end:
-          offset: 79432
+          offset: 79276
           line: 827
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | dataset | Require every reference qualifier and the single sheep-wool winding-cut boundary. Noils, carding-only waste, spinning fly, garnetting, other species/blends or excluded treatments are uncovered. Preserve actual unapproved process loads instead of omitting them. | un-cpc3-notes-2025; woolmark-spinning-2020; nfc-hard-waste |\n| validate_reference | reference_cuts | Use one linked product output at1 kg; Q is the measured first-release net mass with matching EN/ZH definitions and no packaging. ClosingFG, reinspection, dispatch and returns cannot inflate Q. An unresolved core native identity cannot be reported as verified coverage. |  |\n| validate_normalization | all inventory rows | Require complete unnormalised raw units and stock/causal attribution before the sole normalization. Check every card/protocol/calculation agrees; no second A/Q, no H denominator and no per-unit Q0 result. |  |\n| validate_physical | manufacturing; FG; combined gates | Reconcile independent whole mass, dry wool, free water, oil and actual contaminants; inspect actual relevant elements/species if claimed. Manufacturing Q and FG transfer cancel on consolidation. Never solve both moisture and dust with one residual or equate particulate/COD/VOC indicators with an invented chemical species. |  |\n| validate_stocks | all lots | Inspect inherited vectors for every opening/closing WIP and unused non-WIP stock, gross/net flags and original FG/returned cohorts. Keep failed, cleanup and idle burdens; reverse original delivery assignment before actual return/rework attribution. |  |\n| validate_packaging | each real packaging article | Require the complete I/P/N/ER/S/EO/W balance, same-article return provenance and supplier-burden reconciliation for bobbins, cones and sacks separately. Add exact real missing components and outgoing flows; no component/tare enters product Q or becomes an automatic credit or duplicate acquisition. |  |\n| validate_allocation | each attributed exchange | Verify attributional applicability, actual/virtual subdivision, exchange-specific determining physical causality and only remaining common-gate values at actual state/time. Reject arbitrary mass/economic shares, double supplier allocation or a missing real co-function. | ilcd-allocation-2010 |\n| validate_interfaces | native identities and datasets | Match all basename, route/form, species, CAS, geography, medium, type and property restrictions; a query or direct-read success alone is insufficient. Check supply/treatment functions and utility boundaries independently; physical diagnostic outputs and source partitions must not create duplicate providers. |  |\n\n"
@@ -1447,11 +1447,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 76665
+              offset: 76509
               line: 814
               column: 1
             end:
-              offset: 76687
+              offset: 76531
               line: 814
               column: 23
           text: "## 9. Validation Rules"
@@ -1471,336 +1471,336 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_source"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 10196
+          offset: 10157
           line: 84
           column: 1
         end:
-          offset: 10492
+          offset: 10453
           line: 84
           column: 297
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 10493
+          offset: 10454
           line: 85
           column: 1
         end:
-          offset: 10835
+          offset: 10796
           line: 85
           column: 343
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_service"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 10836
+          offset: 10797
           line: 86
           column: 1
         end:
-          offset: 11087
+          offset: 11048
           line: 86
           column: 252
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 11088
+          offset: 11049
           line: 87
           column: 1
         end:
-          offset: 11667
+          offset: 11628
           line: 87
           column: 580
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_inheritance"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 11668
+          offset: 11629
           line: 88
           column: 1
         end:
-          offset: 12078
+          offset: 12039
           line: 88
           column: 411
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_gates"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 12079
+          offset: 12040
           line: 89
           column: 1
         end:
-          offset: 12511
+          offset: 12472
           line: 89
           column: 433
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_legal"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 12512
+          offset: 12473
           line: 90
           column: 1
         end:
-          offset: 13017
+          offset: 12978
           line: 90
           column: 506
     - pointer: "/system_boundary/rules/7"
       rule_id: "boundary_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 13018
+          offset: 12979
           line: 91
           column: 1
         end:
-          offset: 13425
+          offset: 13386
           line: 91
           column: 408
     - pointer: "/system_boundary/rules/8"
       rule_id: "boundary_handover"
       identity_kind: "explicit"
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 13426
+          offset: 13387
           line: 92
           column: 1
         end:
-          offset: 13775
+          offset: 13736
           line: 92
           column: 350
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 52198
+          offset: 52042
           line: 763
           column: 1
         end:
-          offset: 52606
+          offset: 52450
           line: 763
           column: 409
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 52607
+          offset: 52451
           line: 764
           column: 1
         end:
-          offset: 53074
+          offset: 52918
           line: 764
           column: 468
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 53075
+          offset: 52919
           line: 765
           column: 1
         end:
-          offset: 53776
+          offset: 53620
           line: 765
           column: 702
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 53777
+          offset: 53621
           line: 766
           column: 1
         end:
-          offset: 54294
+          offset: 54138
           line: 766
           column: 518
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_services"
       identity_kind: "explicit"
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 54295
+          offset: 54139
           line: 767
           column: 1
         end:
-          offset: 54766
+          offset: 54610
           line: 767
           column: 472
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 76760
+          offset: 76604
           line: 818
           column: 1
         end:
-          offset: 77112
+          offset: 76956
           line: 818
           column: 353
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 77113
+          offset: 76957
           line: 819
           column: 1
         end:
-          offset: 77426
+          offset: 77270
           line: 819
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validate_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 77427
+          offset: 77271
           line: 820
           column: 1
         end:
-          offset: 77684
+          offset: 77528
           line: 820
           column: 258
     - pointer: "/validation_rules/3"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 77685
+          offset: 77529
           line: 821
           column: 1
         end:
-          offset: 78071
+          offset: 77915
           line: 821
           column: 387
     - pointer: "/validation_rules/4"
       rule_id: "validate_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 78072
+          offset: 77916
           line: 822
           column: 1
         end:
-          offset: 78356
+          offset: 78200
           line: 822
           column: 285
     - pointer: "/validation_rules/5"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 78357
+          offset: 78201
           line: 823
           column: 1
         end:
-          offset: 78713
+          offset: 78557
           line: 823
           column: 357
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 78714
+          offset: 78558
           line: 824
           column: 1
         end:
-          offset: 79059
+          offset: 78903
           line: 824
           column: 346
     - pointer: "/validation_rules/7"
       rule_id: "validate_interfaces"
       identity_kind: "explicit"
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 79060
+          offset: 78904
           line: 825
           column: 1
         end:
-          offset: 79430
+          offset: 79274
           line: 825
           column: 371
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 8900
+          offset: 8861
           line: 69
           column: 1
         end:
-          offset: 8921
+          offset: 8882
           line: 69
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8900"
+      unit_id: "normative_8861"
       source_span:
         start:
-          offset: 8949
+          offset: 8910
           line: 73
           column: 1
         end:
-          offset: 10123
+          offset: 10084
           line: 80
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52085"
+      unit_id: "normative_51929"
       source_span:
         start:
-          offset: 52085
+          offset: 51929
           line: 759
           column: 1
         end:
-          offset: 52125
+          offset: 51969
           line: 759
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_76665"
+      unit_id: "normative_76509"
       source_span:
         start:
-          offset: 76665
+          offset: 76509
           line: 814
           column: 1
         end:
-          offset: 76687
+          offset: 76531
           line: 814
           column: 23
 projection_metadata:
@@ -1810,5 +1810,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8823d9b5b51c02b06b0600023497b36a0e9f8defe4536ee4af4fd4f629422cf0"
-  generated_content_sha256: "sha256:9a664d458ee879e662750ec4c3460b5cafb1a9584d9f625264560dc66291cdf0"
+    sha256: "sha256:ba7572093d8e58628918a5dffba43af1ad65dfe9b3d04b2066418a3ca35f4c90"
+  generated_content_sha256: "sha256:dc23c8078f1f5c0bd6cdd3b480c21d95858499dfc418507879a63c3ea8545756"

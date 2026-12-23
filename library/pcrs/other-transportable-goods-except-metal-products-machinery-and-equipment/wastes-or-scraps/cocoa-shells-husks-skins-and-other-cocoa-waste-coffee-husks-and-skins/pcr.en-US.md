@@ -67,7 +67,7 @@ The supplied whole fraction is weighed net of packaging. Whole means the complet
 | measurement_raw | all inventory rows | actual exchange property | raw unit then conversion | Collect raw amounts before attribution or division; use raw_conversion and inventory_once. Integrated quantities are not rates. Every count-to-mass conversion requires actual article mass and configuration; no assumed single-item kg. |
 | measurement_water | whole supplied fraction and water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep the whole wet mass as one physical ledger and assays as non-additive subaccounts. Independently measure relevant water/species; no mass-residual shortcut. |
 
-Mass metrology uses Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, reference kg. Energy metrology uses Energy `f6811440-ee37-11de-8a39-0800200c9a66`, Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, reference MJ; 1 kWh = 3.6 MJ. Metered electricity is electrical energy, not a calorific-value assumption. These verified support records do not identify any electricity supplier or selected product flow; a later provider binding must independently verify its native property and conversion compatibility. All mass cards use the mass unit group; energy cards use the energy unit group. Fuel-specific gross/net calorific values require separate measured fuel evidence and native-property verification.
+Mass metrology uses Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, reference kg. Metered energy uses Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, reference MJ; 1 kWh = 3.6 MJ. Metered electricity is electrical energy, not a calorific-value assumption. These verified support records do not identify any electricity supplier or selected product flow; a later provider binding must independently verify its native property and conversion compatibility. All mass cards use the mass unit group; energy cards use the energy unit group. Fuel-specific gross/net calorific values require separate measured fuel evidence and native-property verification.
 
 ## 5. System Boundary
 
@@ -127,7 +127,7 @@ Whole received beans include shell and nib in one purchase; moisture, adherent p
 Meter cleaning, separation and actual preheater drives independently of dedicated shell handling. Preserve voltage, grid location, period and provider; an electricity identity would not establish provider compatibility. When this physical exchange occurs; absence must be demonstrated from the actual route. The amount field is the physical exchange on the same reference mass basis while full raw grossV remains retained. Section 8 inventory_once is the sole A/Q computation for environmental vectors; this card references that same result without re-division. Physical exits and co-products never receive an environmental allocation share; any unit physical display divides the unscaled grossV by the same Q once only.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured complete physical quantity of this exchange presented on the declared reference basis; environmental burden is attributed separately under cp_joint_inventory.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
@@ -142,7 +142,7 @@ Meter cleaning, separation and actual preheater drives independently of dedicate
 Only actual externally supplied or separately modelled preheating heat crosses this row. Measure useful enthalpy delivery, carrier state, mass, supply/return temperature and pressure and condensate convention. Do not infer a boiler, steam purchase or fuel input from the word preheating. When this physical exchange occurs; absence must be demonstrated from the actual route. The amount field is the physical exchange on the same reference mass basis while full raw grossV remains retained. Section 8 inventory_once is the sole A/Q computation for environmental vectors; this card references that same result without re-division. Physical exits and co-products never receive an environmental allocation share; any unit physical display divides the unscaled grossV by the same Q once only.
 
 - Selected flow: Useful process heat
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured complete physical quantity of this exchange presented on the declared reference basis; environmental burden is attributed separately under cp_joint_inventory.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
@@ -475,7 +475,7 @@ Same whole take-off state as shell_takeoff: dried-bean source, microniser prehea
 Meter dedicated shell conveyance, actual screening, ventilation, weighing, storage and delivery handling. Include failed lots, idle intervals, start/stop and cleanup, with actual causal service attribution. When this physical exchange occurs; absence must be demonstrated from the actual route. The amount field is the physical exchange on the same reference mass basis while full raw grossV remains retained. Section 8 inventory_once is the sole A/Q computation for environmental vectors; this card references that same result without re-division. Physical exits and co-products never receive an environmental allocation share; any unit physical display divides the unscaled grossV by the same Q once only.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured complete physical quantity of this exchange presented on the declared reference basis; environmental burden is attributed separately under cp_shell_inventory.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
@@ -490,7 +490,7 @@ Meter dedicated shell conveyance, actual screening, ventilation, weighing, stora
 Only if actual additional drying or temperature conditioning occurs before the selected gate. Preserve this physical operation even if it invalidates the proposed state; verify the modified product and endpoint before use. Record carrier mass, enthalpy, state, return and provider convention; no default sterilisation or energy intensity. When this physical exchange occurs; absence must be demonstrated from the actual route. The amount field is the physical exchange on the same reference mass basis while full raw grossV remains retained. Section 8 inventory_once is the sole A/Q computation for environmental vectors; this card references that same result without re-division. Physical exits and co-products never receive an environmental allocation share; any unit physical display divides the unscaled grossV by the same Q once only.
 
 - Selected flow: Useful process heat
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured complete physical quantity of this exchange presented on the declared reference basis; environmental burden is attributed separately under cp_shell_inventory.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

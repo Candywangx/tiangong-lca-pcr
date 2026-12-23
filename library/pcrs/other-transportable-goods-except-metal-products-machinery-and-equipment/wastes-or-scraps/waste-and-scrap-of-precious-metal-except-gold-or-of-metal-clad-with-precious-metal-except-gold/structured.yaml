@@ -208,8 +208,8 @@ process_inventory:
           role: "Metered alternating-current electricity"
           name: "Metered alternating-current electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
-          description: "Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Collect technical Energy, not an assumed supplier native property: Energy f6811440-ee37-11de-8a39-0800200c9a66 references Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site."
+          property_unit: "Energy / MJ"
+          description: "Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Record meter readings independently of the supplier flow property. Use Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site."
           amount:
             expression: "Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided."
             value_mode: "calculated_value"
@@ -280,8 +280,8 @@ process_inventory:
           role: "Metered alternating-current electricity"
           name: "Metered alternating-current electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
-          description: "Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Collect technical Energy, not an assumed supplier native property: Energy f6811440-ee37-11de-8a39-0800200c9a66 references Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site."
+          property_unit: "Energy / MJ"
+          description: "Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Record meter readings independently of the supplier flow property. Use Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site."
           amount:
             expression: "Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided."
             value_mode: "calculated_value"
@@ -394,8 +394,8 @@ process_inventory:
           role: "Metered alternating-current electricity"
           name: "Metered alternating-current electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
-          description: "Record actual original-cohort service electricity with original Q_c and observed H, never a new production amount. The supplier flow UUID remains unresolved; collection uses technical Energy f6811440-ee37-11de-8a39-0800200c9a66 and Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; measured kWh converts once by 3.6. Verify the actual supplier native property, unit chain, voltage, mix and geography before binding; do not infer net calorific value from the unit group."
+          property_unit: "Energy / MJ"
+          description: "Record actual original-cohort service electricity with original Q_c and observed H, never a new production amount. The supplier flow UUID remains unresolved; record metered energy using Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, MJ; measured kWh converts once by 3.6. Verify the actual supplier native property, unit chain, voltage, mix and geography before binding; do not infer net calorific value from the unit group."
           amount:
             expression: "Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided."
             value_mode: "calculated_value"
@@ -843,7 +843,7 @@ data_sources:
     used_for: "July 2023 v2 §§2,4–6: acceptance discretion, origin/description, delivery/settlement distinction and potential outsourced assay; no universal minimum LCA lot"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60e7354f0f19328f53d87a5382e86f9c19e3cc25c0f028b78a6caa63b036d037"
+  source_sha256: "sha256:1198de458825b229517fb532e7eb2a7bc5464d90eb8192eb48b4a542a36d8711"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6232"
@@ -894,15 +894,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39686"
+    - unit_id: "normative_39415"
       family: "allocation"
       span:
         start:
-          offset: 39686
+          offset: 39415
           line: 428
           column: 1
         end:
-          offset: 41683
+          offset: 41412
           line: 437
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| al_framework | all burden attribution | Apply only attributional modelling where allocation is justified. First identify the actual joint cutting gate, co-produced blank and offcut states, periods and complete inputs/losses; do not convert classification, monetary value or a refinery payout into a zero-history cutoff or recovery credit. | `jrc-ilcd-2010` |\n| al_subdivide | dedicated operations and identifiable exchanges | Separate physically dedicated offcut segregation, inspection and handling; virtually subdivide exclusively related exchanges when justified by process records. Assign blank-only finishing to blanks rather than forcing it into the offcut product. Do not allocate a gross material balance. | `jrc-ilcd-2010` |\n| al_causality | each remaining shared exchange | For each remaining shared exchange independently identify and quantify its determining physical causal relationship to outputs, including direct material content and actual limiting service/time factors as applicable. Sheet material embodied in offcuts keeps its related upstream vector; account for losses before choosing shares. Cutting geometry alone does not prove the same allocation for sheet, tooling, lighting and storage. No arbitrary choice of mass versus price. | `jrc-ilcd-2010` |\n| al_residual | only genuinely unresolved shared burdens | Only residual flows for which subdivision and determining physical causality cannot resolve attribution may use justified economic allocation at the same common process gate, actual material state and contemporaneous period. Derive comparable gate values excluding downstream refining, transport and conditioning; disclose prices, uncertainty and sensitivity. No fixed percentage, automatic economic allocation or later refined-silver value as scrap-gate price. Reconcile shares and conservation for every original exchange. | `jrc-ilcd-2010` |\n\n"
@@ -922,11 +922,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39686
+              offset: 39415
               line: 428
               column: 1
             end:
-              offset: 39726
+              offset: 39455
               line: 428
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -942,15 +942,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53794"
+    - unit_id: "normative_53523"
       family: "validation"
       span:
         start:
-          offset: 53794
+          offset: 53523
           line: 471
           column: 1
         end:
-          offset: 55560
+          offset: 55289
           line: 480
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| vr_scope | reference feed | Verify single Ag-Cu sheet-fabrication solid offcuts, no intentional gold/coating, exclusion of ash/filings/sweeps, actual cold-cut origin, receiver requirements and first acceptance per lot; a mismatch cannot use this reference. Verify the fixed grade, complete assay, temper, thickness and original shear configuration independently; supplier marketing cannot settle batch applicability or receiver acceptance. | `un-cpc3-2025`; `mw-scrap`; `brepohl-scrap`; `mw-plate`; `mw-alloys`; `mw-terms` |\n| vr_measure | all amounts and stocks | Check unique Q, original row units, actual conversions, single A/Q, original-Q_c service and Q0 retention; independently close manufacturing/FG/consolidated total mass, every relevant element and each packaging pool. Reject duplicate closing-FG production, components added to whole, duplicate provider or multi-unknown residual fitting. | `jrc-ilcd-2010` |\n| vr_allocation | burden attribution | Check dedicated/virtual subdivision then determining physical causality for every exchange; same-gate same-state contemporaneous economic value only for genuine residuals. Insufficient evidence requires review; engineering checks are not scientific acceptance. No fixed shares, zero history or substitution credit. | `jrc-ilcd-2010` |\n| vr_native | inventory exchanges | Check atomic identity, official Chinese display, complete native restrictions and actual provider/version-property-unit chain. Each actual added substance needs its own card. Air element flows cannot replace captured dust or unknown species/compartment; prefer species-specific flows where LCIA distinguishes them. | `jrc-ilcd-2010` |\n\n"
@@ -970,11 +970,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53794
+              offset: 53523
               line: 471
               column: 1
             end:
-              offset: 53816
+              offset: 53545
               line: 471
               column: 23
           text: "## 9. Validation Rules"
@@ -1098,105 +1098,105 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_framework"
       identity_kind: "explicit"
-      unit_id: "normative_39686"
+      unit_id: "normative_39415"
       source_span:
         start:
-          offset: 39799
+          offset: 39528
           line: 432
           column: 1
         end:
-          offset: 40159
+          offset: 39888
           line: 432
           column: 361
     - pointer: "/allocation_rules/1"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_39686"
+      unit_id: "normative_39415"
       source_span:
         start:
-          offset: 40160
+          offset: 39889
           line: 433
           column: 1
         end:
-          offset: 40534
+          offset: 40263
           line: 433
           column: 375
     - pointer: "/allocation_rules/2"
       rule_id: "al_causality"
       identity_kind: "explicit"
-      unit_id: "normative_39686"
+      unit_id: "normative_39415"
       source_span:
         start:
-          offset: 40535
+          offset: 40264
           line: 434
           column: 1
         end:
-          offset: 41077
+          offset: 40806
           line: 434
           column: 543
     - pointer: "/allocation_rules/3"
       rule_id: "al_residual"
       identity_kind: "explicit"
-      unit_id: "normative_39686"
+      unit_id: "normative_39415"
       source_span:
         start:
-          offset: 41078
+          offset: 40807
           line: 435
           column: 1
         end:
-          offset: 41681
+          offset: 41410
           line: 435
           column: 604
     - pointer: "/validation_rules/0"
       rule_id: "vr_scope"
       identity_kind: "explicit"
-      unit_id: "normative_53794"
+      unit_id: "normative_53523"
       source_span:
         start:
-          offset: 53889
+          offset: 53618
           line: 475
           column: 1
         end:
-          offset: 54415
+          offset: 54144
           line: 475
           column: 527
     - pointer: "/validation_rules/1"
       rule_id: "vr_measure"
       identity_kind: "explicit"
-      unit_id: "normative_53794"
+      unit_id: "normative_53523"
       source_span:
         start:
-          offset: 54416
+          offset: 54145
           line: 476
           column: 1
         end:
-          offset: 54813
+          offset: 54542
           line: 476
           column: 398
     - pointer: "/validation_rules/2"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53794"
+      unit_id: "normative_53523"
       source_span:
         start:
-          offset: 54814
+          offset: 54543
           line: 477
           column: 1
         end:
-          offset: 55187
+          offset: 54916
           line: 477
           column: 374
     - pointer: "/validation_rules/3"
       rule_id: "vr_native"
       identity_kind: "explicit"
-      unit_id: "normative_53794"
+      unit_id: "normative_53523"
       source_span:
         start:
-          offset: 55188
+          offset: 54917
           line: 478
           column: 1
         end:
-          offset: 55558
+          offset: 55287
           line: 478
           column: 371
   diagnostics:
@@ -1226,26 +1226,26 @@ normative_context:
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39686"
+      unit_id: "normative_39415"
       source_span:
         start:
-          offset: 39686
+          offset: 39415
           line: 428
           column: 1
         end:
-          offset: 39726
+          offset: 39455
           line: 428
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53794"
+      unit_id: "normative_53523"
       source_span:
         start:
-          offset: 53794
+          offset: 53523
           line: 471
           column: 1
         end:
-          offset: 53816
+          offset: 53545
           line: 471
           column: 23
 projection_metadata:
@@ -1255,5 +1255,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60e7354f0f19328f53d87a5382e86f9c19e3cc25c0f028b78a6caa63b036d037"
-  generated_content_sha256: "sha256:623d824916e3d5dee7d8f584ce6a6f8cada9aadf70a0547a76879f2fa834a98d"
+    sha256: "sha256:1198de458825b229517fb532e7eb2a7bc5464d90eb8192eb48b4a542a36d8711"
+  generated_content_sha256: "sha256:b608744a315d2c868f2adb352a4f5d1c7a0293d4d2638c60df8e40e5f863c81a"

@@ -115,7 +115,7 @@ measurement_rules:
     applies_to: "accounting_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "kWh"
     rule: "Preserve existing metered accounting-electricity kWh. Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 supports 1 kWh = 3.6 MJ. This is measurement support; qualify the eventual supplier flow's native property separately. A shared energy unit group does not imply net calorific value."
   - id: zero_current_placement
@@ -619,18 +619,18 @@ data_sources:
     used_for: "Independently inspected boundary/disclosure, actual reusable-pack lifecycle attribution and allocation/subdivision principles. No full PEF conformity or source example weights/reuse rates/credits adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ade412385c46bc47a99cd160d716693f6b2cbc761033b36e803a52cf9f5f1c37"
+  source_sha256: "sha256:e22369c9434f04067b3b1047ae8023887f4add9e3581f3d33e5d76fbf8b3e08d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7530"
+    - unit_id: "normative_7491"
       family: "system_boundary"
       span:
         start:
-          offset: 7530
+          offset: 7491
           line: 63
           column: 1
         end:
-          offset: 16752
+          offset: 16713
           line: 113
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Complete sealed finished articles with documentary prior-French-placement state, inherited environmental burdens and external-pack coverage; prior foreign factory release is permitted. |\n| starting_condition_role | Finished-product environmental accounting interface, not a zero-burden starting material or a newly manufactured product. |\n| product_classification_scope | Bounded hand-held civilian maritime product within 35460; frozen June 2025 coordinate with classification-only October 2026 corroboration. |\n| recursive_input_rule | Link a compatible complete whole-product environmental bundle once; no internal reconstruction and no repeated first-French-placement gate for an already French-placed article. |\n| upstream_dataset_requirement | Compatible whole finished-product inventory, reference amount/property/unit, state, temporal relevance and actual pack/service coverage; missing coverage is a qualification gap. |\n| disclosure | Declare cohort, national issuer/year, responsible role, anonymous custody perimeter, prior placement, inherited burdens and actual handoffs with supplier/pack/service overlaps. Procurement detail, address, route, equipment and product technical information are unnecessary. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_national_event | first placement | Bind the dated French definition and actual responsible declarant. Distinguish domestic manufacture, first national introduction/import, paid/free onward supply and sole-brand reseller responsibility. Direct own use is outside the selected onward-supply cohort but stays in a separate branch when reconciling a broader statutory population, alongside applicable statutory exclusions. Foreign factory release, filing, sale elsewhere or later dispatch alone is not the French event. | french-producer-definition, ademe-pchim |\n| boundary_closed_product | supplied article | Keep the supplied sealed article's complete environmental bundle as a black box. Do not reconstruct manufacture, internal materials, operating conditions or performance. Missing supplier coverage is unknown, not invented inputs/emissions or an impact factor. | ec-pef-method, pyreo-market-2024 |\n| boundary_two_stocks | physical article perimeter | Limit this method to a cohort whose evidenced physical perimeter covers the actual custodian at the first French event, including an anonymous entrusted third party if documented. Maintain adjacent pre-French-placement and already-French-placed stock books over that same perimeter. A declarant's legal title alone cannot bring outside goods into these books. Record first-French events outside this perimeter separately in the national-report bridge, not as fictitious local receipt/dispatch or Q in these books. Q leaves the former and enters the latter once, cancelling in their sum. Opening already-placed stock, old returns, resale and subsequent shipments never create Q. Samples still inside remain stock. | french-producer-definition, ademe-pchim |\n| boundary_packs_services | conditional interfaces | Include real separately evidenced external packaging and attributable services once, without overlap with supplier coverage. A fee or payment is neither a physical exchange nor an environmental factor. Do not assume boxes, pallets, electricity or transport exist; any other actual interface needs its own supported atomic row before completeness. | ademe-pchim, ec-pef-method |\n| boundary_later_events | after first placement | The gate may occur without physical outward movement. Reconcile later stocks and services without another reference output. Expired-product collection/treatment is a separate function, with no one-for-one attribution or automatic credit to newly placed goods. | pyreo-committee-2023, ademe-pchim |\n\n### Mutually Exclusive Movement Condition Cards\n\nEach crossing has one origin/destination type. Article cards link cp_article_ledger and cp_cohort; box cards link cp_outer_box. These are applicability rules, not instructions to create physical movements. Post-gate reconciliation records do not create additional gate LCI outputs. This method's physical cohort includes the actual custodian at the event; if only the declarant's own perimeter is evidenced, outside events stay outside both U/V books and are reported separately. All A_V/R_V/D_V/W_V entries retain their own original cohort, original quantity, prior cumulative burden and exclusive assignment through cp_later_services.\n\n| condition_id | actual condition | ledger consequence | inventory link or exclusion |\n| --- | --- | --- | --- |\n| article_first_unplaced_in | First external receipt; sealed article has no prior French placement | A_U; record external remaining burden separately from new burden | sealed_article_input, only its actual cohort-attributed share; not automatically Q |\n| article_unplaced_true_return | Same unplaced item returns after its own earlier outward crossing; still no French placement | R_U, disjoint from first receipt | sealed_article_input carryback, no new manufacture |\n| article_first_french_event | Documented first French event for an eligible pre-placement item | Q leaves U and enters V once, even without physical movement | reference_product once; no invented shipment |\n| article_unplaced_out | Actual pre-placement return/transfer without a qualifying French event | X_U with receiving burden assignment | unplaced_article_transfer; no Q or automatic credit |\n| article_unplaced_waste_out | Actual whole sealed unplaced-article waste handoff outside | W_U | unplaced_article_waste; held stock is not a handoff |\n| article_first_already_placed_in | First external receipt of an article already French-placed elsewhere | A_V; preserve its own earlier cohort assignment | post-gate reconciliation only; no new-cohort sealed_article_input or reference_product |\n| article_placed_true_return | Actual return of the same previously French-placed item sent out earlier | R_V | post-gate reconciliation and any evidenced service increment, no new Q |\n| article_placed_out | Actual later dispatch, transfer, supplier return or export | D_V with exclusive destination subtype and remaining burden | post-gate reconciliation, not another reference_product |\n| article_placed_waste_out | Actual outward waste handoff of an already French-placed article | W_V | distinct end-of-life assignment, not unplaced_article_waste or a new-market credit |\n| outside_first_french_event | First French event outside the evidenced physical perimeter | separately record Qoutside; national eligible total = Qinside + Qoutside, with disjoint items | no virtual local receipt/dispatch; Qinside alone enters this method's U/V and denominator |\n| retained_or_held | Sample, hold, rejection or registration change while still inside | stays in U1/V1 according to prior French placement | no fictitious crossing; retain state record |\n| box_purchased_in | Actual purchased box first received from outside | P | box_purchased; acquisition/use burdens separate |\n| box_first_nonpurchase_in | First external receipt without purchase or same-box prior outward link, with goods or separately borrowed/free | F | box_first_nonpurchase regardless of supplier coverage |\n| box_same_item_return | Actual same-box return with its original outward link | R | box_true_return; not P or F |\n| box_actual_out | Actual outward box with goods, return or other transfer | O with one receiving assignment | box_outward; after-gate movement remains later-service accounting |\n| box_actual_waste_out | Actual separately evidenced uncontaminated box waste handoff | W | discarded_outer_box; other waste identity unqualified |\n| later_external_electricity | Existing actual later-service electricity record assigned to an old cohort | cp_later_services, Energy/kWh measurement, provider native property independently qualified | external supplemental one-exchange record only, excluded from accounting_electricity and all new-product gate inputs/outputs |\n| box_still_inside | Only bookkeeping/title changes; box remains inside | K1 | no outward event; outside title-only stock cannot also enter K1 |\n\n### Non-moving Event Reconciliation Example\n\nThis is an algebraic bookkeeping illustration, not a measured case, product weight or factor. One sealed article has an existing measured net mass m. Its actual anonymous entrusted custodian is inside the evidenced physical perimeter; the declarant need not have a local receipt or dispatch. Initially U0 = 1 article (m kg), V0 = 0. The documented first French event occurs without movement: Q = 1 article (m kg), U1 = 0, V1 = 1 article (m kg), and all external crossings are zero. In the next interval it is actually handed off: V0 = 1, D_V = 1, V1 = 0 and Q = 0; the original cohort remains 1 article and m kg. Any real later service is external supplemental inventory divided only by that evidenced original m, without another reference output. If the custodian were outside the evidenced perimeter, the event would instead be Qoutside in the national bridge; it would not enter the declarant's U/V stocks.\n\n"
@@ -650,11 +650,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7530
+              offset: 7491
               line: 63
               column: 1
             end:
-              offset: 7551
+              offset: 7512
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -670,15 +670,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27387"
+    - unit_id: "normative_27348"
       family: "allocation"
       span:
         start:
-          offset: 27387
+          offset: 27348
           line: 297
           column: 1
         end:
-          offset: 29367
+          offset: 29328
           line: 306
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cohort_first | articles and services | Directly assign to the actual cohort/function, subdividing shared records first. If unavoidable, justify a measurable causal physical relationship. Fees, prices, national ratios or arbitrary equal shares are not automatic environmental factors. A status change, return or transfer is not a co-product. | ec-pef-method, ademe-pchim |\n| allocation_inherited_vectors | original items/cohorts/exchanges | Separately conserve remaining already-incurred environmental inventory: opening carryover plus externally brought remaining burden plus genuinely new burden equals current attribution plus closing carryover plus mutually exclusive external/other attribution. Never recharge original manufacture on a return or erase unknown inherited burden. Physical card quantities are not automatic new-manufacture provider multipliers: only Bcurrent contributes to the reference cohort, while BX/Bother retain their separate receiving assignments without negative credits. | ec-pef-method |\n| allocation_boxes | actual box pool | Distinguish purchase, first non-purchased external receipt and genuine same-box return. Define one physical perimeter; outside title-only records cannot simultaneously be outward dispatches and inside stocks. Attribute measured burden consumption and real services once; no assumed lifetime, turn count or return rate. | ec-pef-method, ademe-pchim |\n| allocation_later_service | already-placed cohorts | Preserve original quantity and cumulative burden. Later services are external supplemental records under cp_later_services, explicitly excluded from the current gate inventory. Their increments do not recreate original article input, reference output or production burdens. Unlinked old or externally already-placed articles keep separate assignments. | pyreo-committee-2023, ec-pef-method |\n\n"
@@ -698,11 +698,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27387
+              offset: 27348
               line: 297
               column: 1
             end:
-              offset: 27427
+              offset: 27388
               line: 297
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -718,15 +718,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42120"
+    - unit_id: "normative_42081"
       family: "validation"
       span:
         start:
-          offset: 42120
+          offset: 42081
           line: 346
           column: 1
         end:
-          offset: 44211
+          offset: 44172
           line: 357
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference product | Require positive original-cohort net mass, one unique reference output and all qualifiers. Invent no UUID, mass, factor or activity. Identity support and actual environmental-provider compatibility are separate checks. | ec-pef-method |\n| validate_event_states | cohort and stock books | Verify first French event separately from factory release, filing and dispatch. Close both article equations in count/kg with Q cancelling in the sum. Old external receipts/returns/shipments and held samples never create Q. | french-producer-definition, ademe-pchim |\n| validate_packs | actual pack interfaces | Check disjoint purchase, first non-purchase receipt and same-item return origins, actual outward/waste events and physical perimeter. Reconcile supplier coverage and remaining burdens once; any actual unrepresented pack type blocks completeness. | ademe-pchim, ec-pef-method |\n| validate_burdens | each item/cohort/exchange | Close the componentwise remaining-burden equation with no repeated manufacture, overlapping assignments, unsupported credits or zeroed unknown coverage. Opening goods, external already-placed goods and borrowed/free packaging keep their original assignments. | ec-pef-method |\n| validate_zero_and_collection | old cohorts and expired articles | Zero current placement does not erase old quantity/burden. Later-service intensity needs positive original mass and no new product output. Aggregate sold/collected totals cannot establish one-for-one collection, treatment probability or avoided-production credit. | pyreo-market-2022, pyreo-market-2024, pyreo-committee-2023 |\n| validate_completeness | data package | Unknown identities, dated issuer/scheme applicability, actual mass, conditional exchanges or supplier/service inventory coverage stay explicit. Projection validity does not grant scientific approval or study qualification; missing evidence prevents a complete product-impact claim. | ademe-pchim, ec-pef-method |\n\n"
@@ -746,11 +746,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42120
+              offset: 42081
               line: 346
               column: 1
             end:
-              offset: 42142
+              offset: 42103
               line: 346
               column: 23
           text: "## 9. Validation Rules"
@@ -770,295 +770,295 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_national_event"
       identity_kind: "explicit"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 8936
+          offset: 8897
           line: 78
           column: 1
         end:
-          offset: 9506
+          offset: 9467
           line: 78
           column: 571
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_closed_product"
       identity_kind: "explicit"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 9507
+          offset: 9468
           line: 79
           column: 1
         end:
-          offset: 9849
+          offset: 9810
           line: 79
           column: 343
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_two_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 9850
+          offset: 9811
           line: 80
           column: 1
         end:
-          offset: 10659
+          offset: 10620
           line: 80
           column: 810
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_packs_services"
       identity_kind: "explicit"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 10660
+          offset: 10621
           line: 81
           column: 1
         end:
-          offset: 11090
+          offset: 11051
           line: 81
           column: 431
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_later_events"
       identity_kind: "explicit"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 11091
+          offset: 11052
           line: 82
           column: 1
         end:
-          offset: 11438
+          offset: 11399
           line: 82
           column: 348
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 11489
+          offset: 11450
           line: 86
           column: 1
         end:
-          offset: 12125
+          offset: 12086
           line: 86
           column: 637
     - pointer: "/system_boundary/rules/6"
       rule_id: "system_boundary_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 15841
+          offset: 15802
           line: 111
           column: 1
         end:
-          offset: 16750
+          offset: 16711
           line: 111
           column: 910
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_cohort_first"
       identity_kind: "explicit"
-      unit_id: "normative_27387"
+      unit_id: "normative_27348"
       source_span:
         start:
-          offset: 27500
+          offset: 27461
           line: 301
           column: 1
         end:
-          offset: 27884
+          offset: 27845
           line: 301
           column: 385
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_inherited_vectors"
       identity_kind: "explicit"
-      unit_id: "normative_27387"
+      unit_id: "normative_27348"
       source_span:
         start:
-          offset: 27885
+          offset: 27846
           line: 302
           column: 1
         end:
-          offset: 28530
+          offset: 28491
           line: 302
           column: 646
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_boxes"
       identity_kind: "explicit"
-      unit_id: "normative_27387"
+      unit_id: "normative_27348"
       source_span:
         start:
-          offset: 28531
+          offset: 28492
           line: 303
           column: 1
         end:
-          offset: 28919
+          offset: 28880
           line: 303
           column: 389
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_later_service"
       identity_kind: "explicit"
-      unit_id: "normative_27387"
+      unit_id: "normative_27348"
       source_span:
         start:
-          offset: 28920
+          offset: 28881
           line: 304
           column: 1
         end:
-          offset: 29365
+          offset: 29326
           line: 304
           column: 446
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 42215
+          offset: 42176
           line: 350
           column: 1
         end:
-          offset: 42494
+          offset: 42455
           line: 350
           column: 280
     - pointer: "/validation_rules/1"
       rule_id: "validate_event_states"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 42495
+          offset: 42456
           line: 351
           column: 1
         end:
-          offset: 42813
+          offset: 42774
           line: 351
           column: 319
     - pointer: "/validation_rules/2"
       rule_id: "validate_packs"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 42814
+          offset: 42775
           line: 352
           column: 1
         end:
-          offset: 43134
+          offset: 43095
           line: 352
           column: 321
     - pointer: "/validation_rules/3"
       rule_id: "validate_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 43135
+          offset: 43096
           line: 353
           column: 1
         end:
-          offset: 43460
+          offset: 43421
           line: 353
           column: 326
     - pointer: "/validation_rules/4"
       rule_id: "validate_zero_and_collection"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 43461
+          offset: 43422
           line: 354
           column: 1
         end:
-          offset: 43855
+          offset: 43816
           line: 354
           column: 395
     - pointer: "/validation_rules/5"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 43856
+          offset: 43817
           line: 355
           column: 1
         end:
-          offset: 44209
+          offset: 44170
           line: 355
           column: 354
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 7530
+          offset: 7491
           line: 63
           column: 1
         end:
-          offset: 7551
+          offset: 7512
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 7579
+          offset: 7540
           line: 67
           column: 1
         end:
-          offset: 8863
+          offset: 8824
           line: 74
           column: 291
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 11489
+          offset: 11450
           line: 86
           column: 1
         end:
-          offset: 12125
+          offset: 12086
           line: 86
           column: 637
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7530"
+      unit_id: "normative_7491"
       source_span:
         start:
-          offset: 12127
+          offset: 12088
           line: 88
           column: 1
         end:
-          offset: 15794
+          offset: 15755
           line: 107
           column: 145
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27387"
+      unit_id: "normative_27348"
       source_span:
         start:
-          offset: 27387
+          offset: 27348
           line: 297
           column: 1
         end:
-          offset: 27427
+          offset: 27388
           line: 297
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42120"
+      unit_id: "normative_42081"
       source_span:
         start:
-          offset: 42120
+          offset: 42081
           line: 346
           column: 1
         end:
-          offset: 42142
+          offset: 42103
           line: 346
           column: 23
 projection_metadata:
@@ -1068,5 +1068,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ade412385c46bc47a99cd160d716693f6b2cbc761033b36e803a52cf9f5f1c37"
-  generated_content_sha256: "sha256:68421bb9a6de86bad4a98206125078cacb95a120d76b0301ec1ac718a9b8450e"
+    sha256: "sha256:e22369c9434f04067b3b1047ae8023887f4add9e3581f3d33e5d76fbf8b3e08d"
+  generated_content_sha256: "sha256:f7a04b0eb5db8f71fc21a44832387503a836387b0f141d6ba06338a06deeb66f"

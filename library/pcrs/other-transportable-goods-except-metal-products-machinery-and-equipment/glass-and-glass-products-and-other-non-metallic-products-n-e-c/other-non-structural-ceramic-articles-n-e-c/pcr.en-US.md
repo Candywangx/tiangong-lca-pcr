@@ -53,7 +53,7 @@ Declare every qualifier. This mass declared unit does not establish equal grippi
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh accepted ceramic bodies with calibrated scales; Q excludes packaging and metal fittings and counts unique first acceptance once. Record moisture and grade; no count-to-mass assumption. |
-| native_energy | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | Meter electricity separately from the supplier product identity. Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` uses MJ as reference and kWh factor 3.6: MJ = kWh × 3.6. Confirm actual supplier flow and its native property/unit before binding; mass-based supplier records do not change metered electricity into kg. |
+| native_energy | electricity | Energy | kWh | Meter electricity separately from the supplier product identity. Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` uses MJ as reference and kWh factor 3.6: MJ = kWh × 3.6. Confirm actual supplier flow and its native property/unit before binding; mass-based supplier records do not change metered electricity into kg. |
 | gas_volume | gas | Volume | m3 | Retain measured gas volume with temperature/pressure convention; native volume-property identity remains unconfirmed. Energy conversion requires matching supplier heating value and reference conditions. |
 
 ## 5. System Boundary
@@ -140,7 +140,7 @@ Record this exchange only when present; preserve actual grade, state and destina
 Record this exchange only when present; preserve actual grade, state and destination.
 
 - Selected flow: Electricity at plant meter
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Use the final normalized result from Section 8; raw totals are retained by cp_energy.
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site (`site_specific`)

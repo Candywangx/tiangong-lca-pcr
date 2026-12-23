@@ -123,7 +123,7 @@ content_maturity: authored_methodology
 按实际总表或分表记录隔离、称重、可归属照明与暖通、待机及清理耗电。保留电压、国家、供方和供应边界。电表 Energy 不等于尚未核实的供方原生属性；额定功率本身不是耗电实测值。
 
 - 选定流：实际药房所用电网电力
-- 流属性/单位：Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- 流属性/单位：Energy / MJ
 - 数量规则：每 1 kg 参考流的实测可归属数量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`

@@ -169,8 +169,8 @@ process_inventory:
           role: "Metered received electricity"
           name: "Low-voltage electricity received at the collection/receiving equipment meter"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
-          description: "Conditional actual meter point, declared voltage, Seattle supply geography and provider boundary. The Chinese grid mix candidate is not a Seattle identity. Metered electrical energy uses Technical flow property Energy f6811440-ee37-11de-8a39-0800200c9a66, with MJ/kWh in Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66. This is the measurement basis only: the unresolved supplier flow needs its own native property verification; sharing an energy unit group does not establish net calorific value. Separate on-site generation from received electricity and charge it once through its verified generating process. Name another voltage/supply as its own atomic exchange if present."
+          property_unit: "Energy / MJ"
+          description: "Conditional actual meter point, declared voltage, Seattle supply geography and provider boundary. The Chinese grid mix candidate is not a Seattle identity. Record metered electrical energy in MJ or kWh using Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66. This is the measurement basis only: the unresolved supplier flow needs its own native property verification; sharing an energy unit group does not establish net calorific value. Separate on-site generation from received electricity and charge it once through its verified generating process. Name another voltage/supply as its own atomic exchange if present."
           amount:
             expression: "Measured attributable amount per reference flow; reuse the single normalization result in section 8."
             value_mode: "calculated_value"
@@ -1197,7 +1197,7 @@ data_sources:
     used_for: "Counterevidence: garbage sampled at South, recycling sorted at North; no North residual-lot composition adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3afae703bf3a84c9cd74022cb0f64ace25bf582ab157d65600ca9514900a0942"
+  source_sha256: "sha256:754620d00f9e2a1e65d7ecde671368f4bd399abc0e4a58786980cc05b4966f04"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7919"
@@ -1248,15 +1248,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50412"
+    - unit_id: "normative_50308"
       family: "allocation"
       span:
         start:
-          offset: 50412
+          offset: 50308
           line: 633
           column: 1
         end:
-          offset: 53100
+          offset: 52996
           line: 643
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_goal | allocation requiring attributional studies | This method is attributional only where the study goal requires allocation. Declare signed actual market status, responsibilities and the receiving function at each handover. The city tariff shows a treatment fee context but is not proof of the signed value of a particular lot. The native reference flow type and legal waste status are separate facts. | spu-rates; ilcd-2010 |\n| a_history | original generation and waste handovers | Obtain the original formation and the approved burden/responsibility method with exchange-specific inherited vectors. Annex14.4 distinguishes positive-value coproducts from negative-value waste and the actual step producing a valuable secondary good. Do not assign the whole preceding household-product history, assume all history zero, erase the first system responsibility, apply indefinite recycling formulas to mixed refuse, or invent a secondary product at this reception gate. Retain carried and responsibility-only vectors with their owners once; unresolved core responsibility prevents a usable unit result. | ilcd-2010 |\n| a_subdivide | shared collection and receiving | First directly meter dedicated routes/operations and subdivide identifiable subprocesses, including receiving versus later treatment and recycling-building streams. Use documented virtual subdivision for exclusively attributable exchanges. Original whole mixed garbage remains one mixture; analytical partitions are not coproducts. | ilcd-2010 |\n| a_causality | remaining shared exchanges | For each genuinely remaining exchange determine and substantiate its determining physical causality separately. Route fuel, compaction work, space-time storage and actual reception can have different drivers. Record actual loaded mass, route distance, stop/operating time, occupied capacity and control state as relevant; never apply one arbitrary physical or economic key across all exchanges. | ilcd-2010 |\n| a_residual | only unresolved residual common process | Only if specific physical causality cannot determine the remaining exchange use documented contemporaneous market values at the same actual process gate and condition, excluding later transport/packing/treatment. For the applicable negative-value crossing case use Annex14.4 sign/absolute-fee logic at the real crossing process, not a negative allocation factor, a current city tariff or assumed composition value. Require coherent denominators, sensitivity and review; no fixed percentages, substitution or avoided-disposal credit. | ilcd-2010 |\n\n"
@@ -1276,11 +1276,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50412
+              offset: 50308
               line: 633
               column: 1
             end:
-              offset: 50452
+              offset: 50348
               line: 633
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1296,15 +1296,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67271"
+    - unit_id: "normative_67167"
       family: "validation"
       span:
         start:
-          offset: 67271
+          offset: 67167
           line: 680
           column: 1
         end:
-          offset: 71190
+          offset: 71086
           line: 693
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_identity | reference and native identities | Require actual source, complete native formal name/type/route/form/CAS/geography/grade/comments and all flow-property restrictions. Accept no Waste or collection/incineration/landfill service as a Product material reference. A classification label alone cannot establish compatibility. An unresolved core reference is a genuine hold; ordinary auxiliary/provider gaps stay specific. | un-cpc3-2025; epa-transfer-2002; ilcd-2010 |\n| v_basis | Q and inventory | Require exactly one first receiving acceptance per physical cohort; Q is net accepted as-received garbage excluding operational containment. Closing accepted FG already belongs to Q and is not added again to output. Reconcile all opening/closing WIP and FG with exchange-specific inherited vectors; gross physical movement is not A burden or new Q. With Q=0 retain all real loads and no per-unit result. | epa-transfer-2002; ilcd-2010 |\n| v_normalization | all numerator rows | Raw protocols collect undivided amounts; convert original units/states and allocate before forming attributable A. Calculation c_normalize performs A/Q once. Cards and protocol aggregation only reference that same result, never divide it again. Reject duplicate provider/foreground combustion and duplicate whole-mixture/constituent burdens. | ilcd-2010 |\n| v_component_events | each bag/container/attachment | Require every actual P, N_ext and ER event to have one specific atomic material/form/type/direction row or complete measurement interface and measured quantity; P/N_ext/ER mutually exclusive. Verify prior outward history for ER. At the same component/gate verify opening+P+N_ext+ER=closing+grossS+EO+W, including empty/attached-WIP/attached-FG/reusable stocks. Internal issues/reuse cancel. Missing real interfaces make the concrete data package incomplete; no purchase UUID on waste or invented return, copied whole lot, ownership waiver or zero-burden shortcut. | epa-transfer-2002; ilcd-2010 |\n| v_vectors | contract and cohort services | For each physical event independently reconcile owner, original cohort, supplier-included scope, per-exchange inherited vector and actual incremental rental/return/washing/repair service. Apply the same event/balance rules to own and contracted operations. Opening inventories never substitute current first physical receipts; retain one burden charge and the original Qc for services, not H or new Q. | ilcd-2010 |\n| v_physics | physical mass and species | Independently close garbage, packaging, liquids, fuel/combustion and relevant C/H/O/N/S/metal balances with measured state and uncertainty. Separate free/inherent/evaporated/reaction water, actual species and outlets; no biochemical conversion without evidence. Integrated volumes are not multiplied by time again; only rates are integrated. Density is substance/state-specific. COD, NOx-equivalent and odour are not chemical masses; one residual cannot determine two unknowns. | epa-transfer-2002; ilcd-2010 |\n| v_acceptance | concrete data completeness | Check actual receiver inspection, excluded-material routing and origin segregation rather than infer legal/nonhazardous acceptance. Preserve failures, missing measurements, true zeros and all Q0/idle/cleanup activity. No known-composition or safe-acceptance assertion from a national mixture or UUID comment. | epa-transfer-2002; spu-garbage; spu-north; spu-rates |\n| v_sources | evidence and use | Preserve full source scope, original conditions, adjacent counterexamples and uncertainties. Official route evidence does not establish a measured lot; native identity evidence is not a method factor. No methodology, translation or publication approval follows from mechanical checks. | spu-composition-2020; spu-plan-2022; spu-feis-2025; epa-transfer-2002; ilcd-2010 |\n\n"
@@ -1324,11 +1324,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67271
+              offset: 67167
               line: 680
               column: 1
             end:
-              offset: 67293
+              offset: 67189
               line: 680
               column: 23
           text: "## 9. Validation Rules"
@@ -1452,170 +1452,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_goal"
       identity_kind: "explicit"
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 50525
+          offset: 50421
           line: 637
           column: 1
         end:
-          offset: 50958
+          offset: 50854
           line: 637
           column: 434
     - pointer: "/allocation_rules/1"
       rule_id: "a_history"
       identity_kind: "explicit"
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 50959
+          offset: 50855
           line: 638
           column: 1
         end:
-          offset: 51644
+          offset: 51540
           line: 638
           column: 686
     - pointer: "/allocation_rules/2"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 51645
+          offset: 51541
           line: 639
           column: 1
         end:
-          offset: 52040
+          offset: 51936
           line: 639
           column: 396
     - pointer: "/allocation_rules/3"
       rule_id: "a_causality"
       identity_kind: "explicit"
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 52041
+          offset: 51937
           line: 640
           column: 1
         end:
-          offset: 52494
+          offset: 52390
           line: 640
           column: 454
     - pointer: "/allocation_rules/4"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 52495
+          offset: 52391
           line: 641
           column: 1
         end:
-          offset: 53098
+          offset: 52994
           line: 641
           column: 604
     - pointer: "/validation_rules/0"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 67366
+          offset: 67262
           line: 684
           column: 1
         end:
-          offset: 67843
+          offset: 67739
           line: 684
           column: 478
     - pointer: "/validation_rules/1"
       rule_id: "v_basis"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 67844
+          offset: 67740
           line: 685
           column: 1
         end:
-          offset: 68310
+          offset: 68206
           line: 685
           column: 467
     - pointer: "/validation_rules/2"
       rule_id: "v_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 68311
+          offset: 68207
           line: 686
           column: 1
         end:
-          offset: 68707
+          offset: 68603
           line: 686
           column: 397
     - pointer: "/validation_rules/3"
       rule_id: "v_component_events"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 68708
+          offset: 68604
           line: 687
           column: 1
         end:
-          offset: 69359
+          offset: 69255
           line: 687
           column: 652
     - pointer: "/validation_rules/4"
       rule_id: "v_vectors"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 69360
+          offset: 69256
           line: 688
           column: 1
         end:
-          offset: 69820
+          offset: 69716
           line: 688
           column: 461
     - pointer: "/validation_rules/5"
       rule_id: "v_physics"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 69821
+          offset: 69717
           line: 689
           column: 1
         end:
-          offset: 70373
+          offset: 70269
           line: 689
           column: 553
     - pointer: "/validation_rules/6"
       rule_id: "v_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 70374
+          offset: 70270
           line: 690
           column: 1
         end:
-          offset: 70785
+          offset: 70681
           line: 690
           column: 412
     - pointer: "/validation_rules/7"
       rule_id: "v_sources"
       identity_kind: "explicit"
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 70786
+          offset: 70682
           line: 691
           column: 1
         end:
-          offset: 71188
+          offset: 71084
           line: 691
           column: 403
   diagnostics:
@@ -1645,26 +1645,26 @@ normative_context:
           column: 180
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50412"
+      unit_id: "normative_50308"
       source_span:
         start:
-          offset: 50412
+          offset: 50308
           line: 633
           column: 1
         end:
-          offset: 50452
+          offset: 50348
           line: 633
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67271"
+      unit_id: "normative_67167"
       source_span:
         start:
-          offset: 67271
+          offset: 67167
           line: 680
           column: 1
         end:
-          offset: 67293
+          offset: 67189
           line: 680
           column: 23
 projection_metadata:
@@ -1674,5 +1674,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3afae703bf3a84c9cd74022cb0f64ace25bf582ab157d65600ca9514900a0942"
-  generated_content_sha256: "sha256:8f9679f7286852bad08f1cabd19b5b7a96a24c27baba148da41f9309d168b74e"
+    sha256: "sha256:754620d00f9e2a1e65d7ecde671368f4bd399abc0e4a58786980cc05b4966f04"
+  generated_content_sha256: "sha256:ca707e5627f0e0857f993a428713f3ec6755fed024e7451e03953e857fbf3c9f"

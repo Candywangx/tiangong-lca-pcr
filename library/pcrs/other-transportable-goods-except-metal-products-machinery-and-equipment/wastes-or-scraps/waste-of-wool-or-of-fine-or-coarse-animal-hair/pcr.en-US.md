@@ -60,7 +60,7 @@ Declare each qualifier in the dataset metadata or equivalent original record. Th
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is the sum of net cut masses at their first documented quality release, excluding every packaging article. Use cp_acceptance. Same-cohort closing FG is already inside Q; do not add it again. |
 | moisture_mass | all fibre gates | Mass | kg | Keep as-weighed wet mass and independently measured wet-basis moisture, inherited oil and dry wool matter. Dry wool mass excludes free water, oil and non-wool matter using independent assays. There is no chemical conversion, reaction water or fixed regain assumption. |
-| energy_units | electricity rows | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Convert raw kWh to MJ using 3.6 before attribution and normalize_once. This is metered technical energy, linked to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, not a claim about an unresolved supplier flow's native property. Verify that property independently before linkage; shared unit groups do not prove net calorific value. Do not infer electricity mass. |
+| energy_units | electricity rows | Energy | MJ | Convert raw kWh to MJ using 3.6 before attribution and normalize_once. This is metered technical energy, linked to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, not a claim about an unresolved supplier flow's native property. Verify that property independently before linkage; shared unit groups do not prove net calorific value. Do not infer electricity mass. |
 | air_volume | splicing_air | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Use integrated meter volume once at its measured pressure/temperature/moisture state. Integrate only an actual rate over time. Any state conversion needs measured absolute pressure, temperature and gas-specific compressibility; volume-to-mass needs independent air density at that state, never water density or an unrelated secondary property. |
 | emission_quantity | external_pm; water_vapour_release | Mass | kg | Concentration times already integrated outlet volume gives mass; do not multiply by time again. Only concentration times volume rate is integrated over operating time. Keep independent species, particle fraction, blank corrections and moisture evidence. |
 | packaging_mass | packaging articles | Mass | kg | Measure each empty article configuration and count on calibrated scales. Count-to-mass conversion uses that article measurement; no nominal fill capacity or guessed per-item mass. Keep every bobbin, cone and sack ledger separately. |
@@ -135,7 +135,7 @@ Meter this stage including suction, start/stop, failed runs, idle operation and 
 Quantity execution: Use normalize_once with cp_winding_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Collected exchange per reference flow.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -472,7 +472,7 @@ Meter this stage including suction, start/stop, failed runs, idle operation and 
 Quantity execution: Use normalize_once with cp_sort_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Collected exchange per reference flow.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -588,7 +588,7 @@ Meter this stage including suction, start/stop, failed runs, idle operation and 
 Quantity execution: Use normalize_once with cp_service_energy after raw_units, inventory_carry and allocation_gate; use attributed A_j; retain raw gross V_j independently.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Collected exchange per reference flow.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

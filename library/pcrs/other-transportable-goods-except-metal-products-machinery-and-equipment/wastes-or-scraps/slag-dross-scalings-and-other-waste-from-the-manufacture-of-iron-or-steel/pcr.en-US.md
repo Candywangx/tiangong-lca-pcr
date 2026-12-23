@@ -127,7 +127,7 @@ Natural gas burned in the actual industrial reheating furnace; native Product is
 Metered customer-side alternating-current electricity at the actual voltage interface. Electrical measurement uses technical Energy, not a fuel heating value. The inspected generic 1–35 kV supply candidate references Net calorific value; it is not bound to this Energy row without a separately verified supplier/property adapter. A shared energy unit group alone establishes no property equivalence. Use only the actual matching voltage interface with declared grid/geography, period and provider. Include reheating auxiliaries, rolling, descaling pumps, pit/settler drives, drainage, testing, handling, water treatment and their idle/start-stop/cleanup loads. Retain production and post-release service meter partitions; do not buy the same internal electricity twice or add transmission already embedded in the supplier dataset. A different voltage or own generation requires a separately verified flow and provider.
 
 - Selected flow: Metered alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use the single a_j result or disjoint cohort-service s_jc from §8; retain undivided raw records and gross V.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

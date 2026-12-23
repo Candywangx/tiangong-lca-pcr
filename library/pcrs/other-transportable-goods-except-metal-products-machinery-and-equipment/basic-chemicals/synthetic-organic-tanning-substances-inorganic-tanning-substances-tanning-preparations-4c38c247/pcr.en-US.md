@@ -222,7 +222,7 @@ Measure pumps, fans, atomisation, mixing, conditioning, packing and on-site abat
 Confirm the actual supplied physical state, assay, geography, manufacturing route and provider reference quantity through the linked collection protocol before adopting a native flow identity. No supplier grade, voltage, purity or dose is a default.
 
 - Selected flow: Purchased alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Unit group: `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Actual measured quantity per 1 kg reference flow, collected through the stated protocol and normalized once from the matched same-period total under section 8; incomplete cohort or stock attribution prohibits a unit result.
 - Value mode: Calculated value (`calculated_value`)

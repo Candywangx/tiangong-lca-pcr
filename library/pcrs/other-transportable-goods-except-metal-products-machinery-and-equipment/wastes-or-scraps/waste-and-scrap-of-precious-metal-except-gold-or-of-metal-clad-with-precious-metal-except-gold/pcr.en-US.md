@@ -145,10 +145,10 @@ Conditional only if this exact preparation is actually used and compatible with 
 
 ###### Metered alternating-current electricity (`cut_electricity`)
 
-Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Collect technical Energy, not an assumed supplier native property: Energy `f6811440-ee37-11de-8a39-0800200c9a66` references Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site.
+Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Record meter readings independently of the supplier flow property. Use Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site.
 
 - Selected flow: Metered alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -202,10 +202,10 @@ Only true external disposal/treatment of unaccepted offcuts; do not classify sti
 
 ###### Metered alternating-current electricity (`prepare_electricity`)
 
-Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Collect technical Energy, not an assumed supplier native property: Energy `f6811440-ee37-11de-8a39-0800200c9a66` references Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site.
+Meter actual duty and allocated site support including failed runs, start/stop, idle and cleanup. Record meter readings independently of the supplier flow property. Use Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; convert measured kWh once by 3.6. The actual supplier flow UUID remains unresolved. Before binding, verify country, voltage, supply mix, native reference property and its conversion chain independently; a shared energy unit group does not prove net calorific value. Do not substitute a CN low-voltage consumption mix for an unverified site.
 
 - Selected flow: Metered alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -291,10 +291,10 @@ Conditional independently measured Cu release to air only, expressed as elementa
 
 ###### Metered alternating-current electricity (`service_electricity`)
 
-Record actual original-cohort service electricity with original Q_c and observed H, never a new production amount. The supplier flow UUID remains unresolved; collection uses technical Energy `f6811440-ee37-11de-8a39-0800200c9a66` and Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; measured kWh converts once by 3.6. Verify the actual supplier native property, unit chain, voltage, mix and geography before binding; do not infer net calorific value from the unit group.
+Record actual original-cohort service electricity with original Q_c and observed H, never a new production amount. The supplier flow UUID remains unresolved; record metered energy using Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`, MJ; measured kWh converts once by 3.6. Verify the actual supplier native property, unit chain, voltage, mix and geography before binding; do not infer net calorific value from the unit group.
 
 - Selected flow: Metered alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Use sole already-calculated result x_i; service uses the same original-cohort result s_i_c; raw records remain undivided.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
