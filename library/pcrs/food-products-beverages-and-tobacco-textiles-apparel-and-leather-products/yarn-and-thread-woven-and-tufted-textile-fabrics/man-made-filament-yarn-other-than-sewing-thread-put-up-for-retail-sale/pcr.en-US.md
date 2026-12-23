@@ -143,8 +143,10 @@ This is the single paperboard core incorporated into the retail yarn put-up. Its
 
 This is the paper label incorporated into the retail package. Adhesive, ink, or backing material is not represented by this card unless it is included in the selected Tiangong flow and supplier specification.
 
-- Selected flow: Paper packaging label, at plant, GLO `64321117-433d-43a5-97f9-2ea624c15656`
-- Flow property / unit: Mass / kg
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record issued label count and measured representative unit mass, reconcile unused returns, and calculate the mass incorporated into the batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

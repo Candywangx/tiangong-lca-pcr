@@ -202,7 +202,9 @@ Replacement monofilament polyester printing mesh only. Record woven construction
 
 Purchased process water for exposure wash, cleaning and actual QC release tests; no routine factory transfer application is included. Record supply origin and provider mass basis.
 
-- Selected flow: Water, process `d8ad9111-4304-46fb-bc23-9a2f36d65a83`
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Measured exchange total divided by the same accepted output Q; cp_water. Conditional rows require an actual occurrence record or evidenced zero, never an assumed positive amount.
 - Value mode: `foreground_record`

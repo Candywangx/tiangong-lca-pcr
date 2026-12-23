@@ -200,8 +200,10 @@ Source basis — per production lot and normalized per 1 kg net accepted finishe
 
 Chips and swarf removed from the declared aluminium-alloy stock are recorded at the point they leave controlled onsite reuse. Fluid contamination and recovery destination are reported separately.
 
-- Selected flow: Metal machining scrap `beebbc0a-d5fe-44aa-a686-2cf0756973b1`
-- Flow property / unit: Aluminium content / kg
+Require segregated aluminium-alloy turnings or chips and document alloy, fluid carryover and destination. The generic metal flow does not specify steel or an alloy grade.
+
+- Selected flow: Metal turnings and swarf from machining `4e4e8014-9513-4c3b-b5a8-7ae5fda9729e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured aluminium content of machining scrap dispatched offsite or transferred to a separately modelled recovery process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

@@ -95,7 +95,9 @@ Keep separate operational records within the single accounting process for intak
 
 Use for owner-supplied unpopulated rigid single- or double-sided boards when the actual construction matches the native flow. Link lot, material, board layer class and net mass to the job. Record any distinct multilayer or flexible board separately.
 
-- Selected flow: Bare rigid single- or double-sided PCB `b1ef3167-cee7-5ed1-bd78-984ef71812e3`
+Require a finished bare printed wiring board of the stated layer count. Exclude populated assemblies, unprocessed laminates and mounting services.
+
+- Selected flow: Printed Wire Board `a8bd954c-59b3-4317-b4de-02a17d6da5ca`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Divide attributable cohort net mass by N.
 - Value mode: Calculated value (`calculated_value`)

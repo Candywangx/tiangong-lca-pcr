@@ -237,8 +237,10 @@ Record water only when it crosses the foreground boundary for machine or test-fi
 
 Record only when the accepted machine is charged with R404A; do not combine with another refrigerant species.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: cylinder-mass decrease attributable to accepted R404A machines, reconciled to installed charge, recovery and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)

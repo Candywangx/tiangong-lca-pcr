@@ -379,10 +379,12 @@ Source basis — per 1 kg sized warp output.
 
 Record sizing wastewater sent to treatment after subtracting documented internal reuse. Concentrated spent liquor is a separate card.
 
+Use the plant wastewater flow for the untreated sizing stream transferred to treatment. Record starch, other solids, water and recipient. Exclude direct discharge, treated effluent and separately collected concentrated size liquor.
+
 Source basis — per 1,000 kg sized warp output.
 
-- Selected flow: Warp sizing wastewater `33617934-f2c0-4016-bb14-264de8396a2c`
-- Flow property / unit: Mass / kg
+- Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered discharge volume multiplied by measured or documented density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

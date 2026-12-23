@@ -249,10 +249,12 @@ Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
 
 Record alloy-steel swarf or dust leaving the foreground system when surface rectification by grinding or scarfing is performed. Mark the row not applicable only when production records show that no such operation occurred.
 
+Use only for recoverable steel swarf collected at a Chinese plant after machining or surface finishing. Keep grinding sludge, abrasive mixtures and airborne dust separate. Require a compatible waste flow for other routes.
+
 Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods for the applicable route.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass / kg
+- Selected flow: Steel chips `bcb2604e-4735-4b7d-88ab-03de8ff5930b`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured collected mass attributable to production lots that underwent surface rectification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)

@@ -355,8 +355,10 @@ sync_with: pcr.en-US.md
 
 将机加工、磨尖或磨削产生的钢切屑与清洁边角料分开记录，并声明含水和油污染状态。
 
-- Selected flow: 钢切屑 `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: 质量 / kg
+仅匹配中国工厂在机加工或表面精加工后收集并送回收的钢屑。磨削污泥、混合磨料及排入空气的粉尘分开核算。其他路线另选相容废物流。
+
+- 选定流：钢屑 `bcb2604e-4735-4b7d-88ab-03de8ff5930b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 按产生状态称量离开过程的切屑，并记录水分和夹带油基准
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）

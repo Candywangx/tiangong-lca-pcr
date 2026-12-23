@@ -544,7 +544,9 @@ Conditional crude tall-oil output from soap acidulation in integrated kraft; dis
 
 Conditional crude sulphate turpentine recovered and shipped from integrated pulping; record actual quality/sulphur content and recipient. Product capture is not an atmospheric release; residual uncollected species require separate emissions.
 
-- Selected flow: turpentine `e331e6cb-8692-488a-b17c-3c4f7b5355ce`
+Confirm that the receiver accepts the actual crude sulfate grade as turpentine at this gate. Exclude refined products, crude tall oil and vented material.
+
+- Selected flow: turpentine `eaf4b5df-7efb-4594-bf42-d78974276fc2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: For turpentine, retain original measured quantity by interface, lot, direction and state; use cp_material, cp_lineage and the full period gross/first-release paper formula for gross external g_e/Q; retain attributed A_e separately without scaling physical flows by allocation. Unknown is not zero; no universal numerical range.
 - Value mode: Foreground record (`foreground_record`)

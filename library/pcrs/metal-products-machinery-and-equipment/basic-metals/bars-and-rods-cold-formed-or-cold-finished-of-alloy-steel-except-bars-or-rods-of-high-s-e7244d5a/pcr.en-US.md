@@ -433,10 +433,12 @@ Source basis — per 1,000 kg ground alloy-steel bar or rod output.
 
 Include alloy-steel swarf removed by grinding or peeling as a separate waste exchange.
 
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
 Source basis — per 1,000 kg ground or peeled alloy-steel bar or rod output.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: measured swarf mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)

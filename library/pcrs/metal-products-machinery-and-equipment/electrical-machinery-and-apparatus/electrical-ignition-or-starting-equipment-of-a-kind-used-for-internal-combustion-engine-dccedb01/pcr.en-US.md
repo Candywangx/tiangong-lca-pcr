@@ -265,8 +265,10 @@ Output measurement — Exactly 1 kg net mass of conforming finished equipment af
 
 Record segregated ferrous offcuts and rejected steel parts transferred from the foreground site as waste. If the output has ceased to be waste and is sold as a co-product, reclassify it consistently and apply the allocation rules in Section 7.
 
-- Selected flow: Steel scrap `37997e0e-e34b-4ab9-a642-5d86f4333919`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed steel scrap transferred off site minus verified internal recycling to the same production system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品 | Mass | kg | P 为同一生产周期内使用校准计量取得的 SOP 验收净输出质量，排除包装及不合格产品；记录库存和转移，确保输出与输入覆盖同一生产。使用 cp_output 将每个交换除以 P，归一化为每 1 kg 参考流。 |
 | `solution_basis` | sulfuric; hcl_product; acidic_purge | Mass | kg | 分别保留整份溶液质量、含量质量分数与载水。活性物质量等于实测溶液质量乘以实测质量分数；不设酸浓度默认值。酸产品实物质量不乘分配份额。 |
-| `solid_input_volume` | kcl | Volume | m3 | KCl UUID 的参考属性为 Volume 而非 Mass。要求配对实测质量与体积、明确堆积或固体体积约定、装填和水分及供方背景参考量定义。仅使用实测兼容密度换算称重质量；约定未知则投入数量与供方连接不完整。 |
+| `solid_input_mass` | kcl | 质量 | kg | 按供货状态称量精制氯化钾。核实等级、含量、水分和供方口径，水分和组分平衡与到货产品质量分账。 |
 | `gas_volume` | gas | Volume | m3 | 按记录的绝对压力、温度、水分、组成及压缩因子，将校准燃气表读数换算到供方参考状态。次级质量系数不是密度；参考状态未知则供方连接不完整。能源核对保留实测热值及 NCV/GCV 口径。 |
 | `electric_energy` | electricity | Net calorific value | MJ | 选定电力属性为 Net calorific value。1 kWh = 3.6 MJ；保留实际 1–35 kV 消费组合接口及一致的输送和损耗边界。 |
 | `species_mass` | hcl_air; h2so4_air; no_air; no2_air; chloride_water; sulfate_water | Mass | kg | 记录物种质量及原始实验室口径。按 NO2 计的 NOx、元素 N/S、酸当量及离子质量须明确化学换算和物种拆分；换算未知属于数据缺口而非零。 |
@@ -98,10 +98,12 @@ sync_with: pcr.en-US.md
 
 ###### 固体氯化钾原料（`kcl`）
 
-记录进入炉前备料系统的精制固体氯化钾，不以矿石或钾养分质量替代。保留称重质量、纯度、水分及配对实测体积。选定身份的参考属性为 Volume；连接交换数量前必须核实供方的堆积或晶体体积定义及装填条件。不以数据库次级属性推算密度。
+按实测质量记录进入炉前备料系统的精制固体氯化钾，含供货水分。按批次化验结果核算元素平衡。排除矿石，不以钾元素质量替代供货盐质量。
 
-- 选定流：氯化钾 `c0f36a80-f6a0-4926-9a92-9c80f5fcb662`
-- 流属性/单位：Volume / m3
+按质量基准核对氯化钾供货等级、组成和上游路线。晶体体积不含颗粒间空隙，不能据此把散装供货体积折算成千克。
+
+- 选定流：氯化钾 `d07935f5-a661-5a8b-8cbc-387bcdcc6937`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按本行采集协议记录每 1 kg 参考流的真实跨界数量；条件性存在不设默认正量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -549,7 +551,7 @@ NO2 与 NO 分别按物种质量记录，排除 N2O。NOx 汇总量作为监测�
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_output` | mannheim | SOP 与验收盐酸溶液 | 称重及实验室记录 | 验收 SOP 净质量 P；退回/再次验收；期初期末成品及在制品库存；生产历史和库存结转负荷；批次和 SKU；水分；含量口径；氯化物酸度不溶物；盐酸溶液 H 及质量分数；接收验收 | 校准秤或经核对的质量流量表、批次取样及实验室分析；不合格库存和内部交接分别跟踪；报告步骤：将周期跨界量除以 P kg 验收 SOP 输出；报告每 1 kg 参考流；分配前 H 保持完整溶液数量 | kg；质量分数 | 每批及每次转移 | 完整代表周期，保留启停及不合格生产时段 | 同一场址和产品路线 | 每 1 kg 参考流 | 秤校准；测定方法与结果；库存核对；接收验收 |
-| `cp_feed` | mannheim | KCl 和硫酸溶液 | 接收、投料及实验室记录 | 质量；实测体积；批次；供方；含量；水分；酸浓度；KCl 堆积或固体体积约定及装填；原料和回用库存 | 校准称重或投料、配对体积测量、代表性组成取样；将实际耗用接收和库存与阶段转移核对；报告步骤：按库存核对汇总外部原料耗用，仅按实测兼容属性基准换算；除以 P；每 1 kg 参考流 | kg；m3；质量分数 | 每次接收或批次；有条件时连续投料日志 | 与 cp_output 同周期 | 同一场址的原料与投料界面 | 每 1 kg 参考流 | 校准；密度和装填方法；质量检验单；供方参考基准确认 |
+| `cp_feed` | mannheim | KCl 和硫酸溶液 | 接收、投料及实验室记录 | 供货质量、批次、供方、含量、水分、酸浓度、原料及回用库存 | 采用校准称重、投料记录和代表性组成取样。按接收量、库存及阶段转移核对外部原料消耗。实测千克数除以正数 P 一次，按每 1 kg 参考流报告。 | kg；质量分数 | 每次接收或批次；有条件时连续投料日志 | 与 cp_output 同周期 | 同一场址的原料与投料界面 | 每 1 kg 参考流 | 校准、称重记录、检验单及供方基准 |
 | `cp_utilities` | mannheim | 燃气与电力 | 分表及供方记录 | 实际读数；燃气 T/P、湿干、组成、Z；供方参考状态；NCV/GCV；电压；损耗边界；阶段负荷；小时和启停 | 校准阶段分表、供方账单及实际燃气组成和热值测量；与厂级总表及相关操作记录核对；报告步骤：相关供应量只汇总一次；换算为核实供方基准；除以 P；每 1 kg 参考流 | m3；kWh；MJ | 连续或班次读数及账单核对 | 含启停与控制设施的完整周期 | 炉体、辅助设备、酸回收及粉体阶段 | 每 1 kg 参考流 | 表计校准；供方规格；核对和归属证据 |
 | `cp_water` | mannheim | 供水、冷却及空气返回 | 水表及水热平衡记录 | 输入补水；单列循环量；返回；排污；蒸发；泄漏；酸中载水；进气水分；温度；密度；水来源 | 校准进出水表与经验证的蒸发或热水平衡；区分吸收、冷却及燃烧生成的水；报告步骤：按身份和来源汇总净外部供应返回，排除内部循环；除以 P；每 1 kg 参考流 | kg；m3；温度 | 班次或连续及每次排污 | 完整匹配周期 | 吸收器、冷却、清洗及核实的供应排水接口 | 每 1 kg 参考流 | 校准；密度；平衡残差和不确定性；冷却设计 |
 | `cp_air` | mannheim | 每个排放物种和粒径段 | 源测试、监测及损失记录 | 排口来源；实际气量；浓度；物种和 CAS；T/P；湿干；氧基准；时间负荷；HCl/H2SO4；NO/NO2 拆分；N2O；累积 PM 粒径及化学划分；VOC 分物种；逸散 | 兼容源测试或连续监测与有据的代表性周期；按同一参考状态积分浓度和气量，连接前先拆分汇总物种报告；报告步骤：控制后各兼容污染物负荷只累计一次；分离互不重叠粒径和化学质量；除以 P；每 1 kg 参考流 | kg 物种；mg/m3；m3；时间 | 已装设备连续监测；否则代表测试覆盖负荷、控制和异常时段 | 同周期，含逸散和启停范围 | 反应、吸收、燃烧及粉体的每个出口；实际室外释放 | 每 1 kg 参考流 | 原始报告；方法校准；时间代表性；检出限；换算证据 |
@@ -564,7 +566,7 @@ NO2 与 NO 分别按物种质量记录，排除 N2O。NOx 汇总量作为监测�
 | --- | --- | --- | --- | --- | --- |
 | `normalization` | 所有清单行 | a_j = X_j/P；先汇总同一路线、供货等级及完整周期的各交换原始跨界量 X_j，包括可归属的失败/零产出区间、启停、清洗及返工，再仅相除一次。P须为cp_output提供的正值SOP验收净千克数，经退回/再次验收、成品库存及在制品核对后仅确认一次。保留生产历史及库存/在制品结转负荷，使归属覆盖同一验收产出；负荷调整不得删除原始实物交换或缩放盐酸输出。不得平均成功区间单位比值或再次除已归一化每千克值；协议报告步骤描述该最终基准。P为零时保留总量并披露无单位结果，不得相除或删除负荷。保留各核实分子属性/单位；sop输出为1千克。 | cp_output; 本行链接协议; 实际数量 | 保留原分子单位的每 1 kg 参考流清单 | `lvic-aaf`; `cww-bref` |
 | `substance_accounts` | sulfuric; hcl_product; acidic_purge; kcl; sop | m_substance = m_solution_or_product 乘以相同湿干口径的实测质量分数；载水 m_water 另行实测或依据完整组成核对推导。保留 K、Cl、S 平衡：2KCl + H2SO4 → K2SO4 + 2HCl 是反应账恒等式，不是实测耗用或收率。跟踪杂质、未转化 KCl/KHSO4、游离酸、库存、粉尘与排污；要求实际路线兼容的元素分析。 | cp_feed; cp_output; cp_waste; cp_water | 未分配实物及元素账和残差不确定性 | `mannheim-patent`; `cww-bref` |
-| `meter_conversion` | gas; kcl; electricity; process_water; cooling_water | 质量体积换算使用兼容实测密度；燃气 V_ref = V_meter 乘 (p_meter/p_ref) 乘 (T_ref/T_meter) 乘 (Z_ref/Z_meter)，p 为绝对压力，T 为开尔文温度，另行核对水分与组成。电力 MJ = 3.6 乘实测 kWh。供方参考约定未知则不能换算。 | cp_feed; cp_utilities; cp_water; 供方定义 | 与供方兼容的交换量及独立能源核对 | `lvic-aaf` |
+| `meter_conversion` | gas; kcl; electricity; process_water; cooling_water | 氯化钾直接采用实测千克数。液体质量体积换算使用兼容实测密度；燃气 V_ref = V_meter 乘 (p_meter/p_ref) 乘 (T_ref/T_meter) 乘 (Z_ref/Z_meter)，p 为绝对压力，T 为开尔文温度，另行核对水分与组成。电力 MJ = 3.6 乘实测 kWh。供方参考约定未知则不能换算。 | cp_feed; cp_utilities; cp_water; 供方定义 | 与供方兼容的交换量及独立能源核对 | `lvic-aaf` |
 | `air_loads` | hcl_air; h2so4_air; ch4_fossil; n2o_air; co_fossil; no_air; no2_air; so2_air; pm25_air; pm25_10_air; pmover10_air; benzene_air; formaldehyde_air | 对 mg/m3 与匹配 m3，L_i = sum(C_i,k 乘 V_k 乘 10^-6)。积分前一致校正气体 T/P、湿干与氧参考。PM2.5–10 = 兼容累积 PM10 减 PM2.5；>PM10 = 兼容总量减 PM10。仅在实测匹配粒径段内划出已识别化学气溶胶；保留实物总量及划分不确定性。物种或粒径拆分未知则保持未决。 | cp_air | 每个不重复物种或粒径段的 kg | `cww-bref`; `epa-gas` |
 | `carbon_account` | co2_fossil | 经核对的外排 CO2 质量 = CO2 中核算的化石碳质量乘 CO2 分子量/C 原子量；采用燃料碳平衡时扣除实测 CO/CH4/其他物种和库存中的碳，或只计一次兼容直接 CO2 测量。不采用锅炉氧化默认值。 | cp_carbon; cp_air | 化石 CO2 和实物碳闭合 | `epa-gas`; `lvic-aaf` |
 | `water_loads` | chloride_water; sulfate_water; water_liquid; water_vapor_air | 溶解负荷 kg = sum(浓度 mg/L 乘匹配排水 m3 乘 10^-3)。液态水为实测返回体积；水蒸气为实际归属净返回量，保留燃烧水来源。外送废水及其处理排放在接收系统中只计一次。 | cp_discharge; cp_water; cp_waste | 明确受纳方的水返回量及溶解离子负荷 | `cww-bref`; `ham-recovery` |
@@ -579,7 +581,7 @@ NO2 与 NO 分别按物种质量记录，排除 N2O。NOx 汇总量作为监测�
 | `dq_balances` | mannheim | 未分配 K/Cl/S、水及化石碳账须含明确残差、测量不确定性及回收库存项；缺口须调查，不用编造收率补齐。 | cp_feed；cp_output；cp_water；cp_waste；cp_carbon |
 | `dq_emissions` | 全部环境输出 | 论证真实介质、物种、粒径及监测覆盖；NOx、VOC、PM 汇总证据不自动识别准确原子数量。低于检出限须保留限值和方法，不记无解释的零。 | cp_air；cp_discharge；cww-bref |
 | `dq_sources` | 全部规则 | 保留原件限定。历史工厂案例、专利操作参数及商业等级性质不作为通用因子或调查范围。 | 来源版本页码和适用范围；真实场址采集协议 |
-| `dq_links` | kcl; gas; sulfuric; acidic_purge; sop_dust | 声称完整连接数据包前，解决 KCl 体积约定、天然气参考状态、酸等级及供方浓度、来源解释文字瑕疵及兼容废物身份和处理。 | 供方澄清；真实测量；废物验收 |
+| `dq_links` | kcl; gas; sulfuric; acidic_purge; sop_dust | 声称完整连接数据包前，解决 KCl 供货质量和等级、天然气参考状态、酸等级及供方浓度、来源解释文字瑕疵及兼容废物身份和处理。 | 供方澄清；真实测量；废物验收 |
 
 ## 9. 校验规则
 
@@ -588,7 +590,7 @@ NO2 与 NO 分别按物种质量记录，排除 N2O。NOx 汇总量作为监测�
 | `validate_reference` | sop | 要求唯一最终参考输出为 1 千克交付状态验收 SOP，两稿身份和分母相同；排除包装、不合格库存及内部交接。要求全部类别限定信息。 | `tess-sop-grade`; `mannheim-patent` |
 | `validate_balances` | mannheim | 分配前核验未分配实测物料、水和碳平衡及内部同量链接；结合不确定性调查残差。不将理想反应收率、纯产品、通用耗用或单厂排放表现作为默认要求。 | `mannheim-patent`; `lvic-aaf`; `cww-bref` |
 | `validate_atomic` | 所有清单行 | 每行仅一个实物交换，采用 UUID 时须准确物种或材料、介质及核验属性单位链；不得替代饲料级粉尘、有机浓盐废水或修正流，不得重复重叠粒径或离子和已分物种总量。废物空 UUID 为明确未决身份缺口。 | `cww-bref` |
-| `validate_quantity_links` | 所有清单行 | 实物量统一按 P 归一化；KCl 体积、天然气状态、电力电压与损耗、酸浓度及水定义须兼容供方基准。名称命中或没有实测兼容及供方基准的质量体积系数不能完成连接。 | `lvic-aaf`; `cww-bref` |
+| `validate_quantity_links` | 所有清单行 | 实物量统一按 P 归一化；KCl 供货质量、天然气状态、电力电压与损耗、酸浓度及水定义须兼容供方基准。名称命中或没有实测兼容及供方基准的质量体积系数不能完成连接。 | `lvic-aaf`; `cww-bref` |
 | `validate_allocation` | mannheim | 实物输出与分配负荷分别保留；论证顺序、准确等级价值或因果关系、守恒及敏感性。不随意按质量分配、不编造价格、不用负价值默认法、不重复替代抵扣。 | `ilcd-allocation` |
 | `validate_completeness` | mannheim | 披露已测事项、缺失身份、供方与物种拆分、纳入排除范围、条件性不存在及未决不确定性。全部相关交换、去向及测量解决前，完整数据集声明不通过；方法编写不认证已采集工业数据集。 | `cww-bref`; `ilcd-allocation` |
 

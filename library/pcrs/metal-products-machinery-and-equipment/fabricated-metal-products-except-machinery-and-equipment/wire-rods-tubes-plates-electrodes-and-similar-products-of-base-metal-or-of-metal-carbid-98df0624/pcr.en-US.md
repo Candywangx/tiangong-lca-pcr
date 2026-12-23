@@ -325,8 +325,10 @@ Record gaseous natural gas only when burned within the foreground for drying, ba
 
 Record separately collected low-carbon steel edge trim, wire ends and rejected unfilled sheath leaving for recycling or treatment. Alloy strip scrap requires its own row.
 
-- Selected flow: Steel scrap `980a386b-f76b-4348-bb6b-3aa992538ba1`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: weigh dispatched low-carbon steel scrap by production route and batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

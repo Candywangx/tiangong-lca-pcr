@@ -2626,12 +2626,12 @@ process_inventory:
             ranges: []
         - row_id: packaging_waste_steel
           role: "Steel packaging scrap"
-          name: "Scrap steel"
+          name: "Metal scrap, steel"
           flow_type: "waste"
           flow_ref:
-            uuid: "c2d4cf7a-d512-4afb-9184-c81f5dd2ed4a"
+            uuid: "260c813e-2f33-46a4-a9f1-48ddb292864e"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record steel packaging scrap as one separate exchange."
+          description: "Record steel packaging scrap as one separate exchange. Use only for segregated steel from discarded packaging at the plant. Exclude mixed packaging, contents and reusable containers."
           amount:
             expression: "Weighed, metered or mass-balance quantity leaving the process."
             value_mode: "foreground_record"
@@ -3593,7 +3593,7 @@ data_sources:
     used_for: "Sector-general declared-unit and dataset-profile context, packaging inclusion and publication-use limitations."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:34c03984cb51ace5972b71edd0613e5f714ffbf2c66c991791006a0c972c02b7"
+  source_sha256: "sha256:4ea29ed614204235c00b88373e3f2f5d88fb606ab06cdea70d77d0ca95662c11"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7315"
@@ -3644,16 +3644,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_139578"
+    - unit_id: "normative_139714"
       family: "allocation"
       span:
         start:
-          offset: 139578
-          line: 2870
+          offset: 139714
+          line: 2872
           column: 1
         end:
-          offset: 141475
-          line: 2881
+          offset: 141611
+          line: 2883
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared processes and co-products | Avoid allocation by sub-metering, batch or line subdivision, or separately modelling functions whenever practicable. | `ghg-protocol-product-2011` |\n| `allocation_physical` | unavoidable shared utilities, cleaning and common processes | When subdivision is not practicable, use a physical driver that represents causation, such as metered energy, water use, processing time, mass throughput or container count; document the driver and all products sharing it. | `ghg-protocol-product-2011` |\n| `allocation_fallback` | common process without defensible physical relation | If no defensible physical relationship exists, use economic or another documented relationship that best reflects the common process, disclose prices and period, and test sensitivity when allocation materially affects results. | `ghg-protocol-product-2011` |\n| `allocation_rework` | internal beverage rework and recovered streams | Treat on-site rework returned within the included system as an internal transfer. Retain burdens and losses in the system and do not create a co-product credit unless a separately marketed product leaves the boundary. | `ghg-protocol-product-2011` |\n| `allocation_waste` | outputs without economic value | Classify an output without economic value as waste and assign no co-product allocation to it; include the attributable handling and treatment burdens in the declared product system. | `ghg-protocol-product-2011` |\n| `allocation_packaging_returns` | reusable or returned packaging | Model returned packaging by the declared reuse-cycle method of the selected background system; disclose cycles, losses and any burden sharing and avoid a second credit for the same returned material. | `epd-food-beverage-pcr-2025` |\n\n"
       headings:
@@ -3672,12 +3672,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 139578
-              line: 2870
+              offset: 139714
+              line: 2872
               column: 1
             end:
-              offset: 139618
-              line: 2870
+              offset: 139754
+              line: 2872
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -3692,16 +3692,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_152505"
+    - unit_id: "normative_152641"
       family: "validation"
       span:
         start:
-          offset: 152505
-          line: 2920
+          offset: 152641
+          line: 2922
           column: 1
         end:
-          offset: 155530
-          line: 2936
+          offset: 155666
+          line: 2938
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_category_identity` | product scope | Fail if caloric status, non-alcoholic status, sold form, formula class or not-elsewhere-classified rationale is missing, or if the product belongs to an excluded or more specific category. | `unsd-cpc-3-2025`; `codex-gsfa-beverage-forms-2025` |\n| `vr_reference_flow` | reference object | Require exactly 1 kg net beverage at sold concentration, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg; packaging mass shall be separate. |  |\n| `vr_flow_substitution` | product flow identity | Accept `Carbonated beverage` `b6cb89fa-5fac-4d09-85d6-f6e1934200b2` only for a matching carbonated product or with an explicit limited-proxy disclosure. Require a more specific public Tiangong product flow when one matches the actual product. |  |\n| `vr_process_coverage` | process inventory | Require `water_preparation`, `formulation_blending`, `filling_packaging` and `cleaning_wastewater`. Require each conditional process when route records show it occurred, and require an explicit evidence-backed omission otherwise. | `eu-fdm-bat-2019` |\n| `vr_recursive_input` | same-category input | Reject double counting when a purchased beverage base, concentrate or rework input is both linked to an upstream dataset and recursively recreated, or when an internal on-site transfer is counted as a new external input. | `ghg-protocol-product-2011` |\n| `vr_mass_balance` | material inventory | Require process and facility mass-balance disclosure on a consistent basis. Investigate and disclose differences rather than forcing balance with an unidentified flow. | `eu-fdm-bat-2019` |\n| `vr_water_wastewater` | water and direct water emissions | Require water-use and wastewater-stream quantities. Where direct discharge is in scope, require time-matched flow and relevant pollutant concentrations and project substance-specific elementary releases. | `eu-fdm-bat-2019` |\n| `vr_packaging` | packaging inventory | Require package component, material, mass, format, loss and reuse/return status separately from net beverage mass. | `epd-food-beverage-pcr-2025` |\n| `vr_allocation` | shared processes and co-products | Require subdivision where practicable; otherwise require the documented physical or fallback relationship, factors, pre-allocation totals and no duplicate credit. | `ghg-protocol-product-2011` |\n| `vr_data_traceability` | foreground data | Require source record, time period, site/line/product scope, collection protocol, calculation rule, unit conversion and quality evidence for each collected or calculated row. | `ghg-protocol-product-2011` |\n| `vr_inventory_identity` | non-reference inventory flows | Require every final dataset to record the actual public Tiangong UUID for selected product, waste and elementary flows where a matching public flow exists; semantic candidate labels in this PCR are not final UUID evidence. |  |\n\n"
       headings:
@@ -3720,12 +3720,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 152505
-              line: 2920
+              offset: 152641
+              line: 2922
               column: 1
             end:
-              offset: 152527
-              line: 2920
+              offset: 152663
+              line: 2922
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3822,223 +3822,223 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 139691
-          line: 2874
+          offset: 139827
+          line: 2876
           column: 1
         end:
-          offset: 139897
-          line: 2874
+          offset: 140033
+          line: 2876
           column: 207
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 139898
-          line: 2875
+          offset: 140034
+          line: 2877
           column: 1
         end:
-          offset: 140240
-          line: 2875
+          offset: 140376
+          line: 2877
           column: 343
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 140241
-          line: 2876
+          offset: 140377
+          line: 2878
           column: 1
         end:
-          offset: 140579
-          line: 2876
+          offset: 140715
+          line: 2878
           column: 339
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 140580
-          line: 2877
+          offset: 140716
+          line: 2879
           column: 1
         end:
-          offset: 140902
-          line: 2877
+          offset: 141038
+          line: 2879
           column: 323
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 140903
-          line: 2878
+          offset: 141039
+          line: 2880
           column: 1
         end:
-          offset: 141172
-          line: 2878
+          offset: 141308
+          line: 2880
           column: 270
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_packaging_returns"
       identity_kind: "explicit"
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 141173
-          line: 2879
+          offset: 141309
+          line: 2881
           column: 1
         end:
-          offset: 141473
-          line: 2879
+          offset: 141609
+          line: 2881
           column: 301
     - pointer: "/validation_rules/0"
       rule_id: "vr_category_identity"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 152600
-          line: 2924
+          offset: 152736
+          line: 2926
           column: 1
         end:
-          offset: 152887
-          line: 2924
+          offset: 153023
+          line: 2926
           column: 288
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 152888
-          line: 2925
+          offset: 153024
+          line: 2927
           column: 1
         end:
-          offset: 153132
-          line: 2925
+          offset: 153268
+          line: 2927
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "vr_flow_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 153133
-          line: 2926
+          offset: 153269
+          line: 2928
           column: 1
         end:
-          offset: 153431
-          line: 2926
+          offset: 153567
+          line: 2928
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "vr_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 153432
-          line: 2927
+          offset: 153568
+          line: 2929
           column: 1
         end:
-          offset: 153729
-          line: 2927
+          offset: 153865
+          line: 2929
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "vr_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 153730
-          line: 2928
+          offset: 153866
+          line: 2930
           column: 1
         end:
-          offset: 154029
-          line: 2928
+          offset: 154165
+          line: 2930
           column: 300
     - pointer: "/validation_rules/5"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 154030
-          line: 2929
+          offset: 154166
+          line: 2931
           column: 1
         end:
-          offset: 154262
-          line: 2929
+          offset: 154398
+          line: 2931
           column: 233
     - pointer: "/validation_rules/6"
       rule_id: "vr_water_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 154263
-          line: 2930
+          offset: 154399
+          line: 2932
           column: 1
         end:
-          offset: 154549
-          line: 2930
+          offset: 154685
+          line: 2932
           column: 287
     - pointer: "/validation_rules/7"
       rule_id: "vr_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 154550
-          line: 2931
+          offset: 154686
+          line: 2933
           column: 1
         end:
-          offset: 154738
-          line: 2931
+          offset: 154874
+          line: 2933
           column: 189
     - pointer: "/validation_rules/8"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 154739
-          line: 2932
+          offset: 154875
+          line: 2934
           column: 1
         end:
-          offset: 154988
-          line: 2932
+          offset: 155124
+          line: 2934
           column: 250
     - pointer: "/validation_rules/9"
       rule_id: "vr_data_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 154989
-          line: 2933
+          offset: 155125
+          line: 2935
           column: 1
         end:
-          offset: 155240
-          line: 2933
+          offset: 155376
+          line: 2935
           column: 252
     - pointer: "/validation_rules/10"
       rule_id: "vr_inventory_identity"
       identity_kind: "explicit"
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 155241
-          line: 2934
+          offset: 155377
+          line: 2936
           column: 1
         end:
-          offset: 155528
-          line: 2934
+          offset: 155664
+          line: 2936
           column: 288
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4067,27 +4067,27 @@ normative_context:
           column: 302
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_139578"
+      unit_id: "normative_139714"
       source_span:
         start:
-          offset: 139578
-          line: 2870
+          offset: 139714
+          line: 2872
           column: 1
         end:
-          offset: 139618
-          line: 2870
+          offset: 139754
+          line: 2872
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_152505"
+      unit_id: "normative_152641"
       source_span:
         start:
-          offset: 152505
-          line: 2920
+          offset: 152641
+          line: 2922
           column: 1
         end:
-          offset: 152527
-          line: 2920
+          offset: 152663
+          line: 2922
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4096,5 +4096,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:34c03984cb51ace5972b71edd0613e5f714ffbf2c66c991791006a0c972c02b7"
-  generated_content_sha256: "sha256:da66d351d4938d78bfc6d6744fdf3e1dfcdfb2dd2c58229aa79ca282094415d5"
+    sha256: "sha256:4ea29ed614204235c00b88373e3f2f5d88fb606ab06cdea70d77d0ca95662c11"
+  generated_content_sha256: "sha256:3e0ad5028d9fbdea0e240066d1c9d2251210ca5f20240413e92a212a9b6f53bd"

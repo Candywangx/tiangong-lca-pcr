@@ -179,8 +179,10 @@ One actual hydrocarbon-based supplied cleaning formulation; require full solvent
 
 External liquid water for dampening dilution and washing; retain supplier treatment/quality and measured density/temperature if converting volume. This Mass/kg product is not elementary abstraction, a Hong Kong tap-water provider, or an assumed universal water density. Internal pan circulation and water already in a formulation are not new receipts.
 
-- Selected flow: Process water `d8ad9111-4304-46fb-bc23-9a2f36d65a83`
-- Flow property / unit: Mass / kg
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: X_water/Q for the fixed reporting period using cp_utilities; reconcile formulation and paper water in cp_water.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

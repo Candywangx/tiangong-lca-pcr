@@ -646,8 +646,10 @@ Record this packaging component separately when it is present in the declared pa
 
 Record this packaging component separately when it is present in the declared package configuration; reusable returns must be measured separately.
 
-- Selected flow: Packaging label, paper `d5890643-6859-42b5-9e05-556b072c6a8c`
-- Flow property / unit: Mass / kg
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -910,8 +912,10 @@ Apply this row only when the refrigeration equipment serving this process uses R
 
 Apply this row only when the refrigeration equipment serving this process uses R404A; record its make-up separately from every other refrigerant.
 
-- Selected flow: Refrigerant R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculated refrigerant make-up assigned to storage by equipment charge and operating record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)

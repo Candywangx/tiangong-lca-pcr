@@ -499,8 +499,10 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 
 Applicable only when equipment serving this process uses Refrigerant, R404A; record make-up from stock and service records without treating the purchase as an emission.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -1720,8 +1722,10 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 
 Applicable only when equipment serving this process uses Refrigerant, R404A; record make-up from stock and service records without treating the purchase as an emission.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -2059,8 +2063,10 @@ Applicable only when Pallets, box pallets and other load boards, of wood, pallet
 
 Applicable only when Packaging label, paper is present in the declared route, formulation, package configuration, waste disposition, or measured discharge; keep its amount separate from every adjacent card.
 
-- Selected flow: Packaging label, paper `d5890643-6859-42b5-9e05-556b072c6a8c`
-- Flow property / unit: Mass / kg
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
@@ -2219,8 +2225,10 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 
 Applicable only when equipment serving this process uses Refrigerant, R404A; record make-up from stock and service records without treating the purchase as an emission.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

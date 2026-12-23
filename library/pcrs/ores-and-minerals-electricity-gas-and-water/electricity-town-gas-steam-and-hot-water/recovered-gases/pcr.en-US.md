@@ -142,7 +142,9 @@ Meter capture, gas-cleaning, cooling-water pumps, compression and gas-holder ele
 
 Record supplied industrial-water makeup, excluding internal recirculation.
 
-- Selected flow: Production water for industrial use `72dcdee6-846a-455a-95d1-942aa7ad3730`
+Confirm the supplied industrial water quality and treatment boundary. Exclude internal circulation and separately recorded abstraction.
+
+- Selected flow: Water for industrial use `81960a30-5488-4358-a28a-a0ee1f43f0f2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Collected exchange per reference flow using cp_utilities.

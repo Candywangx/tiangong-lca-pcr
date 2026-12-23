@@ -318,8 +318,10 @@ Match manufacturing sheet-metal offcuts at plant; this Waste-flow identity leave
 
 Actual sheet offcut leaving site, weigh separately from aluminium and copper scrap.
 
-- Selected flow: Steel scrap `37997e0e-e34b-4ab9-a642-5d86f4333919`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

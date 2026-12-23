@@ -322,11 +322,13 @@ Identity UUID remains unconfirmed for this specific supplied article/preparation
 
 ###### New complete grinding machine receipt (`grinder_new`)
 
-One configured complete metal-finishing grinder; native Product manufactured at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
+One configured complete metal-finishing grinder; complete manufactured product at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
 
-Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; native family includes other machine-tools but this row is only the configured grinding machine. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
+Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; this row covers only the configured grinder. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
 
-- Selected flow: Machine-tools for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products, machine-tools for planing, shaping, slotting, broaching, gear cutting, gear grinding or gear finishing, sawing, cutting-off and other machine-tools working by removing metal, sintered metal carbides or cermets n.e.c. `84023a05-6bd8-46e1-9d67-a9b99457f876`
+Require a complete metal finishing grinder in the recorded condition. A machine awaiting testing, a different machine class or a consumable cannot represent the transferred asset.
+
+- Selected flow: Complete metal finishing grinder
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Full measured gross-leg numerator V divided once by the applicable release-cohort denominator; use the single result described in section 8.
 - Value mode: `calculated_value`
@@ -339,11 +341,13 @@ Product flow of a complete manufactured metal-removing/abrasive-finishing machin
 
 ###### Used complete grinding machine receipt (`grinder_used`)
 
-One configured complete metal-finishing grinder; native Product manufactured at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
+One configured complete metal-finishing grinder; complete manufactured product at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
 
-Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; native family includes other machine-tools but this row is only the configured grinding machine. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
+Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; this row covers only the configured grinder. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
 
-- Selected flow: Machine-tools for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products, machine-tools for planing, shaping, slotting, broaching, gear cutting, gear grinding or gear finishing, sawing, cutting-off and other machine-tools working by removing metal, sintered metal carbides or cermets n.e.c. `84023a05-6bd8-46e1-9d67-a9b99457f876`
+Require a complete metal finishing grinder in the recorded condition. A machine awaiting testing, a different machine class or a consumable cannot represent the transferred asset.
+
+- Selected flow: Complete metal finishing grinder
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Full measured gross-leg numerator V divided once by the applicable release-cohort denominator; use the single result described in section 8.
 - Value mode: `calculated_value`
@@ -449,11 +453,13 @@ Elementary resource Water, in air; renewable material resource from air, native 
 
 ###### Complete grinding machine outward transfer (`grinder_out`)
 
-One configured complete metal-finishing grinder; native Product manufactured at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
+One configured complete metal-finishing grinder; complete manufactured product at plant, Mass/kg, not a free-standing service or a second machine per kg of product. Record actual complete new/used asset gross mass and installed-fluid/part component bridge. Full gross V is physical disclosure with no acquisition provider duplicated on the normalized manufacturing matrix. The historical asset burden stock and actual period service draw are independent exchange-specific vectors in cp_assets; only unused/unassigned service can carry forward, not already performed service to held FG.
 
-Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; native family includes other machine-tools but this row is only the configured grinding machine. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
+Product flow of a complete manufactured metal-removing/abrasive-finishing machine-tool at plant; this row covers only the configured grinder. No fixed material, life, rated power or mass is supplied. Use actual complete asset mass and configuration; a wheel, repair part or service is not the same object.
 
-- Selected flow: Machine-tools for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products, machine-tools for planing, shaping, slotting, broaching, gear cutting, gear grinding or gear finishing, sawing, cutting-off and other machine-tools working by removing metal, sintered metal carbides or cermets n.e.c. `84023a05-6bd8-46e1-9d67-a9b99457f876`
+Require a complete metal finishing grinder in the recorded condition. A machine awaiting testing, a different machine class or a consumable cannot represent the transferred asset.
+
+- Selected flow: Complete metal finishing grinder
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Full measured gross-leg numerator V divided once by the applicable release-cohort denominator; use the single result described in section 8.
 - Value mode: `calculated_value`

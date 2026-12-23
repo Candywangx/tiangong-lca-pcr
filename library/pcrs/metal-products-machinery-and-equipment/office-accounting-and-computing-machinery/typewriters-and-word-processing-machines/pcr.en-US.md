@@ -240,8 +240,10 @@ Output measurement — Collect batch quantity and normalize by accepted net mach
 
 Include when segregated rejected steel components leave assembly as scrap; record alloy and destination.
 
-- Selected flow: Steel scrap `980a386b-f76b-4348-bb6b-3aa992538ba1`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

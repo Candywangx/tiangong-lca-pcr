@@ -312,12 +312,12 @@ process_inventory:
       waste:
         - row_id: steel_swarf
           role: "Segregated steel swarf from machining"
-          name: "Steel swarf"
+          name: "Steel scrap"
           flow_type: "waste"
           flow_ref:
-            uuid: "6a16eab5-8097-4e37-8d28-aa1e81b8bb5c"
-          property_unit: "Mass / kg"
-          description: "Record steel swarf removed by machining as a waste output. Declare alloy family, coolant or oil carryover, weighing basis, storage moisture, and receiving treatment or recycling route."
+            uuid: "c01d8821-e016-431e-a9ad-a35de7db2ec8"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record steel swarf removed by machining as a waste output. Declare alloy family, coolant or oil carryover, weighing basis, storage moisture, and receiving treatment or recycling route. Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts."
           amount:
             expression: "measured net swarf mass leaving the process after documented drainage condition"
             value_mode: "foreground_record"
@@ -336,9 +336,9 @@ process_inventory:
           name: "Waste metalworking fluid"
           flow_type: "waste"
           flow_ref:
-            uuid: "2468f4c0-46fa-4a8b-8075-686cf7391b00"
-          property_unit: "Mass / kg"
-          description: "Record spent metalworking fluid only when it leaves the foreground process for treatment or disposal. Declare fluid family, water and oil content, contaminants, drainage basis, and destination."
+            uuid: "bf97f4ae-2c9f-4d3e-be86-911597e353aa"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record spent metalworking fluid only when it leaves the foreground process for treatment or disposal. Declare fluid family, water and oil content, contaminants, drainage basis, and destination. Weigh spent fluid before treatment. Exclude fluid still carried by chips and quantities reused on site."
           amount:
             expression: "measured transferred mass corrected for container tare and retained reusable fluid"
             value_mode: "foreground_record"
@@ -665,7 +665,7 @@ data_sources:
     used_for: "Multi-functionality hierarchy: subdivision or system expansion, physical relationship, then another justified relationship."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:515565fcde5680d03ac2cced99c50cb3570ee4751e57affce59d7c36e87ed12d"
+  source_sha256: "sha256:0ae81ffa7252f49bf50ea3c784818d5c46cab537c1dc7679fe170fa77777be61"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5553"
@@ -716,16 +716,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20304"
+    - unit_id: "normative_20627"
       family: "allocation"
       span:
         start:
-          offset: 20304
-          line: 302
+          offset: 20627
+          line: 306
           column: 1
         end:
-          offset: 21821
-          line: 311
+          offset: 22144
+          line: 315
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | separable products, routes, batches, and operations | Avoid allocation by collecting product-, batch-, route-, and operation-specific records or by subdividing independently measurable processes. | `eu-recommendation-2021-2279-environmental-footprint` |\n| `allocation_physical` | unavoidable shared inputs and emissions | When subdivision is not possible, use a documented causal physical relationship such as metered energy, machine time, treatment area, gas use, or bath loading that represents the driver of the shared exchange; do not default to mass merely because the reference flow is mass-based. | `eu-recommendation-2021-2279-environmental-footprint` |\n| `allocation_other` | no defensible physical relationship | Use another relationship, including economic allocation, only after documenting why subdivision and causal physical allocation are infeasible; retain product-specific quantities, prices, period, currency, and sensitivity results. | `eu-recommendation-2021-2279-environmental-footprint` |\n| `allocation_waste` | steel swarf, spent fluid, and wastewater | Keep these outputs as waste flows at the foreground gate. Do not subtract an avoided-product credit inside this unit process unless the declared downstream methodology explicitly requires it and the alternative result is reported transparently. | `eu-recommendation-2021-2279-environmental-footprint` |\n\n"
       headings:
@@ -744,12 +744,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20304
-              line: 302
+              offset: 20627
+              line: 306
               column: 1
             end:
-              offset: 20344
-              line: 302
+              offset: 20667
+              line: 306
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -764,16 +764,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31400"
+    - unit_id: "normative_31723"
       family: "validation"
       span:
         start:
-          offset: 31400
-          line: 350
+          offset: 31723
+          line: 354
           column: 1
         end:
-          offset: 33890
-          line: 363
+          offset: 34213
+          line: 367
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | product category and reference flow | Confirm CPC 43949 applicability, exclusion of electrical and separately classified parts, exact canonical PCR id, 1 kg accepted unpackaged output, and all required product qualifiers. | `un-cpc-3-0-structure-2025` |\n| `validate_route` | process map and boundary | Confirm that each performed operation is disclosed, each absent operation is excluded, and each purchased input has a matching upstream dataset or documented proxy. | `eu-commission-2021-2053-fabricated-metal-products` |\n| `validate_atomic_inventory` | process inventory | Reject umbrella or combined selected flows. Electricity, water, each gas, each chemical, each waste stream, each wastewater stream, and each elementary emission shall remain separate atomic rows with route conditions. | `eu-commission-2021-2053-fabricated-metal-products` |\n| `validate_normalization` | quantities and units | Recalculate every normalized row from retained batch data; verify the kWh-to-MJ conversion, gas reference conditions, concentration calculations, accepted output mass, and no double counting of recirculated water or fluid. | `eu-commission-2021-2053-fabricated-metal-products` |\n| `validate_mass_balance` | solid material route | Reconcile concrete material input, accepted product, rejects, swarf, each other solid waste, stock change, and measured losses; unresolved residuals are findings, not unnamed waste flows. | `eu-commission-2021-2053-fabricated-metal-products` |\n| `validate_emissions` | direct fossil carbon dioxide | Confirm that only direct foreground fossil CO2 is recorded, the measured or calculation basis is retained, fossil fraction is declared, and upstream electricity emissions are excluded. | `eu-commission-2021-2053-fabricated-metal-products` |\n| `validate_allocation` | shared and multifunctional operations | Confirm that subdivision was attempted first and that every remaining allocation key follows a documented causal physical relationship or a justified last-resort relationship with sensitivity information. | `eu-recommendation-2021-2279-environmental-footprint` |\n| `validate_uuid_status` | inventory identity | Confirm each stored UUID by public state-100 direct read. Keep unresolved rows blank and visible; never substitute a rejected, narrower, broader, wrong-state, wrong-classification, or bilingual-conflicted candidate. |  |\n\n"
       headings:
@@ -792,12 +792,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31400
-              line: 350
+              offset: 31723
+              line: 354
               column: 1
             end:
-              offset: 31422
-              line: 350
+              offset: 31745
+              line: 354
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -868,158 +868,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_20304"
+      unit_id: "normative_20627"
       source_span:
         start:
-          offset: 20417
-          line: 306
+          offset: 20740
+          line: 310
           column: 1
         end:
-          offset: 20693
-          line: 306
+          offset: 21016
+          line: 310
           column: 277
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_20304"
+      unit_id: "normative_20627"
       source_span:
         start:
-          offset: 20694
-          line: 307
+          offset: 21017
+          line: 311
           column: 1
         end:
-          offset: 21101
-          line: 307
+          offset: 21424
+          line: 311
           column: 408
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other"
       identity_kind: "explicit"
-      unit_id: "normative_20304"
+      unit_id: "normative_20627"
       source_span:
         start:
-          offset: 21102
-          line: 308
+          offset: 21425
+          line: 312
           column: 1
         end:
-          offset: 21450
-          line: 308
+          offset: 21773
+          line: 312
           column: 349
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_20304"
+      unit_id: "normative_20627"
       source_span:
         start:
-          offset: 21451
-          line: 309
+          offset: 21774
+          line: 313
           column: 1
         end:
-          offset: 21819
-          line: 309
+          offset: 22142
+          line: 313
           column: 369
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 31495
-          line: 354
+          offset: 31818
+          line: 358
           column: 1
         end:
-          offset: 31772
-          line: 354
+          offset: 32095
+          line: 358
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 31773
-          line: 355
+          offset: 32096
+          line: 359
           column: 1
         end:
-          offset: 32041
-          line: 355
+          offset: 32364
+          line: 359
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 32042
-          line: 356
+          offset: 32365
+          line: 360
           column: 1
         end:
-          offset: 32367
-          line: 356
+          offset: 32690
+          line: 360
           column: 326
     - pointer: "/validation_rules/3"
       rule_id: "validate_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 32368
-          line: 357
+          offset: 32691
+          line: 361
           column: 1
         end:
-          offset: 32698
-          line: 357
+          offset: 33021
+          line: 361
           column: 331
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 32699
-          line: 358
+          offset: 33022
+          line: 362
           column: 1
         end:
-          offset: 32993
-          line: 358
+          offset: 33316
+          line: 362
           column: 295
     - pointer: "/validation_rules/5"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 32994
-          line: 359
+          offset: 33317
+          line: 363
           column: 1
         end:
-          offset: 33290
-          line: 359
+          offset: 33613
+          line: 363
           column: 297
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 33291
-          line: 360
+          offset: 33614
+          line: 364
           column: 1
         end:
-          offset: 33619
-          line: 360
+          offset: 33942
+          line: 364
           column: 329
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 33620
-          line: 361
+          offset: 33943
+          line: 365
           column: 1
         end:
-          offset: 33888
-          line: 361
+          offset: 34211
+          line: 365
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1048,27 +1048,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20304"
+      unit_id: "normative_20627"
       source_span:
         start:
-          offset: 20304
-          line: 302
+          offset: 20627
+          line: 306
           column: 1
         end:
-          offset: 20344
-          line: 302
+          offset: 20667
+          line: 306
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31400"
+      unit_id: "normative_31723"
       source_span:
         start:
-          offset: 31400
-          line: 350
+          offset: 31723
+          line: 354
           column: 1
         end:
-          offset: 31422
-          line: 350
+          offset: 31745
+          line: 354
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1077,5 +1077,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:515565fcde5680d03ac2cced99c50cb3570ee4751e57affce59d7c36e87ed12d"
-  generated_content_sha256: "sha256:fbe04e962b6994c1e672684be23eb7eafa456f26596482f056d4a4c9f4604036"
+    sha256: "sha256:0ae81ffa7252f49bf50ea3c784818d5c46cab537c1dc7679fe170fa77777be61"
+  generated_content_sha256: "sha256:a24747114d3790ff612b4c989415c99258bceee33d4ece26a24e4847533fcf04"

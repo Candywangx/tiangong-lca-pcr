@@ -377,7 +377,9 @@ Purchased treated water for treatment-unit solution preparation, cleaning and ma
 
 This selected solid PAC identity applies only to actual independently purchased compatible dry commercial reagent; record composition/basicity, assay/hydration, moisture and supplied mass. Record real onsite solution-preparation water/utilities separately once. Bought prepared aqueous PAC is one complete formulation: before use require its own compatible supply identity/provider or documented complete supplier-process reconstruction covering carrier, additives, preparation/manufacture, losses/utilities and delivery. Its whole wet mass, solids and stocks remain observed; analytical active conversion does not substitute supplier processing or create extra mill water purchases.
 
-- Selected flow: Polyaluminium Chloride `f1b285a5-2733-450c-af08-69e960b671ee`
+For this solid reagent, use delivered mass at the verified assay and hydration state. The broader flow also covers liquids. Keep solution water and active content distinct.
+
+- Selected flow: Polyaluminium Chloride `44e1aee2-38f9-45f4-b975-cf7d16ea6ff4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured exchange amount aggregated per 1 kg reference flow by the linked collection protocol. Keep actual period X_i and accepted paper Q; no default amount, unknown is not zero.
 - Value mode: `calculated_value`

@@ -184,8 +184,10 @@ Collect low-alloy steel chips separately at the machining process boundary. Decl
 
 Spent metalworking fluid leaving the machining system for off-site recovery, treatment, or disposal is recorded once at transfer.
 
-- Selected flow: Waste metalworking fluid `2468f4c0-46fa-4a8b-8075-686cf7391b00`
-- Flow property / unit: Mass / kg
+Weigh spent fluid before treatment. Exclude fluid still carried by chips and quantities reused on site.
+
+- Selected flow: Waste metalworking fluid `bf97f4ae-2c9f-4d3e-be86-911597e353aa`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste-transfer mass allocated to the reporting lot using documented production or fluid-use records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

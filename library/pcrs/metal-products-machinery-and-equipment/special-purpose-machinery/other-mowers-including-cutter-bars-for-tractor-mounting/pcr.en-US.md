@@ -377,8 +377,10 @@ Record solid steel consumable wire only for the applicable GMAW route. The UUID 
 
 Record segregated steel offcuts, rejected parts and machining scrap leaving for recycling or disposal; internal clean returns are not outputs.
 
-- Selected flow: Scrap steel `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed outbound mass by disposition, reconciled with steel input, product incorporation and inventory change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

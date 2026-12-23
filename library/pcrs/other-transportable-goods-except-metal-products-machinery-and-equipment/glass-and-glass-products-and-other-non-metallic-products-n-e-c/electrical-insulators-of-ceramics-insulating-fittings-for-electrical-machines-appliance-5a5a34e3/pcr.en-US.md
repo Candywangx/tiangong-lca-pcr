@@ -146,10 +146,12 @@ The quartz fraction purchased separately for the body; retain actual loss and mi
 
 ###### Body feldspar flux (`feldspar`)
 
-The separately purchased body flux, not a purchased porcelain body. Native Product as-received feldspar flux for electrical-porcelain green-body batch/forming, GLO at plant; potash/soda-feldspar aliases, no fixed grade/quantity. Qualify actual mineral composition, moisture, size and preparation; not a complete body/glaze formulation.
+Record whole purchased potash or soda feldspar as received. Verify the actual mineral feed and preparation independently of the ceramic body or glaze formulation.
 
-- Selected flow: Feldspar `093a520f-0386-4da6-bcb1-16928df4efbf`
-- Flow property / unit: Mass / kg
+Match only a compatible feldspar mineral feed. Verify alkali composition, moisture and particle size. The flow's glass-batch example supplies no ceramic recipe or quantity.
+
+- Selected flow: Feldspar `ec8f6638-6f17-4849-8ee4-fbe743d52e80`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the sole unit result defined in Section 8 with this row attributable raw numerator and matching Q or original Qc; preserve actual kg numerator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

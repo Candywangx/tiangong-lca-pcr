@@ -294,8 +294,10 @@ Output measurement — fixed reference output of 1 kg net accepted equipment.
 
 Record measured ferrous plate, section and machining offcuts leaving the process as scrap. Keep grade segregation, contamination, internal return, external receiver and recycling or treatment route with the record.
 
-- Selected flow: Scrap steel `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured scrap transferred off site after subtracting material returned to stock or reused in the same product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

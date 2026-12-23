@@ -113,9 +113,11 @@ Whole supplied uncalcined kaolin-bearing china clay for body or glaze. Record so
 
 ###### Feldspar flux raw material (`feldspar`)
 
-Whole supplied potash/soda feldspar mineral, production mix at plant GLO, as-received raw material. Native provenance mentions electrical-porcelain body preparation without an amount; compatible mineral identity does not carry that application or any recipe/provider into this plate. Record alkali/mineral composition, particle state, moisture and actual provider separately.
+Record whole purchased potash or soda feldspar as received. Verify the actual mineral feed and preparation independently of the ceramic body or glaze formulation.
 
-- Selected flow: Feldspar `093a520f-0386-4da6-bcb1-16928df4efbf`
+Match only a compatible feldspar mineral feed. Verify alkali composition, moisture and particle size. The flow's glass-batch example supplies no ceramic recipe or quantity.
+
+- Selected flow: Feldspar `ec8f6638-6f17-4849-8ee4-fbe743d52e80`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the single final quotient for this row in Section 8; retain raw numerator through cp_material. Do not divide the result again.
 - Value mode: Calculated value (`calculated_value`)
@@ -522,7 +524,9 @@ Conditional actual complete calcium-hydroxide sorbent grade for off-gas or waste
 
 Conditional actual water-treatment solid PAC, CAS1327-41-9, yellow water-soluble aluminium chloride hydroxide Product at plant. Record full purchased grade/basicity/moisture and real dosing/retention/sludge; a dilute commercial solution needs its compatible whole-supply identity, not an assumed active-only quantity.
 
-- Selected flow: Polyaluminium Chloride `f1b285a5-2733-450c-af08-69e960b671ee`
+For this solid reagent, use delivered mass at the verified assay and hydration state. The broader flow also covers liquids. Keep solution water and active content distinct.
+
+- Selected flow: Polyaluminium Chloride `44e1aee2-38f9-45f4-b975-cf7d16ea6ff4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the single final quotient for this row in Section 8; retain raw numerator through cp_material. Do not divide the result again.
 - Value mode: Calculated value (`calculated_value`)

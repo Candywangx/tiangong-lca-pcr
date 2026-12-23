@@ -167,10 +167,12 @@ Source basis — per 1,000 kg accepted net machine mass.
 
 Record a purchased coated and painted principal structure only for the externally fabricated frame route. The supplier boundary shall include fabrication and coating; do not combine this amount with the same frame mass under `steel_plate`.
 
+Match only a finished coated or painted structure supplied after surface treatment in China. Confirm included frame components and coating operations against the order.
+
 Source basis — per 1,000 kg accepted net machine mass.
 
-- Selected flow: Coated and painted machine structures and components `b9bcd4e3-4971-448a-9077-1bc397c7c591`
-- Flow property / unit: Mass / kg
+- Selected flow: Coated or painted machine structures and components `3722ad9f-72f1-4144-8bb7-83632219c377`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted supplier-delivery mass installed in the reference machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

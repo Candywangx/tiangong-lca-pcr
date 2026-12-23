@@ -113,9 +113,9 @@ process_inventory:
           name: "Coal tar"
           flow_type: "product"
           flow_ref:
-            uuid: "7b09995f-2ee9-4584-b244-c2d84ea75585"
+            uuid: "176de006-c7be-47ad-be03-2ce15e99c6ff"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Accepted crude high-temperature coke-oven coal tar at receipt. Measure wet net mass, entrained water, solids, ash and elemental composition; obtain its upstream burden and separation boundary. The broad coal-tar identity has no default heating value."
+          description: "Accepted crude high-temperature coke-oven coal tar at receipt. Measure wet net mass, entrained water, solids, ash and elemental composition; obtain its upstream burden and separation boundary. The broad coal-tar identity has no default heating value. Use this coal tar flow only if the coke-oven origin, crude grade and documented net calorific value of 33.453 MJ/kg agree on the same moisture basis. Retain the measured delivered mass. Do not assign the flow value to an untested batch."
           amount:
             expression: "Collect same-period physical amount under cp_material; per reference flow."
             value_mode: "foreground_record"
@@ -938,7 +938,7 @@ data_sources:
     used_for: "Manufacturer original product catalogue, accessed2026-10-14; Pitch Products/Coal Tar Pitch. Current binder grades/uses and coal-tar-distillation origin, distinguished from separately offered petroleum/specialty products. No universal specification, formula, site amount or emissions evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b3fcf8e548ccce909dac59acb414a1008ff6cabaaf389135114ba529b4f71f6"
+  source_sha256: "sha256:cb3dd6e1e40900694325ace1e06197a0ae4fc2cf4ee985cf79341eebd1251ad1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7183"
@@ -989,16 +989,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35884"
+    - unit_id: "normative_36122"
       family: "allocation"
       span:
         start:
-          offset: 35884
-          line: 557
+          offset: 36122
+          line: 559
           column: 1
         end:
-          offset: 38357
-          line: 567
+          offset: 38595
+          line: 569
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | tar_distillation | Preserve the unallocated physical network and use measured subdivision/direct attribution first. For remaining joint burdens, test and justify determining physical causality (e.g. measured cut-specific separation/heating duty); mass alone is not proof of energy causality. If no defensible physical relationship is available, use coproduct economic values at the same distillation gate and condition, with comparable reporting-period net prices and sensitivity. No fixed fractions or automatic burden-free tar/pitch. | `ilcd-detailed-2010` |\n| allocation_ledgers | all inventory rows | Let delivered pitch and all actual saleable cuts have physical quantities and stocks; retain them without multiplying by allocation shares. Attribute direct burdens to their causes. Economic share for product j is its same-gate production-equivalent net revenue divided by the sum for all eligible actual coproducts; reconcile stocks/deliveries and justify inferred intermediate prices. Allocate only the remaining joint environmental burdens. Shares at each stage must sum to one. Waste fees are not coproduct revenue. | `ilcd-detailed-2010`; `jrc-cww-bref-2016` |\n| allocation_upstream | tar_feed | Verify whether supplier tar burdens are already allocated at the coking/recovery stage. Preserve that upstream stage and never apply the distillery fraction a second time to the physical feed or coproduct masses. Confirm treatment responsibility for exported residuals; no avoided-product credit without an explicit compatible consequential method and displacement evidence. | `ilcd-detailed-2010` |\n\nFor a pitch-specific linked LCI, retain the complete physical ledger and construct a separate attribution view: B_pitch = B_direct_pitch + alpha_pitch * B_joint, using a justified stage-specific share and dividing by accepted pitch volume. Upstream supplier tar burdens already allocated at coking/recovery remain that provider input; the distillery may attribute its resulting joint environmental burden across its own fractions, without repeating the same stage share. Attributed supplier-input equivalents are burden-accounting entries, not changed feed masses or scaled physical coproduct outputs. Do not present the unallocated collection inventory alone as a fully attributed single-product dataset. `ilcd-detailed-2010`\n\n"
       headings:
@@ -1017,12 +1017,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35884
-              line: 557
+              offset: 36122
+              line: 559
               column: 1
             end:
-              offset: 35924
-              line: 557
+              offset: 36162
+              line: 559
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1037,16 +1037,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51120"
+    - unit_id: "normative_51358"
       family: "validation"
       span:
         start:
-          offset: 51120
-          line: 599
+          offset: 51358
+          line: 601
           column: 1
         end:
-          offset: 53283
-          line: 609
+          offset: 53521
+          line: 611
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_pitch | Require one finished reference output at 1 m3 homogeneous molten neat binder pitch and matching bilingual quantity/volume convention. Verify high-temperature coal origin, atmospheric route, grade, T/p, density measurement and provider volume basis. Reject petroleum/wood blends, cold bulk void volume and nominal 1 kg substitutions. | `ifc-coal-tar-2007`; `wco-hs-2022-ch27` |\n| validate_balance | all inventory rows | Check complete unallocated physical mass/water/elemental balances, stocks and same-quantity internal transfers independently from allocated burdens. Do not multiply coproduct output quantities by their allocation share. Missing measurements/species and unexplained residuals remain unresolved; an aggregate balance does not prove emission completeness. | `jrc-cww-bref-2016`; `ilcd-detailed-2010` |\n| validate_allocation | tar_feed; tar_distillation | Verify the upstream coking/recovery allocation status, non-overlapping interface, direct-attribution evidence, joint-burden criterion, same-gate cut quantities/prices and stage share sums. A nominal scaffold or classification leaf is no upstream methodology evidence. | `ilcd-detailed-2010` |\n| validate_inventory | all inventory rows | Verify each atomic row's physical identity, CAS/route, official Chinese display, flow type, reference property/unit and receiving compartment. Require actual occurrence/absence, amount and provider compatibility independently. No correction flow, unrelated waste stream, or positive amount inferred merely from a successful identity search. | `jrc-cww-bref-2016`; `ifc-coal-tar-2007` |\n| validate_emissions | all elementary rows | Verify species mass versus analytical equivalents, non-overlapping PM fractions, phase recovery, sampling/flow state, normal and abnormal mode coverage, and all actual additional species. N2O is outside NOx and NO2-equivalent does not prove NO2 species. Statutory guideline concentrations are neither default emissions nor plant survey data. | `ifc-coal-tar-2007`; `jrc-cww-bref-2016` |\n\n"
       headings:
@@ -1065,12 +1065,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51120
-              line: 599
+              offset: 51358
+              line: 601
               column: 1
             end:
-              offset: 51142
-              line: 599
+              offset: 51380
+              line: 601
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1128,119 +1128,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_35884"
+      unit_id: "normative_36122"
       source_span:
         start:
-          offset: 35997
-          line: 561
+          offset: 36235
+          line: 563
           column: 1
         end:
-          offset: 36582
-          line: 561
+          offset: 36820
+          line: 563
           column: 586
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_35884"
+      unit_id: "normative_36122"
       source_span:
         start:
-          offset: 36583
-          line: 562
+          offset: 36821
+          line: 564
           column: 1
         end:
-          offset: 37192
-          line: 562
+          offset: 37430
+          line: 564
           column: 610
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_35884"
+      unit_id: "normative_36122"
       source_span:
         start:
-          offset: 37193
-          line: 563
+          offset: 37431
+          line: 565
           column: 1
         end:
-          offset: 37627
-          line: 563
+          offset: 37865
+          line: 565
           column: 435
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35884"
+      unit_id: "normative_36122"
       source_span:
         start:
-          offset: 37629
-          line: 565
+          offset: 37867
+          line: 567
           column: 1
         end:
-          offset: 38355
-          line: 565
+          offset: 38593
+          line: 567
           column: 727
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 51215
-          line: 603
+          offset: 51453
+          line: 605
           column: 1
         end:
-          offset: 51632
-          line: 603
+          offset: 51870
+          line: 605
           column: 418
     - pointer: "/validation_rules/1"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 51633
-          line: 604
+          offset: 51871
+          line: 606
           column: 1
         end:
-          offset: 52073
-          line: 604
+          offset: 52311
+          line: 606
           column: 441
     - pointer: "/validation_rules/2"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 52074
-          line: 605
+          offset: 52312
+          line: 607
           column: 1
         end:
-          offset: 52419
-          line: 605
+          offset: 52657
+          line: 607
           column: 346
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 52420
-          line: 606
+          offset: 52658
+          line: 608
           column: 1
         end:
-          offset: 52849
-          line: 606
+          offset: 53087
+          line: 608
           column: 430
     - pointer: "/validation_rules/4"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 52850
-          line: 607
+          offset: 53088
+          line: 609
           column: 1
         end:
-          offset: 53281
-          line: 607
+          offset: 53519
+          line: 609
           column: 432
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1269,27 +1269,27 @@ normative_context:
           column: 238
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35884"
+      unit_id: "normative_36122"
       source_span:
         start:
-          offset: 35884
-          line: 557
+          offset: 36122
+          line: 559
           column: 1
         end:
-          offset: 35924
-          line: 557
+          offset: 36162
+          line: 559
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51120"
+      unit_id: "normative_51358"
       source_span:
         start:
-          offset: 51120
-          line: 599
+          offset: 51358
+          line: 601
           column: 1
         end:
-          offset: 51142
-          line: 599
+          offset: 51380
+          line: 601
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1298,5 +1298,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b3fcf8e548ccce909dac59acb414a1008ff6cabaaf389135114ba529b4f71f6"
-  generated_content_sha256: "sha256:885e1606d3dcc2481274df669c20d58df1a9b55327b7d725985df62d9f76ae85"
+    sha256: "sha256:cb3dd6e1e40900694325ace1e06197a0ae4fc2cf4ee985cf79341eebd1251ad1"
+  generated_content_sha256: "sha256:a36c7c842228cbeaf584bb711ffb381c099a15e922a3e4c5048fdb3cbb4cb15e"

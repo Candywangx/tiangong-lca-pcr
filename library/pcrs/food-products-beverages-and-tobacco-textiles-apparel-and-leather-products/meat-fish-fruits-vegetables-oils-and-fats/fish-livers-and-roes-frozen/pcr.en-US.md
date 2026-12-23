@@ -895,9 +895,11 @@ Source basis — per kg net product-day of declared frozen storage.
 
 Apply only to equipment whose service record identifies Refrigerant, R404A; do not combine this charge with another refrigerant.
 
+Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases.
+
 Source basis — per kg net product-day of declared frozen storage.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: allocated make-up charge from maintenance and inventory records
 - Value mode: Calculated value (`calculated_value`)

@@ -138,8 +138,10 @@ Inclusion condition (`inclusion_condition`): Sodium hydroxide is used in the dec
 
 Inclusion condition (`inclusion_condition`): Sodium sulfite is dosed for oxygen removal.
 
-- Selected flow: Sodium sulfite `4fbdce66-c23d-4890-b16e-d53c39afa224`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+Verify sodium sulfite grade and mass basis, including hydration and solution concentration. Exclude bisulfite and metabisulfite.
+
+- Selected flow: Sodium sulfite `b52e5a0a-75f6-4f96-8972-73811e95fede`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Collect the exchange amount using cp_material; retain the unallocated total and provide the allocated amount per reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

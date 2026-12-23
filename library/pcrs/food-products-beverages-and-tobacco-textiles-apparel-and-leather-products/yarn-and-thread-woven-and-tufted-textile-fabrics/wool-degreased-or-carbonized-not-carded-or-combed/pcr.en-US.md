@@ -910,9 +910,11 @@ Source basis — per 1 kg net dry saleable carbonized-wool process output.
 
 Record sodium acetate separately and retain grade, hydration state and final-pH evidence.
 
+Use only for a verified sodium acetate supply matching the production route and hydration state. Keep the active-mass result separate. When linking to a supplier on a delivered-mass basis, divide active mass once by the verified positive active mass fraction.
+
 Source basis — per 1 kg net dry saleable carbonized-wool process output.
 
-- Selected flow: Sodium acetate `a4f6e8d2-1c9b-4d5e-8f7a-2b3c4d5e6f7a`
+- Selected flow: Sodium acetate `2788a0f1-af20-4ddd-9e8f-89a552be5c81`
 - Direction: inputs
 - Flow type: product
 - UUID status: verified by Tiangong flow get at state_code=100; UUID stored without dataset version

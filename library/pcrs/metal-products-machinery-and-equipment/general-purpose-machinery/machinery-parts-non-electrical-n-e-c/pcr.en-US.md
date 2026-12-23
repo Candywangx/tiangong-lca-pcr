@@ -241,8 +241,10 @@ Output measurement — normalize accepted net product mass to exactly 1 kg; reta
 
 Record steel swarf removed by machining as a waste output. Declare alloy family, coolant or oil carryover, weighing basis, storage moisture, and receiving treatment or recycling route.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass / kg
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net swarf mass leaving the process after documented drainage condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -256,8 +258,10 @@ Record steel swarf removed by machining as a waste output. Declare alloy family,
 
 Record spent metalworking fluid only when it leaves the foreground process for treatment or disposal. Declare fluid family, water and oil content, contaminants, drainage basis, and destination.
 
-- Selected flow: Waste metalworking fluid `2468f4c0-46fa-4a8b-8075-686cf7391b00`
-- Flow property / unit: Mass / kg
+Weigh spent fluid before treatment. Exclude fluid still carried by chips and quantities reused on site.
+
+- Selected flow: Waste metalworking fluid `bf97f4ae-2c9f-4d3e-be86-911597e353aa`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transferred mass corrected for container tare and retained reusable fluid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

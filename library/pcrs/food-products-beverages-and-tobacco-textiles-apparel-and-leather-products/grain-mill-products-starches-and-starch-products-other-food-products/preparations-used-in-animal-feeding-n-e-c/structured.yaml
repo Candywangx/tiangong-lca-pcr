@@ -497,12 +497,12 @@ process_inventory:
       elementary:
         - row_id: reception_dust
           role: "Reception and transfer dust"
-          name: "Particulate matter"
+          name: "Particulate matter, release mode and size unspecified"
           flow_type: "elementary"
           flow_ref:
-            uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
-          property_unit: "Mass / kg"
-          description: "Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process. Source basis — per 1,000 kg compound feed output."
+            uuid: "b706e5ca-ce17-4c9d-8db0-7c7e5cc03352"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process. Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
@@ -568,12 +568,12 @@ process_inventory:
       elementary:
         - row_id: grinding_dust
           role: "Grinding dust"
-          name: "Particulate matter"
+          name: "Particulate matter, release mode and size unspecified"
           flow_type: "elementary"
           flow_ref:
-            uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
-          property_unit: "Mass / kg"
-          description: "Dust escaping grinding and aspiration systems is emitted to air. Source basis — per 1,000 kg compound feed output."
+            uuid: "b706e5ca-ce17-4c9d-8db0-7c7e5cc03352"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Dust escaping grinding and aspiration systems is emitted to air. Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
@@ -638,12 +638,12 @@ process_inventory:
       elementary:
         - row_id: mixing_dust
           role: "Mixing and dosing dust"
-          name: "Particulate matter"
+          name: "Particulate matter, release mode and size unspecified"
           flow_type: "elementary"
           flow_ref:
-            uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
-          property_unit: "Mass / kg"
-          description: "Dust from micro-ingredient dosing and mixer vents escapes to air. Source basis — per 1,000 kg compound feed output."
+            uuid: "b706e5ca-ce17-4c9d-8db0-7c7e5cc03352"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Dust from micro-ingredient dosing and mixer vents escapes to air. Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
@@ -808,12 +808,12 @@ process_inventory:
       elementary:
         - row_id: cooling_dust
           role: "Cooling and screening dust"
-          name: "Particulate matter"
+          name: "Particulate matter, release mode and size unspecified"
           flow_type: "elementary"
           flow_ref:
-            uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
-          property_unit: "Mass / kg"
-          description: "Fines escaping the cooler cyclone and screening vents are emitted to air. Source basis — per 1,000 kg cooled feed."
+            uuid: "b706e5ca-ce17-4c9d-8db0-7c7e5cc03352"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Fines escaping the cooler cyclone and screening vents are emitted to air. Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions. Source basis — per 1,000 kg cooled feed."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
@@ -1228,7 +1228,7 @@ data_sources:
     used_for: "range evidence for grinding and pelleting electricity guardrails"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b5d0435a0f5774d9e4d49846c4babfb0d30c5a408afaa43c804b53b37609194a"
+  source_sha256: "sha256:5a3ab220f7e270016e1aaded454b5c4eda740e7222ccadc0bf5d39518f193b36"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6464"
@@ -1279,16 +1279,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41994"
+    - unit_id: "normative_43182"
       family: "allocation"
       span:
         start:
-          offset: 41994
-          line: 873
+          offset: 43182
+          line: 881
           column: 1
         end:
-          offset: 43364
-          line: 884
+          offset: 44552
+          line: 892
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nThe feed-mill foreground is a single-product-per-batch operation; co-production inside the mill boundary is limited to internal recycle and waste streams. Allocation of ingredient co-production burdens, such as soybean meal versus soybean oil, is resolved inside the linked upstream datasets and is not re-allocated in the foreground.\n\n| rule_id | Rule |\n| --- | --- |\n| `alloc_line_split` | When a mill produces several formulations in the same period, shared electricity, fuel, water, and overhead flows are split between formulations in proportion to produced mass per formulation, using production-run or sub-meter records where available. |\n| `alloc_rework` | Fines, rework, and off-spec material returned to the same line carry no additional upstream burden; only net material leaving the boundary is inventoried. |\n| `alloc_waste_cutoff` | Waste outputs carry foreground burden up to the mill boundary only; treatment or valorisation burdens and credits belong to the declared downstream dataset. |\n| `alloc_upstream_coproducts` | Co-product allocation for feed materials, including oilseed meals and milling fractions, follows the upstream dataset and should be consistent with the FAO LEAP feed guidelines and the PEFCR feed rules; the foreground dataset must declare which allocation its ingredient datasets apply. |\n\n"
       headings:
@@ -1307,12 +1307,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41994
-              line: 873
+              offset: 43182
+              line: 881
               column: 1
             end:
-              offset: 42034
-              line: 873
+              offset: 43222
+              line: 881
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1327,16 +1327,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50441"
+    - unit_id: "normative_51629"
       family: "validation"
       span:
         start:
-          offset: 50441
-          line: 924
+          offset: 51629
+          line: 932
           column: 1
         end:
-          offset: 51455
-          line: 934
+          offset: 52643
+          line: 942
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| `val_mass_balance` | A foreground data package is rejected when mass closure per `calc_mass_closure` falls outside 98 to 102 percent of input mass without a documented explanation. |\n| `val_energy_guardrail` | Grinding and pelleting electricity outside their QA guardrail ranges, or combined mill energy outside 40 to 60 kWh per 1,000 kg feed, must be justified by meter evidence or corrected before acceptance. |\n| `val_identity_refs` | Every inventory row marked with a Tiangong UUID must carry that UUID in the data package; rows with substituted ingredient flows must declare the substitute flow identity. |\n| `val_qualifiers` | A data package missing any required qualifier of section 3 is incomplete and fails validation. |\n| `val_conditional_processes` | Conditional processes omitted from the inventory must be justified by the declared feed form; pelleted, crumbled, or extruded feed may not omit conditioning_pelleting and cooling_screening. |\n\n"
       headings:
@@ -1355,12 +1355,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50441
-              line: 924
+              offset: 51629
+              line: 932
               column: 1
             end:
-              offset: 50463
-              line: 924
+              offset: 51651
+              line: 932
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1444,132 +1444,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42036
-          line: 875
+          offset: 43224
+          line: 883
           column: 1
         end:
-          offset: 42370
-          line: 875
+          offset: 43558
+          line: 883
           column: 335
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_line_split"
       identity_kind: "explicit"
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42405
-          line: 879
+          offset: 43593
+          line: 887
           column: 1
         end:
-          offset: 42681
-          line: 879
+          offset: 43869
+          line: 887
           column: 277
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_rework"
       identity_kind: "explicit"
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42682
-          line: 880
+          offset: 43870
+          line: 888
           column: 1
         end:
-          offset: 42857
-          line: 880
+          offset: 44045
+          line: 888
           column: 176
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42858
-          line: 881
+          offset: 44046
+          line: 889
           column: 1
         end:
-          offset: 43041
-          line: 881
+          offset: 44229
+          line: 889
           column: 184
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_upstream_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 43042
-          line: 882
+          offset: 44230
+          line: 890
           column: 1
         end:
-          offset: 43362
-          line: 882
+          offset: 44550
+          line: 890
           column: 321
     - pointer: "/validation_rules/0"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 50498
-          line: 928
+          offset: 51686
+          line: 936
           column: 1
         end:
-          offset: 50682
-          line: 928
+          offset: 51870
+          line: 936
           column: 185
     - pointer: "/validation_rules/1"
       rule_id: "val_energy_guardrail"
       identity_kind: "explicit"
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 50683
-          line: 929
+          offset: 51871
+          line: 937
           column: 1
         end:
-          offset: 50913
-          line: 929
+          offset: 52101
+          line: 937
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_identity_refs"
       identity_kind: "explicit"
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 50914
-          line: 930
+          offset: 52102
+          line: 938
           column: 1
         end:
-          offset: 51111
-          line: 930
+          offset: 52299
+          line: 938
           column: 198
     - pointer: "/validation_rules/3"
       rule_id: "val_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 51112
-          line: 931
+          offset: 52300
+          line: 939
           column: 1
         end:
-          offset: 51229
-          line: 931
+          offset: 52417
+          line: 939
           column: 118
     - pointer: "/validation_rules/4"
       rule_id: "val_conditional_processes"
       identity_kind: "explicit"
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 51230
-          line: 932
+          offset: 52418
+          line: 940
           column: 1
         end:
-          offset: 51453
-          line: 932
+          offset: 52641
+          line: 940
           column: 224
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1658,87 +1658,87 @@ normative_context:
           column: 171
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 41994
-          line: 873
+          offset: 43182
+          line: 881
           column: 1
         end:
-          offset: 42034
-          line: 873
+          offset: 43222
+          line: 881
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42036
-          line: 875
+          offset: 43224
+          line: 883
           column: 1
         end:
-          offset: 42370
-          line: 875
+          offset: 43558
+          line: 883
           column: 335
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42405
-          line: 879
+          offset: 43593
+          line: 887
           column: 1
         end:
-          offset: 42681
-          line: 879
+          offset: 43869
+          line: 887
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42682
-          line: 880
+          offset: 43870
+          line: 888
           column: 1
         end:
-          offset: 42857
-          line: 880
+          offset: 44045
+          line: 888
           column: 176
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 42858
-          line: 881
+          offset: 44046
+          line: 889
           column: 1
         end:
-          offset: 43041
-          line: 881
+          offset: 44229
+          line: 889
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_41994"
+      unit_id: "normative_43182"
       source_span:
         start:
-          offset: 43042
-          line: 882
+          offset: 44230
+          line: 890
           column: 1
         end:
-          offset: 43362
-          line: 882
+          offset: 44550
+          line: 890
           column: 321
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50441"
+      unit_id: "normative_51629"
       source_span:
         start:
-          offset: 50441
-          line: 924
+          offset: 51629
+          line: 932
           column: 1
         end:
-          offset: 50463
-          line: 924
+          offset: 51651
+          line: 932
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1747,5 +1747,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b5d0435a0f5774d9e4d49846c4babfb0d30c5a408afaa43c804b53b37609194a"
-  generated_content_sha256: "sha256:f957666f17d8d8650794e6d16b1d49b24e560c76b513d7b4b963db146560e9c1"
+    sha256: "sha256:5a3ab220f7e270016e1aaded454b5c4eda740e7222ccadc0bf5d39518f193b36"
+  generated_content_sha256: "sha256:6253510b4960216504e3de9d189a92f0e79fa932fc4297924718c48c8707854c"

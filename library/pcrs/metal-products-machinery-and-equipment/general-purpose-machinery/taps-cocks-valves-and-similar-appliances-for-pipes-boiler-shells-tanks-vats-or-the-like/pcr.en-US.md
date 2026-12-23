@@ -245,9 +245,11 @@ Source basis — per 1 kg combined machined body and bonnet output.
 
 Record steel chips and fines removed from the declared body and bonnet, after recovery of separately measured cutting fluid.
 
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
 Source basis — per 1 kg combined machined body and bonnet output.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-transferred waste mass, with retained-fluid basis disclosed
 - Value mode: Foreground record (`foreground_record`)

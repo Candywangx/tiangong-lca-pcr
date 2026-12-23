@@ -219,8 +219,10 @@ Process water is included when it is supplied to water-based machining fluid, cu
 
 Ferrous plate offcuts, chips and rejected steel parts leaving the foreground process for recovery or disposal are recorded as steel scrap.
 
-- Selected flow: Steel scrap `37997e0e-e34b-4ab9-a642-5d86f4333919`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed steel scrap attributable to the declared equipment, reconciled against material input and incorporated mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

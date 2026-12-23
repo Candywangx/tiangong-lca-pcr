@@ -284,8 +284,10 @@ Output measurement — measured net mass of accepted finished equipment produced
 
 Record rejected electronic assemblies only for electronic routes and before downstream treatment. Separate recoverable components if measured as distinct waste flows.
 
-- Selected flow: Waste electrical and electronic equipment manufacturing scrap `46be0534-0f3c-44a9-8523-63c4ad41ed8e`
-- Flow property / unit: Mass / kg
+Use only for rejected electrical or electronic equipment from final testing or quality inspection at a Chinese plant. Separately identify assembly residues, bare boards and end-of-life returns.
+
+- Selected flow: Waste electrical and electronic equipment `631c740a-468f-41e8-9513-72bb25121958`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass transferred from production control to a waste-treatment or recovery route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

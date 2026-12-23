@@ -422,10 +422,12 @@ Source basis — per 1,000 kg compound feed output.
 
 Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process.
 
+Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions.
+
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
-- Flow property / unit: Mass / kg
+- Selected flow: Particulate matter, release mode and size unspecified `b706e5ca-ce17-4c9d-8db0-7c7e5cc03352`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -493,10 +495,12 @@ Retain the actual medium-voltage delivery point. This UUID applies only to verif
 
 Dust escaping grinding and aspiration systems is emitted to air.
 
+Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions.
+
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
-- Flow property / unit: Mass / kg
+- Selected flow: Particulate matter, release mode and size unspecified `b706e5ca-ce17-4c9d-8db0-7c7e5cc03352`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -563,10 +567,12 @@ Retain the actual medium-voltage delivery point. This UUID applies only to verif
 
 Dust from micro-ingredient dosing and mixer vents escapes to air.
 
+Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions.
+
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
-- Flow property / unit: Mass / kg
+- Selected flow: Particulate matter, release mode and size unspecified `b706e5ca-ce17-4c9d-8db0-7c7e5cc03352`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -729,10 +735,12 @@ Retain the actual medium-voltage delivery point. This UUID applies only to verif
 
 Fines escaping the cooler cyclone and screening vents are emitted to air.
 
+Use this air emission only for released dust with both size and release mode unspecified. If either is known, select the corresponding emission flow. Exclude captured solids and never add total dust to its size fractions.
+
 Source basis — per 1,000 kg cooled feed.
 
-- Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
-- Flow property / unit: Mass / kg
+- Selected flow: Particulate matter, release mode and size unspecified `b706e5ca-ce17-4c9d-8db0-7c7e5cc03352`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

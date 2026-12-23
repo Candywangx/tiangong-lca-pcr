@@ -258,8 +258,10 @@ Record formulated powder coating incorporated during in-house finishing. Resin c
 
 Record ferrous offcuts, turnings and rejected steel parts leaving the foreground process as one segregated waste flow. Contamination and destination shall be declared.
 
-- Selected flow: Steel scrap `37997e0e-e34b-4ab9-a642-5d86f4333919`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed segregated steel scrap leaving the site, net of documented internal return, normalized to accepted reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

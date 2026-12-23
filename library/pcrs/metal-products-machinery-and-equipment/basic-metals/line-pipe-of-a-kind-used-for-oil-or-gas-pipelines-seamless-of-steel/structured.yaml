@@ -314,12 +314,12 @@ process_inventory:
             ranges: []
         - row_id: hot_scrap
           role: "Steel scrap"
-          name: "Steel scrap"
+          name: "Metal scrap, steel"
           flow_type: "waste"
           flow_ref:
-            uuid: "21cb9bfe-3598-416d-b127-9e94906f80cc"
-          property_unit: "Mass / kg"
-          description: "Weigh cropped ends and rejected hot-formed tube leaving the boundary; retain actual scrap fate and metal assay. Internal rework stays in throughput records."
+            uuid: "260c813e-2f33-46a4-a9f1-48ddb292864e"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh cropped ends and rejected hot-formed tube leaving the boundary; retain actual scrap fate and metal assay. Internal rework stays in throughput records. Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream."
           amount:
             expression: "Attributable reporting-period amount from cp_hot_scrap / D; reconcile stock, internal transfers and allocation first."
             value_mode: "foreground_record"
@@ -2338,7 +2338,7 @@ data_sources:
     used_for: "Subdivision, physical-causality and other-relationship allocation hierarchy; no claim of complete PEF conformance."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6c7424d2131258046451e0c546a731c68c6631cc6adf7064b616bb03659aee00"
+  source_sha256: "sha256:84bfc174f178c9a6f637c0b3959007ac4f5e3a4cce4c98c1a00c39e9d6396a48"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5013"
@@ -2389,16 +2389,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53904"
+    - unit_id: "normative_54125"
       family: "allocation"
       span:
         start:
-          offset: 53904
-          line: 1143
+          offset: 54125
+          line: 1145
           column: 1
         end:
-          offset: 54771
-          line: 1150
+          offset: 54992
+          line: 1152
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | joint operations | Prefer subdivision; otherwise substantiate physical causality. Economic allocation is fallback with consistent period/currency/prices and sensitivity; retain unallocated totals. Do not use pipe mass alone as a furnace allocation driver unless it explains grade, heat cycle and loading differences. | `ef-allocation-2021` |\n| allocation_rework | rework and residue | Retain all repeated processing energy and material for reworked/retested lots. Cancel internal transfer quantities; measure external scrap, scale and sludge separately and apply actual treatment once. Sale alone does not prove co-product status; disclose recycling allocation and never assume an avoided-steel credit. | `ef-allocation-2021` |\n\n"
       headings:
@@ -2417,12 +2417,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53904
-              line: 1143
+              offset: 54125
+              line: 1145
               column: 1
             end:
-              offset: 53944
-              line: 1143
+              offset: 54165
+              line: 1145
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2437,16 +2437,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_98922"
+    - unit_id: "normative_99143"
       family: "validation"
       span:
         start:
-          offset: 98922
-          line: 1238
+          offset: 99143
+          line: 1240
           column: 1
         end:
-          offset: 100761
-          line: 1246
+          offset: 100982
+          line: 1248
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | final_product | Check positive measured D, 1 kg reference, accepted product, steel/coating separation and all qualifiers. Do not label generic tube or welded/OCTG UUID as seamless linepipe. |  |\n| validate_balance | production | Retain separate gross masses of received steel, accepted steel body, scrap, wet solids, water and opening/closing work in progress; do not add contained-iron mass to gross steel mass. Close the elemental iron balance on one contained-Fe basis: measured Fe in external feed plus opening work in progress = measured Fe in accepted steel body, external scrap, scale, sludge and effluent plus closing work in progress and every other measured Fe release. Derive each term from its own measured gross mass and Fe assay; use matched concentration and volume for effluent. Retain carbon and each actual alloy-element oxidation, release, retained mass and chemical-reaction records as separate elemental balances. Account for oxygen uptake, water content and actual reaction products; never assume pure iron, common composition, a fixed conversion or an invented yield. Cancel internal rework; retain its repeated energy and chemistry. Close water makeup + opening storage = external transfer + discharge + evaporation + product carryover + closing storage; close acid/chemical active-component stock, reaction, carryover and waste balances with measured uncertainty. |  |\n| validate_complete | dataset | Check applicable routes, each atomic external exchange, normalization, provider/waste fate and post-control emissions. Unresolved UUID, mandatory unknown quantity or unsupported unit conversion blocks a complete dataset; candidate methodology checks do not constitute product conformance. |  |\n\n"
       headings:
@@ -2465,12 +2465,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 98922
-              line: 1238
+              offset: 99143
+              line: 1240
               column: 1
             end:
-              offset: 98944
-              line: 1238
+              offset: 99165
+              line: 1240
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2528,67 +2528,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_53904"
+      unit_id: "normative_54125"
       source_span:
         start:
-          offset: 54017
-          line: 1147
+          offset: 54238
+          line: 1149
           column: 1
         end:
-          offset: 54383
-          line: 1147
+          offset: 54604
+          line: 1149
           column: 367
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_53904"
+      unit_id: "normative_54125"
       source_span:
         start:
-          offset: 54384
-          line: 1148
+          offset: 54605
+          line: 1150
           column: 1
         end:
-          offset: 54769
-          line: 1148
+          offset: 54990
+          line: 1150
           column: 386
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_98922"
+      unit_id: "normative_99143"
       source_span:
         start:
-          offset: 99017
-          line: 1242
+          offset: 99238
+          line: 1244
           column: 1
         end:
-          offset: 99234
-          line: 1242
+          offset: 99455
+          line: 1244
           column: 218
     - pointer: "/validation_rules/1"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_98922"
+      unit_id: "normative_99143"
       source_span:
         start:
-          offset: 99235
-          line: 1243
+          offset: 99456
+          line: 1245
           column: 1
         end:
-          offset: 100433
-          line: 1243
+          offset: 100654
+          line: 1245
           column: 1199
     - pointer: "/validation_rules/2"
       rule_id: "validate_complete"
       identity_kind: "explicit"
-      unit_id: "normative_98922"
+      unit_id: "normative_99143"
       source_span:
         start:
-          offset: 100434
-          line: 1244
+          offset: 100655
+          line: 1246
           column: 1
         end:
-          offset: 100759
-          line: 1244
+          offset: 100980
+          line: 1246
           column: 326
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2617,27 +2617,27 @@ normative_context:
           column: 418
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53904"
+      unit_id: "normative_54125"
       source_span:
         start:
-          offset: 53904
-          line: 1143
+          offset: 54125
+          line: 1145
           column: 1
         end:
-          offset: 53944
-          line: 1143
+          offset: 54165
+          line: 1145
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_98922"
+      unit_id: "normative_99143"
       source_span:
         start:
-          offset: 98922
-          line: 1238
+          offset: 99143
+          line: 1240
           column: 1
         end:
-          offset: 98944
-          line: 1238
+          offset: 99165
+          line: 1240
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2646,5 +2646,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6c7424d2131258046451e0c546a731c68c6631cc6adf7064b616bb03659aee00"
-  generated_content_sha256: "sha256:5ca214dfd7b8986ffcd28ccc76dbba1da3eeaae1b6ff2fefcabcaf02bc00bed0"
+    sha256: "sha256:84bfc174f178c9a6f637c0b3959007ac4f5e3a4cce4c98c1a00c39e9d6396a48"
+  generated_content_sha256: "sha256:d0d27d4a13deb06efa854e2e48ab1dbb22016fb838998c4fbe6e552773ab3baf"

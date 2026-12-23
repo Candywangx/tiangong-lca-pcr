@@ -210,8 +210,10 @@ Record accepted component mass leaving on-site component manufacture for assembl
 
 Record steel machining swarf leaving the process for recycling, recovery, or disposal; disclose retained metalworking-fluid contamination.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass / kg
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wet or dry swarf mass, with moisture and adhering-fluid basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

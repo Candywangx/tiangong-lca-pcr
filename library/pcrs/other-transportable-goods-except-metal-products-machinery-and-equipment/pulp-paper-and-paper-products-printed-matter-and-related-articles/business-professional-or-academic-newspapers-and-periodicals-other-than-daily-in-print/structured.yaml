@@ -223,12 +223,12 @@ process_inventory:
             ranges: []
         - row_id: water
           role: "Purchased process water"
-          name: "Process water"
+          name: "water, process"
           flow_type: "product"
           flow_ref:
-            uuid: "d8ad9111-4304-46fb-bc23-9a2f36d65a83"
-          property_unit: "Mass / kg"
-          description: "External liquid water for dampening dilution and washing; retain supplier treatment/quality and measured density/temperature if converting volume. This Mass/kg product is not elementary abstraction, a Hong Kong tap-water provider, or an assumed universal water density. Internal pan circulation and water already in a formulation are not new receipts."
+            uuid: "2f102a77-b596-4289-8a8d-ce7d6e347a2d"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "External liquid water for dampening dilution and washing; retain supplier treatment/quality and measured density/temperature if converting volume. This Mass/kg product is not elementary abstraction, a Hong Kong tap-water provider, or an assumed universal water density. Internal pan circulation and water already in a formulation are not new receipts. Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply."
           amount:
             expression: "X_water/Q for the fixed reporting period using cp_utilities; reconcile formulation and paper water in cp_water."
             value_mode: "foreground_record"
@@ -1122,7 +1122,7 @@ data_sources:
     used_for: "First-party anti-setoff function, starch/sugar/calcium-carbonate alternatives and hydrophobic-starch multiple-pass restriction. Selected starch preparation needs actual specification; no recommended grain size, humidity, grade, dose or performance claim becomes a default."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a1eb393f4f1d13c8a0990e0bb5d124d0edbb88b52b6a42120016ab45653b66da"
+  source_sha256: "sha256:93e16c196071169eda94cbc907e457a570770f6688ead77a8877afdc86b93575"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8171"
@@ -1173,16 +1173,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43928"
+    - unit_id: "normative_44151"
       family: "allocation"
       span:
         start:
-          offset: 43928
-          line: 612
+          offset: 44151
+          line: 614
           column: 1
         end:
-          offset: 45508
-          line: 622
+          offset: 45731
+          line: 624
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cause | journal | First subdivide by issue/forme/stage and attribute measured paper, ink, plates, cleaning and wire to actual jobs. For shared electricity/extraction/maintenance use measured load-time, actual impressions/passes, wash cycles or demonstrated causal service use before a justified allocation; no default revenue/copy/mass share. Record evidence and sensitivity when causality cannot be resolved. | epa-printing-eiip-2002 |\n| allocation_ledgers | journal | Maintain gross physical material/water/carbon/energy balances, stocks and equal internal links separately from attributed/allocated environmental burdens. Do not multiply physical waste or transfer quantities by burden shares. Apply the selected burden attribution once, then the sole applicable cohort-denominator normalization under normalize_period, including original Qc for later old-FG service; do not successively divide each stage/lot. | epa-printing-eiip-2002 |\n| allocation_residuals | journal | Paper, wire or plate resale is not automatic co-product status or an avoided-virgin credit. Internal return and recovered service remain internal; require explicit receiver, method and study-boundary evidence for any separately reviewed allocation/system expansion. | epa-printing-eiip-2002 |\n\nThese are author-designed LCA accounting requirements informed by physical process and material-balance evidence; the sources do not prescribe journal-specific LCA allocation shares.\n\n"
       headings:
@@ -1201,12 +1201,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43928
-              line: 612
+              offset: 44151
+              line: 614
               column: 1
             end:
-              offset: 43968
-              line: 612
+              offset: 44191
+              line: 614
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1221,16 +1221,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67303"
+    - unit_id: "normative_67526"
       family: "validation"
       span:
         start:
-          offset: 67303
-          line: 666
+          offset: 67526
+          line: 668
           column: 1
         end:
-          offset: 69921
-          line: 676
+          offset: 70144
+          line: 678
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_product | journal | Confirm the sole classification and product purpose/frequency, then the declared monochrome coated-sheet self-cover wet-offset/saddle-stitch route. Other products and unreviewed configurations cannot inherit this method. | un-cpc3-32420; epa-printing-eiip-2002 |\n| validate_reference | finished | Require exactly one product output linked by finished with 1 kg accepted complete issues. Check net mass/tare, first-release Q and page/issue/stitch integrity; opening FG dispatch and internal rework never create another denominator. | chicago-journal-production; newman-saddle-stitching |\n| validate_ledgers | all inventory rows | Check positive manufacturing Q or retained unnormalized Q0 inventory; failed/cleanup/WIP/FG coverage, paired internal transfers, complete receipts/ownership/returns/wastes and single provider charging. Trace every later old-FG service, including unreturned packing/inspection, to original valid Qc or separately justified reviewed service basis and complete prior V/A/foreground/background/provider/gate/state/phase/medium/period vectors. Check actual service increments and distinct service-only/continued views without new Q, duplicate manufacture, or assignment to another new lot; unresolved history/quantity is not zero. Check packaging P including bundled-paid supply, incoming first non-purchased N_ext, and ER only with same-item prior outward and owner/cohort/vector continuity. Verify mutually exclusive gross stock states, all new/old-FG dispatch, EO owner-return/service, external waste and each actual transport/wash/repair/loss leg; no netting of cycles, invented reuse life/credit or packaging in journal Q. Separate physical and allocated ledgers and normalize once by the applicable cohort denominator. | epa-printing-eiip-2002 |\n| validate_species | journal | Verify actual CAS/phase/receiving medium, species mass/air conditions and disjoint PM intervals. Captured dust, retained solvent, wastes and outdoor emissions are not duplicate fates. Unknown recipes/species, major quantities, providers or receivers prevent a complete dataset claim. | epa-offset-ctg-2006; epa-printing-eiip-2002 |\n| validate_projection | journal | EN/ZH must preserve ordered row/rule/protocol ids, amount objects, units, qualifiers, formulas and ancestor context. Empty auxiliary UUIDs remain explicit review debts; reference/primary hard conflicts require a specific applicability decision. Tool checks do not approve methodology or translation. | un-cpc3-32420 |\n\n"
       headings:
@@ -1249,12 +1249,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67303
-              line: 666
+              offset: 67526
+              line: 668
               column: 1
             end:
-              offset: 67325
-              line: 666
+              offset: 67548
+              line: 668
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1312,119 +1312,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_cause"
       identity_kind: "explicit"
-      unit_id: "normative_43928"
+      unit_id: "normative_44151"
       source_span:
         start:
-          offset: 44041
-          line: 616
+          offset: 44264
+          line: 618
           column: 1
         end:
-          offset: 44490
-          line: 616
+          offset: 44713
+          line: 618
           column: 450
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_43928"
+      unit_id: "normative_44151"
       source_span:
         start:
-          offset: 44491
-          line: 617
+          offset: 44714
+          line: 619
           column: 1
         end:
-          offset: 44994
-          line: 617
+          offset: 45217
+          line: 619
           column: 504
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_43928"
+      unit_id: "normative_44151"
       source_span:
         start:
-          offset: 44995
-          line: 618
+          offset: 45218
+          line: 620
           column: 1
         end:
-          offset: 45322
-          line: 618
+          offset: 45545
+          line: 620
           column: 328
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_43928"
+      unit_id: "normative_44151"
       source_span:
         start:
-          offset: 45324
-          line: 620
+          offset: 45547
+          line: 622
           column: 1
         end:
-          offset: 45506
-          line: 620
+          offset: 45729
+          line: 622
           column: 183
     - pointer: "/validation_rules/0"
       rule_id: "validate_product"
       identity_kind: "explicit"
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 67398
-          line: 670
+          offset: 67621
+          line: 672
           column: 1
         end:
-          offset: 67691
-          line: 670
+          offset: 67914
+          line: 672
           column: 294
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 67692
-          line: 671
+          offset: 67915
+          line: 673
           column: 1
         end:
-          offset: 68015
-          line: 671
+          offset: 68238
+          line: 673
           column: 324
     - pointer: "/validation_rules/2"
       rule_id: "validate_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 68016
-          line: 672
+          offset: 68239
+          line: 674
           column: 1
         end:
-          offset: 69204
-          line: 672
+          offset: 69427
+          line: 674
           column: 1189
     - pointer: "/validation_rules/3"
       rule_id: "validate_species"
       identity_kind: "explicit"
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 69205
-          line: 673
+          offset: 69428
+          line: 675
           column: 1
         end:
-          offset: 69567
-          line: 673
+          offset: 69790
+          line: 675
           column: 363
     - pointer: "/validation_rules/4"
       rule_id: "validate_projection"
       identity_kind: "explicit"
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 69568
-          line: 674
+          offset: 69791
+          line: 676
           column: 1
         end:
-          offset: 69919
-          line: 674
+          offset: 70142
+          line: 676
           column: 352
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1453,27 +1453,27 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43928"
+      unit_id: "normative_44151"
       source_span:
         start:
-          offset: 43928
-          line: 612
+          offset: 44151
+          line: 614
           column: 1
         end:
-          offset: 43968
-          line: 612
+          offset: 44191
+          line: 614
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67303"
+      unit_id: "normative_67526"
       source_span:
         start:
-          offset: 67303
-          line: 666
+          offset: 67526
+          line: 668
           column: 1
         end:
-          offset: 67325
-          line: 666
+          offset: 67548
+          line: 668
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1482,5 +1482,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a1eb393f4f1d13c8a0990e0bb5d124d0edbb88b52b6a42120016ab45653b66da"
-  generated_content_sha256: "sha256:32e5bc967bf8cfe1b6798fe3d7d9d471f41c859204af14555853403cfe9df32f"
+    sha256: "sha256:93e16c196071169eda94cbc907e457a570770f6688ead77a8877afdc86b93575"
+  generated_content_sha256: "sha256:d2d3370c0f29adb108785bd1dba24c55f698d295c8e1d5cb657ad3b6df410619"

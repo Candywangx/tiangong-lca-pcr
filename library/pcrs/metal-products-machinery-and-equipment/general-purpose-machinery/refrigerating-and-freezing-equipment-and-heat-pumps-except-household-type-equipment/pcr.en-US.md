@@ -391,10 +391,12 @@ Source basis — per one accepted equipment item.
 
 R404A crosses the boundary as a product input only for equipment factory-charged with this blend.
 
+Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air.
+
 Source basis — per one accepted equipment item.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record the R404A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

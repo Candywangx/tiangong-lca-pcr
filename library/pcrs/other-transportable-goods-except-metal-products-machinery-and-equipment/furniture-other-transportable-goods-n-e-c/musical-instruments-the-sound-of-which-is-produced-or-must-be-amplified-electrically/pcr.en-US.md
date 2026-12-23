@@ -224,7 +224,9 @@ One complete supplied passive pickup per type/position instance. Coil copper, en
 
 One complete surface-finished supplied bridge with its actual saddles and included screws; record fixed/vibrato configuration and included springs/block only once. Native is the GLO at-plant production mix of finished and surface-finished musical-instrument components, an intermediate upstream finishing input to final assembly; no evidenced yield is supplied. Only this card’s actual whole finished/surface-finished component is selected, not all parts together or a complete instrument. Manufacturing metal/finish/BOM remains upstream once; unfinished raw stock requires another identity. This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger.
 
-- Selected flow: Finished and surface-finished components for musical instrument parts and accessories `6c2cd36a-bdc8-4d8f-90b4-9e09f4028c3c`
+Match the finished component at the output of surface finishing. Verify the individual part and included hardware against the bill of materials.
+
+- Selected flow: Finished components for musical instrument parts and accessories `84a98a89-b39f-4e88-bc55-b28e16c3e377`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Undivided attributable A / Q_basis from the same single section8 quotient
 - Value mode: `foreground_record`
@@ -239,7 +241,9 @@ One complete surface-finished supplied bridge with its actual saddles and includ
 
 One supplied surface-finished tuning machine of actual ratio/form; included gears, shaft, buttons and screws stay embedded. No site gear cutting or plating is presumed. Native is the GLO at-plant production mix of finished and surface-finished musical-instrument components, an intermediate upstream finishing input to final assembly; no evidenced yield is supplied. Only this card’s actual whole finished/surface-finished component is selected, not all parts together or a complete instrument. Manufacturing metal/finish/BOM remains upstream once; unfinished raw stock requires another identity. This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger.
 
-- Selected flow: Finished and surface-finished components for musical instrument parts and accessories `6c2cd36a-bdc8-4d8f-90b4-9e09f4028c3c`
+Match the finished component at the output of surface finishing. Verify the individual part and included hardware against the bill of materials.
+
+- Selected flow: Finished components for musical instrument parts and accessories `84a98a89-b39f-4e88-bc55-b28e16c3e377`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Undivided attributable A / Q_basis from the same single section8 quotient
 - Value mode: `foreground_record`
@@ -404,7 +408,9 @@ Only separately supplied steel screws not already inside bridge/tuner/pickup BOM
 
 Actual supplied neck plate distinct from separately supplied screws; included fasteners stay embedded when supplied as a kit. Native is the GLO at-plant production mix of finished and surface-finished musical-instrument components, an intermediate upstream finishing input to final assembly; no evidenced yield is supplied. Only this card’s actual whole finished/surface-finished component is selected, not all parts together or a complete instrument. Manufacturing metal/finish/BOM remains upstream once; unfinished raw stock requires another identity. This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger.
 
-- Selected flow: Finished and surface-finished components for musical instrument parts and accessories `6c2cd36a-bdc8-4d8f-90b4-9e09f4028c3c`
+Match the finished component at the output of surface finishing. Verify the individual part and included hardware against the bill of materials.
+
+- Selected flow: Finished components for musical instrument parts and accessories `84a98a89-b39f-4e88-bc55-b28e16c3e377`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Undivided attributable A / Q_basis from the same single section8 quotient
 - Value mode: `foreground_record`
@@ -449,7 +455,9 @@ One actual knob type per instance, with included insert once; not a complete pot
 
 Actual finished metal strap button with included parts once; detachable player strap is outside the instrument gate. Native is the GLO at-plant production mix of finished and surface-finished musical-instrument components, an intermediate upstream finishing input to final assembly; no evidenced yield is supplied. Only this card’s actual whole finished/surface-finished component is selected, not all parts together or a complete instrument. Manufacturing metal/finish/BOM remains upstream once; unfinished raw stock requires another identity. This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger.
 
-- Selected flow: Finished and surface-finished components for musical instrument parts and accessories `6c2cd36a-bdc8-4d8f-90b4-9e09f4028c3c`
+Match the finished component at the output of surface finishing. Verify the individual part and included hardware against the bill of materials.
+
+- Selected flow: Finished components for musical instrument parts and accessories `84a98a89-b39f-4e88-bc55-b28e16c3e377`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Undivided attributable A / Q_basis from the same single section8 quotient
 - Value mode: `foreground_record`

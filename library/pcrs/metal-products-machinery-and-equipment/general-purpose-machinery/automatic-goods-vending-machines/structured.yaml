@@ -311,9 +311,9 @@ process_inventory:
           name: "Refrigerant, R404A"
           flow_type: "product"
           flow_ref:
-            uuid: "33db0143-ba65-4036-a57b-e32dcdecb779"
-          property_unit: "Mass / kg"
-          description: "Record only when the accepted machine is charged with R404A; do not combine with another refrigerant species."
+            uuid: "018d691a-2822-4ccf-aa99-d81a32b0ccef"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record only when the accepted machine is charged with R404A; do not combine with another refrigerant species. Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air."
           amount:
             expression: "cylinder-mass decrease attributable to accepted R404A machines, reconciled to installed charge, recovery and inventory change"
             value_mode: "calculated_value"
@@ -739,7 +739,7 @@ data_sources:
     used_for: "Refrigerated and combination configuration qualifiers, vendible-capacity and test fields, and R404A, R290 and R134a refrigerant examples; not used as an empirical range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5a6b37348b0cb7dc4a34647cc7897e763622c8b714c13e88a6f257f4dd2708d5"
+  source_sha256: "sha256:17c6dceec66cacf9def80a5bd78a002531cfe2ec2cceccd265c4afc4b16d2fd3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6103"
@@ -790,16 +790,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24305"
+    - unit_id: "normative_24516"
       family: "allocation"
       span:
         start:
-          offset: 24305
-          line: 404
+          offset: 24516
+          line: 406
           column: 1
         end:
-          offset: 25462
-          line: 413
+          offset: 25673
+          line: 415
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide_models` | mixed-model production | Prefer model-specific production orders, meters, work centres and bills of material so unlike machines are not pooled before normalization. |  |\n| `al_shared_operations` | shared assembly, test and packaging burdens | Allocate a shared burden by a documented physical causal driver such as machine-specific cycle time, measured test energy, component mass or packaging count. Accepted-unit count may be used only when models consume materially equivalent operations. |  |\n| `al_rejected_units` | rejected and reworked machines | Attribute rework and rejected-unit burdens to the production batch that caused them; do not remove those burdens from accepted output without disclosure. |  |\n| `al_no_recycling_credit` | scrap, returnable packaging and recovered refrigerant | Report recovered material crossing the boundary separately when present. Do not assign avoided-burden or recycling credit inside the core factory-gate dataset unless a separately declared study method requires it. |  |\n\n"
       headings:
@@ -818,12 +818,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24305
-              line: 404
+              offset: 24516
+              line: 406
               column: 1
             end:
-              offset: 24345
-              line: 404
+              offset: 24556
+              line: 406
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -838,16 +838,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33285"
+    - unit_id: "normative_33496"
       family: "validation"
       span:
         start:
-          offset: 33285
-          line: 447
+          offset: 33496
+          line: 449
           column: 1
         end:
-          offset: 35409
-          line: 460
+          offset: 35620
+          line: 462
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_identity` | reference flow | Confirm the output UUID is the complete CPC 43934 machine, not a cabinet, frame or machinery part, and confirm the reference amount equals the declared model's measured net mass. | `un-cpc-3-0-structure-2025` |\n| `vr_atomic_inventory` | every inventory row | Reject collection labels and combined utilities, components, refrigerants, wastes or emissions; each row must identify one physical exchange and one applicable property/unit. |  |\n| `vr_component_completeness` | purchased assemblies | Reconcile the cabinet, condensing unit when applicable, motors, board, display, dispensing mechanism and payment module to the model bill of material; disclose additional material components rather than hiding them in a combined row. | `ec-jrc-eup-lot12-2007` |\n| `vr_energy` | `assembly_electricity` | Verify meter boundary, kWh-to-MJ conversion, model-specific allocation and exclusion of use-phase electricity. | `eu-2019-2024-direct-sales-refrigeration` |\n| `vr_refrigerant_route` | refrigerant inputs and outputs | Require exactly the declared refrigerant species rows for each refrigerated model, reconcile charge and loss, and reject a combined refrigerant row or an emission assigned to the wrong air compartment. | `us-epa-energy-star-vending-v4-2019` |\n| `vr_bilingual_uuid` | UUID-bearing rows | Confirm English and Chinese use the same UUID and that Chinese uses the direct-read TianGong baseName; for HFC-134a retain the English baseName because TianGong provides no Chinese baseName. |  |\n| `vr_range_evidence` | amount ranges | Reject an externally inferred range unless at least two independent original sources have compatible boundary, functional unit and product state; specification limits are not empirical ranges. |  |\n| `vr_boundary_disclosure` | dataset profile | Confirm the core result ends at factory-gate readiness and that any distribution, use, maintenance or end-of-life scenario is a separate disclosed module. | `eu-2019-2024-direct-sales-refrigeration` |\n\n"
       headings:
@@ -866,12 +866,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33285
-              line: 447
+              offset: 33496
+              line: 449
               column: 1
             end:
-              offset: 33307
-              line: 447
+              offset: 33518
+              line: 449
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -955,158 +955,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide_models"
       identity_kind: "explicit"
-      unit_id: "normative_24305"
+      unit_id: "normative_24516"
       source_span:
         start:
-          offset: 24418
-          line: 408
+          offset: 24629
+          line: 410
           column: 1
         end:
-          offset: 24613
-          line: 408
+          offset: 24824
+          line: 410
           column: 196
     - pointer: "/allocation_rules/1"
       rule_id: "al_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_24305"
+      unit_id: "normative_24516"
       source_span:
         start:
-          offset: 24614
-          line: 409
+          offset: 24825
+          line: 411
           column: 1
         end:
-          offset: 24940
-          line: 409
+          offset: 25151
+          line: 411
           column: 327
     - pointer: "/allocation_rules/2"
       rule_id: "al_rejected_units"
       identity_kind: "explicit"
-      unit_id: "normative_24305"
+      unit_id: "normative_24516"
       source_span:
         start:
-          offset: 24941
-          line: 410
+          offset: 25152
+          line: 412
           column: 1
         end:
-          offset: 25156
-          line: 410
+          offset: 25367
+          line: 412
           column: 216
     - pointer: "/allocation_rules/3"
       rule_id: "al_no_recycling_credit"
       identity_kind: "explicit"
-      unit_id: "normative_24305"
+      unit_id: "normative_24516"
       source_span:
         start:
-          offset: 25157
-          line: 411
+          offset: 25368
+          line: 413
           column: 1
         end:
-          offset: 25460
-          line: 411
+          offset: 25671
+          line: 413
           column: 304
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 33380
-          line: 451
+          offset: 33591
+          line: 453
           column: 1
         end:
-          offset: 33635
-          line: 451
+          offset: 33846
+          line: 453
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "vr_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 33636
-          line: 452
+          offset: 33847
+          line: 454
           column: 1
         end:
-          offset: 33863
-          line: 452
+          offset: 34074
+          line: 454
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "vr_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 33864
-          line: 453
+          offset: 34075
+          line: 455
           column: 1
         end:
-          offset: 34180
-          line: 453
+          offset: 34391
+          line: 455
           column: 317
     - pointer: "/validation_rules/3"
       rule_id: "vr_energy"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 34181
-          line: 454
+          offset: 34392
+          line: 456
           column: 1
         end:
-          offset: 34378
-          line: 454
+          offset: 34589
+          line: 456
           column: 198
     - pointer: "/validation_rules/4"
       rule_id: "vr_refrigerant_route"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 34379
-          line: 455
+          offset: 34590
+          line: 457
           column: 1
         end:
-          offset: 34681
-          line: 455
+          offset: 34892
+          line: 457
           column: 303
     - pointer: "/validation_rules/5"
       rule_id: "vr_bilingual_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 34682
-          line: 456
+          offset: 34893
+          line: 458
           column: 1
         end:
-          offset: 34921
-          line: 456
+          offset: 35132
+          line: 458
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "vr_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 34922
-          line: 457
+          offset: 35133
+          line: 459
           column: 1
         end:
-          offset: 35159
-          line: 457
+          offset: 35370
+          line: 459
           column: 238
     - pointer: "/validation_rules/7"
       rule_id: "vr_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 35160
-          line: 458
+          offset: 35371
+          line: 460
           column: 1
         end:
-          offset: 35407
-          line: 458
+          offset: 35618
+          line: 460
           column: 248
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1135,27 +1135,27 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24305"
+      unit_id: "normative_24516"
       source_span:
         start:
-          offset: 24305
-          line: 404
+          offset: 24516
+          line: 406
           column: 1
         end:
-          offset: 24345
-          line: 404
+          offset: 24556
+          line: 406
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33285"
+      unit_id: "normative_33496"
       source_span:
         start:
-          offset: 33285
-          line: 447
+          offset: 33496
+          line: 449
           column: 1
         end:
-          offset: 33307
-          line: 447
+          offset: 33518
+          line: 449
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1164,5 +1164,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5a6b37348b0cb7dc4a34647cc7897e763622c8b714c13e88a6f257f4dd2708d5"
-  generated_content_sha256: "sha256:1e651850dc5bb1576bc805e72fe9871807b3ec542cf92ef41e6600180a6e2cad"
+    sha256: "sha256:17c6dceec66cacf9def80a5bd78a002531cfe2ec2cceccd265c4afc4b16d2fd3"
+  generated_content_sha256: "sha256:da978d7f30ddc22c10a137441da51152c428bacc0c06ba2ccd37c8fe19719a84"

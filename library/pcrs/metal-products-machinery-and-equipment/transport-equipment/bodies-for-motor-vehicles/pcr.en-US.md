@@ -173,8 +173,10 @@ Use this waste flow for segregated solid steel offcuts from cutting or forming a
 
 Include water entering surface preparation and rinsing only when the delivered body is coated; measure the supplied mass.
 
-- Selected flow: Production water for industrial use `72dcdee6-846a-455a-95d1-942aa7ad3730`
-- Flow property / unit: Mass / kg
+Confirm the supplied industrial water quality and treatment boundary. Exclude internal circulation and separately recorded abstraction.
+
+- Selected flow: Water for industrial use `81960a30-5488-4358-a28a-a0ee1f43f0f2`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or weighed water per one accepted finished unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

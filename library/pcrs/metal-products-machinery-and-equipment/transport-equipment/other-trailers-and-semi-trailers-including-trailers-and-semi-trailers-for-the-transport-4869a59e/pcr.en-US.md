@@ -451,7 +451,9 @@ Actual one purchased complete landing-gear subassembly with declared included le
 
 Actual one released trailer axle assembly part number and received net mass; declare hubs/brakes/suspension included or excluded. Each different axle design separate, no universal axle count or rating.
 
-- Selected flow: Axle assembly `7c212dac-58e0-4610-87e8-aa7b4cbdc437`
+Use only for an externally supplied axle assembly matching the Chinese production mix and the declared running-gear boundary.
+
+- Selected flow: Axle assembly `b5183f5e-96ba-4fae-a49f-20c222b9a6ee`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_assembly.
 - Value mode: Foreground record (`foreground_record`)

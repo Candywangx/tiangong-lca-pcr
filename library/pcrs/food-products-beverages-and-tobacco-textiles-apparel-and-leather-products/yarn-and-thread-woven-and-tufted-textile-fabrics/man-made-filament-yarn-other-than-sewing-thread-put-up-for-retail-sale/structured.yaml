@@ -169,12 +169,12 @@ process_inventory:
             ranges: []
         - row_id: paper_retail_label
           role: "Paper retail label"
-          name: "Paper packaging label, at plant, GLO"
+          name: "Paper label"
           flow_type: "product"
           flow_ref:
-            uuid: "64321117-433d-43a5-97f9-2ea624c15656"
-          property_unit: "Mass / kg"
-          description: "This is the paper label incorporated into the retail package. Adhesive, ink, or backing material is not represented by this card unless it is included in the selected Tiangong flow and supplier specification."
+            uuid: "0b14a817-809e-4989-9172-5713bb4ee2a4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "This is the paper label incorporated into the retail package. Adhesive, ink, or backing material is not represented by this card unless it is included in the selected Tiangong flow and supplier specification. Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing."
           amount:
             expression: "Record issued label count and measured representative unit mass, reconcile unused returns, and calculate the mass incorporated into the batch."
             value_mode: "foreground_record"
@@ -509,7 +509,7 @@ data_sources:
     used_for: "LCI scope, transparent allocation, reporting, and upstream/foreground separation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4fc84047731d68f944266c718ac57f2053fb779de7afd5b80040dcff180612e1"
+  source_sha256: "sha256:2f8c5a3af2a315c780c6c2b3596dded205f76309af32003365c9b760bd52028b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6055"
@@ -560,16 +560,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17734"
+    - unit_id: "normative_17922"
       family: "allocation"
       span:
         start:
-          offset: 17734
-          line: 250
+          offset: 17922
+          line: 252
           column: 1
         end:
-          offset: 18806
-          line: 258
+          offset: 18994
+          line: 260
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_separation` | all foreground exchanges | Avoid allocation by using batch-specific material, electricity, product, and waste records and by subdividing separately metered or separately weighed operations. | `iso-14044-2006`; `eu-bat-textiles-2022` |\n| `allocation_shared_electricity` | shared electricity meters | When subdivision is not feasible, allocate metered electricity to the batch using documented machine operating time and measured equipment power or another demonstrated physical causal parameter; disclose the method and retain the calculation inputs. | `iso-14044-2006`; `jrc-textiles-bref-2023` |\n| `allocation_no_avoided_burden` | yarn and packaging waste | Report each waste stream and destination as a foreground waste output. Do not credit avoided virgin production or downstream recycling inside this foreground process; model downstream treatment in the linked waste-management system. | `jrc-textiles-bref-2023` |\n\n"
       headings:
@@ -588,12 +588,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17734
-              line: 250
+              offset: 17922
+              line: 252
               column: 1
             end:
-              offset: 17774
-              line: 250
+              offset: 17962
+              line: 252
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -608,16 +608,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25972"
+    - unit_id: "normative_26160"
       family: "validation"
       span:
         start:
-          offset: 25972
-          line: 290
+          offset: 26160
+          line: 292
           column: 1
         end:
-          offset: 28285
-          line: 303
+          offset: 28473
+          line: 305
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require product UUID `561c51b1-b4f9-4eea-b081-e096bf93820b`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and reference unit kg. | `unsd-cpc-3-0-structure-2025` |\n| `validate_required_qualifiers` | reference product | Reject a foreground package that omits any required fibre, construction, linear-density, finishing, package-form, net-mass, geography, or electricity-scenario qualifier. | `iso-1144-2016`; `unsd-cpc-3-0-structure-2025` |\n| `validate_foreground_boundary` | process scope | Reject double counting of upstream polymer, filament, texturing, twisting, dyeing, or finishing burdens in `retail_winding_packaging`; require the upstream received-yarn dataset and boundary disclosure. | `jrc-textiles-bref-2023`; `iso-14044-2006` |\n| `validate_atomic_inventory` | inventory rows | Require one physical or chemical exchange per row_id and require the bilingual files to preserve the same ordered row_id, flow type, UUID, and controlled machine fields. | `eu-bat-textiles-2022` |\n| `validate_yarn_mass_balance` | yarn inputs and outputs | Require the batch yarn mass reconciliation, an explained residual, and direct records for net product and yarn waste; do not substitute an estimated yield or loss range. | `eu-bat-textiles-2022` |\n| `validate_packaging_reconciliation` | packaging inputs and waste | Require separate mass reconciliation for paperboard core, paper label, and LDPE film, including evidence for any zero or absent film and separately identified waste. | `jrc-textiles-bref-2023`; `eu-bat-textiles-2022` |\n| `validate_electricity_scenario` | electricity | Require foreground electricity records and verify that the selected 1-35 kV CN consumption-mix flow matches the site geography and supply voltage; reject proxy use outside the declared scenario. | `jrc-textiles-bref-2023`; `eu-bat-textiles-2022` |\n| `validate_no_unresolved_uuid_as_match` | unresolved inventory identities | Keep an unresolved selected flow human-readable and atomic, but do not claim a Tiangong identity until a future hybrid search and public direct read confirm the exact flow type and semantics. |  |\n\n"
       headings:
@@ -636,12 +636,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25972
-              line: 290
+              offset: 26160
+              line: 292
               column: 1
             end:
-              offset: 25994
-              line: 290
+              offset: 26182
+              line: 292
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -699,145 +699,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_separation"
       identity_kind: "explicit"
-      unit_id: "normative_17734"
+      unit_id: "normative_17922"
       source_span:
         start:
-          offset: 17847
-          line: 254
+          offset: 18035
+          line: 256
           column: 1
         end:
-          offset: 18118
-          line: 254
+          offset: 18306
+          line: 256
           column: 272
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_17734"
+      unit_id: "normative_17922"
       source_span:
         start:
-          offset: 18119
-          line: 255
+          offset: 18307
+          line: 257
           column: 1
         end:
-          offset: 18480
-          line: 255
+          offset: 18668
+          line: 257
           column: 362
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_17734"
+      unit_id: "normative_17922"
       source_span:
         start:
-          offset: 18481
-          line: 256
+          offset: 18669
+          line: 258
           column: 1
         end:
-          offset: 18804
-          line: 256
+          offset: 18992
+          line: 258
           column: 324
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 26067
-          line: 294
+          offset: 26255
+          line: 296
           column: 1
         end:
-          offset: 26344
-          line: 294
+          offset: 26532
+          line: 296
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 26345
-          line: 295
+          offset: 26533
+          line: 297
           column: 1
         end:
-          offset: 26620
-          line: 295
+          offset: 26808
+          line: 297
           column: 276
     - pointer: "/validation_rules/2"
       rule_id: "validate_foreground_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 26621
-          line: 296
+          offset: 26809
+          line: 298
           column: 1
         end:
-          offset: 26921
-          line: 296
+          offset: 27109
+          line: 298
           column: 301
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 26922
-          line: 297
+          offset: 27110
+          line: 299
           column: 1
         end:
-          offset: 27167
-          line: 297
+          offset: 27355
+          line: 299
           column: 246
     - pointer: "/validation_rules/4"
       rule_id: "validate_yarn_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 27168
-          line: 298
+          offset: 27356
+          line: 300
           column: 1
         end:
-          offset: 27423
-          line: 298
+          offset: 27611
+          line: 300
           column: 256
     - pointer: "/validation_rules/5"
       rule_id: "validate_packaging_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 27424
-          line: 299
+          offset: 27612
+          line: 301
           column: 1
         end:
-          offset: 27711
-          line: 299
+          offset: 27899
+          line: 301
           column: 288
     - pointer: "/validation_rules/6"
       rule_id: "validate_electricity_scenario"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 27712
-          line: 300
+          offset: 27900
+          line: 302
           column: 1
         end:
-          offset: 28009
-          line: 300
+          offset: 28197
+          line: 302
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "validate_no_unresolved_uuid_as_match"
       identity_kind: "explicit"
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 28010
-          line: 301
+          offset: 28198
+          line: 303
           column: 1
         end:
-          offset: 28283
-          line: 301
+          offset: 28471
+          line: 303
           column: 274
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -866,27 +866,27 @@ normative_context:
           column: 273
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17734"
+      unit_id: "normative_17922"
       source_span:
         start:
-          offset: 17734
-          line: 250
+          offset: 17922
+          line: 252
           column: 1
         end:
-          offset: 17774
-          line: 250
+          offset: 17962
+          line: 252
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25972"
+      unit_id: "normative_26160"
       source_span:
         start:
-          offset: 25972
-          line: 290
+          offset: 26160
+          line: 292
           column: 1
         end:
-          offset: 25994
-          line: 290
+          offset: 26182
+          line: 292
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -895,5 +895,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4fc84047731d68f944266c718ac57f2053fb779de7afd5b80040dcff180612e1"
-  generated_content_sha256: "sha256:414f9e7ca981031a8edfc2626694290cce6521c7b028fe2bf603bd0969aaba72"
+    sha256: "sha256:2f8c5a3af2a315c780c6c2b3596dded205f76309af32003365c9b760bd52028b"
+  generated_content_sha256: "sha256:5bc5b638bd628e82a2d9f3c77ccda5df64fa0b74d001b5c0cfc5a578b0ff000e"

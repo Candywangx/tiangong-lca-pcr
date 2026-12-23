@@ -2301,7 +2301,9 @@ Record aluminium packaging scrap as one separate exchange.
 
 Record steel packaging scrap as one separate exchange.
 
-- Selected flow: Scrap steel `c2d4cf7a-d512-4afb-9184-c81f5dd2ed4a`
+Use only for segregated steel from discarded packaging at the plant. Exclude mixed packaging, contents and reusable containers.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
 - Applicability: Include only when steel packaging scrap crosses this process boundary; omit otherwise.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed, metered or mass-balance quantity leaving the process.

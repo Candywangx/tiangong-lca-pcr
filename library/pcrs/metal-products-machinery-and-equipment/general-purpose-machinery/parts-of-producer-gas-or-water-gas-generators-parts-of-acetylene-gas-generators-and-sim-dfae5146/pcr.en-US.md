@@ -194,8 +194,10 @@ Record purchased electricity for cutting, forming, machining, extraction, and di
 
 Record separately collected ferrous scrap from the steel-plate route; exclude stainless scrap.
 
-- Selected flow: Scrap steel `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass leaving the process as steel scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -402,8 +404,10 @@ Record purchased electricity for assembly tools, pressure or leak-test equipment
 
 Record R404A only when it crosses the site boundary for charging or testing. State purchased, recovered, retained, and returned quantities separately.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured R404A mass introduced to the in-scope system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

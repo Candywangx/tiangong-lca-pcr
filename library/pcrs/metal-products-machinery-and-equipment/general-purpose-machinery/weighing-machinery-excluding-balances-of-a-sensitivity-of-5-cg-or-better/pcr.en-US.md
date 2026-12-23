@@ -162,8 +162,10 @@ Record industrial oxygen only for oxygen-fuel cutting performed within the foreg
 
 Record ferrous offcuts and rejected fabricated steel components leaving fabrication for recovery or treatment. Keep grade, contamination, destination, and whether the recipient pays for the scrap.
 
-- Selected flow: Scrap steel `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured dispatch mass plus closing scrap accumulation minus opening scrap accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

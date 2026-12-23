@@ -178,8 +178,10 @@ Offcuts and rejected steel parts leave fabrication as a separately measured wast
 
 Calculation — Measure dispatched scrap by scale ticket and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
 
-- Selected flow: Scrap steel c3fc5605-baa3-4b25-9934-ecf7fcbc72da
-- Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
