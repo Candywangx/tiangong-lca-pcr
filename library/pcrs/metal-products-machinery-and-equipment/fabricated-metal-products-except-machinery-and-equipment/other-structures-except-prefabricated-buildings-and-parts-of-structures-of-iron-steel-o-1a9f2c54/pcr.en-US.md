@@ -56,7 +56,7 @@ Product and gate — 1,000 kg of the net accepted factory-gate reference product
 | --- | --- | --- | --- | --- |
 | `measurement_rule_1` | Reference product and metal mass flows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry, net accepted product mass excluding reusable transport racks and separately reported packaging. Record weighbridge, scale, certified piece-mass or drawing-derived mass method and reconcile it to production and inventory records. |
 | `measurement_rule_2` | Electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered electricity quantity and convert kWh to MJ using 1 kWh = 3.6 MJ. Declare meter coverage and any allocation from shared meters. |
-| `measurement_rule_3` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | State the temperature, pressure and wet/dry reference conditions for reported gas volume; do not combine oxygen with fuel gas. |
+| `measurement_rule_3` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the temperature, pressure and wet/dry reference conditions for reported gas volume; do not combine oxygen with fuel gas. |
 | `measurement_rule_4` | Material yield and waste mass balance | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile incoming metal by material family to accepted product, segregated metal waste, returned material, work in progress and measured stock change over the reporting period. Explain all residual imbalance. |
 | `measurement_rule_5` | Coatings and treatment chemicals | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report purchased or replenished product mass. Additionally disclose solids content, active concentration or metallic content when needed for emission or coating-mass calculations; do not replace product mass with active-substance mass. |
 
@@ -221,7 +221,7 @@ Record gaseous natural gas only when it is combusted inside the boundary for hea
 Source basis — per 1,000 kg net accepted fabricated structural metal product for the natural-gas route.
 
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or invoiced natural-gas volume allocated to included operations at declared reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -238,7 +238,7 @@ Record industrial oxygen only for oxy-fuel cutting or another declared oxygen-co
 Source basis — per 1,000 kg net accepted fabricated structural metal product for the oxy-fuel route.
 
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or supplier-recorded oxygen volume consumed at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)

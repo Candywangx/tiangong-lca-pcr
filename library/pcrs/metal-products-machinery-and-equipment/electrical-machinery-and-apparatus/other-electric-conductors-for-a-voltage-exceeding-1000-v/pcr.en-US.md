@@ -40,7 +40,7 @@ The foreground boundary ends with the tested, saleable product at the manufactur
 | Reference amount | 1000 |
 | Reference product flow | Other electric conductors, for a voltage exceeding 1000 V `0280d152-5bda-4dde-be8f-2bbb8df73a05` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | rated voltage expressed as U0/U (Um) or an equivalent declared system; applicable product standard; conductor metal and IEC 60228 class or equivalent; nominal conductor cross-section; number of cores; insulation material; metallic screen construction; sheath material; armour and water barrier status; installation or application class; linear mass in kg/m; conductor resistance at 20 °C; site and geography; production route; reporting period; net-product-mass basis; recycled-content accounting method; declared plant gate |
 
@@ -412,7 +412,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_reference_identity` | reference flow | Require product flow `0280d152-5bda-4dde-be8f-2bbb8df73a05`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200b9a66`, unit kg, and exactly 1,000 kg after normalization. |  |
+| `validate_reference_identity` | reference flow | Require product flow `0280d152-5bda-4dde-be8f-2bbb8df73a05`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1,000 kg after normalization. |  |
 | `validate_voltage_scope` | product and product mix | Fail category eligibility when rated-voltage evidence is absent, ambiguous, or not greater than 1,000 V. | `iec-60502-2-2014-amd1-2024`; `iec-60840-2020-amd1-2023`; `iec-62067-2022` |
 | `validate_required_qualifiers` | dataset metadata | Require every section 3 qualifier, including product-specific kg/m and resistance at 20 °C; do not infer missing qualifiers from the CPC code or a narrow Tiangong flow name. | `iec-60228-2023`; `pep-psr-wires-cables-ed4-2022` |
 | `validate_product_mix` | aggregated production mix | Require eligible output shares to sum to 100% after excluding out-of-scope products, and retain product-specific records behind the aggregation. |  |

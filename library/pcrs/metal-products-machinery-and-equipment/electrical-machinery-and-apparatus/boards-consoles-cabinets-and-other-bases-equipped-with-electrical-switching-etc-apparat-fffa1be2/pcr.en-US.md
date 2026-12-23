@@ -42,7 +42,7 @@ This PCR excludes assemblies rated at or below 1,000 V, empty enclosures or uneq
 | Reference amount | 1 |
 | Reference product flow | Boards, consoles, cabinets and other bases, equipped with electrical switching etc. apparatus, for electric control or the distribution of electricity, for a voltage exceeding 1000 V `84db785c-a90a-48df-a23e-ebcbca35cc4c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | rated voltage; rated current; AC or DC and rated frequency where applicable; rated insulation level; short-time withstand current and duration; peak withstand or making capacity where applicable; breaking capacity and protection configuration; assembly type as AIS, GIS or hybrid; insulation and interruption medium identity and installed charge; gas-tight or vacuum boundary and monitoring or test method; busbar material; enclosure material and coating; installed switching, protection, control, measurement and auxiliary apparatus; net product mass; primary packaging and installation-accessory masses; indoor or outdoor service; applicable standard and factory-test status; production site, geography and reference year; manufacturer-declared service life; maintenance and replacement scenario; operational loss and auxiliary-power scenario when lifecycle modules are reported |
 

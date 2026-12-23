@@ -52,7 +52,7 @@ Product and gate — `reference_product_flow`
 |---|---|---|---|---|
 | `reference_product_mass` | Reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net conforming, unpackaged product mass after inspection and normalize all exchanges to 1 kg. |
 | `material_and_waste_mass` | Materials and wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh purchased materials and each segregated waste stream; retain source records and moisture or solution-state qualifications. |
-| `gas_volume` | Purchased gases | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Meter each gas separately and declare pressure, temperature, composition or purity, and volume basis. |
+| `gas_volume` | Purchased gases | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Meter each gas separately and declare pressure, temperature, composition or purity, and volume basis. |
 | `electricity_energy` | Alternating current | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Meter electricity by process; preserve the native meter unit and document conversion to MJ. |
 
 ## 5. System Boundary

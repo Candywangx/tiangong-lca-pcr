@@ -57,7 +57,7 @@ Quantity basis — 1,000 kg dry product
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_dry_mass` | Reference product and all mass-normalized exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1,000 kg dry product. Measure as-received mass and moisture on a representative sample, and retain the dry-mass calculation. |
-| `gas_reference_conditions` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Report gas volume at the metering reference temperature and pressure; record those conditions and any conversion from operating volume. |
+| `gas_reference_conditions` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report gas volume at the metering reference temperature and pressure; record those conditions and any conversion from operating volume. |
 | `electricity_energy_basis` | Purchased electricity | Energy | kWh | Use metered active electricity. Keep voltage level, grid geography, supplier, and on-site generation boundary as foreground qualifiers; do not use a net-calorific-value proxy. |
 | `solution_mass_conversion` | Pregnant and spent leach solutions | Mass | kg | If collected as volume, convert with contemporaneous density and record copper, total iron, acidity, sulfate, suspended solids, and temperature for the sampled reporting period. |
 | `direct_emission_basis` | Direct air emissions | Mass | kg | Report post-control releases to the receiving air compartment. Reconcile stack measurements or calculations to the same reporting period and 1,000 kg dry-product basis. |

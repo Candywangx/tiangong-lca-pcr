@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | `reference_product_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量已通过所声明验收依据的一套完整合同设备交付的净质量；披露件数、共同构成该套设备的模块、滞留液体，并说明净质量不含交付包装。 |
 | `mass_accounting` | 材料、中间产品、废物、包装和油品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按适用情况使用实测或核对后的干质量/净质量；记录水分、滞留液体、涂层和包装口径，并将材料投入与产品、废物及实测损失核对。 |
 | `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始读数，并按精确恒等式 1 kWh = 3.6 MJ 换算；披露电压等级、地理位置、损耗和计量边界。 |
-| `gas_volume` | 气态天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | 按供应商或仪表的参考状态报告体积，并披露温度、压力及参考状态换算。 |
+| `gas_volume` | 气态天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按供应商或仪表的参考状态报告体积，并披露温度、压力及参考状态换算。 |
 | `allocation_consistency` | 共用设施记录 | 对应清单行的流属性 | 对应行参考单位 | 每项共用仪表拆分采用同一报告期和一个有文件记录、与消耗过程具有物理关系的驱动因素，不得重复计入空转或返工负荷。 |
 | `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
@@ -136,7 +136,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1 套采用氧燃料作业的参考产品。
 
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
-- 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
+- 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - 数量规则：按声明参考状态调整气瓶或储罐库存变化后的交付体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -151,7 +151,7 @@ sync_with: pcr.en-US.md
 仅在边界内预热、热处理或干燥燃烧气态天然气时纳入。
 
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
+- 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - 数量规则：按声明参考状态计量的用量或经库存调整的交付体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
