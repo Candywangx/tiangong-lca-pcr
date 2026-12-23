@@ -203,7 +203,7 @@ Record the measured mass of the electronic controller when the finished set prov
 
 Record electricity consumed by cable preparation, assembly, electrical testing, rework, and directly attributable support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation from a facility meter, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -331,7 +331,7 @@ Record the net mass of the polyethylene bag when one is supplied around or withi
 
 Calculate electricity only for a declared operating scenario, using measured rated input power and declared operating time. State geography, grid dataset, service life, duty cycle, controller mode, and transformer or standby losses.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: rated input power in kW × operating hours × duty cycle × 3.6 MJ/kWh over declared service life
 - Value mode: Calculated value (`calculated_value`)

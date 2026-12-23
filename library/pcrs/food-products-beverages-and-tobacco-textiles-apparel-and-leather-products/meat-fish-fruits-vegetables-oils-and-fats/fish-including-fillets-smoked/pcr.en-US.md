@@ -1040,8 +1040,10 @@ Record corrugated cardboard used for secondary cases or cartons separately.
 
 Record paper labels separately from every structural packaging component.
 
-- Selected flow: Paper label `64321117-433d-43a5-97f9-2ea624c15656`
-- Flow property / unit: Mass / kg
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Purchase and issue records reconciled to packed units, minus returned unused material for this component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

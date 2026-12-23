@@ -229,7 +229,7 @@ sync_with: pcr.en-US.md
 
 计算依据　计量装配工具、焊接、烟气抽排及按因果关系分摊的厂务电量；不重复计入test_pack电表读数。 按calc_normalize除以M_good。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
@@ -326,7 +326,7 @@ sync_with: pcr.en-US.md
 
 计算依据　按实际测试时序计量测试功放墙端输入、分析仪、老化及包装设备耗电；包含复测。 按calc_normalize除以M_good。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`

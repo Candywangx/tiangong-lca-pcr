@@ -56,7 +56,7 @@ Product and gate — The reference flow is exactly 1 kg of the declared accepted
 | --- | --- | --- | --- | --- |
 | `reference_net_dry_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure the accepted engine in the declared net-dry configuration. Include integral accessories; exclude test fuel, removable shipping fixtures, and fluids excluded by the declared dry-mass convention. State every inclusion and exclusion. |
 | `inventory_mass_normalization` | mass inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg reference product | Divide the reporting-period exchange by conforming reference-engine net dry mass from the same allocation pool. Do not normalize by packaged mass. |
-| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not treat the Mass property UUID attached to the TianGong electricity identity as a mass unit. |
+| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not treat the Mass property UUID attached to the TianGong electricity identity as a mass unit. |
 | `gas_volume_conditions` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report gas volume at the supplier or meter reference temperature and pressure and disclose those conditions. |
 | `wastewater_mass_conversion` | wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass or flow-meter records. Convert volume only with recorded density or a documented water-like-density assumption for the measured stream. |
 
@@ -132,7 +132,7 @@ Record the declared hot-worked alloy-steel bar or rod grade; other forms require
 
 Record electrical energy metered or allocated to manufacture, machining, assembly, inspection, and release.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered energy after documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
@@ -254,9 +254,9 @@ Record spent cutting oil leaving for recovery or treatment; do not combine it wi
 
 ###### Purchased electricity for surface treatment (`surface_electricity`)
 
-Record electrical energy for treatment baths, rectifiers, pumps, ventilation, rinsing, and drying.
+Record electrical energy for treatment baths, rectifiers, pumps, ventilation, rinsing, and drying. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered energy attributable to included treatment
 - Value mode: Foreground record (`foreground_record`)
@@ -381,7 +381,7 @@ Record only when the test uses aviation gasoline; state grade, lead status, sche
 
 Record test-cell controls, instruments, ventilation, pumps, and dynamometer loads.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered test-cell electricity after documented allocation
 - Value mode: Foreground record (`foreground_record`)

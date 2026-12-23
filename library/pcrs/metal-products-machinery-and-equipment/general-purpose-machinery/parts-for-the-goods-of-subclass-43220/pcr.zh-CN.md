@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 
 记录所纳入成形、机加工、处理、装配、试验和辅助工序消耗的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按声明产品和报告期分配的实测外购电力，必要时由 kWh 换算
 - 数值来源模式：计算值（`calculated_value`）

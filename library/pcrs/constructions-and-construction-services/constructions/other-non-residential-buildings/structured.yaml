@@ -727,12 +727,12 @@ process_inventory:
             ranges: []
         - row_id: diesel
           role: "Diesel"
-          name: "Diesel"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
-            uuid: "fbd79004-188c-47a4-900b-96005d994690"
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Only actual distilled/refined diesel fuel matching this identity; preserve Net calorific value. Collect fuel mass or volume, measured density and supplier/test LHV for MJ conversion; record fossil/biogenic share. Site excavators, cranes, pumps and generators have logged operation; do not double count fuel combustion and a supplier electricity dataset including that combustion."
+          description: "Only actual distilled/refined diesel fuel matching this identity; preserve Net calorific value. Collect fuel mass or volume, measured density and supplier/test LHV for MJ conversion; record fossil/biogenic share. Site excavators, cranes, pumps and generators have logged operation; do not double count fuel combustion and a supplier electricity dataset including that combustion. Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding."
           amount:
             expression: "Collect actual attributable exchange using cp_site; retain row unit and received/exported state."
             value_mode: "foreground_record"
@@ -1313,7 +1313,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60616afb09f65008ae49c9c5e160a9c17ab4e5d8d549886e5e6b6820abebceac"
+  source_sha256: "sha256:8efbf77a07e9391fd97268f1ba6fe22e7c7b9e982a2b5ae71b13f30aa6503839"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7197"
@@ -1364,16 +1364,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49322"
+    - unit_id: "normative_49764"
       family: "allocation"
       span:
         start:
-          offset: 49322
-          line: 930
+          offset: 49764
+          line: 932
           column: 1
         end:
-          offset: 50765
-          line: 938
+          offset: 51207
+          line: 940
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| shared_site | dataset | Subdivide work packages and directly meter/trace attributable material, energy and waste first. If unavoidable, document the physical causal driver for each shared activity (machine hours, supplied quantities or actual service demand). Area alone is not an automatic driver for unlike hospital, theatre or hotel systems. Unproven relationships stay under review; economic allocation needs justification and sensitivity. | ghg-allocation-2011 |\n| asset_conservation | temporary | Keep an asset-specific cumulative ledger across projects, periods and reuse. Use project activity divided by an evidence-backed compatible total service/activity basis to allocate manufacturing burden; the cumulative attributed shares cannot exceed one. Retain unused share and supported lifetime/activity estimates; unknown total basis remains review. Do not copy RICS illustrative reuse counts/lifetimes or reset a full manufacturing burden at each site. | rics-wlca-2024 |\n| waste_recovery | waste | A waste export is not a coproduct credit. Document separation, receiver, treatment and whether a traded recovered product actually exists. Keep recycling assumptions and beyond-boundary substitution separate; no automatic avoided-primary credit or double accounting of supplied recycled material. | ghg-allocation-2011 |\n\n"
       headings:
@@ -1392,12 +1392,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49322
-              line: 930
+              offset: 49764
+              line: 932
               column: 1
             end:
-              offset: 49362
-              line: 930
+              offset: 49804
+              line: 932
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1412,16 +1412,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58838"
+    - unit_id: "normative_59280"
       family: "validation"
       span:
         start:
-          offset: 58838
-          line: 971
+          offset: 59280
+          line: 973
           column: 1
         end:
-          offset: 60410
-          line: 981
+          offset: 60852
+          line: 983
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_construction_output_identity` | reference product | Verify own-account physical-output ownership, production account and acceptance; reject a division 54 construction service as the division 53 reference output. | `unsd-cpc3-white-2026` |\n| entity_gate | reference_building | Reject missing entity configuration, measured geometry, named area convention, documented function/capacity, handover status/dates or scope exclusions; compare only equivalent delivered functions and stage scopes. | un-cpc-3-53129 |\n| inventory_gate | all inventory rows | Check atomic identities, public Chinese names, direction/type, actual reference properties/units, route conditions and duplicate assembly components; unconfirmed UUID remains explicit, never implies absent burden. | jrc-levels-boq-2021 |\n| records_gate | dataset | Every actual exchange needs traceable collection and same-reference aggregation, actual geometry/conversion evidence and stage completeness. Unknown emission speciation, asset allocation basis or upstream/treatment link remains inconclusive for affected claims; no assumed zero. | rics-wlca-2024; ghg-allocation-2011 |\n| handover_gate | handover | Check actual commissioning/retest records against project requirements and delivered systems. Absence of a required installed system cannot be hidden by another occupancy route; construction-to-handover check does not validate future service life or operational performance. | gsa-commissioning-2020 |\n\n"
       headings:
@@ -1440,12 +1440,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58838
-              line: 971
+              offset: 59280
+              line: 973
               column: 1
             end:
-              offset: 58860
-              line: 971
+              offset: 59302
+              line: 973
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1516,106 +1516,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "shared_site"
       identity_kind: "explicit"
-      unit_id: "normative_49322"
+      unit_id: "normative_49764"
       source_span:
         start:
-          offset: 49435
-          line: 934
+          offset: 49877
+          line: 936
           column: 1
         end:
-          offset: 49904
-          line: 934
+          offset: 50346
+          line: 936
           column: 470
     - pointer: "/allocation_rules/1"
       rule_id: "asset_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_49322"
+      unit_id: "normative_49764"
       source_span:
         start:
-          offset: 49905
-          line: 935
+          offset: 50347
+          line: 937
           column: 1
         end:
-          offset: 50415
-          line: 935
+          offset: 50857
+          line: 937
           column: 511
     - pointer: "/allocation_rules/2"
       rule_id: "waste_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_49322"
+      unit_id: "normative_49764"
       source_span:
         start:
-          offset: 50416
-          line: 936
+          offset: 50858
+          line: 938
           column: 1
         end:
-          offset: 50763
-          line: 936
+          offset: 51205
+          line: 938
           column: 348
     - pointer: "/validation_rules/0"
       rule_id: "validate_construction_output_identity"
       identity_kind: "explicit"
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 58933
-          line: 975
+          offset: 59375
+          line: 977
           column: 1
         end:
-          offset: 59183
-          line: 975
+          offset: 59625
+          line: 977
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "entity_gate"
       identity_kind: "explicit"
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 59184
-          line: 976
+          offset: 59626
+          line: 978
           column: 1
         end:
-          offset: 59453
-          line: 976
+          offset: 59895
+          line: 978
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "inventory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 59454
-          line: 977
+          offset: 59896
+          line: 979
           column: 1
         end:
-          offset: 59731
-          line: 977
+          offset: 60173
+          line: 979
           column: 278
     - pointer: "/validation_rules/3"
       rule_id: "records_gate"
       identity_kind: "explicit"
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 59732
-          line: 978
+          offset: 60174
+          line: 980
           column: 1
         end:
-          offset: 60077
-          line: 978
+          offset: 60519
+          line: 980
           column: 346
     - pointer: "/validation_rules/4"
       rule_id: "handover_gate"
       identity_kind: "explicit"
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 60078
-          line: 979
+          offset: 60520
+          line: 981
           column: 1
         end:
-          offset: 60408
-          line: 979
+          offset: 60850
+          line: 981
           column: 331
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1644,27 +1644,27 @@ normative_context:
           column: 232
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49322"
+      unit_id: "normative_49764"
       source_span:
         start:
-          offset: 49322
-          line: 930
+          offset: 49764
+          line: 932
           column: 1
         end:
-          offset: 49362
-          line: 930
+          offset: 49804
+          line: 932
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58838"
+      unit_id: "normative_59280"
       source_span:
         start:
-          offset: 58838
-          line: 971
+          offset: 59280
+          line: 973
           column: 1
         end:
-          offset: 58860
-          line: 971
+          offset: 59302
+          line: 973
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1673,5 +1673,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60616afb09f65008ae49c9c5e160a9c17ab4e5d8d549886e5e6b6820abebceac"
-  generated_content_sha256: "sha256:db8361a72f460b8757deaa99df38c6ca64757886ce4665e4909da7310404bda6"
+    sha256: "sha256:8efbf77a07e9391fd97268f1ba6fe22e7c7b9e982a2b5ae71b13f30aa6503839"
+  generated_content_sha256: "sha256:9c0b0f5e7a94e882c35ed7d1c65531df19848a90d18adf92f96cd305cb507563"

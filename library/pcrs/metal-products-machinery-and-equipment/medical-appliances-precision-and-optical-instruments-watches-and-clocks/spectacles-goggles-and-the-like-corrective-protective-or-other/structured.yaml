@@ -204,10 +204,10 @@ process_inventory:
             ranges: []
         - row_id: frame_process_electricity
           role: "Frame-process electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity used by frame cutting, moulding, machining, joining, finishing, and attributable auxiliaries. Source basis — per measured kg of frame output transferred to final assembly."
           amount:
@@ -425,10 +425,10 @@ process_inventory:
             ranges: []
         - row_id: lens_finishing_electricity
           role: "Lens-finishing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity used for moulding, generating, polishing, cleaning, drying, coating, edging, and attributable extraction or vacuum systems. Source basis — per measured kg of conforming finished-lens output."
           amount:
@@ -602,10 +602,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Assembly electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for edging performed at assembly, mounting, cleaning, inspection, and packaging equipment."
           amount:
@@ -1042,7 +1042,7 @@ data_sources:
     used_for: "Life-cycle boundary, data quality, allocation, electricity, transport, packaging, waste, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f394184d524efa1bb3f085fdb01fe306764e35c21907f30ef87b570c57ddb197"
+  source_sha256: "sha256:de36bbe900213ffac6ca3d595764de37d459cbd7360ed4efb9ed35cdffd42099"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6737"
@@ -1093,15 +1093,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31142"
+    - unit_id: "normative_31205"
       family: "allocation"
       span:
         start:
-          offset: 31142
+          offset: 31205
           line: 567
           column: 1
         end:
-          offset: 32411
+          offset: 32474
           line: 576
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared_foreground_operations | Subdivide and submeter frame, lens, coating, assembly, and packaging operations wherever independently measured records exist before applying allocation. | `eu-pef-method-2021` |\n| `allocation_residual_facility` | shared_electricity_water_and_auxiliaries | Allocate only residual shared facility inputs using a documented causal driver such as machine time, metered load, water volume, or occupied process time; if no causal relationship can be established, use mass or unit count and report a sensitivity check. | `eu-pef-method-2021` |\n| `allocation_scrap_no_avoided_burden` | recoverable_scrap | Report exported scrap and recovered solvent at the measured boundary without silently crediting avoided virgin production; any recycling or substitution credit belongs in a separately declared downstream scenario. | `ace-tate-eyewear-lca-2018`; `eu-pef-method-2021` |\n| `allocation_rework` | internal_rework | Keep internal rework burdens in the production batch that ultimately yields conforming eyewear; do not create a co-product credit for non-saleable rework. | `eu-pef-method-2021` |\n\n"
@@ -1121,11 +1121,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31142
+              offset: 31205
               line: 567
               column: 1
             end:
-              offset: 31182
+              offset: 31245
               line: 567
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1141,15 +1141,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43494"
+    - unit_id: "normative_43557"
       family: "validation"
       span:
         start:
-          offset: 43494
+          offset: 43557
           line: 620
           column: 1
         end:
-          offset: 45512
+          offset: 45575
           line: 632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Confirm the output is complete wearable eyewear, not an unassembled frame, lens, unworked glass, case, or electronic service, and that UUID, mass property, and required qualifiers agree. | `un-cpc-3-0-structure-2025` |\n| `validate_unit_and_count` | normalization | Confirm the reported kg reference amount equals measured unpackaged mass of the declared saleable unit and that pair or item count is retained. | `ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023` |\n| `validate_route_consistency` | process_map | Require final assembly and packaging; require each integrated process only when performed and reject double counting between its internal output and a purchased component dataset. | `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing` |\n| `validate_atomic_inventory` | process_inventory | Confirm every Selected flow is one atomic exchange with one direction and flow type; require separate rows for each actual polymer, metal, coating substance, chemical, packaging component, waste, and elementary emission. | `eu-pef-method-2021` |\n| `validate_mass_balance` | integrated_processes | Investigate every unexplained material route mass-balance residual that is significant for the declared data-quality objective and prohibit adjustment of waste or product values solely to force closure. | `eu-pef-method-2021` |\n| `validate_optical_conformity` | finished_product_quality | Confirm the declared prescription/order or protective/filter performance class and applicable standard; exclude nonconforming outputs from the reference flow. | `iso-21987-2017`; `iso-12312-1-2022`; `iso-16321-1-2021`; `eu-ppe-regulation-2016-425` |\n| `validate_unresolved_evidence` | readiness | Keep UUID-empty rows and range-evidence needs explicitly unresolved; do not promote a proxy UUID or a single published case value to final identity or range evidence. |  |\n\n"
@@ -1169,11 +1169,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43494
+              offset: 43557
               line: 620
               column: 1
             end:
-              offset: 43516
+              offset: 43579
               line: 620
               column: 23
           text: "## 9. Validation Rules"
@@ -1245,144 +1245,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_31142"
+      unit_id: "normative_31205"
       source_span:
         start:
-          offset: 31255
+          offset: 31318
           line: 571
           column: 1
         end:
-          offset: 31499
+          offset: 31562
           line: 571
           column: 245
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residual_facility"
       identity_kind: "explicit"
-      unit_id: "normative_31142"
+      unit_id: "normative_31205"
       source_span:
         start:
-          offset: 31500
+          offset: 31563
           line: 572
           column: 1
         end:
-          offset: 31858
+          offset: 31921
           line: 572
           column: 359
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_31142"
+      unit_id: "normative_31205"
       source_span:
         start:
-          offset: 31859
+          offset: 31922
           line: 573
           column: 1
         end:
-          offset: 32187
+          offset: 32250
           line: 573
           column: 329
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_31142"
+      unit_id: "normative_31205"
       source_span:
         start:
-          offset: 32188
+          offset: 32251
           line: 574
           column: 1
         end:
-          offset: 32409
+          offset: 32472
           line: 574
           column: 222
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 43589
+          offset: 43652
           line: 624
           column: 1
         end:
-          offset: 43858
+          offset: 43921
           line: 624
           column: 270
     - pointer: "/validation_rules/1"
       rule_id: "validate_unit_and_count"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 43859
+          offset: 43922
           line: 625
           column: 1
         end:
-          offset: 44106
+          offset: 44169
           line: 625
           column: 248
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 44107
+          offset: 44170
           line: 626
           column: 1
         end:
-          offset: 44403
+          offset: 44466
           line: 626
           column: 297
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 44404
+          offset: 44467
           line: 627
           column: 1
         end:
-          offset: 44701
+          offset: 44764
           line: 627
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 44702
+          offset: 44765
           line: 628
           column: 1
         end:
-          offset: 44980
+          offset: 45043
           line: 628
           column: 279
     - pointer: "/validation_rules/5"
       rule_id: "validate_optical_conformity"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 44981
+          offset: 45044
           line: 629
           column: 1
         end:
-          offset: 45291
+          offset: 45354
           line: 629
           column: 311
     - pointer: "/validation_rules/6"
       rule_id: "validate_unresolved_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 45292
+          offset: 45355
           line: 630
           column: 1
         end:
-          offset: 45510
+          offset: 45573
           line: 630
           column: 219
   diagnostics:
@@ -1412,26 +1412,26 @@ normative_context:
           column: 226
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31142"
+      unit_id: "normative_31205"
       source_span:
         start:
-          offset: 31142
+          offset: 31205
           line: 567
           column: 1
         end:
-          offset: 31182
+          offset: 31245
           line: 567
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43494"
+      unit_id: "normative_43557"
       source_span:
         start:
-          offset: 43494
+          offset: 43557
           line: 620
           column: 1
         end:
-          offset: 43516
+          offset: 43579
           line: 620
           column: 23
 projection_metadata:
@@ -1441,5 +1441,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f394184d524efa1bb3f085fdb01fe306764e35c21907f30ef87b570c57ddb197"
-  generated_content_sha256: "sha256:9b9e08223533980422aa71a1445fbfbd43d75173a8bda112a3734917e5ab8bab"
+    sha256: "sha256:de36bbe900213ffac6ca3d595764de37d459cbd7360ed4efb9ed35cdffd42099"
+  generated_content_sha256: "sha256:7ae44d222caf15e5339437a46077d7ec08fde7b132d99e70f52841c48d2b3f34"

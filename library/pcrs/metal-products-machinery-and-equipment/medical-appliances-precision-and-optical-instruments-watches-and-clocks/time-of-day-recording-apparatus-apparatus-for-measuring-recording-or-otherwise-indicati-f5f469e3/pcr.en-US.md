@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_mass_basis` | Reference product and all mass-normalized component and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass of conforming apparatus at the declared factory-gate state. Exclude separately reported sales packaging from reference-product mass and disclose included accessories. |
 | `item_to_mass_conversion` | Records available as item counts | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass with model- and reporting-period-specific sampled or verified unit masses; retain sample size, scale resolution, and weighting method. |
-| `electricity_energy_conversion` | Assembly, test, and packaging electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not mix purchased electricity with on-site generation without separate records and disclosure. |
+| `electricity_energy_conversion` | Assembly, test, and packaging electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not mix purchased electricity with on-site generation without separate records and disclosure. |
 
 ## 5. System Boundary
 
@@ -167,7 +167,7 @@ Record the received moulded ABS enclosure incorporated in the apparatus when the
 
 Record purchased electricity used by assembly tools, joining equipment, functional-test benches, rework, and packaging equipment within the boundary. Allocate shared metered electricity only under section 7.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or calculated purchased electricity attributable to the reporting period, converted to MJ and normalized to conforming output mass
 - Value mode: Foreground record (`foreground_record`)

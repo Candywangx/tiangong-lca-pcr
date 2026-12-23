@@ -56,7 +56,7 @@ Product and gate — The reference amount equals the net mass of `as_finished_pr
 | --- | --- | --- | --- | --- |
 | `mu_net_product_mass` | reference product and `as_finished_product` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net mass from calibrated weighing or a verified component mass roll-up; exclude corrugated boxes, film, pallets, manuals, and other dispatch packaging. |
 | `mu_material_mass` | material and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured mass or inventory mass converted to kg; retain stock-form, alloy or composition, and moisture qualifiers where they materially affect identity. |
-| `mu_electricity_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Convert metered electricity from kWh to MJ using 1 kWh = 3.6 MJ and disclose the original meter unit, voltage level, grid geography, and any allocation from shared meters. |
+| `mu_electricity_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered electricity from kWh to MJ using 1 kWh = 3.6 MJ and disclose the original meter unit, voltage level, grid geography, and any allocation from shared meters. |
 | `mu_gas_volume` | industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the reference temperature and pressure for metered or supplier-reported gas volume; do not combine oxygen and shielding gas in one quantity. |
 | `mu_water_mass` | process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement; when volume is metered, document density and reference conditions used for conversion to kg. |
 
@@ -132,7 +132,7 @@ Record aluminium sheet entering onsite fabrication only for product variants tha
 
 Record purchased electricity consumed by cutting, forming, machining, welding, extraction, and directly associated fabrication equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation from a facility meter to fabrication equipment and production lots
 - Value mode: Foreground record (`foreground_record`)
@@ -270,7 +270,7 @@ Record powder coating consumed by the included coating line; declare resin chemi
 
 Record electricity for cleaning-line pumps, ventilation, powder application, curing, and directly associated treatment equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation from a facility meter to the finishing line
 - Value mode: Foreground record (`foreground_record`)
@@ -378,7 +378,7 @@ Record a purchased laminated MDF worktop only for drafting-table variants that c
 
 Record electricity consumed by assembly tools, adjustment equipment, release-test equipment, lighting allocated to the line, and directly associated extraction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation from a facility meter to assembly and testing
 - Value mode: Foreground record (`foreground_record`)
@@ -458,7 +458,7 @@ Record PE-LD film delivered as wrapping or protective packaging with the finishe
 
 Record electricity consumed by wrapping, sealing, strapping, labelling, and directly associated packing-line equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation from a facility meter to dispatch packaging
 - Value mode: Foreground record (`foreground_record`)

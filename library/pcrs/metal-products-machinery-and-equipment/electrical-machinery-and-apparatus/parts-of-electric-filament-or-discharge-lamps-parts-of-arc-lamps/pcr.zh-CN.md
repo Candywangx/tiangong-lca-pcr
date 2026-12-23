@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | `reference_product_mass` | 参考产品和以质量计量的清单交换 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 所有前景数量按 1 kg 合格参考产品净质量归一化。声明销售包装是否进入清单，但不得把包装计入参考产品质量。 |
 | `count_to_mass` | 以件数记录的生产和销售数据 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用实测的批次合格零件平均单件净质量将件数换算为质量，并保留样本量、称量方法和批次标识。 |
 | `gas_reference_conditions` | 天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 分别声明各气体体积的温度、压力、干湿基准和仪表修正；不得合并不同气体。 |
-| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 单独保留计量电力，必要时按 1 kWh = 3.6 MJ 换算。声明电压等级、电网或供应商组合，以及变压和配电损耗是否已纳入外购电力数据集。 |
+| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 单独保留计量电力，必要时按 1 kWh = 3.6 MJ 换算。声明电压等级、电网或供应商组合，以及变压和配电损耗是否已纳入外购电力数据集。 |
 
 ## 5. 系统边界
 
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 
 记录供应至前景工序的计量电力，不得与天然气或其他能源载体合并。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至已声明零件的计量外购电力，必要时由 kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）

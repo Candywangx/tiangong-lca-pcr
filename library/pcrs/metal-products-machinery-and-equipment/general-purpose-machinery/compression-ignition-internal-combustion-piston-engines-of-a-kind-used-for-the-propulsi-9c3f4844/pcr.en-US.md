@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_mass` | complete engine reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the delivered engine in the declared dry or wet state; normalize every exchange to 1 kg of that same state. |
 | `material_mass` | material, chemical, fuel, scrap, waste oil, wastewater, coating waste, and gaseous or particulate emissions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use calibrated mass records; conversions from volume require recorded density, temperature, and concentration where material. |
-| `energy_quantity` | electricity and purchased heat | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Convert metered kWh to MJ using 3.6 MJ per kWh and preserve the meter boundary; do not convert purchased heat to fuel without evidence. |
+| `energy_quantity` | electricity and purchased heat | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered kWh to MJ using 3.6 MJ per kWh and preserve the meter boundary; do not convert purchased heat to fuel without evidence. |
 | `exhaust_test_basis` | acceptance-test emissions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Aggregate measured mass over the declared test cycle and allocate only to engines actually tested; disclose cycle, sampling location, detection limits, and any below-detection treatment. |
 
 ## 5. System Boundary
@@ -155,7 +155,7 @@ Record make-up cutting fluid crossing the boundary into machining, not recircula
 
 Record metered electricity for included component operations and their allocated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted to MJ and allocated using documented equipment time or production mass
 - Value mode: Foreground record (`foreground_record`)
@@ -338,7 +338,7 @@ Record coolant filled into the engine or its closed factory-test circuit when it
 
 Record metered electricity for assembly, washing, coating, drying, handling, and allocated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted to MJ and allocated using documented equipment time or production mass
 - Value mode: Foreground record (`foreground_record`)
@@ -431,7 +431,7 @@ Record diesel fuel combusted during routine or sampled factory acceptance tests.
 
 Record electricity for test-cell equipment, controls, ventilation, pumps, and allocated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered test-cell electricity converted to MJ and allocated across the represented production lot
 - Value mode: Foreground record (`foreground_record`)

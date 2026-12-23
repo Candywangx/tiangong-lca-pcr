@@ -157,7 +157,7 @@ Record cement separately when it is incorporated in the declared mould recipe. D
 
 Record electricity used for pattern and mould preparation, mould drying, induction melting when applicable, pouring support, knock-out, cleaning, and directly assigned foundry auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated site-meter electricity for the production order, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -280,7 +280,7 @@ Record the unfinished casting received from `p_mould_and_cast`; its mass and bat
 
 Record electricity for machining, grinding, polishing, balancing, dimensional measurement, non-destructive testing equipment, and directly assigned release operations.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated site-meter electricity for the production order, converted to MJ
 - Value mode: Calculated value (`calculated_value`)

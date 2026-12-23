@@ -58,7 +58,7 @@ Quantity basis — Actual net mass in kg of one accepted equipment item
 | --- | --- | --- | --- | --- |
 | `reference_item_mass` | `finished_equipment` and all per-item normalization | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure or derive from an auditable model-specific bill of materials the net mass of one accepted item; exclude separately reported packaging and reusable shipping fixtures, and reconcile any item-count conversion to this mass. |
 | `material_and_component_mass` | Purchased materials, incorporated components, packaging, scrap, test gases, process water, refrigerant charges, and factory refrigerant loss | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report each atomic exchange separately by measured, invoiced, BOM, cylinder, or mass-balance mass; do not combine unlike materials, components, gases, refrigerants, wastes, or emissions. |
-| `electricity_energy` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered kWh record and convert only for projection using 1 kWh = 3.6 MJ; document meter boundary, allocation driver, voltage level, geography, and grid contract. |
+| `electricity_energy` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered kWh record and convert only for projection using 1 kWh = 3.6 MJ; document meter boundary, allocation driver, voltage level, geography, and grid contract. |
 | `refrigerant_species_balance` | Refrigerant inputs and factory refrigerant emissions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep every refrigerant species or blend in a separate row and close the model-period mass balance from opening stock, receipts, closing stock, charged product, recovery, returns, and measured or calculated loss; never substitute one refrigerant for another. |
 | `gas_reference_conditions` | `gaseous_nitrogen_test_gas` and `helium_test_gas` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | If the source record is volumetric, retain temperature and pressure and convert to mass only with a supplier certificate or documented density at matching reference conditions. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
@@ -241,7 +241,7 @@ Purchased electricity crosses the factory boundary for attributable cutting, for
 
 Source basis — per one accepted equipment item.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Allocate metered electricity to accepted model output using submetering or a documented causal driver; convert retained kWh records using `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
@@ -391,10 +391,12 @@ Source basis — per one accepted equipment item.
 
 R404A crosses the boundary as a product input only for equipment factory-charged with this blend.
 
+Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air.
+
 Source basis — per one accepted equipment item.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record the R404A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

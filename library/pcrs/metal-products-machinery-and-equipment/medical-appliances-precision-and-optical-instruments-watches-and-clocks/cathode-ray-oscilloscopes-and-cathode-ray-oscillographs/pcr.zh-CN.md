@@ -164,7 +164,7 @@ sync_with: pcr.en-US.md
 
 记录可归属机电装配的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：经分配的装配计量电量，换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
@@ -241,7 +241,7 @@ sync_with: pcr.en-US.md
 
 记录仪器和测试设备通电所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：仪器和测试设备通电所用计量电力，经分配并换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）

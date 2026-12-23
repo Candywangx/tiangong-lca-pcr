@@ -854,14 +854,16 @@ sync_with: pcr.en-US.md
 
 ###### 碳化羊毛中和用乙酸钠（`carbonising_sodium_acetate`）
 
+单独记录醋酸钠，保留等级、水合状态和最终 pH 证据。仅匹配生产路线及水合状态相符的供货。有效物质量单列。供方按到货质量计量时，将有效物质量除以经核实的正有效物质量分数，只换算一次。
+
 原始记录基准　每 1 kg 净干碳化产出。
 
-- 选定流：醋酸钠 `a4f6e8d2-1c9b-4d5e-8f7a-2b3c4d5e6f7a`
+- 选定流：醋酸钠 `2788a0f1-af20-4ddd-9e8f-89a552be5c81`
 - Direction: inputs
 - Flow type: product
 - UUID status: 已由天工 flow get 在 state_code=100 核验；仅存 UUID，不写数据集版本
 - Applicability: 使用乙酸钠中和时纳入；不得与氨平均
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 乙酸钠活性物
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 醋酸钠有效物
 - 数量规则：交付质量 × 声明水合态活性分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）

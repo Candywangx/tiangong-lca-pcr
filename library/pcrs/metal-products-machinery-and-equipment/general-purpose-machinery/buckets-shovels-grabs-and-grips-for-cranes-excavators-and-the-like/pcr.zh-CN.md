@@ -191,7 +191,7 @@ sync_with: pcr.en-US.md
 
 记录纳入边界的下料、成形、焊接、机械加工、涂装和检验所消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表计量值或按产量份额从场址总表分配的用电量，并按 `energy_conversion` 换算
 - 数值来源模式：计算值（`calculated_value`）

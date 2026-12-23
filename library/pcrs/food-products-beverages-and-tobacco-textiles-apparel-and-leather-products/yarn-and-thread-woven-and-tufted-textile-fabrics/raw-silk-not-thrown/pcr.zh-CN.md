@@ -61,7 +61,7 @@ sync_with: pcr.en-US.md
 | `reference_conditioned_mass` | 参考生丝 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按声明的商业回潮率报告 1 kg 净生丝，保留毛重、皮重、烘干质量或实测含水率、调湿条件及计算。仅在适用合同或检验规范明确采用 FAO 手册基准时才可使用 11% 回潮率，不能无条件默认。 |
 | `cocoon_condition_mass` | 鲜茧和干燥/杀蛹蚕茧 | Mass | kg | 鲜茧和干茧质量必须分字段记录；记录实测含水率或供应商声明状态，未经有记录的干物质换算不得合并。 |
 | `linear_density_declaration` | 参考生丝质量 | Linear density | dtex 或 denier | 声明方法与结果。可采用 ISO 21046:2018；换算时使用 `1 denier = 1.111... dtex` 并保留原始单位。 |
-| `utility_energy_preservation` | 电力、蒸汽、热水和各种燃料 | Energy 或载体特定属性 | 实测 kWh、MJ、kg、m3 或 Nm3 | 每种载体单独保留；仅用有记录因子换算，电力、蒸汽、热水、天然气、LPG、柴油和压缩空气不得合并。 |
+| `utility_energy_preservation` | 电力、蒸汽、热水和各种燃料 | Energy 或载体特定属性 | 实测 kWh、MJ、kg、m3 或 Nm3 | 每种载体单独保留；仅用有记录因子换算，电力、蒸汽、热水、天然气、LPG、柴油和压缩空气不得合并。电量保留原始 kWh 读数，仅在需要以 MJ 表示交流用电量时按 1 kWh = 3.6 MJ 换算一次。 |
 | `water_balance_basis` | 煮茧、缫丝、复摇及处理水 | Mass 或带密度的 Volume | kg 或 m3 | 分别记录取水、内部循环水、排水、蒸发、进入产品/废物的水和其他损失；循环水不得重复计为新增取水。 |
 | `net_packaging_exclusion` | 参考产品与包装 | Mass | kg | 参考数量不含包装；纸箱、PE 膜/袋、木托盘等逐一按材料记录。 |
 
@@ -220,9 +220,8 @@ sync_with: pcr.en-US.md
 - 流名称：接收与分选用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -508,9 +507,8 @@ sync_with: pcr.en-US.md
 - 流名称：蚕茧干燥机用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -995,9 +993,8 @@ sync_with: pcr.en-US.md
 - 流名称：煮茧与缫丝用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -1787,9 +1784,8 @@ sync_with: pcr.en-US.md
 - 流名称：复摇用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -1971,9 +1967,8 @@ sync_with: pcr.en-US.md
 - 流名称：调湿与检验用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
@@ -2222,9 +2217,8 @@ sync_with: pcr.en-US.md
 - 流名称：废水处理用电网电力
 - 方向：输入（`inputs`）
 - 流类型：产品流（`product`）
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Net calorific value / kWh、版本 22.00.000
-- 流属性/单位：Energy / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）

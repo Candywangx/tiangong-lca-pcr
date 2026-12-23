@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用最终处理后、排除的运输包装前的合格零件净质量。全部清单量归一化至 1 kg 合格产品。 |
 | `accepted_product_mass` | 生产批次 | Mass | kg | 使用经校准秤具，或零件数量乘以受控且当前有效的该零件号实测单件质量，确定合格产品质量；不计入不合格品和未作为产品放行的样件。 |
-| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始记录单位，按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ。不得将电力与燃料能量合并。 |
+| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始记录单位，按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ。不得将电力与燃料能量合并。 |
 | `gas_volume_conditions` | 天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量气体体积，并披露温度、压力、干/湿基准及任何标准体积换算。 |
 | `aqueous_mass_conversion` | 工艺用水和水性废水 | Mass | kg | 优先使用实测质量。仅有体积时，采用适用于该流和报告条件的实测或有据可查的密度换算，并保留原始体积和密度证据。 |
 
@@ -130,7 +130,7 @@ sync_with: pcr.en-US.md
 
 记录供给机床、切屑和加工液处理以及边界内清洗设备的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或记录的设备功率乘以运行时间并按第 7 节分配
 - 数值来源模式：前景记录（`foreground_record`）
@@ -268,7 +268,7 @@ sync_with: pcr.en-US.md
 
 在边界内时，记录供给电炉、炉辅机、淬火循环和控制装置的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或记录的设备功率乘以运行时间并按第 7 节分配
 - 数值来源模式：前景记录（`foreground_record`）
@@ -344,9 +344,9 @@ sync_with: pcr.en-US.md
 
 ###### 表面处理电力（`surface_treatment_electricity`）
 
-记录供给所声明路线整流器、槽液加热、通风、泵和边界内排放控制的电力。
+记录供给所声明路线整流器、槽液加热、通风、泵和边界内排放控制的电力。整流用电按整流器交流输入端计量，避免重复计入直流输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至所声明零件和处理批次的分表计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -454,7 +454,7 @@ sync_with: pcr.en-US.md
 
 记录供给边界内尺寸检验、无损检测、最终清洗、标识和放行文件设备的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或记录的设备功率乘以运行时间并分配至合格与不合格零件
 - 数值来源模式：前景记录（`foreground_record`）

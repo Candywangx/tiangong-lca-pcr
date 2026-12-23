@@ -153,8 +153,10 @@ Record only when the declared condition holds: Chamois route using cod oil; alte
 
 Record only when the declared condition holds: Only where sodium carbonate is actually used in washing. Obtain quantity from same-lot primary records.
 
-- Selected flow: Sodium carbonate `6827e314-666a-4786-ac60-00770c61678b`
-- Flow property / unit: Mass / kg
+Verify industrial soda ash grade and assay. Reconcile moisture and hydrate basis before linking the as-supplied mass.
+
+- Selected flow: Sodium carbonate `5462c2da-d3dd-41f0-a78f-51024d2d1a69`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measure same-lot exchange quantity and report per 1 kg reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

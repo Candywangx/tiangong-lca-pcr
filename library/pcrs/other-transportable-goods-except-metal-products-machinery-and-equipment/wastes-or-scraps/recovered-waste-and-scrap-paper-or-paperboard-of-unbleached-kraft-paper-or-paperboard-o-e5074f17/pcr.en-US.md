@@ -149,9 +149,11 @@ Supplied treated potable municipal water at plant; not reservoir raw water, dire
 
 ###### Supplied mineral hydraulic fluid (`hydraulic_oil`)
 
-Native Hydraulic Fluid allows mineral or synthetic base oil plus additives; this card is the whole purchased mineral-oil formulation for the baler/electric handling hydraulics. Purchase once, never purchase its base oil/additives again. Native Volume/m3 is mandatory; preserve measured volume and independently measured formulation density for the physical mass ledger. Reconcile reservoir opening/closing stocks, top-up, change-out and leakage. No default density, replacement rate, virgin/refined route or provider is supplied.
+Native Hydraulic Fluid allows mineral or synthetic base oil plus additives; this card is the whole purchased mineral-oil formulation for the baler/electric handling hydraulics. Purchase once, never purchase its base oil/additives again. measured volume in m3 is mandatory; preserve measured volume and independently measured formulation density for the physical mass ledger. Reconcile reservoir opening/closing stocks, top-up, change-out and leakage. No default density, replacement rate, virgin/refined route or provider is supplied.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Retain the unnormalized numerator for this row and phase under cp_oil; reference the same sole per-reference calculation in section 8 after conversion and attribution.
 - Value mode: `calculated_value`

@@ -2239,12 +2239,12 @@ process_inventory:
             ranges: []
         - row_id: packaging_paper_label
           role: "Paper packaging label"
-          name: "Packaging label, paper"
+          name: "Paper label"
           flow_type: "product"
           flow_ref:
-            uuid: "d5890643-6859-42b5-9e05-556b072c6a8c"
-          property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+            uuid: "0b14a817-809e-4989-9172-5713bb4ee2a4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record this atomic exchange separately under its stated applicability. Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing."
           amount:
             expression: "Issued label mass adjusted for stock change and rejects"
             value_mode: "foreground_record"
@@ -2892,7 +2892,7 @@ data_sources:
     used_for: "LCI boundary consistency, inventory completeness, allocation documentation, data quality, interpretation, and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38426d94678b023d5bd2b69ce7683f3cdc823179e6c3ce6c6637fa30fe595284"
+  source_sha256: "sha256:c978482ad322b1687f248c453042dd176c46b9c46bc3e8b72d1e7e23efd6f196"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7351"
@@ -2943,16 +2943,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_110075"
+    - unit_id: "normative_110277"
       family: "allocation"
       span:
         start:
-          offset: 110075
-          line: 2299
+          offset: 110277
+          line: 2301
           column: 1
         end:
-          offset: 111545
-          line: 2308
+          offset: 111747
+          line: 2310
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate_outputs` | Pomace, recovered aroma, usable condensate, and other outputs | Record gross process inputs and every output before allocation. A stream is a co-product only when its product status, destination, quantity, and beneficial use are evidenced; otherwise model it as waste with its treatment route. | `iso-14044-2006`; `fao-fruit-juice-processing-2001` |\n| `allocation_avoid_where_possible` | Multi-output foreground processes | First subdivide metered operations or apply a documented physical relationship that reflects the causal use of resources. Do not assign zero burden to a co-product merely because it is low value. | `iso-14044-2006` |\n| `allocation_fallback` | Multi-output process where subdivision or a causal physical relationship is not feasible | Apply an economic allocation using contemporaneous quantities and prices at a common gate, run a sensitivity case when the allocation is material, and disclose method, period, currency, price source, and allocation factors. | `iso-14044-2006` |\n| `allocation_internal_transfers` | Juice, concentrate, recovered aroma, and rework transferred within the foreground | Treat internal transfers consistently and count their burdens once. Rework returned to production is not a co-product and must retain the additional processing and loss burdens. | `iso-14044-2006` |\n\n"
       headings:
@@ -2971,12 +2971,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 110075
-              line: 2299
+              offset: 110277
+              line: 2301
               column: 1
             end:
-              offset: 110115
-              line: 2299
+              offset: 110317
+              line: 2301
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2991,16 +2991,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_121588"
+    - unit_id: "normative_121790"
       family: "validation"
       span:
         start:
-          offset: 121588
-          line: 2345
+          offset: 121790
+          line: 2347
           column: 1
         end:
-          offset: 124229
-          line: 2359
+          offset: 124431
+          line: 2361
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product | Fail conformance if the reference flow is not apple juice, if net as-is mass is not 1 kg after normalization, or if packaging mass is included in product mass. | `codex-cxs-247-2005-2025` |\n| `validate_required_qualifiers` | Reference flow metadata | Fail conformance when any required qualifier is absent, including route, soluble solids, clear/cloudy state, preservation, package/bulk state, storage regime, geography, gate, or shelf life. | `codex-cxs-247-2005-2025`; `codex-cxc-50-2003` |\n| `validate_route_processes` | Process map and inventory | Fail conformance when a process used by the declared route is omitted, when a process is included without corresponding inputs and outputs, or when a purchased same-category input lacks an upstream dataset. | `fao-fruit-juice-processing-2001`; `eu-jrc-fdm-bref-2019` |\n| `validate_reconstitution` | From-concentrate route | Fail conformance when concentrate mass, concentrate soluble solids, reconstitution water, output mass, output soluble solids, governing market specification, or batch solids-balance evidence is missing. | `codex-cxs-247-2005-2025` |\n| `validate_apple_condition_control` | Whole-apple route | Fail conformance when receiving acceptance, sorting/rejection, washing, and apple-condition records are missing or when rejected fruit is hidden in a yield adjustment. | `codex-cxc-50-2003` |\n| `validate_preservation_release` | Released apple juice | Fail conformance when the declared preservation or food-safety control lacks its applicable validation, monitoring, deviation, and product-release evidence; do not infer compliance from a process label. | `us-fda-juice-haccp-21-cfr-120-24`; `codex-cxc-50-2003` |\n| `validate_mass_balance` | Each included process and complete foreground | Fail conformance when mass-balance periods differ, internal transfers are double counted, stock or rework is omitted, or a material unexplained residual remains undisclosed. | `iso-14044-2006` |\n| `validate_coproduct_status` | Pomace and recovered streams | Fail conformance when a claimed co-product lacks quantity, destination, beneficial-use evidence, and an explicit allocation treatment, or when a waste stream is silently assigned zero burden. | `iso-14044-2006` |\n| `validate_uuid_selection` | Tiangong-linked flow rows | Fail conformance when the Apple juice, Mass, or Units of mass UUID differs from the declared reference object without a documented, semantically more specific replacement and public-record readback. |  |\n\n"
       headings:
@@ -3019,12 +3019,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 121588
-              line: 2345
+              offset: 121790
+              line: 2347
               column: 1
             end:
-              offset: 121610
-              line: 2345
+              offset: 121812
+              line: 2347
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3108,171 +3108,171 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_110075"
+      unit_id: "normative_110277"
       source_span:
         start:
-          offset: 110188
-          line: 2303
+          offset: 110390
+          line: 2305
           column: 1
         end:
-          offset: 110571
-          line: 2303
+          offset: 110773
+          line: 2305
           column: 384
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_avoid_where_possible"
       identity_kind: "explicit"
-      unit_id: "normative_110075"
+      unit_id: "normative_110277"
       source_span:
         start:
-          offset: 110572
-          line: 2304
+          offset: 110774
+          line: 2306
           column: 1
         end:
-          offset: 110862
-          line: 2304
+          offset: 111064
+          line: 2306
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_110075"
+      unit_id: "normative_110277"
       source_span:
         start:
-          offset: 110863
-          line: 2305
+          offset: 111065
+          line: 2307
           column: 1
         end:
-          offset: 111224
-          line: 2305
+          offset: 111426
+          line: 2307
           column: 362
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_110075"
+      unit_id: "normative_110277"
       source_span:
         start:
-          offset: 111225
-          line: 2306
+          offset: 111427
+          line: 2308
           column: 1
         end:
-          offset: 111543
-          line: 2306
+          offset: 111745
+          line: 2308
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 121683
-          line: 2349
+          offset: 121885
+          line: 2351
           column: 1
         end:
-          offset: 121926
-          line: 2349
+          offset: 122128
+          line: 2351
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 121927
-          line: 2350
+          offset: 122129
+          line: 2352
           column: 1
         end:
-          offset: 122229
-          line: 2350
+          offset: 122431
+          line: 2352
           column: 303
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 122230
-          line: 2351
+          offset: 122432
+          line: 2353
           column: 1
         end:
-          offset: 122557
-          line: 2351
+          offset: 122759
+          line: 2353
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "validate_reconstitution"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 122558
-          line: 2352
+          offset: 122760
+          line: 2354
           column: 1
         end:
-          offset: 122845
-          line: 2352
+          offset: 123047
+          line: 2354
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_apple_condition_control"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 122846
-          line: 2353
+          offset: 123048
+          line: 2355
           column: 1
         end:
-          offset: 123096
-          line: 2353
+          offset: 123298
+          line: 2355
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "validate_preservation_release"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 123097
-          line: 2354
+          offset: 123299
+          line: 2356
           column: 1
         end:
-          offset: 123418
-          line: 2354
+          offset: 123620
+          line: 2356
           column: 322
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 123419
-          line: 2355
+          offset: 123621
+          line: 2357
           column: 1
         end:
-          offset: 123689
-          line: 2355
+          offset: 123891
+          line: 2357
           column: 271
     - pointer: "/validation_rules/7"
       rule_id: "validate_coproduct_status"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 123690
-          line: 2356
+          offset: 123892
+          line: 2358
           column: 1
         end:
-          offset: 123965
-          line: 2356
+          offset: 124167
+          line: 2358
           column: 276
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_selection"
       identity_kind: "explicit"
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 123966
-          line: 2357
+          offset: 124168
+          line: 2359
           column: 1
         end:
-          offset: 124227
-          line: 2357
+          offset: 124429
+          line: 2359
           column: 262
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -3301,27 +3301,27 @@ normative_context:
           column: 210
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_110075"
+      unit_id: "normative_110277"
       source_span:
         start:
-          offset: 110075
-          line: 2299
+          offset: 110277
+          line: 2301
           column: 1
         end:
-          offset: 110115
-          line: 2299
+          offset: 110317
+          line: 2301
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_121588"
+      unit_id: "normative_121790"
       source_span:
         start:
-          offset: 121588
-          line: 2345
+          offset: 121790
+          line: 2347
           column: 1
         end:
-          offset: 121610
-          line: 2345
+          offset: 121812
+          line: 2347
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3330,5 +3330,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38426d94678b023d5bd2b69ce7683f3cdc823179e6c3ce6c6637fa30fe595284"
-  generated_content_sha256: "sha256:a7dfde502b65cdc7d7b9ef3405c5ce1782971d3350a7efbb09e4d4ca29cb0085"
+    sha256: "sha256:c978482ad322b1687f248c453042dd176c46b9c46bc3e8b72d1e7e23efd6f196"
+  generated_content_sha256: "sha256:3e8f5b920922cbdba324824c7c12031752e7ad84488e5dbe080b0f2977481d59"

@@ -202,8 +202,10 @@ Plasser 生产网页支持分开切割焊接、机械零件作业单元制造、
 
 称量内部复用后分类未处理钢边角料转移，保留接收者，不含下游处理或自动回收抵扣。
 
-- 选定流：钢废料，边角料 `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
-- 流属性/单位：Mass / kg
+此废物流限厂内切割或成形产生、单独收集的块状钢边角料。保留实际钢种、污染状态和去向。车屑、混合废钢和厂内回用件分别核算。
+
+- 选定流：钢废料，边角料 `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：对 q_item 应用 normalize_mass；reference_mass；cp_frame_fabrication。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`

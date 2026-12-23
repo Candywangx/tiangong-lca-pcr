@@ -523,7 +523,9 @@ One homogeneous complete broom model, excluding replaceable consumables and oper
 
 Independent fresh-water import at the cleaning inlet; direct mass or measured volume times matching measured density. Exclude internal recirculation and water already in purchased formulation. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured exclusive or once-attributed raw quantity of this exact exchange / Q_p; cp_split_support.
 - Value mode: `calculated_value`

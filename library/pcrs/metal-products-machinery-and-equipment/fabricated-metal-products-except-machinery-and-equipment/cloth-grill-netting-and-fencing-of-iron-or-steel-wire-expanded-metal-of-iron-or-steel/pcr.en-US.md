@@ -56,7 +56,7 @@ Product and gate — The reference amount is 1 kg of the `reference_product_outp
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and mass-based inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net dry mass of conforming product. Exclude detachable packaging, pallets, carriers, and unrecovered process scrap. Report moisture or retained process liquid if material to the delivered state. |
 | `area_to_mass` | production or sales records reported by area | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert m2 to kg only with measured lot- or product-specific mass per area that matches alloy, wire or strand dimensions, aperture, and coating. Do not use a category-wide default conversion. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity by delivery point and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, and whether transformation or site-distribution losses are included. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity by delivery point and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, and whether transformation or site-distribution losses are included. |
 | `gas_volume` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gas volume at the stated temperature and pressure reference conditions. Convert to energy only with a measured or supplier-specific calorific value for the same period. |
 | `solution_mass` | Hydrochloric acid (30%) and other supplied solutions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record mass of the supplied solution and its concentration. Do not report active-acid mass as though it were supplied-product mass. |
 
@@ -144,8 +144,8 @@ Record the flat steel feedstock only for the expanded-metal route. The UUID rema
 
 Record electricity crossing the site meter for drawing, welding, weaving, expanding, flattening, cutting, coiling, pumping, ventilation, and finishing that are within the declared foreground boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity allocated from submetered operations or a documented campaign allocation and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

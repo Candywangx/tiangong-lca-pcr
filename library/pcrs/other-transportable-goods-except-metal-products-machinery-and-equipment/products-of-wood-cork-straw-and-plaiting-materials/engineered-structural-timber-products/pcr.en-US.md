@@ -204,7 +204,9 @@ Conditional finished PP packaging strap only, weighed separately. Resin granules
 
 Conditional oil make-up or replacement consumed in the hydraulic clamping system; use the actual additive-containing formulation. Existing oil charge is not repeatedly counted each beam; trace leakage and used-oil destination. Meter actual oil volume and verify supplier quantity basis; any mass conversion needs measured same-grade density and temperature, not an assumed coefficient.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured physical exchange total from cp_maintenance, divided by accepted net beam kg from cp_reference; retain raw records and stage attribution.
 - Value mode: `foreground_record`

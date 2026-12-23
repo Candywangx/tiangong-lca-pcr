@@ -111,12 +111,12 @@ process_inventory:
       product:
         - row_id: owner_bare_pcb
           role: "Bare rigid single- or double-sided PCB"
-          name: "Bare rigid single- or double-sided PCB"
+          name: "Printed Wire Board"
           flow_type: "product"
           flow_ref:
-            uuid: "b1ef3167-cee7-5ed1-bd78-984ef71812e3"
+            uuid: "a8bd954c-59b3-4317-b4de-02a17d6da5ca"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use for owner-supplied unpopulated rigid single- or double-sided boards when the actual construction matches the native flow. Link lot, material, board layer class and net mass to the job. Record any distinct multilayer or flexible board separately."
+          description: "Use for owner-supplied unpopulated rigid single- or double-sided boards when the actual construction matches the native flow. Link lot, material, board layer class and net mass to the job. Record any distinct multilayer or flexible board separately. Require a finished bare printed wiring board of the stated layer count. Exclude populated assemblies, unprocessed laminates and mounting services."
           amount:
             expression: "Divide attributable cohort net mass by N."
             value_mode: "calculated_value"
@@ -262,12 +262,12 @@ process_inventory:
             ranges: []
         - row_id: workshop_electricity
           role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current, low voltage"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "61076dd1-4ccb-5298-89df-6a5d318f1eeb"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries."
+          description: "Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries. Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply."
           amount:
             expression: "Multiply attributable cohort kWh by 3.6, then divide by N for MJ per reference flow."
             value_mode: "calculated_value"
@@ -671,7 +671,7 @@ data_sources:
     used_for: "Constituent balance and bounded applicability; evidence must distinguish capture and removal."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
+  source_sha256: "sha256:4f600ce97d29c86658aa4504ca0c31e4c37e11114e24e51c8aa4312dfc446070"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7665"
@@ -722,16 +722,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27248"
+    - unit_id: "normative_27584"
       family: "allocation"
       span:
         start:
-          offset: 27248
-          line: 371
+          offset: 27584
+          line: 375
           column: 1
         end:
-          offset: 28819
-          line: 379
+          offset: 29155
+          line: 383
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cohort | assembly burdens and losses | Trace attributable activities to their original eligible unit or lot, including rejects, replacements, retesting and cancelled starts with incurred work. Group closed jobs only for compatible same-site and same-model assembly routes. Carry actual records from open jobs into their eventual cohort once. A closed cohort with zero acceptances is disclosed separately and has no per-item result. | eu-ilcd-general-lca |\n| allocation_shared | workshop electricity and common support | Subdivide with measured equipment intervals where practicable. For shared variable loads use observed equipment energy or logged time with measured load by operating state. Assign shared base loads with an evidenced physical driver over the same interval and reconcile the eligible share plus other work and unallocated amounts to the source meter. Use sensitivity analysis for a material driver assumption. | eu-ilcd-general-lca |\n| allocation_transfer | consigned inputs, returned articles and waste | Keep customer custody receipts and returns traceable to the declared service and its owner. They add no second service or co-product allocation. Attribute authorized waste and actual treatment without automatic recycling credit. Separately document an evidenced marketable co-product and apply the consuming study's disclosed multifunctionality method only where it exists. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -750,12 +750,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27248
-              line: 371
+              offset: 27584
+              line: 375
               column: 1
             end:
-              offset: 27288
-              line: 371
+              offset: 27624
+              line: 375
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -770,16 +770,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36702"
+    - unit_id: "normative_37038"
       family: "validation"
       span:
         start:
-          offset: 36702
-          line: 407
+          offset: 37038
+          line: 411
           column: 1
         end:
-          offset: 38497
-          line: 416
+          offset: 38833
+          line: 420
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_identity | service and declared unit | Reject an order without evidence of an identifiable fee, owner consignment of the principal board, required electronic parts and enclosure, and continuous owner title through the returned goods. Verify that the accepted article is a complete external regulated AC/DC adapter. An inspection record alone cannot establish eligibility. | unsd-cpc3-notes-2025; unsd-isic4-other-electrical; honor-prospectus-2020 |\n| validation_gate | accepted_adapter_assembly; completed_adapter_return | Join actual physical return and first positive owner acceptance to the same identified complete unit. Validate unique eligible keys and positive N. Reject any held, failed or duplicate unit counted as output. Report acceptance and physical return separately when they occur on different dates. | honor-prospectus-2020; eu-ilcd-general-lca |\n| validation_balance | electricity and physical outputs | Reconcile normalized exchanges to source units, activity intervals and the same denominator. Verify returns and waste as mutually exclusive terminal dispositions, and balance the case, board and complete article ledger within a disclosed measurement uncertainty. Record gaps and skip claims of completeness when evidence is missing. | eu-ilcd-general-lca |\n| validation_scope | consumption of dataset | Check that component upstream chains, separate transport, owner verification and waste treatment are each represented only once in the combined product model. Mark unresolved native identity or quantity evidence before consumption. Report site and time representativeness and any excluded environment compartments. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -798,12 +798,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36702
-              line: 407
+              offset: 37038
+              line: 411
               column: 1
             end:
-              offset: 36724
-              line: 407
+              offset: 37060
+              line: 411
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -861,93 +861,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_27248"
+      unit_id: "normative_27584"
       source_span:
         start:
-          offset: 27361
-          line: 375
+          offset: 27697
+          line: 379
           column: 1
         end:
-          offset: 27829
-          line: 375
+          offset: 28165
+          line: 379
           column: 469
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_27248"
+      unit_id: "normative_27584"
       source_span:
         start:
-          offset: 27830
-          line: 376
+          offset: 28166
+          line: 380
           column: 1
         end:
-          offset: 28325
-          line: 376
+          offset: 28661
+          line: 380
           column: 496
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_27248"
+      unit_id: "normative_27584"
       source_span:
         start:
-          offset: 28326
-          line: 377
+          offset: 28662
+          line: 381
           column: 1
         end:
-          offset: 28817
-          line: 377
+          offset: 29153
+          line: 381
           column: 492
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36702"
+      unit_id: "normative_37038"
       source_span:
         start:
-          offset: 36797
-          line: 411
+          offset: 37133
+          line: 415
           column: 1
         end:
-          offset: 37258
-          line: 411
+          offset: 37594
+          line: 415
           column: 462
     - pointer: "/validation_rules/1"
       rule_id: "validation_gate"
       identity_kind: "explicit"
-      unit_id: "normative_36702"
+      unit_id: "normative_37038"
       source_span:
         start:
-          offset: 37259
-          line: 412
+          offset: 37595
+          line: 416
           column: 1
         end:
-          offset: 37673
-          line: 412
+          offset: 38009
+          line: 416
           column: 415
     - pointer: "/validation_rules/2"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36702"
+      unit_id: "normative_37038"
       source_span:
         start:
-          offset: 37674
-          line: 413
+          offset: 38010
+          line: 417
           column: 1
         end:
-          offset: 38088
-          line: 413
+          offset: 38424
+          line: 417
           column: 415
     - pointer: "/validation_rules/3"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36702"
+      unit_id: "normative_37038"
       source_span:
         start:
-          offset: 38089
-          line: 414
+          offset: 38425
+          line: 418
           column: 1
         end:
-          offset: 38495
-          line: 414
+          offset: 38831
+          line: 418
           column: 407
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -976,27 +976,27 @@ normative_context:
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27248"
+      unit_id: "normative_27584"
       source_span:
         start:
-          offset: 27248
-          line: 371
+          offset: 27584
+          line: 375
           column: 1
         end:
-          offset: 27288
-          line: 371
+          offset: 27624
+          line: 375
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36702"
+      unit_id: "normative_37038"
       source_span:
         start:
-          offset: 36702
-          line: 407
+          offset: 37038
+          line: 411
           column: 1
         end:
-          offset: 36724
-          line: 407
+          offset: 37060
+          line: 411
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1005,5 +1005,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6a3689416390cde0f29ec3c51e7d617f22148352eff2e100127646e50978eae0"
-  generated_content_sha256: "sha256:0c8bd03f1c9f7498fd48066eda0887b7c32be336521476a8d2dfc02437187155"
+    sha256: "sha256:4f600ce97d29c86658aa4504ca0c31e4c37e11114e24e51c8aa4312dfc446070"
+  generated_content_sha256: "sha256:a42bada6f2aef25088be7003a0adfe11c26a446075fa587969cee5267eb024bd"

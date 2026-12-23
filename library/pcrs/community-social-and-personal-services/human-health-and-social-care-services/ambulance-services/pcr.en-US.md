@@ -166,7 +166,9 @@ Only actual piston-aircraft use of this product; separate from motor gasoline an
 
 Only verified matching AC charging supply attributed to actual fleet consumption; unused stored charge, charging losses and exported energy tracked; not DC traction energy.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Actual attributable native cohort quantity / Q; Only verified matching AC charging supply attributed to actual fleet consumption; unused stored charge, charging losses and exported energy tracked; not DC traction energy.
 - Value mode: Calculated value (`calculated_value`)
@@ -392,7 +394,9 @@ No separate final patient-transfer output; contribution assigned once to transfe
 
 Actual matched station/dispatch/clinical support AC demand and readiness; disjoint from propulsion charging and supplier-contained energy.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Actual attributable native cohort quantity / Q; Actual matched station/dispatch/clinical support AC demand and readiness; disjoint from propulsion charging and supplier-contained energy.
 - Value mode: Calculated value (`calculated_value`)

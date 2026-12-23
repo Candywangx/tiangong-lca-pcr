@@ -118,7 +118,7 @@ Record electricity for melting, holding, casting, extraction, and assigned contr
 
 Source basis — per 1 kg cast lead transferred from `melt_cast`.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated melting-and-casting electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -221,7 +221,7 @@ Record electricity for rolling, annealing, slitting, trimming, finishing, and as
 
 Source basis — per 1 kg saleable declared flat product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated flat-forming electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -362,7 +362,7 @@ Record electricity for pressure-air supply, atomization auxiliaries, cooling, co
 
 Source basis — per 1 kg saleable lead powder.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated powder-route electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -431,7 +431,7 @@ Record electricity for flake formation, classification, collection, and extracti
 
 Source basis — per 1 kg saleable lead flakes.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated flake-route electricity
 - Value mode: Foreground record (`foreground_record`)

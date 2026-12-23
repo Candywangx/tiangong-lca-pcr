@@ -127,7 +127,9 @@ Record customer-owned plate stock that enters the fabrication job before it is s
 
 Use this row when measured supply matches the verified low-voltage end-use flow. Check the delivery boundary and model the actual regional supply. Other electricity supply configurations retain their own rows.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ / `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Attributed meter kWh converted to MJ for the matched cohort, with local submeter coverage and any residual shared share disclosed. Carry the converted MJ amount into native reference property slot 0 (Net calorific value) at 1 MJ per 1 MJ of metered delivery only after verifying that the target exchange or its adapter preserves the MJ amount at the same end-use boundary. Record the property and unit mapping with the dataset. Leave the exchange link unresolved if this mapping cannot be verified.
 - Value mode: Foreground record (`foreground_record`)

@@ -160,7 +160,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 铸锌中间坯料产出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至熔化与铸造的计量交付电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -293,7 +293,7 @@ sync_with: pcr.en-US.md
 
 所选轧制、挤压、拉拔、冷却、纵切和切割设备使用的交付电力，应根据路线特定电表或有充分依据的分配电表值记录。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量并分配至所声明成形与精整路线的交付电力
 - 数值来源模式：前景记录（`foreground_record`）

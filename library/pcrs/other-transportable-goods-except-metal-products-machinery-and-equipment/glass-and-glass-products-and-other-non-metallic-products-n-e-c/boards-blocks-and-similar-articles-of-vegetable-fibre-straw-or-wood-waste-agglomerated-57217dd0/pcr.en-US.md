@@ -54,7 +54,7 @@ Every required qualifier is declared in dataset metadata, process notes, referen
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use first-release net board mass Q; exclude packaging and repeat releases. Calibrated lot weighing and actual release moisture define the basis. |
 | native_energy | electricity; purchased_heat; service_electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve native energy extensive basis; raw kWh converts by 3.6 once. Do not apply Mass/kg to these rows. |
-| native_volume | hydraulic_fluid; plywood_mould | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Retain native volume; physical mass needs independent actual material/state density. No liquid-water density for oil or plywood. |
+| native_volume | hydraulic_fluid; plywood_mould | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Retain inventory volume; physical mass needs independent actual material/state density. No liquid-water density for oil or plywood. |
 | quantity_geometry | finished_board | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | If quantities are provided by area/count, separately measure net board mass for the actual configuration and moisture scope. Area is sum of real single-face projected areas; length times width only for proven rectangles; nonrectangles use measured or traceable drawing-specific geometry. Item(s) and item have factor 1 as a physical count alias; neither determines kg/item. Do not infer density or weight from native secondary coefficients. |
 
 ## 5. System Boundary
@@ -269,9 +269,11 @@ Conditional on actual use of mineral oil CAS 8012-95-1 compatible with native wh
 
 ###### Hydraulic fluid for stacking press (`hydraulic_fluid`)
 
-Whole actual mineral/synthetic base-oil plus additives preparation, native Volume/m3; do not buy base oil and additives a second time. Separate new oil, previously installed charge, top-ups, drained used oil, leaks, repair carry-in and closing installed stock. Use actual composition/state-specific density for physical mass, never water density; service burden and full physical charge are distinct. Native identity context (not independent recipe/performance/amount evidence): Hydraulic fluid's main function in hydraulic systems is to transmit power from one part of a system to another. It converts mechanical energy into hydraulic pressure, which is uniformly distributed throughout the fluid. The pressure can move pistons or cylinders, which in turn move other parts of the system. Hydraulic fluid is a non-compressible, engineered medium that provides lubrication and heat and power transfer properties. It is composed of a base oil, which can be mineral or synthetic, along with various performance-enhancing additives. Reference property `93a60a56-a3c8-22da-a746-0800200c9a66` → `93a60a57-a3c8-12da-a746-0800200c9a66` → m3
+Whole actual mineral/synthetic base-oil plus additives preparation, measured volume in m3; do not buy base oil and additives a second time. Separate new oil, previously installed charge, top-ups, drained used oil, leaks, repair carry-in and closing installed stock. Use actual composition/state-specific density for physical mass, never water density; service burden and full physical charge are distinct. Verify the actual base oil and additive package. Inventory property `93a60a56-a3c8-22da-a746-0800200c9a66` → `93a60a57-a3c8-12da-a746-0800200c9a66` → m3
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: per reference flow
 - Value mode: Calculated value (`calculated_value`)

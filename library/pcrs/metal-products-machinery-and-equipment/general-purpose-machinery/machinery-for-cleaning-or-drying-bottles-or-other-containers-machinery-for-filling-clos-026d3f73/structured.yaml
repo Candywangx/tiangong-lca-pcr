@@ -248,10 +248,8 @@ process_inventory:
           role: "Electric motors installed in drives"
           name: "Electric motor"
           flow_type: "product"
-          flow_ref:
-            uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
-          property_unit: "Mass / kg"
-          description: "Record completed purchased motors once and do not also record their embedded materials. Source basis — per 1,000 kg net accepted machine."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record completed purchased motors once and do not also record their embedded materials. Source basis — per 1,000 kg net accepted machine. Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application."
           amount:
             expression: "total installed motor mass from the configuration bill of materials"
             value_mode: "foreground_record"
@@ -267,10 +265,10 @@ process_inventory:
             ranges: []
         - row_id: fabrication_electricity
           role: "Electricity used for in-house fabrication"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered or allocated electricity for cutting, forming, machining and welding performed by the reporting factory. Source basis — per 1,000 kg net accepted machine."
           amount:
@@ -461,10 +459,10 @@ process_inventory:
       product:
         - row_id: assembly_electricity
           role: "Electricity used for final assembly"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for assembly tools, lifting, controls integration and assembly-area services attributable to the machine. Source basis — per 1,000 kg net accepted machine."
           amount:
@@ -497,10 +495,10 @@ process_inventory:
       product:
         - row_id: testing_electricity
           role: "Electricity used during factory testing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity consumed by complete factory-acceptance and safety test cycles, including attributable test auxiliaries. Source basis — per 1,000 kg net accepted machine."
           amount:
@@ -896,7 +894,7 @@ data_sources:
     used_for: "Functional unit, reference flow, system boundary, company-specific data, allocation and quality rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2df3915c5c5b6c4f682134ad198573b6c55c88025356d4d29bf8fbe389bc74c9"
+  source_sha256: "sha256:8e066c24e0b884c2a19e6a84caf901dead6c1bdeebaff47865cfc5dc6d247502"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6103"
@@ -947,16 +945,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27233"
+    - unit_id: "normative_27481"
       family: "allocation"
       span:
         start:
-          offset: 27233
-          line: 501
+          offset: 27481
+          line: 503
           column: 1
         end:
-          offset: 28328
-          line: 510
+          offset: 28576
+          line: 512
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_01` | shared factory processes | First subdivide meters, work orders and waste records so only exchanges directly attributable to the declared machine are included. | `eu-pef-method-2021` |\n| `allocation_02` | residual shared utilities | Where subdivision is not feasible, allocate using a causal physical driver such as machine-hours, welding time, test duration, metered load or processed mass; document the driver. | `eu-pef-method-2021` |\n| `allocation_03` | remaining multifunctionality | Use economic allocation only when subdivision, system expansion and a defensible physical relationship are not feasible; disclose values and sensitivity. | `eu-pef-method-2021` |\n| `allocation_04` | fabrication scrap | Report scrap mass and treatment route separately. Do not subtract an avoided virgin-material burden inside the cradle-to-gate inventory unless the selected overarching LCA method explicitly requires and documents that treatment. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -975,12 +973,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27233
-              line: 501
+              offset: 27481
+              line: 503
               column: 1
             end:
-              offset: 27273
-              line: 501
+              offset: 27521
+              line: 503
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -995,16 +993,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35474"
+    - unit_id: "normative_35722"
       family: "validation"
       span:
         start:
-          offset: 35474
-          line: 547
+          offset: 35722
+          line: 549
           column: 1
         end:
-          offset: 37413
-          line: 562
+          offset: 37661
+          line: 564
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_01` | reference flow | Confirm reference output is exactly 1,000 kg net accepted machine and all required qualifiers are populated. | `eu-pef-method-2021` |\n| `validation_02` | inventory identity | Confirm every row is one atomic exchange and every UUID-bearing English/Chinese name, flow type, property and unit matches its public state-100 audit. |  |\n| `validation_03` | BOM boundary | Confirm purchased assemblies are not double-counted with their embedded raw materials. | `eu-pef-method-2021` |\n| `validation_04` | process completeness | Confirm procurement/fabrication, final assembly and factory testing are represented; justify non-applicable conditional rows and dispatch packaging. | `ecolean-filling-machines-epd-2021` |\n| `validation_05` | mass balance | Reconcile net machine mass, incorporated materials/components, fabrication losses and excluded confidential mass within the stated uncertainty. |  |\n| `validation_06` | energy and gases | Confirm electricity conversion, gas reference conditions, grid geography and separation of oxygen, carbon dioxide and natural gas. |  |\n| `validation_07` | waste and emissions | Confirm steel scrap, cleaning wastewater and direct fossil carbon dioxide are reported only when generated, with destinations and no double-counted upstream emissions. |  |\n| `validation_08` | allocation | Confirm subdivision was attempted first and every remaining allocation driver is causal, documented and sensitivity-tested when material. | `eu-pef-method-2021` |\n| `validation_09` | evidence gaps | Confirm no empirical range was inferred from one product case and all unresolved UUID/range needs remain disclosed. |  |\n| `validation_10` | bilingual alignment | Confirm English and Chinese files have identical process ids, row ids, rule ids, controlled tokens, UUIDs and source ids. |  |\n\n"
       headings:
@@ -1023,12 +1021,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35474
-              line: 547
+              offset: 35722
+              line: 549
               column: 1
             end:
-              offset: 35496
-              line: 547
+              offset: 35744
+              line: 549
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1112,184 +1110,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_01"
       identity_kind: "explicit"
-      unit_id: "normative_27233"
+      unit_id: "normative_27481"
       source_span:
         start:
-          offset: 27346
-          line: 505
+          offset: 27594
+          line: 507
           column: 1
         end:
-          offset: 27549
-          line: 505
+          offset: 27797
+          line: 507
           column: 204
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_02"
       identity_kind: "explicit"
-      unit_id: "normative_27233"
+      unit_id: "normative_27481"
       source_span:
         start:
-          offset: 27550
-          line: 506
+          offset: 27798
+          line: 508
           column: 1
         end:
-          offset: 27802
-          line: 506
+          offset: 28050
+          line: 508
           column: 253
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_03"
       identity_kind: "explicit"
-      unit_id: "normative_27233"
+      unit_id: "normative_27481"
       source_span:
         start:
-          offset: 27803
-          line: 507
+          offset: 28051
+          line: 509
           column: 1
         end:
-          offset: 28032
-          line: 507
+          offset: 28280
+          line: 509
           column: 230
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_04"
       identity_kind: "explicit"
-      unit_id: "normative_27233"
+      unit_id: "normative_27481"
       source_span:
         start:
-          offset: 28033
-          line: 508
+          offset: 28281
+          line: 510
           column: 1
         end:
-          offset: 28326
-          line: 508
+          offset: 28574
+          line: 510
           column: 294
     - pointer: "/validation_rules/0"
       rule_id: "validation_01"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 35569
-          line: 551
+          offset: 35817
+          line: 553
           column: 1
         end:
-          offset: 35739
-          line: 551
+          offset: 35987
+          line: 553
           column: 171
     - pointer: "/validation_rules/1"
       rule_id: "validation_02"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 35740
-          line: 552
+          offset: 35988
+          line: 554
           column: 1
         end:
-          offset: 35936
-          line: 552
+          offset: 36184
+          line: 554
           column: 197
     - pointer: "/validation_rules/2"
       rule_id: "validation_03"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 35937
-          line: 553
+          offset: 36185
+          line: 555
           column: 1
         end:
-          offset: 36083
-          line: 553
+          offset: 36331
+          line: 555
           column: 147
     - pointer: "/validation_rules/3"
       rule_id: "validation_04"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 36084
-          line: 554
+          offset: 36332
+          line: 556
           column: 1
         end:
-          offset: 36315
-          line: 554
+          offset: 36563
+          line: 556
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validation_05"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 36316
-          line: 555
+          offset: 36564
+          line: 557
           column: 1
         end:
-          offset: 36499
-          line: 555
+          offset: 36747
+          line: 557
           column: 184
     - pointer: "/validation_rules/5"
       rule_id: "validation_06"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 36500
-          line: 556
+          offset: 36748
+          line: 558
           column: 1
         end:
-          offset: 36674
-          line: 556
+          offset: 36922
+          line: 558
           column: 175
     - pointer: "/validation_rules/6"
       rule_id: "validation_07"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 36675
-          line: 557
+          offset: 36923
+          line: 559
           column: 1
         end:
-          offset: 36889
-          line: 557
+          offset: 37137
+          line: 559
           column: 215
     - pointer: "/validation_rules/7"
       rule_id: "validation_08"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 36890
-          line: 558
+          offset: 37138
+          line: 560
           column: 1
         end:
-          offset: 37085
-          line: 558
+          offset: 37333
+          line: 560
           column: 196
     - pointer: "/validation_rules/8"
       rule_id: "validation_09"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 37086
-          line: 559
+          offset: 37334
+          line: 561
           column: 1
         end:
-          offset: 37242
-          line: 559
+          offset: 37490
+          line: 561
           column: 157
     - pointer: "/validation_rules/9"
       rule_id: "validation_10"
       identity_kind: "explicit"
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 37243
-          line: 560
+          offset: 37491
+          line: 562
           column: 1
         end:
-          offset: 37411
-          line: 560
+          offset: 37659
+          line: 562
           column: 169
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1378,27 +1376,27 @@ normative_context:
           column: 217
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27233"
+      unit_id: "normative_27481"
       source_span:
         start:
-          offset: 27233
-          line: 501
+          offset: 27481
+          line: 503
           column: 1
         end:
-          offset: 27273
-          line: 501
+          offset: 27521
+          line: 503
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35474"
+      unit_id: "normative_35722"
       source_span:
         start:
-          offset: 35474
-          line: 547
+          offset: 35722
+          line: 549
           column: 1
         end:
-          offset: 35496
-          line: 547
+          offset: 35744
+          line: 549
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1407,5 +1405,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2df3915c5c5b6c4f682134ad198573b6c55c88025356d4d29bf8fbe389bc74c9"
-  generated_content_sha256: "sha256:c2380aa6c91e5cc2e16ac00ee030ad1943cc98bb440dbf755e8b984b495646d2"
+    sha256: "sha256:8e066c24e0b884c2a19e6a84caf901dead6c1bdeebaff47865cfc5dc6d247502"
+  generated_content_sha256: "sha256:a81041bbfbcb00a46a0699d3f9307a8ae83be4955cd28eb794ce122e860df2fc"

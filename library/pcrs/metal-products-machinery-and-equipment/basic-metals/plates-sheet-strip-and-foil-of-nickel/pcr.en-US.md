@@ -57,7 +57,7 @@ Product and gate — The functional unit is realized by 1,000 kg of the declared
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and nickel-bearing material flows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net dry mass on calibrated scales; exclude pallets, wraps, strapping, and other packaging. Normalize the accepted saleable output to exactly 1,000 kg. |
-| `electricity_energy` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Convert metered electricity to MJ using 1 kWh = 3.6 MJ, retain the original meter unit in records, and disclose grid, voltage level, geography, and included losses. |
+| `electricity_energy` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered electricity to MJ using 1 kWh = 3.6 MJ, retain the original meter unit in records, and disclose grid, voltage level, geography, and included losses. |
 | `gas_volume` | Gaseous natural gas inputs | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at declared temperature and pressure reference conditions; do not mix standard and actual cubic metres without documented conversion. |
 | `solution_product_mass` | Sulfuric acid and sodium hydroxide inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report mass of supplied product solution and disclose concentration; do not substitute active-solute mass unless the conversion and concentration evidence are retained. |
 | `mass_balance_consistency` | Each process material balance | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile nickel-bearing input, saleable or intermediate output, metallic scrap, retained work in process, and measured losses over the same reporting period before normalization. |
@@ -121,7 +121,7 @@ Record electricity metered or allocated to drives, pumps, controls, and route-sp
 
 Source basis — per 1,000 kg net saleable reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included rolling lot
 - Value mode: Foreground record (`foreground_record`)
@@ -275,7 +275,7 @@ Record electricity for furnaces, pumps, bath circulation, rinsing, ventilation, 
 
 Source basis — per 1,000 kg net saleable reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included conditioning lot
 - Value mode: Foreground record (`foreground_record`)
@@ -446,7 +446,7 @@ Record electricity for slitting, cutting, levelling, polishing when included, in
 
 Source basis — per 1,000 kg net saleable reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included finishing lot
 - Value mode: Foreground record (`foreground_record`)

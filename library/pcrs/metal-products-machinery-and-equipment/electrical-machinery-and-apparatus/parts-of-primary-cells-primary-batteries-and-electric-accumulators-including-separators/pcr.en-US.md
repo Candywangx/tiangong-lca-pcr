@@ -159,7 +159,7 @@ Record aluminium oxide only when an alumina-coated separator is produced; declar
 
 Record metered electricity for extrusion, stretching, extraction, coating, drying, winding, ventilation, and route-dedicated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)
@@ -389,7 +389,7 @@ Record copper foil only for an electrode manufactured on copper current collecto
 
 Record metered electricity for mixing, coating, drying, solvent recovery, calendaring, slitting, ventilation, dry-room service allocated to this route, and inspection.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)
@@ -632,7 +632,7 @@ Record process water crossing the boundary for paste mixing, plate rinsing, cool
 
 Record metered electricity for mixing, pasting, curing, optional plate formation, cutting, ventilation, controls, and inspection.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)

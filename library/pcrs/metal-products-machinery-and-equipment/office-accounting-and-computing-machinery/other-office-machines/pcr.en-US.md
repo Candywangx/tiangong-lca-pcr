@@ -207,8 +207,10 @@ Record each printed wire board incorporated into the declared model when the ele
 
 Record the motor incorporated into motorized models; declare motor type, rated output, voltage, and supplier.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass of motors issued minus unused returns for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

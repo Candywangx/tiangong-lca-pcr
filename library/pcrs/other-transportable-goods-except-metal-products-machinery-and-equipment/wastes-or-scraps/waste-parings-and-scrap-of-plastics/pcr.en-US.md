@@ -415,10 +415,12 @@ Exact edge-trim commodity UUID remains unresolved. The whole actual strip/bale i
 
 ###### Hydraulic Fluid (`hydraulic`)
 
-Conditional one actual whole mineral-or-synthetic-base hydraulic formulation with additives used in the electric hydraulic baler. Native Product reference is Volume/m3, not Mass; no CAS, recipe, grade, route or geography fixed. State which actual formulation is used and preserve its supply volume; mass balance requires independently measured density at that formulation and temperature, never water density or an inferred secondary coefficient.
+Conditional one actual whole mineral-or-synthetic-base hydraulic formulation with additives used in the electric hydraulic baler. Use the measured volume in m3; verify composition, grade, route and geography. State which actual formulation is used and preserve its supply volume; mass balance requires independently measured density at that formulation and temperature, never water density or an inferred secondary coefficient.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -445,10 +447,12 @@ Conditional one actual hot-dip-galvanised, quenched and drawn steel bale tie wir
 
 ###### Label, paper (`tag`)
 
-Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Native Product/Mass/kg leaves paper grade, adhesive/printing, dimensions, supply route and geography unspecified. Actual exchange is the one qualified uncoated paper identification tag; retained legacy classification is provenance, not a different physical product. No item-to-kg assumption.
+Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Verify paper grade, adhesive, printing, dimensions and supply route. Actual exchange is the one qualified uncoated paper identification tag. No item-to-kg assumption.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
-- Flow property / unit: Mass / kg
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct. Select a separate flow for an unprinted tag if the converting and printing route differs.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -600,10 +604,12 @@ Conditional one actual hot-dip-galvanised, quenched and drawn steel bale tie wir
 
 ###### Label, paper (`service_tag`)
 
-Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Native Product/Mass/kg leaves paper grade, adhesive/printing, dimensions, supply route and geography unspecified. Actual exchange is the one qualified uncoated paper identification tag; retained legacy classification is provenance, not a different physical product. No item-to-kg assumption.
+Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Verify paper grade, adhesive, printing, dimensions and supply route. Actual exchange is the one qualified uncoated paper identification tag. No item-to-kg assumption.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
-- Flow property / unit: Mass / kg
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct. Select a separate flow for an unprinted tag if the converting and printing route differs.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

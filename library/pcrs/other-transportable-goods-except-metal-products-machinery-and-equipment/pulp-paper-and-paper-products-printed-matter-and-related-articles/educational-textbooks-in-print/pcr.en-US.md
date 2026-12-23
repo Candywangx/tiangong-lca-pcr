@@ -474,7 +474,9 @@ Positive fabric/cloth/woven-fabric names identify actual cotton textile, while r
 
 The broad process-water product identity is used only for actual liquid water in this supplied formulation, with grade/treatment and supplier quantity basis independently documented. It supplies no treatment, concentration, carrier-water amount or supplier background and is not the separately metered tap-water purchase or an elementary abstraction. Conditional water physically delivered within purchased fountain concentrate or its aqueous chemical preparations when the fountain inventory is modelled by components. Determine actual water mass and grade from complete supplier composition and delivery records; this is distinct from separately purchased tap water. Do not duplicate this water in a complete-concentrate background or in the tap-water meter row. If all fountain components arrive dry or water-free, retain documented absence rather than assume a quantity.
 
-- Selected flow: Water, process `d8ad9111-4304-46fb-bc23-9a2f36d65a83`
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Record actual unallocated physical exchange amount per 1 kg reference flow using cp_formulations. Conditional occurrence requires site evidence; missing data are not zero.

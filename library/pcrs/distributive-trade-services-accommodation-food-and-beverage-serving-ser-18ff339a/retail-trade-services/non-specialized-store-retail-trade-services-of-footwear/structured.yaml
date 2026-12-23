@@ -183,9 +183,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Attributed imported raw V_water*rho_water(T) / Q; only service floor-cleaning water; personal sanitation is excluded. Import meter already excludes internal reuse: never subtract it again."
+          description: "Attributed imported raw V_water*rho_water(T) / Q; only service floor-cleaning water; personal sanitation is excluded. Import meter already excludes internal reuse: never subtract it again. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Attributed raw quantity divided once by final Q."
             value_mode: "calculated_value"
@@ -1328,7 +1328,7 @@ data_sources:
     used_for: "Supplier describes thermal paper mounted on cardboard core; supports paper/core distinction only. No paper/core mass, printer compatibility, actual grade or wrapping/carton BOM default is transferred; those remain source-lot foreground measurements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cf14968cdb0bd85a0343494695b59776ee401bf4b3f601120a28382e018b0128"
+  source_sha256: "sha256:442f6d346c2f1889589a9870c6f0ac87bdec802e0d321b131b0d432c646f4e51"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6303"
@@ -1379,16 +1379,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44452"
+    - unit_id: "normative_44683"
       family: "allocation"
       span:
         start:
-          offset: 44452
-          line: 651
+          offset: 44683
+          line: 653
           column: 1
         end:
-          offset: 46661
-          line: 659
+          offset: 46892
+          line: 661
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | Applies to | source_ids |\n| --- | --- | --- | --- |\n| a_shared | Subdivide and directly meter first. For residual shared fixed lighting/fan-heater/building/cleaning pools use declared occupied floor-area-hours including closed/idle intervals, summed over every actual beneficiary; POS use observed checkout-active seconds plus remaining standby distributed by beneficiary service-support area-hours. Allocate direct trial/packaging events by pair ID. Sum all beneficiary allocations back to full measured pools, retain no-sale beneficiaries and missing-driver uncertainty. No driver or zero all-beneficiary driver means unresolved allocation, not zero burden. | all | src_ghg |\n| a_assets | Use persistent asset serial a, exposure e_a,p and signed expected total lifetime exposure L_a,v covering past, current and future beneficiaries: w_a,p,v=e_a,p/L_a,v. Manufacturing provision is w complete package units, never a new whole purchase per period. Revisions replace prior allocations using delta=w_new-w_old for each historical beneficiary; cumulative fractions must not exceed1. At retirement replace forecast L with the measured sum of all lifetime exposures, recompute and replace every past beneficiary allocation with e_p/sum_all_lifetime_e, then reconcile only the remaining rounding/model residual once over those same actual lifetime shares; never assign1-prior only to the last period. Terminal package carrier kg is actual whole-device kg times its lifetime responsibility once, not again by manufacturing fraction. Removed parts are separate within supplier package model; direct net terminal weighing never subtracts them again. | assets | src_ghg |\n| a_pool | Use one common final Q for all raw attributed numerators; never divide an already normalized row again. Different exchange identities/properties/units cannot be added. Return/resale follows original unique shoe history; a revoked old service removes its old output even with no physical return. A later qualifying resale creates only its actual new service, never another merchandise manufacture background. No substitution/recycling credit is automatic. | all | src_ghg |\n\n"
       headings:
@@ -1407,12 +1407,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44452
-              line: 651
+              offset: 44683
+              line: 653
               column: 1
             end:
-              offset: 44492
-              line: 651
+              offset: 44723
+              line: 653
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1427,16 +1427,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_74204"
+    - unit_id: "normative_74435"
       family: "validation"
       span:
         start:
-          offset: 74204
-          line: 696
+          offset: 74435
+          line: 698
           column: 1
         end:
-          offset: 75247
-          line: 704
+          offset: 75478
+          line: 706
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Applies to | source_ids |\n| --- | --- | --- | --- |\n| v_accept | Reject mixed/unknown construction, unmatched pairs, missing acceptance or inconsistent corrected Q; keep zero pools explicitly unnormalizable. Physical stock, background S/F/T/O and financial ledgers reconcile independently with actual dates. | all | src_un; src_ghg |\n| v_inventory | Require every present row and route, complete raw attribution, one final normalization, no overlapping meter/package/provider scope and complete observed destinations. Conditional absence requires signed evidence; unknown quantity/identity/destination/package is incomplete, not not_applicable or zero. | all | src_retail; src_ghg |\n| v_assets | Reconcile all serial exposures and lifecycle package stages over every beneficiary; cumulative responsibility<=1, signed lifetime revision replaces old allocations, terminal residual once. A complete capital package cannot coexist with duplicate component/EOL foreground exchanges. | assets | src_ghg |\n\n"
       headings:
@@ -1455,12 +1455,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 74204
-              line: 696
+              offset: 74435
+              line: 698
               column: 1
             end:
-              offset: 74226
-              line: 696
+              offset: 74457
+              line: 698
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1557,80 +1557,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_44452"
+      unit_id: "normative_44683"
       source_span:
         start:
-          offset: 44565
-          line: 655
+          offset: 44796
+          line: 657
           column: 1
         end:
-          offset: 45190
-          line: 655
+          offset: 45421
+          line: 657
           column: 626
     - pointer: "/allocation_rules/1"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_44452"
+      unit_id: "normative_44683"
       source_span:
         start:
-          offset: 45191
-          line: 656
+          offset: 45422
+          line: 658
           column: 1
         end:
-          offset: 46175
-          line: 656
+          offset: 46406
+          line: 658
           column: 985
     - pointer: "/allocation_rules/2"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_44452"
+      unit_id: "normative_44683"
       source_span:
         start:
-          offset: 46176
-          line: 657
+          offset: 46407
+          line: 659
           column: 1
         end:
-          offset: 46659
-          line: 657
+          offset: 46890
+          line: 659
           column: 484
     - pointer: "/validation_rules/0"
       rule_id: "v_accept"
       identity_kind: "explicit"
-      unit_id: "normative_74204"
+      unit_id: "normative_74435"
       source_span:
         start:
-          offset: 74299
-          line: 700
+          offset: 74530
+          line: 702
           column: 1
         end:
-          offset: 74580
-          line: 700
+          offset: 74811
+          line: 702
           column: 282
     - pointer: "/validation_rules/1"
       rule_id: "v_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_74204"
+      unit_id: "normative_74435"
       source_span:
         start:
-          offset: 74581
-          line: 701
+          offset: 74812
+          line: 703
           column: 1
         end:
-          offset: 74929
-          line: 701
+          offset: 75160
+          line: 703
           column: 349
     - pointer: "/validation_rules/2"
       rule_id: "v_assets"
       identity_kind: "explicit"
-      unit_id: "normative_74204"
+      unit_id: "normative_74435"
       source_span:
         start:
-          offset: 74930
-          line: 702
+          offset: 75161
+          line: 704
           column: 1
         end:
-          offset: 75245
-          line: 702
+          offset: 75476
+          line: 704
           column: 316
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1659,27 +1659,27 @@ normative_context:
           column: 201
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44452"
+      unit_id: "normative_44683"
       source_span:
         start:
-          offset: 44452
-          line: 651
+          offset: 44683
+          line: 653
           column: 1
         end:
-          offset: 44492
-          line: 651
+          offset: 44723
+          line: 653
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_74204"
+      unit_id: "normative_74435"
       source_span:
         start:
-          offset: 74204
-          line: 696
+          offset: 74435
+          line: 698
           column: 1
         end:
-          offset: 74226
-          line: 696
+          offset: 74457
+          line: 698
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1688,5 +1688,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cf14968cdb0bd85a0343494695b59776ee401bf4b3f601120a28382e018b0128"
-  generated_content_sha256: "sha256:2b6e5348d78193c707301e34190f8f08f7d4a97de4cdbd547fc5a0007fe13134"
+    sha256: "sha256:442f6d346c2f1889589a9870c6f0ac87bdec802e0d321b131b0d432c646f4e51"
+  generated_content_sha256: "sha256:d2b5e0919f7b44ff0c62d269de63c3cab8d3602a59338f480d5d4800fd91f4b8"

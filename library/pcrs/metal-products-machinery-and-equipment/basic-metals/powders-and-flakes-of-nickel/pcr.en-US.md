@@ -152,7 +152,7 @@ Electricity crosses the boundary to operate the carbonyl route and its gas-handl
 
 Source basis — per 1,000 kg net saleable product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity attributable to reduction, carbonyl formation, separation, decomposition, gas handling, filtration, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
@@ -368,7 +368,7 @@ Electricity crosses the boundary to operate pressure reduction, separation, reco
 
 Source basis — per 1,000 kg net saleable product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for solution handling, autoclaves, gas compression, filtration, crystallization, drying, scrubbing, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
@@ -516,7 +516,7 @@ Electricity crosses the boundary to operate milling, separation, drying, vacuum,
 
 Source basis — per 1,000 kg net saleable flake product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for milling, solid-liquid separation, vacuum systems, drying, protective-gas handling, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
@@ -560,7 +560,7 @@ Electricity crosses the boundary to operate product finishing, dust collection, 
 
 Source basis — per 1,000 kg net saleable product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for drying, screening, classification, blending, dust collection, conveying, and packaging.
 - Value mode: Foreground record (`foreground_record`)

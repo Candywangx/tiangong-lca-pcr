@@ -645,7 +645,9 @@ One actual declared supplied design/size/material and completeness, measured net
 
 Only actual separately supplied mineral hydraulic formulation with at least70% petroleum oil matching public composition, net metered m3 for the declared deck/steering circuit. Other circuits/formulations have separate cards. Reconcile supplier-prefilled amounts and actual retained density/temperature mass without changing Volume.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_volume.
 - Value mode: Foreground record (`foreground_record`)

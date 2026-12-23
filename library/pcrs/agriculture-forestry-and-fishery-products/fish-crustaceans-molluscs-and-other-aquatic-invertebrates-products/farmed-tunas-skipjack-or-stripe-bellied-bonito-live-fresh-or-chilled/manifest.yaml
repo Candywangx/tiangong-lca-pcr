@@ -37,9 +37,36 @@ classification_refs:
     title: "Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled"
     mapping_type: exact
 review_metadata:
+  split_inventory_review:
+    source_commit: "13428264582c5a496bf04d919004929fac013c53"
+    range_basis: "Original mixed estimates apply to combined activities only. Collect each separate input from the linked protocol. No individual quantity is inferred from a combined range."
+    row_mapping:
+      growout_water_energy_fuel_cage_materials_and_services: [growout_electricity, growout_diesel, growout_water, growout_oxygen, growout_diving, growout_vessel, growout_culture_water, growout_cage]
+      chilling_packaging_water_electricity_and_ice_inputs: [packout_electricity, packout_water, packout_box, packout_pallet, packout_liner, packout_gel_pack, packout_ice, packout_oxygen]
+      delivery_fuel_electricity_refrigerant_and_packaging_support: [delivery_electricity, delivery_diesel, delivery_ice, delivery_oxygen, delivery_freight, delivery_cold, delivery_reuse]
+  unresolved:
+    inventory_flow_uuids:
+      - row_id: "growout_diving"
+        reason_code: "specific_identity_pending"
+        explanation: "Require a service in diver-hours. The hand-collection labour flow has a mass reference property and cannot be used for hourly records."
+      - row_id: "growout_vessel"
+        reason_code: "specific_identity_pending"
+        explanation: "Verify a vessel-hour service for the actual task. Vessel capital and freight measured by mass-distance do not represent operating hours."
+      - row_id: "growout_cage"
+        reason_code: "specific_identity_pending"
+        explanation: "Confirm a rental service per occupied cage-day. Aquaculture hardware or maintenance materials measured by mass do not establish lease occupancy."
+      - row_id: "packout_gel_pack"
+        reason_code: "specific_identity_pending"
+        explanation: "Verify a complete sealed gel pack with casing and fill. A water ice flow omits both the gel formulation and the casing."
+      - row_id: "delivery_cold"
+        reason_code: "specific_identity_pending"
+        explanation: "Confirm the contracted intervention per service order. Refrigerant by mass does not represent maintenance."
+      - row_id: "delivery_reuse"
+        reason_code: "specific_identity_pending"
+        explanation: "Verify a service per use covering the contracted return and cleaning terms. A crate measured by mass represents equipment only."
   unresolved_identity:
-    - "Exact Tiangong reference product, mass property, unit group, juvenile tuna, fresh bait, process water, electricity, diesel oil, sludge, and unspecified packaging identities were resolved for candidate use."
-    - "Species-specific tuna eggs, larvae, broodstock, hatchery juveniles, formulated tuna feed, live bait species, oxygen, medicines, vaccines, anesthetics, cage netting, anchors, floats, escape organisms, mortalities, viscera, refrigerant, ice, and route-specific waste-treatment flow identities remain unresolved until site scope and Tiangong rows are selected."
+    - "Exact Tiangong reference product, mass property, unit group, juvenile tuna, fresh bait, process water, electricity, diesel oil, sludge, and conditionally matched packaging identities were resolved for candidate use."
+    - "Species-specific tuna eggs, larvae, broodstock, hatchery juveniles, formulated tuna feed, live bait species, oxygen, medicines, vaccines, anesthetics, cage netting, anchors, floats, escape organisms, mortalities, viscera, refrigerant, ice outside the conventional industrial supply route, and route-specific waste-treatment flow identities remain unresolved until site scope and Tiangong rows are selected."
     - "Capture-based aquaculture stock capture, transfer, and stocking may require wild stock or fishery-process links outside this product PCR; those upstream identities must be selected before active publication when used."
   unresolved_range_evidence:
     - "Most inventory ranges are deliberately broad reasoned estimates for candidate QA screening; replace with reviewed foreground datasets, official statistics, or literature before active publication."

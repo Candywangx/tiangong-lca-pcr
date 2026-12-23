@@ -56,7 +56,7 @@ The unit item is a display alias for public Item(s), not kg or m2. The reference
 | --- | --- | --- | --- | --- |
 | reference_count | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | One accepted complete entity with cp_acceptance. Keep the same declared reference flow for all records. No numeric mass M is imposed. |
 | actual_geometry | reference product | Area `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | Survey areas with stated measurement convention and as-built dimensions; retain silo usable volume in m3 separately. Geometry describes function/configuration and is not an automatic output conversion. |
-| energy_identity | lv_electricity; mv_electricity; diesel | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve public net calorific value reference and energy group. Electricity kWh uses 3.6 MJ/kWh; diesel kg to MJ needs actual LHV and litres to kg actual density at declared state. Retain raw records and uncertainty. |
+| energy_identity | lv_electricity; mv_electricity; diesel | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain MJ for electricity and for diesel using its secondary net calorific value. Electricity kWh uses 3.6 MJ/kWh; diesel kg to MJ needs actual LHV and litres to kg actual density at declared state. Retain raw records and uncertainty. |
 | transport_basis | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | Retain actual cargo mass and each route distance in cp_transport; documented tonne-kilometres are an input service numerator per the same entity. |
 
 ## 5. System Boundary
@@ -591,7 +591,9 @@ Only for CN user-side 1–35 kV supply, with actual metering point/transformer l
 
 For actual distillate diesel consumed in site excavators, compactors, cranes or generators: preserve net calorific value, collect fuel receipts/tank reconciliation and measured LHV with density if converting litres. Disclose fossil/bio share; site combustion is separate from refinery supply.
 
-- Selected flow: Diesel `fbd79004-188c-47a4-900b-96005d994690`
+Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured attributable exchange total from cp_utilities; preserve the row unit and documented route; no default amount
 - Value mode: Foreground record (`foreground_record`)

@@ -112,7 +112,7 @@ Record the net mass of optical glass blanks entering in-house optical-element fa
 
 Record only electrical energy used by in-house grinding, polishing, cleaning, coating, and supporting equipment within this process boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated equipment electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
@@ -235,7 +235,7 @@ Record aluminium alloy stock entering in-house machining of housings, barrels, s
 
 Record electrical energy used by in-house machining and associated process equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated equipment electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
@@ -313,7 +313,7 @@ Record a purchased populated printed circuit board assembly only for powered or 
 
 Record electrical energy used for in-house electronics integration and functional testing within this conditional process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated workstation electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
@@ -421,7 +421,7 @@ Record UV-curing adhesive consumed in optical or mechanical bonding only when us
 
 Record electrical energy used by assembly tools, alignment stations, acceptance testing, and directly attributable support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or equipment power multiplied by logged operating time, with shared use allocated under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)

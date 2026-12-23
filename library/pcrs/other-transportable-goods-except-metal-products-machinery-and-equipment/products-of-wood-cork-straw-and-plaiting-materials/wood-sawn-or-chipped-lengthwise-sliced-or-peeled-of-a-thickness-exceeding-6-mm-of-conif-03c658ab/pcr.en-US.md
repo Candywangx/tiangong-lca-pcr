@@ -161,7 +161,9 @@ Only petroleum lubricating oil actually used by sawmill machinery; measure addit
 
 Only purchased tap water used in the log yard; freshwater abstraction is a separate upstream exchange, not tap water.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Physical-graph amount: use the measured or explicitly estimated unallocated total for this exchange in the same production cohort, divided once by accepted net kiln-product kg. Retain the raw total and origin/destination; apply no coproduct allocation share to this physical amount. Product-specific burden-accounting values belong in the separate burden account, outside this physical-amount calculation. An inapplicable exchange requires evidence of absence, not an assumed zero.
 - Value mode: Calculated value (`calculated_value`)

@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | `reference_product_mass` | 参考成品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 计量离开工厂大门的合格封闭件干质量。托盘、纸箱和运输缠绕材料不计入参考产品质量；如其跨越边界，应另行报告。 |
 | `piece_to_mass_conversion` | 以件数记录的生产数据 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用针对产品和生产期的有记录抽样平均单件质量换算；保留样本量、称量方法和变异性。 |
 | `material_mass_basis` | 金属、涂料、油墨、衬垫、化学品、废料和废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按接收状态质量报告；当固体份、水分、溶剂或活性浓度影响物料或排放平衡时另行披露。 |
-| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量能量；原始记录采用 kWh 时按 1 kWh = 3.6 MJ 换算，并披露电压、电网组合、损耗和交付边界。 |
+| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量能量；原始记录采用 kWh 时按 1 kWh = 3.6 MJ 换算，并披露电压、电网组合、损耗和交付边界。 |
 | `natural_gas_volume_basis` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明压力、温度、干湿基和所用低位热值；不得与其他燃料合并。 |
 | `mass_balance_check` | 封闭件制造 | Mass | kg | 在声明期内，将金属和衬垫投入与合格产品、分别计量的废料、在制品及其他产出进行平衡。 |
 
@@ -133,7 +133,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格成品封闭件。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于声明封闭件生产期的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

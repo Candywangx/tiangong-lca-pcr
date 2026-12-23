@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_dry_mass` | 参考产品和按质量归一化的交换 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 去除可移除的工艺液体和松散污染物后称量净合格产品；残余水分或滞留加工助剂须单独报告，全部交换按 1 kg 干基净合格产品归一化。 |
 | `cobalt_content_basis` | 钴粉投入 | Cobalt content `b1192e5a-4a70-4fd7-89a2-6b798c7ed3a7` | kg | 以钴粉毛质量乘以实测或供应商证明的钴质量分数报告钴含量，并保留毛质量和化验依据。 |
-| `electricity_energy_basis` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原单位和换算系数；将 kWh 换算为 Tiangong 参考单位时采用 1 kWh = 3.6 MJ，并披露电压等级、电网或现场电源、损耗及共用电表分配。 |
+| `electricity_energy_basis` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原单位和换算系数；将 kWh 换算为 Tiangong 参考单位时采用 1 kWh = 3.6 MJ，并披露电压等级、电网或现场电源、损耗及共用电表分配。 |
 | `gas_volume_basis` | 天然气和 UUID 未解决的气态氮投入 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明计量压力、温度、干/湿基、组成或纯度及参考体积换算；未经换算不得混用标况、标准或工况立方米。 |
 | `batch_to_reference_basis` | 全部批次记录 | Mass 或适用的计量属性 | 每 kg 产品 | 以归属于所声明产品的数量除以干基净合格产品质量；在制品变化、内部返回物料和不合格产品须单独披露。 |
 
@@ -218,8 +218,8 @@ sync_with: pcr.en-US.md
 
 记录物料搬运、球磨、造粒、成形、脱脂、烧结、压力辅助、通风、减排、检验和归属精加工所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属于前景过程的计量电力，包括已分配的共用辅助负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

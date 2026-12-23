@@ -230,10 +230,10 @@ process_inventory:
             ranges: []
         - row_id: electricity_machining
           role: "Machining and forming electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record purchased electricity for cutting, forming, machining, extraction, and directly attributable auxiliaries."
           amount:
@@ -258,12 +258,12 @@ process_inventory:
       waste:
         - row_id: steel_scrap
           role: "Scrap steel"
-          name: "Scrap steel"
+          name: "Metal scrap, steel"
           flow_type: "waste"
           flow_ref:
-            uuid: "c3fc5605-baa3-4b25-9934-ecf7fcbc72da"
-          property_unit: "Mass / kg"
-          description: "Record separately collected ferrous scrap from the steel-plate route; exclude stainless scrap."
+            uuid: "260c813e-2f33-46a4-a9f1-48ddb292864e"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record separately collected ferrous scrap from the steel-plate route; exclude stainless scrap. Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream."
           amount:
             expression: "measured mass leaving the process as steel scrap"
             value_mode: "foreground_record"
@@ -362,10 +362,10 @@ process_inventory:
       product:
         - row_id: electricity_joining
           role: "Joining and finishing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record purchased electricity for welding, brazing auxiliaries, cleaning, drying, and finishing."
           amount:
@@ -515,10 +515,10 @@ process_inventory:
       product:
         - row_id: electricity_testing
           role: "Assembly and testing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record purchased electricity for assembly tools, pressure or leak-test equipment, evacuation, charging, and inspection."
           amount:
@@ -538,9 +538,9 @@ process_inventory:
           name: "Refrigerant, R404A"
           flow_type: "product"
           flow_ref:
-            uuid: "33db0143-ba65-4036-a57b-e32dcdecb779"
-          property_unit: "Mass / kg"
-          description: "Record R404A only when it crosses the site boundary for charging or testing. State purchased, recovered, retained, and returned quantities separately."
+            uuid: "018d691a-2822-4ccf-aa99-d81a32b0ccef"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record R404A only when it crosses the site boundary for charging or testing. State purchased, recovered, retained, and returned quantities separately. Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air."
           amount:
             expression: "measured R404A mass introduced to the in-scope system"
             value_mode: "foreground_record"
@@ -816,7 +816,7 @@ data_sources:
     used_for: "Official CPC 43941 English classification identity and listed equipment-part scope; not inventory quantities or ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f6d6d311d00b2df41a30f900ea02e94099711e01088b22515b100c07241142a7"
+  source_sha256: "sha256:0695d624f251e3332b8916b22a8a03dc4204e66eef509067edc31efcf2999642"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6195"
@@ -867,16 +867,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25290"
+    - unit_id: "normative_25785"
       family: "allocation"
       span:
         start:
-          offset: 25290
-          line: 457
+          offset: 25785
+          line: 461
           column: 1
         end:
-          offset: 26330
-          line: 466
+          offset: 26825
+          line: 470
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | independently metered operations | Avoid allocation by directly assigning BOM materials, metered energy, chemicals, refrigerant, wastes, and emissions to the part family or batch. |  |\n| `allocation_shared_operations` | shared utilities or equipment | When direct measurement is unavailable, use the physical driver that caused the exchange, such as machine time, treated area, weld length, bath make-up, or test duration; disclose the driver and sensitivity. |  |\n| `allocation_scrap` | metal scrap outputs | Record each segregated scrap stream as waste at the foreground boundary. Do not subtract avoided-production credit; any recycling substitution belongs in a separately declared downstream scenario. |  |\n| `allocation_rework` | rework and rejects | Assign rework inputs and rejects to the batch that generated them; do not remove their burdens from the conforming-output denominator. |  |\n\n"
       headings:
@@ -895,12 +895,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25290
-              line: 457
+              offset: 25785
+              line: 461
               column: 1
             end:
-              offset: 25330
-              line: 457
+              offset: 25825
+              line: 461
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -915,16 +915,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33361"
+    - unit_id: "normative_33856"
       family: "validation"
       span:
         start:
-          offset: 33361
-          line: 503
+          offset: 33856
+          line: 507
           column: 1
         end:
-          offset: 34741
-          line: 515
+          offset: 35236
+          line: 519
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_output` | reference flow | Confirm the denominator is exactly 1 kg measured conforming output and excluded packaging is not embedded in it. |  |\n| `validate_part_scope` | product identity | Confirm the drawing ties the output to a covered equipment family and the output is a part rather than complete equipment. | un-cpc-3-0-structure-2025 |\n| `validate_process_coverage` | system boundary | Compare the route with the process map; include every applicable operation and document why each conditional item is absent. |  |\n| `validate_atomic_inventory` | process inventory | Reject merged material, energy, fuel, chemical, refrigerant, waste, or emission labels; each row preserves one flow identity. |  |\n| `validate_mass_reconciliation` | material routes | Check each metal and refrigerant reconciliation; investigate residuals and disclose work in process, rework, rejects, recovery, and uncertainty. |  |\n| `validate_uuid_state` | Tiangong references | Require public state_code=100 and property/unit compatibility for populated UUIDs; preserve unresolved rows without a proxy. |  |\n| `validate_bilingual_identity` | Chinese rendering | Confirm row ids, UUIDs, controlled values, and order match English, and use exact Tiangong Chinese baseName values. |  |\n\n"
       headings:
@@ -943,12 +943,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33361
-              line: 503
+              offset: 33856
+              line: 507
               column: 1
             end:
-              offset: 33383
-              line: 503
+              offset: 33878
+              line: 507
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1032,145 +1032,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_25290"
+      unit_id: "normative_25785"
       source_span:
         start:
-          offset: 25403
-          line: 461
+          offset: 25898
+          line: 465
           column: 1
         end:
-          offset: 25616
-          line: 461
+          offset: 26111
+          line: 465
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_25290"
+      unit_id: "normative_25785"
       source_span:
         start:
-          offset: 25617
-          line: 462
+          offset: 26112
+          line: 466
           column: 1
         end:
-          offset: 25896
-          line: 462
+          offset: 26391
+          line: 466
           column: 280
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_25290"
+      unit_id: "normative_25785"
       source_span:
         start:
-          offset: 25897
-          line: 463
+          offset: 26392
+          line: 467
           column: 1
         end:
-          offset: 26143
-          line: 463
+          offset: 26638
+          line: 467
           column: 247
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_25290"
+      unit_id: "normative_25785"
       source_span:
         start:
-          offset: 26144
-          line: 464
+          offset: 26639
+          line: 468
           column: 1
         end:
-          offset: 26328
-          line: 464
+          offset: 26823
+          line: 468
           column: 185
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 33456
-          line: 507
+          offset: 33951
+          line: 511
           column: 1
         end:
-          offset: 33622
-          line: 507
+          offset: 34117
+          line: 511
           column: 167
     - pointer: "/validation_rules/1"
       rule_id: "validate_part_scope"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 33623
-          line: 508
+          offset: 34118
+          line: 512
           column: 1
         end:
-          offset: 33820
-          line: 508
+          offset: 34315
+          line: 512
           column: 198
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 33821
-          line: 509
+          offset: 34316
+          line: 513
           column: 1
         end:
-          offset: 34000
-          line: 509
+          offset: 34495
+          line: 513
           column: 180
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 34001
-          line: 510
+          offset: 34496
+          line: 514
           column: 1
         end:
-          offset: 34183
-          line: 510
+          offset: 34678
+          line: 514
           column: 183
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 34184
-          line: 511
+          offset: 34679
+          line: 515
           column: 1
         end:
-          offset: 34386
-          line: 511
+          offset: 34881
+          line: 515
           column: 203
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_state"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 34387
-          line: 512
+          offset: 34882
+          line: 516
           column: 1
         end:
-          offset: 34564
-          line: 512
+          offset: 35059
+          line: 516
           column: 178
     - pointer: "/validation_rules/6"
       rule_id: "validate_bilingual_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 34565
-          line: 513
+          offset: 35060
+          line: 517
           column: 1
         end:
-          offset: 34739
-          line: 513
+          offset: 35234
+          line: 517
           column: 175
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1199,27 +1199,27 @@ normative_context:
           column: 205
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25290"
+      unit_id: "normative_25785"
       source_span:
         start:
-          offset: 25290
-          line: 457
+          offset: 25785
+          line: 461
           column: 1
         end:
-          offset: 25330
-          line: 457
+          offset: 25825
+          line: 461
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33361"
+      unit_id: "normative_33856"
       source_span:
         start:
-          offset: 33361
-          line: 503
+          offset: 33856
+          line: 507
           column: 1
         end:
-          offset: 33383
-          line: 503
+          offset: 33878
+          line: 507
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1228,5 +1228,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f6d6d311d00b2df41a30f900ea02e94099711e01088b22515b100c07241142a7"
-  generated_content_sha256: "sha256:d67ec9f15b42c096224436401d75f47bca73ffcb975e221f9023ca013ef99497"
+    sha256: "sha256:0695d624f251e3332b8916b22a8a03dc4204e66eef509067edc31efcf2999642"
+  generated_content_sha256: "sha256:0e75f22b8333e3ea01c43fdd90bbeafcf1c011fea28dceee723c1822ea99d499"

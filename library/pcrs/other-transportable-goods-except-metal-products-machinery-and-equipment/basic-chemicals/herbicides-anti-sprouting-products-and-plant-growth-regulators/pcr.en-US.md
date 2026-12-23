@@ -43,13 +43,13 @@ UNSD CPC 3.0 page 167 lists 34663 separately from hazardous pesticides 34666 and
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Pesticide `80d8c492-83e7-4ba8-9cf5-0dbac200513b` |
+| Reference product flow | Pesticide `c3b1a62e-834c-41a1-8a46-88313405c7b2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | sole active glyphosate; monoammonium salt identity and counterion assay; SG soluble physical state; actual acid-equivalent and salt g/kg; residual moisture and carrier composition; dry salt supply grade; whole supplied Ethomeen T/25 composition and PEG 8000 grade; actual route and utility architecture; release specification and test results; manufacturer/site/country; SKU and batch; reporting period and accepted-output cohort; net/gross masses and packaging BOM; upstream provider geography/technology; native generic identity limits and classification debt |
 
-The native reference is a Product flow allowing a pest-control substance or mixture, including weed control. Its only name component is Pesticide / 农药; CAS, grade, formulation, route, mix type and supply geography are unspecified. There is no native CN/HK or regional-delivery claim. The PCR qualifiers bind one actual granular formulation, not an aggregate of pesticides. Native classification 35499 is disclosed inconsistent classification metadata and requires stewardship; it does not override the consistent broad physical identity or establish a CPC mapping. The complete native properties contain only Mass, reference internal ID 0 and meanValue 1; the exact referenced mass-property and unit-group chain leads to kg. No secondary property coefficient is a density or active-fraction factor. Missing qualifiers make a dataset incomplete.
+The native reference is a Product flow allowing a pest-control substance or mixture, including weed control. The Pesticide / 农药 record describes conventional industrial production and a production mix at plant. It specifies no CAS number, grade, formulation or region of supply. The PCR qualifiers bind one actual granular formulation, not an aggregate of pesticides. Native classification 35499 is disclosed inconsistent classification metadata and requires stewardship; it does not override the consistent broad physical identity or establish a CPC mapping. The complete native properties contain only Mass, reference internal ID 0 and meanValue 1; the exact referenced mass-property and unit-group chain leads to kg. No secondary property coefficient is a density or active-fraction factor. Missing qualifiers make a dataset incomplete.
 
 ## 4. Measurement and Unit Rules
 
@@ -487,7 +487,7 @@ Record actual water for finishing equipment cleaning, including wash-down after 
 
 The unique terminal Product output. Qualifiers bind this generic native identity to the selected actual SG. Q is net newly accepted supplied product, counted once by acceptance ID and reconciled with dispatch and inventory, excluding internal recycle and repeated acceptance.
 
-- Selected flow: Pesticide `80d8c492-83e7-4ba8-9cf5-0dbac200513b`
+- Selected flow: Pesticide `c3b1a62e-834c-41a1-8a46-88313405c7b2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: fixed_value

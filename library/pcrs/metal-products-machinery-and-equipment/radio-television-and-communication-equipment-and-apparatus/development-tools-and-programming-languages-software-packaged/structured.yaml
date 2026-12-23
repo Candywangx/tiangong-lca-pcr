@@ -133,10 +133,10 @@ process_inventory:
       product:
         - row_id: development_electricity
           role: "Electricity for software development"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity consumed by developer workstations and allocated development infrastructure crosses the foreground boundary for the declared release cycle."
           amount:
@@ -188,10 +188,10 @@ process_inventory:
       product:
         - row_id: release_electricity
           role: "Electricity for build, test and release"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity consumed by reserved or provisioned build, test, scanning, release and in-house media-writing resources is collected without double counting development or operation."
           amount:
@@ -340,10 +340,10 @@ process_inventory:
       product:
         - row_id: operation_electricity
           role: "Electricity for declared software operation"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Operational electricity is included only for a declared workload, platform, location and assessment period and includes materially supporting provisioned or reserved infrastructure."
           amount:
@@ -733,7 +733,7 @@ data_sources:
     used_for: "Professional Chinese terminology for the product title; not used as quantitative or methodology evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a19283777b293307b4c1db0ca1eaa0573916fba4e3f7c33fa697408cb84f605d"
+  source_sha256: "sha256:911ff0bd2f8552b192dffabad8276968d751e7e55805d598be3631a843fc4140"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6052"
@@ -784,15 +784,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22956"
+    - unit_id: "normative_23019"
       family: "allocation"
       span:
         start:
-          offset: 22956
+          offset: 23019
           line: 317
           column: 1
         end:
-          offset: 24519
+          offset: 24582
           line: 326
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_subdivide` | release-specific foreground activities | Avoid allocation by separating repositories, build jobs, test runs, package batches and meters that are attributable to the declared release. | `green-software-foundation-sci-1-1-0` |\n| `allocation_shared_electricity` | shared compute and facility electricity | Allocate shared measured electricity using the same time interval as the activity record and a documented causal resource share such as reserved processor time, memory, storage or job runtime. Do not allocate idle but provisioned resources away when they were reserved for the release or workload. | `green-software-foundation-sci-1-1-0` |\n| `allocation_hardware_embodied` | hardware embodied burden | When hardware embodied burden is included, calculate the release or workload share as total hardware embodied emissions multiplied by time reserved divided by expected life and multiplied by resources reserved divided by total resources. Use device-specific LCA data where available and disclose every factor. | `green-software-foundation-sci-1-1-0` |\n| `allocation_multiple_releases` | shared development and release activities | Use measured causal resource consumption for each release. If no defensible causal relation exists, report the shared amount and allocation gap for review rather than selecting revenue, licence price or copy count solely for convenience. | `green-software-foundation-sci-1-1-0` |\n\n"
@@ -812,11 +812,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22956
+              offset: 23019
               line: 317
               column: 1
             end:
-              offset: 22996
+              offset: 23059
               line: 317
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -832,15 +832,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40741"
+    - unit_id: "normative_40804"
       family: "validation"
       span:
         start:
-          offset: 40741
+          offset: 40804
           line: 372
           column: 1
         end:
-          offset: 44147
+          offset: 44210
           line: 386
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | Require exactly one reference output using UUID `0771060f-3f5c-45f4-a914-cec63115361d`, mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66` and kg. Reject download, service or adjacent software identities. | `un-cpc-3-0-explanatory-notes-2025`; `un-cpc-3-0-system-software-downloads-84341` |\n| `validate_reference_qualifiers` | foreground data package | Fail completeness when product version, development function, entitlement, supported platform/runtime, release acceptance criteria, carrier, package configuration, geography, reporting period or included stages are missing. Require workload and assessment period when operation is included. | `un-cpc-3-0-explanatory-notes-2025`; `green-software-foundation-sci-1-1-0` |\n| `validate_process_and_rows` | process inventory | Require development and product-release processes. Permit operation only with its inclusion condition. Check that every listed row is one atomic exchange, uses the declared direction, property and unit, and is not duplicated across overlapping meters or stages. |  |\n| `validate_conditional_package_inputs` | optical media and paper box | Require `optical_media_input` only for an optical-carrier route and `paper_box_input` only when a paper box is present. Require any different actual carrier or packaging article as its own concrete additional exchange. |  |\n| `validate_release_waste_closure` | optical-media and paper-box production rejects | For each applicable route, require the corresponding outgoing waste row, actual quantity and treatment route. Recalculate issued input against conforming incorporated mass, rejected waste and stock change. Accept zero only from complete batch records, and reject end-of-life assumptions used as production-scrap evidence. |  |\n| `validate_electricity` | electricity rows | Recalculate MJ from retained kWh using 3.6 MJ/kWh; verify meter interval, geography, reserved/provisioned resource treatment, stage assignment, copy or workload normalization and absence of double counting. | `green-software-foundation-sci-1-1-0` |\n| `validate_hardware_materiality` | developer workstation, build-server and operation-server hardware | Require a device inventory and documented materiality screen. When material, require the corresponding concrete hardware exchange and verify device mass, expected life, time share and resource share; when excluded, require disclosed screening evidence, cutoff rationale and estimated omitted burden. An optional emissions result alone does not satisfy the exchange requirement. | `green-software-foundation-sci-1-1-0` |\n| `validate_allocation` | shared resources and hardware embodied burden | Require a causal allocation worksheet. For hardware embodied burden, verify TE, TiR, EL, RR and ToR and confirm consistent units; report the result as inconclusive when any required factor lacks evidence. | `green-software-foundation-sci-1-1-0` |\n| `validate_boundary_disclosure` | published dataset | Require explicit disclosure of the software/component boundary, release cycle, supporting infrastructure, physical package, exclusions, operational extension status, allocation methods and data gaps. | `green-software-foundation-sci-1-1-0` |\n\n"
@@ -860,11 +860,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40741
+              offset: 40804
               line: 372
               column: 1
             end:
-              offset: 40763
+              offset: 40826
               line: 372
               column: 23
           text: "## 9. Validation Rules"
@@ -949,170 +949,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23019"
       source_span:
         start:
-          offset: 23069
+          offset: 23132
           line: 321
           column: 1
         end:
-          offset: 23326
+          offset: 23389
           line: 321
           column: 258
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23019"
       source_span:
         start:
-          offset: 23327
+          offset: 23390
           line: 322
           column: 1
         end:
-          offset: 23744
+          offset: 23807
           line: 322
           column: 418
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_hardware_embodied"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23019"
       source_span:
         start:
-          offset: 23745
+          offset: 23808
           line: 323
           column: 1
         end:
-          offset: 24158
+          offset: 24221
           line: 323
           column: 414
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_multiple_releases"
       identity_kind: "explicit"
-      unit_id: "normative_22956"
+      unit_id: "normative_23019"
       source_span:
         start:
-          offset: 24159
+          offset: 24222
           line: 324
           column: 1
         end:
-          offset: 24517
+          offset: 24580
           line: 324
           column: 359
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 40836
+          offset: 40899
           line: 376
           column: 1
         end:
-          offset: 41248
+          offset: 41311
           line: 376
           column: 413
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 41249
+          offset: 41312
           line: 377
           column: 1
         end:
-          offset: 41680
+          offset: 41743
           line: 377
           column: 432
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_and_rows"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 41681
+          offset: 41744
           line: 378
           column: 1
         end:
-          offset: 41999
+          offset: 42062
           line: 378
           column: 319
     - pointer: "/validation_rules/3"
       rule_id: "validate_conditional_package_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 42000
+          offset: 42063
           line: 379
           column: 1
         end:
-          offset: 42295
+          offset: 42358
           line: 379
           column: 296
     - pointer: "/validation_rules/4"
       rule_id: "validate_release_waste_closure"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 42296
+          offset: 42359
           line: 380
           column: 1
         end:
-          offset: 42708
+          offset: 42771
           line: 380
           column: 413
     - pointer: "/validation_rules/5"
       rule_id: "validate_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 42709
+          offset: 42772
           line: 381
           column: 1
         end:
-          offset: 43003
+          offset: 43066
           line: 381
           column: 295
     - pointer: "/validation_rules/6"
       rule_id: "validate_hardware_materiality"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 43004
+          offset: 43067
           line: 382
           column: 1
         end:
-          offset: 43527
+          offset: 43590
           line: 382
           column: 524
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 43528
+          offset: 43591
           line: 383
           column: 1
         end:
-          offset: 43848
+          offset: 43911
           line: 383
           column: 321
     - pointer: "/validation_rules/8"
       rule_id: "validate_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 43849
+          offset: 43912
           line: 384
           column: 1
         end:
-          offset: 44145
+          offset: 44208
           line: 384
           column: 297
   diagnostics:
@@ -1142,26 +1142,26 @@ normative_context:
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22956"
+      unit_id: "normative_23019"
       source_span:
         start:
-          offset: 22956
+          offset: 23019
           line: 317
           column: 1
         end:
-          offset: 22996
+          offset: 23059
           line: 317
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40741"
+      unit_id: "normative_40804"
       source_span:
         start:
-          offset: 40741
+          offset: 40804
           line: 372
           column: 1
         end:
-          offset: 40763
+          offset: 40826
           line: 372
           column: 23
 projection_metadata:
@@ -1171,5 +1171,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a19283777b293307b4c1db0ca1eaa0573916fba4e3f7c33fa697408cb84f605d"
-  generated_content_sha256: "sha256:2cfd3d382c0226b882d1462810964acab79fc46b42a6033b9633cdb1e4b71d58"
+    sha256: "sha256:911ff0bd2f8552b192dffabad8276968d751e7e55805d598be3631a843fc4140"
+  generated_content_sha256: "sha256:c26553eb97acaa996fd58c7d636cb1f33a4b0f442332d628b2e4258a6cea8eff"

@@ -125,7 +125,9 @@ Record the net mass of the electronic control unit installed in the accepted con
 
 Record the net mass of each complete electric motor installed in the accepted configuration, aggregated as one exchange of this exact flow.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply `normalize_mass` to q_item; reference_mass; cp_bom_mass.
 - Value mode: Calculated value (`calculated_value`)

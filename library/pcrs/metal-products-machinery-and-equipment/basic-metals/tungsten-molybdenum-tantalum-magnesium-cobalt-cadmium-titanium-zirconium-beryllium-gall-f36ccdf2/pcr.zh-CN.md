@@ -151,7 +151,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 转移至还原过程的干三氧化钨。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电能并换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
@@ -265,7 +265,7 @@ sync_with: pcr.en-US.md
 
 分别记录还原炉、气体循环、冷却辅助设备、研磨、筛分和包装设备使用的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电能并换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）

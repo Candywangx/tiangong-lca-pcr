@@ -208,9 +208,9 @@ process_inventory:
           name: "Steel scrap, offcuts"
           flow_type: "waste"
           flow_ref:
-            uuid: "ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b"
-          property_unit: "Mass / kg"
-          description: "Only segregated untreated steel cutting offcuts exported after internal reuse, with measured mass and destination. Public identity retains reference flow property 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 and exchange unit kg."
+            uuid: "57ac39af-dc0e-4c66-b357-56a68b7d892b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Only segregated untreated steel cutting offcuts exported after internal reuse, with measured mass and destination. Public identity retains reference flow property 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 and exchange unit kg. Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_frame_prepare."
             value_mode: "foreground_record"
@@ -539,9 +539,9 @@ process_inventory:
           name: "Steel scrap, offcuts"
           flow_type: "waste"
           flow_ref:
-            uuid: "ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b"
-          property_unit: "Mass / kg"
-          description: "Measured segregated untreated steel cutting offcuts exported after reuse; retain outlet. Public identity retains reference flow property 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 and exchange unit kg."
+            uuid: "57ac39af-dc0e-4c66-b357-56a68b7d892b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Measured segregated untreated steel cutting offcuts exported after reuse; retain outlet. Public identity retains reference flow property 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 and exchange unit kg. Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_cargo_fabrication."
             value_mode: "foreground_record"
@@ -1368,7 +1368,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bb0c86ebf8d57b5d5eee559a8dc33d3b13b0a808b4724292f307840be06a8b8f"
+  source_sha256: "sha256:b8387e6ea46d40350eb9280e4f88f468fad29cf9b3c78aa3124ef279c4255cec"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6327"
@@ -1419,16 +1419,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49594"
+    - unit_id: "normative_50116"
       family: "allocation"
       span:
         start:
-          offset: 49594
-          line: 893
+          offset: 50116
+          line: 897
           column: 1
         end:
-          offset: 50606
-          line: 901
+          offset: 51128
+          line: 905
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_orders` | shared manufacture | Separate orders by VIN configuration and directly assign measured issues, returns, station meters and rework first. Inseparable shared resources use a measured causal driver such as station time/load: share = order driver / sum of drivers for all covered orders. Retain denominator, period and demonstrated causality; equal count between different cab/axle/powertrain configurations requires justification. |  |\n| `allocation_scrap` | recoveries and rejects | Internal reusable stock or test fluids are transfers, not repeated new inputs or automatic credits. Exported waste retains its measured amount and outlet with no assumed avoided-product benefit. Separate saleable co-products before documented reviewed residual allocation. Attribute rejected/reworked unit burdens to accepted output in the covered period and reconcile work in progress. |  |\n\n\n"
       headings:
@@ -1447,12 +1447,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49594
-              line: 893
+              offset: 50116
+              line: 897
               column: 1
             end:
-              offset: 49634
-              line: 893
+              offset: 50156
+              line: 897
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1467,16 +1467,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61061"
+    - unit_id: "normative_61583"
       family: "validation"
       span:
         start:
-          offset: 61061
-          line: 935
+          offset: 61583
+          line: 939
           column: 1
         end:
-          offset: 62491
-          line: 945
+          offset: 63013
+          line: 949
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference | Require positive measured M and complete VIN configuration including cargo body, drivetrain, fitted cab, installed equipment and retained fills. Reject semi-trailer, cargo, gross train weight and transport service substitutions. |  |\n| `validate_identity` | all rows | Verify atomic exchange, public identity, actual reference property/unit group, supply route, material state and medium. Engine exchange must use measured installed supplied engine kg normalized by vehicle M; item count is traceability only and cannot substitute for mass; an incomplete chassis is not a completed flatbed truck; cutting emulsion is not engine coolant; fertiliser as N is not automotive urea solution. Keep incompatible identities blank. |  |\n| `validate_measurement` | all rows | Verify collection/conversion against same configuration/period and measured M. Reconcile supplier prefills, retained test fuel and component masses without duplication, with no unknown-to-zero defaults. |  |\n| `validate_emissions` | elementary rows | Use only demonstrated attributable factory species and actual medium. Fossil CO2 is air-unspecified and requires fossil provenance; biogenic emissions, NO, NO2, N2O and captured wastes cannot be substituted or merged. Add actual species separately before dataset completion. |  |\n\n\n"
       headings:
@@ -1495,12 +1495,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61061
-              line: 935
+              offset: 61583
+              line: 939
               column: 1
             end:
-              offset: 61083
-              line: 935
+              offset: 61605
+              line: 939
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1545,80 +1545,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_orders"
       identity_kind: "explicit"
-      unit_id: "normative_49594"
+      unit_id: "normative_50116"
       source_span:
         start:
-          offset: 49707
-          line: 897
+          offset: 50229
+          line: 901
           column: 1
         end:
-          offset: 50163
-          line: 897
+          offset: 50685
+          line: 901
           column: 457
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_49594"
+      unit_id: "normative_50116"
       source_span:
         start:
-          offset: 50164
-          line: 898
+          offset: 50686
+          line: 902
           column: 1
         end:
-          offset: 50603
-          line: 898
+          offset: 51125
+          line: 902
           column: 440
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_61061"
+      unit_id: "normative_61583"
       source_span:
         start:
-          offset: 61156
-          line: 939
+          offset: 61678
+          line: 943
           column: 1
         end:
-          offset: 61426
-          line: 939
+          offset: 61948
+          line: 943
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_61061"
+      unit_id: "normative_61583"
       source_span:
         start:
-          offset: 61427
-          line: 940
+          offset: 61949
+          line: 944
           column: 1
         end:
-          offset: 61919
-          line: 940
+          offset: 62441
+          line: 944
           column: 493
     - pointer: "/validation_rules/2"
       rule_id: "validate_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_61061"
+      unit_id: "normative_61583"
       source_span:
         start:
-          offset: 61920
-          line: 941
+          offset: 62442
+          line: 945
           column: 1
         end:
-          offset: 62165
-          line: 941
+          offset: 62687
+          line: 945
           column: 246
     - pointer: "/validation_rules/3"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_61061"
+      unit_id: "normative_61583"
       source_span:
         start:
-          offset: 62166
-          line: 942
+          offset: 62688
+          line: 946
           column: 1
         end:
-          offset: 62488
-          line: 942
+          offset: 63010
+          line: 946
           column: 323
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1647,27 +1647,27 @@ normative_context:
           column: 143
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49594"
+      unit_id: "normative_50116"
       source_span:
         start:
-          offset: 49594
-          line: 893
+          offset: 50116
+          line: 897
           column: 1
         end:
-          offset: 49634
-          line: 893
+          offset: 50156
+          line: 897
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61061"
+      unit_id: "normative_61583"
       source_span:
         start:
-          offset: 61061
-          line: 935
+          offset: 61583
+          line: 939
           column: 1
         end:
-          offset: 61083
-          line: 935
+          offset: 61605
+          line: 939
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1676,5 +1676,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bb0c86ebf8d57b5d5eee559a8dc33d3b13b0a808b4724292f307840be06a8b8f"
-  generated_content_sha256: "sha256:59b72a2d2155d05499101dd490c06ace6e5227c1360d985525a7313632bd6643"
+    sha256: "sha256:b8387e6ea46d40350eb9280e4f88f468fad29cf9b3c78aa3124ef279c4255cec"
+  generated_content_sha256: "sha256:b11e311d82626c1b83b9bbbeb5db7c2c6d56703307a67a2342b64a9d8f0a76e7"

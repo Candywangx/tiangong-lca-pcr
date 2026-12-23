@@ -154,8 +154,10 @@ Record electricity attributable to reception, slaughter, dressing, pumping, vent
 
 Source basis — per 1 kg saleable meat output.
 
-- Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
-- Flow property / unit: Energy / kWh or MJ
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -396,8 +398,10 @@ Record refrigeration, fan, pump, and cold-room electricity.
 
 Source basis — per 1 kg chilled output.
 
-- Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
-- Flow property / unit: Energy / kWh or MJ
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -540,8 +544,10 @@ Record electricity for cutting, packaging, room conditioning, and packaged holdi
 
 Source basis — per 1 kg net saleable output.
 
-- Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
-- Flow property / unit: Energy / kWh or MJ
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

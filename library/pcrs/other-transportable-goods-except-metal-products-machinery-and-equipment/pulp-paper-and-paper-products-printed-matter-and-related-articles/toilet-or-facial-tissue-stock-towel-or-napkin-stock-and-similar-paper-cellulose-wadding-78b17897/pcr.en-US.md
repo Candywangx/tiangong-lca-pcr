@@ -328,9 +328,11 @@ Reference unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`.
 
 If on-site coagulation uses this actual PAC formulation, reconcile as-supplied mass, active solids, aluminium basis and carrier water; use the provider convention. This is not a default treatment recipe.
 
-The adopted source explicitly describes a water-soluble solid; this row requires the actual solid PAC reagent and measured assay/hydration. A purchased liquid formulation must have its own matching complete-formulation identity and reference basis, replacing rather than duplicating this solid input.
+This row requires the actual solid PAC reagent and measured assay/hydration. A purchased liquid formulation must have its own matching complete-formulation identity and reference basis, replacing rather than duplicating this solid input.
 
-- Selected flow: Polyaluminium Chloride `f1b285a5-2733-450c-af08-69e960b671ee`
+For this solid reagent, use delivered mass at the verified assay and hydration state. The broader flow also covers liquids. Keep solution water and active content distinct.
+
+- Selected flow: Polyaluminium Chloride `44e1aee2-38f9-45f4-b975-cf7d16ea6ff4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 Reference unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`.
 - Amount rule: Collected actual campaign exchange divided by accepted net tissue output P; cp_mass and the linked row protocol.

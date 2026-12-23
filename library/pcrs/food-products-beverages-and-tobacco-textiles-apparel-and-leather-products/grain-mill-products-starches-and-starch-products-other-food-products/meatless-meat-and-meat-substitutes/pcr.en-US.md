@@ -2331,8 +2331,10 @@ This card records only the atomic Paper label exchange; its amount, state and de
 
 Source basis — per 1 kg net edible product at the factory gate.
 
-- Selected flow: Paper label `7b25a54f-baa6-4593-9670-4240a3315eed`
-- Flow property / unit: Mass / kg
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)

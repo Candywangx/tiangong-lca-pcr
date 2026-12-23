@@ -128,7 +128,9 @@ Reference unit group `93a60a57-a3c8-11da-a746-0800200c9a66`.
 
 Record purchased process-water mass added to leaching, washing, glazing, cooling makeup and water-only dust scrubbing separately by stage. Internal mother brine and recovered condensate are circulation, not repeated purchased water. Count water carried by incoming ore separately in its composition.
 
-- Selected flow: Water, process `d8ad9111-4304-46fb-bc23-9a2f36d65a83`
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
 Reference unit group `93a60a57-a4c8-11da-a746-0800200c9a66`.
 
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg

@@ -160,7 +160,7 @@ sync_with: pcr.en-US.md
 
 记录机械加工、成形、连接、热处理、通风及可直接归属辅助设备的计量用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）
@@ -361,7 +361,7 @@ sync_with: pcr.en-US.md
 
 记录可归属于表面处理的槽体、泵、抽风、烘箱、涂覆设备和废水处理用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）
@@ -415,7 +415,7 @@ sync_with: pcr.en-US.md
 
 记录装配工具、受控环境、检验、仪器和可直接归属辅助设备用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）

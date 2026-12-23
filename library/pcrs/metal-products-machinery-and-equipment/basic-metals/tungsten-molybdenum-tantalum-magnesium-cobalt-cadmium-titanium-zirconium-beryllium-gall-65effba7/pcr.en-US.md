@@ -118,7 +118,7 @@ Record the incoming titanium billet consumed by the representative forming route
 
 Record purchased or on-site-supplied electrical energy consumed by forming, machining, finishing, controls, and allocated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to the included process, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)
@@ -341,7 +341,7 @@ Record the magnesium metal ingot or other declared solid magnesium feed entering
 
 Record electricity consumed by milling, abrading, atomizing, classification, drying, ventilation, and allocated auxiliaries actually included.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to the included magnesium-powder process
 - Value mode: Foreground record (`foreground_record`)

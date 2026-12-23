@@ -135,7 +135,7 @@ Record electricity delivered to machine tools, parts washers, pumps, filtration,
 
 Source basis — per 1 kg combined machined body and bonnet output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: process meter reading or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
@@ -245,9 +245,11 @@ Source basis — per 1 kg combined machined body and bonnet output.
 
 Record steel chips and fines removed from the declared body and bonnet, after recovery of separately measured cutting fluid.
 
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
 Source basis — per 1 kg combined machined body and bonnet output.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-transferred waste mass, with retained-fluid basis disclosed
 - Value mode: Foreground record (`foreground_record`)
@@ -357,7 +359,7 @@ Record electricity delivered to cleaning, rectification, spray, recovery, ventil
 
 Source basis — per 1 kg surface-treated body and bonnet output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: route meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
@@ -630,7 +632,7 @@ Record electricity for assembly tools, presses, handling equipment, and directly
 
 Source basis — per 1 kg assembled untested steel valve.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: process meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
@@ -727,7 +729,7 @@ Include only when water is the declared test medium. Record fresh make-up crossi
 
 Record electricity for pumps, compressors, controls, data acquisition, drying, and directly attributable test-stand auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: test-stand meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)

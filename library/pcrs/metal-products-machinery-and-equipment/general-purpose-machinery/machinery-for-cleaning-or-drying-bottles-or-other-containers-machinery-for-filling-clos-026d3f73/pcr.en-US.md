@@ -188,8 +188,10 @@ Record completed purchased motors once and do not also record their embedded mat
 
 Source basis — per 1,000 kg net accepted machine.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: total installed motor mass from the configuration bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -205,7 +207,7 @@ Record metered or allocated electricity for cutting, forming, machining and weld
 
 Source basis — per 1,000 kg net accepted machine.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: attributable metered electricity converted from kWh
 - Value mode: Foreground record (`foreground_record`)
@@ -370,7 +372,7 @@ Record electricity for assembly tools, lifting, controls integration and assembl
 
 Source basis — per 1,000 kg net accepted machine.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented physical allocation from the assembly area
 - Value mode: Foreground record (`foreground_record`)
@@ -393,7 +395,7 @@ Record electricity consumed by complete factory-acceptance and safety test cycle
 
 Source basis — per 1,000 kg net accepted machine.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered energy for the declared test protocol
 - Value mode: Foreground record (`foreground_record`)

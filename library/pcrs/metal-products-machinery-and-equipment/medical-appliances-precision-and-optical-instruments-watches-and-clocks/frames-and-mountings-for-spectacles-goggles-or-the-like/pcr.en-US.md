@@ -54,7 +54,7 @@ Product and gate — The reference product output `finished_spectacle_frame` rea
 | --- | --- | --- | --- | --- |
 | `measurement_01` | Reference product and mass-based inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry or as-received mass consistently as declared. Exclude final lenses and any separately sold carrying case from reference-product net mass. |
 | `measurement_02` | Purchased materials, components, chemicals, and packaging | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Calculate consumed mass from receipts plus opening stock minus closing stock, returns, and documented transfers; retain stock reconciliation by production period. |
-| `measurement_03` | Electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the native meter reading and documented conversion to MJ. Allocate shared electricity only with a disclosed causal driver such as submetered energy, machine operating time, or validated rated-load hours. |
+| `measurement_03` | Electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the native meter reading and documented conversion to MJ. Allocate shared electricity only with a disclosed causal driver such as submetered energy, machine operating time, or validated rated-load hours. |
 | `measurement_04` | Counted frames, screws, hinges, and boxes converted to mass | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use batch weighing or a documented representative mass sample. Record sample size, scale resolution, model mix, and the count-to-mass calculation. |
 | `measurement_05` | Aqueous wastes recorded by volume | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert measured volume to mass only with a contemporaneous measured or supplier-supported density for the actual bath or waste mixture; retain both volume and density records. |
 
@@ -188,8 +188,8 @@ Record water supplied to cleaning, polishing, and route-specific aqueous finishi
 
 Record purchased electrical energy for cutting, forming, polishing, cleaning, finishing, assembly, inspection, packing, and directly associated emission controls.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered line electricity plus causally allocated shared production electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

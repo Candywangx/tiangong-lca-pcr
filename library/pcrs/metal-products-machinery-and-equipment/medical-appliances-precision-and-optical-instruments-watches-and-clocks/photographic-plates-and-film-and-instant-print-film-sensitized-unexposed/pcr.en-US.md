@@ -161,7 +161,7 @@ Water crossing the process boundary for solution preparation, controlled washing
 
 Purchased electrical energy used by reactors, mixing, temperature control, filtration and local ventilation is recorded separately.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated meter total for emulsion preparation
 - Value mode: Foreground record (`foreground_record`)
@@ -284,7 +284,7 @@ Water supplied for aqueous coating formulations, line cleaning and controlled hu
 
 Electrical energy for web handling, coating, refrigeration, clean-room air handling, drying auxiliaries and controls is recorded separately.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated meter total for support treatment, coating and drying
 - Value mode: Foreground record (`foreground_record`)
@@ -424,7 +424,7 @@ The paper or paperboard sales carton crossing the factory gate is recorded separ
 
 Electricity for slitting, perforating, loading, assembly, inspection and packaging is recorded separately.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated meter total for converting and packaging
 - Value mode: Foreground record (`foreground_record`)

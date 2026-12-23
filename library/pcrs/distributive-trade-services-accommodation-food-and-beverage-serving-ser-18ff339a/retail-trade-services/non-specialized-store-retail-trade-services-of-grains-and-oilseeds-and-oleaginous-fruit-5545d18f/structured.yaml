@@ -129,9 +129,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Actual potable cleaning water where wet cleaning occurs; use cp_water, a_subdivision and c_normalize. Demonstrated dry-only cleaning makes this card not_applicable; unknown water use cannot be zero."
+          description: "Actual potable cleaning water where wet cleaning occurs; use cp_water, a_subdivision and c_normalize. Demonstrated dry-only cleaning makes this card not_applicable; unknown water use cannot be zero. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Attributable service-cohort quantity of this exact exchange / Q"
             value_mode: "foreground_record"
@@ -655,7 +655,7 @@ data_sources:
     used_for: "Retail energy, store monitoring and waste-scope context; no transfer of benchmark numbers, performance claims or legal compliance"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b66ce9843c09fb1131f7a03a7df102ffb6560a034293c90cdb7dad65a5100147"
+  source_sha256: "sha256:8031a869a347a9c95d0fe0c7372e721268e5ace0baf96cda24b72243eec1e2ed"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4049"
@@ -706,16 +706,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28131"
+    - unit_id: "normative_28362"
       family: "allocation"
       span:
         start:
-          offset: 28131
-          line: 367
+          offset: 28362
+          line: 369
           column: 1
         end:
-          offset: 29913
-          line: 374
+          offset: 30144
+          line: 376
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivision | all inventory rows | First meter or record the actual task and subdivide dedicated use. Allocate each remaining shared end use using its determining physical driver: measured equipment power-time for electricity; occupied floor-area-time for building and general lighting; pallet position-time for pallets; checkout handling time for till; cleaned area-time for water/broom. Determine driver shares over all products using that end use, including other categories, with shares summing to one. Reconcile all shares to the total meter/asset pool before dividing by Q. Include idle, closed and no-sale intervals in each end-use pool. Allocate building-related common/base-load energy and circulation/office floor pools using measured occupied department floor-area-time across all categories; allocate equipment idle provision using its same full-pool causal user shares, including failed-service/return handling. Zero annual driver or an unassignable common pool remains unresolved with the full burden retained, never discarded or divided by an invented driver. Do not allocate the complete store solely over wheat sales or multiply a driver share twice. |  |\n| a_unresolved | all inventory rows | If a causal driver or full shared-use denominator is missing, collect a time-and-motion/submeter study covering operating and idle periods and all users; until then retain unresolved attribution and block a complete dataset. Do not default to turnover, purchase value, equal shares or zero. No co-product allocation or negative burden is introduced for rejects; disposal costs or recovery revenue are disclosed separately from physical quantities. |  |\n\n"
       headings:
@@ -734,12 +734,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28131
-              line: 367
+              offset: 28362
+              line: 369
               column: 1
             end:
-              offset: 28171
-              line: 367
+              offset: 28402
+              line: 369
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -754,16 +754,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45160"
+    - unit_id: "normative_45391"
       family: "validation"
       span:
         start:
-          offset: 45160
-          line: 406
+          offset: 45391
+          line: 408
           column: 1
         end:
-          offset: 46402
-          line: 414
+          offset: 46633
+          line: 416
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | retail_service | Require Q > 0, one linked output of 1 kg mass-throughput retail service, complete required qualifiers and consistent per-reference denominators in both languages. The service must never resolve to a wheat commodity UUID. |  |\n| v_responsibility | wheat_loss_input,grain_waste | Reconcile cp_stock, loss makeup L/Q, packaging and recipient records; demonstrate that downstream goods background at 1 kg plus service covers qualified and lost goods once. Unknown supplier-return recovery or later returns prevents a final claim until corrected. No missing production burden or duplicate whole-receipt charge is allowed. |  |\n| v_complete | all inventory rows | Pass only after every applicable exchange, upstream gate, shared allocation, asset cohort, treatment route and conditional expansion under b_expansion is measured or explicitly evidenced; verify all row/protocol/rule links and source hashes after sync. A schema/fingerprint pass or the atomic/localized marker is not scientific, translation or publication approval. Absent processes require positive absence evidence; unresolved scope is incomplete. |  |\n\n"
       headings:
@@ -782,12 +782,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45160
-              line: 406
+              offset: 45391
+              line: 408
               column: 1
             end:
-              offset: 45182
-              line: 406
+              offset: 45413
+              line: 408
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -910,67 +910,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_28131"
+      unit_id: "normative_28362"
       source_span:
         start:
-          offset: 28244
-          line: 371
+          offset: 28475
+          line: 373
           column: 1
         end:
-          offset: 29420
-          line: 371
+          offset: 29651
+          line: 373
           column: 1177
     - pointer: "/allocation_rules/1"
       rule_id: "a_unresolved"
       identity_kind: "explicit"
-      unit_id: "normative_28131"
+      unit_id: "normative_28362"
       source_span:
         start:
-          offset: 29421
-          line: 372
+          offset: 29652
+          line: 374
           column: 1
         end:
-          offset: 29911
-          line: 372
+          offset: 30142
+          line: 374
           column: 491
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_45160"
+      unit_id: "normative_45391"
       source_span:
         start:
-          offset: 45255
-          line: 410
+          offset: 45486
+          line: 412
           column: 1
         end:
-          offset: 45513
-          line: 410
+          offset: 45744
+          line: 412
           column: 259
     - pointer: "/validation_rules/1"
       rule_id: "v_responsibility"
       identity_kind: "explicit"
-      unit_id: "normative_45160"
+      unit_id: "normative_45391"
       source_span:
         start:
-          offset: 45514
-          line: 411
+          offset: 45745
+          line: 413
           column: 1
         end:
-          offset: 45909
-          line: 411
+          offset: 46140
+          line: 413
           column: 396
     - pointer: "/validation_rules/2"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_45160"
+      unit_id: "normative_45391"
       source_span:
         start:
-          offset: 45910
-          line: 412
+          offset: 46141
+          line: 414
           column: 1
         end:
-          offset: 46400
-          line: 412
+          offset: 46631
+          line: 414
           column: 491
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -999,27 +999,27 @@ normative_context:
           column: 149
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28131"
+      unit_id: "normative_28362"
       source_span:
         start:
-          offset: 28131
-          line: 367
+          offset: 28362
+          line: 369
           column: 1
         end:
-          offset: 28171
-          line: 367
+          offset: 28402
+          line: 369
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45160"
+      unit_id: "normative_45391"
       source_span:
         start:
-          offset: 45160
-          line: 406
+          offset: 45391
+          line: 408
           column: 1
         end:
-          offset: 45182
-          line: 406
+          offset: 45413
+          line: 408
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1028,5 +1028,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b66ce9843c09fb1131f7a03a7df102ffb6560a034293c90cdb7dad65a5100147"
-  generated_content_sha256: "sha256:3f943f565a24689cc6089f6f0d4fb3570f251d0a3d4c410d920bfb792d56091e"
+    sha256: "sha256:8031a869a347a9c95d0fe0c7372e721268e5ace0baf96cda24b72243eec1e2ed"
+  generated_content_sha256: "sha256:13962ede7909fdd2d39d1195a18aecc1709d42a2237e2ae2a3e27b804029804e"

@@ -54,7 +54,7 @@ Quantity basis — Measured net mass in kg of one complete delivered truck
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the complete delivered configuration after final test; exclude reusable factory handling fixtures and separately reported transport packaging, and disclose battery, attachment, fluid, counterweight, and initial-fuel inclusion. |
 | `mu_count_to_mass` | item-count purchase records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass using lot-specific measured net mass or supplier documentation; retain the count, mass factor, lot and uncertainty. |
-| `mu_electricity` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as direct factory emissions. |
+| `mu_electricity` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as direct factory emissions. |
 | `mu_gas_volume` | gaseous inputs | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record meter reference temperature and pressure and convert all gaseous volumes to one disclosed reference condition. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
@@ -144,7 +144,7 @@ This card records one atomic exchange crossing the named foreground process boun
 
 This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity converted from kWh under `mu_electricity`.
 - Value mode: Calculated value (`calculated_value`)
@@ -243,7 +243,7 @@ This card records one atomic exchange crossing the named foreground process boun
 
 This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity converted from kWh.
 - Value mode: Calculated value (`calculated_value`)
@@ -308,7 +308,7 @@ This card records one atomic exchange crossing the named foreground process boun
 
 This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered assembly electricity converted from kWh.
 - Value mode: Calculated value (`calculated_value`)
@@ -401,7 +401,7 @@ This card records one atomic exchange crossing the named foreground process boun
 
 This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered charging and test-bench electricity converted from kWh, only for electrically tested configurations.
 - Value mode: Calculated value (`calculated_value`)

@@ -126,8 +126,10 @@ Record this part only when the owner issue record identifies a steel pilot burne
 
 Apply the selected flow to attributable purchased low-voltage end-use electricity that matches the native supply definition. Use a distinct verified identity for another measured supply.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
-- Flow property / unit: Net calorific value / MJ
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable cohort exchange amount divided by Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

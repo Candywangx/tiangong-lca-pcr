@@ -117,7 +117,7 @@ Record purchased electrical energy consumed by cutting, forming, machining, weld
 
 Source basis — per 1,000 kg accepted net machine mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated meter difference for accepted frame work orders
 - Value mode: Calculated value (`calculated_value`)
@@ -167,10 +167,12 @@ Source basis — per 1,000 kg accepted net machine mass.
 
 Record a purchased coated and painted principal structure only for the externally fabricated frame route. The supplier boundary shall include fabrication and coating; do not combine this amount with the same frame mass under `steel_plate`.
 
+Match only a finished coated or painted structure supplied after surface treatment in China. Confirm included frame components and coating operations against the order.
+
 Source basis — per 1,000 kg accepted net machine mass.
 
-- Selected flow: Coated and painted machine structures and components `b9bcd4e3-4971-448a-9077-1bc397c7c591`
-- Flow property / unit: Mass / kg
+- Selected flow: Coated or painted machine structures and components `3722ad9f-72f1-4144-8bb7-83632219c377`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted supplier-delivery mass installed in the reference machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -203,8 +205,10 @@ Record the installed principal industrial AC drive motor. Declare rated output, 
 
 Source basis — per 1,000 kg accepted net machine mass.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted installed mass from the machine bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -254,7 +258,7 @@ Record purchased electricity consumed by assembly tools, handling, controls comm
 
 Source basis — per 1,000 kg accepted net machine mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated meter difference for accepted machine work orders and tests
 - Value mode: Calculated value (`calculated_value`)

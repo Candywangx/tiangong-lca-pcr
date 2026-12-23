@@ -261,8 +261,10 @@ One physical exchange only, where actually used or transferred. Record exact sup
 
 Only actual formulated mineral-base hydraulic fluid meeting the public lubricant classification containing at least70% petroleum oils by mass, evidenced by supplier SDS/composition. Meter net actual press oil replacement/top-up volume in m3 at the declared fluid temperature, with dispenser calibration, issue/return and reservoir stock changes attributable to manufacture, not the recirculating reservoir charge per cycle. Other base fluids require separate identity review; oil is not installed wheelset mass.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_pressing.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

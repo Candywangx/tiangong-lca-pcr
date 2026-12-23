@@ -205,8 +205,10 @@ Electricity powers aerators and water exchange pumps during grow-out. The quanti
 
 Source basis — per kg marketable live clams transferred to harvest.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity allocated to grow-out per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -497,8 +499,10 @@ Electricity powers hydraulic harvesting pumps and winches where used. The quanti
 
 Source basis — per kg harvested live clams landed.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity allocated to harvesting per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -639,8 +643,10 @@ Electricity powers depuration pumps, aeration, ice making and cold storage at th
 
 Source basis — per kg dispatched live, fresh or chilled clams.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity allocated to handling per season
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

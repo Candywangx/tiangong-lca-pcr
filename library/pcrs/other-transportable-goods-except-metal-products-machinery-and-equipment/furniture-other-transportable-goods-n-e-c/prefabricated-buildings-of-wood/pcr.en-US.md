@@ -544,9 +544,11 @@ Only actual purchased water for declared testing/cleanup; specify quality and de
 
 ###### Diesel (`diesel`)
 
-Only actual combustion in handling/test plant; collect batch composition, mass, carbon origin and fuel gate before use. Preserve failed/start/idle work and record real exhaust species; do not infer a boiler or emission factor. Native Product is distilled/refined compression-ignition diesel at plant. Its quantitative reference selects Net calorific value/MJ, not the other Mass property: both native coefficients are 1 and neither is an empirical batch heating value or density. Its comment permits crude-oil/biomass origin and varying sulfur. Preserve actual gross physical fuel kg independently and obtain native energy MJ from measured batch quantity and its actual net heating value before the one division by Q. Never treat the coefficient 1 as MJ/kg, fossil fraction, blend or emission factor. Actual origin/grade/provider and real combustion must be evidenced. Keep full undivided raw native-unit records and inherited stock/cohort vectors under cp_utility; section 8 supplies the only normalisation.
+Only actual combustion in handling/test plant; collect batch composition, mass, carbon origin and fuel gate before use. Preserve failed/start/idle work and record real exhaust species; do not infer a boiler or emission factor. Verify the sulfur level and fuel origin against the delivery record. Preserve actual gross physical fuel kg independently and obtain energy in MJ from measured batch quantity and its actual net heating value before the one division by Q. Do not infer fossil share, blend or emission factors from a flow property. Actual origin/grade/provider and real combustion must be evidenced. Keep full undivided raw native-unit records and inherited stock/cohort vectors under cp_utility; section 8 supplies the only normalisation.
 
-- Selected flow: Diesel `fbd79004-188c-47a4-900b-96005d994690`
+Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Use the single section 8 result V/Q for the gross physical exchange or A/Q for its separately attributed environmental layer, once; retain each native numerator and actual cohort.
 - Value mode: `calculated_value`

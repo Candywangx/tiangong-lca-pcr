@@ -128,7 +128,7 @@ status: candidate
 
 记录整经、存在时的上浆设备、织机、检验和本过程直接相关物料搬运所消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或使用已记录机器运行小时和额定或实测功率从已核对场址电表分配
 - 数值来源模式：前景记录（`foreground_record`）
@@ -276,7 +276,7 @@ status: candidate
 
 原始记录基准　每 1 kg `wet_processing` 可销售成品丝绸机织物。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或使用有记录的设备活动从已核对场址电表分配
 - 数值来源模式：前景记录（`foreground_record`）

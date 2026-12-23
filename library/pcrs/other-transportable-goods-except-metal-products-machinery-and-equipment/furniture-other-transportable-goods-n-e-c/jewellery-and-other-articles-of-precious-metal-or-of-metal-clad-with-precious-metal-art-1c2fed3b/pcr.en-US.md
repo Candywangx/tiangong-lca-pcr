@@ -366,9 +366,11 @@ Meter actual model-work/lighting, investment burnout, electric melting/vacuum, f
 
 ###### Abrasive paper (`abrasive_paper`)
 
-Actual whole supplied abrasive paper used on wax/metal; disjoint issue and stock records by duty and configuration, with spent article and removed alloy measured separately. Manufacturing burden dimension. Whole abrasive paper Product flow at plant, Mass/kg; backing, abrasive and binder are one purchased article, not separate purchases of grit and paper. Native has no fixed grit, grade, route, geography or CAS; retain actual sheet composition and use. Preserved Other goods taxonomy is distinct from consistent abrasive-paper identity and current abrasive classification. Not bare silicon carbide, a wheel or furniture-specific sandpaper. Property support resolves to unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; reference unit is kg.
+Actual whole supplied abrasive paper used on wax/metal; disjoint issue and stock records by duty and configuration, with spent article and removed alloy measured separately. Manufacturing burden dimension. Whole abrasive paper Product flow at plant, Mass/kg; backing, abrasive and binder are one purchased article, not separate purchases of grit and paper. Retain actual sheet composition, grade, grit and use. Not bare silicon carbide, a wheel or furniture-specific sandpaper. Property support resolves to unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; reference unit is kg.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Verify the supplier, backing and abrasive grade for this application. A sanding consumable specific to furniture manufacture in China does not establish this supply.
+
+- Selected flow: Paper-backed abrasive sheet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use already-calculated x_i once; raw records remain undivided.
 - Value mode: Calculated value (`calculated_value`)

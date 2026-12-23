@@ -183,8 +183,8 @@ Record MCrAlY alloy powder when a metallic bond coat or overlay is applied withi
 
 Record electricity metered for directly controlled casting, heat treatment, machining, joining, coating, assembly, inspection, and allocated facility support.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity attributed to the production batch under the documented allocation rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -368,7 +368,7 @@ Record direct fossil carbon dioxide released from natural-gas combustion inside 
 
 Record electricity consumed by test auxiliaries, instrumentation, controls, pumps, and cooling equipment during applicable factory testing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: test-meter electricity assigned to the tested serial numbers
 - Value mode: Foreground record (`foreground_record`)

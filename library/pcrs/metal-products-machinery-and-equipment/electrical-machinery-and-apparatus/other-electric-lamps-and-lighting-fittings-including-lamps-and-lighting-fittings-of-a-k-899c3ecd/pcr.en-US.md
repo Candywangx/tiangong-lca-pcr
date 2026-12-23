@@ -57,7 +57,7 @@ Quantity basis — N × measured finished-product mass, in kg
 | `mu_product_mass` | finished luminaire and constituent material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product and constituent masses without product packaging; report packaging in separate rows. |
 | `mu_luminous_flux` | reference-flow scaling | outgoing artificial luminous flux | lumen | Use a photometric report for the complete declared luminaire configuration; do not substitute bare-lamp rated flux for luminaire output. |
 | `mu_lifetime` | reference-flow scaling | assigned operating lifetime | h | Use the manufacturer-declared luminaire life under stated conditions; for a non-replaceable source use the source-limited lifetime, and for a replaceable source use the structure lifetime. |
-| `mu_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh, then convert once using 1 kWh = 3.6 MJ and document voltage, grid geography, and loss boundary. |
+| `mu_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh, then convert once using 1 kWh = 3.6 MJ and document voltage, grid geography, and loss boundary. |
 | `mu_gas` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State temperature and pressure reference conditions and distinguish purchased gas from on-site generation. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
@@ -175,7 +175,7 @@ Record this atomic exchange when a polycarbonate optical or enclosure part is mo
 
 Record this atomic exchange for cutting, forming, moulding, joining, and fabrication auxiliaries inside the reporting facility; obtain the amount from batch material, meter, or waste records.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -336,7 +336,7 @@ Record this atomic exchange when aqueous cleaning, rinsing, or surface treatment
 
 Record this atomic exchange for pumps, booths, curing ovens, and treatment equipment attributable to the product; obtain the amount from batch material, meter, or waste records.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
@@ -495,7 +495,7 @@ Record this atomic exchange when PE-LD protective film or bag is delivered with 
 
 Record this atomic exchange for attributable assembly, electrical safety testing, photometric testing, and packaging; obtain the amount from batch material, meter, or waste records.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)

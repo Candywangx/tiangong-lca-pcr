@@ -502,8 +502,10 @@ Record the single polyethylene film exchange used for bags, sleeves, or wrapping
 
 Record paper labels attached to or packed with the declared product, converting label count with verified supplier mass when necessary.
 
-- Selected flow: Packaging label, paper `d5890643-6859-42b5-9e05-556b072c6a8c`
-- Flow property / unit: Mass / kg
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued label count multiplied by verified mass per label, less unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

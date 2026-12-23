@@ -100,7 +100,9 @@ Each conditional row is quantified if actually present. Document evidence-backed
 
 Accepted crude high-temperature coke-oven coal tar at receipt. Measure wet net mass, entrained water, solids, ash and elemental composition; obtain its upstream burden and separation boundary. The broad coal-tar identity has no default heating value.
 
-- Selected flow: Coal tar `7b09995f-2ee9-4584-b244-c2d84ea75585`
+Use this coal tar flow only if the coke-oven origin, crude grade and documented net calorific value of 33.453 MJ/kg agree on the same moisture basis. Retain the measured delivered mass. Do not assign the flow value to an untested batch.
+
+- Selected flow: Coal tar `176de006-c7be-47ad-be03-2ce15e99c6ff`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Collect same-period physical amount under cp_material; per reference flow.
 - Value mode: Foreground record (`foreground_record`)

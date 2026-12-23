@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `mu_net_product_mass` | 参考产品和 `as_finished_product` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 采用经校准称量或经核验的零部件质量汇总确定净质量；排除瓦楞纸箱、薄膜、托盘、说明书和其他发运包装。 |
 | `mu_material_mass` | 材料和废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用实测质量或转换为 kg 的库存质量；当原料形态、合金或组成和含水率对识别有实质影响时保留这些限定信息。 |
-| `mu_electricity_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按 1 kWh = 3.6 MJ 将电表电量从 kWh 转换为 MJ，并披露原始电表单位、电压等级、电网地理范围和共用电表分配。 |
+| `mu_electricity_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按 1 kWh = 3.6 MJ 将电表电量从 kWh 转换为 MJ，并披露原始电表单位、电压等级、电网地理范围和共用电表分配。 |
 | `mu_gas_volume` | 工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 对计量或供应商报告的气体体积说明参考温度和压力；不得将氧气和保护气合并为一个数量。 |
 | `mu_water_mass` | 工艺用水和废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先直接测量质量；按体积计量时，记录转换为 kg 所用的密度和参考条件。 |
 
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 
 记录切割、成形、机械加工、焊接、抽排和直接相关制造设备消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或依据制造设备和生产批次形成文件的设施总表分配量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -270,7 +270,7 @@ sync_with: pcr.en-US.md
 
 记录清洗线泵、通风、粉末施涂、固化和直接相关处理设备消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或依据表面处理线形成文件的设施总表分配量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -378,7 +378,7 @@ sync_with: pcr.en-US.md
 
 记录装配工具、调整设备、放行测试设备、分配至生产线的照明以及直接相关抽排所消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或依据装配与测试形成文件的设施总表分配量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -458,7 +458,7 @@ sync_with: pcr.en-US.md
 
 记录包裹、封装、捆扎、贴标和直接相关包装线设备消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或依据发运包装形成文件的设施总表分配量
 - 数值来源模式：前景记录（`foreground_record`）

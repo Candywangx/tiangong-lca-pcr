@@ -58,7 +58,7 @@ Native Abrasives is a Product at-plant production family with cutting-tool/abras
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh complete first-released bare wheels on a calibrated scale under declared configuration, moisture and temperature; cp_release records actual mass/count and unique release IDs. Never infer kg/item, density or lifetime from a secondary property. |
 | native_electricity | electricity; service_electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve native electrical extensive energy; convert raw kWh once at3.6MJ/kWh. This does not impose Mass/kg on utilities or an LHV interpretation of electricity. |
-| native_hydraulic | hydraulic_fluid | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Preserve native extensive volume; independently measure same-fluid composition/state density for physical mass; installed wet stock does not cancel actual new influx. |
+| native_hydraulic | hydraulic_fluid | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Retain metered volume in m3; independently measure same-fluid composition/state density for physical mass; installed wet stock does not cancel actual new influx. |
 
 ## 5. System Boundary
 
@@ -230,9 +230,11 @@ Whole actual natural gas burned in the industrial kiln and any actual gas dryer;
 
 ###### Whole hydraulic-fluid makeup (`hydraulic_fluid`)
 
-Receive the whole approved mineral- or synthetic-base hydraulic fluid with additives for the press. Native Volume/m3 applies; the selected identity fixes no grade, recipe or density. Keep new/used external receipts, installed charge, withdrawals, leakage and wet closing stock physically; retain all real inflow even when left in closing stock. Use independently measured actual-fluid density for the mass ledger; never infer it from the other variant’s1:1 properties.
+Receive the whole approved mineral- or synthetic-base hydraulic fluid with additives for the press. Record volume in m3; the selected identity fixes no grade, recipe or density. Keep new/used external receipts, installed charge, withdrawals, leakage and wet closing stock physically; retain all real inflow even when left in closing stock. Use independently measured actual-fluid density for the mass ledger; never infer it from the other variant’s1:1 properties.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use the single normalized a_i result defined in Section8; collect only original unnormalized records in cp_asset.
 - Value mode: `calculated_value`

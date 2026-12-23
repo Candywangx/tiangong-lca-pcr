@@ -185,9 +185,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "One whole mineral- or synthetic-base-oil hydraulic formulation with additives for power transmission/lubrication/heat transfer. Native Product uses Volume, not Mass; record externally supplied replenishment in m3 and circuit stocks/leaks/withdrawal separately. A mass balance requires independently measured density of this formulation at its real temperature, not water density or an assumed grade. This identity does not approve a supplier/viscosity or a water-glycol formulation. Internal circulation is not another supply."
+          description: "One whole mineral- or synthetic-base-oil hydraulic formulation with additives for power transmission/lubrication/heat transfer. Record this product by volume; record externally supplied replenishment in m3 and circuit stocks/leaks/withdrawal separately. A mass balance requires independently measured density of this formulation at its real temperature, not water density or an assumed grade. This identity does not approve a supplier/viscosity or a water-glycol formulation. Internal circulation is not another supply. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Use the same section-8 a_jc and disjoint s_jc results once; retain undivided raw records and physical V without a further Q division."
             value_mode: "calculated_value"
@@ -1026,7 +1026,7 @@ data_sources:
     used_for: "Separate receiving-site inspection, chemistry and bundle interior controls; same corporate group as Columbia City, no industry-wide acceptance or verified HC340LA receiver"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0f796146f9c2da1ea19e320fc694711897ac0003f16692df1f275bd557b3ea01"
+  source_sha256: "sha256:a652294da69b2f3dd86f26744e5ada40e72b70225a2a0b8dd70f66fc727e7e80"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8148"
@@ -1077,16 +1077,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42444"
+    - unit_id: "normative_42874"
       family: "allocation"
       span:
         start:
-          offset: 42444
-          line: 537
+          offset: 42874
+          line: 539
           column: 1
         end:
-          offset: 44830
-          line: 547
+          offset: 45260
+          line: 549
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_context | whole route | Use only an attributional study context in which allocation is required. Do not mix substitution/system expansion or automatic end-of-waste/zero-burden conventions with this inventory. Waste labels and sale prices alone decide neither burdens nor technical Product status. | `jrc-ilcd-2010` |\n| a_separate | each exchange | First separately meter dedicated scrap collection, shear, baling and supply operations and perform feasible real or virtual subdivision. Retain the original stamped-blank co-output and all source-steel quantities. Dedicated co-output finishing belongs to that co-output. Assign physically embodied HC340LA sheet and its inherited supplier burden by independently traced material content; do not purchase Fe/C/Mn/Si/Nb/Ti again as additional ingredients. | `jrc-ilcd-2010` |\n| a_physical | remaining multifunctional exchanges | For each still shared exchange establish the determining physical causal relation with functions using process evidence; different electricity, lubrication, transport and emission exchanges may need different criteria. Mass share is not a universal shortcut for press work or idle load. State equation, observations and uncertainty and conserve every raw numerator across functions. | `jrc-ilcd-2010` |\n| a_residual | genuinely residual common process | Only for exchanges unresolved after the preceding steps use co-function market values at the same common process gate, actual state and contemporaneous period. Reconcile downstream baling/conditioning/packaging/transport costs to that gate before deriving prices. State currencies, quantities and sensitivity; missing/zero/negative or incomparable values require methodological resolution, not an invented ratio. No fixed allocation share or arbitrary choice between physical and economic allocation. | `jrc-ilcd-2010` |\n| a_no_credit | recycling and external wastes | Scrap supply is not a substitute for virgin steel or a credited recycling service. Link each externally treated whole waste mixture to one real provider and retain source partitions as a non-additive analysis ledger. Avoid counting both a mixture and its contained metals/oil/water as separate exports or duplicating a provider’s included emissions. | `jrc-ilcd-2010` |\n\n"
       headings:
@@ -1105,12 +1105,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42444
-              line: 537
+              offset: 42874
+              line: 539
               column: 1
             end:
-              offset: 42484
-              line: 537
+              offset: 42914
+              line: 539
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1125,16 +1125,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58091"
+    - unit_id: "normative_58521"
       family: "validation"
       span:
         start:
-          offset: 58091
-          line: 587
+          offset: 58521
+          line: 589
           column: 1
         end:
-          offset: 59717
-          line: 597
+          offset: 60147
+          line: 599
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | whole route | Check the complete source-to-receiver supply route and exclusions; confirm one certified HC340LA stream and actual receiver agreement without automatic ReMA grade or virgin-steel substitution. | `un-cpc-2025`; `voestalpine-hsla-2024`; `rema-ferrous-2026` |\n| v_identity | every UUID and provider | Use only compatible native flow type/route/form/CAS/geography and all property/unit restrictions. Core Product identity unresolved means unavailable final native binding; auxiliary gaps remain specific named exchanges. Generic identity does not certify a provider. | `jrc-ilcd-2010` |\n| v_quantity | all cards and cohorts | Enforce one new first-release Q_c, complete WIP inheritance and disjoint service H_jc at original Q_c. Verify raw records are undivided and c_normalize_once is performed once; Q-zero produces no unit result. | `jrc-ilcd-2010` |\n| v_conservation | all physical interfaces | Independently close whole mass and relevant-element/oil/water ledgers with measured evidence, matched gates and every individual package from first receipt. Retain unexplained residuals; no two-unknown fit, mixture-origin duplication or internal transfer output. | `jrc-ilcd-2010` |\n| v_complete | all actual burdens | Verify dedicated/virtual subdivision, exchange-specific causality and only residual same-gate market allocation; conserve raw loads including failures. Confirm all observed chemicals/energy/packages/wastes/species and outsourced boundaries; unknowns never pass as zero. | `jrc-ilcd-2010` |\n\n"
       headings:
@@ -1153,12 +1153,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58091
-              line: 587
+              offset: 58521
+              line: 589
               column: 1
             end:
-              offset: 58113
-              line: 587
+              offset: 58543
+              line: 589
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1294,132 +1294,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_context"
       identity_kind: "explicit"
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 42557
-          line: 541
+          offset: 42987
+          line: 543
           column: 1
         end:
-          offset: 42877
-          line: 541
+          offset: 43307
+          line: 543
           column: 321
     - pointer: "/allocation_rules/1"
       rule_id: "a_separate"
       identity_kind: "explicit"
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 42878
-          line: 542
+          offset: 43308
+          line: 544
           column: 1
         end:
-          offset: 43382
-          line: 542
+          offset: 43812
+          line: 544
           column: 505
     - pointer: "/allocation_rules/2"
       rule_id: "a_physical"
       identity_kind: "explicit"
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 43383
-          line: 543
+          offset: 43813
+          line: 545
           column: 1
         end:
-          offset: 43838
-          line: 543
+          offset: 44268
+          line: 545
           column: 456
     - pointer: "/allocation_rules/3"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 43839
-          line: 544
+          offset: 44269
+          line: 546
           column: 1
         end:
-          offset: 44410
-          line: 544
+          offset: 44840
+          line: 546
           column: 572
     - pointer: "/allocation_rules/4"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 44411
-          line: 545
+          offset: 44841
+          line: 547
           column: 1
         end:
-          offset: 44828
-          line: 545
+          offset: 45258
+          line: 547
           column: 418
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 58186
-          line: 591
+          offset: 58616
+          line: 593
           column: 1
         end:
-          offset: 58468
-          line: 591
+          offset: 58898
+          line: 593
           column: 283
     - pointer: "/validation_rules/1"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 58469
-          line: 592
+          offset: 58899
+          line: 594
           column: 1
         end:
-          offset: 58794
-          line: 592
+          offset: 59224
+          line: 594
           column: 326
     - pointer: "/validation_rules/2"
       rule_id: "v_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 58795
-          line: 593
+          offset: 59225
+          line: 595
           column: 1
         end:
-          offset: 59061
-          line: 593
+          offset: 59491
+          line: 595
           column: 267
     - pointer: "/validation_rules/3"
       rule_id: "v_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 59062
-          line: 594
+          offset: 59492
+          line: 596
           column: 1
         end:
-          offset: 59389
-          line: 594
+          offset: 59819
+          line: 596
           column: 328
     - pointer: "/validation_rules/4"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 59390
-          line: 595
+          offset: 59820
+          line: 597
           column: 1
         end:
-          offset: 59715
-          line: 595
+          offset: 60145
+          line: 597
           column: 326
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1448,27 +1448,27 @@ normative_context:
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42444"
+      unit_id: "normative_42874"
       source_span:
         start:
-          offset: 42444
-          line: 537
+          offset: 42874
+          line: 539
           column: 1
         end:
-          offset: 42484
-          line: 537
+          offset: 42914
+          line: 539
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58091"
+      unit_id: "normative_58521"
       source_span:
         start:
-          offset: 58091
-          line: 587
+          offset: 58521
+          line: 589
           column: 1
         end:
-          offset: 58113
-          line: 587
+          offset: 58543
+          line: 589
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1477,5 +1477,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0f796146f9c2da1ea19e320fc694711897ac0003f16692df1f275bd557b3ea01"
-  generated_content_sha256: "sha256:d9194bcae8f1e8edac85c2f0b4e728df6d487853536c25ef1b1bdd00bcd07fdb"
+    sha256: "sha256:a652294da69b2f3dd86f26744e5ada40e72b70225a2a0b8dd70f66fc727e7e80"
+  generated_content_sha256: "sha256:c79e143ab6a53e347e5b6ca9e93bb0c76ed0cb896515184993412796d13beb95"

@@ -56,7 +56,7 @@ Product and gate — The reference product output row `reference_product` from p
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use the measured net mass of quality-conforming finished products. Exclude packaging and rejected units from the reference amount. |
 | `batch_normalization` | all inventory rows | Mass or row-specific property | per kg reference product | Divide the exchange total for the reporting period by the net mass of released conforming product from the same period and product configuration. |
-| `energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter kWh in source records and convert to MJ using 1 kWh = 3.6 MJ; disclose included transformer and distribution losses. |
+| `energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter kWh in source records and convert to MJ using 1 kWh = 3.6 MJ; disclose included transformer and distribution losses. |
 | `count_to_mass` | pieces recorded by count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counted products or packaging to mass only with a configuration-specific sampled mean mass and retain sample count, scale record, and sampling date. |
 | `water_mass` | process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass or volume records. If volume is converted to mass, retain measured density and temperature or state and justify the conversion. |
 
@@ -192,7 +192,7 @@ Record the applied coating product only when coating is part of the declared rou
 
 Record electricity consumed by configuration-applicable production, treatment, assembly, testing, packaging, and directly supporting equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered consumption, or documented equipment-meter allocation when a dedicated meter is unavailable
 - Value mode: Foreground record (`foreground_record`)

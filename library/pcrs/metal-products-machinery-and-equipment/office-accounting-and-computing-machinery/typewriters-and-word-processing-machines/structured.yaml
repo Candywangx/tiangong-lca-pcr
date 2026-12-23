@@ -219,10 +219,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "Measure electricity for receiving, assembly, adjustment, test and packing, including allocated facility overhead."
           amount:
@@ -286,12 +286,12 @@ process_inventory:
       waste:
         - row_id: steel_scrap
           role: "Steel scrap"
-          name: "Steel scrap"
+          name: "Metal scrap, steel"
           flow_type: "waste"
           flow_ref:
-            uuid: "980a386b-f76b-4348-bb6b-3aa992538ba1"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Include when segregated rejected steel components leave assembly as scrap; record alloy and destination."
+            uuid: "260c813e-2f33-46a4-a9f1-48ddb292864e"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Include when segregated rejected steel components leave assembly as scrap; record alloy and destination. Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream."
           amount:
             expression: "Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision."
             value_mode: "foreground_record"
@@ -463,7 +463,7 @@ data_sources:
     used_for: "Partial versus complete inventory disclosure; allocation hierarchy only. This PCR does not claim full standard conformance. independence_key: ghg-protocol-product-standard-2011"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dee748c17901a2492b278b694abfd1d0b9116f7ff86ef9f277eb6632caa48081"
+  source_sha256: "sha256:24da3eb77d4465a1216979d0c541dd87971bab64cfbb6f85beba392dbda7caf0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_3831"
@@ -514,16 +514,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15665"
+    - unit_id: "normative_15871"
       family: "allocation"
       span:
         start:
-          offset: 15665
-          line: 281
+          offset: 15871
+          line: 283
           column: 1
         end:
-          offset: 16544
-          line: 289
+          offset: 16750
+          line: 291
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | shared_processes | Avoid allocation through subdivision where feasible. Otherwise use a demonstrated physical relationship; justify an economic or other relationship when physical causality cannot be established. Disclose the method consistently. | ghg-protocol-product-standard-2011 |\n| allocation_site | assembly_overhead | Use measured line energy or validated operating-time shares for shared electricity. Include rework in the accepted output denominator; do not allocate burdens to unaccepted rejects as saleable machines. |  |\n| allocation_scrap | waste | Record waste mass and treatment separately. Do not deduct an assumed recycling credit from measured assembly exchanges; disclose any downstream recycling model separately. |  |\n\n"
       headings:
@@ -542,12 +542,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15665
-              line: 281
+              offset: 15871
+              line: 283
               column: 1
             end:
-              offset: 15705
-              line: 281
+              offset: 15911
+              line: 283
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -562,16 +562,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19735"
+    - unit_id: "normative_19941"
       family: "validation"
       span:
         start:
-          offset: 19735
-          line: 316
+          offset: 19941
+          line: 318
           column: 1
         end:
-          offset: 20484
-          line: 325
+          offset: 20690
+          line: 327
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_flow | Require all reference qualifiers, positive accepted mass and measured count-to-mass conversion. |  |\n| validate_coverage | inventory | Check BOM closure and every inclusion condition; no blanket zero for absent UUIDs, no combined utilities, and no duplicate assembly/subcomponent burdens. |  |\n| validate_units | amounts | Check kg and MJ normalization, protocol links, reporting periods and waste direction; reference_product must equal 1 kg. |  |\n| validate_boundary | dataset_claims | Reject a full-life-cycle comparison based only on this partial module; disclose upstream gaps and downstream scenarios. |  |\n\n"
       headings:
@@ -590,12 +590,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19735
-              line: 316
+              offset: 19941
+              line: 318
               column: 1
             end:
-              offset: 19757
-              line: 316
+              offset: 19963
+              line: 318
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -653,93 +653,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_15665"
+      unit_id: "normative_15871"
       source_span:
         start:
-          offset: 15778
-          line: 285
+          offset: 15984
+          line: 287
           column: 1
         end:
-          offset: 16088
-          line: 285
+          offset: 16294
+          line: 287
           column: 311
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_site"
       identity_kind: "explicit"
-      unit_id: "normative_15665"
+      unit_id: "normative_15871"
       source_span:
         start:
-          offset: 16089
-          line: 286
+          offset: 16295
+          line: 288
           column: 1
         end:
-          offset: 16336
-          line: 286
+          offset: 16542
+          line: 288
           column: 248
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_15665"
+      unit_id: "normative_15871"
       source_span:
         start:
-          offset: 16337
-          line: 287
+          offset: 16543
+          line: 289
           column: 1
         end:
-          offset: 16542
-          line: 287
+          offset: 16748
+          line: 289
           column: 206
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_19735"
+      unit_id: "normative_19941"
       source_span:
         start:
-          offset: 19830
-          line: 320
+          offset: 20036
+          line: 322
           column: 1
         end:
-          offset: 19970
-          line: 320
+          offset: 20176
+          line: 322
           column: 141
     - pointer: "/validation_rules/1"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_19735"
+      unit_id: "normative_19941"
       source_span:
         start:
-          offset: 19971
-          line: 321
+          offset: 20177
+          line: 323
           column: 1
         end:
-          offset: 20163
-          line: 321
+          offset: 20369
+          line: 323
           column: 193
     - pointer: "/validation_rules/2"
       rule_id: "validate_units"
       identity_kind: "explicit"
-      unit_id: "normative_19735"
+      unit_id: "normative_19941"
       source_span:
         start:
-          offset: 20164
-          line: 322
+          offset: 20370
+          line: 324
           column: 1
         end:
-          offset: 20318
-          line: 322
+          offset: 20524
+          line: 324
           column: 155
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_19735"
+      unit_id: "normative_19941"
       source_span:
         start:
-          offset: 20319
-          line: 323
+          offset: 20525
+          line: 325
           column: 1
         end:
-          offset: 20482
-          line: 323
+          offset: 20688
+          line: 325
           column: 164
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -768,27 +768,27 @@ normative_context:
           column: 111
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15665"
+      unit_id: "normative_15871"
       source_span:
         start:
-          offset: 15665
-          line: 281
+          offset: 15871
+          line: 283
           column: 1
         end:
-          offset: 15705
-          line: 281
+          offset: 15911
+          line: 283
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19735"
+      unit_id: "normative_19941"
       source_span:
         start:
-          offset: 19735
-          line: 316
+          offset: 19941
+          line: 318
           column: 1
         end:
-          offset: 19757
-          line: 316
+          offset: 19963
+          line: 318
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -797,5 +797,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dee748c17901a2492b278b694abfd1d0b9116f7ff86ef9f277eb6632caa48081"
-  generated_content_sha256: "sha256:b4a3729b56936aaf9b6f91ffb1c246d314d4881385a163004ba2210a3d784990"
+    sha256: "sha256:24da3eb77d4465a1216979d0c541dd87971bab64cfbb6f85beba392dbda7caf0"
+  generated_content_sha256: "sha256:0406270f1e5d5667e63d229570d3f68bb7918a5730e7c49e9341aa7c305f4c01"

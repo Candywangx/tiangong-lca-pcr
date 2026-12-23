@@ -95,7 +95,9 @@ Keep separate operational records within the single accounting process for intak
 
 Use for owner-supplied unpopulated rigid single- or double-sided boards when the actual construction matches the native flow. Link lot, material, board layer class and net mass to the job. Record any distinct multilayer or flexible board separately.
 
-- Selected flow: Bare rigid single- or double-sided PCB `b1ef3167-cee7-5ed1-bd78-984ef71812e3`
+Require a finished bare printed wiring board of the stated layer count. Exclude populated assemblies, unprocessed laminates and mounting services.
+
+- Selected flow: Printed Wire Board `a8bd954c-59b3-4317-b4de-02a17d6da5ca`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Divide attributable cohort net mass by N.
 - Value mode: Calculated value (`calculated_value`)
@@ -209,7 +211,9 @@ Use for a single-use corrugated carton consumed by the workshop for this handbac
 
 Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply.
+
+- Selected flow: Electricity, alternating current, low voltage `61076dd1-4ccb-5298-89df-6a5d318f1eeb`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Multiply attributable cohort kWh by 3.6, then divide by N for MJ per reference flow.
 - Value mode: Calculated value (`calculated_value`)

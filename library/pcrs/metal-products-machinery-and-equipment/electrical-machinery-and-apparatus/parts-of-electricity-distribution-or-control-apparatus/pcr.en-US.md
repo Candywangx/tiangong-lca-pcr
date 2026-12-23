@@ -57,7 +57,7 @@ Product and gate — Exactly 1 kg of the declared reference product flow realize
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and mass-based rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize inventory to 1 kg net mass of accepted finished parts. Use dry or as-received mass consistently as declared; exclude packaging and rejects from the denominator. |
-| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the meter basis and convert kWh to MJ with 1 kWh = 3.6 MJ. Do not include upstream grid emissions as direct elementary flows. |
+| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter basis and convert kWh to MJ with 1 kWh = 3.6 MJ. Do not include upstream grid emissions as direct elementary flows. |
 | `gas_volume_basis` | gaseous natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at declared temperature and pressure; retain any normal- or standard-cubic-metre reference condition and conversion. |
 | `water_mass_basis` | process water and aqueous wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass metering. Convert volume only with recorded volume, density assumption, temperature and formula. |
 
@@ -128,8 +128,8 @@ Record this row only for a steel-sheet route. Its UUID remains unresolved after 
 
 Record electricity delivered to all included production and allocated site-support equipment. Exclude upstream generation emissions from direct outputs.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or production-accounted purchased electricity attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

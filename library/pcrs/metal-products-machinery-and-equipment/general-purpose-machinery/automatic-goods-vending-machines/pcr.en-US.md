@@ -130,8 +130,10 @@ Record one purchased condensing-unit assembly only for a refrigerated or combina
 
 Record the mass of the declared electric motor installed for dispensing or fan duty; distinguish multiple motors in the raw bill of materials before aggregation to this identical-flow row.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: summed installed mass of electric motors in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -205,7 +207,7 @@ Record the single embedded payment or authorization module installed in the decl
 
 Record electricity metered for final assembly, firmware loading and factory acceptance testing; upstream grid emissions are not direct elementary outputs of this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered kWh attributable to the model-specific batch multiplied by 3.6 MJ/kWh and divided by accepted machines
 - Value mode: Calculated value (`calculated_value`)
@@ -235,8 +237,10 @@ Record water only when it crosses the foreground boundary for machine or test-fi
 
 Record only when the accepted machine is charged with R404A; do not combine with another refrigerant species.
 
-- Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
-- Flow property / unit: Mass / kg
+Verify the blend on the charging record. Account for the actual external R404A supply separately from internal recovery, charge retained in equipment and releases to air.
+
+- Selected flow: Refrigerant, R404A `018d691a-2822-4ccf-aa99-d81a32b0ccef`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: cylinder-mass decrease attributable to accepted R404A machines, reconciled to installed charge, recovery and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)

@@ -93,7 +93,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve the meter record in kWh and convert to the Tiangong reference unit using 3.6 MJ per kWh; state whether auxiliaries and internal distribution losses are included."
   - id: water_mass_conversion
@@ -173,11 +173,11 @@ process_inventory:
             ranges: []
         - row_id: dr_electricity
           role: "Electricity for preparation equipment"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Include separately metered or allocated electricity for drawing drives, annealing when electric, cleaning, pumps, filtration, exhaust and preparation-area auxiliaries. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "measured preparation-area electricity converted from kWh to MJ"
@@ -473,11 +473,11 @@ process_inventory:
             ranges: []
         - row_id: st_electricity
           role: "Electricity for stranding and finishing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Include electricity for stranding, bunching, braiding, compaction, take-up, inspection, rework and directly associated exhaust and controls. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "measured line electricity plus causally allocated directly associated auxiliaries, converted from kWh to MJ"
@@ -777,7 +777,7 @@ data_sources:
     used_for: "Aluminium rod-to-wire drawing and formation of electrical conductor by stranding several wires"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:427f3ae314a06d5944f094972be6b26857329fe3500da0463eb58a5ee1112bb5"
+  source_sha256: "sha256:f3a4ee82a1d176c609fcd51aced0ac5a8243a945689f82f3169fa5ef14312d5d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6672"
@@ -828,15 +828,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29348"
+    - unit_id: "normative_29390"
       family: "allocation"
       span:
         start:
-          offset: 29348
+          offset: 29390
           line: 467
           column: 1
         end:
-          offset: 30604
+          offset: 30646
           line: 476
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | independently metered lines and process steps | Avoid allocation by subdividing preparation and stranding operations and by using line meters, batch records and material issues whenever practicable. |  |\n| `allocation_rework` | internal rework | Keep same-period rework circulating within the process inventory. Count only net external inputs, accepted product, waste leaving the foreground and period-end stock change. |  |\n| `allocation_scrap` | copper or aluminium scrap | Report segregated scrap as a waste output at the measured foreground boundary. Do not subtract an avoided primary-metal burden or recycling credit inside this foreground inventory; apply any downstream recycling method outside the PCR foreground and disclose it. |  |\n| `allocation_shared_services` | shared electricity, water, fuel and auxiliaries | Allocate shared services first by a measured causal driver such as line meter, machine time, throughput or furnace load. If no causal driver is available, use accepted product mass, document the affected share and test sensitivity for materially different conductor constructions. |  |\n\n"
@@ -856,11 +856,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29348
+              offset: 29390
               line: 467
               column: 1
             end:
-              offset: 29388
+              offset: 29430
               line: 467
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -876,15 +876,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38680"
+    - unit_id: "normative_38722"
       family: "validation"
       span:
         start:
-          offset: 38680
+          offset: 38722
           line: 511
           column: 1
         end:
-          offset: 40853
+          offset: 40895
           line: 524
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_flow` | functional unit and reference output | Confirm exactly 1,000 kg accepted bare product, carrier tare and packaging excluded, with every required qualifier declared. | `un-cpc-3-0-structure-2025`; `nist-wire-cable-terminology-circular-37` |\n| `validation_scope` | product eligibility | Reject datasets for insulated, optical-fibre, iron/steel-rope or non-copper/non-aluminium-core products and reject solid wire sold without stranding. | `un-cpc-3-0-structure-2025`; `nist-wire-cable-terminology-circular-37` |\n| `validation_process_map` | process coverage | Require `stranding_and_finishing`; require `wire_preparation` only when drawing, annealing, degreasing or cleaning is performed on site, and verify that upstream data do not duplicate those steps. | `us-epa-nonferrous-forming-guidance-1989`; `aluminum-association-processing-101` |\n| `validation_atomic_flows` | inventory structure | Confirm every selected flow is one product, waste or elementary exchange; reject combined utilities, fuels, chemicals, packaging, wastes or emissions. |  |\n| `validation_metal_balance` | copper and aluminium mass balance | Reconcile each conductor metal independently and require the site to define, justify and investigate its material unexplained-loss threshold; never offset a copper difference with aluminium. |  |\n| `validation_energy_and_water` | electricity, gas and water | Verify electricity conversion, gas reference conditions, water-density conversion, meter coverage and internal-recycle treatment; reject double-counted recirculation. |  |\n| `validation_scrap_allocation` | scrap and rework | Confirm internal rework is netted within the process, outgoing scrap is measured, destinations are disclosed and no avoided burden is subtracted inside the foreground. |  |\n| `validation_uuid_and_sources` | identity and evidence | Verify every UUID at public state 100 with matching flow type, property and unit group; require explicit unresolved metadata for UUID-empty rows and original-text evidence for any future external numeric range. |  |\n\n"
@@ -904,11 +904,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38680
+              offset: 38722
               line: 511
               column: 1
             end:
-              offset: 38702
+              offset: 38744
               line: 511
               column: 23
           text: "## 9. Validation Rules"
@@ -980,157 +980,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_29348"
+      unit_id: "normative_29390"
       source_span:
         start:
-          offset: 29461
+          offset: 29503
           line: 471
           column: 1
         end:
-          offset: 29693
+          offset: 29735
           line: 471
           column: 233
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_29348"
+      unit_id: "normative_29390"
       source_span:
         start:
-          offset: 29694
+          offset: 29736
           line: 472
           column: 1
         end:
-          offset: 29914
+          offset: 29956
           line: 472
           column: 221
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_29348"
+      unit_id: "normative_29390"
       source_span:
         start:
-          offset: 29915
+          offset: 29957
           line: 473
           column: 1
         end:
-          offset: 30233
+          offset: 30275
           line: 473
           column: 319
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_29348"
+      unit_id: "normative_29390"
       source_span:
         start:
-          offset: 30234
+          offset: 30276
           line: 474
           column: 1
         end:
-          offset: 30602
+          offset: 30644
           line: 474
           column: 369
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 38775
+          offset: 38817
           line: 515
           column: 1
         end:
-          offset: 39045
+          offset: 39087
           line: 515
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 39046
+          offset: 39088
           line: 516
           column: 1
         end:
-          offset: 39315
+          offset: 39357
           line: 516
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 39316
+          offset: 39358
           line: 517
           column: 1
         end:
-          offset: 39645
+          offset: 39687
           line: 517
           column: 330
     - pointer: "/validation_rules/3"
       rule_id: "validation_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 39646
+          offset: 39688
           line: 518
           column: 1
         end:
-          offset: 39853
+          offset: 39895
           line: 518
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "validation_metal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 39854
+          offset: 39896
           line: 519
           column: 1
         end:
-          offset: 40116
+          offset: 40158
           line: 519
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validation_energy_and_water"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 40117
+          offset: 40159
           line: 520
           column: 1
         end:
-          offset: 40351
+          offset: 40393
           line: 520
           column: 235
     - pointer: "/validation_rules/6"
       rule_id: "validation_scrap_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 40352
+          offset: 40394
           line: 521
           column: 1
         end:
-          offset: 40577
+          offset: 40619
           line: 521
           column: 226
     - pointer: "/validation_rules/7"
       rule_id: "validation_uuid_and_sources"
       identity_kind: "explicit"
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 40578
+          offset: 40620
           line: 522
           column: 1
         end:
-          offset: 40851
+          offset: 40893
           line: 522
           column: 274
   diagnostics:
@@ -1160,26 +1160,26 @@ normative_context:
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29348"
+      unit_id: "normative_29390"
       source_span:
         start:
-          offset: 29348
+          offset: 29390
           line: 467
           column: 1
         end:
-          offset: 29388
+          offset: 29430
           line: 467
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38680"
+      unit_id: "normative_38722"
       source_span:
         start:
-          offset: 38680
+          offset: 38722
           line: 511
           column: 1
         end:
-          offset: 38702
+          offset: 38744
           line: 511
           column: 23
 projection_metadata:
@@ -1189,5 +1189,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:427f3ae314a06d5944f094972be6b26857329fe3500da0463eb58a5ee1112bb5"
-  generated_content_sha256: "sha256:92f63bfe7839760a749c508be5e430c5829b258a5e25a1f17cc9628c6f2cfa55"
+    sha256: "sha256:f3a4ee82a1d176c609fcd51aced0ac5a8243a945689f82f3169fa5ef14312d5d"
+  generated_content_sha256: "sha256:02f9205af5dc5003b5523e1c711a564f55ab820c5306118c5eb2bb4cccab4492"

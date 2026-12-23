@@ -618,12 +618,12 @@ process_inventory:
       product:
         - row_id: electricity
           role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Only for verified <1 kV end-use AC supply; metered kWh × 3.6 to native MJ; exclude own-generated and supplier-contained power."
+          description: "Only for verified <1 kV end-use AC supply; metered kWh × 3.6 to native MJ; exclude own-generated and supplier-contained power. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately."
           amount:
             expression: "Allocated native quantity for the full cohort / Q; Only for verified <1 kV end-use AC supply; metered kWh × 3.6 to native MJ; exclude own-generated and supplier-contained power."
             value_mode: "calculated_value"
@@ -1475,7 +1475,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment-route context only; global bed-day averages and waste percentages are not used as inventory defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4c82ad2b97c7f86eadf29d0246a03de4c64145f7e246636d78ec30c371c7997c"
+  source_sha256: "sha256:fe1941471735405b1ab28d53b73ae4fd15bcf5e5d63d5c54b00f4f4e9dfa5f33"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6436"
@@ -1526,16 +1526,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49411"
+    - unit_id: "normative_49593"
       family: "allocation"
       span:
         start:
-          offset: 49411
-          line: 909
+          offset: 49593
+          line: 911
           column: 1
         end:
-          offset: 51718
-          line: 922
+          offset: 51900
+          line: 924
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nFirst assign patient-specific medicines, disposables and device/procedure use directly; subdivide metered zones and support departments where possible. For unavoidable common burdens use a demonstrated physical driver: metered energy/load for utilities, sterilizer load/cycle for sterile supply, measured linen mass for laundry, actual food quantity for nutrition, theatre occupancy/equipment time for procedures, and occupied plus attributable readiness area-time for wards and capital. The GHG allocation hierarchy supports this general approach; the specific drivers are foreground protocol choices requiring validation, not WHO-prescribed hospital factors (`ghg-product-2011`).\n\nFor each common pool retain total burden B, a nonnegative weight w for each beneficiary, W = sum(w) > 0, and share B × w/W; shares must sum to the complete pool and include out-of-scope recipients, standby, cancelled work and losses. Economic allocation is a disclosed sensitivity only if a defensible physical relation cannot be established; no revenue, procedure count, childbirth count or bed-day is automatically a physical relation. Allocate capital using verified lifetime service, actual utilization and attributable readiness; do not assume a fixed reuse or amortization life.\n\nMother and newborn are patients, not saleable co-products. Assign direct resources to each record; split common resources once by evidenced driver or report one explicitly linked package. Never count maternal episode, delivery event and newborn as three identical reference outputs. Failed procedures, complications, stillbirths and deaths remain in their actual cohort; do not remove their burdens to improve apparent efficiency. Report cohort composition before comparing pathways.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_hierarchy | all shared pools | Avoid allocation by direct assignment/subdivision first; require a demonstrated physical relationship before choosing an allocation driver. | ghg-product-2011 |\n| a_validation | support and mother/newborn pools | Validate protocol-specific driver, positive complete-pool denominator and nonoverlapping shares; no universal bed-day, procedure or childbirth factor. | ghg-product-2011; who-maternal-2016 |\n\n"
       headings:
@@ -1554,12 +1554,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49411
-              line: 909
+              offset: 49593
+              line: 911
               column: 1
             end:
-              offset: 49451
-              line: 909
+              offset: 49633
+              line: 911
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1574,16 +1574,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_74934"
+    - unit_id: "normative_75116"
       family: "validation"
       span:
         start:
-          offset: 74934
-          line: 966
+          offset: 75116
+          line: 968
           column: 1
         end:
-          offset: 76018
-          line: 972
+          offset: 76200
+          line: 974
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q, a supplier R or an allocation W is missing, zero or negative; check unique spells, finite quantities and full episode coverage. Check all required qualifiers, service direction, atomic flow names, native dimensions and one-time allocation. Reconcile stock, mother/newborn linkage, capital lifetime shares and each waste/gas balance. Flag unresolved database identities and incomplete supplier/clinical scope explicitly; a passing syntax or measurement check is not clinical, scientific or methodology approval.\n\nVerify independent strata for no delivery, vaginal delivery, caesarean delivery and non-obstetric gynaecological pathways, with actual severity and ICU use disclosed; do not assume each stratum occurs at every facility. Declare case, bed-day, operation and childbirth denominators separately and preserve multiple births as one maternal delivery event. Treatment is modelled as delivered, not selected to reduce environmental impacts. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-maternal-2016`; `who-waste-2024`.\n\n"
       headings:
@@ -1602,12 +1602,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 74934
-              line: 966
+              offset: 75116
+              line: 968
               column: 1
             end:
-              offset: 74956
-              line: 966
+              offset: 75138
+              line: 968
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1691,93 +1691,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 49453
-          line: 911
+          offset: 49635
+          line: 913
           column: 1
         end:
-          offset: 50134
-          line: 911
+          offset: 50316
+          line: 913
           column: 682
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 50136
-          line: 913
+          offset: 50318
+          line: 915
           column: 1
         end:
-          offset: 50720
-          line: 913
+          offset: 50902
+          line: 915
           column: 585
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 50722
-          line: 915
+          offset: 50904
+          line: 917
           column: 1
         end:
-          offset: 51205
-          line: 915
+          offset: 51387
+          line: 917
           column: 484
     - pointer: "/allocation_rules/3"
       rule_id: "a_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 51278
-          line: 919
+          offset: 51460
+          line: 921
           column: 1
         end:
-          offset: 51473
-          line: 919
+          offset: 51655
+          line: 921
           column: 196
     - pointer: "/allocation_rules/4"
       rule_id: "a_validation"
       identity_kind: "explicit"
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 51474
-          line: 920
+          offset: 51656
+          line: 922
           column: 1
         end:
-          offset: 51716
-          line: 920
+          offset: 51898
+          line: 922
           column: 243
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_74934"
+      unit_id: "normative_75116"
       source_span:
         start:
-          offset: 74958
-          line: 968
+          offset: 75140
+          line: 970
           column: 1
         end:
-          offset: 75497
-          line: 968
+          offset: 75679
+          line: 970
           column: 540
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_74934"
+      unit_id: "normative_75116"
       source_span:
         start:
-          offset: 75499
-          line: 970
+          offset: 75681
+          line: 972
           column: 1
         end:
-          offset: 76016
-          line: 970
+          offset: 76198
+          line: 972
           column: 518
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1866,87 +1866,87 @@ normative_context:
           column: 270
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 49411
-          line: 909
+          offset: 49593
+          line: 911
           column: 1
         end:
-          offset: 49451
-          line: 909
+          offset: 49633
+          line: 911
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 49453
-          line: 911
+          offset: 49635
+          line: 913
           column: 1
         end:
-          offset: 50134
-          line: 911
+          offset: 50316
+          line: 913
           column: 682
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 50136
-          line: 913
+          offset: 50318
+          line: 915
           column: 1
         end:
-          offset: 50720
-          line: 913
+          offset: 50902
+          line: 915
           column: 585
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 50722
-          line: 915
+          offset: 50904
+          line: 917
           column: 1
         end:
-          offset: 51205
-          line: 915
+          offset: 51387
+          line: 917
           column: 484
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 51278
-          line: 919
+          offset: 51460
+          line: 921
           column: 1
         end:
-          offset: 51473
-          line: 919
+          offset: 51655
+          line: 921
           column: 196
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_49411"
+      unit_id: "normative_49593"
       source_span:
         start:
-          offset: 51474
-          line: 920
+          offset: 51656
+          line: 922
           column: 1
         end:
-          offset: 51716
-          line: 920
+          offset: 51898
+          line: 922
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_74934"
+      unit_id: "normative_75116"
       source_span:
         start:
-          offset: 74934
-          line: 966
+          offset: 75116
+          line: 968
           column: 1
         end:
-          offset: 74956
-          line: 966
+          offset: 75138
+          line: 968
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1955,5 +1955,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4c82ad2b97c7f86eadf29d0246a03de4c64145f7e246636d78ec30c371c7997c"
-  generated_content_sha256: "sha256:2ee1ae8410b96e336574bc179bcee28fe40eca104b9129c0137f354e71e4fe67"
+    sha256: "sha256:fe1941471735405b1ab28d53b73ae4fd15bcf5e5d63d5c54b00f4f4e9dfa5f33"
+  generated_content_sha256: "sha256:d6ca8470ef23768ada73d0b0035a340ee048162008e22fc14bfc9ab912605150"

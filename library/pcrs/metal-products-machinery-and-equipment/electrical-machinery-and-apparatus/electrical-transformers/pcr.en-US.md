@@ -58,7 +58,7 @@ Product and gate — One complete factory-tested transformer required to provide
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | Finished transformer reference flow | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Record exactly one accepted, factory-tested transformer as the quantitative reference; report its measured total mass separately as a required qualifier. |
 | `material_mass_balance` | Material inputs and solid or liquid wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh or derive mass from traceable receipts and product-specific issue and return records; reconcile input material with incorporated mass, recoverable scrap, other documented loss, and stock change without forcing unlike materials into one balance. |
-| `electricity_energy_basis` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ only by multiplying by 3.6; exclude use-phase transformer losses and state the meter boundary and loss treatment. |
+| `electricity_energy_basis` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ only by multiplying by 3.6; exclude use-phase transformer losses and state the meter boundary and loss treatment. |
 | `gas_volume_basis` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record delivered or metered volume at declared reference temperature and pressure; do not combine the two gases or convert mass and volume without a documented composition and conversion basis. |
 | `factory_test_separation` | Factory acceptance and routine testing | Measured energy and electrical test results | MJ; W; kVA; V; Hz | Record test-bay electricity in manufacturing electricity, while no-load and load-loss results remain product-performance metadata and must not be added as manufacturing energy. |
 
@@ -221,8 +221,8 @@ Record the purchased transformer-specific structural subassembly when it crosses
 
 Record electricity delivered to the declared manufacturing and factory-test meter boundary. Exclude electricity attributable to downstream transformer operation.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered manufacturing and factory-test electricity allocated by traceable submeter or documented causal allocation, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

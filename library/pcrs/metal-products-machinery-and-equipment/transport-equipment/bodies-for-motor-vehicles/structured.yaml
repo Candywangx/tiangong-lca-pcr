@@ -179,9 +179,9 @@ process_inventory:
           name: "Steel scrap, offcuts"
           flow_type: "waste"
           flow_ref:
-            uuid: "ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b"
-          property_unit: "Mass / kg"
-          description: "Weigh segregated steel cut-offs leaving forming and joining; distinguish them from returned reusable sheet."
+            uuid: "57ac39af-dc0e-4c66-b357-56a68b7d892b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh segregated steel cut-offs leaving forming and joining; distinguish them from returned reusable sheet. Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate."
           amount:
             expression: "Weighed steel offcuts per one accepted finished unit."
             value_mode: "foreground_record"
@@ -203,12 +203,12 @@ process_inventory:
       product:
         - row_id: process_water
           role: "Industrial production water"
-          name: "Production water for industrial use"
+          name: "Water for industrial use"
           flow_type: "product"
           flow_ref:
-            uuid: "72dcdee6-846a-455a-95d1-942aa7ad3730"
-          property_unit: "Mass / kg"
-          description: "Include water entering surface preparation and rinsing only when the delivered body is coated; measure the supplied mass."
+            uuid: "81960a30-5488-4358-a28a-a0ee1f43f0f2"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include water entering surface preparation and rinsing only when the delivered body is coated; measure the supplied mass. Confirm the supplied industrial water quality and treatment boundary. Exclude internal circulation and separately recorded abstraction."
           amount:
             expression: "Metered or weighed water per one accepted finished unit."
             value_mode: "foreground_record"
@@ -503,7 +503,7 @@ data_sources:
     used_for: "Coating sequence after body assembly, surface preparation, paint-booth water and coating inputs; no general body material quantities or allocation factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0e4eed15bb3703d0a5915bf407d82160f8ea1ab7f42305775638d25ab533ab79"
+  source_sha256: "sha256:34031b7608cbf48c09d60670145c9bbfb1b33cbafa2863c997b5cb6ae1adfce3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_3975"
@@ -554,16 +554,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13936"
+    - unit_id: "normative_14362"
       family: "allocation"
       span:
         start:
-          offset: 13936
-          line: 275
+          offset: 14362
+          line: 279
           column: 1
         end:
-          offset: 14772
-          line: 283
+          offset: 15198
+          line: 287
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_subdivide` | shared body and vehicle operations | Subdivide body-forming, joining and coating records from downstream vehicle assembly where measured records allow. | `edag-silverado-body-lca-2018` |\n| `allocate_metered` | shared meters and batches | Assign shared electricity, gas, water and material issues to accepted bodies using the documented meter period, line or batch counts and configuration mix; disclose the allocation key and reject untraceable assignment. | `edag-silverado-body-lca-2018` |\n| `allocate_scrap` | recovered steel offcuts | Record steel offcuts once as waste to their actual treatment route; do not give an undocumented avoided-production credit. | `edag-silverado-body-lca-2018` |\n\n"
       headings:
@@ -582,12 +582,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13936
-              line: 275
+              offset: 14362
+              line: 279
               column: 1
             end:
-              offset: 13976
-              line: 275
+              offset: 14402
+              line: 279
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -602,16 +602,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19309"
+    - unit_id: "normative_19735"
       family: "validation"
       span:
         start:
-          offset: 19309
-          line: 312
+          offset: 19735
+          line: 316
           column: 1
         end:
-          offset: 20281
-          line: 321
+          offset: 20707
+          line: 325
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | `body_output` | Confirm one accepted body with measured M kg and the same configuration and coating state across reference and inventory. | `edag-silverado-body-lca-2018` |\n| `validate_boundary` | body versus vehicle | Reject datasets that include complete-vehicle assembly, chassis, engine or downstream use inside the body reference. | `un-cpc3-notes-2025`; `edag-silverado-body-lca-2018` |\n| `validate_conditions` | conditional rows | Require route evidence for aluminium sheet, coating water, basecoat, oven gas and effluent when those rows are included; absent routes are disclosed. | `edag-silverado-body-lca-2018`; `epa-auto-ria-2004` |\n| `validate_records` | all rows | Match each amount to a dated protocol record, check unit and direction, and disclose unresolved flow UUIDs and missing upstream datasets. | `edag-silverado-body-lca-2018` |\n\n"
       headings:
@@ -630,12 +630,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19309
-              line: 312
+              offset: 19735
+              line: 316
               column: 1
             end:
-              offset: 19331
-              line: 312
+              offset: 19757
+              line: 316
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -693,93 +693,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_13936"
+      unit_id: "normative_14362"
       source_span:
         start:
-          offset: 14049
-          line: 279
+          offset: 14475
+          line: 283
           column: 1
         end:
-          offset: 14260
-          line: 279
+          offset: 14686
+          line: 283
           column: 212
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_metered"
       identity_kind: "explicit"
-      unit_id: "normative_13936"
+      unit_id: "normative_14362"
       source_span:
         start:
-          offset: 14261
-          line: 280
+          offset: 14687
+          line: 284
           column: 1
         end:
-          offset: 14565
-          line: 280
+          offset: 14991
+          line: 284
           column: 305
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_13936"
+      unit_id: "normative_14362"
       source_span:
         start:
-          offset: 14566
-          line: 281
+          offset: 14992
+          line: 285
           column: 1
         end:
-          offset: 14770
-          line: 281
+          offset: 15196
+          line: 285
           column: 205
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_19309"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19404
-          line: 316
+          offset: 19830
+          line: 320
           column: 1
         end:
-          offset: 19601
-          line: 316
+          offset: 20027
+          line: 320
           column: 198
     - pointer: "/validation_rules/1"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_19309"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19602
-          line: 317
+          offset: 20028
+          line: 321
           column: 1
         end:
-          offset: 19821
-          line: 317
+          offset: 20247
+          line: 321
           column: 220
     - pointer: "/validation_rules/2"
       rule_id: "validate_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_19309"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19822
-          line: 318
+          offset: 20248
+          line: 322
           column: 1
         end:
-          offset: 20072
-          line: 318
+          offset: 20498
+          line: 322
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_records"
       identity_kind: "explicit"
-      unit_id: "normative_19309"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 20073
-          line: 319
+          offset: 20499
+          line: 323
           column: 1
         end:
-          offset: 20279
-          line: 319
+          offset: 20705
+          line: 323
           column: 207
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -808,27 +808,27 @@ normative_context:
           column: 148
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13936"
+      unit_id: "normative_14362"
       source_span:
         start:
-          offset: 13936
-          line: 275
+          offset: 14362
+          line: 279
           column: 1
         end:
-          offset: 13976
-          line: 275
+          offset: 14402
+          line: 279
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19309"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19309
-          line: 312
+          offset: 19735
+          line: 316
           column: 1
         end:
-          offset: 19331
-          line: 312
+          offset: 19757
+          line: 316
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -837,5 +837,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0e4eed15bb3703d0a5915bf407d82160f8ea1ab7f42305775638d25ab533ab79"
-  generated_content_sha256: "sha256:1ee4e71d7101714eaeec27b50e5c534b307f16427304c2880193df62a5218245"
+    sha256: "sha256:34031b7608cbf48c09d60670145c9bbfb1b33cbafa2863c997b5cb6ae1adfce3"
+  generated_content_sha256: "sha256:25ab212bd2991fa635e6ac8f5029b1cfcafb811af71b55b8ab24cde24248e009"

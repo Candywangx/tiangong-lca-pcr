@@ -215,16 +215,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: hatchery_and_nursery_inputs
-          role: "Hatchery and nursery inputs"
-          name: "Fry feed ; Fresh bait ; Process water ; Electricity ; route-specific live feed, seawater, oxygen, chemicals, and nursery materials selected from site records"
+        - row_id: nursery_electricity
+          role: "Hatchery and nursery — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "3b09065d-9675-4dad-8d0e-1035b5cca324"
-          property_unit: "Mass, volume, energy, or count / kg, g, L, m3, kWh, dose, or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Attribute life-support equipment to the nursery batch. Record each live feed species, chemical and nursery material separately. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "measured hatchery feed, live feed, water, electricity, oxygen, chemicals, and nursery materials by batch, life stage, and basis"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -236,15 +236,117 @@ process_inventory:
               source_ids:
                 - asc-feed-standard-2026
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "5000"
-                unit: "kg, m3, kWh, dose, or item/1,000 kg marketable product"
-                basis: "broad first-pass hatchery and nursery input check"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: nursery_water
+          role: "Hatchery and nursery — treated process water"
+          name: "Process Water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hatchery_nursery_input_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_fry_feed
+          role: "Hatchery and nursery — fry feed supplied"
+          name: "Fry feed"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3b09065d-9675-4dad-8d0e-1035b5cca324"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use net feed issued by formulation and batch only when the supplied fry feed is suitable for the species and life stage. Record other formulated feeds separately."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hatchery_nursery_input_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_bait
+          role: "Hatchery and nursery — fresh hatchery bait"
+          name: "Fresh bait"
+          flow_type: "product"
+          flow_ref:
+            uuid: "40685ba7-0e7f-41bc-92b0-cec9e6696f19"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Weigh fresh bait issued for hatchery feeding, net of returns. Keep live feed and prepared feed separate."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hatchery_nursery_input_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_oxygen
+          role: "Hatchery and nursery — supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use metered gas volume at declared conditions. Convert from mass only with documented gas density on the same pressure and temperature basis. Exclude electricity for on-site aeration."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hatchery_nursery_input_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_culture_water
+          role: "Hatchery and nursery — untreated seawater intake"
+          name: "Seawater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "30b66d0f-c9ca-4773-ad0d-793190866293"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_hatchery_nursery_input_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
       waste:
         - row_id: hatchery_mortalities_molts_sludge_and_residue
           role: "Hatchery mortalities, molts, sludge, and residue"
@@ -312,16 +414,16 @@ process_inventory:
     label: "Grow-out and Fattening Husbandry"
     inputs:
       product:
-        - row_id: growout_feed_water_energy_and_husbandry_inputs
-          role: "Grow-out feed, water, energy, and husbandry inputs"
-          name: "Fresh bait ; Fry feed ; Process water ; Electricity ; Diesel oil ; route-specific feed, bait, stock, pond chemicals, water, oxygen, fuel, and culture materials selected from site records"
+        - row_id: growout_electricity
+          role: "Grow-out — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "40685ba7-0e7f-41bc-92b0-cec9e6696f19"
-          property_unit: "Mass, volume, energy, fuel, or item count / kg, m3, kWh, L, MJ, dose, or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Allocate pond equipment and husbandry power by cohort. Reconcile stock transfers and record individual pond chemicals, other fuels and culture materials separately. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "measured stocked biomass, feed, bait, water, energy, fuel, oxygen, chemicals, culture material, and site-service inputs by batch and culture unit"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -333,15 +435,135 @@ process_inventory:
               source_ids:
                 - asc-feed-standard-2026
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "10000"
-                unit: "kg, m3, kWh, L, MJ, dose, or item/1,000 kg marketable product"
-                basis: "broad first-pass feed, water, energy, fuel, chemical, and culture-material input check"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: growout_diesel
+          role: "Grow-out — diesel consumed"
+          name: "Diesel oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_water
+          role: "Grow-out — treated process water"
+          name: "Process Water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_feed
+          role: "Grow-out — formulated grow-out feed"
+          name: "Formulated grow-out feed"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify the crustacean species, grow-out stage and complete feed formulation on the supplier label. Record each formulation separately. Exclude nursery feed and ingredients already included in the purchased ration."
+          amount:
+            expression: "Use net mass issued for each formulation with lot and moisture records. Separate fresh bait from manufactured feed."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_bait
+          role: "Grow-out — fresh bait for grow-out"
+          name: "Fresh bait for grow-out"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use only fresh bait actually fed during grow-out. Retain supplier and lot records for each bait species and physical state. Exclude hatchery rations and bait already included in a prepared feed."
+          amount:
+            expression: "Weigh fresh bait issued to the grow-out batch, net of returns. Verify species, moisture and supplier separately from hatchery bait."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_oxygen
+          role: "Grow-out — supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use metered gas volume at declared conditions. Convert from mass only with documented gas density on the same pressure and temperature basis. Exclude electricity for on-site aeration."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_culture_water
+          role: "Grow-out — untreated seawater intake"
+          name: "Seawater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "30b66d0f-c9ca-4773-ad0d-793190866293"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_growout_husbandry_records
+              source_ids:
+                - asc-feed-standard-2026
+                - asc-farm-standard-2025
+            ranges: []
       waste:
         - row_id: mortalities_molts_shells_sludge_discharge_and_escapes
           role: "Mortalities, molts, shells, sludge, discharge, and escapes"
@@ -412,16 +634,16 @@ process_inventory:
     label: "Harvest, Live Holding, Chilling, and Pack-out"
     inputs:
       product:
-        - row_id: harvested_crustaceans_and_final_handling_inputs
-          role: "Harvested crustaceans and final handling inputs"
-          name: "Crustaceans and Shellfish ; Packaging, unspecified ; Process water ; Electricity ; route-specific ice, oxygen, live-pack material, refrigerant, box, liner, and pallet selected from site records"
+        - row_id: packout_electricity
+          role: "Final handling — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "429a82ee-b7ad-437e-9cfb-4c4530d82510"
-          property_unit: "Mass, volume, energy, or item count / kg, m3, kWh, or item"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Measure grading, holding, chilling and packing loads. Record each live-pack component and refrigerant charge separately by actual substance and mass. Source basis — per 1,000 kg marketable reference product. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "measured harvested biomass, packaging, ice, washing, live-holding oxygen, electricity, refrigerant service, and dispatch preparation quantities"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -433,15 +655,159 @@ process_inventory:
               source_ids:
                 - codex-cxc-52-2003
                 - asc-farm-standard-2025
-            ranges:
-              - role: qa_guardrail
-                lower: "1"
-                upper: "5000"
-                unit: "kg, m3, kWh, or item/1,000 kg marketable product"
-                basis: "broad harvested biomass, packaging, ice, water, live-holding, and chilling input check"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: packout_water
+          role: "Final handling — treated process water"
+          name: "Process Water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_box
+          role: "Final handling — shipping box"
+          name: "Plastic crate"
+          flow_type: "product"
+          flow_ref:
+            uuid: "3eec684a-d54a-4c38-94af-77fd14d7f9b1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this flow only for an injection-moulded plastic crate outside a container service. Check the material and forming method against the supplier specification. For cartons, insulated boxes or other constructions, select a separate matching flow for each type."
+          amount:
+            expression: "Use the number of boxes by construction multiplied by the verified empty box mass. Exclude separately weighed liners and boxes supplied under a reusable container contract. Allocate owned reusable boxes over documented trips."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_pallet
+          role: "Final handling — shipping pallet"
+          name: "Wooden pallets"
+          flow_type: "product"
+          flow_ref:
+            uuid: "e882bdf4-1cf6-4f51-93e9-c6b91855ba02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this flow only for finished wooden pallets made from boards or slats. Check the actual pallet specification. Select a matching flow separately for other materials or designs. Keep pooling charges and physical pallets mutually exclusive for the same use."
+          amount:
+            expression: "Allocate pallet tare by documented trips and lot share of each load. Exclude rented pallets already covered by service records."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_liner
+          role: "Final handling — box liner"
+          name: "Plastic Film"
+          flow_type: "product"
+          flow_ref:
+            uuid: "8c3dd40c-a22b-48b5-bdec-7da4d3282bfa"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Use this flow only for separately supplied plastic film used as a liner. Retain the film specification. Select a separate matching flow for a formed insert, composite liner or other material."
+          amount:
+            expression: "Weigh liners by material or multiply the count by the documented tare per liner. Exclude liners already counted in box tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_harvest
+          role: "Final handling — harvested live farmed crustaceans"
+          name: "Harvested live farmed crustaceans"
+          flow_type: "product"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Link each internal receipt to the same farmed species and live lot leaving grow-out. Use the transfer record to reconcile live weight before final handling. Exclude wild catch and purchases already recorded upstream."
+          amount:
+            expression: "Reconcile the weighed live harvest transferred from grow-out with incoming lots before handling losses. Carry forward the same batch burdens once. Exclude dried products, water, ice and tare."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_ice
+          role: "Final handling — purchased cooling ice"
+          name: "Ice"
+          flow_type: "product"
+          flow_ref:
+            uuid: "24f9f87d-3f3e-49cb-9413-c7471f5d290b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Count only ice added during final handling. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service."
+          amount:
+            expression: "Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: packout_oxygen
+          role: "Final handling — supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use metered gas volume at declared conditions. Convert from mass only with documented gas density on the same pressure and temperature basis. Exclude electricity for on-site aeration."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_harvest_product_packout_records
+              source_ids:
+                - codex-cxc-52-2003
+                - asc-farm-standard-2025
+            ranges: []
       waste:
         - row_id: handling_rejects_mortalities_shell_wastewater_and_packaging_waste
           role: "Handling rejects, mortalities, shell, wastewater, and packaging waste"
@@ -510,16 +876,116 @@ process_inventory:
     label: "Delivery to Declared Gate"
     inputs:
       product:
-        - row_id: delivery_fuel_and_live_or_chilled_delivery_support
-          role: "Delivery fuel and live or chilled delivery support"
-          name: "Diesel oil ; Electricity ; route-specific transport service, ice, oxygen, live-holding water, refrigerant service, or reusable packaging support selected from site records"
+        - row_id: delivery_electricity
+          role: "Delivery — metered AC electricity"
+          name: "Electricity, alternating current"
+          flow_type: "product"
+          flow_ref:
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Include only for an actual input on a delivery leg inside the declared gate. Allocate refrigeration, live support and loading from shipment records. Document distance, mode, load factor, return logistics, temperature, and any holding or storage conditions. Record protective materials and pallet services separately where used. Source basis — per 1,000 kg delivered reference product or tonne-km. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
+          amount:
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_diesel
+          role: "Delivery — diesel consumed"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
-          property_unit: "Fuel, energy, mass, volume, or transport service / L, MJ, kWh, kg, m3, or tonne-km"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg delivered reference product or tonne-km."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only for an actual input on a delivery leg inside the declared gate."
           amount:
-            expression: "include only when the declared reference flow is delivered beyond the farm, harvest, dispatch, or packhouse gate; record distance, mode, load factor, live or chilled condition, and return logistics where relevant"
+            expression: "Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_ice
+          role: "Delivery — purchased cooling ice"
+          name: "Ice"
+          flow_type: "product"
+          flow_ref:
+            uuid: "24f9f87d-3f3e-49cb-9413-c7471f5d290b"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only the actual delivery leg within the declared boundary. Count only additional ice supplied after dispatch. Use this flow only for separately purchased water ice made by conventional industrial refrigeration. Record transport from the ice plant separately where applicable. Count each issue once at the stage of addition. Exclude ice already supplied with incoming goods or included in a cooling or freight service."
+          amount:
+            expression: "Weigh purchased water ice added to the lot. Do not count meltwater as an additional input. For ice made on site, account once for the actual water and energy used and exclude that ice from purchases."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_oxygen
+          role: "Delivery — supplied gaseous oxygen"
+          name: "oxygen"
+          flow_type: "product"
+          flow_ref:
+            uuid: "f804eb52-65c3-4db0-9d2d-e463b29e6e4b"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Include only for an actual input on a delivery leg inside the declared gate."
+          amount:
+            expression: "Use metered gas volume at declared conditions. Convert from mass only with documented gas density on the same pressure and temperature basis. Exclude electricity for on-site aeration."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_seawater
+          role: "Delivery — seawater for live holding"
+          name: "Seawater, used for holding (marine water)"
+          flow_type: "product"
+          flow_ref:
+            uuid: "ba91a2e3-7142-4ca5-bcbb-88697b5999c0"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include only for an actual input on a delivery leg inside the declared gate."
+          amount:
+            expression: "Measure marine water added to holding tanks, excluding circulation. Convert volume using recorded salinity, temperature and density. Do not also count the same water as process water."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_freight
+          role: "Delivery — purchased freight transport"
+          name: "freight transport"
+          flow_type: "product"
+          flow_ref:
+            uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / tonne-km"
+          description: "Include only the actual delivery leg within the declared boundary. Use this flow only for contracted road haulage. Verify that the provider covers the actual leg and temperature regime. Select a matching flow for each other mode or specialised service. Count refrigeration, ice and handling separately only to the extent excluded from the contract."
+          amount:
+            expression: "Use consignment tonnes multiplied by actual loaded distance for each contracted leg. Record mode, load factor, return trips and temperature control. Exclude direct fuel and electricity already covered by the carrier."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
@@ -538,6 +1004,42 @@ process_inventory:
                 basis_kind: "transport_service"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
+        - row_id: delivery_cold
+          role: "Delivery — refrigerant servicing"
+          name: "Refrigerant servicing"
+          flow_type: "product"
+          property_unit: "Service count / service"
+          description: "Include only the actual delivery leg within the declared boundary. Count an independently billed refrigerant maintenance intervention from its work order. Allocate shared work once across batches and stages. For in-house work, record actual inputs and releases separately. A refrigerant purchase alone is not a maintenance event."
+          amount:
+            expression: "Allocate documented service interventions to this lot. Exclude work included in freight and record separately purchased refrigerant by substance and mass."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
+        - row_id: delivery_reuse
+          role: "Delivery — reusable container service"
+          name: "Reusable container service"
+          flow_type: "product"
+          property_unit: "Use count / use"
+          description: "Include only the actual delivery leg within the declared boundary. Count a container use only under a separate returnable-container agreement. Reconcile dispatches with returns. Exclude cycles included in freight. For owned containers, allocate the container and its actual operating inputs instead."
+          amount:
+            expression: "Record the number of contracted container uses and the return and cleaning boundary. Exclude container manufacture already covered by that service."
+            value_mode: "foreground_record"
+            specificity: "route_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_delivery_records
+              source_ids: []
+            ranges: []
       waste:
         []
       elementary:
@@ -607,7 +1109,7 @@ dataset_production:
       process_id: "hatchery_nursery_and_stocking"
       flow_role: "feed, live feed, water, energy, chemicals, nursery materials"
       record_type: "feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log"
-      raw_fields: "feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit"
+      raw_fields: "feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts"
       collection_method: "invoices, meters, hatchery logs, and supplier declarations. sum by batch and basis; convert only with measured moisture, supplier, or formulation evidence"
       unit: "kg, m3, kWh, L, dose, item, date"
       frequency: "each batch and monthly reconciliation"
@@ -619,7 +1121,7 @@ dataset_production:
       process_id: "growout_and_fattening_husbandry"
       flow_role: "stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs"
       record_type: "farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record"
-      raw_fields: "stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates"
+      raw_fields: "stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, feed formulation, target species, stage, lot and moisture, bait species, state, growth stage and returns"
       collection_method: "farm logs, meters, invoices, and treatment records. allocate shared records by direct meter, batch log, biomass-time, culture-unit-time, or declared physical driver"
       unit: "kg, m3, kWh, L, MJ, dose, item"
       frequency: "each batch and monthly reconciliation"
@@ -629,11 +1131,11 @@ dataset_production:
       quality_evidence: "farm logs, invoices, meter readings, allocation worksheet, and supervisor review"
     - protocol_id: cp_harvest_product_packout_records
       process_id: "growout_and_fattening_husbandry_harvest_live_holding_chilling_and_packout"
-      flow_role: "harvest biomass, product form, packaging, marketable output"
-      record_type: "harvest log, grading sheet, live-holding log, temperature log, packout record, sales note"
-      raw_fields: "harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination"
+      flow_role: "harvest biomass, product form, packaging, marketable output, AC electricity"
+      record_type: "harvest log, grading sheet, live-holding log, temperature log, packout record, sales note, meter log"
+      raw_fields: "harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, box material and construction, ownership, empty mass and trips, pallet construction, tare, trips and batch share, liner material and mass excluded from box tare, transfer lot, species, farmed origin, live weight and tare, ice purchase and production method, mass added by stage, ice included in service"
       collection_method: "calibrated scales, grading records, temperature logs, sales records, and packhouse reconciliation. reconcile harvested biomass plus purchases minus rejects and residues to marketable output; normalize all flows to 1 kg reference product"
-      unit: "kg, item, grade, date"
+      unit: "kg, item, grade, date, kWh, m3"
       frequency: "each harvest and packing lot"
       temporal_coverage: "full reporting period or cycle"
       site_scope: "harvest site, live-holding unit, packhouse, or dispatch gate"
@@ -654,10 +1156,10 @@ dataset_production:
     - protocol_id: cp_delivery_records
       process_id: "delivery_to_declared_gate"
       flow_role: "delivered product, transport energy, live or chilled delivery condition"
-      record_type: "delivery note, transport invoice, fuel record, route plan, temperature or live-holding log"
-      raw_fields: "origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics"
+      record_type: "delivery note, transport invoice, fuel record, route plan, temperature or live-holding log, meter log"
+      raw_fields: "origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, ice purchase and production method, mass added by stage, ice included in service, contracted legs, payload in tonnes, loaded kilometres, temperature control and bundled supplies, maintenance order, serviced equipment, covered lots and materials, container contract, dispatches, returns and cleaning coverage"
       collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant"
-      unit: "kg, km, tonne-km, L, kWh, h, deg C"
+      unit: "kg, km, tonne-km, L, kWh, h, deg C, m3, service, use"
       frequency: "each delivery route"
       temporal_coverage: "delivery period in declared scope"
       site_scope: "delivery route, vehicle, vessel, or carrier"
@@ -794,7 +1296,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:be18416255edb3071eb5358025cb6c7b4146c5989380d1509ccc8ccf5acad393"
+  source_sha256: "sha256:4fa4d3655dcd4c12a7bfd99bf35b2edbfe3b510b3072ff8c24791862a5c35995"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8084"
@@ -845,16 +1347,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29344"
+    - unit_id: "normative_50855"
       family: "allocation"
       span:
         start:
-          offset: 29344
-          line: 436
+          offset: 50855
+          line: 772
           column: 1
         end:
-          offset: 30703
-          line: 444
+          offset: 52214
+          line: 780
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled other farmed crustacean output | Treat the declared reference product as the single reference product unless shells, molts, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `fallback_scope_priority` | all datasets | If a more specific canonical farmed crustacean PCR exists for the species or product state, use that PCR instead of this fallback category. | species, route, product state, classification mapping, and PCR selection note | `mass-balance-identity` |\n| `shared_system_allocation` | multi-species, multi-lot, polyculture, or shared-service farms | Allocate shared stock, feed, water, electricity, fuel, oxygen, chemicals, packaging, and infrastructure by direct measurement, batch log, biomass-time, pond-time, cage-time, package count, or another declared physical driver before economic allocation. | meters, service logs, pond or cage occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n\n"
       headings:
@@ -873,12 +1375,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29344
-              line: 436
+              offset: 50855
+              line: 772
               column: 1
             end:
-              offset: 29384
-              line: 436
+              offset: 50895
+              line: 772
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -893,16 +1395,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39915"
+    - unit_id: "normative_62678"
       family: "validation"
       span:
         start:
-          offset: 39915
-          line: 479
+          offset: 62678
+          line: 815
           column: 1
         end:
-          offset: 41406
-          line: 490
+          offset: 64169
+          line: 826
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `429a82ee-b7ad-437e-9cfb-4c4530d82510` unless a more specific Tiangong CPC 04392 farmed crustacean product flow is documented. | error | Reference flow must use the candidate CPC 04392 crustacean identity or document a reviewed replacement. |\n| `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |\n| `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, drained, ice-excluded, whole, soft-shell, molted, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -921,12 +1423,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39915
-              line: 479
+              offset: 62678
+              line: 815
               column: 1
             end:
-              offset: 39937
-              line: 479
+              offset: 62700
+              line: 815
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1010,119 +1512,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_29344"
+      unit_id: "normative_50855"
       source_span:
         start:
-          offset: 29481
-          line: 440
+          offset: 50992
+          line: 776
           column: 1
         end:
-          offset: 29932
-          line: 440
+          offset: 51443
+          line: 776
           column: 452
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_29344"
+      unit_id: "normative_50855"
       source_span:
         start:
-          offset: 29933
-          line: 441
+          offset: 51444
+          line: 777
           column: 1
         end:
-          offset: 30225
-          line: 441
+          offset: 51736
+          line: 777
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_29344"
+      unit_id: "normative_50855"
       source_span:
         start:
-          offset: 30226
-          line: 442
+          offset: 51737
+          line: 778
           column: 1
         end:
-          offset: 30701
-          line: 442
+          offset: 52212
+          line: 778
           column: 476
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 40013
-          line: 483
+          offset: 62776
+          line: 819
           column: 1
         end:
-          offset: 40320
-          line: 483
+          offset: 63083
+          line: 819
           column: 308
     - pointer: "/validation_rules/1"
       rule_id: "val_fallback_scope"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 40321
-          line: 484
+          offset: 63084
+          line: 820
           column: 1
         end:
-          offset: 40512
-          line: 484
+          offset: 63275
+          line: 820
           column: 192
     - pointer: "/validation_rules/2"
       rule_id: "val_farmed_proof"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 40513
-          line: 485
+          offset: 63276
+          line: 821
           column: 1
         end:
-          offset: 40755
-          line: 485
+          offset: 63518
+          line: 821
           column: 243
     - pointer: "/validation_rules/3"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 40756
-          line: 486
+          offset: 63519
+          line: 822
           column: 1
         end:
-          offset: 41019
-          line: 486
+          offset: 63782
+          line: 822
           column: 264
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 41020
-          line: 487
+          offset: 63783
+          line: 823
           column: 1
         end:
-          offset: 41227
-          line: 487
+          offset: 63990
+          line: 823
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 41228
-          line: 488
+          offset: 63991
+          line: 824
           column: 1
         end:
-          offset: 41404
-          line: 488
+          offset: 64167
+          line: 824
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1151,27 +1653,27 @@ normative_context:
           column: 421
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29344"
+      unit_id: "normative_50855"
       source_span:
         start:
-          offset: 29344
-          line: 436
+          offset: 50855
+          line: 772
           column: 1
         end:
-          offset: 29384
-          line: 436
+          offset: 50895
+          line: 772
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39915"
+      unit_id: "normative_62678"
       source_span:
         start:
-          offset: 39915
-          line: 479
+          offset: 62678
+          line: 815
           column: 1
         end:
-          offset: 39937
-          line: 479
+          offset: 62700
+          line: 815
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1180,5 +1682,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:be18416255edb3071eb5358025cb6c7b4146c5989380d1509ccc8ccf5acad393"
-  generated_content_sha256: "sha256:a93e186e773f7e6e71216a289540195c27ddbf0555b79395ce29db75496b9ae6"
+    sha256: "sha256:4fa4d3655dcd4c12a7bfd99bf35b2edbfe3b510b3072ff8c24791862a5c35995"
+  generated_content_sha256: "sha256:3e9d215af79c18d0d83e73137c20d3f96edc348c2e4afc7172cc78ef6608153a"

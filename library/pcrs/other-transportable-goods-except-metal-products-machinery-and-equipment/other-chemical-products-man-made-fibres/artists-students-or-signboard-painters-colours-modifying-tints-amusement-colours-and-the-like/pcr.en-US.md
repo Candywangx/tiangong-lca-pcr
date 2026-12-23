@@ -228,10 +228,12 @@ Apply this specific row only to a documented HDPE lid. Weigh separately from bod
 
 ###### Supplied paper label (`i_label`)
 
-Weigh the actual finished paper label; declare printing and adhesive within the supplied article background, not a separate fictitious ink purchase by the paint maker. Native name is broad, with no geography/route/comment. Its retained historical classification is provenance, not confirmation of a supplier or active taxonomy.
+Weigh the actual finished paper label; declare printing and adhesive within the supplied article background, not a separate fictitious ink purchase by the paint maker. Verify the actual converter and plant location.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
-- Flow property / unit: Mass / kg
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Raw cohort numerator from cp_pack; report per reference flow once under section 8.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

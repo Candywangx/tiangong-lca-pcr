@@ -56,7 +56,7 @@ No exact public Tiangong mass flow represents the combined copper-or-aluminium r
 | --- | --- | --- | --- | --- |
 | `reference_mass` | accepted reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net dry metal-product mass on calibrated scales after acceptance. Exclude reusable carrier tare and non-reusable packaging. Normalize every reported exchange to 1,000 kg accepted product. |
 | `metal_mass_balance` | copper or aluminium stock, product, scrap, work in progress and unexplained loss | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep copper and aluminium balances separate. Reconcile opening stock plus inputs against accepted product, recoverable scrap, other measured outputs, closing stock and quantified loss for the reporting period. |
-| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the meter record in kWh and convert to the Tiangong reference unit using 3.6 MJ per kWh; state whether auxiliaries and internal distribution losses are included. |
+| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter record in kWh and convert to the Tiangong reference unit using 3.6 MJ per kWh; state whether auxiliaries and internal distribution losses are included. |
 | `water_mass_conversion` | process water and aqueous wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement. If volume is metered, convert with a measured or documented density at declared temperature and retain the source volume, density, and conversion record. |
 | `gas_reference_conditions` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report volume at the supplier or meter reference temperature and pressure and disclose gross/net calorific-value convention; do not combine gas and electricity as one energy flow. |
 
@@ -135,8 +135,8 @@ Include separately metered or allocated electricity for drawing drives, annealin
 
 Source basis — per 1,000 kg accepted reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured preparation-area electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -391,8 +391,8 @@ Include electricity for stranding, bunching, braiding, compaction, take-up, insp
 
 Source basis — per 1,000 kg accepted reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured line electricity plus causally allocated directly associated auxiliaries, converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

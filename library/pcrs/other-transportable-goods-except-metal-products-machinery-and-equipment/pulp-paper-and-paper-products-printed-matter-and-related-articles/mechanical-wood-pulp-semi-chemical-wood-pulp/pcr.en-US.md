@@ -153,7 +153,9 @@ Treated process-water make-up crosses the supply boundary. Meter actual addition
 
 Na2SO3 impregnation reagent, CAS 7757-83-7; not bisulphite, metabisulphite or dithionite. Record delivered form, hydration, purity, solution mass and active charge separately. Supplier kg basis must match the actual form; neither the charge nor a fixed recipe is prescribed.
 
-- Selected flow: Sodium sulfite `4fbdce66-c23d-4890-b16e-d53c39afa224`
+Verify sodium sulfite grade and mass basis, including hydration and solution concentration. Exclude bisulfite and metabisulfite.
+
+- Selected flow: Sodium sulfite `b52e5a0a-75f6-4f96-8972-73811e95fede`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Actual attributable exchange from cp_chem divided by accepted oven-dry pulp solids D in kg. Retain unmatched/absent evidence explicitly, never replace missing data with zero.
 - Value mode: Foreground record (`foreground_record`)

@@ -44,7 +44,7 @@ translation_status: aligned
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | 实际SKU及完整投料配方; 硫酸铵与氯化钾等级及供方上游路线; 整份供货质量及组分含量; 无主动添加磷、农药或硝酸钾; 氮形态及总氮; 钾与氧化钾报告口径及检测方法; 硫和氯; 水分及游离酸; 原料和成品粒度; 辊压、破碎、整粒及回流记录; 硬度、磨耗、均匀性及储存验收; 散装交付; 场址及期间; 最终门产量B; 原料、在制品及成品库存边界和结转负荷; 原生电力CN地区及电压与供方参考; 氯化钾和油体积约定; 水与空气测量; 废物去向; 分配及资本范围 |
+| Required qualifiers | 实际SKU及完整投料配方; 硫酸铵与氯化钾等级及供方上游路线; 整份供货质量及组分含量; 无主动添加磷、农药或硝酸钾; 氮形态及总氮; 钾与氧化钾报告口径及检测方法; 硫和氯; 水分及游离酸; 原料和成品粒度; 辊压、破碎、整粒及回流记录; 硬度、磨耗、均匀性及储存验收; 散装交付; 场址及期间; 最终门产量B; 原料、在制品及成品库存边界和结转负荷; 原生电力CN地区及电压与供方参考; 氯化钾供货质量及油品体积约定; 水与空气测量; 废物去向; 分配及资本范围 |
 
 构建实际数据包时须在元数据、过程说明或参考流备注保留全部限定信息。参考量是供货产品质量，不是折氮或折钾功能单位；不证明农艺等效。
 
@@ -55,7 +55,7 @@ translation_status: aligned
 | net_product | nk_product | Mass | kg | B为期间跨越最终释放门的唯一新完成合格散装净产量。用校准秤计毛重与皮重；排除已完成期初成品转售、内部回用次数、废弃不合格品及容器。每批最终合格只计一次，保留实际水分，不设假想干肥基准。 |
 | period_pool | all inventory rows | Consistent native property | per 1 kg reference flow | 保留同SKU、状态和路线的完整原始生产池，含开停、失败与零产出批次、清洗、返工、原料和在制库存变动及结转负荷。先换算原始单位，再归属负荷，最后仅除一次正B。期间总B=0时只保留总量，不产生归一结果。 |
 | feed_basis | feed_as; feed_kcl; nk_product | Mass | kg | 整份供货物料作为交换；氮、钾、氧化钾、硫、氯、水分和调理组分为实测子账。氧化钾是报告当量，不是实际氧化物试剂。保留元素与氧化物口径及有记录的摩尔换算，不重复计组分水或活性盐。 |
-| provider_basis | feed_kcl; hydraulic_oil; electricity; cleaning_water | Native reference property | native unit | 物理身份与供方背景数量分开。Volume/m3须定义实体或堆积或液体基准、装填、温度、水分及实测兼容密度；原生次级属性比值不提供密度。电力须匹配CN、低于1kV、用户消费组合；其他供应须核实兼容链接。 |
+| provider_basis | feed_kcl; hydraulic_oil; electricity; cleaning_water | 已核实的清单属性 | 清单单位 | 氯化钾按实测供货质量（kg）计量。液体体积须核实温度及同一配方的实测密度。电力匹配中国低压（低于 1 kV）用户消费组合。各项投入分别核实供方基准和路线。 |
 | air_basis | pm25; pm2510; pm10plus; ammonia_air; water_vapour | Mass | kg | 用兼容浓度乘已积分气体体积，或对浓度乘气体流率按时间积分。已积分体积不得再乘时间。保留湿干、标况实况、温度、压力及检出限基准；总颗粒物与粒径区间不得重叠。 |
 
 ## 5. 系统边界
@@ -110,10 +110,12 @@ translation_status: aligned
 
 ###### 氯化钾 (`feed_kcl`)
 
-外购肥料级氯化钾颗粒，CAS7447-40-7，包含供货调理组分和水分。实物钾氯平衡保留实测供货千克数。原生参考为Volume/m3；须独立实测并匹配供方体积、实体或堆积约定、装填、水分、温度及密度。供方体积未定义时背景链接不完整。英文备注指钾石盐或卤水制造，中文矿物词误译不改变一致的氯化钾名称、CAS和分类。记录没有具体地区、养分等级或密度。存在不兼容添加剂须复审范围。
+称量外购肥料级氯化钾颗粒（CAS 7447-40-7）的完整供货质量，含水分和调理剂。根据代表性检测结果核算钾、氯平衡，连接前核对添加剂及供货等级。
 
-- 选定流：氯化钾 `c0f36a80-f6a0-4926-9a92-9c80f5fcb662`
-- 流属性/单位：Volume / m3
+按质量基准核对氯化钾供货等级、组成和上游路线。晶体体积不含颗粒间空隙，不能据此把散装供货体积折算成千克。
+
+- 选定流：氯化钾 `d07935f5-a661-5a8b-8cbc-387bcdcc6937`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：用cp_feed采集匹配完整期间实际归属量；仅在正B时报告每 1 kg 参考流。不设默认量。
 - 数值来源模式：foreground_record
 - 适用范围：site_specific
@@ -140,10 +142,12 @@ translation_status: aligned
 
 ###### 液压油 (`hydraulic_oil`)
 
-按实际辊压液压回路条件纳入与石油基类别相容的外购液压油整份制剂。原生润滑剂分类位于含至少70%石油油品的制剂之下，而宽泛备注也提及合成基础油；须有实际供方组成证明符合该类别，不将本身份扩展至水乙二醇或合成酯液压液。记录油品等级、全部添加剂、实际换油补油、回路期初期末存量和损耗。原生参考Volume/m3，没有路线或地区限定；匹配供方温度和体积定义，需要质量时独立测量密度。次级系数不是实测密度。不再把基础油和添加剂重复列为采购投入。
+按实际辊压液压回路条件纳入与石油基类别相容的外购液压油整份制剂。原生润滑剂分类位于含至少70%石油油品的制剂之下，而宽泛备注也提及合成基础油；须有实际供方组成证明符合该类别，不将本身份扩展至水乙二醇或合成酯液压液。记录油品等级、全部添加剂、实际换油补油、回路期初期末存量和损耗。按 m3 记录实际供货体积，核实生产路线及供货地区；匹配供方温度和体积定义，需要质量时独立测量密度。次级系数不是实测密度。不再把基础油和添加剂重复列为采购投入。
 
-- 选定流：液压油 `30691a38-a947-4b41-991e-194f6c9aa88f`
-- 流属性/单位：Volume / m3
+此工厂出厂流以质量（kg）为参考属性，体积为次级属性（每 kg 对应 0.00115 m3）。PCR 清单保留 m3。核对质量时，以体积乘以计量温度下独立实测的批次密度。仅在配方、供货路线和体积质量关系均与记录相符时绑定，否则另选相容流。不得从平台系数反推批次密度。
+
+- 选定流：液压油 `eafff56c-3487-4345-9f24-00429f61c556`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：用cp_maintenance采集匹配完整期间实际归属量；仅在正B时报告每 1 kg 参考流。不设默认量。
 - 数值来源模式：foreground_record
 - 适用范围：site_specific
@@ -360,7 +364,7 @@ translation_status: aligned
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_product | compact | nk_product | foreground_record | SKU；唯一释放事件；毛皮净B；氮形态及总氮；钾或氧化钾；硫氯；水分；游离酸；原料成品筛析；抗压或磨耗；均匀性；期初期末原料和在制品；独立成品库账；结转负荷 | 校准最终净重秤及代表性批次化验、筛析、强度储存检查；保留约定方法、采样、秤不确定性及拒收批次 | kg | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
-| cp_feed | compact | feed_as; feed_kcl | foreground_record | 供方；等级路线；整份供货kg；组分涂层水分检测；氯化钾m3约定、装填、水分、温度与独立密度；库存投料回流；粒度；辊压设置；通过次数 | 校准接收投料称重、计量加料和兼容供方的体积密度试验；核对库存及实测内部转移，检查实际造粒路线 | kg; m3 | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
+| cp_feed | compact | feed_as; feed_kcl | foreground_record | 供方、等级和路线；供货质量（kg）；组成、涂层与含水量检测；库存、投料及回流；粒度、辊压设置及通过次数 | 以校准秤称量接收量和投料量，核对库存及内部实测转移量，检查造粒路线。 | kg | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
 | cp_energy | compact | electricity | foreground_record | 阶段kWh；电表；场址时间；CN交付；电压；供方数量；辊压供料破碎筛分风机装载负荷；失败空转开停电量；公共负荷归属 | 校准阶段电表和账单，覆盖全部重复加工；单独测量公共负荷并保留换算归属记录 | MJ | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
 | cp_maintenance | compact | hydraulic_oil; waste_oil | foreground_record | 整份油制剂；供方体积温度；等级；密度；补换油；回路期初期末存量；废油湿kg及添加剂水分；泄漏捕集；接收方 | 计量整份外购油体积；为质量账独立测量兼容密度；称量废油、核对回路存量；保留供方维护接收证据 | m3; kg | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
 | cp_waste | compact | reject_nk; captured_dust | foreground_record | 来源；实际整份质量；水分；干物质；氮钾硫氯；污染；每次内部回流与外部废物；接收功能处理；转移单 | 分别称量粉尘和废颗粒及每次回用两端；独立核对废物状态、去向与组成 | kg | 每批每阶段及关联代表性监测 | 完整期间，含开停、失败零产出、返工、储存和在制 | 实际同SKU状态路线场址 | 每 1 kg 参考流 | 校准、原始记录、化验采样、两端转移和存量核对及供方接收证据 |
@@ -372,7 +376,7 @@ translation_status: aligned
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | period_normalization | all inventory rows | 保留匹配完整期间原始总量及库存和在制负荷转移。完成兼容原始单位换算及有记录的负荷归属后，各归属交换仅除一次正B。参考输出恰为1 kg；B=0只保留总量，不造单位清单。 | cp_product; cp_feed; cp_energy; cp_maintenance; cp_waste; cp_water; cp_air | 每1 kg参考流交换、原始总量及结转负荷账 | toray-nk-compaction-2019; sahut-compaction-1999 |
-| provider_conversion | feed_kcl; hydraulic_oil; cleaning_water | 实物kg与供方原生m3分开。用相同材料、装填、水分和温度定义下独立实测的对应质量体积密度；不用数据库次级系数或无关专利密度。供方基准未决时不声称背景链接完整。 | cp_feed; cp_maintenance; cp_water | 归一前兼容期间kg及m3 | toray-nk-compaction-2019; sahut-compaction-1999 |
+| provider_conversion | feed_kcl; hydraulic_oil; cleaning_water | 按供货状态的实测千克数及库存变动核对外部氯化钾投料，内部回流另记。仅对油品或清洗水按相同温度和组成下的实测密度核对 kg 与 m3。不得把数据库系数当作实测密度。 | cp_feed; cp_maintenance; cp_water | 归一化前氯化钾千克数及相容液体数量 | toray-nk-compaction-2019; sahut-compaction-1999 |
 | electricity_conversion | electricity | 实测kWh仅按3.6 MJ/kWh换算一次，保留原生净热值属性。覆盖重复辊压破碎筛分及实际公共负荷，再仅除B一次。 | cp_energy; cp_product | 每1 kg参考流MJ | toray-nk-compaction-2019; sahut-compaction-1999 |
 | physical_balance | all inventory rows | 在匹配完整期间边界下，完整实测生产投料、期初已投料过程存量及在制品、独立测得环境吸收之和，等于合格产品、实际废固体、收集废水、实际释放和期末已投料过程存量及在制品之和。未投料原料库存通过接收账单独核对。已释放B不得再入期末过程存量；成品仓库独立记账。内部回流两端等量且仅在整体相消。整份湿质量、干固体、氮钾硫氯及实际油和添加剂碳分别平衡；不以理论配方或残差指定损耗。 | cp_product; cp_feed; cp_maintenance; cp_waste; cp_water; cp_air | 完整未分配实物及元素账 | toray-nk-compaction-2019; sahut-compaction-1999 |
 | water_species | all inventory rows | 整份湿投入与组分和载水子账分开。干式压实本身不证明化学水的净生成或消耗。自由水相变和结构或结合水变化须独立测量。存在真实反应时须有物种化学计量及独立生成消耗证据，并复审范围；不得用同一残差拟合未知反应水和未知出口，也不以COD当作干物质或反应水。 | cp_feed; cp_water; cp_air; cp_product | 水和物种账及披露差额 | toray-nk-compaction-2019; sahut-compaction-1999 |

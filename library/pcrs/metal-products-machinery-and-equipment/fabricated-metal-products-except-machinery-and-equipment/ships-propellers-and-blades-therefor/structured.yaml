@@ -211,10 +211,10 @@ process_inventory:
             ranges: []
         - row_id: mould_cast_electricity_input
           role: "Electricity for moulding and casting"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity used for pattern and mould preparation, mould drying, induction melting when applicable, pouring support, knock-out, cleaning, and directly assigned foundry auxiliaries."
           amount:
@@ -362,10 +362,10 @@ process_inventory:
             ranges: []
         - row_id: finish_electricity_input
           role: "Electricity for finishing and release"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for machining, grinding, polishing, balancing, dimensional measurement, non-destructive testing equipment, and directly assigned release operations."
           amount:
@@ -735,7 +735,7 @@ data_sources:
     used_for: "Original-text process chain and foreground evidence for pattern and mould production, melting/casting, electricity and gas use, knock-out waste, recyclable metal, machining/grinding, balancing, quality checks, system-boundary separation and cut-off recycling treatment"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6bfc57c35897cb08f7680d11bc3135f6ef18a59e7cb5b6e45dd49574505a5b23"
+  source_sha256: "sha256:49299e8540d074860d20228a73ddd67ef179e29cd8be4d032ffbc7e4022d70f1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6333"
@@ -786,15 +786,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24495"
+    - unit_id: "normative_24537"
       family: "allocation"
       span:
         start:
-          offset: 24495
+          offset: 24537
           line: 383
           column: 1
         end:
-          offset: 26316
+          offset: 26358
           line: 393
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | foreground operations | Avoid allocation by separately metering or engineering-allocation of pattern/mould, foundry, machining, balancing, and inspection operations to the production order. | `saai-et-al-2025-propeller-lca` |\n| `allocation_rule_2` | reusable patterns and shared tooling | Allocate net pattern and shared-tooling consumption over actual conforming output during the documented service life; disclose lifetime output, replacement, residual inventory, and allocation basis. Do not charge the full reusable pattern to every product. | `saai-et-al-2025-propeller-lca` |\n| `allocation_rule_3` | internal sand and alloy loops | Keep internally reclaimed sand and internally remelted alloy inside the foreground system. Report only virgin or externally purchased make-up and material that crosses the boundary, and reconcile the internal-loop quantities without applying an avoided-production credit. | `saai-et-al-2025-propeller-lca` |\n| `allocation_rule_4` | externally transferred recyclable metal | State whether externally transferred metal is treated by cut-off, substitution, or another study-required allocation method. The default dataset profile uses cut-off: no avoided-primary-metal credit is assigned to the propeller dataset, and recycling burdens belong to the subsequent product system. | `saai-et-al-2025-propeller-lca` |\n| `allocation_rule_5` | multiple propellers, blades, or alloy grades in one batch | Prefer batch-specific mass and energy records. If a shared measured total cannot be subdivided, allocate by a documented causal parameter; use processed metal mass only when no better driver exists and disclose the affected rows and sensitivity. |  |\n\n"
@@ -814,11 +814,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24495
+              offset: 24537
               line: 383
               column: 1
             end:
-              offset: 24535
+              offset: 24577
               line: 383
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -834,15 +834,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35872"
+    - unit_id: "normative_35914"
       family: "validation"
       span:
         start:
-          offset: 35872
+          offset: 35914
           line: 431
           column: 1
         end:
-          offset: 38322
+          offset: 38364
           line: 444
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference flow | Fail if the output is not exactly 1 kg net accepted product after normalization, or if product form, alloy, route, drawing/tolerance, balance, inspection status, geography, period, packaging treatment, or factory-gate boundary is missing. | `un-cpc-3-0-structure-2025`; `iacs-ur-w24-2024` |\n| `validation_rule_2` | process coverage | Fail if either required process is absent or if the sand-cast route omits applicable mould preparation, melting/casting, knock-out/cleaning, machining/grinding/polishing, balancing, inspection, or release operations without a quantified exclusion. | `saai-et-al-2025-propeller-lca`; `iacs-ur-w24-2024` |\n| `validation_rule_3` | metal mass balance | Fail if rough-casting output and input do not reconcile by batch, if internal remelt is counted as new external input, or if the metal-balance residual is neither corrected nor quantified and explained. | `saai-et-al-2025-propeller-lca` |\n| `validation_rule_4` | conditional rows | Fail if a declared wooden-pattern, cement-bound mould, gas-preheating, wet-machining, or aqueous-cleaning route lacks its corresponding atomic input and output rows; require explicit not-applicable evidence when a conditional row is absent. | `saai-et-al-2025-propeller-lca` |\n| `validation_rule_5` | energy and direct emissions | Fail if electricity and on-site fuel meters do not reconcile to the site boundary or if upstream electricity emissions are reported as direct elementary emissions. | `saai-et-al-2025-propeller-lca` |\n| `validation_rule_6` | alloy quality and release | Fail if the declared alloy lacks its chemical/mechanical test evidence, if required dimensional or geometrical checks are missing, or if balancing and specified non-destructive testing are incomplete. | `iacs-ur-w24-2024` |\n| `validation_rule_7` | waste and recycling | Fail if spent moulding sand, externally transferred casting scrap, machining swarf, or spent cutting fluid is merged into an umbrella row or if destination and allocation method are undisclosed. | `saai-et-al-2025-propeller-lca` |\n| `validation_rule_8` | evidence completeness | Mark validation inconclusive when an unresolved UUID is silently replaced, a numeric external range lacks two independent compatible original sources, or a required collection protocol has no retained evidence. |  |\n\n"
@@ -862,11 +862,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35872
+              offset: 35914
               line: 431
               column: 1
             end:
-              offset: 35894
+              offset: 35936
               line: 431
               column: 23
           text: "## 9. Validation Rules"
@@ -938,170 +938,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 24608
+          offset: 24650
           line: 387
           column: 1
         end:
-          offset: 24857
+          offset: 24899
           line: 387
           column: 250
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 24858
+          offset: 24900
           line: 388
           column: 1
         end:
-          offset: 25213
+          offset: 25255
           line: 388
           column: 356
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 25214
+          offset: 25256
           line: 389
           column: 1
         end:
-          offset: 25577
+          offset: 25619
           line: 389
           column: 364
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 25578
+          offset: 25620
           line: 390
           column: 1
         end:
-          offset: 25979
+          offset: 26021
           line: 390
           column: 402
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 25980
+          offset: 26022
           line: 391
           column: 1
         end:
-          offset: 26314
+          offset: 26356
           line: 391
           column: 335
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 35967
+          offset: 36009
           line: 435
           column: 1
         end:
-          offset: 36298
+          offset: 36340
           line: 435
           column: 332
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 36299
+          offset: 36341
           line: 436
           column: 1
         end:
-          offset: 36645
+          offset: 36687
           line: 436
           column: 347
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 36646
+          offset: 36688
           line: 437
           column: 1
         end:
-          offset: 36929
+          offset: 36971
           line: 437
           column: 284
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 36930
+          offset: 36972
           line: 438
           column: 1
         end:
-          offset: 37249
+          offset: 37291
           line: 438
           column: 320
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 37250
+          offset: 37292
           line: 439
           column: 1
         end:
-          offset: 37503
+          offset: 37545
           line: 439
           column: 254
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 37504
+          offset: 37546
           line: 440
           column: 1
         end:
-          offset: 37779
+          offset: 37821
           line: 440
           column: 276
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 37780
+          offset: 37822
           line: 441
           column: 1
         end:
-          offset: 38056
+          offset: 38098
           line: 441
           column: 277
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 38057
+          offset: 38099
           line: 442
           column: 1
         end:
-          offset: 38320
+          offset: 38362
           line: 442
           column: 264
   diagnostics:
@@ -1131,26 +1131,26 @@ normative_context:
           column: 387
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24495"
+      unit_id: "normative_24537"
       source_span:
         start:
-          offset: 24495
+          offset: 24537
           line: 383
           column: 1
         end:
-          offset: 24535
+          offset: 24577
           line: 383
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35872"
+      unit_id: "normative_35914"
       source_span:
         start:
-          offset: 35872
+          offset: 35914
           line: 431
           column: 1
         end:
-          offset: 35894
+          offset: 35936
           line: 431
           column: 23
 projection_metadata:
@@ -1160,5 +1160,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6bfc57c35897cb08f7680d11bc3135f6ef18a59e7cb5b6e45dd49574505a5b23"
-  generated_content_sha256: "sha256:8bc071b543ab60d5deb89a025ba6884cdc21a4b925f6402b8c258741a54e1437"
+    sha256: "sha256:49299e8540d074860d20228a73ddd67ef179e29cd8be4d032ffbc7e4022d70f1"
+  generated_content_sha256: "sha256:bfc9ce818e3d1f5ea7e9fb4bd67cd7d47761c9e8b3f916f20fb7487eecb62ed8"

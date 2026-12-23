@@ -231,8 +231,10 @@ Record sodium chloride product mass charged to pickling.
 
 Record basic chromium sulfate product mass for the chrome-tanning route.
 
-- Selected flow: Basic chromium sulfate `fcccd040-e728-4932-9cbe-363051c308a5`
-- Flow property / unit: Mass / kg
+Confirm tanning grade, basicity, chromium content and delivery boundary. Retain whole reagent mass separately from chromium equivalents.
+
+- Selected flow: Basic chromium sulfate `9d8c25ed-e04f-491d-a28d-362887af203f`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measure the attributable batch quantity and divide by the accepted dry finished leather mass of that batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

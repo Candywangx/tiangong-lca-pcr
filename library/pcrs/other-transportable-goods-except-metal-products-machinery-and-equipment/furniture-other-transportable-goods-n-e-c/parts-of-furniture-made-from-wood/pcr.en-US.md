@@ -130,9 +130,11 @@ Conditional on an actually separately purchased and onsite installed screw-form 
 
 ###### Whole paper-backed sanding abrasive (`abrasive_paper`)
 
-Actual supplied consumable for the approved dry sanding sequence. Record fresh/unused closing material separately from spent material; do not buy binder/grains again. Native Product is abrasive paper at plant, Mass/kg, no fixed grit, binder, geography or treatment route. The preserved legacy source classification says other goods; the active abrasive classification and paper article are coherent and supply no recipe. Restrict to one whole paper-backed abrasive sheet/belt actually used for dry wood sanding, including backing, binder and grains once; cloth abrasives or loose abrasive grains need their own rows.
+Actual supplied consumable for the approved dry sanding sequence. Record fresh/unused closing material separately from spent material; do not buy binder/grains again. Verify the actual grit and binder. Restrict to one whole paper-backed abrasive sheet/belt actually used for dry wood sanding, including backing, binder and grains once; cloth abrasives or loose abrasive grains need their own rows.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Use this flow only for paper-backed sanding consumables used in furniture manufacture in China. Record the actual backing, abrasive and binder as one supplied article. Other sites or applications require a matching flow.
+
+- Selected flow: Sandpaper `b09187da-c3cb-49e6-9b07-9e4ff091fd74`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: A / Q; determine attributed A after original-unit conversion; use the sole quotient in section 8.
 - Value mode: `calculated_value`
@@ -160,9 +162,11 @@ Meter sawing, turning, drilling, sanding, dust extraction and actual onsite comp
 
 ###### Manufacturing cleaning tap water (`tap_water_m`)
 
-Conditional real wet cleaning or maintenance supply; dry machining does not imply automatic water use. Keep full actual influx even when it stays in closing wet stock/fluid. New or reclaimed different supplies are separate real flows. Native Product is tap water, Mass/kg, without fixed treatment, geography or composition; historical other-goods classification is retained but active natural-water identity is coherent. Restrict to actual externally supplied tap water; independently record quality, temperature, source/provider and meter basis. It is not deionised water, boiler steam, wastewater or atmospheric sorption. Any changed water supply or actual separately returned condensate needs its own verified atomic flow and heat-state record.
+Conditional real wet cleaning or maintenance supply; dry machining does not imply automatic water use. Keep full actual influx even when it stays in closing wet stock/fluid. New or reclaimed different supplies are separate real flows. The tap water exchange is measured in kg. Restrict to actual externally supplied tap water; independently record quality, temperature, source/provider and meter basis. It is not deionised water, boiler steam, wastewater or atmospheric sorption. Any changed water supply or actual separately returned condensate needs its own verified atomic flow and heat-state record.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: A / Q; determine attributed A after original-unit conversion; use the sole quotient in section 8.
 - Value mode: `calculated_value`
@@ -807,9 +811,11 @@ Only actual incremental packaging, handling and storage electricity during obser
 
 ###### Factory-gate cleaning tap water (`tap_water_h`)
 
-Conditional actual cleaning/repair water in H. Record full inlet and wet closing stock, disjoint from water already inside received articles or another inlet. It does not exhaust natural humidity exchange, which has its own cards. Native Product is tap water, Mass/kg, without fixed treatment, geography or composition; historical other-goods classification is retained but active natural-water identity is coherent. Restrict to actual externally supplied tap water; independently record quality, temperature, source/provider and meter basis. It is not deionised water, boiler steam, wastewater or atmospheric sorption. Any changed water supply or actual separately returned condensate needs its own verified atomic flow and heat-state record.
+Conditional actual cleaning/repair water in H. Record full inlet and wet closing stock, disjoint from water already inside received articles or another inlet. It does not exhaust natural humidity exchange, which has its own cards. The tap water exchange is measured in kg. Restrict to actual externally supplied tap water; independently record quality, temperature, source/provider and meter basis. It is not deionised water, boiler steam, wastewater or atmospheric sorption. Any changed water supply or actual separately returned condensate needs its own verified atomic flow and heat-state record.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: A / Q; A is actual service or capacity quantity and Q is original Q_H for this account; use the sole quotient in section 8.
 - Value mode: `calculated_value`

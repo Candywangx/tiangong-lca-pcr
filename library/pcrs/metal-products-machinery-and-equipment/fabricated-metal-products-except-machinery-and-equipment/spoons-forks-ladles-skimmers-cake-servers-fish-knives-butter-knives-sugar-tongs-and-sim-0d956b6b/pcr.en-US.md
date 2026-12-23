@@ -61,7 +61,7 @@ Quantity basis — 1 kg net conforming finished ware
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | Reference product and all mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh conforming dry ware after final cleaning and inspection. Include integral handles and coatings; exclude removable sales and transport packaging. Normalize every inventory amount to 1 kg of this net product mass. |
 | `set_or_count_conversion` | Records kept as pieces, dozens, or sets | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts using measured net mass from the same product family and reporting period; retain article mix, sample size, mean mass, and variability. Do not apply a generic spoon or set mass. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before normalization. When source records are in kWh, convert with 1 kWh = 3.6 MJ and disclose voltage, grid geography, and loss boundary. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before normalization. When source records are in kWh, convert with 1 kWh = 3.6 MJ and disclose voltage, grid geography, and loss boundary. |
 | `gas_reference_conditions` | Gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at the supplier or meter reference temperature and pressure; record those conditions and the lower or higher heating-value basis used by any accompanying energy or emission calculation. |
 | `solution_as_supplied` | Sodium hydroxide and nitric acid | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record solution mass as supplied and separately declare active-substance concentration. Do not equate solution mass with dry chemical mass. |
 
@@ -122,8 +122,8 @@ Record the accepted cold-rolled stainless-steel strip by grade and delivery stat
 
 Record electricity consumed by presses, forming and trimming machines, grinding and polishing equipment, cleaning systems, pumps, dust control, packing, and attributable auxiliary equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered or defensibly sub-metered purchased electricity attributable to the product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

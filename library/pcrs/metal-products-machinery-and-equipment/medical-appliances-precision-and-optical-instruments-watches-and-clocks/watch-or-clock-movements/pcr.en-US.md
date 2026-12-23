@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | reference product and all mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net movement mass after final acceptance and before adding returnable transport packaging. Normalize all process exchanges to 1 kg of conforming reference output. |
 | `mu_item_to_mass` | item-count records for movements, batteries, and packages | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert item counts using measured lot-average mass for the exact calibre, battery specification, or package; retain count, sample size, measured mass, and conversion factor. Do not use a generic count-to-mass factor. |
-| `mu_electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered electricity quantity and conversion provenance. When source records are in kWh, convert to MJ using 1 kWh = 3.6 MJ without changing the supplier mix, voltage, geography, or loss boundary. |
+| `mu_electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered electricity quantity and conversion provenance. When source records are in kWh, convert to MJ using 1 kWh = 3.6 MJ without changing the supplier mix, voltage, geography, or loss boundary. |
 | `mu_water_mass` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass. If volume is metered, record temperature or the declared density factor and convert volume to mass; do not assume density silently. |
 
 ## 5. System Boundary
@@ -127,7 +127,7 @@ Record brass consumed for plates, wheels, bridges, or other in-house components;
 
 Record electricity delivered to machining, stamping, forming, deburring, polishing, and directly attributable local support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated meter total for the component-fabrication work centre
 - Value mode: Foreground record (`foreground_record`)
@@ -229,7 +229,7 @@ Record isopropanol make-up entering precision cleaning; declare purity and recov
 
 Record electricity for aqueous cleaning, ultrasonic equipment, solvent systems, drying, and directly attributable extraction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated cleaning work-centre meter total
 - Value mode: Foreground record (`foreground_record`)
@@ -376,7 +376,7 @@ Record one specified button-cell chemistry only when the battery is included wit
 
 Record electricity for assembly workstations, controlled environments, joining, lubrication dispensing, and directly attributable local support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated assembly work-centre meter total
 - Value mode: Foreground record (`foreground_record`)
@@ -436,7 +436,7 @@ Record assembled movements entering adjustment, rate or functional testing, and 
 
 Record electricity for adjustment benches, timing equipment, electronic test stands, environmental control directly attributable to testing, and inspection equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated testing work-centre meter total
 - Value mode: Foreground record (`foreground_record`)

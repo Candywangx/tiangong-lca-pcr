@@ -94,13 +94,13 @@ measurement_rules:
       uuid: ""
     required_unit: "kg"
     rule: "Keep whole solution mass, assay mass fraction and carrier water distinct. Active substance mass equals measured solution mass multiplied by its measured mass fraction; no default acid concentration. Acid-product mass is not multiplied by an allocation fraction."
-  - id: solid_input_volume
+  - id: solid_input_mass
     applies_to: "kcl"
     required_property_ref:
-      name: "Volume"
+      name: "Mass"
       uuid: ""
-    required_unit: "m3"
-    rule: "The KCl UUID reference is Volume, not Mass. Require paired measured mass/volume, declared bulk or solid-volume convention, packing and moisture, and supplier background reference definition. Convert weighed mass only using the measured compatible density; unknown convention leaves the input quantity/provider link incomplete."
+    required_unit: "kg"
+    rule: "Weigh refined KCl as supplied. Verify grade, assay, moisture and supplier basis. Keep moisture and constituent balances separate from the mass of the received product."
   - id: gas_volume
     applies_to: "gas"
     required_property_ref:
@@ -146,9 +146,9 @@ process_inventory:
           name: "Potassium chloride"
           flow_type: "product"
           flow_ref:
-            uuid: "c0f36a80-f6a0-4926-9a92-9c80f5fcb662"
-          property_unit: "Volume / m3"
-          description: "Record refined solid KCl entering the furnace preparation train, not ore or potassium nutrient mass. Retain weighed mass, assay, moisture and paired measured volume. The selected identity has a Volume reference; bulk/crystal volume and packing must agree with the provider before exchange quantities can be linked. Reject a density inferred from database secondary properties."
+            uuid: "d07935f5-a661-5a8b-8cbc-387bcdcc6937"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record the weighed mass of refined solid KCl entering furnace preparation, including moisture. Use lot assays for the elemental balances. Exclude ore and avoid substituting the mass of potassium for the supplied salt. Verify the supplied grade, composition and upstream route against the mass-based KCl product. Crystal volume excludes interparticle voids and cannot convert a bulk delivery to kg."
           amount:
             expression: "Record actual boundary quantity per 1 kg reference flow under this row collection protocol; conditional presence has no default positive amount."
             value_mode: "foreground_record"
@@ -792,14 +792,14 @@ dataset_production:
       process_id: "mannheim"
       flow_role: "KCl and sulfuric solution"
       record_type: "receipt, dosing and laboratory records"
-      raw_fields: "mass; measured volume; lot; supplier; assay; moisture; acid concentration; KCl bulk/solid-volume convention and packing; feed/recycle stocks"
-      collection_method: "Calibrated weighing/dosing and paired volume measurements; representative composition sampling; reconcile actual consumed receipts/stocks with stage transfers; reporting procedure: Sum external feed consumed with stock reconciliation; convert only on measured compatible property basis; divide by P; per 1 kg reference flow"
-      unit: "kg; m3; mass fraction"
+      raw_fields: "As-supplied mass, lot, supplier, assay, moisture, acid concentration, feed and recycle stocks"
+      collection_method: "Use calibrated weighing and dosing records and representative composition samples. Reconcile external feed consumption against receipts, stocks and stage transfers. Report measured kg divided once by positive P per 1 kg reference flow."
+      unit: "kg; mass fraction"
       frequency: "Each receipt/batch; dosing logs continuous where available"
       temporal_coverage: "Same campaign as cp_output"
       site_scope: "Same plant feed receipt/dosing interfaces"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Calibration; density/packing method; certificate of analysis; supplier reference-basis confirmation"
+      quality_evidence: "Calibration, weighing records, certificates of analysis and supplier basis"
     - protocol_id: cp_utilities
       process_id: "mannheim"
       flow_role: "gas and electricity"
@@ -910,7 +910,7 @@ dataset_production:
         - cww-bref
     - id: meter_conversion
       applies_to: "gas; kcl; electricity; process_water; cooling_water"
-      rule: "Use compatible measured density for mass-volume conversions; gas V_ref = V_meter times (p_meter/p_ref) times (T_ref/T_meter) times (Z_ref/Z_meter), with absolute p and kelvin T and separately reconciled moisture/composition. Electricity MJ = 3.6 times measured kWh. A conversion is unavailable if its supplier reference convention is unknown."
+      rule: "Use weighed KCl directly in kg. For liquid streams, use compatible measured density for mass-volume conversions; gas V_ref = V_meter times (p_meter/p_ref) times (T_ref/T_meter) times (Z_ref/Z_meter), with absolute p and kelvin T and separately reconciled moisture/composition. Electricity MJ = 3.6 times measured kWh. A conversion is unavailable if its supplier reference convention is unknown."
       inputs:
         - cp_feed
         - cp_utilities
@@ -982,7 +982,7 @@ dataset_production:
       evidence: "Source edition/pages and scope; actual site collection protocols"
     - id: dq_links
       applies_to: "kcl; gas; sulfuric; acidic_purge; sop_dust"
-      requirement: "Resolve KCl volume convention, gas reference state, acid-grade/provider concentration and source explanatory-comment defect, and compatible waste identity/treatment before claiming a complete linked data package."
+      requirement: "Resolve KCl delivery mass and grade, gas reference state, acid-grade/provider concentration and source explanatory-comment defect, and compatible waste identity/treatment before claiming a complete linked data package."
       evidence: "Provider clarification; actual measurement; waste acceptance"
 validation_rules:
   - rule_id: validate_reference
@@ -1005,7 +1005,7 @@ validation_rules:
       - cww-bref
   - rule_id: validate_quantity_links
     applies_to: "all inventory rows"
-    rule: "Normalize physical quantities consistently by P; require supplier-basis compatibility for KCl volume, natural-gas state, electricity voltage/losses, acid concentration and water definitions. A name match or mass-to-volume factor without an actual compatible measurement/provider basis does not close the link."
+    rule: "Normalize physical quantities consistently by P; require supplier-basis compatibility for KCl delivery mass, natural-gas state, electricity voltage/losses, acid concentration and water definitions. A name match or mass-to-volume factor without an actual compatible measurement/provider basis does not close the link."
     source_ids:
       - lvic-aaf
       - cww-bref
@@ -1063,18 +1063,18 @@ data_sources:
     used_for: "Declared-goal multifunctionality, subdivision, demonstrated physical causality and economic fallback; no default SOP/HCl burden split"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8a232c61b9cce15f42676a3a2deee1f1fb0bf2e0718c3774ac4c5730d75894f1"
+  source_sha256: "sha256:343ddefadb44caf505598cc7843161a0d4dea99477ce53492ef565da80d4235c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7057"
+    - unit_id: "normative_6894"
       family: "system_boundary"
       span:
         start:
-          offset: 7057
+          offset: 6894
           line: 63
           column: 1
         end:
-          offset: 10261
+          offset: 10098
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Refined solid KCl and concentrated industrial sulfuric solution received; gas and electricity at verified supply interfaces; water supply conditions recorded |\n| starting_condition_role | Foreground feed/utility receipt, not extraction or manufacture of those inputs |\n| product_classification_scope | Manufactured SOP subset of CPC 3.0 34632; classification does not establish route or identity |\n| recursive_input_rule | Recycled SOP/dust inside the consolidated plant is an internal measured loop. Purchased SOP is not newly manufactured output; segregate it and disclose its separate verified upstream origin, otherwise this reaction dataset is inapplicable. |\n| upstream_dataset_requirement | Compatible supplier production and inbound transport for each external input, including actual concentration, treatment, voltage, volume state and water source; unresolved provider links are disclosed and prevent a complete cradle-to-gate claim |\n| disclosure | One plant/campaign, actual stages, recycling/stock flows, emission control and water interfaces; physical balances kept separately from allocated burdens; no collection quantity fabricated |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_reaction` | mannheim | Include receipt/storage, feed preparation/dosing, the two chemical stages, separated combustion, actual cooling/powder finishing, capture/absorption of HCl, water-only gas treatment, bulk storage and all attributable utilities, startup/shutdown and maintenance losses. Common BAT and a patent design are scope evidence, not generic operating defaults. | `mannheim-patent`; `lvic-aaf`; `cww-bref` |\n| `boundary_internal` | mannheim | Keep reaction-gas/absorption, powder finishing and internal cooling in one foreground unit with separate stage meters. Retain same-quantity internal transfer endpoints and recycled dust/acid/water logs; only net boundary crossings are inventory exchanges. This avoids assigning the reference UUID to multiple intermediate outputs. | `mannheim-patent`; `ham-recovery`; `cww-bref` |\n| `boundary_waste_water` | mannheim | Distinguish accepted aqueous HCl, internal recovered liquid, exported acidic waste and actual environmental discharge. Include waste treatment links once. For direct discharge collect receiving medium, species loads, temperature and flow; external treatment is not immediate freshwater emission. A historical closed-cooler case does not prove no purge at another plant. | `ham-recovery`; `cww-bref` |\n| `boundary_complete` | mannheim | Maintain source-based waste-gas/water inventories; add each additional confirmed reagent, emitted species, packaging component or waste as its own verified atomic exchange. The listed conditional rows neither prescribe positive emissions nor establish exhaustive site completeness. Excluded capital equipment, downstream transport/use/end-of-life and any material cutoff must be disclosed with a study-specific relevance assessment; hazardous/material omissions are not justified by a fixed cutoff percentage. | `cww-bref`; `ilcd-allocation` |\n\n"
@@ -1094,11 +1094,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7057
+              offset: 6894
               line: 63
               column: 1
             end:
-              offset: 7078
+              offset: 6915
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -1114,16 +1114,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37280"
+    - unit_id: "normative_37176"
       family: "allocation"
       span:
         start:
-          offset: 37280
-          line: 535
+          offset: 37176
+          line: 537
           column: 1
         end:
-          offset: 39417
-          line: 543
+          offset: 39313
+          line: 545
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_physical_ledger` | mannheim | Preserve unallocated measured KCl/acid/water/carbon balances, full SOP output P and full accepted HCl solution output H. Never multiply physical product/co-product masses, internal links or measured capture efficiency by a burden share. Residual waste has a documented receiver/treatment; neutralising acid for disposal does not turn it into a saleable co-product. | `mannheim-patent`; `ham-recovery`; `ilcd-allocation` |\n| `allocation_hierarchy` | mannheim | Declare attributional study goal, functions and treatment of multifunctionality. First subdivide or assign independently metered operations: SOP finishing to SOP, acid-only concentration/storage to acid, shared furnace and capture functions identified. Apply physical causal relationships to residual shared burdens only with evidence that the selected property determines those burdens; stoichiometry or wet acid mass alone is not that evidence. If these relationships cannot be justified, use the economic fallback for accepted positive-value co-products, with sensitivity. System expansion needs a separately justified goal, actual substitutable acid grade/provider and disclosed scenario; never combine substitution credits and allocation for the same coproduct. | `ilcd-allocation` |\n| `allocation_economic` | mannheim | For remaining inseparable shared burden B, use a_S = V_S/(V_S+V_H), V_S = P times p_S, V_H = H times p_H, and a_H = 1-a_S. P and H are accepted as-supplied physical quantities; net plant-gate prices p_S and p_H are per kg of those exact grades at the same market/time/currency, weighted over actual sales. Acid carrier water and concentration must match its quoted grade; artificial dilution must not alter value. Retain both allocated ledgers, reconcile their sum to B and disclose price sensitivity. Unknown prices, zero/negative total value or disposal/captive-use cases require explicit methodological review, not a default split or zero acid burden. | `ilcd-allocation`; `ham-recovery` |\n\n"
       headings:
@@ -1142,12 +1142,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37280
-              line: 535
+              offset: 37176
+              line: 537
               column: 1
             end:
-              offset: 37320
-              line: 535
+              offset: 37216
+              line: 537
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1162,18 +1162,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54136"
+    - unit_id: "normative_53926"
       family: "validation"
       span:
         start:
-          offset: 54136
-          line: 584
+          offset: 53926
+          line: 586
           column: 1
         end:
-          offset: 56320
-          line: 595
+          offset: 56117
+          line: 597
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | sop | Require exactly one final reference output of 1 kg accepted as-supplied SOP, same identity and denominator in both languages; exclude packaging, off-spec stocks and internal transfers. Require all category qualifiers. | `tess-sop-grade`; `mannheim-patent` |\n| `validate_balances` | mannheim | Verify measured unallocated material, water and carbon balances and matching internal links before allocation; investigate residuals with uncertainty. Do not enforce ideal reaction yield, pure product, universal consumption or single-plant emission performance as a default. | `mannheim-patent`; `lvic-aaf`; `cww-bref` |\n| `validate_atomic` | all inventory rows | Require one physical exchange per row, exact species/material/medium and verified property/unit chain for adopted UUIDs; no substituted feed-grade dust, organic saline wastewater, correction flow, overlapping particle ranges or duplicate ionic/speciated totals. Blank waste UUIDs are explicit unresolved identity gaps. | `cww-bref` |\n| `validate_quantity_links` | all inventory rows | Normalize physical quantities consistently by P; require supplier-basis compatibility for KCl volume, natural-gas state, electricity voltage/losses, acid concentration and water definitions. A name match or mass-to-volume factor without an actual compatible measurement/provider basis does not close the link. | `lvic-aaf`; `cww-bref` |\n| `validate_allocation` | mannheim | Separate physical outputs from allocated burden; justify hierarchy and exact-grade values/causality, conservation and sensitivity. No arbitrary mass split, fabricated price, negative-value fallback or duplicate substitution credit. | `ilcd-allocation` |\n| `validate_completeness` | mannheim | Disclose measurements performed, missing identities/providers/speciation, included/excluded scope, conditional absence and unresolved uncertainty. A complete dataset claim fails until every relevant exchange, fate and measurement is resolved; methodology authoring does not certify a collected industrial dataset. | `cww-bref`; `ilcd-allocation` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | sop | Require exactly one final reference output of 1 kg accepted as-supplied SOP, same identity and denominator in both languages; exclude packaging, off-spec stocks and internal transfers. Require all category qualifiers. | `tess-sop-grade`; `mannheim-patent` |\n| `validate_balances` | mannheim | Verify measured unallocated material, water and carbon balances and matching internal links before allocation; investigate residuals with uncertainty. Do not enforce ideal reaction yield, pure product, universal consumption or single-plant emission performance as a default. | `mannheim-patent`; `lvic-aaf`; `cww-bref` |\n| `validate_atomic` | all inventory rows | Require one physical exchange per row, exact species/material/medium and verified property/unit chain for adopted UUIDs; no substituted feed-grade dust, organic saline wastewater, correction flow, overlapping particle ranges or duplicate ionic/speciated totals. Blank waste UUIDs are explicit unresolved identity gaps. | `cww-bref` |\n| `validate_quantity_links` | all inventory rows | Normalize physical quantities consistently by P; require supplier-basis compatibility for KCl delivery mass, natural-gas state, electricity voltage/losses, acid concentration and water definitions. A name match or mass-to-volume factor without an actual compatible measurement/provider basis does not close the link. | `lvic-aaf`; `cww-bref` |\n| `validate_allocation` | mannheim | Separate physical outputs from allocated burden; justify hierarchy and exact-grade values/causality, conservation and sensitivity. No arbitrary mass split, fabricated price, negative-value fallback or duplicate substitution credit. | `ilcd-allocation` |\n| `validate_completeness` | mannheim | Disclose measurements performed, missing identities/providers/speciation, included/excluded scope, conditional absence and unresolved uncertainty. A complete dataset claim fails until every relevant exchange, fate and measurement is resolved; methodology authoring does not certify a collected industrial dataset. | `cww-bref`; `ilcd-allocation` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1190,12 +1190,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54136
-              line: 584
+              offset: 53926
+              line: 586
               column: 1
             end:
-              offset: 54158
-              line: 584
+              offset: 53948
+              line: 586
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1214,220 +1214,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_reaction"
       identity_kind: "explicit"
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 8393
+          offset: 8230
           line: 78
           column: 1
         end:
-          offset: 8825
+          offset: 8662
           line: 78
           column: 433
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_internal"
       identity_kind: "explicit"
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 8826
+          offset: 8663
           line: 79
           column: 1
         end:
-          offset: 9241
+          offset: 9078
           line: 79
           column: 416
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_waste_water"
       identity_kind: "explicit"
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 9242
+          offset: 9079
           line: 80
           column: 1
         end:
-          offset: 9680
+          offset: 9517
           line: 80
           column: 439
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_complete"
       identity_kind: "explicit"
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 9681
+          offset: 9518
           line: 81
           column: 1
         end:
-          offset: 10259
+          offset: 10096
           line: 81
           column: 579
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_physical_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_37280"
+      unit_id: "normative_37176"
       source_span:
         start:
-          offset: 37393
-          line: 539
+          offset: 37289
+          line: 541
           column: 1
         end:
-          offset: 37858
-          line: 539
+          offset: 37754
+          line: 541
           column: 466
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_37280"
+      unit_id: "normative_37176"
       source_span:
         start:
-          offset: 37859
-          line: 540
+          offset: 37755
+          line: 542
           column: 1
         end:
-          offset: 38685
-          line: 540
+          offset: 38581
+          line: 542
           column: 827
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic"
       identity_kind: "explicit"
-      unit_id: "normative_37280"
+      unit_id: "normative_37176"
       source_span:
         start:
-          offset: 38686
-          line: 541
+          offset: 38582
+          line: 543
           column: 1
         end:
-          offset: 39415
-          line: 541
+          offset: 39311
+          line: 543
           column: 730
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 54231
-          line: 588
+          offset: 54021
+          line: 590
           column: 1
         end:
-          offset: 54519
-          line: 588
+          offset: 54309
+          line: 590
           column: 289
     - pointer: "/validation_rules/1"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 54520
-          line: 589
+          offset: 54310
+          line: 591
           column: 1
         end:
-          offset: 54875
-          line: 589
+          offset: 54665
+          line: 591
           column: 356
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 54876
-          line: 590
+          offset: 54666
+          line: 592
           column: 1
         end:
-          offset: 55252
-          line: 590
+          offset: 55042
+          line: 592
           column: 377
     - pointer: "/validation_rules/3"
       rule_id: "validate_quantity_links"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 55253
-          line: 591
+          offset: 55043
+          line: 593
           column: 1
         end:
-          offset: 55640
-          line: 591
-          column: 388
+          offset: 55437
+          line: 593
+          column: 395
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 55641
-          line: 592
+          offset: 55438
+          line: 594
           column: 1
         end:
-          offset: 55931
-          line: 592
+          offset: 55728
+          line: 594
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 55932
-          line: 593
+          offset: 55729
+          line: 595
           column: 1
         end:
-          offset: 56318
-          line: 593
+          offset: 56115
+          line: 595
           column: 387
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 7057
+          offset: 6894
           line: 63
           column: 1
         end:
-          offset: 7078
+          offset: 6915
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7057"
+      unit_id: "normative_6894"
       source_span:
         start:
-          offset: 7106
+          offset: 6943
           line: 67
           column: 1
         end:
-          offset: 8320
+          offset: 8157
           line: 74
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37280"
+      unit_id: "normative_37176"
       source_span:
         start:
-          offset: 37280
-          line: 535
+          offset: 37176
+          line: 537
           column: 1
         end:
-          offset: 37320
-          line: 535
+          offset: 37216
+          line: 537
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54136"
+      unit_id: "normative_53926"
       source_span:
         start:
-          offset: 54136
-          line: 584
+          offset: 53926
+          line: 586
           column: 1
         end:
-          offset: 54158
-          line: 584
+          offset: 53948
+          line: 586
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1436,5 +1436,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8a232c61b9cce15f42676a3a2deee1f1fb0bf2e0718c3774ac4c5730d75894f1"
-  generated_content_sha256: "sha256:2b0e7541689af849a90929098b53a40c77be2b3a9c0bd5b5024d4ec92599ea0a"
+    sha256: "sha256:343ddefadb44caf505598cc7843161a0d4dea99477ce53492ef565da80d4235c"
+  generated_content_sha256: "sha256:95485bf17b944cb4c35104e979d8331d0801444873aff099aaf5c2592e1124f1"

@@ -150,7 +150,7 @@ sync_with: pcr.en-US.md
 
 记录成形、机加工、控制及直接相关抽排设备的计量或合理分表电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：所追溯批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -243,7 +243,7 @@ sync_with: pcr.en-US.md
 
 记录电炉、控制、气氛设备、淬火循环和抽排的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：所追溯批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -321,7 +321,7 @@ sync_with: pcr.en-US.md
 
 记录适用的磨削、珩磨、研磨、抛光、去毛刺、抽排和检验设备电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：所追溯精加工批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -507,7 +507,7 @@ sync_with: pcr.en-US.md
 
 记录包装、标签和最终放行搬运的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：合格包装零件的计量或合理分表电力
 - 数值来源模式：前景记录（`foreground_record`）

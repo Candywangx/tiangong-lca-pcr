@@ -55,7 +55,7 @@ Product and gate — 1 kg of conforming finished part at the manufacturer factor
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and mass inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record net dry or as-supplied mass consistently; state which basis applies and normalize all results to 1 kg of accepted finished part. |
-| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy and conversion factors; use 1 kWh = 3.6 MJ and do not relabel energy as mass. |
+| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy and conversion factors; use 1 kWh = 3.6 MJ and do not relabel energy as mass. |
 | `gas_volume_basis` | Natural gas, oxygen, and argon | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the temperature, pressure, wet/dry basis, and conversion used for every gas volume; do not combine different gases. |
 | `water_mass_basis` | Process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured mass or convert measured volume with a documented density and reference condition. |
 | `emission_mass_basis` | Direct air emissions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report captured and uncaptured emissions separately when measured; disclose the test, balance, or calculation method. |
@@ -160,7 +160,7 @@ Record this input when a shaped refractory ceramic component is incorporated int
 
 Record electricity consumed by cutting, forming, machining, welding, ventilation, dust collection, coating, assembly, inspection, and attributable auxiliary equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or documented allocated electricity for the declared production period
 - Value mode: Foreground record (`foreground_record`)

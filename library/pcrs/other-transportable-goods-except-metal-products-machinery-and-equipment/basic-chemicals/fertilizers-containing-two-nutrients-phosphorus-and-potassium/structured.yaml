@@ -151,11 +151,11 @@ process_inventory:
           name: "Potassium chloride"
           flow_type: "product"
           flow_ref:
-            uuid: "c0f36a80-f6a0-4926-9a92-9c80f5fcb662"
-          property_unit: "Volume / m3"
-          description: "Purchased fertilizer-grade granular MOP; actual KCl assay, K2O-equivalent assay, moisture, impurities, particle distribution, conditioning and provider basis are required. The chemical UUID does not establish a particular commercial nutrient grade or upstream process dataset. Its native reference is Volume/m3, not Mass/kg. Keep measured complete supplied kg in the physical ledger and measure the corresponding provider-compatible volume convention, granule packing, moisture and bulk density. No generic density or secondary property coefficient supplies this conversion; an undefined provider m3 basis leaves the linkage incomplete."
+            uuid: "d07935f5-a661-5a8b-8cbc-387bcdcc6937"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Weigh the complete purchased fertilizer-grade granular MOP. Record KCl and K2O-equivalent assays, moisture, impurities, particle distribution, conditioning and supplier basis. Reconcile physical P, K and Cl balances separately from the supplied product mass. Verify the supplied grade, composition and upstream route against the mass-based KCl product. Crystal volume excludes interparticle voids and cannot convert a bulk delivery to kg."
           amount:
-            expression: "Retain actual supplied kg and measured corresponding m3. Use the independently measured density for that same packing/moisture convention only when compatible with the provider reference; report m3 per 1 kg reference flow once using positive B. No default conversion."
+            expression: "Divide measured as-supplied kg consumed after stock reconciliation once by positive B. Report kg per 1 kg reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -569,9 +569,9 @@ dataset_production:
       process_id: "blend"
       flow_role: "feed_tsp; feed_kcl; limestone_filler"
       record_type: "foreground_record"
-      raw_fields: "lot; supplier; complete supplied mass; KCl measured m3, packing convention, moisture and independently measured bulk density; opening/closing feed stock; metered charge; full formulation; nutrient and impurity assay; coating; moisture; free acidity; compatibility; internal returns"
-      collection_method: "Calibrated receipt/feed scales, compatible KCl volume/bulk-density measurement and stock reconciliation; retain grade certificates, real physical tests and supplied quantity definition"
-      unit: "kg; m3"
+      raw_fields: "lot; supplier; complete supplied mass; weighed KCl and its lot moisture; opening/closing feed stock; metered charge; full formulation; nutrient and impurity assay; coating; moisture; free acidity; compatibility; internal returns"
+      collection_method: "Calibrated receipt/feed scales, weighed KCl charges and stock reconciliation; retain grade certificates, real physical tests and supplied quantity definition"
+      unit: "kg"
       frequency: "Each batch/stage and linked representative monitoring period"
       temporal_coverage: "Complete declared period including start/stop, failed/zero-output events, rework, storage and WIP"
       site_scope: "Actual selected site, SKU/state/route"
@@ -661,13 +661,13 @@ dataset_production:
       output: "MJ per 1 kg reference flow"
       source_ids:
         - efba-solid-blending-2016
-    - id: kcl_volume_basis
+    - id: kcl_mass_basis
       applies_to: "feed_kcl"
-      rule: "Preserve measured supplied kg for mass/P/K/Cl balances; use measured compatible m3, or supplied kg divided by measured density for the identical supplier volume/packing/moisture definition. Keep supplier reference m3 separate from campaign m3 demand, then divide once by positive B. Undefined solid/bulk volume convention is unresolved, never a default conversion."
+      rule: "Reconcile measured as-supplied KCl feed with opening and closing stocks and returns. Divide period consumption in kg by positive B once. Use assays for nutrient and chloride balances without replacing product mass by nutrient equivalents."
       inputs:
         - cp_material
         - cp_product
-      output: "m3 per 1 kg reference flow and parallel kg ledger"
+      output: "kg per 1 kg reference flow"
       source_ids:
         - efba-solid-blending-2016
     - id: material_balance
@@ -779,7 +779,7 @@ data_sources:
     used_for: "Chemical-identity counterevidence only: CAS587-26-8 resolves to lanthanum carbonate (C3La2O9), supporting rejection of the contradictory limestone record; no limestone grade, recipe, exchange amount or conversion factor follows"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f60946c22e9babfa60f2e103785fe600c014084d4e234ead6bcad61527235e3d"
+  source_sha256: "sha256:03277f36396b3056cf51c086ed3f039f5091dc7b9f05bdb77cbc1f5efcbbe2bf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7399"
@@ -830,16 +830,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28645"
+    - unit_id: "normative_28339"
       family: "allocation"
       span:
         start:
-          offset: 28645
-          line: 405
+          offset: 28339
+          line: 407
           column: 1
         end:
-          offset: 29629
-          line: 412
+          offset: 29323
+          line: 414
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| physical_ledger | all inventory rows | Preserve the full unallocated material/water/P/K/Cl/mineral-carbon and packaging ledger, with opening/closing stocks, all failed lots and paired equal internal returns. Do not multiply physical outputs by an allocation share or credit internal recycling. | efba-solid-blending-2016 |\n| burden_attribution | blend | First separate grade campaigns and directly measured operations. Attribute common electricity, cleaning and dust control by measured causal duty; retain all same-route zero-output events in the attributable pool. Keep environmental-burden allocation in a separate ledger. If a genuine off-grade nutrient co-product is sold, document function/quality and first seek subdivision; any remaining allocation needs a justified method, sum-to-one shares and sensitivity before completed use. | efba-solid-blending-2016 |\n\n"
       headings:
@@ -858,12 +858,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28645
-              line: 405
+              offset: 28339
+              line: 407
               column: 1
             end:
-              offset: 28685
-              line: 405
+              offset: 28379
+              line: 407
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -878,16 +878,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40915"
+    - unit_id: "normative_40374"
       family: "validation"
       span:
         start:
-          offset: 40915
-          line: 447
+          offset: 40374
+          line: 449
           column: 1
         end:
-          offset: 42684
-          line: 457
+          offset: 42143
+          line: 459
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | pk_product | Require one compatible whole finished-blend reference identity with Mass/kg, matching route and delivery state. Verify the conditional generic identity against the actual whole PK product and provider basis with source-context debts disclosed. Mechanical checks alone do not establish physical or provider compatibility. | eu-jrc-lvic-aaf-2007 |\n| validate_period | all inventory rows | Verify bilingual denominator/aggregation equality, all original totals and exactly one division by positive B. No discarded failed batches or fabricated zero-output normalization. Each protocol belongs to blend and covers its linked rows. | efba-solid-blending-2016 |\n| validate_physics | all inventory rows | Check unallocated wet/dry mass, water, P, K, Cl, carbon, packaging and stock/return ledgers separately from allocated burdens. Investigate residuals and reaction indications; no default recipe, assay, loss, water generation or emission factor. | origin-pk-sds-2016; efba-solid-blending-2016 |\n| validate_air | pm25; pm2510; pm10plus; carbonate_co2; water_vapour | Verify species/origin, outdoor-air medium, native reference property, compatible sampling/volume basis and non-overlapping particulate bins. Correction/resource flows do not replace emissions; captured dust is not emitted again. | efba-solid-blending-2016 |\n| validate_scope | blend | Verify actual dry physical route and complete supplied coating/ingredient coverage. Real additional process or exchange requires atomic inventory and source-supported method extension, not silent omission or a scope change to satisfy checks. | eu-jrc-lvic-aaf-2007; bartholomews-pk-blends |\n\n"
       headings:
@@ -906,12 +906,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40915
-              line: 447
+              offset: 40374
+              line: 449
               column: 1
             end:
-              offset: 40937
-              line: 447
+              offset: 40396
+              line: 449
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -969,93 +969,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "physical_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_28645"
+      unit_id: "normative_28339"
       source_span:
         start:
-          offset: 28758
-          line: 409
+          offset: 28452
+          line: 411
           column: 1
         end:
-          offset: 29082
-          line: 409
+          offset: 28776
+          line: 411
           column: 325
     - pointer: "/allocation_rules/1"
       rule_id: "burden_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_28645"
+      unit_id: "normative_28339"
       source_span:
         start:
-          offset: 29083
-          line: 410
+          offset: 28777
+          line: 412
           column: 1
         end:
-          offset: 29627
-          line: 410
+          offset: 29321
+          line: 412
           column: 545
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 41010
-          line: 451
+          offset: 40469
+          line: 453
           column: 1
         end:
-          offset: 41391
-          line: 451
+          offset: 40850
+          line: 453
           column: 382
     - pointer: "/validation_rules/1"
       rule_id: "validate_period"
       identity_kind: "explicit"
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 41392
-          line: 452
+          offset: 40851
+          line: 454
           column: 1
         end:
-          offset: 41700
-          line: 452
+          offset: 41159
+          line: 454
           column: 309
     - pointer: "/validation_rules/2"
       rule_id: "validate_physics"
       identity_kind: "explicit"
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 41701
-          line: 453
+          offset: 41160
+          line: 455
           column: 1
         end:
-          offset: 42035
-          line: 453
+          offset: 41494
+          line: 455
           column: 335
     - pointer: "/validation_rules/3"
       rule_id: "validate_air"
       identity_kind: "explicit"
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 42036
-          line: 454
+          offset: 41495
+          line: 456
           column: 1
         end:
-          offset: 42364
-          line: 454
+          offset: 41823
+          line: 456
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 42365
-          line: 455
+          offset: 41824
+          line: 457
           column: 1
         end:
-          offset: 42682
-          line: 455
+          offset: 42141
+          line: 457
           column: 318
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1084,27 +1084,27 @@ normative_context:
           column: 185
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28645"
+      unit_id: "normative_28339"
       source_span:
         start:
-          offset: 28645
-          line: 405
+          offset: 28339
+          line: 407
           column: 1
         end:
-          offset: 28685
-          line: 405
+          offset: 28379
+          line: 407
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40915"
+      unit_id: "normative_40374"
       source_span:
         start:
-          offset: 40915
-          line: 447
+          offset: 40374
+          line: 449
           column: 1
         end:
-          offset: 40937
-          line: 447
+          offset: 40396
+          line: 449
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1113,5 +1113,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f60946c22e9babfa60f2e103785fe600c014084d4e234ead6bcad61527235e3d"
-  generated_content_sha256: "sha256:1fb2633edeb136add3b2cd070ec210e3eb15e3ec95967bbbf7bd16f5838146a8"
+    sha256: "sha256:03277f36396b3056cf51c086ed3f039f5091dc7b9f05bdb77cbc1f5efcbbe2bf"
+  generated_content_sha256: "sha256:b07eb3b04cd9c30fdec9d49abf8b3fa346b311d10755fbd6032cba6122377af2"

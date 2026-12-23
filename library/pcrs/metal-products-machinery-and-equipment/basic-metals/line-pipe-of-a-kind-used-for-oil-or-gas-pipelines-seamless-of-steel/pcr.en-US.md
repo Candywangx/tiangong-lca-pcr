@@ -225,8 +225,10 @@ Record when this exchange crosses the selected process boundary; document absenc
 
 Weigh cropped ends and rejected hot-formed tube leaving the boundary; retain actual scrap fate and metal assay. Internal rework stays in throughput records.
 
-- Selected flow: Steel scrap `21cb9bfe-3598-416d-b127-9e94906f80cc`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Attributable reporting-period amount from cp_hot_scrap / D; reconcile stock, internal transfers and allocation first.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

@@ -54,7 +54,7 @@ Product and gate — 1 kg net finished metal sanitary ware or dedicated part, ex
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net dry mass of the finished product or dedicated part; exclude detachable transport packaging from reference mass and inventory that packaging separately. |
 | `metal_mass_measurement` | metal inputs, product and metal scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use calibrated receipt, issue, production and waste masses on a consistent dry basis; do not substitute nominal design mass for measured output without reconciliation. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; declare whether internal generation and losses are included. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; declare whether internal generation and losses are included. |
 | `gas_reference_conditions` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State pressure, temperature and dry/wet basis for reported gas volumes and apply one documented conversion basis consistently. |
 | `water_mass_conversion` | process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | When source records are volumetric, retain measured volume and convert to mass only with documented density and temperature assumptions. |
 
@@ -172,7 +172,7 @@ Record aluminium sheet only for the declared aluminium or aluminium-alloy sheet-
 
 Record metered purchased electricity used by forming, joining, finishing, washing, inspection and packing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the production order or reporting line
 - Value mode: Foreground record (`foreground_record`)

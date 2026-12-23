@@ -196,9 +196,11 @@ Conditional only for an actually specified manufacturer-qualified permanent wood
 
 ###### Paper-backed sanding abrasive (`abrasive_paper`)
 
-One whole paper-backed abrasive article, at-plant Product and native Mass, used for actual dry sanding of machined wood. Declare grit, backing, binder and substrate compatibility; do not add raw paper or abrasive mineral purchases when the whole article is supplied. Belt/disc geometry and actual wear are measured, not a default consumption. A cloth belt is a distinct article and requires its own matching card; spent article and escaped particulate are separate actual destinations.
+One whole paper-backed abrasive article, measured by mass, used for actual dry sanding of machined wood. Declare grit, backing, binder and substrate compatibility; do not add raw paper or abrasive mineral purchases when the whole article is supplied. Belt/disc geometry and actual wear are measured, not a default consumption. A cloth belt is a distinct article and requires its own matching card; spent article and escaped particulate are separate actual destinations.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Use this flow only for paper-backed sanding consumables used in furniture manufacture in China. Record the actual backing, abrasive and binder as one supplied article. Other sites or applications require a matching flow.
+
+- Selected flow: Sandpaper `b09187da-c3cb-49e6-9b07-9e4ff091fd74`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use this row’s sole already-calculated x_i; collect undivided raw quantities using cp_material. Its numerator is attributed manufacturing A_m_i once.
 - Value mode: `calculated_value`

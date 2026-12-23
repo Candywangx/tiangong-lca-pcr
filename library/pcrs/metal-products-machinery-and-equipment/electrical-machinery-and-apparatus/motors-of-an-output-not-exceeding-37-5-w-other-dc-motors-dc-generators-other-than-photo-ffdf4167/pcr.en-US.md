@@ -144,7 +144,7 @@ Record purchased or internally cast aluminium housing bodies and end-bells that 
 
 Record metered electricity for lamination cutting or stacking, shaft and housing machining, compressed air, and allocated technical building services within this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submetered electricity attributed to component fabrication
 - Value mode: Foreground record (`foreground_record`)
@@ -282,7 +282,7 @@ Record epoxy resin retained in the winding and production losses when epoxy impr
 
 Record electricity used for winding, insertion, joining, impregnation, curing, rotor assembly, balancing, compressed air, and allocated technical building services.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submetered electricity attributed to electromagnetic assembly
 - Value mode: Foreground record (`foreground_record`)
@@ -405,7 +405,7 @@ Record corrugated board boxes included in the declared packed product; reusable 
 
 Record electricity for presses and tools, final electrical and mechanical tests, finishing equipment, packing, compressed air, and allocated technical building services.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submetered electricity attributed to final assembly, testing, finishing, and packing
 - Value mode: Foreground record (`foreground_record`)

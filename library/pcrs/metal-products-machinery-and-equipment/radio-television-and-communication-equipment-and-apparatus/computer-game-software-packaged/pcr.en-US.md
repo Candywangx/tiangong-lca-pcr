@@ -101,7 +101,7 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Purchased electricity crosses the foreground boundary for development workstations, build servers, test equipment and supporting infrastructure attributable to the declared software release.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or invoiced electricity attributable to the declared activities and period, allocated to the accepted packaged-product mass
 - Value mode: Foreground record (`foreground_record`)
@@ -152,7 +152,7 @@ None prescribed.
 
 Electricity used by recording, replication, inspection and unit-packaging equipment crosses the foreground boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered batch electricity less documented non-production loads
 - Value mode: Foreground record (`foreground_record`)

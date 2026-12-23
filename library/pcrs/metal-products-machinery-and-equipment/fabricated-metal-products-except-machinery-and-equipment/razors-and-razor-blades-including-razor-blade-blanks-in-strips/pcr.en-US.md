@@ -110,7 +110,7 @@ Purchased cold-rolled martensitic stainless-steel strip enters forming, heat tre
 
 Purchased electricity supplies forming, electric heat treatment, grinding, cleaning, coating, moulding, assembly, ventilation, and directly attributable auxiliaries. Shared meters are allocated only through the approved calculation rule.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered purchased electricity attributable to the included campaign, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)

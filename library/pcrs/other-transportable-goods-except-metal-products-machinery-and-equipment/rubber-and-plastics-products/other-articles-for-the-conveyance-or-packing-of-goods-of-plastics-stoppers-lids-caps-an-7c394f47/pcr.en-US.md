@@ -171,9 +171,11 @@ Native Product is treated municipal/public potable supply to industry at plant; 
 
 Conditional on actual hydraulic equipment; record fill, top-up, drained liquid, losses and opening/closing circuit stock. Do not prescribe a hydraulic press where the actual machine is electric.
 
-Native Product is one complete engineered hydraulic-fluid formulation containing mineral or synthetic base oil with additives, with no fixed grade/route/geography and Volume as its sole property. Collect actual whole formulation in m3; component assays are subledgers, not extra purchases. Resolve fluid-specific density or weighed mass independently for kg closure. This identity does not establish compatibility with the particular hydraulic circuit or substitute for gear lubricant.
+Native Product is one complete engineered hydraulic-fluid formulation containing mineral or synthetic base oil with additives, with actual grade, route and geography documented. Collect actual whole formulation in m3; component assays are subledgers, not extra purchases. Resolve fluid-specific density or weighed mass independently for kg closure. This identity does not establish compatibility with the particular hydraulic circuit or substitute for gear lubricant.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: a_i, the single final result defined in section 8; do not divide again.
 - Value mode: `calculated_value`

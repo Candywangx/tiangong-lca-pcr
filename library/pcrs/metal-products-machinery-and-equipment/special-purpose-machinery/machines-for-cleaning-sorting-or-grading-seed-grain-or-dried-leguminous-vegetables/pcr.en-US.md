@@ -102,7 +102,9 @@ Include only when sheet is fabricated into the declared machine. Reviewed candid
 
 Include the installed purchased AC drive motor when present in the accepted configuration.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record installed motor mass per one accepted finished machine from the bill of materials and supplier evidence.
 - Value mode: Foreground record (`foreground_record`)

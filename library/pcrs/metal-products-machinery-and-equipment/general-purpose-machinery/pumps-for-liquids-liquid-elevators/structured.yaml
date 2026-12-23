@@ -88,7 +88,7 @@ measurement_rules:
     applies_to: "purchased electricity used by foreground processes"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; disclose allocation where a meter serves other products."
   - id: test_water_mass_conversion
@@ -192,10 +192,10 @@ process_inventory:
             ranges: []
         - row_id: component_preparation_electricity
           role: "Electricity for component preparation"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity for machining, cleaning equipment, material handling, and other preparation operations inside this process only."
           amount:
@@ -248,10 +248,8 @@ process_inventory:
           role: "Electric motor included with the pump"
           name: "Electric motor"
           flow_type: "product"
-          flow_ref:
-            uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
-          property_unit: "Mass / kg"
-          description: "Record this row only when an electric motor is part of the saleable pump. Pumps sold bare-shaft or driven by another mechanism omit this row and disclose the driver boundary."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Record this row only when an electric motor is part of the saleable pump. Pumps sold bare-shaft or driven by another mechanism omit this row and disclose the driver boundary. Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application."
           amount:
             expression: "measured or product-specific BOM mass of electric motors embodied in released pumps"
             value_mode: "foreground_record"
@@ -323,10 +321,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Electricity for pump assembly"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity for assembly tools, joining, handling, and assembly-line auxiliaries allocated to this process."
           amount:
@@ -379,10 +377,10 @@ process_inventory:
             ranges: []
         - row_id: test_electricity
           role: "Electricity used for production testing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity supplied to the test rig, pump driver, instrumentation, and test-loop auxiliaries for production release tests."
           amount:
@@ -718,7 +716,7 @@ data_sources:
     used_for: "Verified example of pump composition, manufacturing, assembly, packaging, factory data collection, reference-unit conversion, use electricity modelling, and end-of-life separation; not used to infer a cross-category numeric range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c68439134f1ff3e490101e73f1ddd6ecdbaa17a086142f59db7ec012cc64bbe6"
+  source_sha256: "sha256:2631527c58f86da5ef1f1756672788cc4cec01e2ca245128dbdc27a03bb054c5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6270"
@@ -769,16 +767,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22479"
+    - unit_id: "normative_22727"
       family: "allocation"
       span:
         start:
-          offset: 22479
-          line: 383
+          offset: 22727
+          line: 385
           column: 1
         end:
-          offset: 23717
-          line: 392
+          offset: 23965
+          line: 394
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared foreground operations | Subdivide meters, work centres, test rigs, and production lines where separately measured pump data are available before applying allocation. |  |\n| `allocation_physical_driver` | remaining shared energy and consumables | Allocate by a documented physical driver that reflects causality, such as machine time, test duration, processed mass, or metered duty; do not use revenue when a causal physical driver is available. |  |\n| `allocation_scrap_no_avoided_burden` | steel scrap sent for recycling | Report the scrap mass and treatment route at the point it leaves the foreground boundary. Do not subtract an avoided virgin-material burden inside the core inventory; any recycling credit belongs to an explicitly separate downstream method. | `grundfos-magna3-epd-2024` |\n| `allocation_rejects` | rejected pumps and reworked components | Assign rework energy and material losses to the production batch that generated them. Pumps that do not become saleable reference output remain rejects or work in process and are excluded from the output denominator. |  |\n\n"
       headings:
@@ -797,12 +795,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22479
-              line: 383
+              offset: 22727
+              line: 385
               column: 1
             end:
-              offset: 22519
-              line: 383
+              offset: 22767
+              line: 385
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -817,16 +815,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32628"
+    - unit_id: "normative_32876"
       family: "validation"
       span:
         start:
-          offset: 32628
-          line: 429
+          offset: 32876
+          line: 431
           column: 1
         end:
-          offset: 34595
-          line: 441
+          offset: 34843
+          line: 443
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm the reference output is exactly 1 kg net Pump, shipment packaging is excluded from pump mass, and all required qualifiers are present. |  |\n| `validate_atomic_inventory` | all inventory exchanges | Reject collection labels or combined materials, utilities, wastes, and emissions. Every additional crossing must be represented by its own concrete flow row. |  |\n| `validate_uuid_semantics` | UUID-bearing rows | Confirm public state, English and Chinese base names, flow type, classification, property, unit group, and product state remain semantically compatible with the foreground row. |  |\n| `validate_mass_balance` | component preparation through release | Verify component, scrap, reject, work-in-process, net pump, and packaging balances close within the site's documented measurement uncertainty; unresolved residuals require correction or disclosure. |  |\n| `validate_test_basis` | production testing | Verify test medium, test duty, duration, driver energy, water recirculation, and accepted-output denominator are declared. For the regulated clean-water rotodynamic subset, verify the applicable Commission Regulation (EU) No 547/2012 test basis. | `eu-water-pump-regulation-547-2012` |\n| `validate_use_stage_separation` | downstream lifecycle model | Reject a use-stage result that derives operational electricity from pump mass alone. Require declared efficiency or measured power, duty/load profile, annual operating hours, electricity mix, controls, and service life. | `eu-water-pump-regulation-547-2012`; `grundfos-magna3-epd-2024` |\n| `validate_unresolved_ranges` | important foreground flows | Treat the absence of independent, boundary-compatible empirical ranges as a review need, not as permission to invent bounds; retain foreground collection requirements until evidence is available. |  |\n\n"
       headings:
@@ -845,12 +843,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32628
-              line: 429
+              offset: 32876
+              line: 431
               column: 1
             end:
-              offset: 32650
-              line: 429
+              offset: 32898
+              line: 431
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -921,145 +919,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_22479"
+      unit_id: "normative_22727"
       source_span:
         start:
-          offset: 22592
-          line: 387
+          offset: 22840
+          line: 389
           column: 1
         end:
-          offset: 22802
-          line: 387
+          offset: 23050
+          line: 389
           column: 211
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_22479"
+      unit_id: "normative_22727"
       source_span:
         start:
-          offset: 22803
-          line: 388
+          offset: 23051
+          line: 390
           column: 1
         end:
-          offset: 23081
-          line: 388
+          offset: 23329
+          line: 390
           column: 279
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_22479"
+      unit_id: "normative_22727"
       source_span:
         start:
-          offset: 23082
-          line: 389
+          offset: 23330
+          line: 391
           column: 1
         end:
-          offset: 23427
-          line: 389
+          offset: 23675
+          line: 391
           column: 346
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_22479"
+      unit_id: "normative_22727"
       source_span:
         start:
-          offset: 23428
-          line: 390
+          offset: 23676
+          line: 392
           column: 1
         end:
-          offset: 23715
-          line: 390
+          offset: 23963
+          line: 392
           column: 288
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 32723
-          line: 433
+          offset: 32971
+          line: 435
           column: 1
         end:
-          offset: 32920
-          line: 433
+          offset: 33168
+          line: 435
           column: 198
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 32921
-          line: 434
+          offset: 33169
+          line: 436
           column: 1
         end:
-          offset: 33141
-          line: 434
+          offset: 33389
+          line: 436
           column: 221
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 33142
-          line: 435
+          offset: 33390
+          line: 437
           column: 1
         end:
-          offset: 33373
-          line: 435
+          offset: 33621
+          line: 437
           column: 232
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 33374
-          line: 436
+          offset: 33622
+          line: 438
           column: 1
         end:
-          offset: 33644
-          line: 436
+          offset: 33892
+          line: 438
           column: 271
     - pointer: "/validation_rules/4"
       rule_id: "validate_test_basis"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 33645
-          line: 437
+          offset: 33893
+          line: 439
           column: 1
         end:
-          offset: 33977
-          line: 437
+          offset: 34225
+          line: 439
           column: 333
     - pointer: "/validation_rules/5"
       rule_id: "validate_use_stage_separation"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 33978
-          line: 438
+          offset: 34226
+          line: 440
           column: 1
         end:
-          offset: 34330
-          line: 438
+          offset: 34578
+          line: 440
           column: 353
     - pointer: "/validation_rules/6"
       rule_id: "validate_unresolved_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 34331
-          line: 439
+          offset: 34579
+          line: 441
           column: 1
         end:
-          offset: 34593
-          line: 439
+          offset: 34841
+          line: 441
           column: 263
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1088,27 +1086,27 @@ normative_context:
           column: 247
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22479"
+      unit_id: "normative_22727"
       source_span:
         start:
-          offset: 22479
-          line: 383
+          offset: 22727
+          line: 385
           column: 1
         end:
-          offset: 22519
-          line: 383
+          offset: 22767
+          line: 385
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32628"
+      unit_id: "normative_32876"
       source_span:
         start:
-          offset: 32628
-          line: 429
+          offset: 32876
+          line: 431
           column: 1
         end:
-          offset: 32650
-          line: 429
+          offset: 32898
+          line: 431
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1117,5 +1115,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c68439134f1ff3e490101e73f1ddd6ecdbaa17a086142f59db7ec012cc64bbe6"
-  generated_content_sha256: "sha256:ffc56c4f0d8865b341292cc77831c663ee5df708002c6fffed5b3ece36892183"
+    sha256: "sha256:2631527c58f86da5ef1f1756672788cc4cec01e2ca245128dbdc27a03bb054c5"
+  generated_content_sha256: "sha256:2545fa1fe57f5c1b54dd19db101ca6af138cdd25dd38db15efefd3d810aa74f3"

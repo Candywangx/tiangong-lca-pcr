@@ -130,8 +130,10 @@ Meter profiling, trimming, sanding and dust extraction separately; this UUID app
 
 Only paper-backed sanding consumable when used; keep belt substrate, grit and replacement records. A textile-backed belt requires its own flow.
 
-- Selected flow: Abrasive paper, at plant `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
-- Flow property / unit: Mass / kg
+Verify the supplier, backing and abrasive grade for this application. A sanding consumable specific to furniture manufacture in China does not establish this supply.
+
+- Selected flow: Paper-backed abrasive sheet
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Unallocated physical total for this exchange in the selected production cohort divided by the same accepted final net product kg; retain raw total, routing and paired handoff records. No attribution share changes this physical amount. Verify absence when inapplicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

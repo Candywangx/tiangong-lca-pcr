@@ -137,10 +137,12 @@ Source basis — per 1,000 kg final reference product.
 
 Record herbicides, insecticides, fungicides, biological controls, and seed treatments separately by formulated product and active ingredient when applied.
 
+Prefer the actual formulation. Use this field-level fallback only if its exact flow is unavailable. Record formulation kg and active-ingredient kg separately, without adding the latter to product mass.
+
 Source basis — per 1,000 kg final reference product.
 
-- Selected flow: Product-specific crop-protection flow; generic Pesticide `23a65bba-3eb5-406c-ad26-6841bd151f9c` is a fallback identity only when no exact formulation flow exists
-- Flow property / unit: Mass / kg formulated product and kg active ingredient
+- Selected flow: Pesticide, unspecified `47690086-3c8f-43c2-baf5-a48b23011db2`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured formulated-product amount applied and active-ingredient content, including repeat applications
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -154,10 +156,14 @@ Source basis — per 1,000 kg final reference product.
 
 Record irrigation withdrawals and deliveries when the route is irrigated; keep source, withdrawal point, delivery point, and losses distinguishable.
 
+Use delivered farm-gate water mass. Reconcile source withdrawals, conveyance losses and pumping against the supply boundary before adding any separate burdens.
+
 Source basis — per 1,000 kg final reference product.
 
-- Selected flow: Irrigation water `7b6bcebb-c84d-46b1-9568-1c1c9c6c8701`
-- Flow property / unit: Mass / kg, with raw metered m3 retained
+Keep the raw meter readings in m3.
+
+- Selected flow: Water, for irrigation `d3e17ce1-6498-42ca-9844-776ccf07a4e6`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or otherwise documented irrigation water delivered to the represented field, with conversion and conveyance boundary declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

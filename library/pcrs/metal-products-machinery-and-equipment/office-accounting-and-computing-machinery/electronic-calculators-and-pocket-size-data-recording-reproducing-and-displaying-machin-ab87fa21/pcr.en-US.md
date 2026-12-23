@@ -156,7 +156,7 @@ Record the finished ABS enclosure component received for assembly, not ABS resin
 
 Record purchased electricity metered or allocated to component installation, final assembly and functional testing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity or documented allocation from an assembly-area meter
 - Value mode: Foreground record (`foreground_record`)

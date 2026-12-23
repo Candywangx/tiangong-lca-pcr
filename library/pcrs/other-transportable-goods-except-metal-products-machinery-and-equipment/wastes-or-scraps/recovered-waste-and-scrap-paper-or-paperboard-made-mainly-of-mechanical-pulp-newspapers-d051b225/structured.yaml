@@ -466,9 +466,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
-          property_unit: "Volume / m3"
-          description: "One complete purchased mineral-base-oil hydraulic fluid formulation with its actual additives; confirm fluid family, viscosity, composition and equipment compatibility rather than selecting ingredients separately. Native description covers mineral or synthetic base oils but does not specify this supplier grade. Native reference is Volume/m3; convert measured litres by 0.001 m3/L. Any physical mass balance uses independently measured density for this actual fluid at its stated temperature, never water density or an inferred secondary property. Retain reservoir opening/closing stocks, changes, spills and spent-fluid collection; no loss is assumed zero."
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "One complete purchased mineral-base-oil hydraulic fluid formulation with its actual additives; confirm fluid family, viscosity, composition and equipment compatibility rather than selecting ingredients separately. Native description covers mineral or synthetic base oils but does not specify this supplier grade. Use the measured volume in m3; convert measured litres by 0.001 m3/L. Any physical mass balance uses independently measured density for this actual fluid at its stated temperature, never water density or an inferred secondary property. Retain reservoir opening/closing stocks, changes, spills and spent-fluid collection; no loss is assumed zero. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Use the attributable exchange total from the raw ledger; the single normalization in section 8 supplies this row’s value."
             value_mode: "foreground_record"
@@ -935,7 +935,7 @@ data_sources:
     used_for: "Attributional allocation when justified: dedicated/subdivision/virtual subdivision, exchange-specific determining physical causality, genuine residual common-gate-state market value, recycling boundary/true joint-process and 100% conservation; no fixed upstream share or substitution credit"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:57fea965cabebcdc7ea87faf2f1c451913954b3ce51d9f6f94a26ede22a51600"
+  source_sha256: "sha256:7d980e3c0c0903e00e427acb253a07588560a7cff0c59883372e8b56f85929d3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9550"
@@ -986,16 +986,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43578"
+    - unit_id: "normative_44054"
       family: "allocation"
       span:
         start:
-          offset: 43578
-          line: 482
+          offset: 44054
+          line: 484
           column: 1
         end:
-          offset: 45538
-          line: 490
+          offset: 46014
+          line: 492
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_hierarchy` | attributional multifunctional processes | When allocation is required under the declared attributional goal, first use dedicated measurement, subdivision and virtual subdivision. For each remaining exchange identify and justify the determining physical causality: embodied material, actual sorting/baling duty, transport limiting payload/volume with distance, storage area/volume with duration, or another evidenced relationship. A physical correlation or the existence of several saleable outputs alone is insufficient. Do not select physical or economic allocation freely or apply one key to all exchanges. | jrc-ilcd-allocation |\n| `allocation_residual` | genuinely inseparable remainder | Only after demonstrating absent/unusable determining physical causality allocate the genuine remainder by contemporaneous representative market values at the same actual multifunctional process gate and state, with quantities, units, grade, packing, transport and condition aligned. Disclose adjustments, price period and sensitivity. Treat true recycling joint-process and negative/positive market-state boundaries explicitly; do not import a gate-fee percentage, fixed recycling loop, avoided-primary-material or disposal credit. Shares must conserve each exchange. | jrc-ilcd-allocation |\n| `allocation_outputs` | separated grades and rejects | Identify other intended grades and any separately supplied treatment function. Assign their dedicated burdens first; retained fractions are not negative inputs. Rejects and failed batches keep attributable upstream and treatment burdens. Saleable recovered fractions need their own actual gate/state and allocation; a sale receipt alone does not make all sorting waste a co-product. Paper, tags and wire remain separate ledgers without automatic credit. | jrc-ilcd-allocation |\n\n"
       headings:
@@ -1014,12 +1014,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43578
-              line: 482
+              offset: 44054
+              line: 484
               column: 1
             end:
-              offset: 43618
-              line: 482
+              offset: 44094
+              line: 484
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1034,16 +1034,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63915"
+    - unit_id: "normative_64391"
       family: "validation"
       span:
         start:
-          offset: 63915
-          line: 534
+          offset: 64391
+          line: 536
           column: 1
         end:
-          offset: 65567
-          line: 543
+          offset: 66043
+          line: 545
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | selected dataset | Require all qualifiers and a unique finished_scn Product output of 1 kg on the same net/as-received/first-release basis in both languages. Verify paper furnish and SCN limits independently of the generic identity. Missing core grade/boundary evidence blocks that dataset. | un-cpc-39243; rema-scn-58 |\n| `validate_ledgers` | stock and normalization | Reconcile manufacturing, FG and consolidated physical gates, every packaging component and every inherited exchange vector. Verify newly released closing FG is not added to Q twice; original-Q service accounting, return reversals and one A/Q division. Retain Q-zero loads without a unit result. A checker pass is not a measurement or scientific approval. |  |\n| `validate_atomic` | inventory and real route | Every actual input/output, fuel, whole preparation, polymer/package, waste destination and elementary substance/medium must be a distinct supported exchange. Preserve provider boundary exclusivity and non-additive whole-stream partitions; no real flow can be hidden as zero or other. Check native restrictions and reference property/unit chains before binding. |  |\n| `validate_coverage` | quality and disclosure | Report performed checks, unresolved measurements/identities, upstream burden gaps, future service H, source/route deviations and LCIA characterization coverage. Unknown relationships remain unknown; an auxiliary identity gap does not invent a core method failure, and a genuine terminal/method gap must not be reported as coverage. |  |\n\n"
       headings:
@@ -1062,12 +1062,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63915
-              line: 534
+              offset: 64391
+              line: 536
               column: 1
             end:
-              offset: 63937
-              line: 534
+              offset: 64413
+              line: 536
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1151,93 +1151,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_43578"
+      unit_id: "normative_44054"
       source_span:
         start:
-          offset: 43691
-          line: 486
+          offset: 44167
+          line: 488
           column: 1
         end:
-          offset: 44350
-          line: 486
+          offset: 44826
+          line: 488
           column: 660
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_43578"
+      unit_id: "normative_44054"
       source_span:
         start:
-          offset: 44351
-          line: 487
+          offset: 44827
+          line: 489
           column: 1
         end:
-          offset: 45002
-          line: 487
+          offset: 45478
+          line: 489
           column: 652
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_43578"
+      unit_id: "normative_44054"
       source_span:
         start:
-          offset: 45003
-          line: 488
+          offset: 45479
+          line: 490
           column: 1
         end:
-          offset: 45536
-          line: 488
+          offset: 46012
+          line: 490
           column: 534
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_63915"
+      unit_id: "normative_64391"
       source_span:
         start:
-          offset: 64010
-          line: 538
+          offset: 64486
+          line: 540
           column: 1
         end:
-          offset: 64355
-          line: 538
+          offset: 64831
+          line: 540
           column: 346
     - pointer: "/validation_rules/1"
       rule_id: "validate_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_63915"
+      unit_id: "normative_64391"
       source_span:
         start:
-          offset: 64356
-          line: 539
+          offset: 64832
+          line: 541
           column: 1
         end:
-          offset: 64764
-          line: 539
+          offset: 65240
+          line: 541
           column: 409
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_63915"
+      unit_id: "normative_64391"
       source_span:
         start:
-          offset: 64765
-          line: 540
+          offset: 65241
+          line: 542
           column: 1
         end:
-          offset: 65179
-          line: 540
+          offset: 65655
+          line: 542
           column: 415
     - pointer: "/validation_rules/3"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_63915"
+      unit_id: "normative_64391"
       source_span:
         start:
-          offset: 65180
-          line: 541
+          offset: 65656
+          line: 543
           column: 1
         end:
-          offset: 65565
-          line: 541
+          offset: 66041
+          line: 543
           column: 386
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1266,27 +1266,27 @@ normative_context:
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43578"
+      unit_id: "normative_44054"
       source_span:
         start:
-          offset: 43578
-          line: 482
+          offset: 44054
+          line: 484
           column: 1
         end:
-          offset: 43618
-          line: 482
+          offset: 44094
+          line: 484
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63915"
+      unit_id: "normative_64391"
       source_span:
         start:
-          offset: 63915
-          line: 534
+          offset: 64391
+          line: 536
           column: 1
         end:
-          offset: 63937
-          line: 534
+          offset: 64413
+          line: 536
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1295,5 +1295,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:57fea965cabebcdc7ea87faf2f1c451913954b3ce51d9f6f94a26ede22a51600"
-  generated_content_sha256: "sha256:a0b59571453baebd81271776b9870b4163c210d0278c38edf6607836f032a9bf"
+    sha256: "sha256:7d980e3c0c0903e00e427acb253a07588560a7cff0c59883372e8b56f85929d3"
+  generated_content_sha256: "sha256:64de55e4918d14f6f4bef4c2ca24c82fbe43824e57bd8d7bff34bc03d7c15c93"

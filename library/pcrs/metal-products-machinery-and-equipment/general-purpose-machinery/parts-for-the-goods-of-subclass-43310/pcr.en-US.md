@@ -150,7 +150,7 @@ Record steel plate only when the declared cage or shield is stamped or cut from 
 
 Record metered or defensibly sub-metered electricity for forming, machining, controls, and directly associated extraction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity for the traced batch
 - Value mode: Foreground record (`foreground_record`)
@@ -243,7 +243,7 @@ Record gas only for a directly fired furnace or on-site heat generator serving t
 
 Record electricity for electric furnaces, controls, atmosphere equipment, quench circulation, and extraction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity for the traced batch
 - Value mode: Foreground record (`foreground_record`)
@@ -321,7 +321,7 @@ Record only direct fossil carbon dioxide from metered on-site gas combustion; ex
 
 Record electricity for applicable grinding, honing, lapping, polishing, deburring, extraction, and inspection equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity for the traced finishing batch
 - Value mode: Foreground record (`foreground_record`)
@@ -507,7 +507,7 @@ Record low-density polyethylene bag or wrapping film separately from fibreboard.
 
 Record electricity for packing, labelling, and final release handling.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured or defensibly sub-metered electricity for accepted packed parts
 - Value mode: Foreground record (`foreground_record`)

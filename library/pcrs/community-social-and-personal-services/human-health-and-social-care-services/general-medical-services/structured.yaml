@@ -483,12 +483,12 @@ process_inventory:
       product:
         - row_id: endpoint_electricity
           role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Only for actual verified low-voltage endpoint power; meter clinician and necessary patient endpoint use with declared responsibility; exclude supplier-contained/clinic-meter overlap."
+          description: "Only for actual verified low-voltage endpoint power; meter clinician and necessary patient endpoint use with declared responsibility; exclude supplier-contained/clinic-meter overlap. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately."
           amount:
             expression: "Actual disjoint native quantity for full declared events/support period / Q; Only for actual verified low-voltage endpoint power; meter clinician and necessary patient endpoint use with declared responsibility; exclude supplier-contained/clinic-meter overlap."
             value_mode: "calculated_value"
@@ -640,12 +640,12 @@ process_inventory:
       product:
         - row_id: clinic_electricity
           role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Actual verified low-voltage clinic/support demand only; include attributable readiness and cold-chain power; remove endpoint and supplier-contained overlap."
+          description: "Actual verified low-voltage clinic/support demand only; include attributable readiness and cold-chain power; remove endpoint and supplier-contained overlap. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately."
           amount:
             expression: "Actual disjoint native quantity for full declared events/support period / Q; Actual verified low-voltage clinic/support demand only; include attributable readiness and cold-chain power; remove endpoint and supplier-contained overlap."
             value_mode: "calculated_value"
@@ -1527,7 +1527,7 @@ data_sources:
     used_for: "Hazard segregation and actual treatment context; global proportions and bed-day averages are not used as primary-care defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:13f020f4c8fa2c7ec6cc19c15233bab514b95001e265caad10b906beb84c6a01"
+  source_sha256: "sha256:c09cf941d80a9e73e5ff6be7b37395a171b2692af26e00fb353b285bacfcfaff"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6634"
@@ -1578,16 +1578,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55220"
+    - unit_id: "normative_55584"
       family: "allocation"
       span:
         start:
-          offset: 55220
-          line: 967
+          offset: 55584
+          line: 971
           column: 1
         end:
-          offset: 57105
-          line: 978
+          offset: 57469
+          line: 982
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nDirectly assign event-specific supplied products, tests, digital transactions and actual visit legs. Subdivide clinical rooms, endpoints and support meters where possible. A complete shared pool B is one native exchange quantity in one stated unit; A_j = B × w_j / W with finite nonnegative w_j and finite W = sum(w_j) > 0. All beneficiary shares, including other services, failed/cancelled work, standby and losses, reconcile to the complete pool. Validate a physical relation for each driver: measured load/time for power, actual network traffic or validated platform workload for communications, room area-time for premises, measured use for consumables and actual disjoint legs/load for travel. A visit count or provider revenue is not automatically a physical driver (`ghg-product-2011`).\n\nCapital and reusable items use the same-unit evidenced lifetime driver and cumulative fractions, not one new device or vehicle per contact. Shared physician/patient endpoints and hybrid service components are assigned once. Readiness, rework and actual failed attempts retain a responsible beneficiary. Economic allocation is a disclosed sensitivity only when a defensible physical relation cannot be established. Do not award avoided travel/clinical-service credits without a separately evidenced equivalent counterfactual.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | all shared pools | Prefer direct assignment/subdivision, then demonstrated physical drivers with positive complete denominators and all-recipient conservation. | ghg-product-2011 |\n| a_channels | hybrid contributions | A clinical function and its digital/physical adjuncts form one declared output; do not double count supplier scopes or presume cross-channel clinical equivalence. | un-cpc-2025; who-telemedicine-2022; ghg-product-2011 |\n\n"
       headings:
@@ -1606,12 +1606,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55220
-              line: 967
+              offset: 55584
+              line: 971
               column: 1
             end:
-              offset: 55260
-              line: 967
+              offset: 55624
+              line: 971
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1626,16 +1626,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_81685"
+    - unit_id: "normative_82049"
       family: "validation"
       span:
         start:
-          offset: 81685
-          line: 1022
+          offset: 82049
+          line: 1026
           column: 1
         end:
-          offset: 83001
-          line: 1028
+          offset: 83365
+          line: 1032
           column: 1
       markdown: "## 9. Validation Rules\n\nReject normalization when Q or any applicable supplier R, density, lifetime or total driver is missing/nonfinite/nonpositive. Verify one unique service_output, complete event grouping, required qualifiers and EN/ZH denominator agreement. Check every card is one atomic exchange; retain unresolved identities explicitly. Reconcile batch consumption, all beneficiaries, whole-life capital history, actual digital native dimensions, travel legs and complete stored/installed refrigerant balance. Unused procurement belongs to future consumption; internal recovery is not new supply. Clinical products, tests and referred care require actual fulfilment/scope evidence rather than inference from a prescription or referral.\n\nKeep prevention/check-up, assessment/diagnosis, general treatment and follow-up functions, physical/mental needs, complexity and face-to-face/home/telephone/video/asynchronous channels visible. A case-mix-weighted composition may describe the declared population only with its weights and component inventories; it does not establish equal clinical function or replace stratified reporting. No mechanical pass is clinical, scientific or methodology approval. Sources: `un-cpc-2025`; `ghg-product-2011`; `who-primary-care-2026`; `who-telemedicine-2022`; `who-waste-2024`.\n\n"
       headings:
@@ -1654,12 +1654,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 81685
-              line: 1022
+              offset: 82049
+              line: 1026
               column: 1
             end:
-              offset: 81707
-              line: 1022
+              offset: 82071
+              line: 1026
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1769,80 +1769,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 55262
-          line: 969
+          offset: 55626
+          line: 973
           column: 1
         end:
-          offset: 56055
-          line: 969
+          offset: 56419
+          line: 973
           column: 794
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56057
-          line: 971
+          offset: 56421
+          line: 975
           column: 1
         end:
-          offset: 56581
-          line: 971
+          offset: 56945
+          line: 975
           column: 525
     - pointer: "/allocation_rules/2"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56654
-          line: 975
+          offset: 57018
+          line: 979
           column: 1
         end:
-          offset: 56845
-          line: 975
+          offset: 57209
+          line: 979
           column: 192
     - pointer: "/allocation_rules/3"
       rule_id: "a_channels"
       identity_kind: "explicit"
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56846
-          line: 976
+          offset: 57210
+          line: 980
           column: 1
         end:
-          offset: 57103
-          line: 976
+          offset: 57467
+          line: 980
           column: 258
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_81685"
+      unit_id: "normative_82049"
       source_span:
         start:
-          offset: 81709
-          line: 1024
+          offset: 82073
+          line: 1028
           column: 1
         end:
-          offset: 82427
-          line: 1024
+          offset: 82791
+          line: 1028
           column: 719
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_81685"
+      unit_id: "normative_82049"
       source_span:
         start:
-          offset: 82429
-          line: 1026
+          offset: 82793
+          line: 1030
           column: 1
         end:
-          offset: 82999
-          line: 1026
+          offset: 83363
+          line: 1030
           column: 571
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1955,75 +1955,75 @@ normative_context:
           column: 211
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 55220
-          line: 967
+          offset: 55584
+          line: 971
           column: 1
         end:
-          offset: 55260
-          line: 967
+          offset: 55624
+          line: 971
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 55262
-          line: 969
+          offset: 55626
+          line: 973
           column: 1
         end:
-          offset: 56055
-          line: 969
+          offset: 56419
+          line: 973
           column: 794
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56057
-          line: 971
+          offset: 56421
+          line: 975
           column: 1
         end:
-          offset: 56581
-          line: 971
+          offset: 56945
+          line: 975
           column: 525
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56654
-          line: 975
+          offset: 57018
+          line: 979
           column: 1
         end:
-          offset: 56845
-          line: 975
+          offset: 57209
+          line: 979
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55220"
+      unit_id: "normative_55584"
       source_span:
         start:
-          offset: 56846
-          line: 976
+          offset: 57210
+          line: 980
           column: 1
         end:
-          offset: 57103
-          line: 976
+          offset: 57467
+          line: 980
           column: 258
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_81685"
+      unit_id: "normative_82049"
       source_span:
         start:
-          offset: 81685
-          line: 1022
+          offset: 82049
+          line: 1026
           column: 1
         end:
-          offset: 81707
-          line: 1022
+          offset: 82071
+          line: 1026
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2032,5 +2032,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:13f020f4c8fa2c7ec6cc19c15233bab514b95001e265caad10b906beb84c6a01"
-  generated_content_sha256: "sha256:153732ec5cf5acb5a5095ffdacf037985c81ec58c7f6a0ff5ef24fff14993587"
+    sha256: "sha256:c09cf941d80a9e73e5ff6be7b37395a171b2692af26e00fb353b285bacfcfaff"
+  generated_content_sha256: "sha256:aa426b127671d6d74b6381a26d9e47237b5a615a5059c2fc01e3cd16cd9d217a"

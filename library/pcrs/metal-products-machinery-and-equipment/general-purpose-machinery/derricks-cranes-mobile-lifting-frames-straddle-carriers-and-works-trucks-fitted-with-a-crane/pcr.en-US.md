@@ -514,8 +514,10 @@ One installed electric-motor product crosses the assembly boundary for an applic
 
 Source basis — per 1,000 kg completed accepted product.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass of purchased AC lifting or travel motors installed; declare rated power and motor class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

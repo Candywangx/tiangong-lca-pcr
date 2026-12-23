@@ -480,9 +480,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Independent fresh-water import at the cleaning inlet; direct mass or measured volume times matching measured density. Exclude internal recirculation and water already in purchased formulation. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          description: "Independent fresh-water import at the cleaning inlet; direct mass or measured volume times matching measured density. Exclude internal recirculation and water already in purchased formulation. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / Q; cp_split_support."
             value_mode: "calculated_value"
@@ -1121,7 +1121,7 @@ data_sources:
     used_for: "Subdivision before allocation; underlying physical relationships and consistent treatment. Specific retail drivers and lifecycle corrections are this PCR design, not mandated values or full conformity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:42ce59590c95a74755f1cd51a31b6f143c939092e3fc3006a719425fc26ad0bb"
+  source_sha256: "sha256:1bf9285ecd31a75fd60ced3ba1bf5dd7bf937707bb4265063a6c31ac02f7c03b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5725"
@@ -1172,16 +1172,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50571"
+    - unit_id: "normative_50802"
       family: "allocation"
       span:
         start:
-          offset: 50571
-          line: 521
+          offset: 50802
+          line: 523
           column: 1
         end:
-          offset: 56459
-          line: 531
+          offset: 56690
+          line: 533
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_pool | all processes | Prospectively declare SKU/configuration/site/channel pool and reporting/follow-up windows before seeing sales. Retain idle, closed, failed and zero-sale intervals in their same pool; do not select only selling days. An entirely Q=0 pool remains an unnormalizable retained raw inventory and is joined only under the predeclared same-configuration pooling rule, not erased or divided by1. Late acceptance revocation revises Q and every original-pool normalized numerator; no old-version charge persists beside the replacement. |  |\n| a_shared | electricity; cleaning_work; assets | Direct subdivision and dedicated measurements precede allocation. For a shared pool X_t, assign X_pt=X_t*d_pt/sum_b(d_bt) across ALL actual beneficiaries b, including other merchandise, failed stock, idle/closed reservations. For electricity first establish disjoint measured component kWh pools for active equipment, stationary standby and fixed lighting/heating circuits, reconciling their complete sum to the actual parent meter with contained and disjoint circuits identified. Allocate each component pool independently: active equipment by beneficiary measured kW*h, each same-configuration standby pool by beneficiary reserved device*h, and each fixed lighting/heating zone pool by beneficiary reserved m2*h over its exact period. Driver numerator and all-beneficiary denominator must have the same unit within that pool. Only resulting attributable electrical MJ numerators may be summed; never sum kWh, device*h or m2*h as one driver. Unknown component decomposition or unexplained parent-meter residual blocks completion and cannot become zero. Cleaning uses the explicit calc_cleaning source mode; racks use occupied/reserved volume-time, checkout measured occupied/reserved station-time, trucks/trolleys occupied/reserved device-time, building exclusive/reserved floor-area-time. Idle reserves are prospectively assigned to their service users and retained; unknown or zero all-beneficiary total blocks allocation. Do not use zero distance to erase stationary capacity or price as a physical driver. Reconcile full measured totals; do not multiply a share twice. This is PCR design using GHG allocation principles, not a claim that this standard mandates these exact drivers. Cleaning uses calc_cleaning event/source subdivision: within one homogeneous pass use measured cleaned m2, then sum attributed event quantities. An independently metered duration-dependent source uses its own measured m2*h pool exclusively; the two drivers are never alternatives for the same source. Every source has one fixed measured driver mode. | ghgp-product-2011 |\n| a_assets | building_life; rack_life; pallet_life; trolley_life; checkout_life | For asset a retain one persistent serial/BOM/lifetime ledger across all periods and beneficiaries. Define e_ap as measured beneficiary exposure with the a_shared driver and L_a(v) as evidenced expected TOTAL lifetime exposure in the same unit including pre-existing beneficiaries and idle reserves. Current package fraction f_ap(v)=e_ap/L_a(v), never a new whole asset at each period. Cumulative f across beneficiaries/periods cannot exceed1. At revision replace ALL historical allocations with e_ap/L_a(new), issuing signed deltas and superseding versions, not restarting manufacturing. At retirement replace expectation by actual lifetime exposure E_a, recompute every beneficiary e_ap/E_a so total=1, including the final residual and actual maintenance/retirement model. Apply the fraction once to the complete package; terminal material is already inside that package and takes no extra manufacturing fraction. If a supplier lacks full service package, construct an explicit separate component/event model with atomic cards before use; do not claim completeness. |  |\n| a_no_credit | all processes | The sole functional output is service_output. Financial margin, supplier refunds and resale revenue are not environmental co-products. Record physical transfers and final ownership without avoided-production credits. All merchandise failure burden F and failed handling stay in the declared cohort even if no service succeeds. |  |\n| split_attribution | cleaning_work; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_cleaning_water; split_cleaning_sds; split_cleaning_mop; split_cleaning_effluent; split_mop_waste; split_cleaner_bottle; split_cleaner_bottle_waste; split_support_electricity; split_support_travel | Prefer exclusive direct measurements. For shared cleaning events apply the explicit calc_cleaning source mode across all beneficiaries; for maintenance use the repaired asset physical driver over all beneficiaries of the actual supported work-order cycle. Retain idle, failed, closed and zero-driver loads and their original carryover rules, never discard them using sales. New tool manufacture/retirement uses persistent lifetime ledgers and historical revision deltas; installed replacement parts are charged once to their actual maintenance event, not again as an original whole-asset acquisition. Do not reapply a share to an already-attributed source or charge terminal tools only to the retirement period. Remove any contained quantity from its old background or replace the entire package with this split; never characterize both. Cleaning uses calc_cleaning event/source subdivision: within one homogeneous pass use measured cleaned m2, then sum attributed event quantities. An independently metered duration-dependent source uses its own measured m2*h pool exclusively; the two drivers are never alternatives for the same source. This explicit source-mode rule replaces the previous undifferentiated cleaning area-time/area-event wording. |  |\n\n"
       headings:
@@ -1200,12 +1200,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50571
-              line: 521
+              offset: 50802
+              line: 523
               column: 1
             end:
-              offset: 50611
-              line: 521
+              offset: 50842
+              line: 523
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1220,16 +1220,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_83440"
+    - unit_id: "normative_83671"
       family: "validation"
       span:
         start:
-          offset: 83440
-          line: 572
+          offset: 83671
+          line: 574
           column: 1
         end:
-          offset: 86967
-          line: 583
+          offset: 87198
+          line: 585
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | service_output | Verify one actual SKU/configuration and an unopened qualified handover; count unique final-valid original IDs Q. Q equals the output ledger without subtracting revocations twice. Verify final follow-up and late-revision linkage, physical returns versus financial-only changes and no duplicate original-ID service. |  |\n| v_balance | retail; residual | For the admitted route reconcile C0_goods+C0_held_waste+receipts+customer_physical_returns = gross_customer_handovers+actual_waste_package_dispatches+otherwise_unrecorded_external_exits+C1_goods+C1_held_waste, using original ID plus custody-event ID and COUNT units throughout. Gross handovers include both valid accepted and unqualified externally retained original exits once; final-state reclassification does not create another movement. Customer returns are new dated inward events. Supplier/cross-store movements must be evidenced absent under b_gates. Waste generation is an internal goods-to-held-waste state change, not a second custody exit: separately reconcile opening held-waste package count+newly classified failed complete packages-dispatched waste packages=closing held-waste package count. Independently reconcile measured material/source/condition kg with actual moisture changes and component additions/removals; no count term is added to kg. Unknown recipient/state/background or unexplained residual blocks completion. |  |\n| v_electricity | electricity | Check meter topology, circuit overlaps, interval coverage/calibration and MJ=3.6*kWh exactly once. Subtract a submeter only when inside the parent measured boundary; a disjoint meter is added once, never subtracted. Require actual supply location/voltage/time/provider and delivery losses for background linking; generic electricity UUID establishes no grid mix. |  |\n| v_complete | all processes | Every conditional row requires signed presence/absence evidence. All flow UUIDs except electricity and all package provider models remain subject to row-specific identity/completeness verification; blank is not zero or approval. Validate each complete asset/cleaning package boundary against b_provider/b_cleaning and actual invoices/maintenance/treatment. Uncovered routes, constituents, emissions or extra exchanges require concrete atomic bilingual additions and re-sync; they cannot be hidden in a generic expansion clause. |  |\n| v_normalize | all processes | Every card carries one raw attributable numerator and one final division by Q under calc_normalize. Asset/package fractions, composition shares and allocation shares occur once only. Normalized external modules must be restored with original denominator/pool/version to raw quantities; deduplicate exact source IDs and compatible exchange/property/unit numerators only, then divide common final Q once. Never add kg to MJ or raw totals to normalized values. Preserve uncertainty, calibration, model versions and replacement deltas; source specifications provide no site defaults. |  |\n| split_completeness | all inventory rows | Check every exact identity and single reference property, all actual work-order constituents, disjoint measurements, old-package reversal, no duplicated source/asset terminal scope, all-beneficiary historical attribution and one final normalization. Unverified sources, uncarded actual exchanges, unknown quantities or a mere claim of contract inclusion are incomplete. |  |\n\n"
       headings:
@@ -1248,12 +1248,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83440
-              line: 572
+              offset: 83671
+              line: 574
               column: 1
             end:
-              offset: 83462
-              line: 572
+              offset: 83693
+              line: 574
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1428,145 +1428,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_pool"
       identity_kind: "explicit"
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 50684
-          line: 525
+          offset: 50915
+          line: 527
           column: 1
         end:
-          offset: 51240
-          line: 525
+          offset: 51471
+          line: 527
           column: 557
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 51241
-          line: 526
+          offset: 51472
+          line: 528
           column: 1
         end:
-          offset: 53349
-          line: 526
+          offset: 53580
+          line: 528
           column: 2109
     - pointer: "/allocation_rules/2"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 53350
-          line: 527
+          offset: 53581
+          line: 529
           column: 1
         end:
-          offset: 54503
-          line: 527
+          offset: 54734
+          line: 529
           column: 1154
     - pointer: "/allocation_rules/3"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 54504
-          line: 528
+          offset: 54735
+          line: 530
           column: 1
         end:
-          offset: 54867
-          line: 528
+          offset: 55098
+          line: 530
           column: 364
     - pointer: "/allocation_rules/4"
       rule_id: "split_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 54868
-          line: 529
+          offset: 55099
+          line: 531
           column: 1
         end:
-          offset: 56457
-          line: 529
+          offset: 56688
+          line: 531
           column: 1590
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 83535
-          line: 576
+          offset: 83766
+          line: 578
           column: 1
         end:
-          offset: 83886
-          line: 576
+          offset: 84117
+          line: 578
           column: 352
     - pointer: "/validation_rules/1"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 83887
-          line: 577
+          offset: 84118
+          line: 579
           column: 1
         end:
-          offset: 84965
-          line: 577
+          offset: 85196
+          line: 579
           column: 1079
     - pointer: "/validation_rules/2"
       rule_id: "v_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 84966
-          line: 578
+          offset: 85197
+          line: 580
           column: 1
         end:
-          offset: 85365
-          line: 578
+          offset: 85596
+          line: 580
           column: 400
     - pointer: "/validation_rules/3"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 85366
-          line: 579
+          offset: 85597
+          line: 581
           column: 1
         end:
-          offset: 85929
-          line: 579
+          offset: 86160
+          line: 581
           column: 564
     - pointer: "/validation_rules/4"
       rule_id: "v_normalize"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 85930
-          line: 580
+          offset: 86161
+          line: 582
           column: 1
         end:
-          offset: 86546
-          line: 580
+          offset: 86777
+          line: 582
           column: 617
     - pointer: "/validation_rules/5"
       rule_id: "split_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 86547
-          line: 581
+          offset: 86778
+          line: 583
           column: 1
         end:
-          offset: 86965
-          line: 581
+          offset: 87196
+          line: 583
           column: 419
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1595,27 +1595,27 @@ normative_context:
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50571"
+      unit_id: "normative_50802"
       source_span:
         start:
-          offset: 50571
-          line: 521
+          offset: 50802
+          line: 523
           column: 1
         end:
-          offset: 50611
-          line: 521
+          offset: 50842
+          line: 523
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83440"
+      unit_id: "normative_83671"
       source_span:
         start:
-          offset: 83440
-          line: 572
+          offset: 83671
+          line: 574
           column: 1
         end:
-          offset: 83462
-          line: 572
+          offset: 83693
+          line: 574
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1624,5 +1624,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:42ce59590c95a74755f1cd51a31b6f143c939092e3fc3006a719425fc26ad0bb"
-  generated_content_sha256: "sha256:f416db342aea2ebc5a8dc94f751b8137850efba85d54dead11f2c6281a3c78d7"
+    sha256: "sha256:1bf9285ecd31a75fd60ced3ba1bf5dd7bf937707bb4265063a6c31ac02f7c03b"
+  generated_content_sha256: "sha256:426fa1ad4e23f749ab3eaf2be6d633295675224a579e0f803761b6df74cff4b9"

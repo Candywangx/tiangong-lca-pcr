@@ -56,7 +56,7 @@ Quantity basis — 1 kg net finished-product mass
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and accepted output | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net conforming product mass after final inspection; report packaging separately and normalize all inventory exchanges to 1 kg net finished product. |
 | `material_mass_balance` | Aluminium input, product, internal transfers, scrap and rejects | Mass or Aluminium content as identified by the selected flow | kg | Use one consistent dry or as-received basis per flow and reconcile input aluminium with aluminium in accepted product, internal work in progress, scrap, rejects and documented losses. |
-| `electricity_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and conversion factors; when source records are in kWh, convert using 1 kWh = 3.6 MJ and do not mix electricity with fuel or purchased heat. |
+| `electricity_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and conversion factors; when source records are in kWh, convert using 1 kWh = 3.6 MJ and do not mix electricity with fuel or purchased heat. |
 | `solution_mass` | Cutting fluid, process water, sodium hydroxide and spent liquid wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record delivered or discharged mass; if volume is measured, retain temperature, density source and concentration used for conversion. |
 
 ## 5. System Boundary
@@ -113,7 +113,7 @@ Primary aluminium-alloy sheet crosses the site boundary as the representative-ro
 
 Electricity powers machining, finishing, cleaning and directly attributable support equipment in this process. Facility electricity is allocated only under the rules in section 7.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured process electricity plus a documented allocation of shared electricity, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -200,8 +200,10 @@ Source basis — per production lot and normalized per 1 kg net accepted finishe
 
 Chips and swarf removed from the declared aluminium-alloy stock are recorded at the point they leave controlled onsite reuse. Fluid contamination and recovery destination are reported separately.
 
-- Selected flow: Metal machining scrap `beebbc0a-d5fe-44aa-a686-2cf0756973b1`
-- Flow property / unit: Aluminium content / kg
+Require segregated aluminium-alloy turnings or chips and document alloy, fluid carryover and destination. The generic metal flow does not specify steel or an alloy grade.
+
+- Selected flow: Metal turnings and swarf from machining `4e4e8014-9513-4c3b-b5a8-7ae5fda9729e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured aluminium content of machining scrap dispatched offsite or transferred to a separately modelled recovery process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -270,7 +272,7 @@ Source basis — per production lot and normalized per 1 kg net accepted finishe
 
 Electricity powers assembly tools, dimensional or functional inspection and directly attributable packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured process electricity plus a documented allocation of shared electricity, converted to MJ
 - Value mode: Calculated value (`calculated_value`)

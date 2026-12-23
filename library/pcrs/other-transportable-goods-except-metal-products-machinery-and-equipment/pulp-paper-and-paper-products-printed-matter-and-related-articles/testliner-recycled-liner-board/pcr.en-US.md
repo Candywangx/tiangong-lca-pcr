@@ -212,7 +212,9 @@ Cationic polyacrylamide only when the actual retention or sludge-dewatering reci
 
 Solid polyaluminium chloride for actual water/effluent coagulation only; do not use its solid reference mass as the mass of an unspecified solution. Record assay, basicity, grade, purchased solids and dilution water.
 
-- Selected flow: Polyaluminium Chloride `f1b285a5-2733-450c-af08-69e960b671ee`
+For this solid reagent, use delivered mass at the verified assay and hydration state. The broader flow also covers liquids. Keep solution water and active content distinct.
+
+- Selected flow: Polyaluminium Chloride `44e1aee2-38f9-45f4-b975-cf7d16ea6ff4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use actual compatible reporting-period exchange divided by accepted net paper Q kg; retain the row-specific collection and balance conditions.
 - Value mode: Foreground record (`foreground_record`)

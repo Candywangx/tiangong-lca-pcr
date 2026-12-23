@@ -164,7 +164,7 @@ Record metered electricity assigned to cutting, heating, extrusion, drawing, spi
 
 Source basis — per 1 kg accepted formed shell output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to material preparation and shell forming
 - Value mode: Foreground record (`foreground_record`)
@@ -267,7 +267,7 @@ Record electricity metered or allocated to qualified welding and brazing equipme
 
 Source basis — per 1 kg accepted joined shell output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to pressure-shell and attachment joining
 - Value mode: Foreground record (`foreground_record`)
@@ -336,7 +336,7 @@ Record electricity used by resistance, induction, controls, pumps, and fans assi
 
 Source basis — per 1 kg accepted heat-treated shell output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to qualifying heat-treatment cycles
 - Value mode: Foreground record (`foreground_record`)
@@ -456,7 +456,7 @@ Record electricity assigned to machining, washing, drying, coating application, 
 
 Source basis — per 1 kg accepted finished container before pressure testing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to machining, cleaning, and finishing
 - Value mode: Foreground record (`foreground_record`)
@@ -538,7 +538,7 @@ Record fresh process-water make-up for hydrostatic testing. Reused test water re
 
 Record electricity for pressure pumps, test controls, drying, marking, handling, and final inspection assigned to released containers.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to inspection, pressure testing, drying, marking, and release
 - Value mode: Foreground record (`foreground_record`)

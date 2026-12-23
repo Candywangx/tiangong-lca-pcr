@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_dry_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按申报净干重配置称量验收发动机。计入随发动机供应的整体附件；排除试验燃料、可拆运输工装及按净干重约定排除的液体，并逐项说明。 |
 | `inventory_mass_normalization` | 质量清单行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg 参考产品 | 报告期交换量除以同一分配池内合格发动机净干重；不得按包装后质量归一化。 |
-| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量能源量，并按 1 kWh = 3.6 MJ 换算。不得因天工电力身份记录关联了 Mass 属性 UUID 而将其当作质量。 |
+| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量能源量，并按 1 kWh = 3.6 MJ 换算。不得因天工电力身份记录关联了 Mass 属性 UUID 而将其当作质量。 |
 | `gas_volume_conditions` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按供应商或仪表的参考温度与压力报告气体体积，并披露这些条件。 |
 | `wastewater_mass_conversion` | 废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用直接质量或流量计记录；体积换算仅可使用实测密度，或对被测流明确记录类水密度假设。 |
 
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 
 记录分配给制造、机加工、装配、检验和放行的计量电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：经共享仪表分配后的计量电能
 - 数值来源模式：前景记录（`foreground_record`）
@@ -254,9 +254,9 @@ sync_with: pcr.en-US.md
 
 ###### 表面处理购入电力（`surface_electricity`）
 
-记录处理槽、整流器、泵、通风、漂洗和干燥所用电能。
+记录处理槽、整流器、泵、通风、漂洗和干燥所用电能。整流用电按整流器交流输入端计量，避免重复计入直流输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于纳入处理的计量电能
 - 数值来源模式：前景记录（`foreground_record`）
@@ -381,7 +381,7 @@ sync_with: pcr.en-US.md
 
 记录试验台控制、仪器、通风、泵和测功负载用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：经记录分配后的试验台计量电能
 - 数值来源模式：前景记录（`foreground_record`）

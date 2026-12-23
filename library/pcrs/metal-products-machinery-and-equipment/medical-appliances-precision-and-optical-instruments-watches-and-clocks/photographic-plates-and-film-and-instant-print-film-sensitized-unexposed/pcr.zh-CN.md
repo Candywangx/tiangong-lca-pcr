@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 
 单独记录反应器、混合、温控、过滤和局部通风所用外购电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：乳剂制备专用电表读数或分配后的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -284,7 +284,7 @@ sync_with: pcr.en-US.md
 
 单独记录卷材输送、涂布、制冷、洁净室空气处理、干燥辅助设备和控制系统的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：片基处理、涂布和干燥专用电表读数或分配后的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -424,7 +424,7 @@ sync_with: pcr.en-US.md
 
 单独记录分切、打孔、装载、组装、检验和包装用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：裁切加工和包装专用电表读数或分配后的总表电量
 - 数值来源模式：前景记录（`foreground_record`）

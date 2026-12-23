@@ -224,12 +224,12 @@ process_inventory:
                 source_ids: []
         - row_id: electricity_input
           role: "Medium-voltage electricity"
-          name: "Electricity, medium voltage"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
-          property_unit: "Net calorific value / kWh"
-          description: "Record corrugator drives, fans, pumps, cutting and stacking equipment, and allocated supporting electricity. Use the actual site electricity mix or supplier-specific dataset. Source basis — per 1,000 kg net saleable corrugated board."
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Record corrugator drives, fans, pumps, cutting and stacking equipment, and allocated supporting electricity. Use the actual site electricity mix or supplier-specific dataset. Source basis — per 1,000 kg net saleable corrugated board. Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ."
           amount:
             expression: "Metered corrugator electricity plus a documented allocation of shared site electricity."
             value_mode: "foreground_record"
@@ -619,7 +619,7 @@ data_sources:
     used_for: "Allocation hierarchy, company-specific activity data, cut-off disclosure, and data-quality dimensions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:362fd0c993b08ef36f198cbe5db8b66f181590e5e8679f0f8505fb5f07944dba"
+  source_sha256: "sha256:651c048c875649fd92a6bc4b2933f30d219dc59e64408eaac547e7de7ba9096f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6098"
@@ -670,16 +670,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19261"
+    - unit_id: "normative_19675"
       family: "allocation"
       span:
         start:
-          offset: 19261
-          line: 289
+          offset: 19675
+          line: 291
           column: 1
         end:
-          offset: 20906
-          line: 298
+          offset: 21320
+          line: 300
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_single_product` | corrugator conversion producing corrugated board | Treat corrugated board as the reference product and shavings, rejects, wastewater, and other treatment outputs as explicit waste or residual flows; do not assign them a share of foreground burdens merely because they may have recovery value. | fefco-corrugated-board-closed-loop |\n| `allocation_subdivision_first` | multiple board grades or lines sharing utilities | Subdivide metered data by line, grade, campaign, or machine time wherever technically feasible. Allocate only the unresolved shared remainder, using net saleable mass as the default driver and disclosing the allocation share for every product group. | eu-pef-2021-2279 |\n| `allocation_recycling_separate` | paper shavings and downstream recycling | In this gate-to-gate foreground dataset, report shavings and their destination without an avoided-production credit. If a downstream lifecycle model applies a closed-loop or circular-footprint method, identify the method, geography, period, recycled-content inputs, recovery outputs, and allocation factors separately. | fefco-corrugated-board-closed-loop; eu-pef-2021-2279 |\n| `allocation_no_silent_netting` | internal rework and inventory changes | Internal rework may remain inside the boundary, but purchased or externally recovered board, external waste outputs, and opening or closing inventories must not be silently netted. Preserve gross records and show the normalization calculation. | fefco-corrugated-board-data-2024 |\n\n"
       headings:
@@ -698,12 +698,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19261
-              line: 289
+              offset: 19675
+              line: 291
               column: 1
             end:
-              offset: 19301
-              line: 289
+              offset: 19715
+              line: 291
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -718,16 +718,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29526"
+    - unit_id: "normative_29940"
       family: "validation"
       span:
         start:
-          offset: 29526
-          line: 334
+          offset: 29940
+          line: 336
           column: 1
         end:
-          offset: 31718
-          line: 346
+          offset: 32132
+          line: 348
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity_scope` | product category | Confirm that the output is corrugated paper or paperboard and not base paper, a box, carton, sack, bag, display, or manufacturing service; reject ambiguous product identities. | unstats-cpc-32151; environdec-pcr-2010-14-v4-2026 |\n| `validation_reference_flow` | reference flow | Require exactly 1,000 kg normalized net saleable corrugated board with the mass property and units-of-mass UUIDs, plus every required product qualifier. | fefco-corrugated-board-boundaries; iso-536-2019; iso-287-2017; iso-3034-2011 |\n| `validation_process_coverage` | corrugator boundary | Require documented coverage of paper conditioning, fluting, starch application, liner joining, setting or drying, slitting, cutting or reeling, stacking, and included supporting utilities; separately disclose every excluded onsite operation. | fefco-corrugated-board-production; fefco-corrugated-board-boundaries |\n| `validation_mass_balance` | material inventory | Check gross base-paper input, adhesive constituents, net saleable output, shavings and rejects, moisture basis, and inventory changes as one mass balance; a non-zero unexplained residual is a finding, not an automatic adjustment. | fefco-corrugated-board-data-2024 |\n| `validation_energy_water` | utilities | Require measured or transparently allocated electricity, heat or steam, and process water; require unit and property conversions to be reproducible from retained records. | eu-pef-2021-2279 |\n| `validation_recycling` | shavings and recycling | Require gross shavings or reject output and destination. Reject silent netting or an avoided-production credit inside the gate-to-gate process unless a separately declared downstream recycling method is in scope. | fefco-corrugated-board-closed-loop |\n| `validation_data_quality` | published foreground data package | Require temporal, technological, geographical, completeness, precision, calibration, proxy, and uncertainty disclosures sufficient for downstream secondary or background use. | eu-pef-2021-2279; fefco-corrugated-board-questionnaire-2024 |\n\n"
       headings:
@@ -746,12 +746,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29526
-              line: 334
+              offset: 29940
+              line: 336
               column: 1
             end:
-              offset: 29548
-              line: 334
+              offset: 29962
+              line: 336
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -835,145 +835,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_single_product"
       identity_kind: "explicit"
-      unit_id: "normative_19261"
+      unit_id: "normative_19675"
       source_span:
         start:
-          offset: 19374
-          line: 293
+          offset: 19788
+          line: 295
           column: 1
         end:
-          offset: 19737
-          line: 293
+          offset: 20151
+          line: 295
           column: 364
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_19261"
+      unit_id: "normative_19675"
       source_span:
         start:
-          offset: 19738
-          line: 294
+          offset: 20152
+          line: 296
           column: 1
         end:
-          offset: 20094
-          line: 294
+          offset: 20508
+          line: 296
           column: 357
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling_separate"
       identity_kind: "explicit"
-      unit_id: "normative_19261"
+      unit_id: "normative_19675"
       source_span:
         start:
-          offset: 20095
-          line: 295
+          offset: 20509
+          line: 297
           column: 1
         end:
-          offset: 20548
-          line: 295
+          offset: 20962
+          line: 297
           column: 454
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_no_silent_netting"
       identity_kind: "explicit"
-      unit_id: "normative_19261"
+      unit_id: "normative_19675"
       source_span:
         start:
-          offset: 20549
-          line: 296
+          offset: 20963
+          line: 298
           column: 1
         end:
-          offset: 20904
-          line: 296
+          offset: 21318
+          line: 298
           column: 356
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 29621
-          line: 338
+          offset: 30035
+          line: 340
           column: 1
         end:
-          offset: 29901
-          line: 338
+          offset: 30315
+          line: 340
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 29902
-          line: 339
+          offset: 30316
+          line: 341
           column: 1
         end:
-          offset: 30184
-          line: 339
+          offset: 30598
+          line: 341
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 30185
-          line: 340
+          offset: 30599
+          line: 342
           column: 1
         end:
-          offset: 30555
-          line: 340
+          offset: 30969
+          line: 342
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 30556
-          line: 341
+          offset: 30970
+          line: 343
           column: 1
         end:
-          offset: 30873
-          line: 341
+          offset: 31287
+          line: 343
           column: 318
     - pointer: "/validation_rules/4"
       rule_id: "validation_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 30874
-          line: 342
+          offset: 31288
+          line: 344
           column: 1
         end:
-          offset: 31107
-          line: 342
+          offset: 31521
+          line: 344
           column: 234
     - pointer: "/validation_rules/5"
       rule_id: "validation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 31108
-          line: 343
+          offset: 31522
+          line: 345
           column: 1
         end:
-          offset: 31411
-          line: 343
+          offset: 31825
+          line: 345
           column: 304
     - pointer: "/validation_rules/6"
       rule_id: "validation_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 31412
-          line: 344
+          offset: 31826
+          line: 346
           column: 1
         end:
-          offset: 31716
-          line: 344
+          offset: 32130
+          line: 346
           column: 305
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1002,27 +1002,27 @@ normative_context:
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19261"
+      unit_id: "normative_19675"
       source_span:
         start:
-          offset: 19261
-          line: 289
+          offset: 19675
+          line: 291
           column: 1
         end:
-          offset: 19301
-          line: 289
+          offset: 19715
+          line: 291
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29526"
+      unit_id: "normative_29940"
       source_span:
         start:
-          offset: 29526
-          line: 334
+          offset: 29940
+          line: 336
           column: 1
         end:
-          offset: 29548
-          line: 334
+          offset: 29962
+          line: 336
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1031,5 +1031,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:362fd0c993b08ef36f198cbe5db8b66f181590e5e8679f0f8505fb5f07944dba"
-  generated_content_sha256: "sha256:3c51b598d5e5ed22e289564d42f898d4101c2e04c61daecf15214753e1d48bfa"
+    sha256: "sha256:651c048c875649fd92a6bc4b2933f30d219dc59e64408eaac547e7de7ba9096f"
+  generated_content_sha256: "sha256:50e409e1d7a444dde3a4c7aa5b051f2e165bd4b3f2b0dbf033feececa7fd3bdf"

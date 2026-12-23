@@ -122,7 +122,7 @@ Meter electricity used by charging, induction or resistance heating, pumps, and 
 
 Source basis — per 1 kg molten zinc transferred.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the melting campaign
 - Value mode: Foreground record (`foreground_record`)
@@ -259,7 +259,7 @@ Meter electricity for pressure generation, atomizer drives, cooling, conveying, 
 
 Source basis — per 1 kg net conforming atomized product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the atomization campaign
 - Value mode: Foreground record (`foreground_record`)
@@ -398,7 +398,7 @@ Meter electricity for recovery equipment, conveying, filtration, and classificat
 
 Source basis — per 1 kg net conforming recovered zinc dust.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the recovery campaign
 - Value mode: Foreground record (`foreground_record`)
@@ -482,7 +482,7 @@ Meter electricity for milling, cooling, solvent recovery, drying, conveying, and
 
 Source basis — per 1 kg net conforming zinc flake.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the flake-production campaign
 - Value mode: Foreground record (`foreground_record`)

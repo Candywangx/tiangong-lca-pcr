@@ -110,7 +110,7 @@ measurement_rules:
       name: "Energy or fuel-specific property"
       uuid: ""
     required_unit: "kWh, MJ, kg, or m3 as measured"
-    rule: "Preserve measured energy carrier and unit. Convert only with a documented factor and do not merge electricity, purchased steam, and on-site fuel before their separate inventories are complete."
+    rule: "Preserve measured energy carrier and unit. Convert only with a documented factor and do not merge electricity, purchased steam, and on-site fuel before their separate inventories are complete. Retain the original electricity reading in kWh. When the AC electricity flow requires MJ, convert once using 1 kWh = 3.6 MJ."
   - id: water_balance_basis
     applies_to: "Cooking, reeling, re-reeling, and treatment water"
     required_property_ref:
@@ -263,11 +263,11 @@ process_inventory:
             ranges: []
         - row_id: receipt_electricity
           role: "Grid electricity for receipt and sorting"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: Metered sorting equipment is used."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -518,11 +518,11 @@ process_inventory:
                 source_ids: []
         - row_id: dryer_electricity
           role: "Grid electricity for cocoon dryer"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: Named carrier is actually consumed."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -954,11 +954,11 @@ process_inventory:
                 source_ids: []
         - row_id: reeling_electricity
           role: "Grid electricity for cocoon cooking and reeling"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: Named carrier is actually consumed and separately metered."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -1678,11 +1678,11 @@ process_inventory:
                 source_ids: []
         - row_id: rereeling_electricity
           role: "Grid electricity for re-reeling"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: Only when the named flow applies to the declared re-reeling route."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -1843,11 +1843,11 @@ process_inventory:
             ranges: []
         - row_id: release_electricity
           role: "Grid electricity for conditioning and testing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: Only when this named material or operation applies."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -2070,11 +2070,11 @@ process_inventory:
       product:
         - row_id: wwt_electricity
           role: "Grid electricity for wastewater treatment"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Energy / kWh"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Applicability: The named input is actually used."
           amount:
             expression: "measured by homogeneous route and lot; never merged with another row"
@@ -2742,18 +2742,18 @@ data_sources:
     used_for: "QA limits, mass/water closure, and investigation of discrepancies; not an external empirical range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d640e66adc920bd14d0a9985dcddf10092d3fbb38ed40cc9965e17f30e4d9f24"
+  source_sha256: "sha256:432df6de93cea683aa6539aab8fa628bd0bc03be99daebe596ac41e9a9dc0024"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7700"
+    - unit_id: "normative_7825"
       family: "system_boundary"
       span:
         start:
-          offset: 7700
+          offset: 7825
           line: 68
           column: 1
         end:
-          offset: 10705
+          offset: 10830
           line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Marketable fresh cocoons or dried/stifled cocoons received at the filature gate, with species/fibre type, moisture or condition, supplier, origin, transport inclusion, and whether stifling/drying occurred upstream declared |\n| starting_condition_role | Upstream cocoon product input to the raw-silk filature foreground system |\n| product_classification_scope | Raw silk (not thrown); excludes thrown, spun, degummed, dyed, woven, knitted, and finished textile products |\n| recursive_input_rule | Purchased raw silk of this same category used for blending or finishing shall be recorded as a separate input with an upstream dataset and shall not recursively invoke this foreground PCR as though it were internally produced |\n| upstream_dataset_requirement | Each cocoon input shall link to a geographically, temporally, species-, rearing-, and starting-condition-representative upstream dataset. Supplier stifling/drying and inbound transport shall be included upstream or added explicitly, with no gap or double count. |\n| disclosure | Declare cocoon species/type, fresh or dried basis, reeling technology, direct/indirect route, re-reeling, package form, grade/test method, moisture basis, geography, period, capacity utilization, treatment route, and allocation choices |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_route_separation` | All foreground modelling | Calculate each species/fibre type, cocoon starting condition, and reeling technology separately. Combine only with documented production shares after route-level inventories are complete; do not use an unconditional category average. | `fao-silk-reeling-testing-1999` |\n| `sb_cocoon_upstream` | Cocoon supply | Stop the foreground boundary at the declared filature-gate cocoon input and require an upstream cocoon dataset covering rearing and any supplier stifling/drying. Add inbound transport explicitly if absent upstream. | `eu-pef-2021-2279` |\n| `sb_filature_operations` | Filature | Include sorting, any on-site stifling/drying/storage, cooking, end finding, reeling, applicable re-reeling/finishing, conditioning/testing/packing, internally attributable utilities, water, wastewater, direct emissions, wastes, and co-products. | `fao-silk-reeling-testing-1999`; `eu-txt-bref-2023` |\n| `sb_downstream_exclusions` | Reference product | Exclude throwing/twisting, degumming, dyeing, weaving, finishing, garment manufacture, use, and end of life; disclose any deviation as a separate downstream module rather than relabelling it raw silk production. | `un-cpc-3-0-26110`; `fao-silk-reeling-testing-1999` |\n| `sb_capital_goods` | Infrastructure and equipment | Exclude capital goods from the default foreground package unless required by the intended downstream method. If included, disclose lifetime, utilization, and allocation and keep the result distinguishable. | `eu-pef-2021-2279` |\n\n"
@@ -2773,11 +2773,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7700
+              offset: 7825
               line: 68
               column: 1
             end:
-              offset: 7721
+              offset: 7846
               line: 68
               column: 22
           text: "## 5. System Boundary"
@@ -2793,16 +2793,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_135062"
+    - unit_id: "normative_134593"
       family: "allocation"
       span:
         start:
-          offset: 135062
-          line: 2613
+          offset: 134593
+          line: 2607
           column: 1
         end:
-          offset: 137117
-          line: 2624
+          offset: 136648
+          line: 2618
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide_routes` | Species, cocoon condition, and reeling technology | Subdivide and calculate route-specific processes before any allocation or aggregation. Do not allocate burdens through an unconditional average of mulberry/non-mulberry, fresh/dried, or hand/machine routes. | `iso-14044-2006`; `fao-silk-reeling-testing-1999` |\n| `al_classify_outputs` | Pupae, recoverable cocoon/silk material, and residues | Determine product or waste status from the actual function and destination. FAO identifies pupae and several silk residues as potentially valuable outputs; saleable material shall not be silently treated as burden-free waste. | `fao-silk-reeling-testing-1999` |\n| `al_avoid_where_possible` | Multi-output processes | First avoid allocation by separately measuring attributable operations or subdividing treatment. Use system expansion only when the downstream study method permits it and the substituted product and evidence are explicit. | `iso-14044-2006` |\n| `al_physical_then_economic` | Unavoidable shared burdens | Where subdivision is not feasible, use a documented physical causal relation when defensible. If no defensible physical relation exists, use economic allocation based on contemporaneous net-gate values and quantities for all co-products, and report a sensitivity case. | `iso-14044-2006` |\n| `al_internal_recycling` | Internally returned silk, cocoon, water, or heat | Treat internal recycling as an internal loop. Count only make-up inputs and final outputs crossing the reporting-unit boundary; disclose recirculation rates without crediting the same material twice. | `iso-14044-2006`; `eu-txt-bref-2023` |\n| `al_residual_treatment` | Wastewater and final wastes | Assign on-site treatment burdens to the generating route by measured residual quantity and, where treatment demand differs materially, by pollutant load or another documented causal driver. | `iso-14044-2006`; `eu-txt-bref-2023` |\n\n"
       headings:
@@ -2821,12 +2821,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 135062
-              line: 2613
+              offset: 134593
+              line: 2607
               column: 1
             end:
-              offset: 135102
-              line: 2613
+              offset: 134633
+              line: 2607
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2841,16 +2841,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_148044"
+    - unit_id: "normative_147575"
       family: "validation"
       span:
         start:
-          offset: 148044
-          line: 2665
+          offset: 147575
+          line: 2659
           column: 1
         end:
-          offset: 150869
-          line: 2679
+          offset: 150400
+          line: 2673
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Require the exact product flow UUID `343df125-d682-4ffa-8829-5fbc785bdbc9`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg conditioned net output. | `un-cpc-3-0-26110` |\n| `val_required_qualifiers` | Dataset metadata | Fail completeness when any required qualifier is absent, including species/fibre type, cocoon condition, technology, direct/indirect route, re-reeling, package, linear density, quality method/grade, sericin condition, moisture basis, geography, period, and allocation. | `fao-silk-reeling-testing-1999`; `iso-15625-2014`; `iso-21046-2018` |\n| `val_not_thrown_scope` | Product boundary | Reject a result labelled by this PCR if throwing/twisting, spun-silk conversion, degumming, dyeing, weaving, or downstream finishing is inseparably included. | `un-cpc-3-0-26110`; `fao-silk-reeling-testing-1999` |\n| `val_route_conditioning` | Route aggregation | Require independent route results before weighted aggregation and require documented production shares; reject unconditional averaging across species, cocoon state, or reeling technology. | `fao-silk-reeling-testing-1999` |\n| `val_reference_mass` | Conditioned mass | Require gross, tare, net, moisture or oven-dry result, declared regain, and calculation. Flag an assumed 11% regain unless the applicable specification explicitly adopts it. | `fao-silk-reeling-testing-1999` |\n| `val_process_completeness` | Foreground inventory | Require receipt/sorting, cooking/reeling, conditioning/testing/packing, and every triggered conditional process, together with water, energy, cocoon, product, co-product, waste, wastewater, direct-emission, and packaging records or explicit justified zero/not-applicable statements. | `fao-silk-reeling-testing-1999`; `eu-txt-bref-2023` |\n| `val_mass_water_balance` | Each route | Require reported mass and water closure; flag negative flows, outputs above compatible measured inputs, recirculated water counted as withdrawal, or unexplained material discrepancies. | `mass-balance-identity`; `eu-txt-bref-2023` |\n| `val_coproduct_destination` | Pupae and silk/cocoon by-products | Require measured mass, product-or-waste status, destination, and consistent allocation. Flag saleable or beneficially used material treated as burden-free waste. | `fao-silk-reeling-testing-1999`; `iso-14044-2006` |\n| `val_data_coverage` | Published dataset candidate | Require temporal/site coverage, calibration and laboratory evidence, upstream dataset references, source limitations, and a list of remaining provisional estimates. Inconclusive checks are not passes. | `eu-pef-2021-2279`; `iso-14044-2006` |\n\n"
       headings:
@@ -2869,12 +2869,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 148044
-              line: 2665
+              offset: 147575
+              line: 2659
               column: 1
             end:
-              offset: 148066
-              line: 2665
+              offset: 147597
+              line: 2659
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2893,311 +2893,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 9159
+          offset: 9284
           line: 83
           column: 1
         end:
-          offset: 9481
+          offset: 9606
           line: 83
           column: 323
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_cocoon_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 9482
+          offset: 9607
           line: 84
           column: 1
         end:
-          offset: 9760
+          offset: 9885
           line: 84
           column: 279
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_filature_operations"
       identity_kind: "explicit"
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 9761
+          offset: 9886
           line: 85
           column: 1
         end:
-          offset: 10101
+          offset: 10226
           line: 85
           column: 341
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 10102
+          offset: 10227
           line: 86
           column: 1
         end:
-          offset: 10420
+          offset: 10545
           line: 86
           column: 319
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 10421
+          offset: 10546
           line: 87
           column: 1
         end:
-          offset: 10703
+          offset: 10828
           line: 87
           column: 283
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide_routes"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 135175
-          line: 2617
+          offset: 134706
+          line: 2611
           column: 1
         end:
-          offset: 135513
-          line: 2617
+          offset: 135044
+          line: 2611
           column: 339
     - pointer: "/allocation_rules/1"
       rule_id: "al_classify_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 135514
-          line: 2618
+          offset: 135045
+          line: 2612
           column: 1
         end:
-          offset: 135857
-          line: 2618
+          offset: 135388
+          line: 2612
           column: 344
     - pointer: "/allocation_rules/2"
       rule_id: "al_avoid_where_possible"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 135858
-          line: 2619
+          offset: 135389
+          line: 2613
           column: 1
         end:
-          offset: 136155
-          line: 2619
+          offset: 135686
+          line: 2613
           column: 298
     - pointer: "/allocation_rules/3"
       rule_id: "al_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 136156
-          line: 2620
+          offset: 135687
+          line: 2614
           column: 1
         end:
-          offset: 136506
-          line: 2620
+          offset: 136037
+          line: 2614
           column: 351
     - pointer: "/allocation_rules/4"
       rule_id: "al_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 136507
-          line: 2621
+          offset: 136038
+          line: 2615
           column: 1
         end:
-          offset: 136826
-          line: 2621
+          offset: 136357
+          line: 2615
           column: 320
     - pointer: "/allocation_rules/5"
       rule_id: "al_residual_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 136827
-          line: 2622
+          offset: 136358
+          line: 2616
           column: 1
         end:
-          offset: 137115
-          line: 2622
+          offset: 136646
+          line: 2616
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 148139
-          line: 2669
+          offset: 147670
+          line: 2663
           column: 1
         end:
-          offset: 148442
-          line: 2669
+          offset: 147973
+          line: 2663
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 148443
-          line: 2670
+          offset: 147974
+          line: 2664
           column: 1
         end:
-          offset: 148832
-          line: 2670
+          offset: 148363
+          line: 2664
           column: 390
     - pointer: "/validation_rules/2"
       rule_id: "val_not_thrown_scope"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 148833
-          line: 2671
+          offset: 148364
+          line: 2665
           column: 1
         end:
-          offset: 149092
-          line: 2671
+          offset: 148623
+          line: 2665
           column: 260
     - pointer: "/validation_rules/3"
       rule_id: "val_route_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 149093
-          line: 2672
+          offset: 148624
+          line: 2666
           column: 1
         end:
-          offset: 149365
-          line: 2672
+          offset: 148896
+          line: 2666
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 149366
-          line: 2673
+          offset: 148897
+          line: 2667
           column: 1
         end:
-          offset: 149619
-          line: 2673
+          offset: 149150
+          line: 2667
           column: 254
     - pointer: "/validation_rules/5"
       rule_id: "val_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 149620
-          line: 2674
+          offset: 149151
+          line: 2668
           column: 1
         end:
-          offset: 150012
-          line: 2674
+          offset: 149543
+          line: 2668
           column: 393
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 150013
-          line: 2675
+          offset: 149544
+          line: 2669
           column: 1
         end:
-          offset: 150287
-          line: 2675
+          offset: 149818
+          line: 2669
           column: 275
     - pointer: "/validation_rules/7"
       rule_id: "val_coproduct_destination"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 150288
-          line: 2676
+          offset: 149819
+          line: 2670
           column: 1
         end:
-          offset: 150571
-          line: 2676
+          offset: 150102
+          line: 2670
           column: 284
     - pointer: "/validation_rules/8"
       rule_id: "val_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 150572
-          line: 2677
+          offset: 150103
+          line: 2671
           column: 1
         end:
-          offset: 150867
-          line: 2677
+          offset: 150398
+          line: 2671
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 7700
+          offset: 7825
           line: 68
           column: 1
         end:
-          offset: 7721
+          offset: 7846
           line: 68
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7700"
+      unit_id: "normative_7825"
       source_span:
         start:
-          offset: 7749
+          offset: 7874
           line: 72
           column: 1
         end:
-          offset: 9086
+          offset: 9211
           line: 79
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_135062"
+      unit_id: "normative_134593"
       source_span:
         start:
-          offset: 135062
-          line: 2613
+          offset: 134593
+          line: 2607
           column: 1
         end:
-          offset: 135102
-          line: 2613
+          offset: 134633
+          line: 2607
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_148044"
+      unit_id: "normative_147575"
       source_span:
         start:
-          offset: 148044
-          line: 2665
+          offset: 147575
+          line: 2659
           column: 1
         end:
-          offset: 148066
-          line: 2665
+          offset: 147597
+          line: 2659
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3206,5 +3206,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d640e66adc920bd14d0a9985dcddf10092d3fbb38ed40cc9965e17f30e4d9f24"
-  generated_content_sha256: "sha256:09cbfd5df694b317f8154e53e793cd26dd7bbfeefd476cdba096cdf678a326a0"
+    sha256: "sha256:432df6de93cea683aa6539aab8fa628bd0bc03be99daebe596ac41e9a9dc0024"
+  generated_content_sha256: "sha256:7724a1f2b0bd5dcfc860318b9cbfb7fff1b4c257d66ef90ac647762f53e45677"

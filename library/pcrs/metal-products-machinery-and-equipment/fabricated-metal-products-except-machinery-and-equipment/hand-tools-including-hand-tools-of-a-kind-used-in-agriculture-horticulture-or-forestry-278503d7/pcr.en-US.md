@@ -58,7 +58,7 @@ Quantity basis — 1 kg net finished hand tools
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | Reference product and all mass-normalized rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize the inventory to 1 kg net conforming hand-tool output. Exclude packaging from net reference mass and record packaging separately. |
 | `measurement_material_mass` | Metals, chemicals, handles, resins, packaging, wastes and intermediate parts | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record as-received or as-supplied mass. Declare alloy, formulation, solution concentration, moisture or recycled content when it changes upstream modelling. Do not report the mass of a solute as if it were the mass of its supplied solution. |
-| `measurement_electricity` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its recorded unit and convert kWh to MJ using 1 kWh = 3.6 MJ. Declare grid geography, voltage and whether losses to the delivery point are included. |
+| `measurement_electricity` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its recorded unit and convert kWh to MJ using 1 kWh = 3.6 MJ. Declare grid geography, voltage and whether losses to the delivery point are included. |
 | `measurement_natural_gas` | Gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered delivered volume and its reference temperature and pressure. Do not apply a generic mass or energy conversion without supplier or measured composition data. |
 | `measurement_water` | Process water and aqueous wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass. If volume is measured, convert using the measured or declared density and retain the volume, density, temperature and conversion record. |
 | `measurement_internal_parts` | Semi-finished hand-tool blanks and parts | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record transferred mass at each process boundary for process-level mass balance. Internal transfers cancel in an aggregated factory-gate inventory and shall not be counted as additional external product inputs. |
@@ -119,7 +119,7 @@ Further-worked alloy-steel bar or rod is recorded when issued to on-site cutting
 
 Purchased electricity crossing the process boundary is allocated from a dedicated meter or a documented machine-time allocation.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity consumed by cutting, forming and machining during the production period, allocated to conforming output
 - Value mode: Foreground record (`foreground_record`)
@@ -218,7 +218,7 @@ Record the internal mass entering on-site heat treatment.
 
 Include electricity for electric furnaces, fans, pumps and directly associated controls when heat treatment occurs on-site.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered heat-treatment electricity allocated to treated conforming output
 - Value mode: Foreground record (`foreground_record`)
@@ -362,7 +362,7 @@ Include this row only when the supplied product is a 32% hydrochloric-acid solut
 
 Include electricity for bath heating, pumps, ventilation and directly associated finishing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered surface-finishing electricity allocated to finished conforming parts
 - Value mode: Foreground record (`foreground_record`)
@@ -476,7 +476,7 @@ Include this row only when polypropylene granulate is processed on-site into a h
 
 Include electricity for on-site handle or grip processing, assembly, inspection and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered assembly and packaging electricity allocated to conforming net product output
 - Value mode: Foreground record (`foreground_record`)

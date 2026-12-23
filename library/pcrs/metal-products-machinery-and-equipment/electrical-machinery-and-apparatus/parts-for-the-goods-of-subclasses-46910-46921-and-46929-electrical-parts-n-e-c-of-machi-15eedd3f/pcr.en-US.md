@@ -56,7 +56,7 @@ Product and gate — The measured mass of accepted saleable output represented b
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and all mass-normalized rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh accepted saleable output net of transport packaging excluded from the declared market state; normalize every inventory amount to exactly 1 kg of this accepted output. |
 | `item_to_mass` | Item-count production and packaging records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass only with a contemporaneous measured mean net mass and retained sample size, lot, and measurement record. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered energy unit and disclose every conversion factor; keep fabrication and assembly/test meters separate where records permit. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered energy unit and disclose every conversion factor; keep fabrication and assembly/test meters separate where records permit. |
 | `gas_volume` | Gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State meter reference conditions, billing period, and allocation to the declared route before normalizing gas volume. |
 | `water_mass` | Process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement; when volume is converted to mass, record temperature, density assumption, and source reading. |
 
@@ -160,7 +160,7 @@ Record epoxy resin only when the declared assembly, coating, potting, or encapsu
 
 Record purchased electricity metered or causally allocated to forming, machining, molding, cleaning, finishing, curing, and associated controls.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered fabrication and finishing electricity attributable to the declared part route
 - Value mode: Foreground record (`foreground_record`)
@@ -307,7 +307,7 @@ Record only direct on-site fossil CO2 from natural gas assigned to the declared 
 
 Record purchased electricity for assembly equipment, curing not already metered under fabrication, inspection, and electrical or functional testing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered assembly and outgoing-test electricity attributable to accepted output and rejects
 - Value mode: Foreground record (`foreground_record`)

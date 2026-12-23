@@ -138,8 +138,10 @@ Meter purchased grid electricity for machining, clamping, sanding, extraction, c
 
 Paper-backed abrasive used for door sanding; record abrasive mineral, binder, grit, backing and worn-paper mass. No raw alumina is substituted for manufactured abrasive paper, and no material composition is supplied by this broad identity.
 
-- Selected flow: Abrasive paper, at plant `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+Verify the supplier, backing and abrasive grade for this application. A sanding consumable specific to furniture manufacture in China does not establish this supply.
+
+- Selected flow: Paper-backed abrasive sheet
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Recorded exchange per reference flow under cp_material; campaign normalization as specified in section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

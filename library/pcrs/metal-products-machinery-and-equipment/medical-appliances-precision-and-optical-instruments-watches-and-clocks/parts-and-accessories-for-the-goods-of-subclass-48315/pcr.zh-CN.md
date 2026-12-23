@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 最终验收后计量合格产品净质量并排除运输包装。所有交换均归一化到该净输出的恰好 1 kg。 |
 | `measurement_bom_mass` | 材料、组件、包装和固体废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用产品特定 BOM、领退料、采购和称重记录。声明牌号、形态、已知再生含量，以及数量是总领用量还是净消耗量。 |
-| `measurement_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 归一化前保留计量电量。按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ，并披露共享电表的分配。 |
+| `measurement_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 归一化前保留计量电量。按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ，并披露共享电表的分配。 |
 | `measurement_water_mass` | 工艺用水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用计量或发票质量。仅可用适用状态下经记录的实测或供应商特定密度换算体积记录。 |
 | `measurement_wastewater_volume` | 清洗废水 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录转移处理或排放的体积。若由质量推算，应保留密度和换算记录。 |
 
@@ -159,7 +159,7 @@ sync_with: pcr.en-US.md
 
 记录交付给场址设备，用于已声明制造、清洗、装配、试验、返工、包装及可归属辅助作业的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于已声明产品和报告期的计量电量，归一化前换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）

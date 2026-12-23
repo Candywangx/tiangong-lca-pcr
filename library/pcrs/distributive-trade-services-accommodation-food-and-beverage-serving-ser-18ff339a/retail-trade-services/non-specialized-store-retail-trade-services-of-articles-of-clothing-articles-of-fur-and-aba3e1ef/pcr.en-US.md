@@ -222,7 +222,9 @@ Point-of-use electricity for department/fitting lighting and POS operation in th
 
 Imported cleaning water as supplied, measured at the actual import point. Internal reuse is not another import and is not subtracted again from an import meter. Record density and temperature for volume conversion.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: W_att/N kg
 - Value mode: Calculated value (`calculated_value`)

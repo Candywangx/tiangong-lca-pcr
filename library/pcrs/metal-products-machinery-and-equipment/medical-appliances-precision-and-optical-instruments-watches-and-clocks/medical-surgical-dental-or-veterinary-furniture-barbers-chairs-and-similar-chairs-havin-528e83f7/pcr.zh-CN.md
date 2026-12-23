@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_item_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在最终总装和测试后、运输包装前测量一件质量放行产品的净质量；包装另行记录。 |
 | `component_count_to_mass` | 采购部件和包装 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用批次特定称量或供应商文件质量将采购件数换算为干态供货质量，并保留件数及换算证据。 |
-| `electricity_energy_basis` | 采购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表读数，按声明的精确单位恒等关系将计费电能换算为 MJ，并披露电网地理范围、电压等级和损耗边界。 |
+| `electricity_energy_basis` | 采购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表读数，按声明的精确单位恒等关系将计费电能换算为 MJ，并披露电网地理范围、电压等级和损耗边界。 |
 | `gas_volume_basis` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量气体体积以及计费或参考温度和压力；不得混合未经修正体积和标准体积。 |
 | `one_item_normalization` | 全部清单行 | 行特定 | 行特定 | 对同一报告期内的每项交换进行分配或计算，然后归一化到一件合格成品并披露其净质量。 |
 | `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 
 记录场内切割、成形、机加工、焊接和制造辅助设备使用的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或将报告期电表量分配给合格制造产出
 - 数值来源模式：前景记录（`foreground_record`）
@@ -250,8 +250,10 @@ sync_with: pcr.en-US.md
 
 记录制造产生并转移至已声明处理去向的分类收集废钢。
 
-- 选定流：废钢 `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- 流属性/单位：Mass / kg
+按产生点的钢质废物计量，记录钢种、涂层、污染和去向。扣除厂内回用量及已单列的切屑，避免重复。
+
+- 选定流：钢废料 `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：称量产生的废钢并扣除有记录的内部回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -348,7 +350,7 @@ sync_with: pcr.en-US.md
 
 记录清洗、泵送、通风、涂装和固化设备使用的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或将报告期电表量分配给合格处理部件
 - 数值来源模式：前景记录（`foreground_record`）
@@ -473,7 +475,7 @@ sync_with: pcr.en-US.md
 
 记录最终总装工具、调节/功能测试和包装设备使用的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或将报告期电表量分配给质量放行产品
 - 数值来源模式：前景记录（`foreground_record`）

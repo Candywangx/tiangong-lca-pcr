@@ -909,9 +909,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Only the actual supplier-certified mineral-base hydraulic formulation with at least70% petroleum oil, narrowing the public lubricant category. Retain public Volume m3. Meter net fresh fill/top-up, returns and factory recovery; retained delivery oil is included in measured M. Actual density/temperature may reconcile its physical mass, but does not replace Volume with Mass. No nominal tank-capacity fill assumption."
+          description: "Only the actual supplier-certified mineral-base hydraulic formulation with at least70% petroleum oil, narrowing the public lubricant category. Retain measured volume in m3. Meter net fresh fill/top-up, returns and factory recovery; retained delivery oil is included in measured M. Actual density/temperature may reconcile its physical mass, but does not replace Volume with Mass. No nominal tank-capacity fill assumption. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_oil_volume."
             value_mode: "calculated_value"
@@ -1486,7 +1486,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7446b694a4356a48172f62157c0ec091129d088a2c89a0544932a8d6a4438f32"
+  source_sha256: "sha256:cf5e46bb69b29a4310dddca8b1bab7ba28e02fabd4d02c7d1e3af69d6947f1fb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7136"
@@ -1537,16 +1537,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62008"
+    - unit_id: "normative_62450"
       family: "allocation"
       span:
         start:
-          offset: 62008
-          line: 957
+          offset: 62450
+          line: 959
           column: 1
         end:
-          offset: 63707
-          line: 965
+          offset: 64149
+          line: 967
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_causal` | shared_operations | Separate configurations/orders by direct measurement first. Reconcile shared fabrication/finishing/integration/testing electricity, gases, fluid issues and actual test equipment replacement with measured causal stage time/load/material use and served orders; include idle/rework/reject burden. Unequal cranes are not allocated equally per vehicle by default. Record driver rationale, uncertainty and sensitivity; use actual foreground evidence rather than a universal mass/time allocation factor. |  |\n| `allocation_receipts` | chassis_and_assemblies | Purchased or customer-furnished chassis/components carry their actual supplier inventory burden and gate. Do not duplicate component manufacture, material receipts or included fuel/fluids inside supplied assemblies. Internal WIP, drained reusable test oil and reusable weights/fixtures are not fresh whole-item consumption on every order. Document actual replacement and service intervals. |  |\n| `allocation_balance` | manufacturing_batch | Reconcile receipts, net installed/retained delivered mass, WIP, returns, recovered flows and each exported waste for the same period/configuration; count test-consumed versus delivery-retained fuel separately. Reconcile counts and volumes with physical mass only using measured part masses/densities. Assign rejects/rework to accepted machines. Scrap exits the receiver gate without automatic avoided-primary-material or disposal credit. A real multi-output manufacturing operation requires explicit functions and evidence-based allocation. |  |\n\n"
       headings:
@@ -1565,12 +1565,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62008
-              line: 957
+              offset: 62450
+              line: 959
               column: 1
             end:
-              offset: 62048
-              line: 957
+              offset: 62490
+              line: 959
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1585,16 +1585,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_75148"
+    - unit_id: "normative_75590"
       family: "validation"
       span:
         start:
-          offset: 75148
-          line: 997
+          offset: 75590
+          line: 999
           column: 1
         end:
-          offset: 76974
-          line: 1006
+          offset: 77416
+          line: 1008
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference` | reference_flow | Require one complete road diesel telescopic crane configuration, carrier and upper together, positive physically measured M kg and cp_mass weighing/acceptance record. Reference output is1kg; normalize kg, MJ, m3 and Item(s) numerators by normalize_mass while preserving each public reference property. Keep retained fluids/fuel and delivery exclusions traceable. |  |\n| `validation_bom` | inventory | Reconcile the actual carrier, intermediate/upper frames, boom/telescope, outriggers, slew/hoist/rope/hook, ballast/jib, cab/control/sensors, hydraulics and delivered fluids against BOM and supplier boundaries. Distinguish PTO versus separate upper engine, local fabrication versus receipts, consumed test fuel versus retained fuel and actual counts/volumes versus physical mass checks. Expand missing actual items/routes before complete coverage claims. |  |\n| `validation_identity` | all inventory rows | Verify public type, chemical/formulation/design, route/completeness/geography, original reference property and unit group, and official localized names. Upper non-propulsion engine is not a carrier engine; individual steel wire is not rope. NO is not NO2/N2O/NOx equivalent; immediate air is not long-term air/soil. Groundwater is a resource, supplied tap water a product, contained spent oil/water a waste and emitted dust not captured dust. |  |\n| `validation_claims` | dataset_claims | No complete cradle-to-gate claim without actual route and linked upstream/transport/receiver coverage. Manufacturing mass does not establish equal lift duty, road payload, lifetime, service performance, regulatory conformity or methodology approval. Scientific review remains pending. |  |\n\n"
       headings:
@@ -1613,12 +1613,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 75148
-              line: 997
+              offset: 75590
+              line: 999
               column: 1
             end:
-              offset: 75170
-              line: 997
+              offset: 75612
+              line: 999
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1689,93 +1689,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_62008"
+      unit_id: "normative_62450"
       source_span:
         start:
-          offset: 62121
-          line: 961
+          offset: 62563
+          line: 963
           column: 1
         end:
-          offset: 62666
-          line: 961
+          offset: 63108
+          line: 963
           column: 546
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_receipts"
       identity_kind: "explicit"
-      unit_id: "normative_62008"
+      unit_id: "normative_62450"
       source_span:
         start:
-          offset: 62667
-          line: 962
+          offset: 63109
+          line: 964
           column: 1
         end:
-          offset: 63112
-          line: 962
+          offset: 63554
+          line: 964
           column: 446
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_62008"
+      unit_id: "normative_62450"
       source_span:
         start:
-          offset: 63113
-          line: 963
+          offset: 63555
+          line: 965
           column: 1
         end:
-          offset: 63705
-          line: 963
+          offset: 64147
+          line: 965
           column: 593
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_75148"
+      unit_id: "normative_75590"
       source_span:
         start:
-          offset: 75243
-          line: 1001
+          offset: 75685
+          line: 1003
           column: 1
         end:
-          offset: 75654
-          line: 1001
+          offset: 76096
+          line: 1003
           column: 412
     - pointer: "/validation_rules/1"
       rule_id: "validation_bom"
       identity_kind: "explicit"
-      unit_id: "normative_75148"
+      unit_id: "normative_75590"
       source_span:
         start:
-          offset: 75655
-          line: 1002
+          offset: 76097
+          line: 1004
           column: 1
         end:
-          offset: 76146
-          line: 1002
+          offset: 76588
+          line: 1004
           column: 492
     - pointer: "/validation_rules/2"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_75148"
+      unit_id: "normative_75590"
       source_span:
         start:
-          offset: 76147
-          line: 1003
+          offset: 76589
+          line: 1005
           column: 1
         end:
-          offset: 76641
-          line: 1003
+          offset: 77083
+          line: 1005
           column: 495
     - pointer: "/validation_rules/3"
       rule_id: "validation_claims"
       identity_kind: "explicit"
-      unit_id: "normative_75148"
+      unit_id: "normative_75590"
       source_span:
         start:
-          offset: 76642
-          line: 1004
+          offset: 77084
+          line: 1006
           column: 1
         end:
-          offset: 76972
-          line: 1004
+          offset: 77414
+          line: 1006
           column: 331
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1804,27 +1804,27 @@ normative_context:
           column: 197
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62008"
+      unit_id: "normative_62450"
       source_span:
         start:
-          offset: 62008
-          line: 957
+          offset: 62450
+          line: 959
           column: 1
         end:
-          offset: 62048
-          line: 957
+          offset: 62490
+          line: 959
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_75148"
+      unit_id: "normative_75590"
       source_span:
         start:
-          offset: 75148
-          line: 997
+          offset: 75590
+          line: 999
           column: 1
         end:
-          offset: 75170
-          line: 997
+          offset: 75612
+          line: 999
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1833,5 +1833,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7446b694a4356a48172f62157c0ec091129d088a2c89a0544932a8d6a4438f32"
-  generated_content_sha256: "sha256:545af1551e9a3f5c42fb4fd939082d6f3356daf92baf7c99a8508ef310eacfcd"
+    sha256: "sha256:cf5e46bb69b29a4310dddca8b1bab7ba28e02fabd4d02c7d1e3af69d6947f1fb"
+  generated_content_sha256: "sha256:13de84b28cf1bed4cccec269e878d9233651111c5b07f786df73ae12f79fb10c"

@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按完整且通过工厂验收的设备实测净质量归一化。参考产品质量不含可拆卸运输包装，包装投入单独报告。 |
-| `electricity_energy_conversion` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 转换前保留电表原始记录；按 1 kWh = 3.6 MJ 转换，并声明电网地理范围、电压和损耗边界。 |
+| `electricity_energy_conversion` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 转换前保留电表原始记录；按 1 kWh = 3.6 MJ 转换，并声明电网地理范围、电压和损耗边界。 |
 | `gas_volume_conditions` | `natural_gas` 和 `industrial_oxygen` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明每种气体体积的参考温度和压力。没有适用于所供天然气的有文件依据的低位热值时，不得把天然气体积转换为能量。 |
 | `water_mass_basis` | `process_water` 和 `hydrostatic_test_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用实测质量，或以有文件依据的密度把实测体积转换为质量，并保留原始体积、密度和条件。 |
 | `material_mass_reconciliation` | 材料投入、参考产品和金属废料 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在同一生产订单和期间内核对接收材料、产品净质量、退料、实测废料和库存变化；解释未核对差额。 |
@@ -150,7 +150,7 @@ sync_with: pcr.en-US.md
 
 记录可归属于切割、成形、机加工、连接、装配、通风、检验、试验和包装的计量电力。工厂公用负荷仅按有文件依据的分配规则纳入。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：由保留的 kWh 记录转换而得的计量或分配外购电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -294,8 +294,10 @@ sync_with: pcr.en-US.md
 
 记录作为废料离开过程的实测黑色金属板材、型材和机加工切屑。随记录保留牌号分选、污染、内部回用、外部接收方以及回收或处理路线。
 
-- 选定流：废钢 `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- 流属性/单位：Mass / kg
+按产生点的钢质废物计量，记录钢种、涂层、污染和去向。扣除厂内回用量及已单列的切屑，避免重复。
+
+- 选定流：钢废料 `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：扣除退回库存或在同一产品中再用的材料后，转移出场址的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

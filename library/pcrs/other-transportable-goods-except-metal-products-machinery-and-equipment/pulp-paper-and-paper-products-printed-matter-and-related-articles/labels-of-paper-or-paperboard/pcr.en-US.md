@@ -40,7 +40,7 @@ Wet-glue labels require adhesive applied during labelling and have a different s
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed` |
+| Reference product flow | Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
@@ -204,7 +204,7 @@ Purchase the prepared black-image plate; include upstream plate preparation. Rec
 
 Accepted printed die-cut labels retained on a continuous siliconized glassine liner after matrix stripping. Net reference mass includes label facestock, retained PSA, dry ink and delivered liner; excludes core and carton. This broad paper-label flow is physically restricted to this PCR route.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: 1 kg
 - Value mode: `foreground_record`

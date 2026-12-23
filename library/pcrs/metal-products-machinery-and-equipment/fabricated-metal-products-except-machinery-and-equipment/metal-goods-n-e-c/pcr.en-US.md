@@ -56,7 +56,7 @@ No exact public state-100 Tiangong product flow was confirmed for the finished r
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure accepted finished-product net mass after all included finishing; exclude pallets, returnable transport items and separately reported packaging. |
 | `material_mass_basis` | metal, chemical, coating, scrap and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record as-received mass and separately retain composition, concentration, moisture or solids fraction needed to interpret the exchange. |
-| `electricity_energy_basis` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy; convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose meter coverage and any allocation. |
+| `electricity_energy_basis` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy; convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose meter coverage and any allocation. |
 | `gas_volume_basis` | natural gas and oxygen rows | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at declared reference temperature and pressure; do not combine gases or convert volume without the stated reference conditions and conversion basis. |
 | `water_mass_basis` | process-water row | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use metered mass or convert measured volume with a documented density and temperature; distinguish make-up water from recirculated internal water. |
 | `mass_balance_check` | forming and fabrication process | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile each declared metal input with conforming product, separately recorded scrap, retained work in progress and measured inventory change over the same period. |
@@ -206,7 +206,7 @@ Record tin sheet only when the declared product route and incoming material cert
 
 Record metered electricity for cutting, forming, machining, joining, handling, extraction and other included fabrication equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the declared product routing
 - Value mode: Foreground record (`foreground_record`)
@@ -354,7 +354,7 @@ Record electricity for electrochemical reactions, pumps, extraction, heating and
 
 Source basis — per 1 kg conforming finished product, with treated surface area retained.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the included aqueous treatment line
 - Value mode: Foreground record (`foreground_record`)
@@ -446,7 +446,7 @@ Record electricity for application, ventilation, abatement, handling and curing 
 
 Source basis — per 1 kg conforming finished product, with coated surface area retained.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the included solvent-based coating line
 - Value mode: Foreground record (`foreground_record`)

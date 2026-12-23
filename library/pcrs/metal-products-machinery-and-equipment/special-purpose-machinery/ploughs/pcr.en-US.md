@@ -177,7 +177,9 @@ Steel machining chips generated at a Chinese site only. Record drained mass and 
 
 Weigh offcuts leaving the foreground; internal recirculation is a transfer, not a second external input.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_forming.

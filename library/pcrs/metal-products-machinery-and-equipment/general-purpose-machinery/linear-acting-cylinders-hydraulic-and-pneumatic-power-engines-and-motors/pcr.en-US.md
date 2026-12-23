@@ -210,8 +210,10 @@ Record accepted component mass leaving on-site component manufacture for assembl
 
 Record steel machining swarf leaving the process for recycling, recovery, or disposal; disclose retained metalworking-fluid contamination.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass / kg
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wet or dry swarf mass, with moisture and adhering-fluid basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -276,8 +278,10 @@ Record finished rod, piston, wiper, and static seal elements supplied for assemb
 
 Record only net fresh hydraulic-fluid make-up for hydraulic-cylinder testing; do not record recirculated loop inventory as a new input.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: opening inventory plus purchases minus closing inventory, off-site returns, and recovered fluid, apportioned to accepted hydraulic cylinders
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)

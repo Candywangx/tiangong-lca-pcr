@@ -93,7 +93,7 @@ measurement_rules:
     applies_to: "electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered kWh, then convert once using 1 kWh = 3.6 MJ and document voltage, grid geography, and loss boundary."
   - id: mu_gas
@@ -237,10 +237,10 @@ process_inventory:
             ranges: []
         - row_id: fabrication_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record this atomic exchange for cutting, forming, moulding, joining, and fabrication auxiliaries inside the reporting facility; obtain the amount from batch material, meter, or waste records."
           amount:
@@ -434,10 +434,10 @@ process_inventory:
             ranges: []
         - row_id: finishing_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record this atomic exchange for pumps, booths, curing ovens, and treatment equipment attributable to the product; obtain the amount from batch material, meter, or waste records."
           amount:
@@ -631,10 +631,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record this atomic exchange for attributable assembly, electrical safety testing, photometric testing, and packaging; obtain the amount from batch material, meter, or waste records."
           amount:
@@ -917,7 +917,7 @@ data_sources:
     used_for: "Original-text-verified manufacturing-process and material-composition evidence; supports primary collection of aluminium, steel, glass, electricity, gas, and finishing operations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4e6147acaf456f7e9c6ca060c487dba713d807732507739f3b6265f7ab396dc3"
+  source_sha256: "sha256:e97336c0150b9bfc474dba72774cdd7d24db797d8ee26ca0fefd96b9c85d4f27"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6079"
@@ -968,15 +968,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31607"
+    - unit_id: "normative_31670"
       family: "allocation"
       span:
         start:
-          offset: 31607
+          offset: 31670
           line: 546
           column: 1
         end:
-          offset: 32448
+          offset: 32511
           line: 554
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Avoid allocation by metering product-specific batches, machines, finishing lines, and waste streams separately where feasible. |  |\n| `allocation_mass` | unavoidable shared process with multiple co-products | When subdivision is not feasible and physical causality cannot be established, allocate shared burdens by measured output mass and disclose all outputs and the allocation fraction. | pep-ecopassport-psr-0014-ed2-2023 |\n| `allocation_scrap` | production scrap | Report scrap as a waste output and model its treatment separately; do not subtract its mass or a recycling credit from gross material input in the foreground inventory. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
@@ -996,11 +996,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31607
+              offset: 31670
               line: 546
               column: 1
             end:
-              offset: 31647
+              offset: 31710
               line: 546
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1016,15 +1016,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40743"
+    - unit_id: "normative_40806"
       family: "validation"
       span:
         start:
-          offset: 40743
+          offset: 40806
           line: 592
           column: 1
         end:
-          offset: 42065
+          offset: 42128
           line: 603
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | product identity | Fail if the product is solely designed for LED light sources, is a separate light source or part, or lacks evidence for the declared CPC 46539 boundary. | un-cpc-3-0-structure-2025 |\n| `val_reference_flow` | functional unit | Fail if V, H, N, net mass, supplied lamp/control-gear configuration, or photometric basis is missing or internally inconsistent. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_atomic_inventory` | process inventory | Fail if any recorded exchange combines multiple materials, utilities, fuels, wastes, or emissions, or if an actual exchange is hidden in an umbrella row. |  |\n| `val_mass_balance` | manufacturing | Flag a non-zero unexplained mass-balance residual and fail when material omissions or netted scrap prevent reconciliation. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_direct_emissions` | fossil_co2 | Fail if upstream fuel or electricity emissions are reported as direct elementary outputs, or if direct combustion CO2 lacks collected fuel evidence. |  |\n| `val_packaging` | packaging | Fail if product packaging is included in net luminaire mass or if supplied packaging components are not reported separately. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
@@ -1044,11 +1044,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40743
+              offset: 40806
               line: 592
               column: 1
             end:
-              offset: 40765
+              offset: 40828
               line: 592
               column: 23
           text: "## 9. Validation Rules"
@@ -1107,118 +1107,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31607"
+      unit_id: "normative_31670"
       source_span:
         start:
-          offset: 31720
+          offset: 31783
           line: 550
           column: 1
         end:
-          offset: 31901
+          offset: 31964
           line: 550
           column: 182
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_31607"
+      unit_id: "normative_31670"
       source_span:
         start:
-          offset: 31902
+          offset: 31965
           line: 551
           column: 1
         end:
-          offset: 32197
+          offset: 32260
           line: 551
           column: 296
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_31607"
+      unit_id: "normative_31670"
       source_span:
         start:
-          offset: 32198
+          offset: 32261
           line: 552
           column: 1
         end:
-          offset: 32446
+          offset: 32509
           line: 552
           column: 249
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 40838
+          offset: 40901
           line: 596
           column: 1
         end:
-          offset: 41058
+          offset: 41121
           line: 596
           column: 221
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 41059
+          offset: 41122
           line: 597
           column: 1
         end:
-          offset: 41268
+          offset: 41331
           line: 597
           column: 210
     - pointer: "/validation_rules/2"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 41269
+          offset: 41332
           line: 598
           column: 1
         end:
-          offset: 41474
+          offset: 41537
           line: 598
           column: 206
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 41475
+          offset: 41538
           line: 599
           column: 1
         end:
-          offset: 41674
+          offset: 41737
           line: 599
           column: 200
     - pointer: "/validation_rules/4"
       rule_id: "val_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 41675
+          offset: 41738
           line: 600
           column: 1
         end:
-          offset: 41868
+          offset: 41931
           line: 600
           column: 194
     - pointer: "/validation_rules/5"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 41869
+          offset: 41932
           line: 601
           column: 1
         end:
-          offset: 42063
+          offset: 42126
           line: 601
           column: 195
   diagnostics:
@@ -1248,26 +1248,26 @@ normative_context:
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31607"
+      unit_id: "normative_31670"
       source_span:
         start:
-          offset: 31607
+          offset: 31670
           line: 546
           column: 1
         end:
-          offset: 31647
+          offset: 31710
           line: 546
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40743"
+      unit_id: "normative_40806"
       source_span:
         start:
-          offset: 40743
+          offset: 40806
           line: 592
           column: 1
         end:
-          offset: 40765
+          offset: 40828
           line: 592
           column: 23
 projection_metadata:
@@ -1277,5 +1277,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4e6147acaf456f7e9c6ca060c487dba713d807732507739f3b6265f7ab396dc3"
-  generated_content_sha256: "sha256:7fcd4c0431664c04654df7e2e32036a863801c0ef6132817fb6d4cb801d99b89"
+    sha256: "sha256:e97336c0150b9bfc474dba72774cdd7d24db797d8ee26ca0fefd96b9c85d4f27"
+  generated_content_sha256: "sha256:89dfd62162ef16ae3111722ef7b2e05894fbadf6e889d7a13da032751a91ec72"

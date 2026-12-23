@@ -56,7 +56,7 @@ Product and gate — 1 kg net mass of the conforming declared product configurat
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure conforming product mass without packaging. Normalize every inventory amount to exactly 1 kg net reference product. |
 | `material_mass_basis` | material, component, waste, and wastewater rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record measured or reconciled mass. When purchase records use item counts or area, retain the measured conversion factor, dimensions, and moisture or coating basis used to obtain kg. |
-| `electricity_energy_basis` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert kWh to MJ using 1 kWh = 3.6 MJ; allocate only documented shared-meter consumption. |
+| `electricity_energy_basis` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and convert kWh to MJ using 1 kWh = 3.6 MJ; allocate only documented shared-meter consumption. |
 | `water_mass_conversion` | process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass. If volume is metered, document temperature, density assumption or measured density, and the conversion to kg. |
 
 ## 5. System Boundary
@@ -161,7 +161,7 @@ Record cutting fluid only when machining uses it; separately record concentrate 
 
 Record electricity attributable to machining, forming, finishing, cleaning, extraction, and supporting equipment within the fabrication boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered use or documented allocation of facility-meter use to the fabrication batch
 - Value mode: Foreground record (`foreground_record`)
@@ -254,7 +254,7 @@ Record an electronic-components and PCB assembly only when it is incorporated in
 
 Record electricity attributable to assembly equipment, calibration or verification rigs, inspection, and rework.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered use or documented allocation of facility-meter use to the released batch
 - Value mode: Foreground record (`foreground_record`)

@@ -1984,9 +1984,11 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
-- Selected flow: Packaging label, paper `d5890643-6859-42b5-9e05-556b072c6a8c`
+Verify the finished paper label and its printing boundary. Count included ink, adhesive and backing once. Exclude unconverted label stock and separately purchased printing.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Applicability: Paper-label format only; direct printing and plastic labels are excluded
-- Flow property / unit: Mass / kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued label mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

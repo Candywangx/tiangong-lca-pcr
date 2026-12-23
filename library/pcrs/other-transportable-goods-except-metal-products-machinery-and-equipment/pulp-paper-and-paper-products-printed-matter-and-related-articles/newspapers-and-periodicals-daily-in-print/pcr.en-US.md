@@ -127,8 +127,10 @@ Purchased grid-average electricity at the 1–35 kV user boundary only. Reconcil
 
 Supplied liquid process water for dampening make-up and actual cleaning. Meter external supply and distinguish formulation water, recycled loop water, retained moisture, exported liquids and evaporation. It is a purchased product, not an elementary freshwater withdrawal or discharge. Its broad legacy classification is not evidence of a particular water source or treatment; supplier quality/density and boundary remain required.
 
-- Selected flow: Water, process `d8ad9111-4304-46fb-bc23-9a2f36d65a83`
-- Flow property / unit: Mass / kg
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Actual physical amount X of this atomic exchange over the same declared campaign divided by measured accepted net newspaper mass P; preserve raw unit, interval and basis before separate environmental-burden allocation. Conditional rows require actual presence/absence evidence; unknown is not zero.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

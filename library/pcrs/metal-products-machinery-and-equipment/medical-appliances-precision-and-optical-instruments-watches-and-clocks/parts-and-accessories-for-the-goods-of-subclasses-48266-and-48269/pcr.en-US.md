@@ -149,7 +149,7 @@ Include this row only when polycarbonate is moulded or otherwise consumed for th
 
 Include purchased electricity consumed by forming, machining, moulding, and directly associated extraction or cooling equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or physically allocated purchased electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -295,7 +295,7 @@ Include process water supplied to active baths, rinses, and associated surface-t
 
 Include purchased electricity for baths, pumps, extraction, coating, curing, and directly associated equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -381,7 +381,7 @@ Include only when flux-free lead-free solder is consumed; any separately consume
 
 Include purchased electricity for placement, soldering, extraction, inspection, and directly associated line equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -467,7 +467,7 @@ Include only when polyethylene film is part of the declared factory-gate sale un
 
 Include purchased electricity for final assembly, inspection, test benches, and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)

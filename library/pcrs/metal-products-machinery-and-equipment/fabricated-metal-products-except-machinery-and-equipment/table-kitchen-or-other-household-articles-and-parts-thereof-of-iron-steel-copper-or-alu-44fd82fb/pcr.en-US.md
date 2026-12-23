@@ -60,7 +60,7 @@ Quantity basis — 1 kg net finished article, excluding corrugated box and LDPE 
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh saleable product after final inspection and before packaging. Exclude all packaging mass and normalize every foreground exchange to 1 kg net finished article. |
 | `item_to_mass` | count-based production and packaging records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert item counts using a measured, product-specific mean item mass and retain sample size, weighing date and dispersion; do not use a nominal catalogue mass without verification. |
-| `electricity_energy` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ; disclose voltage, grid geography, contractual supply and whether losses are included. |
+| `electricity_energy` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ; disclose voltage, grid geography, contractual supply and whether losses are included. |
 | `gas_volume_basis` | natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record meter volume and its temperature, pressure and dry or wet reference conditions; convert only with a documented site or supplier method. |
 | `water_mass_basis` | process-water row | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement; when a volume meter is used, retain volume and the measured or documented density used for conversion. |
 | `material_balance` | metal stock, product, scrap and captured dust | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile metal-bearing inputs with saleable product, transferred intermediates, scrap, captured dust and measured direct releases for the same reporting period and product allocation. |
@@ -125,7 +125,7 @@ Purchased stainless-steel flat-rolled stock crosses the factory gate and is weig
 
 Metered electrical energy used for receiving, inspection and blank cutting is assigned to accepted production.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to stock receipt and blank preparation
 - Value mode: Foreground record (`foreground_record`)
@@ -213,7 +213,7 @@ Source basis — per kg formed body output.
 
 Presses, trimming machines and directly associated extraction equipment are submetered or allocated from a documented machine-time meter group.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to forming and trimming
 - Value mode: Foreground record (`foreground_record`)
@@ -419,7 +419,7 @@ Source basis — per kg inspected pre-packaging article output.
 
 Electrical energy for polishing, extraction, aqueous cleaning, pumps and drying is recorded for the included finishing operations.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to surface finishing and cleaning
 - Value mode: Foreground record (`foreground_record`)
@@ -578,7 +578,7 @@ The accepted dry article crosses into packaging as an internal product transfer.
 
 Electrical energy used for final inspection, labelling, sealing and packaging is recorded separately from upstream production energy.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to final inspection and packaging
 - Value mode: Foreground record (`foreground_record`)

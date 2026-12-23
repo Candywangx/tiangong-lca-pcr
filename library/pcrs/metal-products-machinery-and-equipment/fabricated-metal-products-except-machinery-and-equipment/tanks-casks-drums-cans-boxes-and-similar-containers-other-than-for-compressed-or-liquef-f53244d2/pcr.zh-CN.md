@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | 参考产品及按质量归一化的清单 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用厂门口放行的合格空容器净干质量。排除内容物、托盘、缠绕膜、纸箱及单独供应的附件。 |
 | `measurement_count_to_mass` | 按件记录的产量和废品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用同一材料、形态、容量和配置的同期样本平均皮重将件数换算为质量，并保留样本量及离散度。 |
-| `measurement_electricity_energy` | 所有电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留以 kWh 计的电表读数并按 3.6 MJ/kWh 转换为 MJ；不得将外购电力与现场燃料能量合并。 |
+| `measurement_electricity_energy` | 所有电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留以 kWh 计的电表读数并按 3.6 MJ/kWh 转换为 MJ；不得将外购电力与现场燃料能量合并。 |
 | `measurement_gas_volume` | 天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明计量参考温度、压力及干/湿基准，并采用供应商或流量计修正换算到报告体积基准。 |
 | `measurement_water_mass` | 工艺用水和废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用质量计量。以体积计量时，应采用记录温度下实测或有据可查的密度换算，并保留体积原始记录和换算基准。 |
 | `measurement_material_balance` | 金属原料、放行产品和金属废料 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按每种材料路线核对期初库存加收货减期末库存，与放行产品、分类废料、废品及有记录的库存变化保持平衡。 |
@@ -165,8 +165,8 @@ sync_with: pcr.en-US.md
 
 记录切割、冲压、拉深、辊压、输送及路线特定成形辅助设备消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：对已纳入成形设备分表计量，并按 `measurement_electricity_energy` 将 kWh 转换为 MJ。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -190,8 +190,10 @@ sync_with: pcr.en-US.md
 
 记录作为废物离开前景过程的分类钢制落料骨架、切边及边角料。
 
-- 选定流：钢废料，边角料 `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+此废物流限厂内切割或成形产生、单独收集的块状钢边角料。保留实际钢种、污染状态和去向。车屑、混合废钢和厂内回用件分别核算。
+
+- 选定流：钢废料，边角料 `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：称量转移至有记录去向的分类钢制边角料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
@@ -243,8 +245,8 @@ sync_with: pcr.en-US.md
 
 记录申报路线所含焊接、卷封和连接设备的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：对已纳入连接设备分表计量，并由 kWh 转换为 MJ。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -306,8 +308,8 @@ sync_with: pcr.en-US.md
 
 记录水基预处理过程中泵、搅拌、抽风、过滤、浴液控制和干燥消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：对已纳入预处理线分表计量，并由 kWh 转换为 MJ。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -384,8 +386,8 @@ sync_with: pcr.en-US.md
 
 记录涂料施涂、印刷、通风、控制、输送及电加热固化设备消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：对已纳入涂装、印刷和固化线分表计量，并由 kWh 转换为 MJ。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -447,8 +449,8 @@ sync_with: pcr.en-US.md
 
 记录密封性试验、尺寸检验、视觉系统、干式清洁、输送及发运准备消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：对检验与放行设备分表计量，并由 kWh 转换为 MJ。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

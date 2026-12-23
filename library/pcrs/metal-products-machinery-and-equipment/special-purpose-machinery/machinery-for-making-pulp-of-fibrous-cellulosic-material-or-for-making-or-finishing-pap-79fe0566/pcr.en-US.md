@@ -777,10 +777,12 @@ Only actual configured purchased die installed in the delivered converting machi
 
 ###### Hydraulic fluid (`oil`)
 
-Actual fill physically shipped in a compatible mineral/synthetic-base hydraulic system; selected Volume reference is native m3, convert weighed amount with independently measured density at actual temperature. Bought prefilled module excludes duplicate fill.
+Actual fill physically shipped in a compatible mineral/synthetic-base hydraulic system; record the supplied volume in m3, convert weighed amount with independently measured density at actual temperature. Bought prefilled module excludes duplicate fill.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable native-unit exchange for the declared configuration and period divided by Dnet; use cp_inputs.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

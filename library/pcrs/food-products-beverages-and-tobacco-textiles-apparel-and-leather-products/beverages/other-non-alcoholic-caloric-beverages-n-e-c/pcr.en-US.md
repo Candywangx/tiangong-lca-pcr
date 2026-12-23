@@ -2044,7 +2044,9 @@ Record aluminium screw cap closure as one separate exchange.
 
 Record paper label as one separate exchange.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Applicability: Include only when paper label crosses this process boundary; omit otherwise.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued quantity minus verified returns and ending stock, reconciled to packed output and line waste.
@@ -2299,7 +2301,9 @@ Record aluminium packaging scrap as one separate exchange.
 
 Record steel packaging scrap as one separate exchange.
 
-- Selected flow: Scrap steel `c2d4cf7a-d512-4afb-9184-c81f5dd2ed4a`
+Use only for segregated steel from discarded packaging at the plant. Exclude mixed packaging, contents and reusable containers.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
 - Applicability: Include only when steel packaging scrap crosses this process boundary; omit otherwise.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed, metered or mass-balance quantity leaving the process.

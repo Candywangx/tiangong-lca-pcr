@@ -142,7 +142,7 @@ Record the separately purchased forged preform when the declared reaction-engine
 
 Record metered electricity used by machining equipment and attributable auxiliaries, heat-treatment or surface-treatment equipment, inspection, and directly controlled waste handling.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to the production lot, including justified allocation of shared meters
 - Value mode: Foreground record (`foreground_record`)

@@ -206,12 +206,12 @@ process_inventory:
             ranges: []
         - row_id: mv_electricity_in
           role: "Attributed medium-voltage grid electricity"
-          name: "Electricity, alternating current (medium voltage, 1-35 kV grid supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "c07611c7-3863-50ed-9836-29e12103149a"
-          property_unit: "Net calorific value / MJ"
-          description: "Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types. The selected flow records delivered electricity in MJ using its native reference property Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (slot 0). For a concrete dataset, use 1 native MJ per 1 MJ of attributed metered electrical energy only after verifying that the target exchange or adapter preserves the delivered-MJ amount at the same supply interface and retains the native property. Document that mapping or leave the native exchange link unresolved."
+            uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use this flow only for a verified compatible medium-voltage supply interface. Attribute final-line readings to that actual supply and reconcile the metering perimeter, including any in-boundary distribution loss once. Use separate matching flows for other supply types. The selected flow records delivered electricity in MJ using its native reference property Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 (slot 0). For a concrete dataset, use 1 native MJ per 1 MJ of attributed metered electrical energy only after verifying that the target exchange or adapter preserves the delivered-MJ amount at the same supply interface and retains the native property. Document that mapping or leave the native exchange link unresolved. Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once."
           amount:
             expression: "Verified attributed electricity converted once from kWh to MJ, divided by N."
             value_mode: "calculated_value"
@@ -807,7 +807,7 @@ data_sources:
     used_for: "Attributable scope, data quality, subdivision, physical allocation and documented collection for the declared conversion inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e09cfa3450b7061d2b4939abafc8ee34b4af089ec26abfb1622dd4be555cfb4f"
+  source_sha256: "sha256:22d5276a535f59cf8b0d66c77d01183a49e07bcaa9467df9dd6901e04282ec71"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6803"
@@ -858,16 +858,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28891"
+    - unit_id: "normative_29161"
       family: "allocation"
       span:
         start:
-          offset: 28891
-          line: 395
+          offset: 29161
+          line: 397
           column: 1
         end:
-          offset: 30861
-          line: 403
+          offset: 31131
+          line: 405
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Final-line utilities | Use direct meters or traceable order- or line-specific use first. For a meter covering both final assembly and other stages, identify and subtract the independently measured excluded activity and any already assigned submeter quantity. For only the remaining physically linked pool, use measured demand by line or zone and matched hours under comparable operating states. Attribute actual shared base demand with measured load and served time, and retain its unresolved share rather than allocating the plant residual by vehicle count. Verify that the sum of scopes, periods and allocated shares closes to the meter. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| a_custody | Finished minivan, owner stock returns and waste | Assign the conversion inventory to the single paid service. Record the physical vehicle and usable returned stock in the custody balance. Amounts and prices of owner material do not create co-product shares or credits. Attribute handling, documented losses and assigned waste treatment once, using actual responsibility and fate. Assess any independently produced commercial output in a subdivided process before combining results. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_cohort | Pre-release correction and closed unsuccessful orders | Attribute pre-release repeat moves, checks and correction to the original or documented recipient order. Carry open or held work and its resources forward. A closed unsuccessful attempt can add burden only when assigned to the same eligible program, received state, site and comparable release cohort with a documented causal basis. It adds zero accepted service items. List unrelated and unassignable amounts separately, and withhold comparable intensity when a material share is unresolved. | ghg-protocol-product-2011 |\n\n"
       headings:
@@ -886,12 +886,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28891
-              line: 395
+              offset: 29161
+              line: 397
               column: 1
             end:
-              offset: 28931
-              line: 395
+              offset: 29201
+              line: 397
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -906,16 +906,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44245"
+    - unit_id: "normative_44515"
       family: "validation"
       span:
         start:
-          offset: 44245
-          line: 437
+          offset: 44515
+          line: 439
           column: 1
         end:
-          offset: 46238
-          line: 446
+          offset: 46508
+          line: 448
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_title | Work order and input state | Verify an actual new conventional combustion passenger minivan first manufactured to completion from consigned principal prepared inputs and an already painted body. Verify customer ownership through completed handback and a separately paid conversion line for the same order. Reject provider-owned principal inputs or finished output, a vehicle-sale price, a commercial bus or truck, a used vehicle or a mere custody or check-only activity. | unsd-cpc3-2025, unsd-isic4-2910, unsd-cpc3-passenger-goods, fisker-magna-2021, nio-jac-2022 |\n| v_reference | assembly_service | Require 1 item as the quantitative reference. Reproduce the denominator from verified first accepted handback and payment evidence for unique vehicle identifiers. Reject repeat counts and unresolved titles, fees or acceptance. Keep physical custody mass, service count and price in distinct fields. | unsd-cpc3-2025, magna-voyager-q3-2003 |\n| v_meter_and_cohort | Electricity, custody and resource totals | Verify the identity and received state of each cohort and the matching of metering intervals and earlier attributable work. Check excluded paint or body load, submeter overlap, shared energy evidence, embedded parts, pre-release rework and work-in-progress reconciliation. Material amounts without a supported physical attribution keep the inventory incomplete. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| v_fuel_and_fates | Finished vehicle, factory fuel and actual residuals | Reproduce net handback mass and actual fuel and material balances. Reject duplicate attribution of retained fuel, later tailpipe emissions, unresolved waste described as credited recovery, false zero and mass inferred from a model catalogue. Confirm actual recipients, indicated supply and flow identities, and unit support. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
       headings:
@@ -934,12 +934,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44245
-              line: 437
+              offset: 44515
+              line: 439
               column: 1
             end:
-              offset: 44267
-              line: 437
+              offset: 44537
+              line: 439
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1023,93 +1023,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_28891"
+      unit_id: "normative_29161"
       source_span:
         start:
-          offset: 29004
-          line: 399
+          offset: 29274
+          line: 401
           column: 1
         end:
-          offset: 29725
-          line: 399
+          offset: 29995
+          line: 401
           column: 722
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_28891"
+      unit_id: "normative_29161"
       source_span:
         start:
-          offset: 29726
-          line: 400
+          offset: 29996
+          line: 402
           column: 1
         end:
-          offset: 30267
-          line: 400
+          offset: 30537
+          line: 402
           column: 542
     - pointer: "/allocation_rules/2"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_28891"
+      unit_id: "normative_29161"
       source_span:
         start:
-          offset: 30268
-          line: 401
+          offset: 30538
+          line: 403
           column: 1
         end:
-          offset: 30859
-          line: 401
+          offset: 31129
+          line: 403
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_title"
       identity_kind: "explicit"
-      unit_id: "normative_44245"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 44340
-          line: 441
+          offset: 44610
+          line: 443
           column: 1
         end:
-          offset: 44924
-          line: 441
+          offset: 45194
+          line: 443
           column: 585
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_44245"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 44925
-          line: 442
+          offset: 45195
+          line: 444
           column: 1
         end:
-          offset: 45300
-          line: 442
+          offset: 45570
+          line: 444
           column: 376
     - pointer: "/validation_rules/2"
       rule_id: "v_meter_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_44245"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 45301
-          line: 443
+          offset: 45571
+          line: 445
           column: 1
         end:
-          offset: 45790
-          line: 443
+          offset: 46060
+          line: 445
           column: 490
     - pointer: "/validation_rules/3"
       rule_id: "v_fuel_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_44245"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 45791
-          line: 444
+          offset: 46061
+          line: 446
           column: 1
         end:
-          offset: 46236
-          line: 444
+          offset: 46506
+          line: 446
           column: 446
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1138,27 +1138,27 @@ normative_context:
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28891"
+      unit_id: "normative_29161"
       source_span:
         start:
-          offset: 28891
-          line: 395
+          offset: 29161
+          line: 397
           column: 1
         end:
-          offset: 28931
-          line: 395
+          offset: 29201
+          line: 397
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44245"
+      unit_id: "normative_44515"
       source_span:
         start:
-          offset: 44245
-          line: 437
+          offset: 44515
+          line: 439
           column: 1
         end:
-          offset: 44267
-          line: 437
+          offset: 44537
+          line: 439
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1167,5 +1167,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e09cfa3450b7061d2b4939abafc8ee34b4af089ec26abfb1622dd4be555cfb4f"
-  generated_content_sha256: "sha256:00fccb5320f1f3b263596879538133833f86ddda0986b66e727c684ac3a8ad20"
+    sha256: "sha256:22d5276a535f59cf8b0d66c77d01183a49e07bcaa9467df9dd6901e04282ec71"
+  generated_content_sha256: "sha256:240d3c56cd2df2afe956178d564202e1f48d698a4054f714374f11bba2321792"

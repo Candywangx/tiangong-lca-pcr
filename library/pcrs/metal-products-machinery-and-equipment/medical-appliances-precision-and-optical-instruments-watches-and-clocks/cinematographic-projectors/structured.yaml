@@ -81,7 +81,7 @@ measurement_rules:
     applies_to: "Assembly and test electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ before normalization; declare meter scope and allocation."
 process_map:
@@ -120,10 +120,8 @@ process_inventory:
           role: "Electric motor"
           name: "Electric motor"
           flow_type: "product"
-          flow_ref:
-            uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
-          property_unit: "Mass / kg"
-          description: "The projector drive motor crosses the boundary as one electromechanical component. Declare motor type, rated output, current type, and drive duty so the generic identity is not mistaken for a technology specification."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The projector drive motor crosses the boundary as one electromechanical component. Declare motor type, rated output, current type, and drive duty so the generic identity is not mistaken for a technology specification. Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application."
           amount:
             expression: "Calculate consumed mass from accepted and scrapped lot quantities multiplied by lot-specific measured or supplier-declared unit mass."
             value_mode: "calculated_value"
@@ -156,10 +154,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Assembly and test electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Electricity crosses the boundary through assembly equipment, alignment stations, applicable lamp operation, film transport, sound checks, and functional testing under the declared meter scope."
           amount:
@@ -349,7 +347,7 @@ data_sources:
     used_for: "Playback-equipment cleanliness, maintenance, and low-heat-bulb care guidance; no inventory amounts or ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:eaa1b61683240328b22d94edd871d3b75982e2556045cf67ab0c89b2753d73da"
+  source_sha256: "sha256:83ec7b5a1f28d2169d11aec252ec255eecc9ca0f88ac084ad2631f8d7213c4de"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4299"
@@ -400,16 +398,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_11587"
+    - unit_id: "normative_11793"
       family: "allocation"
       span:
         start:
-          offset: 11587
-          line: 192
+          offset: 11793
+          line: 194
           column: 1
         end:
-          offset: 12410
-          line: 200
+          offset: 12616
+          line: 202
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_before_allocation` | Shared assembly, test, and packaging operations | Subdivide metered operations and records by product family before allocation whenever technically feasible. |  |\n| `physical_allocation` | Residual shared inputs and wastes | If subdivision is infeasible, allocate by a documented causal physical driver such as machine time, test time, component throughput, or net output mass; do not use revenue when a physical relationship exists. |  |\n| `scrap_credit_disclosure` | Recyclable production scrap | Report gross scrap and treatment route separately; any avoided-burden or substitution credit belongs outside the foreground inventory and must be disclosed as a scenario. |  |\n\n"
       headings:
@@ -428,12 +426,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 11587
-              line: 192
+              offset: 11793
+              line: 194
               column: 1
             end:
-              offset: 11627
-              line: 192
+              offset: 11833
+              line: 194
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -448,16 +446,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16372"
+    - unit_id: "normative_16578"
       family: "validation"
       span:
         start:
-          offset: 16372
-          line: 229
+          offset: 16578
+          line: 231
           column: 1
         end:
-          offset: 17436
-          line: 242
+          offset: 17642
+          line: 244
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms only when:\n\n1. the output resolves to `48b51d36-b781-4d3a-9c2d-305985200940`, uses Mass and kg, equals 1 kg after normalization, and excludes sales packaging;\n2. scope evidence demonstrates a motion-picture film projector rather than a digital, data, slide, or still-image projector;\n3. each row is atomic, UUID-bearing flows retain audited properties and units, and `xenon_arc_lamp` remains UUID-empty until an exact public state-100 identity is verified;\n4. component, electricity, reject, rework, and output records reconcile to one period and factory boundary;\n5. a zero xenon-lamp amount has evidence of an alternative architecture, whose specific light source is recorded separately;\n6. shared operations are subdivided or carry a declared allocation driver and worksheet;\n7. required qualifiers, upstream links or gaps, outsourced operations, and boundary extensions are disclosed;\n8. acceptance evidence covers applicable film-path, optical, lamphouse, take-up, focus, scratch, and sound checks.\n\n"
       headings:
@@ -476,12 +474,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16372
-              line: 229
+              offset: 16578
+              line: 231
               column: 1
             end:
-              offset: 16394
-              line: 229
+              offset: 16600
+              line: 231
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -552,145 +550,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_before_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_11587"
+      unit_id: "normative_11793"
       source_span:
         start:
-          offset: 11700
-          line: 196
+          offset: 11906
+          line: 198
           column: 1
         end:
-          offset: 11896
-          line: 196
+          offset: 12102
+          line: 198
           column: 197
     - pointer: "/allocation_rules/1"
       rule_id: "physical_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_11587"
+      unit_id: "normative_11793"
       source_span:
         start:
-          offset: 11897
-          line: 197
+          offset: 12103
+          line: 199
           column: 1
         end:
-          offset: 12172
-          line: 197
+          offset: 12378
+          line: 199
           column: 276
     - pointer: "/allocation_rules/2"
       rule_id: "scrap_credit_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_11587"
+      unit_id: "normative_11793"
       source_span:
         start:
-          offset: 12173
-          line: 198
+          offset: 12379
+          line: 200
           column: 1
         end:
-          offset: 12408
-          line: 198
+          offset: 12614
+          line: 200
           column: 236
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16443
-          line: 233
+          offset: 16649
+          line: 235
           column: 1
         end:
-          offset: 16589
-          line: 233
+          offset: 16795
+          line: 235
           column: 147
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16590
-          line: 234
+          offset: 16796
+          line: 236
           column: 1
         end:
-          offset: 16714
-          line: 234
+          offset: 16920
+          line: 236
           column: 125
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16715
-          line: 235
+          offset: 16921
+          line: 237
           column: 1
         end:
-          offset: 16887
-          line: 235
+          offset: 17093
+          line: 237
           column: 173
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16888
-          line: 236
+          offset: 17094
+          line: 238
           column: 1
         end:
-          offset: 16995
-          line: 236
+          offset: 17201
+          line: 238
           column: 108
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16996
-          line: 237
+          offset: 17202
+          line: 239
           column: 1
         end:
-          offset: 17120
-          line: 237
+          offset: 17326
+          line: 239
           column: 125
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 17121
-          line: 238
+          offset: 17327
+          line: 240
           column: 1
         end:
-          offset: 17209
-          line: 238
+          offset: 17415
+          line: 240
           column: 89
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 17210
-          line: 239
+          offset: 17416
+          line: 241
           column: 1
         end:
-          offset: 17319
-          line: 239
+          offset: 17525
+          line: 241
           column: 110
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 17320
-          line: 240
+          offset: 17526
+          line: 242
           column: 1
         end:
-          offset: 17434
-          line: 240
+          offset: 17640
+          line: 242
           column: 115
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -719,27 +717,27 @@ normative_context:
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_11587"
+      unit_id: "normative_11793"
       source_span:
         start:
-          offset: 11587
-          line: 192
+          offset: 11793
+          line: 194
           column: 1
         end:
-          offset: 11627
-          line: 192
+          offset: 11833
+          line: 194
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16372"
+      unit_id: "normative_16578"
       source_span:
         start:
-          offset: 16372
-          line: 229
+          offset: 16578
+          line: 231
           column: 1
         end:
-          offset: 16394
-          line: 229
+          offset: 16600
+          line: 231
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -748,5 +746,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:eaa1b61683240328b22d94edd871d3b75982e2556045cf67ab0c89b2753d73da"
-  generated_content_sha256: "sha256:454e1c306f8260e3542058128f66c629a3b8a9bd4929f1d5e637c0f75ea6e8c4"
+    sha256: "sha256:83ec7b5a1f28d2169d11aec252ec255eecc9ca0f88ac084ad2631f8d7213c4de"
+  generated_content_sha256: "sha256:1d94c7ab0e5c2be502b1e88b6a2fb8887618c77cbf29d94845c36c4753910a45"

@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 
 记录可归属于配制批次的投料、搅拌、泵送、温控、过滤和适用研磨用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量并分配至配制批次的电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -319,7 +319,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 已放行感光乳剂。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量并分配至现场感光乳剂批次的电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -450,7 +450,7 @@ sync_with: pcr.en-US.md
 
 记录可归属于产品的输送泵、灌装、封口、贴标、装箱和放行线作业用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量并分配至已放行产品灌装和包装的电力
 - 数值来源模式：前景记录（`foreground_record`）

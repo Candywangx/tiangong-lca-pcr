@@ -148,10 +148,12 @@ Meter receiving, dosing, mixer, injection drive, electric mould heating, cooling
 
 ###### Cooling-loop makeup water (`water_makeup`)
 
-Only actual external makeup enters the inventory; pump circulation is internal. Record independent loop opening/closing charge and inherited burden, blowdown, evaporation and leaks without overlap with raw/WIP water. Native Process water is Product/Mass with reference factor1 and no CAS, synonyms, composition, purification route, supply geography or other properties. The retained older source classification says other goods; the current water classification does not establish treatment or provider quality. Qualify actual purchased industrial water and its upstream supply. Do not use it for raw environmental abstraction, return heat-transfer water, steam, wastewater or another whole chemical preparation. Volume-to-mass needs this water actual measured state/density, never an assumed secondary property.
+Only actual external makeup enters the inventory; pump circulation is internal. Record independent loop opening/closing charge and inherited burden, blowdown, evaporation and leaks without overlap with raw/WIP water. Qualify actual purchased industrial water and its upstream supply. Do not use it for raw environmental abstraction, return heat-transfer water, steam, wastewater or another whole chemical preparation. Volume-to-mass needs this water actual measured state/density, never an assumed secondary property.
 
-- Selected flow: Process water `bedc466a-fd2e-4a6d-9f93-f334f0cd552c`
-- Flow property / unit: Mass / kg
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured undivided raw cohort numerator; use the sole section8 reporting operation after conversion and attribution. Preserve this card scope and original unit.
 - Value mode: foreground_record
 - Specificity: site_specific
@@ -163,10 +165,12 @@ Only actual external makeup enters the inventory; pump circulation is internal. 
 
 ###### Cleaning water (`wash_water`)
 
-Measure actual external cleaning/rinse water separately from cooling makeup and water already contained in any preparation. Actual cleaning effluent and phase loss are separately measured. Native Process water is Product/Mass with reference factor1 and no CAS, synonyms, composition, purification route, supply geography or other properties. The retained older source classification says other goods; the current water classification does not establish treatment or provider quality. Qualify actual purchased industrial water and its upstream supply. Do not use it for raw environmental abstraction, return heat-transfer water, steam, wastewater or another whole chemical preparation. Volume-to-mass needs this water actual measured state/density, never an assumed secondary property.
+Measure actual external cleaning/rinse water separately from cooling makeup and water already contained in any preparation. Actual cleaning effluent and phase loss are separately measured. Qualify actual purchased industrial water and its upstream supply. Do not use it for raw environmental abstraction, return heat-transfer water, steam, wastewater or another whole chemical preparation. Volume-to-mass needs this water actual measured state/density, never an assumed secondary property.
 
-- Selected flow: Process water `bedc466a-fd2e-4a6d-9f93-f334f0cd552c`
-- Flow property / unit: Mass / kg
+Verify the incoming process water specification, supply point and treatment coverage. Exclude recirculation and count on-site conditioning separately only where omitted from supply.
+
+- Selected flow: water, process `2f102a77-b596-4289-8a8d-ce7d6e347a2d`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured undivided raw cohort numerator; use the sole section8 reporting operation after conversion and attribution. Preserve this card scope and original unit.
 - Value mode: foreground_record
 - Specificity: site_specific
@@ -208,10 +212,12 @@ Conditional actual startup/demould use; record compatibility, application and lo
 
 ###### Hydraulic oil makeup (`hydraulic_oil`)
 
-Conditional on actual hydraulic equipment; meter charge/makeup and drained oil separately. Electric drives do not justify an invented oil consumption. Native Hydraulic Fluid is Product with Volume as its sole reference property and factor1. Hydraulic oil synonyms and comment describe a formulated mineral-or-synthetic base oil with additives for hydraulic power transfer, lubrication and heat transfer. No CAS, grade, supply geography or mass property is declared; lubricant classification alone does not identify the base oil. Use only actual compatible hydraulic oil as one whole preparation, in measured m3 at declared temperature; independently measure that oil density for the physical mass ledger. Charge opening/closing and inherited burdens persist; no assumed kg per litre.
+Conditional on actual hydraulic equipment; meter charge/makeup and drained oil separately. Electric drives do not justify an invented oil consumption. Record actual hydraulic fluid by volume. Hydraulic oil synonyms and comment describe a formulated mineral-or-synthetic base oil with additives for hydraulic power transfer, lubrication and heat transfer. Verify grade, composition and supply geography; lubricant classification alone does not identify the base oil. Use only actual compatible hydraulic oil as one whole preparation, in measured m3 at declared temperature; independently measure that oil density for the physical mass ledger. Charge opening/closing and inherited burdens persist; no assumed kg per litre.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured undivided raw cohort numerator; use the sole section8 reporting operation after conversion and attribution. Preserve this card scope and original unit.
 - Value mode: foreground_record
 - Specificity: site_specific

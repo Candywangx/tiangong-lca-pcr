@@ -451,8 +451,10 @@ sync_with: pcr.en-US.md
 
 实际一种放行挂车桥总成零件号/接收净质量；声明轮毂/制动/悬架内含或排除；各不同桥设计分开，无通用桥数/额定。
 
-- 选定流： 车轴总成 `7c212dac-58e0-4610-87e8-aa7b4cbdc437`
-- 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+仅匹配符合中国生产组合和所声明行走机构边界的外购车轴总成。
+
+- 选定流：车轴总成 `b5183f5e-96ba-4fae-a49f-20c222b9a6ee`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 对 q_item 应用 normalize_mass；reference_mass；cp_assembly。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)

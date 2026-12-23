@@ -354,7 +354,9 @@ Receive complete runnable diesel cab-chassis; mount exact body/subframe, install
 
 One new runnable diesel cab-chassis with driveline and actual included wheels/brakes/cab equipment and received fluid state. Record exact model/VIN, measured net supplier mass and boundary; excludes refuse body.
 
-- Selected flow: Truck base vehicle `de07c0fa-13b3-488f-bb1b-266641dc5f7a`
+Use only if the delivered engine-equipped chassis includes the specified cab, drivetrain and documented equipment. A bare frame or crane-specific vehicle is outside this boundary.
+
+- Selected flow: Chassis fitted with engines, for motor vehicles `78532304-4355-400e-8bab-e2f6858050db`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_integration.
 - Value mode: Foreground record (`foreground_record`)

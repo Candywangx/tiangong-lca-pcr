@@ -223,10 +223,10 @@ process_inventory:
             ranges: []
         - row_id: em_electricity
           role: "Electricity for emulsion preparation"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Purchased electrical energy used by reactors, mixing, temperature control, filtration and local ventilation is recorded separately."
           amount:
@@ -383,10 +383,10 @@ process_inventory:
             ranges: []
         - row_id: coat_electricity
           role: "Electricity for coating and drying"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Electrical energy for web handling, coating, refrigeration, clean-room air handling, drying auxiliaries and controls is recorded separately."
           amount:
@@ -555,10 +555,10 @@ process_inventory:
             ranges: []
         - row_id: pack_electricity
           role: "Electricity for converting and packaging"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Electricity for slitting, perforating, loading, assembly, inspection and packaging is recorded separately."
           amount:
@@ -928,7 +928,7 @@ data_sources:
     used_for: "Silver-bearing manufacturing wastewater, contaminated emulsion and scrap trim, recovery and silver mass-balance requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0be0a93dd2adfc44be5eb1f62d9c705a8c9121aa822e894230cca8c243c9469a"
+  source_sha256: "sha256:48c20a3e38d0b7ee60a0417c50a23c3d77f6bbdd249eb28b3ee614036f720c72"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6345"
@@ -979,15 +979,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28045"
+    - unit_id: "normative_28108"
       family: "allocation"
       span:
         start:
-          offset: 28045
+          offset: 28108
           line: 497
           column: 1
         end:
-          offset: 29555
+          offset: 29618
           line: 507
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared foreground processes | Prefer subdivision and direct metering by emulsion family, coating line, support type, format and packaging campaign before applying allocation. |  |\n| `allocation_mass_or_area` | inseparable shared coating campaigns | If subdivision is not possible, allocate support, coating materials, utilities and losses by measured coated area adjusted by product-specific wet or dry coating mass; use net product mass only when area and coating-load data are unavailable, and disclose the hierarchy used. |  |\n| `allocation_packaging` | converting and packaging | Assign format-specific packaging components directly by bill of materials and accepted unit count; do not spread instant-film components to conventional film or plate products. | `us-patent-5356762`; `us-patent-6814329` |\n| `allocation_silver_recovery` | recovered silver-bearing outputs | Treat recovered silver or silver-bearing concentrate according to the study's declared allocation or substitution method. Report recovered mass, quality, destination and any credited burden separately; do not omit recovery because it has revenue. | `us-epa-silver-risk-1980` |\n| `allocation_rework` | internal rework | Return internally reworked emulsion or support to the consuming process without creating a co-product; count only make-up inputs, unrecovered loss and additional energy once. |  |\n\n"
@@ -1007,11 +1007,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28045
+              offset: 28108
               line: 497
               column: 1
             end:
-              offset: 28085
+              offset: 28148
               line: 497
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1027,15 +1027,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39293"
+    - unit_id: "normative_39356"
       family: "validation"
       span:
         start:
-          offset: 39293
+          offset: 39356
           line: 546
           column: 1
         end:
-          offset: 41122
+          offset: 41185
           line: 558
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_flow` | reference product | Confirm that the output is sensitized, unexposed and quality-conforming; reference amount is exactly 1 kg net product and required qualifiers are complete. | `un-cpc-3-0-structure-2025` |\n| `validation_atomic_inventory` | process inventory | Confirm every selected flow is one atomic material, energy, waste or emission exchange; formulation-specific additions must be separate rows with route conditions. |  |\n| `validation_process_alignment` | process map and cards | Confirm every required process has a matching inventory section and every conditional row agrees with the declared support, chemistry and instant-film construction. | `us-patent-4564591`; `us-patent-5356762`; `us-patent-6814329` |\n| `validation_mass_energy` | foreground calculations | Recalculate reference normalization, count/area conversions, utility conversions and the product/waste mass reconciliation from retained raw records. |  |\n| `validation_silver_balance` | silver-bearing routes | Check campaign silver balance inputs, product, recovered material, wastewater, solid waste and inventory change; flag an unexplained imbalance rather than inserting an estimated loss flow. | `us-epa-silver-risk-1980` |\n| `validation_uuid_scope` | Tiangong references | Confirm each UUID remains public state 100 and matches name, flow type, classification, property, unit group and product state; unresolved rows remain explicitly UUID-empty. |  |\n| `validation_no_external_ranges` | all important flows | Confirm that no external empirical range is claimed until at least two independent, original-text-verified and boundary-compatible sources support a synthesis; use foreground records for dataset values. |  |\n\n"
@@ -1055,11 +1055,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39293
+              offset: 39356
               line: 546
               column: 1
             end:
-              offset: 39315
+              offset: 39378
               line: 546
               column: 23
           text: "## 9. Validation Rules"
@@ -1144,157 +1144,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 28158
+          offset: 28221
           line: 501
           column: 1
         end:
-          offset: 28360
+          offset: 28423
           line: 501
           column: 203
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass_or_area"
       identity_kind: "explicit"
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 28361
+          offset: 28424
           line: 502
           column: 1
         end:
-          offset: 28710
+          offset: 28773
           line: 502
           column: 350
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 28711
+          offset: 28774
           line: 503
           column: 1
         end:
-          offset: 28986
+          offset: 29049
           line: 503
           column: 276
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_silver_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 28987
+          offset: 29050
           line: 504
           column: 1
         end:
-          offset: 29331
+          offset: 29394
           line: 504
           column: 345
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 29332
+          offset: 29395
           line: 505
           column: 1
         end:
-          offset: 29553
+          offset: 29616
           line: 505
           column: 222
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 39388
+          offset: 39451
           line: 550
           column: 1
         end:
-          offset: 39627
+          offset: 39690
           line: 550
           column: 240
     - pointer: "/validation_rules/1"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 39628
+          offset: 39691
           line: 551
           column: 1
         end:
-          offset: 39850
+          offset: 39913
           line: 551
           column: 223
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 39851
+          offset: 39914
           line: 552
           column: 1
         end:
-          offset: 40140
+          offset: 40203
           line: 552
           column: 290
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_energy"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 40141
+          offset: 40204
           line: 553
           column: 1
         end:
-          offset: 40350
+          offset: 40413
           line: 553
           column: 210
     - pointer: "/validation_rules/4"
       rule_id: "validation_silver_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 40351
+          offset: 40414
           line: 554
           column: 1
         end:
-          offset: 40625
+          offset: 40688
           line: 554
           column: 275
     - pointer: "/validation_rules/5"
       rule_id: "validation_uuid_scope"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 40626
+          offset: 40689
           line: 555
           column: 1
         end:
-          offset: 40854
+          offset: 40917
           line: 555
           column: 229
     - pointer: "/validation_rules/6"
       rule_id: "validation_no_external_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 40855
+          offset: 40918
           line: 556
           column: 1
         end:
-          offset: 41120
+          offset: 41183
           line: 556
           column: 266
   diagnostics:
@@ -1324,26 +1324,26 @@ normative_context:
           column: 260
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28045"
+      unit_id: "normative_28108"
       source_span:
         start:
-          offset: 28045
+          offset: 28108
           line: 497
           column: 1
         end:
-          offset: 28085
+          offset: 28148
           line: 497
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39293"
+      unit_id: "normative_39356"
       source_span:
         start:
-          offset: 39293
+          offset: 39356
           line: 546
           column: 1
         end:
-          offset: 39315
+          offset: 39378
           line: 546
           column: 23
 projection_metadata:
@@ -1353,5 +1353,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0be0a93dd2adfc44be5eb1f62d9c705a8c9121aa822e894230cca8c243c9469a"
-  generated_content_sha256: "sha256:1d7c5da71a5c6d28c5eb36b2d893f8f449447d158fd490398e2b5f353d9de01c"
+    sha256: "sha256:48c20a3e38d0b7ee60a0417c50a23c3d77f6bbdd249eb28b3ee614036f720c72"
+  generated_content_sha256: "sha256:8be700b25b79af4cf1b7456c51f693c0490fedcede770fed86db05c10b8b9b6e"

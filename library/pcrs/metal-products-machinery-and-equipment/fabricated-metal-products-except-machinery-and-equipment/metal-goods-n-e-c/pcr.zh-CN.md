@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在所有纳入的精整完成后计量验收成品净质量；托盘、可周转运输物品及另行报告的包装不计入。 |
 | `material_mass_basis` | 金属、化学品、涂料、废料和废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按收货状态记录质量，并另行保留解释该交换所需的组成、浓度、水分或固体分。 |
-| `electricity_energy_basis` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表读数；按严格恒等式 1 kWh = 3.6 MJ 换算，并披露电表覆盖范围及任何分配。 |
+| `electricity_energy_basis` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表读数；按严格恒等式 1 kWh = 3.6 MJ 换算，并披露电表覆盖范围及任何分配。 |
 | `gas_volume_basis` | 天然气和氧气行 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按声明的基准温度和压力报告计量体积；不得合并不同气体，也不得在未声明基准状态和换算依据时换算体积。 |
 | `water_mass_basis` | 工艺用水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用质量计量值，或以有文件记录的密度和温度将体积换算为质量；区分补充水和内部循环水。 |
 | `mass_balance_check` | 成形与加工过程 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在同一期间内，使每种已声明金属投入与合格产品、单独记录的废料、在制品及实测库存变化相协调。 |
@@ -206,7 +206,7 @@ sync_with: pcr.en-US.md
 
 记录切割、成形、机加工、连接、搬运、抽排及其他纳入的加工设备所消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至所声明产品工艺路线的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -354,7 +354,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格成品，并保留处理表面积。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至所纳入水系处理线的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -446,7 +446,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格成品，并保留涂装表面积。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配至所纳入溶剂型涂装线的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

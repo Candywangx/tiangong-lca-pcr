@@ -52,7 +52,7 @@ When constructing a foreground data package, every required qualifier shall be d
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | finished reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure accepted part mass after all declared manufacturing and cleaning operations and before packaging; exclude fixtures, reusable carriers, temporary protective media, and packaging. |
 | `material_mass_basis` | solid material inputs and solid wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use batch issue, return, stock-change, and waste records on a consistent as-received basis; record alloy grade and physical form separately. |
-| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the meter reading and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose the allocation of shared meters to the part route. |
+| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter reading and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose the allocation of shared meters to the part route. |
 | `gas_volume_conditions` | oxygen, carbon dioxide product gas, and natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record each gas separately and declare reference temperature, pressure, composition or grade, and meter or supplier basis; never aggregate gas species. |
 | `batch_normalization` | all inventory exchanges | row-specific property | row-specific unit | Normalize batch totals by accepted finished-part mass. Keep the unnormalized batch quantity, accepted mass, reject mass, and calculation trace. |
 
@@ -109,7 +109,7 @@ Record this row only when the declared part is manufactured from cold-drawn non-
 
 Record metered electrical energy for the declared route, including attributable machine tools, pumps, extraction, compressed-air generation, cleaning and inspection equipment; allocate shared meters under Section 7.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or defensibly allocated electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -241,8 +241,10 @@ Output measurement — normalize accepted net product mass to exactly 1 kg; reta
 
 Record steel swarf removed by machining as a waste output. Declare alloy family, coolant or oil carryover, weighing basis, storage moisture, and receiving treatment or recycling route.
 
-- Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
-- Flow property / unit: Mass / kg
+Match machining chips at the plant. Record retained cutting fluid and separate its mass from drained fluid and separately weighed offcuts.
+
+- Selected flow: Steel scrap `c01d8821-e016-431e-a9ad-a35de7db2ec8`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net swarf mass leaving the process after documented drainage condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
@@ -256,8 +258,10 @@ Record steel swarf removed by machining as a waste output. Declare alloy family,
 
 Record spent metalworking fluid only when it leaves the foreground process for treatment or disposal. Declare fluid family, water and oil content, contaminants, drainage basis, and destination.
 
-- Selected flow: Waste metalworking fluid `2468f4c0-46fa-4a8b-8075-686cf7391b00`
-- Flow property / unit: Mass / kg
+Weigh spent fluid before treatment. Exclude fluid still carried by chips and quantities reused on site.
+
+- Selected flow: Waste metalworking fluid `bf97f4ae-2c9f-4d3e-be86-911597e353aa`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transferred mass corrected for container tare and retained reusable fluid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

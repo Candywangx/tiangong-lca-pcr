@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | 参考产品及所有按质量归一化的行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 将清单归一化至 1 kg 合格手工工具净输出。包装不计入参考净质量，并单独记录。 |
 | `measurement_material_mass` | 金属、化学品、手柄、树脂、包装、废物及中间零件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录接收状态或供应状态下的质量。当合金、配方、溶液浓度、含水率或再生含量会改变上游建模时，必须加以声明。不得将溶质质量当作供应溶液质量报告。 |
-| `measurement_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始记录单位，按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ。声明电网地域、电压以及是否包括至交付点的损耗。 |
+| `measurement_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始记录单位，按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ。声明电网地域、电压以及是否包括至交付点的损耗。 |
 | `measurement_natural_gas` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录交付气体的计量体积及其参考温度和压力。没有供应商或实测组分数据时，不得使用通用质量或能量换算。 |
 | `measurement_water` | 工艺用水和水系废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先实测质量。若测量体积，使用实测或已声明密度换算，并保留体积、密度、温度和换算记录。 |
 | `measurement_internal_parts` | 半成品金属手工具毛坯及零件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在每个过程边界记录转移质量，用于过程级质量平衡。内部转移在汇总的工厂大门清单中相互抵消，不得作为额外外部产品投入重复计数。 |
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 
 通过专用电表或有记录的机器工时分配，记录跨越本过程边界的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：生产期内切割、成形和机加工的实测耗电量，并分配至合格产品输出
 - 数值来源模式：前景记录（`foreground_record`）
@@ -218,7 +218,7 @@ sync_with: pcr.en-US.md
 
 场内进行热处理时，纳入电炉、风机、泵和直接相关控制设备的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：实测热处理用电量，并分配至处理后的合格输出
 - 数值来源模式：前景记录（`foreground_record`）
@@ -362,7 +362,7 @@ sync_with: pcr.en-US.md
 
 纳入槽液加热、泵、通风和直接相关表面精整设备的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：实测表面精整用电量，并分配至精整后合格零件
 - 数值来源模式：前景记录（`foreground_record`）
@@ -476,7 +476,7 @@ sync_with: pcr.en-US.md
 
 纳入场内手柄或握把加工、装配、检验和包装设备用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：实测装配和包装用电量，并分配至合格净产品输出
 - 数值来源模式：前景记录（`foreground_record`）

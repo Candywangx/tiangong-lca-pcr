@@ -130,15 +130,13 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 孵化和苗种培育投入 (`hatchery_and_nursery_inputs`)
+###### 孵化育苗 · 交流用电（`nursery_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+按育苗批次分摊维生设备用电。各种活饵、化学品和育苗材料分别记录。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每个孵化或苗种培育批次，并在归一化后每 1,000 kg 可销售参考产品。
-
-- 选定流：Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定活饵、海水、氧气、化学品和苗种培育材料按场址记录选择
-- 流属性/单位：质量、体积、能量或计数 / kg、g、L、m3、kWh、dose 或 item
-- 数量规则：按批次、生命阶段和基准计量孵化饲料、活饵、水、电力、氧气、化学品和苗种培育材料
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -146,14 +144,81 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hatchery_nursery_input_records`
 - 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
-- 数量范围：孵化和苗种培育投入暂定筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：5000
-  - 单位：kg, m3, kWh, dose, or item/1,000 kg marketable product
-  - 基准：孵化和苗种培育投入的宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 孵化育苗 · 处理后工艺用水（`nursery_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hatchery_nursery_input_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 投喂的鱼苗饲料（`nursery_fry_feed`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：鱼苗饲料 `3b09065d-9675-4dad-8d0e-1035b5cca324`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅在所供鱼苗饲料适用于该物种和生长阶段时，按配方、批次核算净投喂量。其他配合饲料单列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hatchery_nursery_input_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 育苗用新鲜饵料（`nursery_bait`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：新鲜饵料 `40685ba7-0e7f-41bc-92b0-cec9e6696f19`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按育苗投喂的新鲜饵料称量值扣减退回量。活饵与配合饲料单列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hatchery_nursery_input_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 外供气态氧（`nursery_oxygen`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hatchery_nursery_input_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 未处理海水取用（`nursery_culture_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：海水 `30b66d0f-c9ca-4773-ad0d-793190866293`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅计受控补入的未处理海水，保留体积、盐度、温度和密度用于换算。排除环境水流与循环水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_hatchery_nursery_input_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -215,15 +280,13 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 养成饲料、水、能源和管理投入 (`growout_feed_water_energy_and_husbandry_inputs`)
+###### 养成 · 交流用电（`growout_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+按批群分摊池塘设备和饲养用电。核对苗种转入量，分别记录每种池塘药剂、其他燃料和养殖材料。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
-
-- 选定流：Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`；路线特定饲料、饵料、种群、池塘化学品、水、氧气、燃料和养殖材料按场址记录选择
-- 流属性/单位：质量、体积、能量、燃料或件数 / kg、m3、kWh、L、MJ、dose 或 item
-- 数量规则：按批次和养殖单元计量投放生物量、饲料、饵料、水、能源、燃料、氧气、化学品、养殖材料和场址服务投入
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -231,14 +294,96 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_growout_husbandry_records`
 - 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
-- 数量范围：养成投入暂定筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：10000
-  - 单位：kg, m3, kWh, L, MJ, dose, or item/1,000 kg marketable product
-  - 基准：饲料、水、能源、燃料、化学品和养殖材料投入的宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 养成 · 柴油消耗（`growout_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 养成 · 处理后工艺用水（`growout_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 养成 · 养成配合饲料（`growout_feed`）
+
+按供货标签核实甲壳类物种、养成阶段和配合饲料配方。各配方分列，排除育苗饲料及外购日粮已含的原料。
+
+- 选定流：养成配合饲料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按配方核算净领用量，保留批次和水分记录。鲜饵与配合饲料分开计量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 养成 · 养成用新鲜饵料（`growout_bait`）
+
+仅计养成期实际投喂的新鲜饵料。分物种和物态保留供货及批次记录。剔除育苗用饵和配合饲料已含饵料。
+
+- 选定流：养成用新鲜饵料
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按养成批次称量领用的新鲜饵料并扣除退回量。与育苗饵料分开核实物种、水分及供应商。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 养成 · 外供气态氧（`growout_oxygen`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
+
+###### 养成 · 未处理海水取用（`growout_culture_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：海水 `30b66d0f-c9ca-4773-ad0d-793190866293`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅计受控补入的未处理海水，保留体积、盐度、温度和密度用于换算。排除环境水流与循环水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_growout_husbandry_records`
+- 来源：`asc-feed-standard-2026`, `asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -301,15 +446,13 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 收获甲壳类和最终处理投入 (`harvested_crustaceans_and_final_handling_inputs`)
+###### 出货处理 · 交流用电（`packout_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+计量分级、暂养、冷却和包装用电。按实际物质和质量逐项记录活体包装部件和制冷剂充注量。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每 1,000 kg 可销售参考产品。
-
-- 选定流：Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`; Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定冰、氧气、活体包装材料、制冷剂、箱、内衬和托盘按场址记录选择
-- 流属性/单位：质量、体积、能量或件数 / kg、m3、kWh 或 item
-- 数量规则：计量收获生物量、包装、冰、清洗、活体暂养氧气、电力、制冷剂服务和发运准备数量
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -317,14 +460,111 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_product_packout_records`
 - 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
-- 数量范围：最终处理投入 QA 校验
-  - 范围角色：QA 校验（`qa_guardrail`）
-  - 下限：1
-  - 上限：5000
-  - 单位：kg, m3, kWh, or item/1,000 kg marketable product
-  - 基准：收获生物量、包装、冰、水、活体暂养和冷藏投入的宽泛检查
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 出货处理 · 处理后工艺用水（`packout_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 运输包装箱（`packout_box`）
+
+此流仅适用于周转服务范围外的注塑塑料周转箱。按供货规格核实材质和成型方式。纸箱、保温箱及其他结构的箱体按实际类型分别选流。
+
+- 选定流：塑料周转箱 `3eec684a-d54a-4c38-94af-77fd14d7f9b1`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按箱体材质和结构分列箱数，乘以核实的空箱质量。扣除单独称重的内衬及周转服务已含的箱体。自有周转箱按有记录的使用次数分摊。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 运输托盘（`packout_pallet`）
+
+此流仅适用于由木板或木条加工的成品木托盘。核对实际托盘规格，其他材质或结构另选对应流。同一次使用不得同时计入托盘周转服务和服务已含的托盘实物。
+
+- 选定流：木质托盘 `e882bdf4-1cf6-4f51-93e9-c6b91855ba02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按有记录的周转次数及每次装载中本批货物的占比分摊托盘自重。排除服务记录已含的租赁托盘。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 箱内衬（`packout_liner`）
+
+此流仅适用于单独供货、用作内衬的塑料薄膜。保留薄膜规格，成型衬件、复合内衬或其他材料另选对应流。
+
+- 选定流：塑料薄膜 `8c3dd40c-a22b-48b5-bdec-7da4d3282bfa`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按材质称量内衬，或以件数乘以有记录的单件皮重。扣除已计入箱体皮重的内衬。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 收获的养殖活甲壳类（`packout_harvest`）
+
+每笔内部接收须对应养成环节转出的同一养殖物种和活体批次。用交接记录核对最终处理前活重，排除野生捕捞物及上游已计的采购量。
+
+- 选定流：收获的养殖活甲壳类
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按养成环节转入的活体称量值与处理损耗前的入库批次核对，同批上游负荷只承接一次。排除干制品、水、冰和皮重。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 外购冷却冰（`packout_ice`）
+
+出货时只计本环节新加的冰。此流仅适用于单独外购、采用常规工业制冷工艺生产的水冰。适用时另计制冰厂至用冰点的运输。每次领冰只在实际加冰环节计一次，剔除随来货带入或冷却、货运服务已含的冰。
+
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按批次称量实际加入的外购水冰，融水不另计为新增投入。现场制冰时按实际用水和能耗核算一次，不再计外购冰。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### 出货处理 · 外供气态氧（`packout_oxygen`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_harvest_product_packout_records`
+- 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -385,15 +625,83 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 交付燃料和活体或冷藏交付支持 (`delivery_fuel_and_live_or_chilled_delivery_support`)
+###### 交付运输 · 交流用电（`delivery_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+仅在声明的交付边界包含该运输段且实际使用本项时计入。按运单分摊制冷、活体维持及装载用电。记录距离、方式、载重率、返程、温度以及适用的暂养或储存条件。实际使用的防护材料及托盘服务逐项另列。按运输批次记录总量及运距。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每 1,000 kg 已交付参考产品或 tonne-km。
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
 
-- 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定运输服务、冰、氧气、活体暂养水、制冷剂服务或可重复使用包装支持按场址记录选择
-- 流属性/单位：燃料、能量、质量、体积或运输服务 / L、MJ、kWh、kg、m3 或 tonne-km
-- 数量规则：仅当声明参考流交付超过养殖场、收获、发运或包装场边界时纳入；记录距离、方式、装载率、活体或冷藏条件和相关返程物流
+###### 交付运输 · 柴油消耗（`delivery_diesel`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外购冷却冰（`delivery_ice`）
+
+仅计声明边界内的实际交付段。只计发运后新补加的冰。此流仅适用于单独外购、采用常规工业制冷工艺生产的水冰。适用时另计制冰厂至用冰点的运输。每次领冰只在实际加冰环节计一次，剔除随来货带入或冷却、货运服务已含的冰。
+
+- 选定流：冰 `24f9f87d-3f3e-49cb-9413-c7471f5d290b`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按批次称量实际加入的外购水冰，融水不另计为新增投入。现场制冰时按实际用水和能耗核算一次，不再计外购冰。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外供气态氧（`delivery_oxygen`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 活体暂养海水（`delivery_seawater`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：海水，用于保持（海洋水） `ba91a2e3-7142-4ca5-bcbb-88697b5999c0`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量暂养池新增海水，扣除循环量。体积按记录的盐度、温度与密度换算。同一水量不得再计为工艺用水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外购货运服务（`delivery_freight`）
+
+仅计声明边界内的实际交付段。此流仅适用于外购公路货运。核实承运服务覆盖的路段及温控条件。其他运输方式或专项服务分段选取匹配流。制冷、冰和装卸只另计合同未涵盖的部分。
+
+- 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / tonne-km
+- 数量规则：按外包运输分段，以货物吨数乘实际载货里程。记录运输方式、载重率、返程和温控。承运商已含的燃料和用电不得另计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -408,6 +716,34 @@ sync_with: pcr.en-US.md
   - 基准：交付纳入范围时的宽泛首轮交付活动检查
   - 基准类型：运输服务（`transport_service`）
   - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 交付运输 · 制冷剂维护服务（`delivery_cold`）
+
+仅计声明边界内的实际交付段。仅按独立结算的制冷剂维护工单计次，跨批次、跨阶段的共用工单只分摊一次。自行维护时分别核算实际投入和排放。仅购入制冷剂不计为维护次数。
+
+- 选定流：制冷剂维护服务
+- 流属性/单位：服务次数 / service
+- 数量规则：按工单分摊本批维护服务次数。排除货运已含的作业，另购制冷剂按实际物质和质量单列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 周转容器使用服务（`delivery_reuse`）
+
+仅计声明边界内的实际交付段。仅在独立采购周转容器服务时按合同计次，核对发出和返还记录。剔除运费已含的周转次数。自有容器分摊实物及实际运行投入。
+
+- 选定流：周转容器使用服务
+- 流属性/单位：周转次数 / use
+- 数量规则：记录合同约定的周转容器使用次数、返还及清洗边界。服务内含的容器制造不得另计。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
 
 #### Outputs
 
@@ -452,11 +788,11 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_biological_stocking_records` | `hatchery_nursery_and_stocking` | biological stock, life stage, accepted stocking | hatchery log, supplier invoice, permit, transfer log, stocking log, mortality log | species, n.e.c. justification, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, pond/cage/tank, accepted count, accepted mass, transfer mortality | 批次记录与养殖单元库存核对。来源种群加转入量减死亡和剔除量，与已接受投放生物量核对；归一化到可销售产出 | kg, item, date, permit id | 每次投放事件 | 完整报告期或生产周期 | hatchery, supplier, transfer route, pond, cage, tank, or farm site | 每 1 kg 参考流 | 供应方文件、许可、转运日志、养殖单元库存、死亡记录和负责人签字 |
-| `cp_hatchery_nursery_input_records` | `hatchery_nursery_and_stocking` | feed, live feed, water, energy, chemicals, nursery materials | feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log | feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit | 发票、计量表、孵化日志和供应方声明。按批次和基准汇总；只有在有实测水分、供应方或配方证据时换算 | kg, m3, kWh, L, dose, item, date | 每个批次和每月核对 | 孵化和苗种培育期 | hatchery, nursery, tank, pond, or supplier | 每 1 kg 参考流 | 发票、日志、计量读数、供应方规格和操作员复核 |
-| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates | 养殖日志、计量表、发票和处理记录。共享记录按直接计量、批次日志、生物量-时间、养殖单元-时间或声明物理驱动因子分配 | kg, m3, kWh, L, MJ, dose, item | 每个批次和每月核对 | 完整养成或育肥周期 | pond, cage, tank, raceway, RAS, or farm site | 每 1 kg 参考流 | 养殖日志、发票、计量读数、分配工作表和主管复核 |
-| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination | 校准秤、分级记录、温度日志、销售记录和包装场核对。收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, grade, date | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 每 1 kg 参考流 | 秤校准、收获单、包装记录、发运记录和销售核对 |
+| `cp_hatchery_nursery_input_records` | `hatchery_nursery_and_stocking` | feed, live feed, water, energy, chemicals, nursery materials | feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log | feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 发票、计量表、孵化日志和供应方声明。按批次和基准汇总；只有在有实测水分、供应方或配方证据时换算 | kg, m3, kWh, L, dose, item, date | 每个批次和每月核对 | 孵化和苗种培育期 | hatchery, nursery, tank, pond, or supplier | 每 1 kg 参考流 | 发票、日志、计量读数、供应方规格和操作员复核 |
+| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、饲料配方、适用物种、生长阶段、批号及水分、饵料物种、物态、投喂阶段及退回量 | 养殖日志、计量表、发票和处理记录。共享记录按直接计量、批次日志、生物量-时间、养殖单元-时间或声明物理驱动因子分配 | kg, m3, kWh, L, MJ, dose, item | 每个批次和每月核对 | 完整养成或育肥周期 | pond, cage, tank, raceway, RAS, or farm site | 每 1 kg 参考流 | 养殖日志、发票、计量读数、分配工作表和主管复核 |
+| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output、交流用电 | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note、电表记录 | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、箱体材质及结构、权属、空箱质量和周转次数、托盘结构、皮重、周转次数及批次占比、内衬材质及未计入箱体皮重的内衬质量、交接批号、物种、养殖来源、活重及皮重、购冰凭证及制冰方式、各阶段新增冰量、服务含冰量 | 校准秤、分级记录、温度日志、销售记录和包装场核对。收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, grade, date, kWh, m3 | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 每 1 kg 参考流 | 秤校准、收获单、包装记录、发运记录和销售核对 |
 | `cp_mortality_residue_and_discharge_records` | all foreground processes | mortalities, molts, shells, sludge, wastewater, escapes, packaging waste | mortality log, residue log, discharge record, waste ticket, escape report | date, species, count, mass, cause, culture unit, fate, disposal route, recovery route, receiving environment | 养殖记录、事故报告、废物票据和排放记录。按去向汇总和分类；核对种群、残余物和产品质量；归一化到参考输出 | kg, m3, item, date | 每次事件和每月核对 | 完整报告期或周期 | culture unit, hatchery, harvest area, packhouse, or waste route | 每 1 kg 参考流 | 死亡日志、废物转运单、排放文件、事故记录和主管复核 |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、购冰凭证及制冰方式、各阶段新增冰量、服务含冰量、外包区段、实载吨数、载货里程（km）、温控方式及合同内含投入、维护工单、设备、涉及批次和内含材料、周转合同、发出与返还记录、清洗范围 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
 
 ### Calculation Rules
 

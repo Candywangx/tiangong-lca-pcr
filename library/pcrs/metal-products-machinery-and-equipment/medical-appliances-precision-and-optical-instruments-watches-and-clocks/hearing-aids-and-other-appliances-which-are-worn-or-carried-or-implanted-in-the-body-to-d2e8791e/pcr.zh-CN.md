@@ -56,7 +56,7 @@ status: candidate
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 参考产品及按质量归一化的清单 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在最终测试后、包装前测量成品器具净质量；附件和包装质量须分别报告。 |
 | `count_to_mass` | 以件数记录的组件或电池 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用产品特定的实测单件质量将件数换算为 kg，并保留件数、单件质量样本和换算记录；不得采用通用件数-质量因子。 |
-| `electrical_energy` | 装配、灭菌和使用阶段充电用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 记录计量电力，并按 1 kWh = 3.6 MJ 换算；保留电表边界、电压等级、电网地理区域和损耗边界。 |
+| `electrical_energy` | 装配、灭菌和使用阶段充电用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 记录计量电力，并按 1 kWh = 3.6 MJ 换算；保留电表边界、电压等级、电网地理区域和损耗边界。 |
 | `service_life_normalization` | 条件性使用阶段和生命终期阶段 | 质量和声明的器具件数 | kg 和 item | 按声明的器具单元数、工作周期、替换计划和预期使用寿命缩放使用阶段交换，并报告全部四项参数。 |
 | `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
@@ -178,7 +178,7 @@ status: candidate
 
 记录跨越最终装配和测试电表边界的电力。排除采购组件上游数据集中已经包含的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按第 7 节规则分配至合格器具产出的实测装配和测试用电
 - 数值来源模式：计算值（`calculated_value`）
@@ -310,7 +310,7 @@ status: candidate
 
 原始记录基准　每 kg 无菌放行器具净质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按周期装载量分配至无菌放行器具产出的实测电力
 - 数值来源模式：计算值（`calculated_value`）
@@ -362,7 +362,7 @@ status: candidate
 
 原始记录基准　每个声明器具使用周期和预期使用寿命。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：每周期实测或产品特定充电能耗乘以声明使用寿命内有据可查的充电周期数
 - 数值来源模式：计算值（`calculated_value`）

@@ -56,7 +56,7 @@ Product and gate — The reference flow is the measured accepted-product mass no
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and all solid nickel-bearing inputs or outputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine mass from calibrated scales or traceable shipment and production records. Normalize all inventory amounts to 1,000 kg accepted product; do not substitute nominal length, piece count, or theoretical mass without a documented conversion and reconciliation to accepted mass. |
 | `gas_volume_conditions` | gaseous natural gas and industrial argon | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State pressure, temperature, and dry/wet basis for gas volumes and convert all records to one declared reference condition before aggregation. |
-| `electricity_energy` | purchased or on-site electrical energy crossing the foreground boundary | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered energy basis and document the conversion used when source records are in kWh; 1 kWh equals 3.6 MJ. Do not include upstream generation emissions as direct foreground emissions. |
+| `electricity_energy` | purchased or on-site electrical energy crossing the foreground boundary | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered energy basis and document the conversion used when source records are in kWh; 1 kWh equals 3.6 MJ. Do not include upstream generation emissions as direct foreground emissions. |
 
 ## 5. System Boundary
 
@@ -150,7 +150,7 @@ Record metered electrical energy consumed by forming, welding, heat treatment, f
 
 Source basis — per 1,000 kg accepted product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the declared production lot and converted to MJ
 - Value mode: Foreground record (`foreground_record`)

@@ -54,7 +54,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_mass` | finished reference product and mass-based material or reject rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net mass with calibrated scales after recording, verification, and finishing. Exclude retail and distribution packaging from the reference product mass. |
 | `count_to_mass` | item-count production records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass only from a measured, format-specific mean net mass for the same production campaign; retain count, sampled mass, sample size, and calculation. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record delivered electricity for the included campaign. Preserve metered kWh and convert with 1 kWh = 3.6 MJ when the projected inventory is expressed in MJ. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Record delivered electricity for the included campaign. Preserve metered kWh and convert with 1 kWh = 3.6 MJ when the projected inventory is expressed in MJ. |
 
 ## 5. System Boundary
 
@@ -126,8 +126,8 @@ Record the net mass of compatible unrecorded magnetic media entering the include
 
 Record delivered electricity consumed by recording or replication, verification, finishing, and attributable auxiliary equipment during the included campaign.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered campaign electricity less documented non-production loads, allocated under section 7 when a shared meter cannot be subdivided
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

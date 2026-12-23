@@ -169,9 +169,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record tap-water makeup entering the log-conditioning bath and cleaning circuit. Recirculated bath water is an internal loop, not repeated purchased intake. Direct surface or groundwater abstraction needs its own elementary input and an expanded water account."
+          description: "Record tap-water makeup entering the log-conditioning bath and cleaning circuit. Recirculated bath water is an internal loop, not repeated purchased intake. Direct surface or groundwater abstraction needs its own elementary input and an expanded water account. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Cumulative physical exchange amount belonging to the new first-accepted production cohort / Q; preserve inherited vectors, original numerator units and the operation/destination ledger. Old-cohort service is kept separate."
             value_mode: "calculated_value"
@@ -821,7 +821,7 @@ data_sources:
     used_for: "Physical allocation precedent, separately assigned packaging and upstream boundary. Regional integrated plywood inventories and averages are not veneer values; the staged dry-mass treatment is the explicit synthesis stated in this PCR."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c0e6c3e6a8abb555df670c89400ea56ef7231799d7b9c5867ec31fc56b38615d"
+  source_sha256: "sha256:b7a6bbccd1d8cf619431adaff8cff577b7ebf1e8feb85cffbc34149734cd62f9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6296"
@@ -872,16 +872,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33307"
+    - unit_id: "normative_33538"
       family: "allocation"
       span:
         start:
-          offset: 33307
-          line: 472
+          offset: 33538
+          line: 474
           column: 1
         end:
-          offset: 34936
-          line: 480
+          offset: 35167
+          line: 482
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | veneer_mill | First use operation meters and separate branch records. Assign veneer drying/redrying, final grading and packaging directly to accepted dried veneer and the rejects generated there. No upstream saleable green core or clipping receives downstream drying or packaging burden. | corrim-western-plywood-2025 |\n| allocation_dry_mass | veneer_mill | For genuinely joint pre-separation operations, allocate burdens among useful outputs by their measured ovendry mass leaving that operation: share_i=dry_i/sum(dry_useful_outputs). Apply successively at debarking and peeling, retaining the green veneer stream into drying. Waste receives no product allocation share; retain its treatment burden with the responsible operation. Physical exchange quantities are never reduced by allocation shares. This dry-mass refinement is an explicit synthesis of the physical-mass precedent and moisture measurement. | corrim-western-plywood-2025; usda-wood-moisture-2021 |\n| allocation_recovery | bark_coproduct; peel_core; wood_clip_coproduct | Require contracts, destination and moisture evidence before treating an output as useful. Internal recycling has no coproduct share or export credit. Do not combine attributional allocation with avoided-fuel credits. If physical subdivision/allocation cannot represent the actual functions, retain the problem for review and disclose an economic-allocation sensitivity using observed prices, never an invented default. | corrim-western-plywood-2025 |\n\n"
       headings:
@@ -900,12 +900,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33307
-              line: 472
+              offset: 33538
+              line: 474
               column: 1
             end:
-              offset: 33347
-              line: 472
+              offset: 33578
+              line: 474
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -920,16 +920,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51221"
+    - unit_id: "normative_51452"
       family: "validation"
       span:
         start:
-          offset: 51221
-          line: 523
+          offset: 51452
+          line: 525
           column: 1
         end:
-          offset: 53998
-          line: 533
+          offset: 54229
+          line: 535
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | accepted_veneer | Reject hardwood, sawn/sliced routes, thickness above 6 mm, adhesive/backing/preservation, missing botanical identity or missing required qualifiers. One generic Wood material UUID never establishes these facts or an eligible supplier. | epa-veneer-2002 |\n| validate_measurement | all inventory rows | Require Q>0 for new-output normalization, finite nonnegative physical quantities and the same first-acceptance cohort/denominator in both languages. Q=0 retains unnormalized physical-exchange and burden vectors without an invented normalized output. Reject gross bundle mass, percent/fraction confusion, unconverted volume, double-counted redrying and unsupported steam-heat conversion. Compare mass/energy balances against documented instrument uncertainty; this PCR supplies no invented tolerance. | usda-wood-moisture-2021; epa-veneer-2002 |\n| validate_cohort | all inventory rows | Independently verify unique first-acceptance event Q and the complete Q=D_new+FG_new+L_new bridge under acceptance_event_bridge, including measured moisture conversions, linked net returns, loss/scrap/downgrade and closing rework/WIP; allow the two-term form only with proven L_new=0. Reject deriving Q from remaining saleable quantities, loss omitted to force closure, duplicated return destinations, or Q added to the whole-mill physical stock balance. Opening accepted FG, purchased finished sheets, retests and reacceptance add no Q. Audit raw/WIP/FG inherited vectors and all actual services/failed rework against lot provenance and original Q0; reject missing/reset vectors, deletion of failed-activity burdens, stock mass treated as new production, old-cohort service divided by new Q, and any per-kg new-output result when Q=0. Unresolved event or destination evidence remains incomplete. | usda-wood-moisture-2021 |\n| validate_allocation | veneer_mill | Useful-output shares sum to one at each joint operation; retain measured dry masses, destinations and stock changes. Reject assigning drying/packing to a core sold upstream, output mass reduced by allocation, waste counted as a saleable coproduct, or simultaneous allocation and avoided-fuel credit. | corrim-western-plywood-2025; usda-wood-moisture-2021 |\n| validate_boundary_emissions | veneer_mill | Check all actual utilities, individual packaging components, residues, wastewater destinations and non-overlapping air species/phases. Missing evidence, identities or providers remain disclosed gaps. Changed onsite combustion/wet treatment requires expanded inventories; do not claim a complete cradle-to-gate result before all upstream links and treatment are verified. | epa-veneer-2002 |\n\n"
       headings:
@@ -948,12 +948,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51221
-              line: 523
+              offset: 51452
+              line: 525
               column: 1
             end:
-              offset: 51243
-              line: 523
+              offset: 51474
+              line: 525
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1011,106 +1011,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_33307"
+      unit_id: "normative_33538"
       source_span:
         start:
-          offset: 33420
-          line: 476
+          offset: 33651
+          line: 478
           column: 1
         end:
-          offset: 33764
-          line: 476
+          offset: 33995
+          line: 478
           column: 345
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_dry_mass"
       identity_kind: "explicit"
-      unit_id: "normative_33307"
+      unit_id: "normative_33538"
       source_span:
         start:
-          offset: 33765
-          line: 477
+          offset: 33996
+          line: 479
           column: 1
         end:
-          offset: 34410
-          line: 477
+          offset: 34641
+          line: 479
           column: 646
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_33307"
+      unit_id: "normative_33538"
       source_span:
         start:
-          offset: 34411
-          line: 478
+          offset: 34642
+          line: 480
           column: 1
         end:
-          offset: 34934
-          line: 478
+          offset: 35165
+          line: 480
           column: 524
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 51316
-          line: 527
+          offset: 51547
+          line: 529
           column: 1
         end:
-          offset: 51607
-          line: 527
+          offset: 51838
+          line: 529
           column: 292
     - pointer: "/validation_rules/1"
       rule_id: "validate_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 51608
-          line: 528
+          offset: 51839
+          line: 530
           column: 1
         end:
-          offset: 52198
-          line: 528
+          offset: 52429
+          line: 530
           column: 591
     - pointer: "/validation_rules/2"
       rule_id: "validate_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 52199
-          line: 529
+          offset: 52430
+          line: 531
           column: 1
         end:
-          offset: 53164
-          line: 529
+          offset: 53395
+          line: 531
           column: 966
     - pointer: "/validation_rules/3"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 53165
-          line: 530
+          offset: 53396
+          line: 532
           column: 1
         end:
-          offset: 53559
-          line: 530
+          offset: 53790
+          line: 532
           column: 395
     - pointer: "/validation_rules/4"
       rule_id: "validate_boundary_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 53560
-          line: 531
+          offset: 53791
+          line: 533
           column: 1
         end:
-          offset: 53996
-          line: 531
+          offset: 54227
+          line: 533
           column: 437
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1139,27 +1139,27 @@ normative_context:
           column: 267
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33307"
+      unit_id: "normative_33538"
       source_span:
         start:
-          offset: 33307
-          line: 472
+          offset: 33538
+          line: 474
           column: 1
         end:
-          offset: 33347
-          line: 472
+          offset: 33578
+          line: 474
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51221"
+      unit_id: "normative_51452"
       source_span:
         start:
-          offset: 51221
-          line: 523
+          offset: 51452
+          line: 525
           column: 1
         end:
-          offset: 51243
-          line: 523
+          offset: 51474
+          line: 525
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1168,5 +1168,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c0e6c3e6a8abb555df670c89400ea56ef7231799d7b9c5867ec31fc56b38615d"
-  generated_content_sha256: "sha256:5fc5bc194151c3d30842e6f5bde2c6e8ce0c42ed4e46b1da81b1f3d02f24ed6d"
+    sha256: "sha256:b7a6bbccd1d8cf619431adaff8cff577b7ebf1e8feb85cffbc34149734cd62f9"
+  generated_content_sha256: "sha256:fad4a317c74856d4fb11ba23dc6b47e152cae8e37b870883f35fcf6b3acfdaae"

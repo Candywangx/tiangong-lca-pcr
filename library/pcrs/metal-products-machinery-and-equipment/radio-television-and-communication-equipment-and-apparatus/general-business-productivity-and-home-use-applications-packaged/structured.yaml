@@ -117,10 +117,10 @@ process_inventory:
       product:
         - row_id: development_electricity_input
           role: "Electricity for development, build, testing, and mastering"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity consumed by developer workstations and metered or allocated build, test, integration, and mastering infrastructure crosses the foreground boundary. Supplier or meter kWh are converted to MJ and allocated to the represented physical release."
           amount:
@@ -153,10 +153,10 @@ process_inventory:
       product:
         - row_id: packaging_electricity_input
           role: "Electricity for physical assembly and packaging"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity used by disc handling, verification, labelling, assembly, and retail packaging equipment is recorded separately from release-development electricity."
           amount:
@@ -617,7 +617,7 @@ data_sources:
     used_for: "Software-system boundary, electricity measurement, functional scaling, shared-resource and hardware embodied-burden allocation, reporting, and data granularity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6047472b915753d02d298b6045b26bb0e78bdf5b2584d263b5d44527979645e9"
+  source_sha256: "sha256:497bed988654cbf198838f715e2ea1c81338891e433fbc2b15aaacd8ebf6d400"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6230"
@@ -668,15 +668,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19349"
+    - unit_id: "normative_19391"
       family: "allocation"
       span:
         start:
-          offset: 19349
+          offset: 19391
           line: 261
           column: 1
         end:
-          offset: 21242
+          offset: 21284
           line: 271
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_release` | Release-specific development, build, test, mastering, and packaging | Prefer direct metering and release-specific job, build, and equipment records. Subdivide shared infrastructure by release and activity before applying allocation. | `gsf-sci-1-1` |\n| `allocation_shared_compute` | Shared development or build infrastructure | When subdivision is impracticable, allocate electricity by measured or scheduler-recorded resource time for the represented release; disclose the resource metric, idle-capacity treatment, reporting period, and excluded workloads. | `gsf-sci-1-1` |\n| `allocation_hardware_embodied` | Each material supporting-hardware asset | For each actual device retained by the materiality assessment, allocate its asset-specific hardware dataset by time share and resource share using `TE × (TiR / EL) × (RR / ToR)`, then normalize by conforming packaged-product mass. Disclose every term, data source, device identity, and any justified cut-off; do not combine unlike assets into one exchange. | `gsf-sci-1-1` |\n| `allocation_mass_normalization` | Release-level burden and multiple physical packaged units | Divide the represented release burden by the total verified kg of conforming physical CPC 47821 packaged product produced in the same allocation period. Download-only units, SaaS subscriptions, and products outside this PCR shall not enter the denominator. | `un-cpc-3-0-47821`; `un-cpc-3-0-84342` |\n| `allocation_waste_no_credit` | Recorded-disc, paperboard-box, and paper-insert waste | Report consumed material inputs and each outgoing waste separately. Do not assign recycling or avoided-burden credits inside the producer-gate process; model any treatment or credit in a separately declared downstream module. |  |\n\n"
@@ -696,11 +696,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19349
+              offset: 19391
               line: 261
               column: 1
             end:
-              offset: 19389
+              offset: 19431
               line: 261
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -716,15 +716,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33954"
+    - unit_id: "normative_33996"
       family: "validation"
       span:
         start:
-          offset: 33954
+          offset: 33996
           line: 312
           column: 1
         end:
-          offset: 36622
+          offset: 36664
           line: 326
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_route` | Product eligibility | Fail if the declared product is download-only, hosted/SaaS, custom-developed, a computer game, system software, or another excluded software subclass; verify the physical packaged-product configuration and covered function. | `un-cpc-3-0-47821`; `un-cpc-3-0-84342` |\n| `validate_reference_flow` | Reference flow | Require exactly 1 kg after normalization, the confirmed product-flow UUID, Mass property, kg unit, and every required qualifier. |  |\n| `validate_inventory_completeness` | Process inventory | Require both process sections and all nine prescribed row ids; require a value, measured zero, or explicit not-applicable state for each route-applicable row. Every material device from the hardware assessment shall appear as its own additional exchange. |  |\n| `validate_atomic_flows` | Inventory identity | Reject umbrella utility, packaging, hardware, waste, or emissions labels. Each row shall represent one exchange; `recorded_optical_disc_input` and `waste_recorded_optical_disc_output` remain UUID-empty until exact state-code 100 identities are confirmed. |  |\n| `validate_electricity_conversion` | Electricity rows | Recalculate kWh-to-MJ conversion and release/output normalization; require one grid geography and delivery boundary for each electricity dataset used. | `gsf-sci-1-1` |\n| `validate_mass_balance` | Physical-media assembly and packaging | Check separately for discs, boxes, and inserts that issued mass minus genuine unused returns equals retained conforming-product component mass plus measured outgoing material waste and documented stock or measurement adjustments within disclosed uncertainty. Consumed rejects must remain in inputs; unexplained residuals are findings. |  |\n| `validate_hardware_boundary` | Supporting infrastructure | Require the asset-by-asset materiality screen. Fail when a material asset is omitted, unlike devices are combined in one row, an exclusion lacks its quantitative cut-off calculation, or missing data are treated as zero. | `gsf-sci-1-1` |\n| `validate_allocation` | Shared infrastructure and release burden | Recalculate allocation denominators; exclude download-only units and other products; require consistent period, resource metric, and idle-capacity rule. | `gsf-sci-1-1`; `un-cpc-3-0-84342` |\n| `validate_no_duplicate_background_emissions` | Purchased electricity and materials | Reject direct elementary emissions copied from upstream electricity or material datasets unless they are independently measured direct foreground releases. |  |\n\n"
@@ -744,11 +744,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33954
+              offset: 33996
               line: 312
               column: 1
             end:
-              offset: 33976
+              offset: 34018
               line: 312
               column: 23
           text: "## 9. Validation Rules"
@@ -833,183 +833,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_release"
       identity_kind: "explicit"
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 19462
+          offset: 19504
           line: 265
           column: 1
         end:
-          offset: 19747
+          offset: 19789
           line: 265
           column: 286
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_compute"
       identity_kind: "explicit"
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 19748
+          offset: 19790
           line: 266
           column: 1
         end:
-          offset: 20072
+          offset: 20114
           line: 266
           column: 325
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_hardware_embodied"
       identity_kind: "explicit"
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 20073
+          offset: 20115
           line: 267
           column: 1
         end:
-          offset: 20524
+          offset: 20566
           line: 267
           column: 452
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_mass_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 20525
+          offset: 20567
           line: 268
           column: 1
         end:
-          offset: 20920
+          offset: 20962
           line: 268
           column: 396
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 20921
+          offset: 20963
           line: 269
           column: 1
         end:
-          offset: 21240
+          offset: 21282
           line: 269
           column: 320
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 34049
+          offset: 34091
           line: 316
           column: 1
         end:
-          offset: 34371
+          offset: 34413
           line: 316
           column: 323
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 34372
+          offset: 34414
           line: 317
           column: 1
         end:
-          offset: 34552
+          offset: 34594
           line: 317
           column: 181
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 34553
+          offset: 34595
           line: 318
           column: 1
         end:
-          offset: 34870
+          offset: 34912
           line: 318
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 34871
+          offset: 34913
           line: 319
           column: 1
         end:
-          offset: 35179
+          offset: 35221
           line: 319
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_electricity_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 35180
+          offset: 35222
           line: 320
           column: 1
         end:
-          offset: 35405
+          offset: 35447
           line: 320
           column: 226
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 35406
+          offset: 35448
           line: 321
           column: 1
         end:
-          offset: 35813
+          offset: 35855
           line: 321
           column: 408
     - pointer: "/validation_rules/6"
       rule_id: "validate_hardware_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 35814
+          offset: 35856
           line: 322
           column: 1
         end:
-          offset: 36112
+          offset: 36154
           line: 322
           column: 299
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 36113
+          offset: 36155
           line: 323
           column: 1
         end:
-          offset: 36372
+          offset: 36414
           line: 323
           column: 260
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_duplicate_background_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 36373
+          offset: 36415
           line: 324
           column: 1
         end:
-          offset: 36620
+          offset: 36662
           line: 324
           column: 248
   diagnostics:
@@ -1039,26 +1039,26 @@ normative_context:
           column: 301
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19349"
+      unit_id: "normative_19391"
       source_span:
         start:
-          offset: 19349
+          offset: 19391
           line: 261
           column: 1
         end:
-          offset: 19389
+          offset: 19431
           line: 261
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33954"
+      unit_id: "normative_33996"
       source_span:
         start:
-          offset: 33954
+          offset: 33996
           line: 312
           column: 1
         end:
-          offset: 33976
+          offset: 34018
           line: 312
           column: 23
 projection_metadata:
@@ -1068,5 +1068,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6047472b915753d02d298b6045b26bb0e78bdf5b2584d263b5d44527979645e9"
-  generated_content_sha256: "sha256:c8fe1691a7bcbae79ce9cc88dfb912e14cd19df639bd949f2df7dc13c21e1283"
+    sha256: "sha256:497bed988654cbf198838f715e2ea1c81338891e433fbc2b15aaacd8ebf6d400"
+  generated_content_sha256: "sha256:5732bc72252eb521f984ef2f460e5f7ae01edd9eeb522cc076f1338dded7d902"

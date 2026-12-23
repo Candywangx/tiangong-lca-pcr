@@ -53,7 +53,7 @@ Product and gate — Net accepted product mass after all manufacturing rejects, 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `net_product_mass` | Reference product and solid material exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine the reference amount from the net mass of accepted finished magnets, excluding transport packaging, fixtures, and assembly hardware. Record coating mass within the finished product and separately as an input. |
-| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered energy record and convert kWh to MJ using 1 kWh = 3.6 MJ; do not convert electricity to a fuel mass. |
+| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered energy record and convert kWh to MJ using 1 kWh = 3.6 MJ; do not convert electricity to a fuel mass. |
 | `gas_reference_conditions` | Hydrogen and natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered gas volume with temperature, pressure, and dry or wet basis; normalize only when the stated reference conditions and conversion are retained. |
 | `water_conversion` | Process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass. If volume is metered, retain the volume and density used to calculate mass and reconcile intake, recirculation, evaporation, incorporation, and discharge. |
 | `direct_fossil_co2` | On-site combustion carbon dioxide | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Calculate or measure only emissions physically released within the foreground boundary; exclude upstream electricity and fuel-supply emissions. |
@@ -156,7 +156,7 @@ Record industrial hydrogen crossing the site boundary when hydrogen decrepitatio
 
 Record electricity delivered to the included conditioning, forming, furnace, machining, surface-treatment, magnetization, inspection, and pollution-control equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Sum revenue-meter and submeter records for included operations and reconcile the allocated site total
 - Value mode: Foreground record (`foreground_record`)

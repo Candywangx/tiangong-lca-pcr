@@ -58,7 +58,7 @@ Product and gate — 1 kg of accepted reference-product output from `finishing_i
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1 kg net accepted spring product after inspection. Exclude separate packaging mass; include coating, preservative, and permanently assembled spring elements that are part of the sold product. |
 | `mu_feedstock_mass` | Purchased steel wire, strip, and rod | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record actual received mass by feedstock form and steel grade. Do not combine wire, strip, and rod or substitute nominal design mass for received mass. |
-| `mu_electricity_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter data in kWh and convert to MJ using 1 kWh = 3.6 MJ before normalization; disclose the grid, voltage level, losses, and meter boundary. |
+| `mu_electricity_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter data in kWh and convert to MJ using 1 kWh = 3.6 MJ before normalization; disclose the grid, voltage level, losses, and meter boundary. |
 | `mu_gas_volume` | Natural gas used in heat treatment | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered volume and its temperature, pressure, and dry or wet reference conditions. Do not mix standard and actual cubic metres without an explicit conversion. |
 | `mu_mass_balance` | Each foreground process and the total product system | Mass | kg | Reconcile steel entering, internal intermediate transfers, saleable output, offcuts, rejects, retained coating, and accumulated stock over the reporting period. Explain any residual greater than the facility's documented measurement uncertainty. |
 
@@ -163,7 +163,7 @@ Record this input only for hot-wound or other rod-formed springs. The foreground
 
 Record metered electricity used by cutting, coiling, winding, pressing, handling, and forming auxiliaries allocated to the declared product lots.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ and normalized to accepted product output
 - Value mode: Calculated value (`calculated_value`)
@@ -256,7 +256,7 @@ This internal input equals the portion of `formed_blank_output` routed to heat t
 
 Record electricity used by electric furnaces, induction systems, circulation, quench handling, and thermal-control equipment when these operations are included.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ and assigned to the treated product lots
 - Value mode: Calculated value (`calculated_value`)
@@ -394,7 +394,7 @@ Record this internal input only for a declared heat-treated route. It shall reco
 
 Record electricity used by grinding, deburring, shot peening, cleaning, drying, coating, material handling, and inspection equipment actually used for the declared lots.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ and assigned to the declared finishing lots
 - Value mode: Calculated value (`calculated_value`)

@@ -250,7 +250,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格成品旋转电机。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量耗电分配至范围内作业并按 3.6 MJ/kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）
@@ -478,7 +478,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格成品旋转电机。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：试验台计量电量并按 3.6 MJ/kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）

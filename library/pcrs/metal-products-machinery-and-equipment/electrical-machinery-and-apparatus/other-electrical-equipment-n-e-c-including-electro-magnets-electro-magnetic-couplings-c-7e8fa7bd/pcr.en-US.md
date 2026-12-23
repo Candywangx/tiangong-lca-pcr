@@ -51,7 +51,7 @@ When constructing a foreground data package, every required qualifier shall be d
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | accepted finished equipment | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net accepted-product mass by calibrated weighing or an auditable component mass balance. Exclude reusable fixtures, transport packaging, separately shipped consumables, installation materials, rejects, and scrap. |
-| `electricity_energy` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy by process. Convert kWh to MJ with 1 kWh = 3.6 MJ and disclose meter coverage, allocation, voltage level, geography, grid mix, and included losses. |
+| `electricity_energy` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy by process. Convert kWh to MJ with 1 kWh = 3.6 MJ and disclose meter coverage, allocation, voltage level, geography, grid mix, and included losses. |
 | `mass_input_output` | mass-referenced product and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use as-received mass at each process boundary. Record moisture, coating, insulation, attached-component, and contamination states when they materially affect flow identity or mass balance. |
 | `gas_reference_conditions` | industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report the supplier or meter reference temperature, pressure, and dryness basis. Do not convert volume to mass without recording the composition and density method. |
 
@@ -138,7 +138,7 @@ Record industrial oxygen only when it crosses the process boundary for on-site o
 
 Record metered purchased electricity used for cutting, stamping, winding, joining, curing, local extraction, and directly associated auxiliaries in this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
@@ -156,8 +156,10 @@ Record metered purchased electricity used for cutting, stamping, winding, joinin
 
 Record weighed ferrous offcuts, punchings, laminations, and rejected steel pieces leaving the process as waste. Declare alloy and coating contamination and destination.
 
-- Selected flow: Steel scrap `37997e0e-e34b-4ab9-a642-5d86f4333919`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass transferred out of the process as ferrous waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -204,7 +206,7 @@ Record the mass of printed wire boards issued to the declared equipment. Declare
 
 Record metered purchased electricity for board installation, soldering, rework, extraction, and directly associated electronic testing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
@@ -270,7 +272,7 @@ Record sodium hydroxide only when used in the declared alkaline cleaning or surf
 
 Record purchased electricity for bath circulation, heating, extraction, pumping, and directly associated treatment equipment within this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
@@ -308,7 +310,7 @@ Record the aqueous waste transferred from cleaning, rinsing, or bath maintenance
 
 Record purchased electricity for final mechanical and electrical assembly, functional testing, conditioning, rework, and directly associated auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)

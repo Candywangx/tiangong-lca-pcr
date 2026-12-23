@@ -123,8 +123,10 @@ Use the owner's traceable prepared vinegar lot. Preserve the receipt and issue b
 
 Capture actual line and bulk handoff electricity, including assigned startup and downtime. Use this row only for verified low-voltage alternating current delivered to the site. Represent another verified voltage as its own supply exchange.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
-- Flow property / unit: Energy / kWh
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Metered attributable electricity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -224,8 +226,10 @@ Use this row for municipal water taken for the assigned cleaning cycles. Keep it
 
 Account for the low-voltage draw serving scoped cleaning cycles. Reconcile its meter share with the blending electricity, and record any separately supplied cleaning heat and each actual cleaning agent in its own exchange.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
-- Flow property / unit: Energy / kWh
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: Metered attributable cleaning electricity per reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

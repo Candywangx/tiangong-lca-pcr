@@ -164,7 +164,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格成形壳体输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于材料准备和壳体成形的计量或核算电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -267,7 +267,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格连接壳体输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于承压壳体及附件连接的计量或核算电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -336,7 +336,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格热处理壳体输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于合格热处理循环的计量或核算电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -456,7 +456,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 压力试验前合格精整容器。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于机械加工、清洗和精整的计量或核算电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -538,7 +538,7 @@ sync_with: pcr.en-US.md
 
 记录分配给已放行容器的压力泵、试验控制、干燥、标记、搬运和最终检验用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属于检验、压力试验、干燥、标记和放行的计量或核算电力
 - 数值来源模式：前景记录（`foreground_record`）

@@ -156,7 +156,7 @@ sync_with: pcr.en-US.md
 
 记录成形、机加工、模塑、清洗及相关直接受控辅助设备消耗的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于生产批次的计量电力；共享用电按有记录的机器时间或分表数据分配
 - 数值来源模式：前景记录（`foreground_record`）
@@ -328,7 +328,7 @@ sync_with: pcr.en-US.md
 
 纳入可归属于该零件的焊接、编程、校准台和功能测试用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电力，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）
@@ -388,7 +388,7 @@ sync_with: pcr.en-US.md
 
 记录可归属于放行批次的装配工具、检验设备和包装操作所用外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电力，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）

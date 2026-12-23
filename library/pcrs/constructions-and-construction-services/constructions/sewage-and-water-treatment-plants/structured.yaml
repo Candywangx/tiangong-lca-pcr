@@ -99,7 +99,7 @@ measurement_rules:
       name: "Net calorific value"
       uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
-    rule: "Public reference property remains Net calorific value and energy unit group. Electricity MJ = recorded kWh × 3.6 per verified unit definition; fuel MJ = actual kg × batch-specific LHV (MJ/kg). Do not turn energy into kg or confuse gross and net calorific value."
+    rule: "For MJ exchanges use the electricity reference property and the secondary net calorific value for diesel. Electricity MJ = recorded kWh × 3.6 per verified unit definition; fuel MJ = actual kg × batch-specific LHV (MJ/kg). Do not turn energy into kg or confuse gross and net calorific value."
   - id: water_physical_state
     applies_to: "river_intake; groundwater_intake; sea_intake; freshwater_discharge; marine_water_discharge"
     required_property_ref:
@@ -888,12 +888,12 @@ process_inventory:
       product:
         - row_id: diesel
           role: "Diesel"
-          name: "Diesel"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
-            uuid: "fbd79004-188c-47a4-900b-96005d994690"
-          property_unit: "Net calorific value / MJ"
-          description: "Only actual distillation/refining supply compatible with the public production-mix gate; link actual delivery separately. Record fuel grade, bio/fossil fraction and batch net calorific value. Convert weighed fuel to MJ using measured/supplier-supported LHV; do not assume a density or LHV. Allocate across work packages; do not add generator electricity as another external input."
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Only actual distillation/refining supply compatible with the public production-mix gate; link actual delivery separately. Record fuel grade, bio/fossil fraction and batch net calorific value. Convert weighed fuel to MJ using measured/supplier-supported LHV; do not assume a density or LHV. Allocate across work packages; do not add generator electricity as another external input. Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding."
           amount:
             expression: "Record the actual attributable quantity of this atomic exchange through its linked collection protocol; conversion and conservation conditions are in sections 4, 7 and 8."
             value_mode: "foreground_record"
@@ -1880,18 +1880,18 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:30ea7397a3b0399ffd070da604f0eb5b932e2a025fbbe79570401519b72d8a61"
+  source_sha256: "sha256:5aac11d37789f4c036e6bb2ec7f3ebe9150d3f9b8f0c66db3cb5c68fb6e19aba"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9619"
+    - unit_id: "normative_9648"
       family: "system_boundary"
       span:
         start:
-          offset: 9619
+          offset: 9648
           line: 69
           column: 1
         end:
-          offset: 13143
+          offset: 13172
           line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual existing site and assets recorded before construction; purchased materials/equipment at declared supplier gates and actual site-entry/transport interfaces |\n| starting_condition_role | foreground_entry_gate |\n| product_classification_scope | Sewer systems, sewage disposal and water-treatment/purification civil entities; separate excluded mains/long-distance water-pipeline interfaces |\n| recursive_input_rule | A purchased complete treatment module/previous plant in the same category is an upstream asset/provider input with its accepted boundary; never recursively recreate its manufacture while also including its provider. Existing retained plant is not a new whole-plant output |\n| upstream_dataset_requirement | Compatible supplier gate, region, actual technology/material state and embodied assembly content. Separate raw material manufacture from onsite batching/installation; no provider UUID alone proves upstream LCI completeness |\n| disclosure | Site/stage geometry/function; existing asset use and removals; actual route and trial gate; upstream/transport/capital coverage; later operation, maintenance/renewal and demolition excluded or explicitly separate; no full-life claim |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `construction_delivery` | dataset | Collect actual site works and pre-handover commissioning through signed complete delivery. Upstream material/equipment manufacture and transport have separate provider gates; this site dataset is not automatically complete cradle-to-gate or whole life. Report unmatched upstream links explicitly. | `wsd-shatin-project`; `dsd-shek-wu-hui-project`; `dsd-sewage-overview-2017` |\n| `route_completeness` | all inventory rows | Build the real as-built process/train and civil-package register before selecting flows. Sewer systems, sewage disposal, conventional purification, biological/MBR and desalination/reuse are not reduced to a building shell or one filter. Add each actual atomic flow omitted by the illustrative cards, including non-concrete structures, sewers/chambers, fittings, valves, joints, welding consumables, media, chemicals and actual waste. A missing identity does not excuse dropping a needed unit. | `un-cpc-treatment-2025`; `wsd-water-treatment`; `dsd-shek-wu-hui-project`; `wsd-desalination` |\n| `test_operation_gate` | commission | Define actual trial dates, tested train/duty and acceptance contract. Include repairs/retests, initial media and first-fill installation. Exclude continuing existing-plant commercial operation and all post-handover service unless separately modelled. Split DBO construction from actual maintenance/renewal/removal and destinations; no assumed life or repeat rate. | `dsd-sewage-overview-2017`; `wsd-desalination` |\n| `water_release_gate` | utilities; commission | Track supplied water, direct abstraction, dewatering, internal recycle, contained washout, external treatment and direct discharge separately. Direct releases require actual chemistry, compartment and measurement/model evidence. Assess and disclose construction noise/vibration, land disturbance, odors and unmeasured constituents; no invention of default emission mass from monitoring concentrations or dB. Direct marine outfall needs water and each actual constituent with marine-compatible identities. | `epa-concrete-washout-2012`; `epd-shek-wu-hui-2007`; `wsd-desalination` |\n\n"
@@ -1911,11 +1911,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9619
+              offset: 9648
               line: 69
               column: 1
             end:
-              offset: 9640
+              offset: 9669
               line: 69
               column: 22
           text: "## 5. System Boundary"
@@ -1931,16 +1931,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_76264"
+    - unit_id: "normative_76774"
       family: "allocation"
       span:
         start:
-          offset: 76264
-          line: 1165
+          offset: 76774
+          line: 1167
           column: 1
         end:
-          offset: 78121
-          line: 1174
+          offset: 78631
+          line: 1176
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_work` | all inventory rows | Avoid allocation by submetering and tracing actual work packages, delivered stage, existing operation and co-deliveries. A plant jointly treating sewage and supplying reclaimed water remains one construction entity unless separately accepted complete deliverables exist. No allocation by future lifetime water volumes without an evidenced service scenario. |  |\n| `causal_shared_activity` | shared work packages | For inseparable shared construction, document beneficiaries and the causal physical driver from cp_acceptance, cp_energy and cp_transport. Shares are nonnegative and sum to one across that shared activity, with all attributable loads assigned once. Area or capacity is acceptable only if its causal relationship to that specific activity is demonstrated; money is not a substitute. |  |\n| `reusable_asset_conservation` | temporary_sheet_pile; formwork_panel; excavator_manufacture | For the same asset, manufacturing-equivalent exchange equals documented physical asset quantity × attributable dimensionless fraction. Across all projects, periods and repeated uses cumulative fraction must not exceed one. Denominator/life/activity must be supported; unknown values remain an unresolved capital-equipment scenario, not a new full burden every project. Site fuel, actual maintenance and replacements are separate measured activities. |  |\n| `waste_no_default_credit` | waste outputs | Record actual returned products, recycled scrap and exported waste with their state and destination. No automatic avoided-production, recovered-energy or sludge credit; any downstream extension must document provider boundary and allocation method and remain separate from this construction result. |  |\n\n"
       headings:
@@ -1959,12 +1959,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 76264
-              line: 1165
+              offset: 76774
+              line: 1167
               column: 1
             end:
-              offset: 76304
-              line: 1165
+              offset: 76814
+              line: 1167
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1979,16 +1979,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91788"
+    - unit_id: "normative_92298"
       family: "validation"
       span:
         start:
-          offset: 91788
-          line: 1212
+          offset: 92298
+          line: 1214
           column: 1
         end:
-          offset: 94314
-          line: 1224
+          offset: 94824
+          line: 1226
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_construction_output_identity` | reference product | Verify own-account physical-output ownership, production account and acceptance; reject a division 54 construction service as the division 53 reference output. | `unsd-cpc3-white-2026` |\n| `v_reference` | reference product | Require exactly one accepted_entity output with 1 item and the identical declared reference-product name; all rows/protocols use per declared reference flow. Require actual site, accepted stage and applicable measured geometry and treatment/conveyance/disposal functional tests. Check evidence-backed not_applicable for absent configuration fields; applicable unmeasured fields fail completeness. Do not invent a lifetime or kg-based plant. |  |\n| `v_route` | all processes | Reject a whole-plant claim missing actual civil, installed process/E&M, hydraulic/interface and trial/handover work; require not-applicable reasons for absent units and separate atomic extension rows for every occurring unlisted exchange. Classify standalone long-distance water pipes/local water or sewer mains separately. | `un-cpc-treatment-2025` |\n| `v_identity` | all inventory rows | Reject species, receiving medium, state, concentration, grade, reference-property or gate mismatch; keep exact unresolved rows and disclosure. A candidate reference UUID gap registered for accepted_entity does not prove method approval or usable provider links. |  |\n| `v_water_emissions` | utilities; commission | Check fresh/saline withdrawal, supplied water, dewatering, export, storage, direct receptor and measured individual emissions without double counting; missing density/speciation/flow evidence stays unresolved. Ambient TSP/noise does not pass a molecular-emission check. | `epa-concrete-washout-2012`; `epd-shek-wu-hui-2007` |\n| `v_allocation` | shared construction and reusable assets | Verify causal beneficiaries, nonnegative conserving shared fractions and cumulative same-asset manufacturing share ≤ 1 over all projects/periods. Require actual supported lifetime/activity evidence; unknown asset burdens remain review, never per-project reset. |  |\n| `v_dataset_claim` | dataset | Report accepted inputs, checked and unchecked work packages, identity/data gaps and construction-only life-cycle coverage. Numerical consistency cannot establish scientific review, local compliance, completeness of linked cradle-to-gate providers or full-life approval. |  |\n\n"
       headings:
@@ -2007,12 +2007,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91788
-              line: 1212
+              offset: 92298
+              line: 1214
               column: 1
             end:
-              offset: 91810
-              line: 1212
+              offset: 92320
+              line: 1214
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2031,246 +2031,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "construction_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 11006
+          offset: 11035
           line: 84
           column: 1
         end:
-          offset: 11420
+          offset: 11449
           line: 84
           column: 415
     - pointer: "/system_boundary/rules/1"
       rule_id: "route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 11421
+          offset: 11450
           line: 85
           column: 1
         end:
-          offset: 12057
+          offset: 12086
           line: 85
           column: 637
     - pointer: "/system_boundary/rules/2"
       rule_id: "test_operation_gate"
       identity_kind: "explicit"
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 12058
+          offset: 12087
           line: 86
           column: 1
         end:
-          offset: 12511
+          offset: 12540
           line: 86
           column: 454
     - pointer: "/system_boundary/rules/3"
       rule_id: "water_release_gate"
       identity_kind: "explicit"
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 12512
+          offset: 12541
           line: 87
           column: 1
         end:
-          offset: 13141
+          offset: 13170
           line: 87
           column: 630
     - pointer: "/allocation_rules/0"
       rule_id: "separate_work"
       identity_kind: "explicit"
-      unit_id: "normative_76264"
+      unit_id: "normative_76774"
       source_span:
         start:
-          offset: 76377
-          line: 1169
+          offset: 76887
+          line: 1171
           column: 1
         end:
-          offset: 76779
-          line: 1169
+          offset: 77289
+          line: 1171
           column: 403
     - pointer: "/allocation_rules/1"
       rule_id: "causal_shared_activity"
       identity_kind: "explicit"
-      unit_id: "normative_76264"
+      unit_id: "normative_76774"
       source_span:
         start:
-          offset: 76780
-          line: 1170
+          offset: 77290
+          line: 1172
           column: 1
         end:
-          offset: 77218
-          line: 1170
+          offset: 77728
+          line: 1172
           column: 439
     - pointer: "/allocation_rules/2"
       rule_id: "reusable_asset_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_76264"
+      unit_id: "normative_76774"
       source_span:
         start:
-          offset: 77219
-          line: 1171
+          offset: 77729
+          line: 1173
           column: 1
         end:
-          offset: 77769
-          line: 1171
+          offset: 78279
+          line: 1173
           column: 551
     - pointer: "/allocation_rules/3"
       rule_id: "waste_no_default_credit"
       identity_kind: "explicit"
-      unit_id: "normative_76264"
+      unit_id: "normative_76774"
       source_span:
         start:
-          offset: 77770
-          line: 1172
+          offset: 78280
+          line: 1174
           column: 1
         end:
-          offset: 78119
-          line: 1172
+          offset: 78629
+          line: 1174
           column: 350
     - pointer: "/validation_rules/0"
       rule_id: "validate_construction_output_identity"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 91883
-          line: 1216
+          offset: 92393
+          line: 1218
           column: 1
         end:
-          offset: 92133
-          line: 1216
+          offset: 92643
+          line: 1218
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 92134
-          line: 1217
+          offset: 92644
+          line: 1219
           column: 1
         end:
-          offset: 92617
-          line: 1217
+          offset: 93127
+          line: 1219
           column: 484
     - pointer: "/validation_rules/2"
       rule_id: "v_route"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 92618
-          line: 1218
+          offset: 93128
+          line: 1220
           column: 1
         end:
-          offset: 92999
-          line: 1218
+          offset: 93509
+          line: 1220
           column: 382
     - pointer: "/validation_rules/3"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 93000
-          line: 1219
+          offset: 93510
+          line: 1221
           column: 1
         end:
-          offset: 93304
-          line: 1219
+          offset: 93814
+          line: 1221
           column: 305
     - pointer: "/validation_rules/4"
       rule_id: "v_water_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 93305
-          line: 1220
+          offset: 93815
+          line: 1222
           column: 1
         end:
-          offset: 93678
-          line: 1220
+          offset: 94188
+          line: 1222
           column: 374
     - pointer: "/validation_rules/5"
       rule_id: "v_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 93679
-          line: 1221
+          offset: 94189
+          line: 1223
           column: 1
         end:
-          offset: 94005
-          line: 1221
+          offset: 94515
+          line: 1223
           column: 327
     - pointer: "/validation_rules/6"
       rule_id: "v_dataset_claim"
       identity_kind: "explicit"
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 94006
-          line: 1222
+          offset: 94516
+          line: 1224
           column: 1
         end:
-          offset: 94312
-          line: 1222
+          offset: 94822
+          line: 1224
           column: 307
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 9619
+          offset: 9648
           line: 69
           column: 1
         end:
-          offset: 9640
+          offset: 9669
           line: 69
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9619"
+      unit_id: "normative_9648"
       source_span:
         start:
-          offset: 9668
+          offset: 9697
           line: 73
           column: 1
         end:
-          offset: 10933
+          offset: 10962
           line: 80
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_76264"
+      unit_id: "normative_76774"
       source_span:
         start:
-          offset: 76264
-          line: 1165
+          offset: 76774
+          line: 1167
           column: 1
         end:
-          offset: 76304
-          line: 1165
+          offset: 76814
+          line: 1167
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91788"
+      unit_id: "normative_92298"
       source_span:
         start:
-          offset: 91788
-          line: 1212
+          offset: 92298
+          line: 1214
           column: 1
         end:
-          offset: 91810
-          line: 1212
+          offset: 92320
+          line: 1214
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2279,5 +2279,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:30ea7397a3b0399ffd070da604f0eb5b932e2a025fbbe79570401519b72d8a61"
-  generated_content_sha256: "sha256:daf48a667ca93da70cadc6b28a31efaf373904b5f7ae78408848fcccd8a38bf6"
+    sha256: "sha256:5aac11d37789f4c036e6bb2ec7f3ebe9150d3f9b8f0c66db3cb5c68fb6e19aba"
+  generated_content_sha256: "sha256:b88b789ebc42ae986fe066d94c682975d11b4f713796f61ba13f646c87050417"

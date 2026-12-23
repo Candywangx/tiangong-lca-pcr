@@ -251,16 +251,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: hatchery_nursery_water_and_energy
-          role: "Hatchery and nursery water and energy"
-          name: "Process water ; Electricity ; diesel oil where used"
+        - row_id: nursery_electricity
+          role: "Hatchery and nursery — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
-          property_unit: "Mass, volume, energy, or fuel quantity / kg, m3, kWh, MJ, L, or kg"
-          description: "This row covers controlled seawater, brackish water, process water, recirculation replacement water, electricity, fuel, aeration, oxygenation, filtration, and temperature control used in on-site hatchery and nursery operations. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Cover pumping, filtration, aeration, heating and cooling. Record the water source, temperature and salinity. Add any brackish intake, purchased oxygen or outsourced treatment as separate exchanges. Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "measured intake, make-up water, electricity, fuel, oxygenation, chilling, heating, or allocated equipment service with temperature and salinity basis retained"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -272,15 +272,73 @@ process_inventory:
               source_ids:
                 - qld-spiny-lobster-aquaculture-2009
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "50000"
-                unit: "m3 water or kWh/MJ-equivalent/1,000 kg marketable product"
-                basis: "broad first-pass controlled hatchery and nursery service relative to marketable output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: nursery_diesel
+          role: "Hatchery and nursery — diesel consumed"
+          name: "Diesel oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_water
+          role: "Hatchery and nursery — treated process water"
+          name: "Process Water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: nursery_culture_water
+          role: "Hatchery and nursery — untreated seawater intake"
+          name: "Seawater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "30b66d0f-c9ca-4773-ad0d-793190866293"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
       waste:
         - row_id: hatchery_mortalities_molts_sludge_and_rejected_stock
           role: "Hatchery mortalities, molts, sludge, and rejected stock"
@@ -380,16 +438,16 @@ process_inventory:
                 basis_kind: "process_output"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: growout_water_cage_service_electricity_and_fuel
-          role: "Grow-out water, cage service, electricity, and fuel"
-          name: "Process water ; Electricity ; Diesel oil where used"
+        - row_id: growout_electricity
+          role: "Grow-out — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
-          property_unit: "Mass, volume, energy, fuel quantity, or service basis / kg, m3, kWh, MJ, L, cage-day, pond-day, or tank-day"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out batch and per 1,000 kg marketable reference product after normalization."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Allocate pumping, aeration, filtration and oxygenation by culture unit. Record water exchange, salinity, temperature, vessel work and each contracted equipment service separately. Source basis — per grow-out batch and per 1,000 kg marketable reference product after normalization. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "measured water intake, exchange, cage service, vessel work, pumping, aeration, oxygenation, filtration, fuel, and allocated equipment service with temperature, salinity, and culture unit retained"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -401,15 +459,93 @@ process_inventory:
               source_ids:
                 - qld-spiny-lobster-aquaculture-2009
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "50000"
-                unit: "m3 water or kWh/MJ-equivalent/1,000 kg marketable product"
-                basis: "broad first-pass water, cage, energy, and fuel use relative to marketable output"
-                basis_kind: "process_output"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: growout_diesel
+          role: "Grow-out — diesel consumed"
+          name: "Diesel oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_water
+          role: "Grow-out — treated process water"
+          name: "Process Water"
+          flow_type: "product"
+          flow_ref:
+            uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_culture_water
+          role: "Grow-out — untreated seawater intake"
+          name: "Seawater"
+          flow_type: "product"
+          flow_ref:
+            uuid: "30b66d0f-c9ca-4773-ad0d-793190866293"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
+        - row_id: growout_cage
+          role: "Grow-out — leased aquaculture cage service"
+          name: "Leased aquaculture cage service"
+          flow_type: "product"
+          property_unit: "Cage occupancy / cage-day"
+          description: "Use only for separately leased cages. Sum occupied days per identified cage and allocate shared occupancy to the relevant cohorts without exceeding the billed cage-days. For owned cages, follow the stated equipment boundary."
+          amount:
+            expression: "Allocate occupied cage-days to the batch. Exclude owned equipment already inventoried and inputs included in the lease."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - qld-spiny-lobster-aquaculture-2009
+                - asc-farm-standard-2025
+            ranges: []
         - row_id: health_biosecurity_and_water_treatment_inputs
           role: "Health, biosecurity, and water-treatment inputs"
           name: "Site-specific health, biosecurity, oxygen, salt, anesthetic, or water-treatment input selected from foreground records"
@@ -565,16 +701,16 @@ process_inventory:
                 basis_kind: "reference_flow"
                 evidence_kind: "reasoned_estimate"
                 source_ids: []
-        - row_id: live_holding_chilling_and_packout_energy
-          role: "Live holding, chilling, and pack-out energy"
-          name: "Electricity ; diesel oil where used"
+        - row_id: packout_electricity
+          role: "Final handling — metered AC electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "f872677d-2f66-428a-a94e-f0fba61231df"
-          property_unit: "Energy or fuel quantity / kWh, MJ, L, or kg"
-          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Allocate live-tank pumps, aerators, refrigeration, grading and packing loads. Exclude energy embedded in purchased ice or outsourced chilling. Source basis — per 1,000 kg marketable reference product. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg."
           amount:
-            expression: "metered electricity, fuel purchase, or allocated energy records for live holding, chilling, and pack-out"
+            expression: "Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -585,15 +721,28 @@ process_inventory:
               collection_protocol_id: cp_water_energy_and_fuel_records
               source_ids:
                 - asc-farm-standard-2025
-            ranges:
-              - role: default_estimate
-                lower: "0"
-                upper: "20000"
-                unit: "kWh or MJ-equivalent/1,000 kg marketable product"
-                basis: "broad first-pass live holding, chilling, and pack-out energy use"
-                basis_kind: "reference_flow"
-                evidence_kind: "reasoned_estimate"
-                source_ids: []
+            ranges: []
+        - row_id: packout_diesel
+          role: "Final handling — diesel consumed"
+          name: "Diesel oil"
+          flow_type: "product"
+          flow_ref:
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Verify use on the actual route and retain the lot record."
+          amount:
+            expression: "Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_water_energy_and_fuel_records
+              source_ids:
+                - asc-farm-standard-2025
+            ranges: []
       waste:
         - row_id: packout_rejects_mortalities_wastewater_and_used_packaging
           role: "Pack-out rejects, mortalities, wastewater, and used packaging"
@@ -809,9 +958,9 @@ dataset_production:
       process_id: "all_foreground_processes"
       flow_role: "water, temperature, salinity, discharge, electricity, fuel, oxygenation, direct releases, escapes"
       record_type: "water meter, pump log, salinity and temperature records, water-quality tests, energy invoices, fuel receipts, discharge records, escape logs"
-      raw_fields: "intake volume, exchange volume, recirculation, temperature, salinity, dissolved oxygen where measured, energy carrier, quantity, equipment or process, effluent volume, nutrient or solids concentration, escape count"
+      raw_fields: "intake volume, exchange volume, recirculation, temperature, salinity, dissolved oxygen where measured, energy carrier, quantity, equipment or process, effluent volume, nutrient or solids concentration, escape count, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts, cage lease, cage ID, occupied dates and cohort shares"
       collection_method: "collect from meters, monitoring logs, laboratory tests, invoices, equipment logs, and incident records. normalize intake, discharge, energy, fuel, and calculated loads to reference product; retain salinity and temperature basis"
-      unit: "m3, kg, deg C, ppt, mg/L, kg load, kWh, MJ, L, item"
+      unit: "m3, kg, deg C, ppt, mg/L, kg load, kWh, MJ, L, item, cage-day"
       frequency: "at least per batch and when discharge or escape events occur"
       temporal_coverage: "full production batch or reporting period"
       site_scope: "all controlled water, energy, fuel, and direct-release systems"
@@ -1023,7 +1172,7 @@ data_sources:
     used_for: "aquaculture data quality, environmental stewardship, water quality, energy, feed, health, welfare, escapes, biosolids, and certification-related collection rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a4be54038942c055747d90f0b4c6284d3ad43b4c572d1fff3fe6c5454ae6ffa4"
+  source_sha256: "sha256:54eb85d20ce58801a43cef7f0bfc64d0cd153255f7bda1b80d01a32fdfc6c483"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_10005"
@@ -1074,16 +1223,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40498"
+    - unit_id: "normative_46720"
       family: "allocation"
       span:
         start:
-          offset: 40498
-          line: 619
+          offset: 46720
+          line: 709
           column: 1
         end:
-          offset: 41748
-          line: 630
+          offset: 47970
+          line: 720
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nAvoid allocation where feasible by collecting separate batch, pond, tank, cage, hatchery, nursery, holding, and pack-out records. When the same foreground system produces multiple saleable species, size grades, seed, juveniles, market animals, shells, molts, or other products, apply the hierarchy below:\n\n1. Use physical subdivision when records identify separate culture units, batches, species, size grades, or handling lots.\n2. Use causal physical allocation when resource use is driven by measured biomass, count, cage occupancy, feed intake, water volume, holding duration, tonne-kilometres, or live-tank service.\n3. Use economic allocation only when physical subdivision and causal physical allocation are not possible; disclose prices, period, market, and sensitivity.\n4. Treat mortalities, culls, molts, wastewater, sludge, and used packaging as waste unless they leave the system as saleable co-products with documented market value and handling.\n\nWild rock lobster, Homarus lobster, Norway lobster, freshwater crayfish outside this CPC category, and processed crustacean products must be separated into their own PCR categories or modelled as co-products with explicit classification disclosure.\n\n"
       headings:
@@ -1102,12 +1251,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40498
-              line: 619
+              offset: 46720
+              line: 709
               column: 1
             end:
-              offset: 40538
-              line: 619
+              offset: 46760
+              line: 709
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1122,16 +1271,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53081"
+    - unit_id: "normative_59485"
       family: "validation"
       span:
         start:
-          offset: 53081
-          line: 670
+          offset: 59485
+          line: 760
           column: 1
         end:
-          offset: 54693
-          line: 683
+          offset: 61097
+          line: 773
           column: 1
       markdown: "## 9. Validation Rules\n\n| validation_id | Severity | Rule |\n| --- | --- | --- |\n| `val_reference_flow_uuid` | error | The reference product flow must use `5ec1e534-2b3b-4ef7-a934-15d67185b9c7` unless an approved Tiangong replacement is recorded with the same CPC `04322` meaning. |\n| `val_reference_unit` | error | The reference amount must be expressed as kg with Mass `93a60a56-a3c8-11da-a746-0800200b9a66` and Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`. |\n| `val_farmed_not_wild` | error | A dataset based only on wild capture, wild landing, or post-capture live holding without controlled aquaculture production is non-conforming. |\n| `val_adjacent_categories` | error | Homarus lobster, Norway lobster, wild rock lobster, frozen, dried, salted, brined, cooked, canned, or otherwise processed crustacean products must not be reported under this PCR as the main reference product. |\n| `val_required_qualifiers` | error | Species or taxon group, culture system, biological starting condition, product state, size grade or count basis, declared gate, and farmed proof must be present. |\n| `val_collection_protocol_coverage` | error | Each foreground inventory row with `foreground_record` or `calculated_value` must link to a collection protocol or calculation rule. |\n| `val_mass_balance` | warning | Biological stock, mortality, residue, harvest, packed, rejected, and delivered mass should reconcile; unexplained imbalance must be disclosed. |\n| `val_range_review` | warning | Reasoned-estimate ranges are candidate QA screens and must be replaced or justified before reviewed or published use. |\n\n"
       headings:
@@ -1150,12 +1299,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53081
-              line: 670
+              offset: 59485
+              line: 760
               column: 1
             end:
-              offset: 53103
-              line: 670
+              offset: 59507
+              line: 760
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1239,171 +1388,171 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 40846
-          line: 623
+          offset: 47068
+          line: 713
           column: 1
         end:
-          offset: 40968
-          line: 623
+          offset: 47190
+          line: 713
           column: 123
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 40969
-          line: 624
+          offset: 47191
+          line: 714
           column: 1
         end:
-          offset: 41159
-          line: 624
+          offset: 47381
+          line: 714
           column: 191
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 41160
-          line: 625
+          offset: 47382
+          line: 715
           column: 1
         end:
-          offset: 41316
-          line: 625
+          offset: 47538
+          line: 715
           column: 157
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 41317
-          line: 626
+          offset: 47539
+          line: 716
           column: 1
         end:
-          offset: 41496
-          line: 626
+          offset: 47718
+          line: 716
           column: 180
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 41498
-          line: 628
+          offset: 47720
+          line: 718
           column: 1
         end:
-          offset: 41746
-          line: 628
+          offset: 47968
+          line: 718
           column: 249
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53161
-          line: 674
+          offset: 59565
+          line: 764
           column: 1
         end:
-          offset: 53362
-          line: 674
+          offset: 59766
+          line: 764
           column: 202
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53363
-          line: 675
+          offset: 59767
+          line: 765
           column: 1
         end:
-          offset: 53549
-          line: 675
+          offset: 59953
+          line: 765
           column: 187
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53550
-          line: 676
+          offset: 59954
+          line: 766
           column: 1
         end:
-          offset: 53727
-          line: 676
+          offset: 60131
+          line: 766
           column: 178
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53728
-          line: 677
+          offset: 60132
+          line: 767
           column: 1
         end:
-          offset: 53976
-          line: 677
+          offset: 60380
+          line: 767
           column: 249
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53977
-          line: 678
+          offset: 60381
+          line: 768
           column: 1
         end:
-          offset: 54178
-          line: 678
+          offset: 60582
+          line: 768
           column: 202
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 54179
-          line: 679
+          offset: 60583
+          line: 769
           column: 1
         end:
-          offset: 54360
-          line: 679
+          offset: 60764
+          line: 769
           column: 182
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 54361
-          line: 680
+          offset: 60765
+          line: 770
           column: 1
         end:
-          offset: 54538
-          line: 680
+          offset: 60942
+          line: 770
           column: 178
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 54539
-          line: 681
+          offset: 60943
+          line: 771
           column: 1
         end:
-          offset: 54691
-          line: 681
+          offset: 61095
+          line: 771
           column: 153
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1432,27 +1581,27 @@ normative_context:
           column: 435
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40498"
+      unit_id: "normative_46720"
       source_span:
         start:
-          offset: 40498
-          line: 619
+          offset: 46720
+          line: 709
           column: 1
         end:
-          offset: 40538
-          line: 619
+          offset: 46760
+          line: 709
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53081"
+      unit_id: "normative_59485"
       source_span:
         start:
-          offset: 53081
-          line: 670
+          offset: 59485
+          line: 760
           column: 1
         end:
-          offset: 53103
-          line: 670
+          offset: 59507
+          line: 760
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1461,5 +1610,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a4be54038942c055747d90f0b4c6284d3ad43b4c572d1fff3fe6c5454ae6ffa4"
-  generated_content_sha256: "sha256:3d8f25a3dee2d9ca137e915231c82939abd0c0a6531929394d5c18f17d4072f1"
+    sha256: "sha256:54eb85d20ce58801a43cef7f0bfc64d0cd153255f7bda1b80d01a32fdfc6c483"
+  generated_content_sha256: "sha256:37279674e15fb859fe46e945d4718e5f67de90c74b46634f0da19e892c0b5050"

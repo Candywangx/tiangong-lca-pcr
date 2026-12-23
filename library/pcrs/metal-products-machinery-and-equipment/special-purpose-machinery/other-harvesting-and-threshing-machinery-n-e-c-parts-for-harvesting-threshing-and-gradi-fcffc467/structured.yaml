@@ -704,9 +704,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "One actual mineral-base hydraulic-oil grade/SDS crossing supply gate, with public Volume m3 reference preserved. Meter net external issue minus actual return at recorded temperature; record fresh makeup versus internal circulation and separately measured retained kg with actual density at the same temperature. Prefilled module oil is already in its supplied module, not a new fill. No assumed oil capacity or density."
+          description: "One actual mineral-base hydraulic-oil grade/SDS crossing supply gate, with measured volume in m3 preserved. Meter net external issue minus actual return at recorded temperature; record fresh makeup versus internal circulation and separately measured retained kg with actual density at the same temperature. Prefilled module oil is already in its supplied module, not a new fill. No assumed oil capacity or density. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_hydraulic."
             value_mode: "foreground_record"
@@ -1361,7 +1361,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5e583ae9f637911009acecde6890bf82415e144903168c1ad18b18ca4ad27477"
+  source_sha256: "sha256:9c1e200b8dfbbfac186655231aa6293e2e0b37450431efe263c9610141d035ee"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5598"
@@ -1412,16 +1412,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55129"
+    - unit_id: "normative_55561"
       family: "allocation"
       span:
         start:
-          offset: 55129
-          line: 898
+          offset: 55561
+          line: 900
           column: 1
         end:
-          offset: 56119
-          line: 905
+          offset: 56551
+          line: 907
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | shared operations | First subdivide actual BOM/job/meter/supplier records by configuration. Attribute shared hoist/integration/test loads using observed operation time and measured load/setup/idle records; wash/fill services use actual batch and formulation records. Any alternative physical or economic share requires actual causal evidence, documented basis and sensitivity; no universal mass share. |  |\n| `allocation_rejects` | returns rework and waste | Retain consumed rejects/rework and actual test resources in the campaign numerator divided by accepted same-configuration units. Supplier returns and reusable drained fluid are stock/return, not automatic waste. Actual saleable scrap requires contract/state evidence and documented co-product treatment; no simultaneous scrap sale benefit and avoided-production credit for the same mass. |  |\n\n"
       headings:
@@ -1440,12 +1440,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55129
-              line: 898
+              offset: 55561
+              line: 900
               column: 1
             end:
-              offset: 55169
-              line: 898
+              offset: 55601
+              line: 900
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1460,16 +1460,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67582"
+    - unit_id: "normative_68014"
       family: "validation"
       span:
         start:
-          offset: 67582
-          line: 938
+          offset: 68014
+          line: 940
           column: 1
         end:
-          offset: 69230
-          line: 947
+          offset: 69662
+          line: 949
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference` | reference_flow | Verify exact reference name equals finished_harvester, complete declared tracked non-road diesel billet configuration and physically measured positive net M kg. Generic44129 machinery-and-parts identity does not independently establish this complete configuration. |  |\n| `validation_configuration` | all_processes | Verify actual supplier boundaries, engine serial and count/independent kg, hydraulic actual m3/temperature/density retention, prefilled versus plant added fluids, complete permanent BOM and actual chronological commissioning/acceptance. Reject duplicated motors/blades/cab refrigerant or engine oil within complete modules. Actual engine classification must be non-road agricultural, not road-vehicle or aircraft propulsion. |  |\n| `validation_identity` | all flow rows | Verify public state100 type, actual reference property/group/unit, route/state and exact official bilingual names. Preserve Number, Volume and Energy; do not relabel Mass. Match each emission chemical/fossil fraction and immediate actual air submedium; NO/NO2/N2O, direct resource water and collected effluent remain distinct. Retain specific blank identity gaps until resolved. |  |\n| `validation_claims` | claims | Mechanical PCR pass verifies declared consistency only, not actual factory measurements, complete cradle-to-gate coverage, scientific approval or field performance. Declare remaining BOM/identity/measurement/link/independent evidence gaps and actual unknown/not-applicable/below-detection status. |  |\n\n"
       headings:
@@ -1488,12 +1488,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67582
-              line: 938
+              offset: 68014
+              line: 940
               column: 1
             end:
-              offset: 67604
-              line: 938
+              offset: 68036
+              line: 940
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1538,80 +1538,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_55129"
+      unit_id: "normative_55561"
       source_span:
         start:
-          offset: 55242
-          line: 902
+          offset: 55674
+          line: 904
           column: 1
         end:
-          offset: 55672
-          line: 902
+          offset: 56104
+          line: 904
           column: 431
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_55129"
+      unit_id: "normative_55561"
       source_span:
         start:
-          offset: 55673
-          line: 903
+          offset: 56105
+          line: 905
           column: 1
         end:
-          offset: 56117
-          line: 903
+          offset: 56549
+          line: 905
           column: 445
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_67582"
+      unit_id: "normative_68014"
       source_span:
         start:
-          offset: 67677
-          line: 942
+          offset: 68109
+          line: 944
           column: 1
         end:
-          offset: 67990
-          line: 942
+          offset: 68422
+          line: 944
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validation_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_67582"
+      unit_id: "normative_68014"
       source_span:
         start:
-          offset: 67991
-          line: 943
+          offset: 68423
+          line: 945
           column: 1
         end:
-          offset: 68467
-          line: 943
+          offset: 68899
+          line: 945
           column: 477
     - pointer: "/validation_rules/2"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_67582"
+      unit_id: "normative_68014"
       source_span:
         start:
-          offset: 68468
-          line: 944
+          offset: 68900
+          line: 946
           column: 1
         end:
-          offset: 68893
-          line: 944
+          offset: 69325
+          line: 946
           column: 426
     - pointer: "/validation_rules/3"
       rule_id: "validation_claims"
       identity_kind: "explicit"
-      unit_id: "normative_67582"
+      unit_id: "normative_68014"
       source_span:
         start:
-          offset: 68894
-          line: 945
+          offset: 69326
+          line: 947
           column: 1
         end:
-          offset: 69228
-          line: 945
+          offset: 69660
+          line: 947
           column: 335
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1640,27 +1640,27 @@ normative_context:
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55129"
+      unit_id: "normative_55561"
       source_span:
         start:
-          offset: 55129
-          line: 898
+          offset: 55561
+          line: 900
           column: 1
         end:
-          offset: 55169
-          line: 898
+          offset: 55601
+          line: 900
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67582"
+      unit_id: "normative_68014"
       source_span:
         start:
-          offset: 67582
-          line: 938
+          offset: 68014
+          line: 940
           column: 1
         end:
-          offset: 67604
-          line: 938
+          offset: 68036
+          line: 940
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1669,5 +1669,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5e583ae9f637911009acecde6890bf82415e144903168c1ad18b18ca4ad27477"
-  generated_content_sha256: "sha256:73ac71472919d657d6228493ea576d0b8e861a0fe840024cb0ceaa7c5559916e"
+    sha256: "sha256:9c1e200b8dfbbfac186655231aa6293e2e0b37450431efe263c9610141d035ee"
+  generated_content_sha256: "sha256:2bdf3030bfdfbfcabb25eadcfcea1c18b2b32a50463da39b2f3cb3f8131e708f"

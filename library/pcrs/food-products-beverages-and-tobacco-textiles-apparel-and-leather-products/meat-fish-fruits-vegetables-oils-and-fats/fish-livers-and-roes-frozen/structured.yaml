@@ -1004,9 +1004,9 @@ process_inventory:
           name: "Refrigerant, R404A"
           flow_type: "product"
           flow_ref:
-            uuid: "33db0143-ba65-4036-a57b-e32dcdecb779"
+            uuid: "018d691a-2822-4ccf-aa99-d81a32b0ccef"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Apply only to equipment whose service record identifies Refrigerant, R404A; do not combine this charge with another refrigerant. Source basis — per kg net product-day of declared frozen storage."
+          description: "Apply only to equipment whose service record identifies Refrigerant, R404A; do not combine this charge with another refrigerant. Use the product mass supplied for actual R404A top-ups. Allocate shared service records only once. Measure leakage separately from purchases. Source basis — per kg net product-day of declared frozen storage."
           amount:
             expression: "allocated make-up charge from maintenance and inventory records"
             value_mode: "calculated_value"
@@ -1456,7 +1456,7 @@ data_sources:
     used_for: "System-boundary disclosure, allocation hierarchy, inventory completeness, data quality, and dataset reporting method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:07eb31697d4474dd96b49541a408054fb7317e6442c45fe3a3a4b28ab9ea77f6"
+  source_sha256: "sha256:456409d7b35f1f3306eb97052fb9978922e43563e5a44ede8cba32d55b8daa13"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6059"
@@ -1507,16 +1507,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50494"
+    - unit_id: "normative_50637"
       family: "allocation"
       span:
         start:
-          offset: 50494
-          line: 1041
+          offset: 50637
+          line: 1043
           column: 1
         end:
-          offset: 52263
-          line: 1052
+          offset: 52406
+          line: 1054
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | Multi-output foreground operations | First avoid allocation through process subdivision, direct metering, separate batch records, or expansion of separately operated lines. | `eu-pef-2021-2279` |\n| `alloc_status` | Whole fish, organ streams, co-products, and residues | Document the physical point and evidence at which liver, roe, other fish outputs, or residues become products with an economic function rather than wastes; do not change status merely to shift burdens. | `eu-pef-2021-2279` |\n| `alloc_physical` | Joint separation and shared utilities | When subdivision is not possible and a physical relation represents causality, allocate by that documented physical relation; mass allocation may be used only with justification and complete output mass records. | `eu-pef-2021-2279` |\n| `alloc_economic` | Joint outputs without a defensible causal physical relation | Use contemporaneous economic value at the allocation point, disclose prices, currency, period, quantities, treatment of zero-value outputs, and uncertainty, and test a mass-based sensitivity case. | `eu-pef-2021-2279` |\n| `alloc_upstream` | Linked fish-production datasets | Preserve the allocation already embedded in accepted upstream datasets and disclose it; do not allocate the same upstream burden again in the foreground model. | `eu-pef-2021-2279` |\n| `alloc_recycling_treatment` | Packaging recycling, residue recovery, and waste treatment | Apply the declared downstream treatment or recycling method consistently, disclose credits or substitutions, and prevent double counting between product, waste, and avoided-product claims. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1535,12 +1535,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50494
-              line: 1041
+              offset: 50637
+              line: 1043
               column: 1
             end:
-              offset: 50534
-              line: 1041
+              offset: 50677
+              line: 1043
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1555,16 +1555,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62874"
+    - unit_id: "normative_63017"
       family: "validation"
       span:
         start:
-          offset: 62874
-          line: 1092
+          offset: 63017
+          line: 1094
           column: 1
         end:
-          offset: 65583
-          line: 1108
+          offset: 65726
+          line: 1110
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Require product flow UUID `4b21f535-008c-42a3-a6b7-04565095a86a`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and amount 1 on a net edible product basis. |  |\n| `val_scope` | Product identity | Reject or flag products that are fresh/chilled, dried, smoked, salted, brined, cooked, canned, fermented, seasoned, non-fish, non-food, or preparations in which liver or roe is only an ingredient. | `unsd-cpc-3-0-21226` |\n| `val_qualifiers` | Dataset metadata | Fail completeness when any required qualifier is absent or when gross, net, packaging, and glaze mass conventions are ambiguous. |  |\n| `val_freezing` | Freezing lot | Require evidence that the product thermal centre reached -18 °C or lower after thermal stabilization; retain nonconformance and corrective-action records. | `codex-cxc-52-2003` |\n| `val_frozen_storage` | Cold store | Require a frozen-storage temperature record demonstrating maintenance at -18 °C or the stricter declared specification; flag excursions and their disposition. | `codex-cxc-52-2003` |\n| `val_process_coverage` | Foreground inventory | Require all three process-map rows and all applicable inventory rows; a missing flow must have a documented zero, not-applicable, or excluded-with-justification decision. |  |\n| `val_mass_balance` | Process and system mass flows | Require lot- and period-compatible mass reconciliation; report closure residual and investigate unresolved differences before dataset release. | `eu-pef-2021-2279` |\n| `val_allocation` | Multi-output operations | Require evidence that allocation was avoided where possible; otherwise require the causal physical or economic basis, complete output set, factor sum, allocation point, and sensitivity disclosure. | `eu-pef-2021-2279` |\n| `val_refrigerant` | Refrigeration systems | Require substance identity and mass-balance records when refrigerant additions or losses occur; reject an unidentified generic refrigerant emission. |  |\n| `val_reasoned_ranges` | Provisional QA screens | Treat values outside reasoned-estimate ranges as review findings, not automatic replacements; never substitute a midpoint for missing foreground data, and disclose every retained estimate. |  |\n| `val_data_quality` | Published data package | Require temporal, technological, geographic, completeness, measurement, food-safety, proxy, and uncertainty evidence defined in section 8; mark validation inconclusive when required records are unavailable. | `eu-pef-2021-2279`; `codex-cxc-52-2003` |\n\n"
       headings:
@@ -1583,12 +1583,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62874
-              line: 1092
+              offset: 63017
+              line: 1094
               column: 1
             end:
-              offset: 62896
-              line: 1092
+              offset: 63039
+              line: 1094
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1672,223 +1672,223 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 50607
-          line: 1045
+          offset: 50750
+          line: 1047
           column: 1
         end:
-          offset: 50820
-          line: 1045
+          offset: 50963
+          line: 1047
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_status"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 50821
-          line: 1046
+          offset: 50964
+          line: 1048
           column: 1
         end:
-          offset: 51119
-          line: 1046
+          offset: 51262
+          line: 1048
           column: 299
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 51120
-          line: 1047
+          offset: 51263
+          line: 1049
           column: 1
         end:
-          offset: 51415
-          line: 1047
+          offset: 51558
+          line: 1049
           column: 296
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_economic"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 51416
-          line: 1048
+          offset: 51559
+          line: 1050
           column: 1
         end:
-          offset: 51718
-          line: 1048
+          offset: 51861
+          line: 1050
           column: 303
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 51719
-          line: 1049
+          offset: 51862
+          line: 1051
           column: 1
         end:
-          offset: 51956
-          line: 1049
+          offset: 52099
+          line: 1051
           column: 238
     - pointer: "/allocation_rules/5"
       rule_id: "alloc_recycling_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 51957
-          line: 1050
+          offset: 52100
+          line: 1052
           column: 1
         end:
-          offset: 52261
-          line: 1050
+          offset: 52404
+          line: 1052
           column: 305
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 62969
-          line: 1096
+          offset: 63112
+          line: 1098
           column: 1
         end:
-          offset: 63258
-          line: 1096
+          offset: 63401
+          line: 1098
           column: 290
     - pointer: "/validation_rules/1"
       rule_id: "val_scope"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 63259
-          line: 1097
+          offset: 63402
+          line: 1099
           column: 1
         end:
-          offset: 63515
-          line: 1097
+          offset: 63658
+          line: 1099
           column: 257
     - pointer: "/validation_rules/2"
       rule_id: "val_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 63516
-          line: 1098
+          offset: 63659
+          line: 1100
           column: 1
         end:
-          offset: 63689
-          line: 1098
+          offset: 63832
+          line: 1100
           column: 174
     - pointer: "/validation_rules/3"
       rule_id: "val_freezing"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 63690
-          line: 1099
+          offset: 63833
+          line: 1101
           column: 1
         end:
-          offset: 63902
-          line: 1099
+          offset: 64045
+          line: 1101
           column: 213
     - pointer: "/validation_rules/4"
       rule_id: "val_frozen_storage"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 63903
-          line: 1100
+          offset: 64046
+          line: 1102
           column: 1
         end:
-          offset: 64123
-          line: 1100
+          offset: 64266
+          line: 1102
           column: 221
     - pointer: "/validation_rules/5"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 64124
-          line: 1101
+          offset: 64267
+          line: 1103
           column: 1
         end:
-          offset: 64349
-          line: 1101
+          offset: 64492
+          line: 1103
           column: 226
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 64350
-          line: 1102
+          offset: 64493
+          line: 1104
           column: 1
         end:
-          offset: 64570
-          line: 1102
+          offset: 64713
+          line: 1104
           column: 221
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 64571
-          line: 1103
+          offset: 64714
+          line: 1105
           column: 1
         end:
-          offset: 64837
-          line: 1103
+          offset: 64980
+          line: 1105
           column: 267
     - pointer: "/validation_rules/8"
       rule_id: "val_refrigerant"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 64838
-          line: 1104
+          offset: 64981
+          line: 1106
           column: 1
         end:
-          offset: 65037
-          line: 1104
+          offset: 65180
+          line: 1106
           column: 200
     - pointer: "/validation_rules/9"
       rule_id: "val_reasoned_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 65038
-          line: 1105
+          offset: 65181
+          line: 1107
           column: 1
         end:
-          offset: 65282
-          line: 1105
+          offset: 65425
+          line: 1107
           column: 245
     - pointer: "/validation_rules/10"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 65283
-          line: 1106
+          offset: 65426
+          line: 1108
           column: 1
         end:
-          offset: 65581
-          line: 1106
+          offset: 65724
+          line: 1108
           column: 299
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1917,27 +1917,27 @@ normative_context:
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50494"
+      unit_id: "normative_50637"
       source_span:
         start:
-          offset: 50494
-          line: 1041
+          offset: 50637
+          line: 1043
           column: 1
         end:
-          offset: 50534
-          line: 1041
+          offset: 50677
+          line: 1043
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62874"
+      unit_id: "normative_63017"
       source_span:
         start:
-          offset: 62874
-          line: 1092
+          offset: 63017
+          line: 1094
           column: 1
         end:
-          offset: 62896
-          line: 1092
+          offset: 63039
+          line: 1094
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1946,5 +1946,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:07eb31697d4474dd96b49541a408054fb7317e6442c45fe3a3a4b28ab9ea77f6"
-  generated_content_sha256: "sha256:3d828a902cf1179c69d1a179f433d5389c8d65ce2e68f91925c2f2ea88605b05"
+    sha256: "sha256:456409d7b35f1f3306eb97052fb9978922e43563e5a44ede8cba32d55b8daa13"
+  generated_content_sha256: "sha256:721f87877e7f7baaaac0c477e47e9f87e5b189afa698e8a480512d571ce13b79"

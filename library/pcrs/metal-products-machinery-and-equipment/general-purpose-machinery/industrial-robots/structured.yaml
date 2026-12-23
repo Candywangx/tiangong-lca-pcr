@@ -291,11 +291,11 @@ process_inventory:
             ranges: []
         - row_id: electricity
           role: "Purchased electricity for manufacturing and testing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record electricity attributable to fabrication, assembly, software loading, functional and safety testing, cleaning, and packaging. Upstream grid emissions are represented by the linked electricity dataset, not as direct emissions."
           amount:
             expression: "Submetered consumption or justified shared-meter allocation for the reporting period"
@@ -819,7 +819,7 @@ data_sources:
     used_for: "Verified representative material and component composition, arm/end-effector boundary, packaging material examples, and manufacturing-versus-downstream stage separation; no empirical PCR range is inferred from this single product."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:febe101099df19a5913cffcd5b9424a574575d1bea549c76c7dc74f802ef96a3"
+  source_sha256: "sha256:724bc4f6c2d1b89a6366a682444d07069ec82a567cefebe272bcebbc22867e81"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7233"
@@ -870,15 +870,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31194"
+    - unit_id: "normative_31215"
       family: "allocation"
       span:
         start:
-          offset: 31194
+          offset: 31215
           line: 493
           column: 1
         end:
-          offset: 32988
+          offset: 33009
           line: 503
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-product robot manufacturing and shared operations | Avoid allocation by subdividing processes, using model-specific BOM and routing records, and separately metering utilities wherever practicable. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `allocation_physical` | Unavoidable shared material, energy, or production-line burdens | Use a documented physical relationship that reflects causation. Product quantity, net product mass, machine time, or measured process time may be used when appropriate; disclose numerator, denominator, and period. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `allocation_common_utilities` | Common utilities without submetering | Allocate only the share serving included robot manufacturing. Prefer measured operating time or equipment demand; if unavailable, use the reporting period's finished-robot output quantity or mass and justify why it represents utility use. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `allocation_waste_treatment` | Shared wastewater and solid-waste treatment | Prefer direct measurement by process or waste stream. If treatment cannot be separated, allocate by the finished-product output of the generating process and disclose the method. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `allocation_economic_fallback` | Cases without a defensible physical relation | Economic allocation is a last resort. Record price basis, currency, reference period, co-products, sensitivity, and reason physical allocation failed. Do not credit recycling or avoided burden inside the factory-gate inventory without an explicit downstream method. | `t-cesa-1450-2025-robot-carbon-footprint` |\n\n"
@@ -898,11 +898,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31194
+              offset: 31215
               line: 493
               column: 1
             end:
-              offset: 31234
+              offset: 31255
               line: 493
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -918,15 +918,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43316"
+    - unit_id: "normative_43337"
       family: "validation"
       span:
         start:
-          offset: 43316
+          offset: 43337
           line: 541
           column: 1
         end:
-          offset: 45737
+          offset: 45758
           line: 553
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Dataset identity | Fail the dataset if it does not describe an automatically controlled, reprogrammable multipurpose manipulator with at least three programmable axes for industrial automation, or if the canonical PCR id and product-flow identity disagree. | `ifr-world-robotics-2025-sources-methods`; `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_reference_flow` | Functional unit and reference flow | Require exactly one robot and its measured net mass in kg for the same configuration. Packaging must be separate; controller, teach device, accessories, end-effector, and mobile-platform scope must be explicit. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_boundary` | Factory-gate scope | Require the declared starting condition, included factory operations, upstream dataset links, downstream exclusions, factory geography, reporting period, and cut-offs. Reject double counting of upstream electricity or fuel emissions as direct foreground emissions. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_inventory_atomicity` | Inventory exchanges | Each row must describe one concrete material, component, energy, fuel, chemical, waste, or elementary emission. Conditional rows must state applicability; absent exchanges use `not_applicable` only with route evidence. |  |\n| `validation_mass_energy` | Quantitative inventory | Reconcile product count and mass to production records, purchased electricity to meter or invoice totals, fuels to stock or meter records, and material inputs to product, packaging, stock change, and segregated waste. Investigate unexplained differences. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_allocation` | Shared operations | Require subdivision or submetering where feasible. Every remaining allocation must disclose driver, numerator, denominator, period, co-products, and physical or economic rationale. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_evidence` | UUIDs, sources, and ranges | UUID-bearing flows must retain verified identity, property, and unit support. UUID-empty rows remain unresolved. External empirical ranges require at least two independent, original-text-verified, boundary-compatible sources; otherwise retain foreground collection and the unresolved range need. |  |\n\n"
@@ -946,11 +946,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43316
+              offset: 43337
               line: 541
               column: 1
             end:
-              offset: 43338
+              offset: 43359
               line: 541
               column: 23
           text: "## 9. Validation Rules"
@@ -1035,157 +1035,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 31307
+          offset: 31328
           line: 497
           column: 1
         end:
-          offset: 31578
+          offset: 31599
           line: 497
           column: 272
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 31579
+          offset: 31600
           line: 498
           column: 1
         end:
-          offset: 31930
+          offset: 31951
           line: 498
           column: 352
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_common_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 31931
+          offset: 31952
           line: 499
           column: 1
         end:
-          offset: 32288
+          offset: 32309
           line: 499
           column: 358
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 32289
+          offset: 32310
           line: 500
           column: 1
         end:
-          offset: 32592
+          offset: 32613
           line: 500
           column: 304
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 32593
+          offset: 32614
           line: 501
           column: 1
         end:
-          offset: 32986
+          offset: 33007
           line: 501
           column: 394
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 43411
+          offset: 43432
           line: 545
           column: 1
         end:
-          offset: 43782
+          offset: 43803
           line: 545
           column: 372
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 43783
+          offset: 43804
           line: 546
           column: 1
         end:
-          offset: 44108
+          offset: 44129
           line: 546
           column: 326
     - pointer: "/validation_rules/2"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 44109
+          offset: 44130
           line: 547
           column: 1
         end:
-          offset: 44466
+          offset: 44487
           line: 547
           column: 358
     - pointer: "/validation_rules/3"
       rule_id: "validation_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 44467
+          offset: 44488
           line: 548
           column: 1
         end:
-          offset: 44749
+          offset: 44770
           line: 548
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_energy"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 44750
+          offset: 44771
           line: 549
           column: 1
         end:
-          offset: 45104
+          offset: 45125
           line: 549
           column: 355
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 45105
+          offset: 45126
           line: 550
           column: 1
         end:
-          offset: 45379
+          offset: 45400
           line: 550
           column: 275
     - pointer: "/validation_rules/6"
       rule_id: "validation_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 45380
+          offset: 45401
           line: 551
           column: 1
         end:
-          offset: 45735
+          offset: 45756
           line: 551
           column: 356
   diagnostics:
@@ -1215,26 +1215,26 @@ normative_context:
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31194"
+      unit_id: "normative_31215"
       source_span:
         start:
-          offset: 31194
+          offset: 31215
           line: 493
           column: 1
         end:
-          offset: 31234
+          offset: 31255
           line: 493
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43316"
+      unit_id: "normative_43337"
       source_span:
         start:
-          offset: 43316
+          offset: 43337
           line: 541
           column: 1
         end:
-          offset: 43338
+          offset: 43359
           line: 541
           column: 23
 projection_metadata:
@@ -1244,5 +1244,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:febe101099df19a5913cffcd5b9424a574575d1bea549c76c7dc74f802ef96a3"
-  generated_content_sha256: "sha256:89cf053df175539c1bcffc7a402514bf47b4e3acf5eb9c21605898ab4b2de052"
+    sha256: "sha256:724bc4f6c2d1b89a6366a682444d07069ec82a567cefebe272bcebbc22867e81"
+  generated_content_sha256: "sha256:4c04dca1cfd4f9b22b723d0147c4fa6960c86b4a9d7003b7d8e6049854254632"

@@ -149,7 +149,7 @@ measurement_rules:
       name: "Volume"
       uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
     required_unit: "m3"
-    rule: "Preserve native extensive volume; independently measure same-fluid composition/state density for physical mass; installed wet stock does not cancel actual new influx."
+    rule: "Retain metered volume in m3; independently measure same-fluid composition/state density for physical mass; installed wet stock does not cancel actual new influx."
 process_map:
   - id: manufacture
     name: "Complete grain-to-wheel manufacture"
@@ -337,9 +337,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Receive the whole approved mineral- or synthetic-base hydraulic fluid with additives for the press. Native Volume/m3 applies; the selected identity fixes no grade, recipe or density. Keep new/used external receipts, installed charge, withdrawals, leakage and wet closing stock physically; retain all real inflow even when left in closing stock. Use independently measured actual-fluid density for the mass ledger; never infer it from the other variant’s1:1 properties."
+          description: "Receive the whole approved mineral- or synthetic-base hydraulic fluid with additives for the press. Record volume in m3; the selected identity fixes no grade, recipe or density. Keep new/used external receipts, installed charge, withdrawals, leakage and wet closing stock physically; retain all real inflow even when left in closing stock. Use independently measured actual-fluid density for the mass ledger; never infer it from the other variant’s1:1 properties. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Use the single normalized a_i result defined in Section8; collect only original unnormalized records in cp_asset."
             value_mode: "calculated_value"
@@ -2465,18 +2465,18 @@ data_sources:
     used_for: "Primary complete wheel-quality table distinguishes white fused alumina EW, sintered alumina SG and vitrified V; qualitative terminal/route qualification only, no grit/grade/porosity/recipe or operational defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:486db630a131a4e8e0b597c2f734f8d28d77b2b17bb93f6f1b443543e0ec76ba"
+  source_sha256: "sha256:2cb8df3f0d51fdd62a8fa3cc31b7fb4d646ca1f1315cbe892385eb3f41ce6830"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8409"
+    - unit_id: "normative_8404"
       family: "system_boundary"
       span:
         start:
-          offset: 8409
+          offset: 8404
           line: 63
           column: 1
         end:
-          offset: 15569
+          offset: 15564
           line: 94
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Whole purchased prepared abrasive grain and complete unfired ceramic bond/dextrin supplies plus actual water/energy/auxiliaries at the plant |\n| starting_condition_role | author-declared physical boundary with upstream suppliers retained |\n| product_classification_scope | Narrow complete wheel subset of37910, not every abrasive article |\n| recursive_input_rule | A purchased finished wheel is a complete separate upstream product and cannot replace the selected raw-to-wheel route. Approved internal returns carry their inherited vector and cancel only as internal legs. |\n| upstream_dataset_requirement | One compatible whole-supply provider per exchange with declared upstream grain/bond preparation, transport and included packaging; no constituent double purchase |\n| disclosure | Declare complete stage/site/cohort boundary, each provider owner, all failures/stocks/physical outlets, first release Q and separate H service; qualify every extension |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_scope | manufacture; cohort_service | Only complete bare plain straight annular white-fused-alumina vitrified-ceramic-bond wheels from whole grain/bond/dextrin/water through mixing, hydraulic pressing, drying, natural-gas periodic firing/cooling, full required finishing, balancing and maker-governed first complete acceptance are covered. Exclude loose grain/powder, binder-free grinding spheres, natural-stone wheels, SiC/sol-gel/diamond/CBN abrasive families, resin/rubber/shellac/silicate/magnesia bonds, cut-off discs, coated paper/belts, framework/shank/metal-hub/bushing assemblies, impregnation or wax/oil/sulfur treatment, recessed/cup/worm profiles, grinding equipment and installation/use systems. Retain actual postrelease original-cohort services without new Q. Other utility voltages/geographies need a compatible new identity; current electrical card is China1–35kV user-side grid only. | jrc-ceramic-bref-2007; epa-abrasives-1995; norton-38a-terminal |\n| boundary_complete | manufacture | Include all raw-to-complete-wheel operations and actual start/stop/idle/failed/zero-output/cleanup/rework/control/asset burdens; a wheel is not finished merely after firing. Actual final finishing and maker-governed balance/test/acceptance are inside first-release manufacture. | jrc-ceramic-bref-2007; zische-wheel-manufacture; comet-wheel-manufacture; epa-abrasives-1995 |\n| boundary_gross | all physical exchanges | Maintain independent full gross mass and relevant Al/Si/C/H/O/B/F/Cl/S/N element balances. Incoming prepared formulations and assets include actual carrier water/deposits. Each external repair/water/packaging inflow and full wet closing stock remain; X_in/X_out removes only overlap with another incoming/outgoing flow term already counting that same leg, never stock retention. Physical gross legs are never multiplied by burden-allocation shares. | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_fg | manufacture; cohort_service | First release Q already includes the same cohort closing FG; do not subtract its manufacturing burden or add it again as product output. Manufacturing B_close contains raw stores, WIP and genuinely unused/unassigned non-WIP supplies/service charges only. Postrelease delivery/return/reinspection is not production; original cohort burden and Q remain linked. Net-delivery accounting is outside this method and requires a full opening/closing-FG historical-burden, gross G/R and original-delivery reversal bridge before use. | ilcd-allocation-2010 |\n| boundary_extension | all inventory rows | Add every real newly observed supplied formulation, chemical, energy carrier, repair part, waste, emission species and external return as its own atomic card with native extensive unit and provider scope. A missing UUID is recorded for that specific physical exchange, not a collection label or permission to omit it. No fixed steam/boiler/condensate/air aggregate is assumed. | jrc-ceramic-bref-2007; epa-abrasives-1995 |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_stage_receive_mix | manufacture | Whole supply/packaging receipts and opening/closing feed; actual screening/conditioning, dextrin dissolution, wet/dry mixing and dust capture; retain upstream bond manufacture once | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_stage_form_dry | manufacture | Actual die fill, hydraulic forming, demoulding, green-state inspection, dryer moisture/air/energy and green rejects/WIP | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_stage_fire_cool | manufacture | Actual kiln charge/setting, binder/porogen burnout, vitrification, gas/air/heat, cooling, kiln losses and failed charges; no schedule specified | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_stage_finish_accept | manufacture | All real face/bore/periphery machining, dust/wet-sludge/wastewater/consumable records, balancing, maker-required tests, samples/disposition and unique first release | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_stage_controls_assets | manufacture | Actual extraction/filtration/maintenance and measured asset service with physical new/old parts, wet installed charge and stocks | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| boundary_stage_fg_service | cohort_service | Actual original-cohort packing/storage/handling/dispatch/returns/H; ingress packaging attributed to its real originating stage | jrc-ceramic-bref-2007; ilcd-allocation-2010 |\n| packaging_receipt_basis | packaging | For each actual whole packaging article, P records paid procurement (standalone or bundled, with or without a separate invoice). I records first non-purchased external ingress, including standalone gifts, loans, rental/pool issues and unpaid supplier-attached packaging; supplier attachment is only one I subset. ER requires the same item or an auditable matching batch linked to this site's own prior outward record; another party's prior use alone is not a return. P/I/ER are disjoint. The existing matching physical-article cards and raw subledgers cover these origins subject to every native material/form/state qualification; incompatible actual articles require their own atomic rows, never a substitute UUID. X_in/X_out remain separate measured material/water-change terms, not a substitute for whole-article receipt. Keep gross wet quantities, owner/custodian, payment/non-purchase basis, provenance, prior-outward links, actual state/unit and inherited manufacture/service vectors. A free receipt is neither a new manufacture nor automatically burden-free: attribute actual service and incremental transport/handling once to the proper original cohort/denominator and retain genuinely unused service separately, without a default lifetime or credit. Stock, physical gross legs and burden vectors remain separate. This is the declared conserving foreground-accounting implementation, not a claim that the cited source prescribes these variable names. | ilcd-allocation-2010 |\n\n"
@@ -2496,11 +2496,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8409
+              offset: 8404
               line: 63
               column: 1
             end:
-              offset: 8430
+              offset: 8425
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -2516,16 +2516,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_135175"
+    - unit_id: "normative_135602"
       family: "allocation"
       span:
         start:
-          offset: 135175
-          line: 1609
+          offset: 135602
+          line: 1611
           column: 1
         end:
-          offset: 137703
-          line: 1621
+          offset: 138130
+          line: 1623
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply this section only to attributional studies whose decision context justifies allocation rather than substitution. The product method provides no free choice of physical versus economic fractions. Gross physical balances remain independent of burden sharing. `ilcd-allocation-2010`\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | shared operations | First dedicate or subdivide real processes and then virtually subdivide directly traceable ingredients, supplied formulations, equipment service and controls by actual recipe/batch/stage/cohort. Record why any remainder cannot be separated. | ilcd-allocation-2010 |\n| allocation_physical | residual shared exchanges | For each remaining exchange establish its own determining physical causality using actual measured cause of that exchange, such as time/load/thermal duty/throughput only where physically determining. A common mass fraction cannot automatically allocate electricity, kiln heat, mould wear and material at the same share. Reconcile allocation vectors to original totals. | ilcd-allocation-2010 |\n| allocation_residual | genuine unresolved multifunctional process | Only the demonstrably remaining inseparable inventory may use actual contemporaneous market values of real co-functions at the same common process gate and actual condition. Remove downstream conditioning/packing/transport from those prices; disclose source period, units, prices and sensitivity. No fixed ratio, automatic credit or unconstrained choice. | ilcd-allocation-2010 |\n| allocation_failure | manufacture; waste | Ordinary failure, breakage, rejected/sample material and offsite/sold waste remain with the originating production and actual treatment burdens. A burden transfer T_other requires a real independent other cohort/function and a justified allocation/handover decision once, with a recipient vector. Physical gross outlets remain complete. Internal reuse is not a new purchase or automatic co-product. | ilcd-allocation-2010 |\n| allocation_stock | manufacture; cohort_service | Carry every exchange’s inherited burden vector with opening/closing raw/WIP and genuinely unused unassigned service charges. Closing FG already belongs to first-release Q and does not defer its manufacturing burden. Preserve performed original-cohort service even for retained FG; only unused/unassigned service/charge carries. Do not deduct stock-corrected consumption twice. | ilcd-allocation-2010 |\n\n"
       headings:
@@ -2544,12 +2544,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 135175
-              line: 1609
+              offset: 135602
+              line: 1611
               column: 1
             end:
-              offset: 135215
-              line: 1609
+              offset: 135642
+              line: 1611
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2564,16 +2564,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_154999"
+    - unit_id: "normative_155426"
       family: "validation"
       span:
         start:
-          offset: 154999
-          line: 1658
+          offset: 155426
+          line: 1660
           column: 1
         end:
-          offset: 156664
-          line: 1667
+          offset: 157091
+          line: 1669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_terminal | finished_wheel | Require a positively compatible complete bare-wheel reference Product identity, all qualifiers and real maker/spec acceptance evidence before a concrete dataset claims usable methodology. Grain/binder/ball/other-tool identities and repeat release do not establish the terminal. | jrc-ceramic-bref-2007; norton-38a-terminal |\n| validate_quantity | all inventory rows | Require finite unit-consistency inspection in both languages plus independent actual records for Q and each raw→converted→assigned A→single a chain. Preserve Q=0 and all real losses/stocks. Mechanical checking never establishes scientific/translation approval or a factory test pass. | ilcd-allocation-2010 |\n| validate_physical | all physical gates | Require complete full-gross manufacturing/FG/combined balances, each packaging six-leg/stock equation, actual asset/repair/installed-fluid movement, and independent water/phase/species/element evidence. Do not reduce physical flow by allocation share or infer specific chemical mass from COD/VOC/NOx/total boron/carbon. | jrc-ceramic-bref-2007; epa-abrasives-1995 |\n| validate_returns | cohort_service | Retain actual G/R masses/states and original release lineage; do not assume returned weight equals original delivered weight or that no material/water/loss changed. Any actual postrelease work needs manufacturer/spec permission and postwork tests/acceptance/disposition; broken vitrified wheels are not assumed recoverable. Services add no new production. | comet-wheel-manufacture; ilcd-allocation-2010 |\n\n"
       headings:
@@ -2592,12 +2592,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 154999
-              line: 1658
+              offset: 155426
+              line: 1660
               column: 1
             end:
-              offset: 155021
-              line: 1658
+              offset: 155448
+              line: 1660
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2616,409 +2616,409 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_scope"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 9551
+          offset: 9546
           line: 78
           column: 1
         end:
-          offset: 10530
+          offset: 10525
           line: 78
           column: 980
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 10531
+          offset: 10526
           line: 79
           column: 1
         end:
-          offset: 10941
+          offset: 10936
           line: 79
           column: 411
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_gross"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 10942
+          offset: 10937
           line: 80
           column: 1
         end:
-          offset: 11482
+          offset: 11477
           line: 80
           column: 541
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_fg"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 11483
+          offset: 11478
           line: 81
           column: 1
         end:
-          offset: 12077
+          offset: 12072
           line: 81
           column: 595
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_extension"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 12078
+          offset: 12073
           line: 82
           column: 1
         end:
-          offset: 12544
+          offset: 12539
           line: 82
           column: 467
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_stage_receive_mix"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 12617
+          offset: 12612
           line: 86
           column: 1
         end:
-          offset: 12890
+          offset: 12885
           line: 86
           column: 274
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_stage_form_dry"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 12891
+          offset: 12886
           line: 87
           column: 1
         end:
-          offset: 13100
+          offset: 13095
           line: 87
           column: 210
     - pointer: "/system_boundary/rules/7"
       rule_id: "boundary_stage_fire_cool"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 13101
+          offset: 13096
           line: 88
           column: 1
         end:
-          offset: 13335
+          offset: 13330
           line: 88
           column: 235
     - pointer: "/system_boundary/rules/8"
       rule_id: "boundary_stage_finish_accept"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 13336
+          offset: 13331
           line: 89
           column: 1
         end:
-          offset: 13595
+          offset: 13590
           line: 89
           column: 260
     - pointer: "/system_boundary/rules/9"
       rule_id: "boundary_stage_controls_assets"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 13596
+          offset: 13591
           line: 90
           column: 1
         end:
-          offset: 13821
+          offset: 13816
           line: 90
           column: 226
     - pointer: "/system_boundary/rules/10"
       rule_id: "boundary_stage_fg_service"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 13822
+          offset: 13817
           line: 91
           column: 1
         end:
-          offset: 14043
+          offset: 14038
           line: 91
           column: 222
     - pointer: "/system_boundary/rules/11"
       rule_id: "packaging_receipt_basis"
       identity_kind: "explicit"
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 14044
+          offset: 14039
           line: 92
           column: 1
         end:
-          offset: 15567
+          offset: 15562
           line: 92
           column: 1524
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135217
-          line: 1611
+          offset: 135644
+          line: 1613
           column: 1
         end:
-          offset: 135502
-          line: 1611
+          offset: 135929
+          line: 1613
           column: 286
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135575
-          line: 1615
+          offset: 136002
+          line: 1617
           column: 1
         end:
-          offset: 135885
-          line: 1615
+          offset: 136312
+          line: 1617
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135886
-          line: 1616
+          offset: 136313
+          line: 1618
           column: 1
         end:
-          offset: 136331
-          line: 1616
+          offset: 136758
+          line: 1618
           column: 446
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 136332
-          line: 1617
+          offset: 136759
+          line: 1619
           column: 1
         end:
-          offset: 136780
-          line: 1617
+          offset: 137207
+          line: 1619
           column: 449
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_failure"
       identity_kind: "explicit"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 136781
-          line: 1618
+          offset: 137208
+          line: 1620
           column: 1
         end:
-          offset: 137248
-          line: 1618
+          offset: 137675
+          line: 1620
           column: 468
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_stock"
       identity_kind: "explicit"
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 137249
-          line: 1619
+          offset: 137676
+          line: 1621
           column: 1
         end:
-          offset: 137701
-          line: 1619
+          offset: 138128
+          line: 1621
           column: 453
     - pointer: "/validation_rules/0"
       rule_id: "validate_terminal"
       identity_kind: "explicit"
-      unit_id: "normative_154999"
+      unit_id: "normative_155426"
       source_span:
         start:
-          offset: 155094
-          line: 1662
+          offset: 155521
+          line: 1664
           column: 1
         end:
-          offset: 155457
-          line: 1662
+          offset: 155884
+          line: 1664
           column: 364
     - pointer: "/validation_rules/1"
       rule_id: "validate_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_154999"
+      unit_id: "normative_155426"
       source_span:
         start:
-          offset: 155458
-          line: 1663
+          offset: 155885
+          line: 1665
           column: 1
         end:
-          offset: 155809
-          line: 1663
+          offset: 156236
+          line: 1665
           column: 352
     - pointer: "/validation_rules/2"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_154999"
+      unit_id: "normative_155426"
       source_span:
         start:
-          offset: 155810
-          line: 1664
+          offset: 156237
+          line: 1666
           column: 1
         end:
-          offset: 156218
-          line: 1664
+          offset: 156645
+          line: 1666
           column: 409
     - pointer: "/validation_rules/3"
       rule_id: "validate_returns"
       identity_kind: "explicit"
-      unit_id: "normative_154999"
+      unit_id: "normative_155426"
       source_span:
         start:
-          offset: 156219
-          line: 1665
+          offset: 156646
+          line: 1667
           column: 1
         end:
-          offset: 156662
-          line: 1665
+          offset: 157089
+          line: 1667
           column: 444
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 8409
+          offset: 8404
           line: 63
           column: 1
         end:
-          offset: 8430
+          offset: 8425
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8409"
+      unit_id: "normative_8404"
       source_span:
         start:
-          offset: 8458
+          offset: 8453
           line: 67
           column: 1
         end:
-          offset: 9478
+          offset: 9473
           line: 74
           column: 185
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135175
-          line: 1609
+          offset: 135602
+          line: 1611
           column: 1
         end:
-          offset: 135215
-          line: 1609
+          offset: 135642
+          line: 1611
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135217
-          line: 1611
+          offset: 135644
+          line: 1613
           column: 1
         end:
-          offset: 135502
-          line: 1611
+          offset: 135929
+          line: 1613
           column: 286
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135575
-          line: 1615
+          offset: 136002
+          line: 1617
           column: 1
         end:
-          offset: 135885
-          line: 1615
+          offset: 136312
+          line: 1617
           column: 311
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 135886
-          line: 1616
+          offset: 136313
+          line: 1618
           column: 1
         end:
-          offset: 136331
-          line: 1616
+          offset: 136758
+          line: 1618
           column: 446
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 136332
-          line: 1617
+          offset: 136759
+          line: 1619
           column: 1
         end:
-          offset: 136780
-          line: 1617
+          offset: 137207
+          line: 1619
           column: 449
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 136781
-          line: 1618
+          offset: 137208
+          line: 1620
           column: 1
         end:
-          offset: 137248
-          line: 1618
+          offset: 137675
+          line: 1620
           column: 468
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_135175"
+      unit_id: "normative_135602"
       source_span:
         start:
-          offset: 137249
-          line: 1619
+          offset: 137676
+          line: 1621
           column: 1
         end:
-          offset: 137701
-          line: 1619
+          offset: 138128
+          line: 1621
           column: 453
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_154999"
+      unit_id: "normative_155426"
       source_span:
         start:
-          offset: 154999
-          line: 1658
+          offset: 155426
+          line: 1660
           column: 1
         end:
-          offset: 155021
-          line: 1658
+          offset: 155448
+          line: 1660
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3027,5 +3027,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:486db630a131a4e8e0b597c2f734f8d28d77b2b17bb93f6f1b443543e0ec76ba"
-  generated_content_sha256: "sha256:c405eb987f4ad3ebb24a86f2e0db5fa8711c51fb72e6e5c0a9091c559e353509"
+    sha256: "sha256:2cb8df3f0d51fdd62a8fa3cc31b7fb4d646ca1f1315cbe892385eb3f41ce6830"
+  generated_content_sha256: "sha256:87e4ae6c94393c61170204256573eebfdcc82b472f7d9a10a8e15499d8cbe1aa"

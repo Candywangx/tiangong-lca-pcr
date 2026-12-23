@@ -152,12 +152,12 @@ process_inventory:
             ranges: []
         - row_id: lv_electricity
           role: "Matched low-voltage electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
-          property_unit: "Net calorific value / MJ"
-          description: "Apply the selected flow to attributable purchased low-voltage end-use electricity that matches the native supply definition. Use a distinct verified identity for another measured supply."
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Apply the selected flow to attributable purchased low-voltage end-use electricity that matches the native supply definition. Use a distinct verified identity for another measured supply. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately."
           amount:
             expression: "Attributable cohort exchange amount divided by Q"
             value_mode: "calculated_value"
@@ -522,7 +522,7 @@ data_sources:
     used_for: "Inventory measurement, system tracing, physical allocation and data quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0e26697a4b1f2a7967fe51d6e709bc4bdae2a90616ad34d2df8a03496d6f3de0"
+  source_sha256: "sha256:60359bdbb0c121ad78d7b1539279d549339b97daf8be7f7f67877c57cfe0206c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8023"
@@ -573,16 +573,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19340"
+    - unit_id: "normative_19561"
       family: "allocation"
       span:
         start:
-          offset: 19340
-          line: 260
+          offset: 19561
+          line: 262
           column: 1
         end:
-          offset: 20880
-          line: 268
+          offset: 21101
+          line: 270
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shared workshop load | Assign direct measurements first. Separate parent and subordinate meter readings into disjoint intervals and loads. Allocate only the remaining shared load with a documented physical driver that reflects measured demand, such as occupied equipment time within comparable measured load states. Include all jobs using that shared load in the driver total and reconcile allocations and unassigned load to the measured pool. Hold unexplained or unsupported portions open. | epa-lci |\n| a_attempts | rework, rejects and open work | Accumulate all attributable attempts and inspections against the same article or traced sublot. Include terminal rejects only when linked to the same closed cohort and carry open jobs and their burdens into the eventual eligible cohort. Exclude an unlinked failed job from the normalized numerator and disclose its separate burden. | epa-lci |\n| a_owner | physical returns and residues | Keep the billed service as sole quantitative reference. Track the owner article, usable returns and discarded items through their separate disposition. Reconcile ownership, supply and waste treatment across linked models to avoid duplicate burdens. Document independent product use evidence before assessing any multifunctionality. Disclose sales or recoveries separately from the measured inventory and leave substitution outside this inventory. | unsd-cpc3-2025; epa-lci |\n\n"
       headings:
@@ -601,12 +601,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19340
-              line: 260
+              offset: 19561
+              line: 262
               column: 1
             end:
-              offset: 19380
-              line: 260
+              offset: 19601
+              line: 262
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -621,16 +621,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27323"
+    - unit_id: "normative_27544"
       family: "validation"
       span:
         start:
-          offset: 27323
-          line: 297
+          offset: 27544
+          line: 299
           column: 1
         end:
-          offset: 28864
-          line: 307
+          offset: 29085
+          line: 309
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | contract and article | Reject absent or conflicting title, price basis, dedicated furnace identity, dry scope or evidence of complete accepted physical handback. Reject provider-owned goods and unrelated appliance, standalone valve or generic work orders. | unsd-cpc3-2025; unsd-isic4-2815; baso-offer; honeywell-zmi |\n| v_count | reference flow | Require a positive deduplicated Q, a complete linked acceptance and handback for each denominator item and one item per service reference. Flag mismatched lot, gate dates or release quantities. | unsd-cpc3-2025; baso-catalog |\n| v_balances | mass and electricity | Reperform the dry mass closure and meter reconciliation with the exact matching cohort, including open stock, rejected items and shared loads. Resolve unsupported differences and prevent double counting accepted items, residuals, packaging, power and linked transfers. | epa-lci |\n| v_identity | inventory and evidence | Flag incorrect flow identity, missing unit evidence and unsupported zero, range or estimate. Require verified native identity and property compatibility for an exchange represented as native. Report missing evidence and incomplete required checks. | epa-lci |\n| v_reuse | downstream model | Require gate and route comparability plus explicit ownership and burden linkage. Exclude operating, installation and performance estimates from this service result. | unsd-cpc3-2025; honeywell-zmi; epa-lci |\n\n"
       headings:
@@ -649,12 +649,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27323
-              line: 297
+              offset: 27544
+              line: 299
               column: 1
             end:
-              offset: 27345
-              line: 297
+              offset: 27566
+              line: 299
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -725,106 +725,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19340"
+      unit_id: "normative_19561"
       source_span:
         start:
-          offset: 19453
-          line: 264
+          offset: 19674
+          line: 266
           column: 1
         end:
-          offset: 19968
-          line: 264
+          offset: 20189
+          line: 266
           column: 516
     - pointer: "/allocation_rules/1"
       rule_id: "a_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_19340"
+      unit_id: "normative_19561"
       source_span:
         start:
-          offset: 19969
-          line: 265
+          offset: 20190
+          line: 267
           column: 1
         end:
-          offset: 20359
-          line: 265
+          offset: 20580
+          line: 267
           column: 391
     - pointer: "/allocation_rules/2"
       rule_id: "a_owner"
       identity_kind: "explicit"
-      unit_id: "normative_19340"
+      unit_id: "normative_19561"
       source_span:
         start:
-          offset: 20360
-          line: 266
+          offset: 20581
+          line: 268
           column: 1
         end:
-          offset: 20878
-          line: 266
+          offset: 21099
+          line: 268
           column: 519
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 27418
-          line: 301
+          offset: 27639
+          line: 303
           column: 1
         end:
-          offset: 27748
-          line: 301
+          offset: 27969
+          line: 303
           column: 331
     - pointer: "/validation_rules/1"
       rule_id: "v_count"
       identity_kind: "explicit"
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 27749
-          line: 302
+          offset: 27970
+          line: 304
           column: 1
         end:
-          offset: 28004
-          line: 302
+          offset: 28225
+          line: 304
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "v_balances"
       identity_kind: "explicit"
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 28005
-          line: 303
+          offset: 28226
+          line: 305
           column: 1
         end:
-          offset: 28323
-          line: 303
+          offset: 28544
+          line: 305
           column: 319
     - pointer: "/validation_rules/3"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 28324
-          line: 304
+          offset: 28545
+          line: 306
           column: 1
         end:
-          offset: 28623
-          line: 304
+          offset: 28844
+          line: 306
           column: 300
     - pointer: "/validation_rules/4"
       rule_id: "v_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 28624
-          line: 305
+          offset: 28845
+          line: 307
           column: 1
         end:
-          offset: 28862
-          line: 305
+          offset: 29083
+          line: 307
           column: 239
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -853,27 +853,27 @@ normative_context:
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19340"
+      unit_id: "normative_19561"
       source_span:
         start:
-          offset: 19340
-          line: 260
+          offset: 19561
+          line: 262
           column: 1
         end:
-          offset: 19380
-          line: 260
+          offset: 19601
+          line: 262
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27323"
+      unit_id: "normative_27544"
       source_span:
         start:
-          offset: 27323
-          line: 297
+          offset: 27544
+          line: 299
           column: 1
         end:
-          offset: 27345
-          line: 297
+          offset: 27566
+          line: 299
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -882,5 +882,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0e26697a4b1f2a7967fe51d6e709bc4bdae2a90616ad34d2df8a03496d6f3de0"
-  generated_content_sha256: "sha256:e7a16ca1431f127f58a72e5c207b1828a51b8633c667b0997de47ce1d9ca08a9"
+    sha256: "sha256:60359bdbb0c121ad78d7b1539279d549339b97daf8be7f7f67877c57cfe0206c"
+  generated_content_sha256: "sha256:9e95eacb3444c4c23460a64efde012a1a25625520fb9e465ab035d0e1362e14d"

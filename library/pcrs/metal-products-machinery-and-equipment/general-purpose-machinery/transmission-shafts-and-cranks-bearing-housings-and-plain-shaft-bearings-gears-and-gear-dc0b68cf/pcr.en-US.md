@@ -161,7 +161,7 @@ Record low-alloy steel wire used for onsite forming and joining of articulated-l
 
 Record purchased electricity consumed by cutting, forging, casting, drawing, bending, forming, dust collection, and directly associated equipment in this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy, or documented equipment-level allocation from the site meter when a dedicated submeter is unavailable
 - Value mode: Foreground record (`foreground_record`)
@@ -235,7 +235,7 @@ Calculation — Calculated from collected fuel carbon and oxidation records unde
 
 Record electricity used by machine tools, coolant circulation, chip handling, local extraction, and in-process inspection for the declared machining route.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy, or documented machine-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
@@ -320,7 +320,7 @@ Record spent oil-based cutting fluid removed from service and transferred for tr
 
 Record purchased electricity used by electric furnaces, induction equipment, controls, quench circulation, and associated extraction in the declared heat-treatment route.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented furnace-load allocation based on batch occupancy and cycle records
 - Value mode: Foreground record (`foreground_record`)
@@ -407,9 +407,9 @@ Calculation — Calculated from collected fuel carbon and oxidation records unde
 
 ###### Surface-treatment electricity (`surface_electricity`)
 
-Record electricity used by cleaning, bath heating, pumping, extraction, rectification, drying, and directly associated wastewater treatment for the declared surface route.
+Record electricity used by cleaning, bath heating, pumping, extraction, rectification, drying, and directly associated wastewater treatment for the declared surface route. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented line-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
@@ -494,7 +494,7 @@ Record dewatered metal-bearing sludge removed from treatment of surface-process 
 
 Record electricity used by assembly tools, joining equipment, test stands, final inspection, and directly associated handling.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)

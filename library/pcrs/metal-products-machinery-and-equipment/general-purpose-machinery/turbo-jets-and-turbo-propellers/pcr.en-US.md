@@ -160,7 +160,7 @@ Record the specific stainless-steel grade and received form consumed in foregrou
 
 Record metered electricity used by machining, forming, joining, heat treatment, ventilation, and directly attributable support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submeter energy or allocated facility meter energy
 - Value mode: Calculated value (`calculated_value`)
@@ -361,7 +361,7 @@ Record water supplied to cleaning, chemical milling, rinsing, quenching, or aque
 
 Record electricity used by baths, pumps, extraction, ovens, coating equipment, and wastewater handling attributable to surface treatment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submeter energy or allocated facility meter energy
 - Value mode: Calculated value (`calculated_value`)
@@ -415,7 +415,7 @@ Record the aqueous waste stream leaving surface treatment before off-site or on-
 
 Record electricity used by assembly tools, controlled environments, inspection, instrumentation, and directly attributable support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submeter energy or allocated facility meter energy
 - Value mode: Calculated value (`calculated_value`)

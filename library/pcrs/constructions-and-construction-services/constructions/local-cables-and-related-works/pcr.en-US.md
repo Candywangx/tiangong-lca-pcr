@@ -110,9 +110,11 @@ Receive and inspect actual cable reels, components and equipment against supplie
 
 ###### Diesel (`site_diesel`)
 
-Only actual petroleum-distillate diesel supplied to site engines with documented formulation, sulfur grade and supply interface. Use measured kg and batch net calorific value to express MJ; the database secondary mass ratio is not a fuel conversion factor. Biofuel carbon is separated.
+Only actual petroleum-distillate diesel supplied to site engines with documented formulation, sulfur grade and supply interface. Use measured kg and batch net calorific value to express MJ; verify batch properties independently of the platform conversion. Biofuel carbon is separated.
 
-- Selected flow: Diesel `fbd79004-188c-47a4-900b-96005d994690`
+Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Measured site-engine fuel energy; exclude transport already covered by a freight dataset
 - Value mode: Foreground record (`foreground_record`)

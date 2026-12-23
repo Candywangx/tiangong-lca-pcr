@@ -136,7 +136,7 @@ sync_with: pcr.en-US.md
 
 记录模塑、机加工、成形、焊接及可直接归属制造辅助设备的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按机器时间或经验证分表计量分配至合格部件的电力
 - 数值来源模式：计算值（`calculated_value`）
@@ -274,7 +274,7 @@ sync_with: pcr.en-US.md
 
 记录装配设备、分配至产品的洁净区设备、泄漏测试、功能测试和放行检验的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按经验证设备时间、洁净区占用或分表计量分配的电力
 - 数值来源模式：计算值（`calculated_value`）
@@ -341,7 +341,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格灭菌器械。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按灭菌装载内合格产品质量分配的计量电力
 - 数值来源模式：计算值（`calculated_value`）
@@ -410,7 +410,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格灭菌器械。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按灭菌装载内合格产品质量分配的计量电力
 - 数值来源模式：计算值（`calculated_value`）
@@ -508,7 +508,7 @@ sync_with: pcr.en-US.md
 
 记录归属于声明产品的成形、封合、贴标、检验和放行操作电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按包装线时间或产出件数分配的计量电力
 - 数值来源模式：计算值（`calculated_value`）

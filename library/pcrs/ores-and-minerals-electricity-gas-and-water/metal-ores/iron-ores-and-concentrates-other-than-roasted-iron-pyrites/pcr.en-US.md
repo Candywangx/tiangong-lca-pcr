@@ -120,8 +120,10 @@ Issued emulsion-explosive mass / D; only when this formulation is used. Add each
 
 Dry extracted ore mass / D; ore mass including gangue, not contained Fe; exclude barren overburden.
 
-- Selected flow: Iron ore, in ground `a41972a3-173d-4d12-8394-0a0da769234b`
-- Flow property / unit: Mass / kg
+Keep the dry mass of extracted ore including gangue. Available iron and hematite identities do not establish this whole-ore resource basis.
+
+- Selected flow: Iron ore, in ground
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Dry extracted ore mass / D; ore mass including gangue, not contained Fe; exclude barren overburden.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

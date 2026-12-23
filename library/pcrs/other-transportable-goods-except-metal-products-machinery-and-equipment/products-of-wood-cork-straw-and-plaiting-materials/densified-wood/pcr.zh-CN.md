@@ -145,7 +145,9 @@ content_maturity: authored_methodology
 
 使用液压机时纳入：该广义液压油身份仅用于实际矿物基础油配方和有记录的添加剂牌号。供应方交付及背景组成须匹配；通用身份不等于具体配方数据集。记录实测温度下的液体体积；只有质量记录时，除以同温度下该牌号实测、正且有限的密度，不假设通用密度。外部供油及未使用库存转入的新增油仅计一次，不计泵循环流量或每周期重复计入在用油；排出废油为单独输出，不从新油输入扣减。
 
-- 选定流：液压油 `30691a38-a947-4b41-991e-194f6c9aa88f`
+此工厂出厂流以质量（kg）为参考属性，体积为次级属性（每 kg 对应 0.00115 m3）。PCR 清单保留 m3。核对质量时，以体积乘以计量温度下独立实测的批次密度。仅在配方、供货路线和体积质量关系均与记录相符时绑定，否则另选相容流。不得从平台系数反推批次密度。
+
+- 选定流：液压油 `eafff56c-3487-4345-9f24-00429f61c556`
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 单位组：`93a60a57-a3c8-12da-a746-0800200c9a66`
 - 数量规则：按 `cp_hydraulic` 采集期间新增液压油体积V；V / D，单位为每 1 kg 参考流的m3
@@ -453,7 +455,7 @@ content_maturity: authored_methodology
 | validate_reference | finished_blank | 要求已核实木质材料身份及实际无树脂黄桦压缩定形、含水率、形状、净质量和供方/数量全部限定。不可用MDF、木芯胶合板、普通压胶板或宽泛人造板替代。参考输出恰好一行；物理身份核实不代表实测或背景链接完整。 | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |
 | validate_fixation | manufacture | 用配对质量/体积/含水及压缩、释放、调湿循环记录核对真实压缩定形；纯失水/天然高密度或未经测试的稳定性声明不合格。 | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |
 | validate_quantities | all inventory rows | 采用同一正的D、真实压力/温度/时间、水分和分阶段计量；未知数量及身份保持未决，不从历史数据捏造增强倍数。 | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |
-| validate_hydraulic | hydraulic_oil | 核实实际矿物配方、供应方/背景边界、原生体积m3基准及换算所需同温度实测正且有限密度。新油体积采用同一D；只有kg而无匹配密度的证据为不完整。废油保持单独质量输出及在用油实物库存平衡，不重复计循环量或净扣排油。 |  |
+| validate_hydraulic | hydraulic_oil | 核实实际矿物配方、供应方/背景边界、次级体积属性（m3）及换算所需同温度实测正且有限密度。新油体积采用同一D；只有kg而无匹配密度的证据为不完整。废油保持单独质量输出及在用油实物库存平衡，不重复计循环量或净扣排油。 |  |
 | validate_air | manufacture | 介质须匹配室外空气；不得用室内、平流层、长期或生物CO2吸收/修正流代替。颗粒物按不重叠区间；甲醇、甲醛和乙酸分别报告；新增物种不得藏于总VOC。 | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |
 | validate_balances | manufacture | 检查实物木材/水/碳平衡、内部交接等量及残差；分配份额只作用于相应负荷账。缺失背景兼容或测量覆盖应报告不完整。 | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |
 

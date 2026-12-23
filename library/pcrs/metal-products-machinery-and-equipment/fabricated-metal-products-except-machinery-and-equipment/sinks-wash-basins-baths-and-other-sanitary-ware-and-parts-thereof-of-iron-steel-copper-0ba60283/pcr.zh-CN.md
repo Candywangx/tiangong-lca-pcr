@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用成品或专用零件的净干质量；可拆卸运输包装不计入参考质量，应在清单中单独核算。 |
 | `metal_mass_measurement` | 金属投入、产品和金属废料 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 收货、领料、产出和废料质量应采用校准计量并使用一致的干基；未经核对，不得以名义设计质量代替实测产出。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量电量并按 1 kWh = 3.6 MJ 转换；声明是否包括内部发电和损耗。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量电量并按 1 kWh = 3.6 MJ 转换；声明是否包括内部发电和损耗。 |
 | `gas_reference_conditions` | 天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明气体体积的压力、温度及干/湿基，并一致采用有文件依据的换算基准。 |
 | `water_mass_conversion` | 工艺用水和清洗废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 原始记录为体积时，保留实测体积，仅在密度和温度假设有文件依据时换算为质量。 |
 
@@ -172,7 +172,7 @@ sync_with: pcr.en-US.md
 
 记录成形、连接、精加工、清洗、检验和包装设备使用的计量外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给生产订单或生产线的计量电量
 - 数值来源模式：前景记录（`foreground_record`）

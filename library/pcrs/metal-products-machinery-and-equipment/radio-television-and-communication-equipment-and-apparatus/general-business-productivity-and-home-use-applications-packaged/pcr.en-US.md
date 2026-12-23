@@ -96,7 +96,7 @@ When constructing a foreground data package, every required qualifier shall be s
 
 Electricity consumed by developer workstations and metered or allocated build, test, integration, and mastering infrastructure crosses the foreground boundary. Supplier or meter kWh are converted to MJ and allocated to the represented physical release.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum measured or supplier-recorded kWh for included release activities, convert by 3.6 MJ/kWh, allocate to the release, and divide by conforming packaged-product mass
 - Value mode: Calculated value (`calculated_value`)
@@ -129,7 +129,7 @@ Electricity consumed by developer workstations and metered or allocated build, t
 
 Electricity used by disc handling, verification, labelling, assembly, and retail packaging equipment is recorded separately from release-development electricity.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sum metered or allocated packaging-line kWh, convert by 3.6 MJ/kWh, and normalize by conforming packaged-product mass
 - Value mode: Calculated value (`calculated_value`)

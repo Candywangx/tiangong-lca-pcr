@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考成品以及以质量计量的材料或不合格品行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在录制、验证和后整理完成后，用经校准的秤确定净质量。参考产品质量不包括零售和配送包装。 |
 | `count_to_mass` | 以件数记录的生产数据 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 仅可使用同一生产批次实测的格式特定平均净质量把件数换算为质量；保留件数、抽样质量、样本量和计算过程。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 记录纳入批次的交付电力。保留电表 kWh 原始值；投影清单以 MJ 表示时按 1 kWh = 3.6 MJ 换算。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 记录纳入批次的交付电力。保留电表 kWh 原始值；投影清单以 MJ 表示时按 1 kWh = 3.6 MJ 换算。 |
 
 ## 5. 系统边界
 
@@ -126,8 +126,8 @@ sync_with: pcr.en-US.md
 
 记录纳入批次中录制或复制、验证、后整理以及可归属辅助设备消耗的交付电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：批次计量电力扣除有记录的非生产负荷；共用电表无法细分时按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

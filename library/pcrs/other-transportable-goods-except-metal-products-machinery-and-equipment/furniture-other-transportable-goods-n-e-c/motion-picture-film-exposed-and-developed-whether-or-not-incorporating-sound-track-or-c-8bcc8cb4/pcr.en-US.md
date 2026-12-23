@@ -133,7 +133,9 @@ One supplied developing-agent powder for on-site D-96/D-96R preparation. Record 
 
 Anhydrous Na2SO3 for the actual developer and F-5 mixes; one external purchase total with non-additive recipe subaccounts. Native Product/Mass identity has CAS7757-83-7 and no fixed supplier/geography/route; photo-grade suitability and purity remain supplier checks. Sodium hydrosulfite and metabisulfite are different chemicals.
 
-- Selected flow: Sodium sulfite `4fbdce66-c23d-4890-b16e-d53c39afa224`
+Verify sodium sulfite grade and mass basis, including hydration and solution concentration. Exclude bisulfite and metabisulfite.
+
+- Selected flow: Sodium sulfite `b52e5a0a-75f6-4f96-8972-73811e95fede`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Previously calculated I_row = A_row / Q from cp_materials, per 1 kg reference flow; the single Section 8 calculation result, without further division.
 - Value mode: `calculated_value`

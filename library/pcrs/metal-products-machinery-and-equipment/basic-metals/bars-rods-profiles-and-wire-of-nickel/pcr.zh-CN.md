@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品、镍进料、前体及镍废料 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的秤测定净干质量；托盘、线轴和运输包装不属于所售产品质量时应予扣除。 |
-| `electricity_energy` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表读数，并按 1 kWh = 3.6 MJ 换算；披露是否纳入辅助负荷和共用产线负荷。 |
+| `electricity_energy` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表读数，并按 1 kWh = 3.6 MJ 换算；披露是否纳入辅助负荷和共用产线负荷。 |
 | `gas_volume` | 气态天然气投入 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量气体体积及参考温度和压力；换算至同一参考条件前不得比较或汇总体积。 |
 | `water_and_chemical_mass` | 工艺用水和氢氧化钠投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录交付质量；对于溶液应披露浓度并单独计算干化学品质量，不得将溶液质量视为纯试剂质量。 |
 | `wastewater_volume` | 含镍表面处理废水 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 计量分流废水体积，并在具有实质影响时报告镍浓度、处理去向、回用比例及参考条件。 |
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：批次归属的计量电力，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
@@ -257,7 +257,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按循环或批次归属的计量电力，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
@@ -360,7 +360,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按操作归属的计量电力，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）

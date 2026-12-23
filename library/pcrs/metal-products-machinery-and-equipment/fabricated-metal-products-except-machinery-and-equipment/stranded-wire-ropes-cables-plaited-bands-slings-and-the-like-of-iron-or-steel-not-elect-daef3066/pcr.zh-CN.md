@@ -112,7 +112,7 @@ sync_with: pcr.en-US.md
 
 电力驱动所声明电表边界内的加工、检验、通风和包装设备。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量归属于报告期生产的电力，从 kWh 换算并按合格产品净质量归一化
 - 数值来源模式：计算值（`calculated_value`）

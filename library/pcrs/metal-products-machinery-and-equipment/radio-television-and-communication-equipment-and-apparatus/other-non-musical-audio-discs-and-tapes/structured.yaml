@@ -91,7 +91,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Record delivered electricity for the included campaign. Preserve metered kWh and convert with 1 kWh = 3.6 MJ when the projected inventory is expressed in MJ."
 process_map:
@@ -148,11 +148,11 @@ process_inventory:
             ranges: []
         - row_id: recording_electricity
           role: "Delivered electricity for recording and verification"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record delivered electricity consumed by recording or replication, verification, finishing, and attributable auxiliary equipment during the included campaign."
           amount:
             expression: "metered campaign electricity less documented non-production loads, allocated under section 7 when a shared meter cannot be subdivided"
@@ -374,7 +374,7 @@ data_sources:
     used_for: "Official CPC 47699 product-classification identity and separation from CPC 47691 and 47692 sibling categories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3c7533e4eb25a67336d8ed6fa7d2b2bfc312048584e96d76900c6eec116a79f7"
+  source_sha256: "sha256:aedd231407785a9eff5909e2aa7e722044241c3cc025323dedf09ccfed6ad2a7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5174"
@@ -425,15 +425,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13863"
+    - unit_id: "normative_13884"
       family: "allocation"
       span:
         start:
-          offset: 13863
+          offset: 13884
           line: 195
           column: 1
         end:
-          offset: 14737
+          offset: 14758
           line: 203
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | shared equipment and meters | Avoid allocation by recording route-, line-, campaign-, or time-resolved activity. Subtract documented idle and non-production loads before normalization. |  |\n| `allocation_rule_2` | multiple recorded-media products in one campaign | When subdivision is not practicable and products use the same operations, allocate shared burdens by accepted finished-product mass; separately measured route-specific inputs and rejects remain directly assigned. |  |\n| `allocation_rule_3` | recovered rejects or saleable secondary outputs | Apply no avoided-burden credit inside the foreground inventory. Report the measured output mass, destination, and any external recycling or substitution scenario separately. |  |\n\n"
@@ -453,11 +453,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13863
+              offset: 13884
               line: 195
               column: 1
             end:
-              offset: 13903
+              offset: 13924
               line: 195
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -473,15 +473,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19862"
+    - unit_id: "normative_19883"
       family: "validation"
       span:
         start:
-          offset: 19862
+          offset: 19883
           line: 234
           column: 1
         end:
-          offset: 21211
+          offset: 21232
           line: 245
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | product identity | Reject a data package whose output is music, an audiobook, text-based media, video, software, unrecorded media, or digital-only audio. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_2` | reference flow | Require exactly 1 kg net accepted finished-media output after normalization and require all reference-flow qualifiers. |  |\n| `validation_rule_3` | route consistency | Require either the optical input and optical reject rows or the magnetic input and magnetic reject rows; reject a mixed route unless the dataset reports separately normalized route shares and inventories. |  |\n| `validation_rule_4` | UUID and units | Require state-100 UUID identity for each UUID-bearing row, Mass in kg for mass rows, and delivered electricity in MJ after documented kWh conversion. |  |\n| `validation_rule_5` | inventory completeness | Require campaign-aligned accepted output, applicable blank-medium input, electricity, reject accounting, calculation records, and treatment destination disclosure. |  |\n| `validation_rule_6` | packaging | Confirm that retail and distribution packaging is excluded from reference product mass or is represented by separate atomic flows under an explicitly expanded boundary. |  |\n\n"
@@ -501,11 +501,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19862
+              offset: 19883
               line: 234
               column: 1
             end:
-              offset: 19884
+              offset: 19905
               line: 234
               column: 23
           text: "## 9. Validation Rules"
@@ -603,118 +603,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_13863"
+      unit_id: "normative_13884"
       source_span:
         start:
-          offset: 13976
+          offset: 13997
           line: 199
           column: 1
         end:
-          offset: 14189
+          offset: 14210
           line: 199
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_13863"
+      unit_id: "normative_13884"
       source_span:
         start:
-          offset: 14190
+          offset: 14211
           line: 200
           column: 1
         end:
-          offset: 14482
+          offset: 14503
           line: 200
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_13863"
+      unit_id: "normative_13884"
       source_span:
         start:
-          offset: 14483
+          offset: 14504
           line: 201
           column: 1
         end:
-          offset: 14735
+          offset: 14756
           line: 201
           column: 253
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 19957
+          offset: 19978
           line: 238
           column: 1
         end:
-          offset: 20166
+          offset: 20187
           line: 238
           column: 210
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 20167
+          offset: 20188
           line: 239
           column: 1
         end:
-          offset: 20331
+          offset: 20352
           line: 239
           column: 165
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 20332
+          offset: 20353
           line: 240
           column: 1
         end:
-          offset: 20585
+          offset: 20606
           line: 240
           column: 254
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 20586
+          offset: 20607
           line: 241
           column: 1
         end:
-          offset: 20781
+          offset: 20802
           line: 241
           column: 196
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 20782
+          offset: 20803
           line: 242
           column: 1
         end:
-          offset: 20999
+          offset: 21020
           line: 242
           column: 218
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 21000
+          offset: 21021
           line: 243
           column: 1
         end:
-          offset: 21209
+          offset: 21230
           line: 243
           column: 210
   diagnostics:
@@ -744,26 +744,26 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13863"
+      unit_id: "normative_13884"
       source_span:
         start:
-          offset: 13863
+          offset: 13884
           line: 195
           column: 1
         end:
-          offset: 13903
+          offset: 13924
           line: 195
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19862"
+      unit_id: "normative_19883"
       source_span:
         start:
-          offset: 19862
+          offset: 19883
           line: 234
           column: 1
         end:
-          offset: 19884
+          offset: 19905
           line: 234
           column: 23
 projection_metadata:
@@ -773,5 +773,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3c7533e4eb25a67336d8ed6fa7d2b2bfc312048584e96d76900c6eec116a79f7"
-  generated_content_sha256: "sha256:741690a606b768a64f0b5215b0d309d894032d38b21fdfcb4d323cb5054efa93"
+    sha256: "sha256:aedd231407785a9eff5909e2aa7e722044241c3cc025323dedf09ccfed6ad2a7"
+  generated_content_sha256: "sha256:ad71cbf9f3fe1a0c6f61614c13a784577941dfb189450e0c409ed02279dc30ac"

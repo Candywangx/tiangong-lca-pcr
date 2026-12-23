@@ -90,7 +90,7 @@ measurement_rules:
     applies_to: "electricity and purchased heat"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Convert metered kWh to MJ using 3.6 MJ per kWh and preserve the meter boundary; do not convert purchased heat to fuel without evidence."
   - id: exhaust_test_basis
@@ -206,10 +206,10 @@ process_inventory:
             ranges: []
         - row_id: component_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity for included component operations and their allocated auxiliaries."
           amount:
@@ -449,10 +449,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity for assembly, washing, coating, drying, handling, and allocated auxiliaries."
           amount:
@@ -566,10 +566,10 @@ process_inventory:
             ranges: []
         - row_id: test_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for test-cell equipment, controls, ventilation, pumps, and allocated auxiliaries."
           amount:
@@ -974,7 +974,7 @@ data_sources:
     used_for: "Original-text functional-unit dimensions, data-quality and verification expectations, cut-off avoidance, and allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5bed9b5b3c901feff4d09492520f2dc7d20847c03b2bde158b22b72418928b61"
+  source_sha256: "sha256:7dbe4d4d0549fa2d434d70a81bb1dcf3c25877f054c7c5c8312d3dd1fcfa4239"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5186"
@@ -1025,15 +1025,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28034"
+    - unit_id: "normative_28097"
       family: "allocation"
       span:
         start:
-          offset: 28034
+          offset: 28097
           line: 534
           column: 1
         end:
-          offset: 29244
+          offset: 29307
           line: 543
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | separable engine models, lines, or process steps | First subdivide meters, batches, lines, test cells, rework, and waste records wherever technically feasible. | `jrc-2025-ef-method-key-aspects` |\n| `allocation_physical` | unavoidable shared burdens | When subdivision is not feasible, allocate using a causal physical driver such as machine time, test duration, metered energy, processed mass, or engine count; document the driver and calculation. | `jrc-2025-ef-method-key-aspects` |\n| `allocation_recycling` | metal scrap and recovered materials | Record scrap as a waste output at the foreground boundary and apply the chosen downstream recycling method consistently outside this inventory; do not subtract avoided primary production from foreground input quantities. | `jrc-2025-ef-method-key-aspects` |\n| `allocation_test_sampling` | sampled acceptance tests | Allocate sampled-test fuel, electricity, and emissions across the exact production lot represented by the sampling plan, preserving rejected-engine and retest burdens. | `rouhento-2018-diesel-engine-lca` |\n\n"
@@ -1053,11 +1053,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28034
+              offset: 28097
               line: 534
               column: 1
             end:
-              offset: 28074
+              offset: 28137
               line: 534
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1073,15 +1073,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38065"
+    - unit_id: "normative_38128"
       family: "validation"
       span:
         start:
-          offset: 38065
+          offset: 38128
           line: 583
           column: 1
         end:
-          offset: 39853
+          offset: 39916
           line: 595
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference product | The product shall be a new complete CPC 43123 compression-ignition piston engine for non-rail vehicle propulsion, with all required qualifiers declared. | `un-cpc-3-0-structure-2025` |\n| `validation_reference_mass` | reference flow | The output `reference_engine_output` shall equal 1 kg after normalization and use the same declared dry or wet state as every denominator. | `jrc-2025-ef-method-key-aspects` |\n| `validation_inventory_atomicity` | process inventory | Every exchange shall represent one atomic material, chemical, energy, waste, or emission flow; combined utilities, fuels, wastes, or emission groups are nonconforming. | `jrc-2025-ef-method-key-aspects` |\n| `validation_boundary_completeness` | system boundary | All producer-controlled and outsourced manufacturing stages shall be included or explicitly disclosed with upstream links and quantified data gaps. | `jrc-2025-ef-method-key-aspects` |\n| `validation_test_traceability` | factory acceptance test | Fuel, electricity, emission measurements, sampling plan, retests, and represented production mass shall reconcile by engine serial or lot. | `eu-reg-582-2011-consolidated-2021` |\n| `validation_allocation` | shared burdens | Subdivision attempts, chosen physical driver, allocation calculation, and sensitivity to material alternatives shall be documented. | `jrc-2025-ef-method-key-aspects` |\n| `validation_no_unverified_ranges` | all exchanges | Site-specific collection remains mandatory unless a reviewed range with compatible boundary, functional unit, product state, and at least two independent original sources is added later. | `jrc-2025-ef-method-key-aspects` |\n\n"
@@ -1101,11 +1101,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38065
+              offset: 38128
               line: 583
               column: 1
             end:
-              offset: 38087
+              offset: 38150
               line: 583
               column: 23
           text: "## 9. Validation Rules"
@@ -1177,144 +1177,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_28034"
+      unit_id: "normative_28097"
       source_span:
         start:
-          offset: 28147
+          offset: 28210
           line: 538
           column: 1
         end:
-          offset: 28366
+          offset: 28429
           line: 538
           column: 220
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_28034"
+      unit_id: "normative_28097"
       source_span:
         start:
-          offset: 28367
+          offset: 28430
           line: 539
           column: 1
         end:
-          offset: 28655
+          offset: 28718
           line: 539
           column: 289
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_28034"
+      unit_id: "normative_28097"
       source_span:
         start:
-          offset: 28656
+          offset: 28719
           line: 540
           column: 1
         end:
-          offset: 28978
+          offset: 29041
           line: 540
           column: 323
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_test_sampling"
       identity_kind: "explicit"
-      unit_id: "normative_28034"
+      unit_id: "normative_28097"
       source_span:
         start:
-          offset: 28979
+          offset: 29042
           line: 541
           column: 1
         end:
-          offset: 29242
+          offset: 29305
           line: 541
           column: 264
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 38160
+          offset: 38223
           line: 587
           column: 1
         end:
-          offset: 38390
+          offset: 38453
           line: 587
           column: 231
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 38391
+          offset: 38454
           line: 588
           column: 1
         end:
-          offset: 38615
+          offset: 38678
           line: 588
           column: 225
     - pointer: "/validation_rules/2"
       rule_id: "validation_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 38616
+          offset: 38679
           line: 589
           column: 1
         end:
-          offset: 38877
+          offset: 38940
           line: 589
           column: 262
     - pointer: "/validation_rules/3"
       rule_id: "validation_boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 38878
+          offset: 38941
           line: 590
           column: 1
         end:
-          offset: 39119
+          offset: 39182
           line: 590
           column: 242
     - pointer: "/validation_rules/4"
       rule_id: "validation_test_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 39120
+          offset: 39183
           line: 591
           column: 1
         end:
-          offset: 39359
+          offset: 39422
           line: 591
           column: 240
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 39360
+          offset: 39423
           line: 592
           column: 1
         end:
-          offset: 39573
+          offset: 39636
           line: 592
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validation_no_unverified_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 39574
+          offset: 39637
           line: 593
           column: 1
         end:
-          offset: 39851
+          offset: 39914
           line: 593
           column: 278
   diagnostics:
@@ -1344,26 +1344,26 @@ normative_context:
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28034"
+      unit_id: "normative_28097"
       source_span:
         start:
-          offset: 28034
+          offset: 28097
           line: 534
           column: 1
         end:
-          offset: 28074
+          offset: 28137
           line: 534
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38065"
+      unit_id: "normative_38128"
       source_span:
         start:
-          offset: 38065
+          offset: 38128
           line: 583
           column: 1
         end:
-          offset: 38087
+          offset: 38150
           line: 583
           column: 23
 projection_metadata:
@@ -1373,5 +1373,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5bed9b5b3c901feff4d09492520f2dc7d20847c03b2bde158b22b72418928b61"
-  generated_content_sha256: "sha256:e1a2dde7af5534c91325f10d0dbac611f89a2825894486212ec327eae649eafe"
+    sha256: "sha256:7dbe4d4d0549fa2d434d70a81bb1dcf3c25877f054c7c5c8312d3dd1fcfa4239"
+  generated_content_sha256: "sha256:75a6cd0ca073c06e2d1055b8be3ea0e704ea7f5841a8d3a8bf647f0bf329b664"

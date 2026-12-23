@@ -204,7 +204,7 @@ inclusion_condition: supplied SD card; record capacity; host-owned media are out
 
 Meter assembly, calibration, recording or host-interface test and rework energy; include allocated facility electricity
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`

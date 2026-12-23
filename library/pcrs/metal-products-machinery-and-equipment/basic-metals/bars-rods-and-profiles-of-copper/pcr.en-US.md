@@ -111,7 +111,7 @@ Record externally supplied cathode copper. A site receiving billet or same-categ
 
 Record electricity for all included production and treatment operations. Exclude electricity embedded in upstream product datasets.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to the reference-product production system
 - Value mode: Foreground record (`foreground_record`)

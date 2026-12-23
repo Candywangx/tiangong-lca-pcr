@@ -333,9 +333,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Actual imported water; do not subtract internal reuse from an import meter."
+          description: "Actual imported water; do not subtract internal reuse from an import meter. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "W_pool / Q; W_pool = attributed sum_i V_in_i*rho_in_i."
             value_mode: "foreground_record"
@@ -1500,7 +1500,7 @@ data_sources:
     used_for: "Subdivision before causal allocation; PCR equations are declared foreground design, no complete-standard conformity claim"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a0c509464222878d0a07e75fc94ce0c7235469551e3add35e481992392ab413e"
+  source_sha256: "sha256:bfedd8df726565ecb709e065385c3c396a0cc8768c3875098a45e419a0a2c341"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4284"
@@ -1551,16 +1551,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53303"
+    - unit_id: "normative_53534"
       family: "allocation"
       span:
         start:
-          offset: 53303
-          line: 805
+          offset: 53534
+          line: 807
           column: 1
         end:
-          offset: 58369
-          line: 814
+          offset: 58600
+          line: 816
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| denominator | service_output | Prospectively fix one same-SKU same-configuration reporting pool and retain every idle/closed/failed/zero-sale interval. Q is the count of DISTINCT original pack IDs with final-valid acceptance at the disclosed closure, not cell count, transaction count, revenue or gross handover. A returned original resold after revocation has one eventual service, with all attempts in its original pool. Later revocation removes that original ID from Q even without physical return; pure price adjustment with acceptance valid does not. Replace the original numerator/fates/denominator version using actual event dates; do not count corrections in a new cohort. Entirely zero-Q pools remain unnormalizable with raw totals and are merged only by a prospectively stated same-configuration rule. |  |\n| shared | store_sale; hygiene; residual; takeback | Prefer physical subdivision/meters. Split each actual source j into measured disjoint active/idle/fixed numerator pools R_j_k, sum_k equal the parent in one source unit. Use one fixed same-unit driver per pool across ALL beneficiaries: lighting/premises=reserved floor m2*h; security active/continuous/standby=protected floor m2*h; hygiene=actual cleaned m2; storage=occupied/reserved shelf m3*h; checkout active=actual processing seconds including failed/reversed attempts; checkout idle/fixed/startup=reserved checkout-position seconds, whose interval ownership is resolved by each beneficiary actual reserved display m3 divided by all-beneficiary reserved display m3. The resulting seconds alone are the driver, not seconds+m3. Gateway/ICT active power=actual attributable transmitted bytes; gateway fixed/idle power=reserved subscriber-position*h with ownership resolved by those same interval display-volume shares. Administration active source=actual task seconds including returns/failures; admin fixed/idle device source=reserved workstation-position*h with that same display-reservation ownership. Telecom, monitoring and payment/bookkeeping provider service numerators follow their own cp_support_services drivers and exclude already assigned on-site power/capital. Allocate each R_j_k*d_j_k_p/sum_all_b d_j_k_b once; retain closed/failure/zero-sale periods. Known positive full drivers required; no source disappears for zero/unknown driver. Program-isolated takeback pools use only the takeback alpha, not this second driver. Subtract a submeter only if its physical circuit is contained in its parent; different IDs do not establish disjointness. | ghg-product-2011 |\n| lifetime | premises; shelving; manual_trolley; manual_pallet_jack; checkout; gateway_asset; security_asset; admin_asset; takeback_bin | Each asset card instance binds ONE actual asset a and one homogeneous model/BOM/full-package vector V_a_v in version v. For an open life use f_a_p_v=e_a_p_v/L_a_v; e is actual pool p exposure, L is evidenced expected TOTAL lifetime exposure over ALL actual beneficiaries in the exact same driver unit. At retirement use E_a=sum_all_p e_a_p and f_a_p_final=e_a_p/E_a for EVERY historical pool. E_a must be known positive; preserve zero-exposure periods and investigate unjustified unassigned exposures. Replace every prior allocation with f_new*V_new, recording DeltaV_a_p=f_a_p_new*V_a_new-f_a_p_old*V_a_old row by row only for matching exchange/property/unit and physical source boundary; do not add Delta as a fresh full manufacture. Revise all original pools and their Q versions. Cumulative fractions<=1 in every version and sum=1 at final closure. Different model/BOM/maintenance/full vectors cannot accumulate under one Item(s) card: create distinct actual model-specific cards/rows and source vectors before completeness. Premises driver=reserved usable m2*h; shelf=reserved usable storage m3*h; trolley/pallet jack=reserved rated payload kg*h; checkout/network/admin terminal=reserved device-position*h; security system=protected floor m2*h; bin=reserved admitted waste capacity kg*h. Idle/closed reservation stays with all actual reserved beneficiaries. Unknown lifetime, positive-total driver or full vector blocks completeness. | ghg-product-2011 |\n| single_normalization | all inventory rows | Keep raw measured totals, attributed source numerators and final inventory distinct. Every final exchange is its attributed numerator/Q once. Restore any provider normalized module to its evidenced original raw denominator/pool/version, deduplicate exact source IDs against core and other modules, add only compatible same-flow/property/unit raw numerators and divide by the common Q once. Keep failed_pack and AC among core numerators. No kg+MJ sums, no raw+normalized sums, no manufacture fraction on top of a full-life package fraction and no waste-recycling substitution credit. Physical satellites external_pack/external_partial/external_spent are non-characterized custody records only; failed_pack is always an actual background-linked input. |  |\n\n"
       headings:
@@ -1579,12 +1579,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53303
-              line: 805
+              offset: 53534
+              line: 807
               column: 1
             end:
-              offset: 53343
-              line: 805
+              offset: 53574
+              line: 807
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1599,16 +1599,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91653"
+    - unit_id: "normative_91884"
       family: "validation"
       span:
         start:
-          offset: 91653
-          line: 859
+          offset: 91884
+          line: 861
           column: 1
         end:
-          offset: 93240
-          line: 867
+          offset: 93471
+          line: 869
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| identity_gate | all inventory rows | Before a complete dataset bind each unverified row to an actual Tiangong flow and matching property/unit, type, state and provider/treatment boundary. Preserve historical identity observation limits. Confirm AC supplier geography/year/voltage/mix separately; its generic UUID does not supply a grid model. Exact product specification, paperboard full BOM and pack-count service remain mandatory even with a generic flow UUID. |  |\n| closure_gate | all processes | Reconcile goods-only count, new-cell count, source ownership, all waste stocks/dispatch, receipt paper, cleaning formulation-origin mass and all-beneficiary meter allocation. Counts, kg and service Q never substitute each other. Unknown is not zero; missing absence evidence, unresolved leak, provider gap, unsupported asset exposure or denominator<=0 prevents complete normalized data. Record actual uncertainty and calibration; no invented numerical acceptance limits. |  |\n| additional_gate | all processes | Every actual additional material, energy, package, repair, transport or emission must have one named state-specific atomic card, executable raw protocol and calculation, responsibility and aligned Chinese before claiming completeness. Presence/absence survey covers all conditional cards including no-sale periods and third-party takeback. Candidate methodology is not scientific approval, legal compliance, a whole-product footprint or complete GHG-standard conformity. |  |\n\n"
       headings:
@@ -1627,12 +1627,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91653
-              line: 859
+              offset: 91884
+              line: 861
               column: 1
             end:
-              offset: 91675
-              line: 859
+              offset: 91906
+              line: 861
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1820,93 +1820,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "denominator"
       identity_kind: "explicit"
-      unit_id: "normative_53303"
+      unit_id: "normative_53534"
       source_span:
         start:
-          offset: 53416
-          line: 809
+          offset: 53647
+          line: 811
           column: 1
         end:
-          offset: 54234
-          line: 809
+          offset: 54465
+          line: 811
           column: 819
     - pointer: "/allocation_rules/1"
       rule_id: "shared"
       identity_kind: "explicit"
-      unit_id: "normative_53303"
+      unit_id: "normative_53534"
       source_span:
         start:
-          offset: 54235
-          line: 810
+          offset: 54466
+          line: 812
           column: 1
         end:
-          offset: 55968
-          line: 810
+          offset: 56199
+          line: 812
           column: 1734
     - pointer: "/allocation_rules/2"
       rule_id: "lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_53303"
+      unit_id: "normative_53534"
       source_span:
         start:
-          offset: 55969
-          line: 811
+          offset: 56200
+          line: 813
           column: 1
         end:
-          offset: 57566
-          line: 811
+          offset: 57797
+          line: 813
           column: 1598
     - pointer: "/allocation_rules/3"
       rule_id: "single_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_53303"
+      unit_id: "normative_53534"
       source_span:
         start:
-          offset: 57567
-          line: 812
+          offset: 57798
+          line: 814
           column: 1
         end:
-          offset: 58367
-          line: 812
+          offset: 58598
+          line: 814
           column: 801
     - pointer: "/validation_rules/0"
       rule_id: "identity_gate"
       identity_kind: "explicit"
-      unit_id: "normative_91653"
+      unit_id: "normative_91884"
       source_span:
         start:
-          offset: 91748
-          line: 863
+          offset: 91979
+          line: 865
           column: 1
         end:
-          offset: 92217
-          line: 863
+          offset: 92448
+          line: 865
           column: 470
     - pointer: "/validation_rules/1"
       rule_id: "closure_gate"
       identity_kind: "explicit"
-      unit_id: "normative_91653"
+      unit_id: "normative_91884"
       source_span:
         start:
-          offset: 92218
-          line: 864
+          offset: 92449
+          line: 866
           column: 1
         end:
-          offset: 92726
-          line: 864
+          offset: 92957
+          line: 866
           column: 509
     - pointer: "/validation_rules/2"
       rule_id: "additional_gate"
       identity_kind: "explicit"
-      unit_id: "normative_91653"
+      unit_id: "normative_91884"
       source_span:
         start:
-          offset: 92727
-          line: 865
+          offset: 92958
+          line: 867
           column: 1
         end:
-          offset: 93238
-          line: 865
+          offset: 93469
+          line: 867
           column: 512
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1935,27 +1935,27 @@ normative_context:
           column: 160
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53303"
+      unit_id: "normative_53534"
       source_span:
         start:
-          offset: 53303
-          line: 805
+          offset: 53534
+          line: 807
           column: 1
         end:
-          offset: 53343
-          line: 805
+          offset: 53574
+          line: 807
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91653"
+      unit_id: "normative_91884"
       source_span:
         start:
-          offset: 91653
-          line: 859
+          offset: 91884
+          line: 861
           column: 1
         end:
-          offset: 91675
-          line: 859
+          offset: 91906
+          line: 861
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1964,5 +1964,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a0c509464222878d0a07e75fc94ce0c7235469551e3add35e481992392ab413e"
-  generated_content_sha256: "sha256:8778ca7645b15fc4b6bbc4edf8c1483683effe89472016c59f35580924d4cd7a"
+    sha256: "sha256:bfedd8df726565ecb709e065385c3c396a0cc8768c3875098a45e419a0a2c341"
+  generated_content_sha256: "sha256:e1548f91d0c48ee9fa2962e983ed2edb9b7118d86278ad25bdc9cf5f1870709b"

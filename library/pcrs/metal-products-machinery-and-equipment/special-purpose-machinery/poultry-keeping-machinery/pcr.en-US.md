@@ -153,8 +153,10 @@ Meter only attributable work of this stage and document factory intake voltage, 
 
 Only untreated clean uncoated steel cutting offcuts leaving the process; record destination.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
-- Flow property / unit: Mass / kg
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_metal.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

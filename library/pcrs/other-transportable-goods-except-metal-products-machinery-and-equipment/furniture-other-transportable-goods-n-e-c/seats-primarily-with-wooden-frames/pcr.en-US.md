@@ -249,9 +249,11 @@ Conditional only for an actually purchased cleaner such as the supplier-qualifie
 
 ###### Paper-backed abrasive sheet (`abrasive_paper`)
 
-One supplied paper-backed abrasive sheet for raw-wood or intercoat sanding. The native Product at-plant family sets no grit, abrasive mineral or resin; declare actual paper, abrasive, binder, measured mass and supplier burden. A textile belt or loose grit needs another physical card, not this paper identity.
+One supplied paper-backed abrasive sheet for raw-wood or intercoat sanding. The paper-backed sheet description sets no grit, abrasive mineral or resin; declare actual paper, abrasive, binder, measured mass and supplier burden. A textile belt or loose grit needs another physical card, not this paper identity.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Use this flow only for paper-backed sanding consumables used in furniture manufacture in China. Record the actual backing, abrasive and binder as one supplied article. Other sites or applications require a matching flow.
+
+- Selected flow: Sandpaper `b09187da-c3cb-49e6-9b07-9e4ff091fd74`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: A / Q; A is the attributed manufacturing exchange vector. This is the sole division in section 8; collect raw values with cp_material.
 - Value mode: `calculated_value`

@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 
 记录切割、机加工、模塑、增材制造及局部抽排所耗电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或经核实设备功率乘以分配运行时间
 - 数值来源模式：前景记录（`foreground_record`）
@@ -296,7 +296,7 @@ sync_with: pcr.en-US.md
 
 记录表面处理、清洗、干燥和装配设备所耗电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或经核实设备功率乘以分配运行时间
 - 数值来源模式：前景记录（`foreground_record`）
@@ -359,7 +359,7 @@ sync_with: pcr.en-US.md
 
 记录热处理设备和专用控制系统所耗电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或经核实设备功率乘以分配运行时间
 - 数值来源模式：前景记录（`foreground_record`）
@@ -426,7 +426,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 放行灭菌装载产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按放行装载质量分配的分表计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -506,7 +506,7 @@ sync_with: pcr.en-US.md
 
 记录检验、包装、标签和专用受控环境所耗电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或经核实设备功率乘以分配运行时间
 - 数值来源模式：前景记录（`foreground_record`）

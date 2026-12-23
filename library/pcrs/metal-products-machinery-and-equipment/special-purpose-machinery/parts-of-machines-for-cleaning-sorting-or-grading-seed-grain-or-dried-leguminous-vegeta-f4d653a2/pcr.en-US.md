@@ -579,10 +579,12 @@ Actual supplied local food-grade lubricating oil and its own completed configura
 
 ###### Local petroleum hydraulic-fluid charge (`hydfluid`)
 
-Only actual compatible >=70% petroleum-oil hydraulic preparation for a non-food-contact drive circuit. Measure native Volume/m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no food-grade approval is inferred.
+Only actual compatible >=70% petroleum-oil hydraulic preparation for a non-food-contact drive circuit. Measure volume in m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no food-grade approval is inferred.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable native-unit amount divided by accepted configured-part net mass.
 - Value mode: foreground_record
 - Specificity: site_specific
@@ -714,10 +716,12 @@ Actual DI supply through compatible ion-exchange/RO interface, own conductivity/
 
 ###### Retained supplied petroleum hydraulic-fluid charge (`retained_hydfluid`)
 
-Only actual compatible >=70% petroleum-oil hydraulic preparation for a non-food-contact drive circuit. Measure native Volume/m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no food-grade approval is inferred. Record only actual measured charge retained in the accepted shipped part assembly, distinct from consumed trials and returns; empty circuits and catalogue options do not establish included fill.
+Only actual compatible >=70% petroleum-oil hydraulic preparation for a non-food-contact drive circuit. Measure volume in m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no food-grade approval is inferred. Record only actual measured charge retained in the accepted shipped part assembly, distinct from consumed trials and returns; empty circuits and catalogue options do not establish included fill.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable native-unit amount divided by accepted configured-part net mass.
 - Value mode: foreground_record
 - Specificity: site_specific

@@ -58,7 +58,7 @@ Product and gate — 1 kg of the reference product output row `reference_product
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to the measured net mass of complete factory-accepted equipment. Exclude removable transport packaging from reference product mass and report its inputs separately. |
-| `electricity_energy_conversion` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before conversion; convert kWh to MJ using 1 kWh = 3.6 MJ and disclose grid geography, voltage and loss boundary. |
+| `electricity_energy_conversion` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before conversion; convert kWh to MJ using 1 kWh = 3.6 MJ and disclose grid geography, voltage and loss boundary. |
 | `gas_volume_conditions` | `natural_gas` and `industrial_oxygen` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the reference temperature and pressure for each gas volume. Do not convert natural-gas volume to energy without a documented net calorific value applicable to the supplied gas. |
 | `water_mass_basis` | `process_water` and `hydrostatic_test_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured mass or convert measured volume with a documented density and retain the original volume, density and conditions. |
 | `material_mass_reconciliation` | material inputs, reference product and metal scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile received material, net product, returned material, measured scrap and inventory change over the same production order and period; explain unreconciled differences. |
@@ -150,7 +150,7 @@ Record copper tubing only for products whose declared tube material is copper or
 
 Record metered electricity attributable to cutting, forming, machining, joining, assembly, ventilation, inspection, testing and packing. Facility overhead is included only through the documented allocation rule.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated purchased electricity converted from retained kWh records
 - Value mode: Foreground record (`foreground_record`)
@@ -294,8 +294,10 @@ Output measurement — fixed reference output of 1 kg net accepted equipment.
 
 Record measured ferrous plate, section and machining offcuts leaving the process as scrap. Keep grade segregation, contamination, internal return, external receiver and recycling or treatment route with the record.
 
-- Selected flow: Scrap steel `c3fc5605-baa3-4b25-9934-ecf7fcbc72da`
-- Flow property / unit: Mass / kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured scrap transferred off site after subtracting material returned to stock or reused in the same product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

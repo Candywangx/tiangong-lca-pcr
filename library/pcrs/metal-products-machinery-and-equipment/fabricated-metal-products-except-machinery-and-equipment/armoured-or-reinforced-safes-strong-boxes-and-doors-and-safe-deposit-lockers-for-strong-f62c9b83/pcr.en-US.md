@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | mr_reference_product_mass | finished_secure_storage_product | Mass (93a60a56-a3c8-11da-a746-0800200b9a66) | kg | Determine calibrated net finished-product mass after final assembly and before external transport packaging; normalize the released product total to 1000 kg. |
 | mr_material_and_waste_mass | all material inputs and solid or liquid waste outputs | Mass (93a60a56-a3c8-11da-a746-0800200b9a66) | kg | Use receiving, batch, issue, return, and waste records reconciled to stock change; report wet or dry basis and composition when it changes interpretation. |
-| mr_electricity | purchased and on-site electricity | Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66) | MJ | Record metered delivered electricity by process; if the meter reports kWh, retain the original reading and convert with 1 kWh = 3.6 MJ. |
+| mr_electricity | purchased and on-site electricity | Net calorific value (93a60a56-a3c8-11da-a746-0800200c9a66) | MJ | Record metered delivered electricity by process; if the meter reports kWh, retain the original reading and convert with 1 kWh = 3.6 MJ. |
 | mr_process_water | process_water | Mass (93a60a56-a3c8-11da-a746-0800200b9a66) | kg | Use a mass reading or convert a metered volume with documented density and temperature assumptions; do not merge process water with wastewater. |
 | mr_particulate | welding_particulate | Mass (93a60a56-a3c8-11da-a746-0800200b9a66) | kg | Prefer source testing or capture-system mass balance; where an emission factor is necessary, match the actual welding process and consumable and disclose the factor source and controls. |
 
@@ -151,8 +151,8 @@ Electricity crosses the process boundary to operate cutting, forming, extraction
 
 Calculation — Record delivered electricity and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
 
-- Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
-- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
+- Selected flow: Electricity, alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200c9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
 - Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -178,8 +178,10 @@ Offcuts and rejected steel parts leave fabrication as a separately measured wast
 
 Calculation — Measure dispatched scrap by scale ticket and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
 
-- Selected flow: Scrap steel c3fc5605-baa3-4b25-9934-ecf7fcbc72da
-- Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
+Use the steel waste flow at generation. Retain grade, coating, contamination and destination. Exclude internal reuse and material already counted as a separate swarf stream.
+
+- Selected flow: Metal scrap, steel `260c813e-2f33-46a4-a9f1-48ddb292864e`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -254,8 +256,8 @@ Electricity crosses the process boundary for mixing, filling, curing support, fi
 
 Calculation — Record delivered electricity and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
 
-- Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
-- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
+- Selected flow: Electricity, alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200c9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
 - Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -340,8 +342,8 @@ Electricity crosses the process boundary for pretreatment equipment, booths, ext
 
 Calculation — Record delivered electricity for the applicable finishing route and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
 
-- Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
-- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
+- Selected flow: Electricity, alternating current 455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca
+- Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200c9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
 - Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)

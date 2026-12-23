@@ -56,7 +56,7 @@ Quantity basis — measured net mass of 1 accepted delivered item
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure the net mass of the one complete contracted equipment delivery that passed the declared acceptance basis; disclose the item count, the modules that jointly constitute the item, retained fluids, and the exclusion of delivery packaging from net mass. |
 | `mass_accounting` | materials, intermediate products, wastes, packaging, and oils | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured or reconciled dry/net mass as applicable; record moisture, retained fluid, coating, and packaging conventions and reconcile material inputs to product, waste, and measured loss. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ; disclose voltage level, geography, losses, and meter boundary. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ; disclose voltage level, geography, losses, and meter boundary. |
 | `gas_volume` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Report volume at the supplier or meter reference conditions and disclose temperature, pressure, and any conversion to the reference conditions. |
 | `allocation_consistency` | shared facility records | applicable row property | row reference unit | Use one reporting period and one documented driver for each shared-meter disaggregation; the driver must be physically related to the consuming operation and must not double count idle or rework burdens. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
@@ -118,8 +118,8 @@ Record the issued mass of carbon steel plate that crosses into in-house cutting,
 
 Record metered or physically disaggregated purchased electricity for cutting, forming, welding, machining, extraction, and local support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: meter reading or shared-meter allocation to accepted fabrication work orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -285,8 +285,8 @@ Record electricity for electrochemical reactions, pumps, ventilation, extraction
 
 Source basis — per 1 reference item and disclosed treated surface area.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: treatment-line meter reading or physical allocation by operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -473,8 +473,8 @@ Record electricity for assembly tools, lifting, electronics integration, softwar
 
 Source basis — per 1 assembled equipment configuration.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: assembly-area meter reading or documented physical allocation to the work order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -523,8 +523,8 @@ Source basis — per assembly output.
 
 Record electricity consumed by the equipment under test, simulators, loads, instrumentation, cooling, and test-area support during required acceptance tests.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: dedicated meter reading or power-time integration over the documented test sequence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

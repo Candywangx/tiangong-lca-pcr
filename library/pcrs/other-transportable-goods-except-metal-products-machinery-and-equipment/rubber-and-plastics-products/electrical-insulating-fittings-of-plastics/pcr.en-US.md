@@ -108,10 +108,12 @@ The following atomic exchanges apply only when actually evidenced; occurrence at
 
 ###### Nylon 6-6 (`pa66_compound`)
 
-Entire purchased preformulated unreinforced nonconductive PA66 granule supply, including supplier-added pigment/stabilizer, counted once. Native PA66 synonyms and Mass agree; no CAS, grade, granule form, additives, manufacturing route or geography is fixed. Its35499 classification is imprecise chemistry metadata, not a contrary chemical identity. Supplier formulation, actual delivery form and upstream provider must be compatible; the general chemical-resistance comment is not a test claim. Internal regrind remains a separate physical/vector subledger, not this purchase.
+Entire purchased preformulated unreinforced nonconductive PA66 granule supply, including supplier-added pigment/stabilizer, counted once. Verify the grade, granule form and production route. Supplier formulation, actual delivery form and upstream provider must be compatible; the general chemical-resistance comment is not a test claim. Internal regrind remains a separate physical/vector subledger, not this purchase.
 
-- Selected flow: Nylon 6-6 `f4655f45-e177-42e9-8746-f91670315292`
-- Flow property / unit: Mass / kg
+Use only when the supplier covers the full unreinforced compound including additives. A neat resin dataset alone requires separate formulation evidence. Exclude PA6 and glass-filled grades.
+
+- Selected flow: Nylon 6-6 `5b2a994b-a7c1-4ce3-b650-2ae15ae2631f`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use the single stored normalization result from section8; the linked protocol first retains undivided raw quantity, actual conditions and cohort attribution.
 - Value mode: calculated_value
 - Specificity: site_specific

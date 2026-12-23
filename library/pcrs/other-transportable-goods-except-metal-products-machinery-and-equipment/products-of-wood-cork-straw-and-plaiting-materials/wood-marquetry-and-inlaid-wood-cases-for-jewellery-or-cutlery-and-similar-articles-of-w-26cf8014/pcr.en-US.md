@@ -143,8 +143,10 @@ Purchased grid electricity at the low-voltage consumer meter (<1 kV). Include ca
 
 One paper-backed sanding abrasive consumable. Confirm actual abrasive mineral, backing, binder, grit and supplier; quantify whole consumable mass, not bulk aluminium oxide. Generic abrasive-paper identity is conditional on actual paper construction; cloth belts are excluded.
 
-- Selected flow: Abrasive paper, at plant `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+Verify the supplier, backing and abrasive grade for this application. A sanding consumable specific to furniture manufacture in China does not establish this supply.
+
+- Selected flow: Paper-backed abrasive sheet
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Collected batch exchange / accepted net finished-ornament batch mass; record using cp_materials.
 - Value mode: foreground_record
 - Specificity: site_specific

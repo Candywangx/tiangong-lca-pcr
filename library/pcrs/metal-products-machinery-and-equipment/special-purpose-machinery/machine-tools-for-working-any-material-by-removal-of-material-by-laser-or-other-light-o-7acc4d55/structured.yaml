@@ -141,9 +141,9 @@ process_inventory:
           name: "Electric motor"
           flow_type: "product"
           flow_ref:
-            uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
+            uuid: "eb4e9abb-abd4-4f75-84a8-638c4d845e85"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net mass of each complete electric motor installed in the accepted configuration, aggregated as one exchange of this exact flow."
+          description: "Record the net mass of each complete electric motor installed in the accepted configuration, aggregated as one exchange of this exact flow. Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_bom_mass."
             value_mode: "calculated_value"
@@ -416,7 +416,7 @@ data_sources:
     used_for: "CPC 44211 identity and adjacent subclass exclusions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7f014a600e01ee7de61066f5fc84d3e51b74ed200b6cadb65bd0b7436a13a19a"
+  source_sha256: "sha256:a505d0242fbf340995ab81dbf776e037105ed12e4c3dbc5a5cffd6957b05b4a4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4645"
@@ -467,16 +467,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13802"
+    - unit_id: "normative_14149"
       family: "allocation"
       span:
         start:
-          offset: 13802
-          line: 226
+          offset: 14149
+          line: 228
           column: 1
         end:
-          offset: 14573
-          line: 234
+          offset: 14920
+          line: 236
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct` | all foreground exchanges | Attribute BOM masses, meters, work orders, and waste tickets directly to the accepted machine configuration before using allocation. |  |\n| `allocation_shared` | shared site records | Subdivide by process or meter. If subdivision is unavailable, use a documented causal driver such as machine-hours or measured equipment load; disclose the driver and sensitivity. |  |\n| `allocation_scrap` | steel scrap and coating waste | Report the waste exchange at the foreground boundary without subtracting an unverified recycling credit. Model any downstream recovery in the receiving waste-treatment dataset. |  |\n\n"
       headings:
@@ -495,12 +495,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13802
-              line: 226
+              offset: 14149
+              line: 228
               column: 1
             end:
-              offset: 13842
-              line: 226
+              offset: 14189
+              line: 228
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -515,16 +515,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19459"
+    - unit_id: "normative_19806"
       family: "validation"
       span:
         start:
-          offset: 19459
-          line: 263
+          offset: 19806
+          line: 265
           column: 1
         end:
-          offset: 20404
-          line: 273
+          offset: 20751
+          line: 275
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference flow | Verify one accepted configuration, M in kg, the packaging exclusion, and the exact 1 kg output normalization. |  |\n| `validate_inventory` | inventory | Reject combined or selector flows, missing collection protocols, unconverted per-machine amounts, and route-specific exchanges hidden in notes. |  |\n| `validate_bom` | component inputs | Reconcile installed quantities and masses to the as-built BOM and explain substitutions, rework, and rejected components. |  |\n| `validate_waste` | waste outputs | Verify waste identity, tare removal, attribution, destination, and absence of unverified avoided-burden credits. |  |\n| `validate_completeness` | data package | Fail completion when the declared technology route or included factory operation lacks its concrete inputs, wastes, and direct emissions. |  |\n\n"
       headings:
@@ -543,12 +543,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19459
-              line: 263
+              offset: 19806
+              line: 265
               column: 1
             end:
-              offset: 19481
-              line: 263
+              offset: 19828
+              line: 265
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -619,106 +619,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_13802"
+      unit_id: "normative_14149"
       source_span:
         start:
-          offset: 13915
-          line: 230
+          offset: 14262
+          line: 232
           column: 1
         end:
-          offset: 14103
-          line: 230
+          offset: 14450
+          line: 232
           column: 189
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_13802"
+      unit_id: "normative_14149"
       source_span:
         start:
-          offset: 14104
-          line: 231
+          offset: 14451
+          line: 233
           column: 1
         end:
-          offset: 14334
-          line: 231
+          offset: 14681
+          line: 233
           column: 231
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_13802"
+      unit_id: "normative_14149"
       source_span:
         start:
-          offset: 14335
-          line: 232
+          offset: 14682
+          line: 234
           column: 1
         end:
-          offset: 14571
-          line: 232
+          offset: 14918
+          line: 234
           column: 237
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 19554
-          line: 267
+          offset: 19901
+          line: 269
           column: 1
         end:
-          offset: 19710
-          line: 267
+          offset: 20057
+          line: 269
           column: 157
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 19711
-          line: 268
+          offset: 20058
+          line: 270
           column: 1
         end:
-          offset: 19896
-          line: 268
+          offset: 20243
+          line: 270
           column: 186
     - pointer: "/validation_rules/2"
       rule_id: "validate_bom"
       identity_kind: "explicit"
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 19897
-          line: 269
+          offset: 20244
+          line: 271
           column: 1
         end:
-          offset: 20061
-          line: 269
+          offset: 20408
+          line: 271
           column: 165
     - pointer: "/validation_rules/3"
       rule_id: "validate_waste"
       identity_kind: "explicit"
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 20062
-          line: 270
+          offset: 20409
+          line: 272
           column: 1
         end:
-          offset: 20216
-          line: 270
+          offset: 20563
+          line: 272
           column: 155
     - pointer: "/validation_rules/4"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 20217
-          line: 271
+          offset: 20564
+          line: 273
           column: 1
         end:
-          offset: 20402
-          line: 271
+          offset: 20749
+          line: 273
           column: 186
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -747,27 +747,27 @@ normative_context:
           column: 157
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13802"
+      unit_id: "normative_14149"
       source_span:
         start:
-          offset: 13802
-          line: 226
+          offset: 14149
+          line: 228
           column: 1
         end:
-          offset: 13842
-          line: 226
+          offset: 14189
+          line: 228
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19459"
+      unit_id: "normative_19806"
       source_span:
         start:
-          offset: 19459
-          line: 263
+          offset: 19806
+          line: 265
           column: 1
         end:
-          offset: 19481
-          line: 263
+          offset: 19828
+          line: 265
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -776,5 +776,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7f014a600e01ee7de61066f5fc84d3e51b74ed200b6cadb65bd0b7436a13a19a"
-  generated_content_sha256: "sha256:a42e05b2d60568a41fd1746af0cf1da86a3b61358355e7cc5fe83988c892d4de"
+    sha256: "sha256:a505d0242fbf340995ab81dbf776e037105ed12e4c3dbc5a5cffd6957b05b4a4"
+  generated_content_sha256: "sha256:ec81307ede868e17fac87b3ae5614b25b14564f3cb9ab3f1e608dbb762fbfb6d"
