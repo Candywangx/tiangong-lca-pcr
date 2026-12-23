@@ -99,9 +99,9 @@ measurement_rules:
   - id: provider_basis
     applies_to: "feed_kcl; hydraulic_oil; electricity; cleaning_water"
     required_property_ref:
-      name: "Native reference property"
+      name: "Verified exchange property"
       uuid: ""
-    required_unit: "native unit"
+    required_unit: "inventory unit"
     rule: "Separate physical identity from supplier background quantity. For Volume/m3 define solid/bulk/liquid basis, packing, temperature, moisture and measured compatible density; native secondary property ratios supply no density. Match electricity CN/<1kV/user mix; other supplies need compatible verified links."
   - id: air_basis
     applies_to: "pm25; pm2510; pm10plus; ammonia_air; water_vapour"
@@ -193,9 +193,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
-          property_unit: "Volume / m3"
-          description: "Conditional whole purchased petroleum-oil-compatible hydraulic-fluid formulation for the actual roller-pressure circuit. The native lubricant classification is under preparations containing at least 70% petroleum oils, while its broad comment also mentions synthetic base oil: require actual supplier composition compatible with that category; do not extend this identity to water-glycol or synthetic-ester hydraulic fluids. Record oil grade, complete additives, actual replacements/top-ups, opening/closing circuit inventory and losses. Native reference Volume/m3 has no route or geography limit; match actual supplier temperature/volume definition and independently measured density when mass is needed. Secondary coefficients are not measured density. Do not inventory the base oil and additives again as duplicate purchases."
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Conditional whole purchased petroleum-oil-compatible hydraulic-fluid formulation for the actual roller-pressure circuit. The native lubricant classification is under preparations containing at least 70% petroleum oils, while its broad comment also mentions synthetic base oil: require actual supplier composition compatible with that category; do not extend this identity to water-glycol or synthetic-ester hydraulic fluids. Record oil grade, complete additives, actual replacements/top-ups, opening/closing circuit inventory and losses. Check the origin and refining route for the measured volume in m3; match actual supplier temperature/volume definition and independently measured density when mass is needed. Secondary coefficients are not measured density. Do not inventory the base oil and additives again as duplicate purchases. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Collect the actual attributable complete-period quantity using cp_maintenance; report per 1 kg reference flow only with positive B. No default amount."
             value_mode: "foreground_record"
@@ -598,7 +598,7 @@ dataset_production:
         - sahut-compaction-1999
     - id: provider_conversion
       applies_to: "feed_kcl; hydraulic_oil; cleaning_water"
-      rule: "Keep physical kg and provider-native m3 separately. Use independently measured corresponding mass/volume density for the identical material, packing, moisture and temperature definition; do not use a database secondary coefficient or an unrelated patent density. Resolve unknown provider basis before claiming a complete background link."
+      rule: "Keep physical kg and measured inventory volume in m3 separately. Use independently measured corresponding mass/volume density for the identical material, packing, moisture and temperature definition; do not use a database secondary coefficient or an unrelated patent density. Resolve unknown provider basis before claiming a complete background link."
       inputs:
         - cp_feed
         - cp_maintenance
@@ -721,18 +721,18 @@ data_sources:
     used_for: "Equipment-maker original: dry pressure agglomeration, stages, fines/oversize circulation and dust control; historical qualitative support. Figure includes optional humidification/coating, excluded here; no productivity, yield, density, energy or zero-effluent assertion becomes a default or demonstrated absence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ae5f043d5d4f51d72cb2086b3ecba4f7a6b7e74c43158d58cac35473cf8ce3e6"
+  source_sha256: "sha256:217a8b6d990009926e00ff8276cd464bd68c477c67c66aadd825fe34e50c0ae2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7217"
+    - unit_id: "normative_7221"
       family: "system_boundary"
       span:
         start:
-          offset: 7217
+          offset: 7221
           line: 61
           column: 1
         end:
-          offset: 9475
+          offset: 9479
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased AS/KCl particles, actual hydraulic-fluid formulation and cleaning water at receipt; metered delivered electricity |\n| starting_condition_role | Foreground upstream-product interface, not a cradle-to-gate cut-off |\n| product_classification_scope | Only the dry binderless uncoated AS/KCl composite-granule subset of NK excluding KNO3 |\n| recursive_input_rule | External same-category material requires measured quantity, history and compatible provider; internal mixture/compacts/fines remain equal two-sided transfers, no second purchase or credit |\n| upstream_dataset_requirement | Link actual feed manufacture, conditioning, utilities, maintenance materials, inbound transport and external waste treatment; disclose missing providers, do not erase burdens |\n| disclosure | Site/period, complete stage coverage, stock/WIP/burden carryover, capital and transport boundaries, exclusions, sampling, grade and provider basis |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_stages | compact | Include actual reception, feed preparation, weighing/mixing, force feeding, roller hydraulics, crushing, sizing, classification, all recirculation passes, dust control, storage, bulk loading and final release. Aggregate one foreground unit while retaining separate stage records. | toray-nk-compaction-2019; sahut-compaction-1999 |\n| boundary_actual | all inventory rows | No intentional binder/water/coating/thermal route is modelled. Ancillary contained cleaning and maintenance remain actual exchanges. Additional observed exchanges or chemical transformations require source-supported atomic extension and review; an exclusion cannot hide an operated stage. | eu-jrc-lvic-aaf-2007; toray-nk-compaction-2019 |\n| boundary_capital | compact | Declare actual capital/equipment scope and any exclusion rationale with sensitivity. If included, retain measured asset quantity, materials, service period, capacity and allocation separately from operational service; no fictitious per-kg machine mass or default life. External transport and treatment cannot be implied by feed identity. | sahut-compaction-1999 |\n\n"
@@ -752,11 +752,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7217
+              offset: 7221
               line: 61
               column: 1
             end:
-              offset: 7238
+              offset: 7242
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -772,16 +772,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27382"
+    - unit_id: "normative_27869"
       family: "allocation"
       span:
         start:
-          offset: 27382
-          line: 346
+          offset: 27869
+          line: 348
           column: 1
         end:
-          offset: 28717
-          line: 354
+          offset: 29204
+          line: 356
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | compact | Subdivide by actual SKU/state/route and stage meters before allocation. Share common electricity/maintenance by documented measured causation or service duty; retain complete failed and idle burden pools and justify any residual allocation. No default economic/mass fraction. | toray-nk-compaction-2019; sahut-compaction-1999 |\n| allocation_physical | all inventory rows | Keep the complete unallocated physical mass/water/element and internal-transfer ledger separate from the attributed environmental-burden ledger. Never multiply physical product outlets or paired internal transfers by an allocation fraction. Internal returns carry their existing burdens and extra processing energy; no avoided-feed credit. | toray-nk-compaction-2019; sahut-compaction-1999 |\n| allocation_outputs | reject_nk; captured_dust; waste_oil | No routine co-product is presumed. Classify each actual external output once by function, legal/receiver status and composition. A sold off-grade fertilizer or recovered oil product needs separately reviewed identity and allocation; do not silently call it waste or automatically assign substitution credit. | toray-nk-compaction-2019; sahut-compaction-1999 |\n\n"
       headings:
@@ -800,12 +800,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27382
-              line: 346
+              offset: 27869
+              line: 348
               column: 1
             end:
-              offset: 27422
-              line: 346
+              offset: 27909
+              line: 348
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -820,16 +820,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40874"
+    - unit_id: "normative_41374"
       family: "validation"
       span:
         start:
-          offset: 40874
-          line: 389
+          offset: 41374
+          line: 391
           column: 1
         end:
-          offset: 42867
-          line: 399
+          offset: 43367
+          line: 401
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | nk_product | Require exactly one final product reference row with compatible broad NK identity and Mass/kg. Verify actual AS/KCl composite-granule state/route, no KNO3 or intentional P/pesticide, positive unique B and all qualifiers. Native broad identity is not universal methodology coverage. | un-cpc-3-2025; toray-nk-compaction-2019 |\n| validate_period | all inventory rows | Check raw totals, failed/zero-output coverage, stock/WIP and burden carryover, internal return equality and one normalization. B=0 cannot yield a normalized inventory. Every collection protocol belongs to compact and covers its actual linked rows. | toray-nk-compaction-2019; sahut-compaction-1999 |\n| validate_physics | all inventory rows | Reconcile complete physical wet/dry mass, molecular/structural/free water, actual species, N/K/S/Cl and oil/additive carbon independently of allocated burdens. No balance-residual emissions, reaction water or hidden assumed outlet. Reject incompatible real reactions or additional routes until reviewed. | toray-nk-compaction-2019 |\n| validate_links | feed_kcl; hydraulic_oil; electricity; cleaning_water; reject_nk; cleaning_effluent; humidity_uptake | Verify provider-native quantities and complete treatment/transport links separately from identities. Explicit electricity CN/user-mix/voltage limits apply only to that record. An ordinary auxiliary identity gap requires disclosure and dataset repair, not deletion or automatic methodology demotion. | sahut-compaction-1999 |\n| validate_air | pm25; pm2510; pm10plus; ammonia_air; water_vapour | Verify actual outdoor species/subcompartment, sampling/volume bases and non-overlapping bins. Total PM is a check, not an added fourth exchange. Separate captured dust, indoor exposure and environmental releases. A maker pollution assertion does not establish measured absence. | sahut-compaction-1999 |\n\n"
       headings:
@@ -848,12 +848,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40874
-              line: 389
+              offset: 41374
+              line: 391
               column: 1
             end:
-              offset: 40896
-              line: 389
+              offset: 41396
+              line: 391
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -872,194 +872,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_stages"
       identity_kind: "explicit"
-      unit_id: "normative_7217"
+      unit_id: "normative_7221"
       source_span:
         start:
-          offset: 8336
+          offset: 8340
           line: 76
           column: 1
         end:
-          offset: 8697
+          offset: 8701
           line: 76
           column: 362
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_actual"
       identity_kind: "explicit"
-      unit_id: "normative_7217"
+      unit_id: "normative_7221"
       source_span:
         start:
-          offset: 8698
+          offset: 8702
           line: 77
           column: 1
         end:
-          offset: 9078
+          offset: 9082
           line: 77
           column: 381
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_capital"
       identity_kind: "explicit"
-      unit_id: "normative_7217"
+      unit_id: "normative_7221"
       source_span:
         start:
-          offset: 9079
+          offset: 9083
           line: 78
           column: 1
         end:
-          offset: 9473
+          offset: 9477
           line: 78
           column: 395
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_27382"
+      unit_id: "normative_27869"
       source_span:
         start:
-          offset: 27495
-          line: 350
+          offset: 27982
+          line: 352
           column: 1
         end:
-          offset: 27857
-          line: 350
+          offset: 28344
+          line: 352
           column: 363
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_27382"
+      unit_id: "normative_27869"
       source_span:
         start:
-          offset: 27858
-          line: 351
+          offset: 28345
+          line: 353
           column: 1
         end:
-          offset: 28294
-          line: 351
+          offset: 28781
+          line: 353
           column: 437
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_27382"
+      unit_id: "normative_27869"
       source_span:
         start:
-          offset: 28295
-          line: 352
+          offset: 28782
+          line: 354
           column: 1
         end:
-          offset: 28715
-          line: 352
+          offset: 29202
+          line: 354
           column: 421
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 40969
-          line: 393
+          offset: 41469
+          line: 395
           column: 1
         end:
-          offset: 41330
-          line: 393
+          offset: 41830
+          line: 395
           column: 362
     - pointer: "/validation_rules/1"
       rule_id: "validate_period"
       identity_kind: "explicit"
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 41331
-          line: 394
+          offset: 41831
+          line: 396
           column: 1
         end:
-          offset: 41671
-          line: 394
+          offset: 42171
+          line: 396
           column: 341
     - pointer: "/validation_rules/2"
       rule_id: "validate_physics"
       identity_kind: "explicit"
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 41672
-          line: 395
+          offset: 42172
+          line: 397
           column: 1
         end:
-          offset: 42046
-          line: 395
+          offset: 42546
+          line: 397
           column: 375
     - pointer: "/validation_rules/3"
       rule_id: "validate_links"
       identity_kind: "explicit"
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 42047
-          line: 396
+          offset: 42547
+          line: 398
           column: 1
         end:
-          offset: 42492
-          line: 396
+          offset: 42992
+          line: 398
           column: 446
     - pointer: "/validation_rules/4"
       rule_id: "validate_air"
       identity_kind: "explicit"
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 42493
-          line: 397
+          offset: 42993
+          line: 399
           column: 1
         end:
-          offset: 42865
-          line: 397
+          offset: 43365
+          line: 399
           column: 373
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7217"
+      unit_id: "normative_7221"
       source_span:
         start:
-          offset: 7217
+          offset: 7221
           line: 61
           column: 1
         end:
-          offset: 7238
+          offset: 7242
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7217"
+      unit_id: "normative_7221"
       source_span:
         start:
-          offset: 7266
+          offset: 7270
           line: 65
           column: 1
         end:
-          offset: 8263
+          offset: 8267
           line: 72
           column: 164
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27382"
+      unit_id: "normative_27869"
       source_span:
         start:
-          offset: 27382
-          line: 346
+          offset: 27869
+          line: 348
           column: 1
         end:
-          offset: 27422
-          line: 346
+          offset: 27909
+          line: 348
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40874"
+      unit_id: "normative_41374"
       source_span:
         start:
-          offset: 40874
-          line: 389
+          offset: 41374
+          line: 391
           column: 1
         end:
-          offset: 40896
-          line: 389
+          offset: 41396
+          line: 391
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1068,5 +1068,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ae5f043d5d4f51d72cb2086b3ecba4f7a6b7e74c43158d58cac35473cf8ce3e6"
-  generated_content_sha256: "sha256:df6f2381cc53ba2c1a71fddeec40748fdeef59926832fcc74838bd4fdcb06930"
+    sha256: "sha256:217a8b6d990009926e00ff8276cd464bd68c477c67c66aadd825fe34e50c0ae2"
+  generated_content_sha256: "sha256:295ef84ae0244f686dd8ddffd5976c5886910b52897752312afcbc5efaae75e9"

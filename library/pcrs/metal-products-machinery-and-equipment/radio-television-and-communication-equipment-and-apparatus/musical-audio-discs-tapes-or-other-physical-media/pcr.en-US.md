@@ -600,9 +600,11 @@ When purchased paper labels are attached to media: count and weigh them; declare
 
 - inclusion_condition: When purchased paper labels are attached to media
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
 
-- Flow property / unit: Mass / kg; property `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
+
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 
 - Amount rule: Net campaign quantity converted by the measurement rules and divided by accepted media mass (kg)
 

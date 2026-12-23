@@ -609,9 +609,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Independent fresh-water import at the cleaning inlet; direct mass or measured volume times matching measured density. Exclude internal recirculation and water already in purchased formulation. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label."
+          description: "Independent fresh-water import at the cleaning inlet; direct mass or measured volume times matching measured density. Exclude internal recirculation and water already in purchased formulation. Only actual identified physical exchanges are active. A candidate here does not establish occurrence, chemical composition, supplier scope or UUID. Before completeness, inspect the actual work order, purchases, equipment and dispatch records; prove absence or bind this exact identity and add a separate bilingual card for every other actual substance, component, fuel, refrigerant, carrier or emission. Never replace an unknown exchange with an aggregate label. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Measured exclusive or once-attributed raw quantity of this exact exchange / N; cp_split_support."
             value_mode: "calculated_value"
@@ -1296,7 +1296,7 @@ data_sources:
     used_for: "Function/reference-flow definition, transparent partial boundary and process subdivision/allocation. The specific retail service boundary/drivers here are PCR operational choices supported by declared collection; no whole-standard conformance claim."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d6acf5fb05072cb37e8e7e04b55f2ba86d1c08315693c911228e9cc58f591529"
+  source_sha256: "sha256:c2be198a4ad186a1ff8bd004e5c8fb4cbbb4ece475c83b678dc04e6aa87a0ad7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5321"
@@ -1347,16 +1347,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52391"
+    - unit_id: "normative_52622"
       family: "allocation"
       span:
         start:
-          offset: 52391
-          line: 639
+          offset: 52622
+          line: 641
           column: 1
         end:
-          offset: 58093
-          line: 650
+          offset: 58324
+          line: 652
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all inventory rows | First subdivide/submeter the SKU holding zone and checkout operation. Assign measured SKU-specific water, wrapping and loss directly. Retain burdens of spoiled stock and failed sales in the SKU cohort; do not allocate them to an imaginary saleable coproduct. | ghg-product-standard |\n| a_shared | electricity; premises; rack; checkout; cleaning | Subdivide/submeter first. For residual holding/premises/rack pools use actual occupied area-hours of every beneficiary in that same pool and period, so d_all is the sum of actual all-beneficiary drivers, not full-floor theoretical capacity. Retain idle, closed-store and empty-display burdens in the pool and allocate to the period beneficiaries by these shares. Checkout pools use all beneficiary transaction seconds including failed and reversal operations; cleaning uses actual beneficiary cleaned area-events. For a zero-driver interval, carry its unavoidable availability/standby burden into the same asset/zone documented operating-cycle pool and allocate over that complete cycle, including off-season and zero-sale cohorts. Predeclare cycle dates, retain every interval and reconcile all allocated shares to the complete measured pool. If the full cycle still has no beneficiary driver, or recorded drivers are not causally representative, do not invent a denominator or discard load: report the pool unresolved and block complete dataset status. This common-pool attribution does not multiply the complete rack/can manufacturing or retirement quantities: those use exactly one lifetime share under a_asset_ledger. The asset protocol aggregation and card equations describe that same single attribution, not a second multiplication. | ghg-product-standard |\n| a_assets | rack; watering_can; premises; checkout | For complete steel rack and HDPE can inputs use manufacturing-gate measured complete-asset mass only, with their documented actual lifetime beneficiary shares. Do not include repair mass or retirement in that manufacturing input/background. Whole-asset retirement is a distinct measured waste output attributed with the same lifetime shares. Missing asset mass/lifetime/service quantities prevent completion; no invented defaults. Premises and checkout service lifecycle boundaries remain explicit and must not include these movable assets. | ghg-product-standard |\n| a_maintenance | rack; watering_can; rack_retirement; can_retirement | Each actual repair is a separately dated event with actual replacement component/material, work, energy and removed-part waste identities, quantities and supplier gate. Before completing an affected dataset, add each concrete exchange independently and exclude amounts already inside a complete purchased repair service. Attribute that event once to all beneficiaries in the documented maintenance accounting cycle using the repaired asset driver and the idle/zero-driver rule; do not spread it over the original asset entire lifetime or merge it into complete-asset mass. Multiple repairs remain multiple traceable events. | ghg-product-standard |\n| a_asset_ledger | rack; watering_can; rack_retirement; can_retirement | Maintain one persistent ledger per physical asset id across all periods and all beneficiaries, including reopened cohorts. For rack use lifetime occupied area-hours; for can use lifetime delivered watering volume. Each cohort receives one fraction f_asset,cohort of complete manufacturing mass and one corresponding fraction of actual whole-asset retirement. Posting is by delta against previously posted quantities: never restart full manufacturing/retirement burden when period or service-life estimate changes. Cumulative fractions across all beneficiaries must remain within 0..1; a final retired asset reconciles to1. Keep numerator, lifetime denominator, prior/new lifetime version, cumulative posted fraction, correction delta and recipient cohort. A revised lifetime triggers explicit reversal/reposting of affected prior cohorts, with conserved full asset mass. Replacement uses a new physical asset id; retirement subtracts parts already removed and retains actual transport/treatment. Unknown future/lifetime support remains unresolved, not a fresh allocation baseline. The cp_assets aggregation and rack/can card formulas are views of this one ledger calculation; do not apply c_shared again. | ghg-product-standard |\n| split_attribution | cleaning; split_cleaning_wipe; split_cleaning_broom; split_used_wipe; split_sweepings; split_broom_waste; split_cleaning_water; split_cleaning_sds; split_cleaning_mop; split_cleaning_effluent; split_mop_waste; split_cleaner_bottle; split_cleaner_bottle_waste; split_support_electricity; split_support_travel | Prefer exclusive direct measurements. For shared cleaning events attribute each raw physical quantity by actual cleaned area-events across all beneficiaries; for maintenance use the repaired asset physical driver over all beneficiaries of the actual supported work-order cycle. Retain idle, failed, closed and zero-driver loads and their original carryover rules, never discard them using sales. New tool manufacture/retirement uses persistent lifetime ledgers and historical revision deltas; installed replacement parts are charged once to their actual maintenance event, not again as an original whole-asset acquisition. Do not reapply a share to an already-attributed source or charge terminal tools only to the retirement period. Remove any contained quantity from its old background or replace the entire package with this split; never characterize both. |  |\n\n"
       headings:
@@ -1375,12 +1375,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52391
-              line: 639
+              offset: 52622
+              line: 641
               column: 1
             end:
-              offset: 52431
-              line: 639
+              offset: 52662
+              line: 641
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1395,16 +1395,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_88252"
+    - unit_id: "normative_88483"
       family: "validation"
       span:
         start:
-          offset: 88252
-          line: 702
+          offset: 88483
+          line: 704
           column: 1
         end:
-          offset: 90795
-          line: 714
+          offset: 91026
+          line: 716
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_reference | retail_service | Require homogeneous declared SKU and all reference qualifiers, positive N, closed cohort balance and return-window closure; final service amount must equal 1 Item(s). | ghg-product-standard |\n| v_loss | loss_plant | Reconcile unique original plants as N+L+F+S, physical movements separately from financial events, and L separately from actual waste. Require evidence of final F receiver/fate and receiving-gate background, including inbound transport; F is not automatic whole-pot waste. Check repeated returns/resales and downstream backgrounds for duplicate or omitted production. | ghg-product-standard |\n| v_cards | all inventory rows | Require each selected exchange to retain process, direction, type, state, unit, amount, protocol and actual conditional occurrence. Resolve actual additional materials/waste streams as individual exchanges before completing the dataset; do not hide them under a collection label. | ghg-product-standard |\n| v_double | all inventory rows | Check utilities inside service backgrounds, fixed versus movable assets, nursery attachments, complete-pot constituents, waste transport/treatment and normalization for double counting. No assumed carbon or recycling credits. | ghg-product-standard |\n| v_quality | all inventory rows | Require calibration, stock/utility reconciliation, seasonal coverage, complete allocation denominators, receiver evidence and supported background boundary. Report unknown identities, open cohorts and absent routes separately; unresolved material scope prevents a complete result. | ghg-product-standard |\n| v_asset_ledger | rack; watering_can; rack_retirement; can_retirement | Check persistent physical asset identity, all-period/all-beneficiary ledger, cumulative fraction<=1, final retirement closure=1, lifetime revision delta postings, replacement id and no second c_shared multiplier. Reopened-cohort activity adjustments must reconcile both old dataset versions and actual activity-period pools. | ghg-product-standard |\n| split_completeness | all inventory rows | Check every exact identity and single reference property, all actual work-order constituents, disjoint measurements, old-package reversal, no duplicated source/asset terminal scope, all-beneficiary historical attribution and one final normalization. Unverified sources, uncarded actual exchanges, unknown quantities or a mere claim of contract inclusion are incomplete. |  |\n\n"
       headings:
@@ -1423,12 +1423,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 88252
-              line: 702
+              offset: 88483
+              line: 704
               column: 1
             end:
-              offset: 88274
-              line: 702
+              offset: 88505
+              line: 704
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1538,171 +1538,171 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 52504
-          line: 643
+          offset: 52735
+          line: 645
           column: 1
         end:
-          offset: 52821
-          line: 643
+          offset: 53052
+          line: 645
           column: 318
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 52822
-          line: 644
+          offset: 53053
+          line: 646
           column: 1
         end:
-          offset: 54250
-          line: 644
+          offset: 54481
+          line: 646
           column: 1429
     - pointer: "/allocation_rules/2"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 54251
-          line: 645
+          offset: 54482
+          line: 647
           column: 1
         end:
-          offset: 54870
-          line: 645
+          offset: 55101
+          line: 647
           column: 620
     - pointer: "/allocation_rules/3"
       rule_id: "a_maintenance"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 54871
-          line: 646
+          offset: 55102
+          line: 648
           column: 1
         end:
-          offset: 55591
-          line: 646
+          offset: 55822
+          line: 648
           column: 721
     - pointer: "/allocation_rules/4"
       rule_id: "a_asset_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 55592
-          line: 647
+          offset: 55823
+          line: 649
           column: 1
         end:
-          offset: 56894
-          line: 647
+          offset: 57125
+          line: 649
           column: 1303
     - pointer: "/allocation_rules/5"
       rule_id: "split_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 56895
-          line: 648
+          offset: 57126
+          line: 650
           column: 1
         end:
-          offset: 58091
-          line: 648
+          offset: 58322
+          line: 650
           column: 1197
     - pointer: "/validation_rules/0"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 88347
-          line: 706
+          offset: 88578
+          line: 708
           column: 1
         end:
-          offset: 88571
-          line: 706
+          offset: 88802
+          line: 708
           column: 225
     - pointer: "/validation_rules/1"
       rule_id: "v_loss"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 88572
-          line: 707
+          offset: 88803
+          line: 709
           column: 1
         end:
-          offset: 88987
-          line: 707
+          offset: 89218
+          line: 709
           column: 416
     - pointer: "/validation_rules/2"
       rule_id: "v_cards"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 88988
-          line: 708
+          offset: 89219
+          line: 710
           column: 1
         end:
-          offset: 89325
-          line: 708
+          offset: 89556
+          line: 710
           column: 338
     - pointer: "/validation_rules/3"
       rule_id: "v_double"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 89326
-          line: 709
+          offset: 89557
+          line: 711
           column: 1
         end:
-          offset: 89610
-          line: 709
+          offset: 89841
+          line: 711
           column: 285
     - pointer: "/validation_rules/4"
       rule_id: "v_quality"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 89611
-          line: 710
+          offset: 89842
+          line: 712
           column: 1
         end:
-          offset: 89951
-          line: 710
+          offset: 90182
+          line: 712
           column: 341
     - pointer: "/validation_rules/5"
       rule_id: "v_asset_ledger"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 89952
-          line: 711
+          offset: 90183
+          line: 713
           column: 1
         end:
-          offset: 90374
-          line: 711
+          offset: 90605
+          line: 713
           column: 423
     - pointer: "/validation_rules/6"
       rule_id: "split_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 90375
-          line: 712
+          offset: 90606
+          line: 714
           column: 1
         end:
-          offset: 90793
-          line: 712
+          offset: 91024
+          line: 714
           column: 419
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1731,27 +1731,27 @@ normative_context:
           column: 301
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52391"
+      unit_id: "normative_52622"
       source_span:
         start:
-          offset: 52391
-          line: 639
+          offset: 52622
+          line: 641
           column: 1
         end:
-          offset: 52431
-          line: 639
+          offset: 52662
+          line: 641
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_88252"
+      unit_id: "normative_88483"
       source_span:
         start:
-          offset: 88252
-          line: 702
+          offset: 88483
+          line: 704
           column: 1
         end:
-          offset: 88274
-          line: 702
+          offset: 88505
+          line: 704
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1760,5 +1760,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d6acf5fb05072cb37e8e7e04b55f2ba86d1c08315693c911228e9cc58f591529"
-  generated_content_sha256: "sha256:406973bc335d3f37dc391b712a478bfc9560daebf5ac784e51eea9521276a9fd"
+    sha256: "sha256:c2be198a4ad186a1ff8bd004e5c8fb4cbbb4ece475c83b678dc04e6aa87a0ad7"
+  generated_content_sha256: "sha256:f362684a4de67ce51f021dd717cc01fc366fe4b59024158152978e0d1f1fdb7a"

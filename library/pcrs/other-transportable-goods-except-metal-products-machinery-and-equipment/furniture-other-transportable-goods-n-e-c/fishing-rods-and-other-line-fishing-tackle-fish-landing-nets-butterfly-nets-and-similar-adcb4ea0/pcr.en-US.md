@@ -3765,11 +3765,13 @@ For this physical disclosure, single_quotient uses A_i = full actual gross event
 
 Actual whole hydraulic fluid supply for genuine filling/top-up. Initial fluid in a whole supplied machine is excluded from a duplicate receipt, while true later influx remains even when retained in full closing installed wet charge.
 
-Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, reference Volume/m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
+Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, measured by volume in m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
 
 For this physical disclosure, single_quotient uses A_i = full actual gross event V_i in this card’s native unit and the linked original cohort Q_c. No stock correction, burden vector or economic share enters that physical numerator, and it creates no additional procurement/provider/credit. Any real attributed burden for the event has one separate owner/dimension.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use saved Y_i; original records in `cp_new_hydraulic`.
 - Value mode: Calculated value (`calculated_value`)
@@ -3784,11 +3786,13 @@ For this physical disclosure, single_quotient uses A_i = full actual gross event
 
 Only real returned/reusable hydraulic liquid with actual composition and contamination compatible with the Product role. A genuinely waste liquid uses its Waste identity instead; actual receipt is retained in its full closing charge.
 
-Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, reference Volume/m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
+Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, measured by volume in m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
 
 For this physical disclosure, single_quotient uses A_i = full actual gross event V_i in this card’s native unit and the linked original cohort Q_c. No stock correction, burden vector or economic share enters that physical numerator, and it creates no additional procurement/provider/credit. Any real attributed burden for the event has one separate owner/dimension.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use saved Y_i; original records in `cp_returned_hydraulic`.
 - Value mode: Calculated value (`calculated_value`)
@@ -4153,11 +4157,13 @@ For this physical disclosure, single_quotient uses A_i = full actual gross event
 
 Only actual outgoing reusable Product fluid with full volume/mass/state and no netting against new additions or installed closing charge. A waste oil outlet is separate. No avoided-lubricant credit.
 
-Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, reference Volume/m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
+Native Product is whole engineered hydraulic fluid, mineral or synthetic base with performance additives, measured by volume in m3. Use only the actual hydraulic medium and supplied preparation. Declare grade, base, additives, water, measured density and state; oil volume is not water mass. New supply, installed charge, removed used fluid, leakage and external return are disjoint events; included initial machine charge is not procured again.
 
 For this physical disclosure, single_quotient uses A_i = full actual gross event V_i in this card’s native unit and the linked original cohort Q_c. No stock correction, burden vector or economic share enters that physical numerator, and it creates no additional procurement/provider/credit. Any real attributed burden for the event has one separate owner/dimension.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor. Retain this identity on return only for fluid verified reusable to the original specification. Record the transfer without a new purchase burden and track waste oil separately.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use saved Y_i; original records in `cp_hydraulic_return`.
 - Value mode: Calculated value (`calculated_value`)

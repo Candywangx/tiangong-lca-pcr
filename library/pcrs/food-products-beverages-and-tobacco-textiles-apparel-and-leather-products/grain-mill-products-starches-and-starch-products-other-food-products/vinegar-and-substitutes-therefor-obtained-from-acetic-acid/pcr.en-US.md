@@ -3088,10 +3088,12 @@ Record Aluminium screw cap closure as one independently quantified exchange.
 
 Record Label, paper as one independently quantified exchange.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - UUID status: verified at state_code 100: Product flow; reference property matches Mass
 - Applicability: Include only when a paper label leaves with the product.
-- Flow property / unit: Mass / kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

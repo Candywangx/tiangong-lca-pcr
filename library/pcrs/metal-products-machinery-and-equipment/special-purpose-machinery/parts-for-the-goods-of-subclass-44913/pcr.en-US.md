@@ -634,10 +634,12 @@ Only actual insulated copper power cable supplied or consumed by the selected pa
 
 ###### Mineral hydraulic oil (`hydraulic`)
 
-Only actual mineral hydraulic oil supplied or consumed by the selected part-factory route, with own grade/composition/form/completion/provider and measured issue/returns/stocks. No universal recipe; distinguish retained part fill from actual consumed processing medium. Only actual evidenced mineral-petroleum-base compatible hydraulic system/fill and supplier formulation, supplied as a petroleum fraction or a verified preparation containing at least70wt% petroleum oil consistent with the CPC33380 interface; arbitrary synthetic or high-water fluid is not established by this identity; mineral/synthetic possibilities do not establish oil presence on every machine. Native Volume/m3, own density at actual temperature for retained net mass, separate consumed/drained losses.
+Only actual mineral hydraulic oil supplied or consumed by the selected part-factory route, with own grade/composition/form/completion/provider and measured issue/returns/stocks. No universal recipe; distinguish retained part fill from actual consumed processing medium. Only actual evidenced mineral-petroleum-base compatible hydraulic system/fill and supplier formulation, supplied as a petroleum fraction or a verified preparation containing at least70wt% petroleum oil consistent with the CPC33380 interface; arbitrary synthetic or high-water fluid is not established by this identity; mineral/synthetic possibilities do not establish oil presence on every machine. Measure volume in m3. Use the fluid density at the recorded temperature for retained net mass and track consumption and drainage separately.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Collect attributable quantity with cp_volume; normalize by the accepted net part mass of the same configuration and period per 1 kg reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

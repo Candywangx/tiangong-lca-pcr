@@ -262,8 +262,10 @@ Include the finished grey-cast-iron machine bed purchased for the configuration.
 
 Include separately purchased industrial AC motors installed in the machine. Record motor specification and total net installed mass; exclude motors already inside a purchased spindle assembly or auxiliary package.
 
-- Selected flow: Industrial AC motor
-- Flow property / unit: Mass / kg
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Collect the actual exchange amount in kg per one accepted finished machine.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

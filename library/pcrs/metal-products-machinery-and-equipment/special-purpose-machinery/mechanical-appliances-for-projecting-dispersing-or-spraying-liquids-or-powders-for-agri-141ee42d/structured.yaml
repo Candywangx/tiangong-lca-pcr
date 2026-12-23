@@ -619,9 +619,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Only one documented formulated hydraulic fluid supplied for factory filling; record grade, base-oil origin, density and temperature, retained fill and test losses separately; use Volume / m3 for this public identity."
+          description: "Only one documented formulated hydraulic fluid supplied for factory filling; record grade, base-oil origin, density and temperature, retained fill and test losses separately; record the exchange in m3. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_assembly."
             value_mode: "foreground_record"
@@ -1395,7 +1395,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:226bb6c2d5a61fcb499dc187a63564a50f339dc8ebc57a4411fa914be190192a"
+  source_sha256: "sha256:9e961ac32d686a90a6744508616d59767aa2068e2e9de298f5763106caf8132b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6427"
@@ -1446,16 +1446,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52589"
+    - unit_id: "normative_53011"
       family: "allocation"
       span:
         start:
-          offset: 52589
-          line: 882
+          offset: 53011
+          line: 884
           column: 1
         end:
-          offset: 53901
-          line: 890
+          offset: 54323
+          line: 892
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | manufacturing | Use directly metered or work-order-issued exchanges first. Under cp_allocation, partition remaining shared utility by measured causal driver: machining/welding machine operating time with measured power; molding heater time/load with measured batch demand; coating loaded area with measured batch consumption; assembly/test station time with measured station demand. Document driver coverage and reconcile total allocated plus excluded demand to the original meter. |  |\n| allocation_variants | product_mix | Do not allocate all production by machine count when variants have different energy demand or configurations. A fallback mass or economic basis needs documented foreground justification, sensitivity and review; it is not a default imposed by this PCR. |  |\n| allocation_scrap | steel_offcuts | Keep virgin/material inputs and separately measured scrap outputs without an automatic avoided-steel credit. Report scrap price and destination when relevant; any co-product classification or recycling credit requires a separately declared reviewed model to prevent double credit. Recovered powder recirculated internally is not a saleable co-product. |  |\n\n"
       headings:
@@ -1474,12 +1474,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52589
-              line: 882
+              offset: 53011
+              line: 884
               column: 1
             end:
-              offset: 52629
-              line: 882
+              offset: 53051
+              line: 884
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1494,16 +1494,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_64670"
+    - unit_id: "normative_65092"
       family: "validation"
       span:
         start:
-          offset: 64670
-          line: 923
+          offset: 65092
+          line: 925
           column: 1
         end:
-          offset: 66161
-          line: 933
+          offset: 66583
+          line: 935
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_reference | finished_machine | Require 1 kg reference output, measured M from cp_mass, complete configuration, declared empty tank/hopper and supply, packaging exclusion and identical retained fluid state. Missing acceptance/mass evidence prevents a complete dataset claim. |  |\n| validation_normalization | inventory | Every applicable non-reference row uses normalize_mass and a declared protocol; check q_item and M share configuration/period, correct division direction and preserved energy/volume/item numerator units. |  |\n| validation_route | processes | Match make-or-buy, welding method and coating route to work orders. No double counting of steel and finished fabricated parts, purchased assemblies and their included parts, internal reclaim or engine count and mass. | hardi-factory |\n| validation_species | elementary_flows | Check fossil/biogenic carbon, NO2 versus NO/NOx/N2O, particle size, outdoor air subcompartment and control boundary. Unknown species or media remain gaps; wastewater treatment transfer is not a freshwater emission. |  |\n| validation_coverage | dataset | Disclose measured, calculated, estimated, excluded, not-applicable and missing quantities distinctly; reconcile accepted outputs, scrap, stock and allocation closure. A method check or valid projection does not approve scientific methodology or establish cradle-to-gate completeness. |  |\n\n"
       headings:
@@ -1522,12 +1522,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 64670
-              line: 923
+              offset: 65092
+              line: 925
               column: 1
             end:
-              offset: 64692
-              line: 923
+              offset: 65114
+              line: 925
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1598,106 +1598,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_52589"
+      unit_id: "normative_53011"
       source_span:
         start:
-          offset: 52702
-          line: 886
+          offset: 53124
+          line: 888
           column: 1
         end:
-          offset: 53210
-          line: 886
+          offset: 53632
+          line: 888
           column: 509
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_variants"
       identity_kind: "explicit"
-      unit_id: "normative_52589"
+      unit_id: "normative_53011"
       source_span:
         start:
-          offset: 53211
-          line: 887
+          offset: 53633
+          line: 889
           column: 1
         end:
-          offset: 53505
-          line: 887
+          offset: 53927
+          line: 889
           column: 295
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_52589"
+      unit_id: "normative_53011"
       source_span:
         start:
-          offset: 53506
-          line: 888
+          offset: 53928
+          line: 890
           column: 1
         end:
-          offset: 53899
-          line: 888
+          offset: 54321
+          line: 890
           column: 394
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 64765
-          line: 927
+          offset: 65187
+          line: 929
           column: 1
         end:
-          offset: 65056
-          line: 927
+          offset: 65478
+          line: 929
           column: 292
     - pointer: "/validation_rules/1"
       rule_id: "validation_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 65057
-          line: 928
+          offset: 65479
+          line: 930
           column: 1
         end:
-          offset: 65306
-          line: 928
+          offset: 65728
+          line: 930
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 65307
-          line: 929
+          offset: 65729
+          line: 931
           column: 1
         end:
-          offset: 65574
-          line: 929
+          offset: 65996
+          line: 931
           column: 268
     - pointer: "/validation_rules/3"
       rule_id: "validation_species"
       identity_kind: "explicit"
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 65575
-          line: 930
+          offset: 65997
+          line: 932
           column: 1
         end:
-          offset: 65836
-          line: 930
+          offset: 66258
+          line: 932
           column: 262
     - pointer: "/validation_rules/4"
       rule_id: "validation_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 65837
-          line: 931
+          offset: 66259
+          line: 933
           column: 1
         end:
-          offset: 66159
-          line: 931
+          offset: 66581
+          line: 933
           column: 323
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1726,27 +1726,27 @@ normative_context:
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52589"
+      unit_id: "normative_53011"
       source_span:
         start:
-          offset: 52589
-          line: 882
+          offset: 53011
+          line: 884
           column: 1
         end:
-          offset: 52629
-          line: 882
+          offset: 53051
+          line: 884
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_64670"
+      unit_id: "normative_65092"
       source_span:
         start:
-          offset: 64670
-          line: 923
+          offset: 65092
+          line: 925
           column: 1
         end:
-          offset: 64692
-          line: 923
+          offset: 65114
+          line: 925
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1755,5 +1755,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:226bb6c2d5a61fcb499dc187a63564a50f339dc8ebc57a4411fa914be190192a"
-  generated_content_sha256: "sha256:29f7fbb6ff3b3c7847e49d12d3e33f7e34c19913b284c667b60f98a5e2c8bd12"
+    sha256: "sha256:9e961ac32d686a90a6744508616d59767aa2068e2e9de298f5763106caf8132b"
+  generated_content_sha256: "sha256:f3335776859d611896bea0f449a3cb004f2f3c191c4ea437ebb0e6382ca393bd"

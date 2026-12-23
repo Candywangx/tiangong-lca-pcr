@@ -182,9 +182,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Conditional hydraulic press: use this broad hydraulic-fluid identity only for the actual mineral-base formulation and documented additive grade. Supplier delivery and background composition must match; a generic identity alone is not a formulation-specific dataset. Record native liquid volume at measured temperature; where only mass is recorded, divide by positive finite measured grade-specific density at matching temperature. No generic density is assumed. Count fresh fluid introduced from external supply/unused stock once, never pump throughput or repeated standing charge; drained used oil is a separate output, not a subtraction from virgin input."
+          description: "Conditional hydraulic press: use this broad hydraulic-fluid identity only for the actual mineral-base formulation and documented additive grade. Supplier delivery and background composition must match; a generic identity alone is not a formulation-specific dataset. Record liquid volume at measured temperature; where only mass is recorded, divide by positive finite measured grade-specific density at matching temperature. No generic density is assumed. Count fresh fluid introduced from external supply/unused stock once, never pump throughput or repeated standing charge; drained used oil is a separate output, not a subtraction from virgin input. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Collect period fresh-fluid volume V with cp_hydraulic; V / D in m3 per 1 kg reference flow"
             value_mode: "foreground_record"
@@ -755,7 +755,7 @@ validation_rules:
       - cabral-densification-2022
   - rule_id: validate_hydraulic
     applies_to: "hydraulic_oil"
-    rule: "Confirm actual mineral formulation, supplier/background gate, native Volume/m3 basis, matching measured T and positive finite density for conversions. Fresh volume uses the same D; kg-only evidence without matched density is incomplete. Waste oil stays a separate mass output and physical operating stock balance; no repeated circulation or netting of drains."
+    rule: "Confirm actual mineral formulation, supplier/background gate, secondary volume basis in m3, matching measured T and positive finite density for conversions. Fresh volume uses the same D; kg-only evidence without matched density is incomplete. Waste oil stays a separate mass output and physical operating stock balance; no repeated circulation or netting of drains."
     source_ids: []
   - rule_id: validate_air
     applies_to: "manufacture"
@@ -794,7 +794,7 @@ data_sources:
     used_for: "Compression stages and distinction between release springback and cyclic set recovery. This record explicitly defines dimensional states in its test formulas and adopts no universal enhancement or factory average."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b9261e531be393be63c766626009995469f645577d1c5ccfb632527c78fe7535"
+  source_sha256: "sha256:d4b6f7b2a397ecd2d5a0453408ee1ebf276d331212789d68dd868948c91bc88c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6618"
@@ -845,16 +845,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27593"
+    - unit_id: "normative_28023"
       family: "allocation"
       span:
         start:
-          offset: 27593
-          line: 407
+          offset: 28023
+          line: 409
           column: 1
         end:
-          offset: 28533
-          line: 415
+          offset: 28963
+          line: 417
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_physical | all inventory rows | Keep the unallocated physical wood/water/carbon balance separate from allocated environmental burdens; internal links have equal quantities, and physical co-product outputs are not multiplied by allocation shares. |  |\n| allocation_subdivision | manufacture | Prefer subdivision and direct metering; shared electricity uses measured load/runtime drivers with residual reconciliation, not nameplate-power guesses. |  |\n| allocation_residues | manufacture | Waste rows describe waste transfers. Sold sawdust/shavings/trim require verified separate atomic product rows and co-product determination rather than waste UUID reuse. Establish causal allocation before assigning burdens; otherwise disclose economic prices/period/shares and sensitivity. No automatic recycling credit. |  |\n\n"
       headings:
@@ -873,12 +873,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27593
-              line: 407
+              offset: 28023
+              line: 409
               column: 1
             end:
-              offset: 27633
-              line: 407
+              offset: 28063
+              line: 409
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -893,18 +893,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39513"
+    - unit_id: "normative_39943"
       family: "validation"
       span:
         start:
-          offset: 39513
-          line: 449
+          offset: 39943
+          line: 451
           column: 1
         end:
-          offset: 41839
-          line: 460
+          offset: 42275
+          line: 462
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | finished_blank | Require verified Wood material identity with all actual resin-free yellow-birch compression/fixation, moisture, geometry, net mass and provider/quantity qualifiers. MDF, lumber-core plywood, ordinary bonded panels and generic man-made board are not substitutes. Exactly one reference-output row is required; physical identity success does not complete measurements or background linkage. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_fixation | manufacture | Verify physical compression and fixation using paired mass/volume/moisture and pressing, release and conditioning-cycle records; water loss, natural density or untested stability claims are insufficient. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_quantities | all inventory rows | Use one positive D with actual pressure/temperature/time/moisture and stage measurements; unknown quantities/identities remain unresolved, with no invented enhancement multiplier from historical data. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_hydraulic | hydraulic_oil | Confirm actual mineral formulation, supplier/background gate, native Volume/m3 basis, matching measured T and positive finite density for conversions. Fresh volume uses the same D; kg-only evidence without matched density is incomplete. Waste oil stays a separate mass output and physical operating stock balance; no repeated circulation or netting of drains. |  |\n| validate_air | manufacture | Match outdoor-air compartment; indoor, stratospheric, long-term and biogenic-CO2 uptake/correction flows are not substitutes. Use non-overlapping particulate bins, separate methanol/formaldehyde/acetic acid, and do not hide additional species inside total VOC. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_balances | manufacture | Check physical wood/water/carbon balances, equal internal handoffs and residuals; allocation shares apply only to the relevant burden ledger. Missing background compatibility or measurement coverage is incomplete. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | finished_blank | Require verified Wood material identity with all actual resin-free yellow-birch compression/fixation, moisture, geometry, net mass and provider/quantity qualifiers. MDF, lumber-core plywood, ordinary bonded panels and generic man-made board are not substitutes. Exactly one reference-output row is required; physical identity success does not complete measurements or background linkage. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_fixation | manufacture | Verify physical compression and fixation using paired mass/volume/moisture and pressing, release and conditioning-cycle records; water loss, natural density or untested stability claims are insufficient. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_quantities | all inventory rows | Use one positive D with actual pressure/temperature/time/moisture and stage measurements; unknown quantities/identities remain unresolved, with no invented enhancement multiplier from historical data. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_hydraulic | hydraulic_oil | Confirm actual mineral formulation, supplier/background gate, secondary volume basis in m3, matching measured T and positive finite density for conversions. Fresh volume uses the same D; kg-only evidence without matched density is incomplete. Waste oil stays a separate mass output and physical operating stock balance; no repeated circulation or netting of drains. |  |\n| validate_air | manufacture | Match outdoor-air compartment; indoor, stratospheric, long-term and biogenic-CO2 uptake/correction flows are not substitutes. Use non-overlapping particulate bins, separate methanol/formaldehyde/acetic acid, and do not hide additional species inside total VOC. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n| validate_balances | manufacture | Check physical wood/water/carbon balances, equal internal handoffs and residuals; allocation shares apply only to the relevant burden ledger. Missing background compatibility or measurement coverage is incomplete. | usda-wood-handbook-2021; usda-staypak-1956; cabral-densification-2022 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -921,12 +921,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39513
-              line: 449
+              offset: 39943
+              line: 451
               column: 1
             end:
-              offset: 39535
-              line: 449
+              offset: 39965
+              line: 451
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -984,119 +984,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28023"
       source_span:
         start:
-          offset: 27706
-          line: 411
+          offset: 28136
+          line: 413
           column: 1
         end:
-          offset: 27969
-          line: 411
+          offset: 28399
+          line: 413
           column: 264
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28023"
       source_span:
         start:
-          offset: 27970
-          line: 412
+          offset: 28400
+          line: 414
           column: 1
         end:
-          offset: 28168
-          line: 412
+          offset: 28598
+          line: 414
           column: 199
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residues"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28023"
       source_span:
         start:
-          offset: 28169
-          line: 413
+          offset: 28599
+          line: 415
           column: 1
         end:
-          offset: 28531
-          line: 413
+          offset: 28961
+          line: 415
           column: 363
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 39608
-          line: 453
+          offset: 40038
+          line: 455
           column: 1
         end:
-          offset: 40109
-          line: 453
+          offset: 40539
+          line: 455
           column: 502
     - pointer: "/validation_rules/1"
       rule_id: "validate_fixation"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 40110
-          line: 454
+          offset: 40540
+          line: 456
           column: 1
         end:
-          offset: 40423
-          line: 454
+          offset: 40853
+          line: 456
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validate_quantities"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 40424
-          line: 455
+          offset: 40854
+          line: 457
           column: 1
         end:
-          offset: 40743
-          line: 455
+          offset: 41173
+          line: 457
           column: 320
     - pointer: "/validation_rules/3"
       rule_id: "validate_hydraulic"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 40744
-          line: 456
+          offset: 41174
+          line: 458
           column: 1
         end:
-          offset: 41147
-          line: 456
-          column: 404
+          offset: 41583
+          line: 458
+          column: 410
     - pointer: "/validation_rules/4"
       rule_id: "validate_air"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 41148
-          line: 457
+          offset: 41584
+          line: 459
           column: 1
         end:
-          offset: 41513
-          line: 457
+          offset: 41949
+          line: 459
           column: 366
     - pointer: "/validation_rules/5"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 41514
-          line: 458
+          offset: 41950
+          line: 460
           column: 1
         end:
-          offset: 41837
-          line: 458
+          offset: 42273
+          line: 460
           column: 324
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1125,27 +1125,27 @@ normative_context:
           column: 178
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27593"
+      unit_id: "normative_28023"
       source_span:
         start:
-          offset: 27593
-          line: 407
+          offset: 28023
+          line: 409
           column: 1
         end:
-          offset: 27633
-          line: 407
+          offset: 28063
+          line: 409
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39513"
+      unit_id: "normative_39943"
       source_span:
         start:
-          offset: 39513
-          line: 449
+          offset: 39943
+          line: 451
           column: 1
         end:
-          offset: 39535
-          line: 449
+          offset: 39965
+          line: 451
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1154,5 +1154,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b9261e531be393be63c766626009995469f645577d1c5ccfb632527c78fe7535"
-  generated_content_sha256: "sha256:bcba770e99f52959bb457b4118165a5cce1cc47f3312c21eb57c58c46f0c27a2"
+    sha256: "sha256:d4b6f7b2a397ecd2d5a0453408ee1ebf276d331212789d68dd868948c91bc88c"
+  generated_content_sha256: "sha256:abf21974f300e568b783b9ecc48c34bae9725fcea73aa308a69af6264e82735d"

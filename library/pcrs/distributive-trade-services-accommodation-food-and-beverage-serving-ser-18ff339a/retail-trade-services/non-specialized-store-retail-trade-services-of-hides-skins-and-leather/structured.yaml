@@ -262,9 +262,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Imported water for premises hygiene, never hide soaking, desalting or re-curing. Water supply production belongs to the provider; local use belongs here. Inclusion: When wet hygiene is used; absence needs cleaning procedure and water-use screening."
+          description: "Imported water for premises hygiene, never hide soaking, desalting or re-curing. Water supply production belongs to the provider; local use belongs here. Inclusion: When wet hygiene is used; absence needs cleaning procedure and water-use screening. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Water_attr_kg / N; cp_water"
             value_mode: "calculated_value"
@@ -1456,7 +1456,7 @@ data_sources:
     used_for: "Screening direct retail energy, water, chemicals, packing/wastes and the indirect goods chain; no factors, industry ranges or presumption that a listed activity necessarily occurs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4f30439bb491db8aae303555c7e54b5e0c69cdc8c4cde65ed242f47c36ae6456"
+  source_sha256: "sha256:cd2b7df3fd7003b73e15428009f59919ef9c5f89deb9967ce058fac0fb18fb9e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6497"
@@ -1507,16 +1507,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33229"
+    - unit_id: "normative_33460"
       family: "allocation"
       span:
         start:
-          offset: 33229
-          line: 497
+          offset: 33460
+          line: 499
           column: 1
         end:
-          offset: 35796
-          line: 506
+          offset: 36027
+          line: 508
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_pool` | all inventory rows | Declare a prospective pool by configuration, site and interval before outcomes are known. Retain unsuccessful, zero-sale, closed and idle cohorts in the same configuration pool; a pool with N=0 retains its numerator and is explicitly unnormalizable. Do not join unrelated configurations to manufacture output. Later physical returns and resale revise the original pool service numerator, N and fates using actual event dates; never allocate the same history to a new pool as fresh work. | ghg-product-2011 |\n| `allocation_drivers` | all inventory rows | Prefer direct subdivision and meters. Attribute shared lighting/holding by measured occupied area-hours across all actual goods; scale/checkout equipment and repair by recorded task-minutes; hygiene by measured affected area and cleaning events; rack by occupied capacity-hours; building shell by area-hours. Reconcile direct plus shared allocation to full measured totals, retaining common idle/closed/failure burdens. Declare continuing capacity beneficiaries before zero-driver intervals; missing beneficiary or zero total driver remains unresolved. Do not substitute sales value or sold-hide count for a demonstrated physical driver. | ghg-product-2011 |\n| `allocation_asset` | steel_rack; digital_scale; building_shell; scale_load_cell; removed_load_cell; retired_scale; retired_rack; shell_demolition | Keep one persistent ledger per complete asset for all beneficiaries and periods. Allocate only the attributable remaining manufacture/installation fraction, carry past attribution and final residual, and correct histories after lifespan revisions without restarting the whole burden. Keep operations, actual replacements and terminal carrier accounting disjoint. Terminal responsibility uses its own reconciled full-life fractions; applying both that fraction and a manufacturing fraction to the same terminal mass is prohibited. | ghg-product-2011 |\n| `allocation_fate` | all inventory rows | There is no saleable co-product credit in this route. Contaminated salt, hides and packaging are actual carriers linked to receiving treatment; record reuse or supplier return only with recipient/state/continuing ownership evidence. No automatic waste or avoided-product credit for refused goods or failed handover. Any recovered saleable output needs a named card, actual function and independently reviewed allocation before use. | ghg-product-2011 |\n\n"
       headings:
@@ -1535,12 +1535,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33229
-              line: 497
+              offset: 33460
+              line: 499
               column: 1
             end:
-              offset: 33269
-              line: 497
+              offset: 33500
+              line: 499
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1555,16 +1555,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_84284"
+    - unit_id: "normative_84515"
       family: "validation"
       span:
         start:
-          offset: 84284
-          line: 577
+          offset: 84515
+          line: 579
           column: 1
         end:
-          offset: 86266
-          line: 586
+          offset: 86497
+          line: 588
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope` | service | Reject a dataset whose species, preservation state, whole-hide configuration, final own-use customer or physical channel does not meet the declared scope. Require all qualifiers and gate responsibilities. Scope changes require methodology review rather than silent substitution. | un-cpc-62115 |\n| `validation_inventory` | all inventory rows | Require one unique protocol process_id per card matching its inventory process, stable raw event IDs, complete units, declared calculations and verified supplier boundaries. Single-process views of shared event/asset ledgers reuse original IDs but never duplicate amounts. Unknown identities, quantities, absence, or background/terminal responsibility must appear as unresolved coverage, never approved completeness. | ghg-product-2011; jrc-retail-2013 |\n| `validation_reconcile` | all inventory rows | Check same-configuration N, all failed and zero-output cohorts, physical stock and every terminal fate; recompute original numerator and denominator after late returns. Test numerator allocation sums, positive dimensions, kWh/MJ and liquid conversions, disjoint moisture-transfer signs, complete-asset cumulative fractions and terminal carrier balance. Reject double normalization, lost-goods burden omission, repeated goods provision or automatic waste/credit assumptions. | ghg-product-2011 |\n| validation_air_boundary | water_vapour; air_water | Reject interface moisture residuals as exterior basic flows. Require calc_external_water raw absolute path/background evidence, same-source indoor/surface/capture closure, sign above combined uncertainty and a matching exterior identity. The two cp views share records; no double measurement, duration, inlet/background or capture correction. Missing/within-uncertainty sign remains unresolved and blocks completeness. | ghg-product-2011; jrc-retail-2013 |\n\n"
       headings:
@@ -1583,12 +1583,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 84284
-              line: 577
+              offset: 84515
+              line: 579
               column: 1
             end:
-              offset: 84306
-              line: 577
+              offset: 84537
+              line: 579
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1698,106 +1698,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_pool"
       identity_kind: "explicit"
-      unit_id: "normative_33229"
+      unit_id: "normative_33460"
       source_span:
         start:
-          offset: 33342
-          line: 501
+          offset: 33573
+          line: 503
           column: 1
         end:
-          offset: 33892
-          line: 501
+          offset: 34123
+          line: 503
           column: 551
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_33229"
+      unit_id: "normative_33460"
       source_span:
         start:
-          offset: 33893
-          line: 502
+          offset: 34124
+          line: 504
           column: 1
         end:
-          offset: 34597
-          line: 502
+          offset: 34828
+          line: 504
           column: 705
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_asset"
       identity_kind: "explicit"
-      unit_id: "normative_33229"
+      unit_id: "normative_33460"
       source_span:
         start:
-          offset: 34598
-          line: 503
+          offset: 34829
+          line: 505
           column: 1
         end:
-          offset: 35298
-          line: 503
+          offset: 35529
+          line: 505
           column: 701
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_fate"
       identity_kind: "explicit"
-      unit_id: "normative_33229"
+      unit_id: "normative_33460"
       source_span:
         start:
-          offset: 35299
-          line: 504
+          offset: 35530
+          line: 506
           column: 1
         end:
-          offset: 35794
-          line: 504
+          offset: 36025
+          line: 506
           column: 496
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_84284"
+      unit_id: "normative_84515"
       source_span:
         start:
-          offset: 84379
-          line: 581
+          offset: 84610
+          line: 583
           column: 1
         end:
-          offset: 84707
-          line: 581
+          offset: 84938
+          line: 583
           column: 329
     - pointer: "/validation_rules/1"
       rule_id: "validation_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_84284"
+      unit_id: "normative_84515"
       source_span:
         start:
-          offset: 84708
-          line: 582
+          offset: 84939
+          line: 584
           column: 1
         end:
-          offset: 85210
-          line: 582
+          offset: 85441
+          line: 584
           column: 503
     - pointer: "/validation_rules/2"
       rule_id: "validation_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_84284"
+      unit_id: "normative_84515"
       source_span:
         start:
-          offset: 85211
-          line: 583
+          offset: 85442
+          line: 585
           column: 1
         end:
-          offset: 85753
-          line: 583
+          offset: 85984
+          line: 585
           column: 543
     - pointer: "/validation_rules/3"
       rule_id: "validation_air_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_84284"
+      unit_id: "normative_84515"
       source_span:
         start:
-          offset: 85754
-          line: 584
+          offset: 85985
+          line: 586
           column: 1
         end:
-          offset: 86264
-          line: 584
+          offset: 86495
+          line: 586
           column: 511
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1826,27 +1826,27 @@ normative_context:
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33229"
+      unit_id: "normative_33460"
       source_span:
         start:
-          offset: 33229
-          line: 497
+          offset: 33460
+          line: 499
           column: 1
         end:
-          offset: 33269
-          line: 497
+          offset: 33500
+          line: 499
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_84284"
+      unit_id: "normative_84515"
       source_span:
         start:
-          offset: 84284
-          line: 577
+          offset: 84515
+          line: 579
           column: 1
         end:
-          offset: 84306
-          line: 577
+          offset: 84537
+          line: 579
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1855,5 +1855,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4f30439bb491db8aae303555c7e54b5e0c69cdc8c4cde65ed242f47c36ae6456"
-  generated_content_sha256: "sha256:33971e9e72fa4ae62db159889b7c369880bed877e200e90c1b297b15d7a96fa0"
+    sha256: "sha256:cd2b7df3fd7003b73e15428009f59919ef9c5f89deb9967ce058fac0fb18fb9e"
+  generated_content_sha256: "sha256:9ecda410e19664bd27ce24b374547b68167989b45f312fda52d987b11287f43c"

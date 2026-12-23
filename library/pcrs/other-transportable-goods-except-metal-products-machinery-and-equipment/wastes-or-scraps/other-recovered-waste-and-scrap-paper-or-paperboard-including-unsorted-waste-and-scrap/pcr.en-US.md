@@ -172,7 +172,9 @@ Measure one actual flexible iron or non-alloy steel baling wire supplied for thi
 
 Conditional replenishment/change of the baler hydraulic-fluid formulation, bought once as the whole base-oil-plus-additive product; components are composition subledgers. Native Product is Hydraulic Fluid with mineral or synthetic base oil plus additives, Volume/m3, without a fixed grade/location/provider; match the actual formulation and measure its volume. Physical oil mass requires independent density at recorded temperature or direct weighing; never use water density or lubricant energy factors.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: A_i,c / Q_c; use the single calculation in section 8 for this row, after raw-unit conversion and attribution; retain raw totals in cp_utilities.
 - Value mode: calculated_value
@@ -685,7 +687,9 @@ Measure one actual flexible iron or non-alloy steel baling wire supplied for thi
 
 Conditional replenishment/change of the baler hydraulic-fluid formulation, bought once as the whole base-oil-plus-additive product; components are composition subledgers. Native Product is Hydraulic Fluid with mineral or synthetic base oil plus additives, Volume/m3, without a fixed grade/location/provider; match the actual formulation and measure its volume. Physical oil mass requires independent density at recorded temperature or direct weighing; never use water density or lubricant energy factors. This card is exclusively the measured post-release service increment attached to original cohort Qc, excluding recovery-stage totals; use the original cohort's stored denominator and never create another production output.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: A_i,c / Q_c; use the single calculation in section 8 for this row, after raw-unit conversion and attribution; retain raw totals in cp_service.
 - Value mode: calculated_value

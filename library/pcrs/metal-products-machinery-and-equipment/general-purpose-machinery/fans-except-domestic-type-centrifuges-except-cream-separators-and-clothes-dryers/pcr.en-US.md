@@ -326,8 +326,10 @@ Record only direct fossil carbon dioxide crossing from on-site natural-gas combu
 
 Record a purchased electric motor when it is supplied as part of the complete fan or centrifuge. Power, efficiency class, voltage, motor type and drive boundary shall be declared.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application.
+
+- Selected flow: Electric motor
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured motor mass incorporated in accepted products, normalized to accepted reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

@@ -471,11 +471,13 @@ Quantity linkage: record raw units and cohort first; convert once, reconcile the
 
 ###### Whole paper-backed abrasive sheet (`abrasive_paper`)
 
-One actual paper-backed abrasive article for raw wood or intercoat sanding, procured whole once including abrasive grain/binder/backing; retain actual grade and stages separately in the raw ledger. Native Product at plant, Mass/kg, has no grain, grit or route qualifier; old miscellaneous-goods classification is retained in a separate native classification note and does not establish performance. No default grit or consumption. A belt with textile backing requires its own actual identity and card.
+One actual paper-backed abrasive article for raw wood or intercoat sanding, procured whole once including abrasive grain/binder/backing; retain actual grade and stages separately in the raw ledger. Verify the actual abrasive mineral, grit and grade. No default grit or consumption. A belt with textile backing requires its own actual identity and card.
 
 Quantity linkage: record raw units and cohort first; convert once, reconcile the appropriate manufacturing/service/asset burden account once, and take x_i from the sole quotient. Physical gross legs stay complete and separately reconciled.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Use this flow only for paper-backed sanding consumables used in furniture manufacture in China. Record the actual backing, abrasive and binder as one supplied article. Other sites or applications require a matching flow.
+
+- Selected flow: Sandpaper `b09187da-c3cb-49e6-9b07-9e4ff091fd74`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use this row’s sole already-calculated x_i; collect undivided raw quantities using cp_material.
 - Value mode: `calculated_value`

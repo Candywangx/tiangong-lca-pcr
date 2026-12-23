@@ -293,10 +293,11 @@ Conditional actual distinct treated-water inlet with full gross mass and real th
 ###### Actual whole hydraulic-fluid addition (`hydraulic_topup`)
 
 
-Conditional real addition outside fluid already contained in a complete machine receipt. Keep full integral top-up volume and complete closing installed wet charge, including retained new fluid. Unused charge and already performed service are distinct. Native Product flow is complete engineered hydraulic fluid with mineral/synthetic base and additives; no fixed grade/CAS/route/geography. Sole reference property is Volume, m3. Match actual fluid/equipment specification; grease, assumed pure oil and spent fluid are not this supply. Measure integral volume at stated temperature. Any mass bridge requires independent density of this actual formulation, never water density. Supplier-included initial charge and later addition keep separate ownership. Reference unit group: Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`; m3.
+Conditional real addition outside fluid already contained in a complete machine receipt. Keep full integral top-up volume and complete closing installed wet charge, including retained new fluid. Unused charge and already performed service are distinct. Native Product flow is complete engineered hydraulic fluid with mineral/synthetic base and additives; verify actual grade, composition, route and geography. Measure the actual volume in m3. Match actual fluid/equipment specification; grease, assumed pure oil and spent fluid are not this supply. Measure integral volume at stated temperature. Any mass bridge requires independent density of this actual formulation, never water density. Supplier-included initial charge and later addition keep separate ownership. Inventory unit group: Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`; m3.
 
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use this row’s once-calculated v_i result; raw collection cp_aux; no stock correction, economic scaling, service vector or new provider burden.
 - Value mode: `calculated_value`

@@ -930,9 +930,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
-          property_unit: "Volume / m3"
-          description: "Conditional actual specified supplied grade/component; record composition, completion state and actual make/buy. Complete bought input embeds manufacture once; own fabrication instead uses its actual atomic materials/processes. Installed tool/fill/accessory is included only if supplied; loose spares and consumption separated. Actual matching retained hydraulic base-oil/additive formulation; native m3 at measured temperature. If measured by mass use that fluid own measured density. Prefilled modules exclude duplicate issue; electromechanical nailers need no presumed fill."
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Conditional actual specified supplied grade/component; record composition, completion state and actual make/buy. Complete bought input embeds manufacture once; own fabrication instead uses its actual atomic materials/processes. Installed tool/fill/accessory is included only if supplied; loose spares and consumption separated. Actual matching retained hydraulic base-oil/additive formulation; volume in m3 at the recorded temperature. If measured by mass use that fluid own measured density. Prefilled modules exclude duplicate issue; electromechanical nailers need no presumed fill. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_volume."
             value_mode: "foreground_record"
@@ -1765,7 +1765,7 @@ data_sources:
     used_for: "Product architecture/category boundary; not factory recipe or quantitative default"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e090358188d4fdef79ef0a1e6cfb23b4269e3669f92fef8b8227bf036e11a53a"
+  source_sha256: "sha256:f1d5250f7412c9ccc31f2a79d6648bf3a0d92623a77243dc733bb46f7454129d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6042"
@@ -1816,16 +1816,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_81259"
+    - unit_id: "normative_81742"
       family: "allocation"
       span:
         start:
-          offset: 81259
-          line: 1256
+          offset: 81742
+          line: 1258
           column: 1
         end:
-          offset: 81985
-          line: 1263
+          offset: 82468
+          line: 1265
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `causal` | site | Separate configurations and subdivisions first; allocate common residual by measured causal load, operating time or appropriate physical driver, retain numerator and denominator records and uncertainty. Do not average unrelated machine models or use machine mass automatically for every utility. |  |\n| `rejects` | accepted | Include actual rejects, rework and qualification burdens in attributable Q for accepted output; only accepted net mass/count enters denominator. Segregate recycling transfer and treatment; do not assume avoided-product credits or zero upstream recycled burden. |  |\n\n"
       headings:
@@ -1844,12 +1844,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 81259
-              line: 1256
+              offset: 81742
+              line: 1258
               column: 1
             end:
-              offset: 81299
-              line: 1256
+              offset: 81782
+              line: 1258
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1864,16 +1864,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_89717"
+    - unit_id: "normative_90200"
       family: "validation"
       span:
         start:
-          offset: 89717
-          line: 1300
+          offset: 90200
+          line: 1302
           column: 1
         end:
-          offset: 92619
-          line: 1314
+          offset: 93102
+          line: 1316
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `identity` | dataset | Confirm principal function, stationary hard-material/boardpress/woodtreating function, model/revision, delivered configuration and activated architecture. Every actual exchange needs matching identity/property/unit/provider; absent, zero and unknown remain distinct. |  |\n| `denominator` | all inventory rows | All inventory uses the same accepted cohort and common period. Verify calibrated accepted net mass and N; reject and packaging mass excluded. Check q_item=Q/N then normalization by same mean M; mixed configurations are invalid. |  |\n| `double_count` | make_buy | Reconcile complete bought modules versus own materials and operations, retained fills/accessories versus factory consumption, paired internal transfers and external inputs. Count each actual burden once. |  |\n| `water_close` | physical water records | For each term use its own measured water fraction, density and wet/dry basis: fresh and input moisture plus reaction water and beginning stocks minus final stocks, retained product, discharge and evaporation; internal returns cancel paired. Investigate measured closure against combined sampling/meter/allocation uncertainty; no universal tolerance. |  |\n| `species_close` | material and chemical records | Close each contained metal/chemical separately using each input, product, scrap, sludge, liquid and release own matched assay and dry/wet basis, reaction stoichiometry and stocks. Gross mass is not contained element. No all-inventory mass rule applies to energy or transport. |  |\n| `solvent_close` | solvent records | Distinguish retained solvent, recovered return, captured liquid/media, demonstrated destruction, wastewater/non-air residual and actual species air release. Capture is not destruction; an unexplained residual must be investigated, not assigned to air. |  |\n| `utility_close` | energy records | Reconcile purchased imports, actual on-site generation, exports and storage changes with assigned fabrication/finish/integration/test/dispatch loads in the same period and units. Shared row ONLY unassigned residual; investigate negative residual against period, unit and combined measurement uncertainty without clipping. |  |\n| `steam_close` | steam and condensate | Use supply kg times supply own MJ/kg and return kg times return own MJ/kg at measured pressure/temperature relative to common zero. If gross supply, subtract return once; if already-net invoice, do not subtract again. Keep physical steam/condensate mass balance independent from energy. |  |\n| `species_emissions` | air releases | Validate every emitted species and compartment independently. Fuel carbon balance cannot alone establish CO or NOx. NO2 mass is not NOx reported as NO2 equivalent; keep reporting conventions and actual species identities distinct. |  |\n\n"
       headings:
@@ -1892,12 +1892,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 89717
-              line: 1300
+              offset: 90200
+              line: 1302
               column: 1
             end:
-              offset: 89739
-              line: 1300
+              offset: 90222
+              line: 1302
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1981,145 +1981,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "causal"
       identity_kind: "explicit"
-      unit_id: "normative_81259"
+      unit_id: "normative_81742"
       source_span:
         start:
-          offset: 81372
-          line: 1260
+          offset: 81855
+          line: 1262
           column: 1
         end:
-          offset: 81692
-          line: 1260
+          offset: 82175
+          line: 1262
           column: 321
     - pointer: "/allocation_rules/1"
       rule_id: "rejects"
       identity_kind: "explicit"
-      unit_id: "normative_81259"
+      unit_id: "normative_81742"
       source_span:
         start:
-          offset: 81693
-          line: 1261
+          offset: 82176
+          line: 1263
           column: 1
         end:
-          offset: 81983
-          line: 1261
+          offset: 82466
+          line: 1263
           column: 291
     - pointer: "/validation_rules/0"
       rule_id: "identity"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 89812
-          line: 1304
+          offset: 90295
+          line: 1306
           column: 1
         end:
-          offset: 90108
-          line: 1304
+          offset: 90591
+          line: 1306
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "denominator"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 90109
-          line: 1305
+          offset: 90592
+          line: 1307
           column: 1
         end:
-          offset: 90380
-          line: 1305
+          offset: 90863
+          line: 1307
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "double_count"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 90381
-          line: 1306
+          offset: 90864
+          line: 1308
           column: 1
         end:
-          offset: 90619
-          line: 1306
+          offset: 91102
+          line: 1308
           column: 239
     - pointer: "/validation_rules/3"
       rule_id: "water_close"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 90620
-          line: 1307
+          offset: 91103
+          line: 1309
           column: 1
         end:
-          offset: 91017
-          line: 1307
+          offset: 91500
+          line: 1309
           column: 398
     - pointer: "/validation_rules/4"
       rule_id: "species_close"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 91018
-          line: 1308
+          offset: 91501
+          line: 1310
           column: 1
         end:
-          offset: 91350
-          line: 1308
+          offset: 91833
+          line: 1310
           column: 333
     - pointer: "/validation_rules/5"
       rule_id: "solvent_close"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 91351
-          line: 1309
+          offset: 91834
+          line: 1311
           column: 1
         end:
-          offset: 91645
-          line: 1309
+          offset: 92128
+          line: 1311
           column: 295
     - pointer: "/validation_rules/6"
       rule_id: "utility_close"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 91646
-          line: 1310
+          offset: 92129
+          line: 1312
           column: 1
         end:
-          offset: 92009
-          line: 1310
+          offset: 92492
+          line: 1312
           column: 364
     - pointer: "/validation_rules/7"
       rule_id: "steam_close"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 92010
-          line: 1311
+          offset: 92493
+          line: 1313
           column: 1
         end:
-          offset: 92342
-          line: 1311
+          offset: 92825
+          line: 1313
           column: 333
     - pointer: "/validation_rules/8"
       rule_id: "species_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 92343
-          line: 1312
+          offset: 92826
+          line: 1314
           column: 1
         end:
-          offset: 92617
-          line: 1312
+          offset: 93100
+          line: 1314
           column: 275
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2160,27 +2160,27 @@ normative_context:
           column: 251
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_81259"
+      unit_id: "normative_81742"
       source_span:
         start:
-          offset: 81259
-          line: 1256
+          offset: 81742
+          line: 1258
           column: 1
         end:
-          offset: 81299
-          line: 1256
+          offset: 81782
+          line: 1258
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_89717"
+      unit_id: "normative_90200"
       source_span:
         start:
-          offset: 89717
-          line: 1300
+          offset: 90200
+          line: 1302
           column: 1
         end:
-          offset: 89739
-          line: 1300
+          offset: 90222
+          line: 1302
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2189,5 +2189,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e090358188d4fdef79ef0a1e6cfb23b4269e3669f92fef8b8227bf036e11a53a"
-  generated_content_sha256: "sha256:fcb3f542ae31efc6d133b822c09f8be0ed3be1971d1c5da51f9c1bd30193c3e1"
+    sha256: "sha256:f1d5250f7412c9ccc31f2a79d6648bf3a0d92623a77243dc733bb46f7454129d"
+  generated_content_sha256: "sha256:b188e3cb04f820cb68f9d0ca67ee3236c035a56f9b5335f3cf886713080d1f47"

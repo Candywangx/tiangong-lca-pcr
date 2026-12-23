@@ -165,8 +165,10 @@ Only petroleum lubricating oil actually used by sawmill machinery; measure addit
 
 Only purchased tap water used in the log yard; freshwater abstraction is a separate upstream exchange, not tap water.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Unallocated physical exchange total in the matching production cohort divided once by accepted terminal net wet kg. Retain raw totals and origin/destination; no co-product share multiplier.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -940,8 +942,10 @@ Only below-1-kV grid electricity for boiler auxiliaries and actual pollution con
 
 Include when physically present on the declared route; measure separately and disclose absence or missing data.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: Unallocated physical exchange total in the matching production cohort divided once by accepted terminal net wet kg. Retain raw totals and origin/destination; no co-product share multiplier.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

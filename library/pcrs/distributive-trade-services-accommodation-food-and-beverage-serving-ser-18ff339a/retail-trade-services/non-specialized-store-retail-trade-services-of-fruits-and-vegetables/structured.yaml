@@ -199,9 +199,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water for the apple area, reusable crates and shared sanitation; fruit washing is outside this route."
+          description: "Water for the apple area, reusable crates and shared sanitation; fruit washing is outside this route. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Measured attributable exchange per 1 kg reference flow."
             value_mode: "foreground_record"
@@ -1380,7 +1380,7 @@ data_sources:
     used_for: "General subdivision and physical-allocation hierarchy only; pool, wet-state background ownership, return correction and asset ledger are explicit PCR design decisions, not source-mandated factors"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4bceda4f7d39f463362bab47f2a91980952175f3692304676b111ba33639bcff"
+  source_sha256: "sha256:7755d31251b22123786136b276251708bdcf605d52bab13e103e13e080dab452"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4529"
@@ -1431,16 +1431,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44536"
+    - unit_id: "normative_44767"
       family: "allocation"
       span:
         start:
-          offset: 44536
-          line: 656
+          offset: 44767
+          line: 658
           column: 1
         end:
-          offset: 48614
-          line: 666
+          offset: 48845
+          line: 668
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `full_pool` | all inventory rows | Subdivide by meters and unique events first. For a shared source total Q and causal driver x, attributable Q_i = Q*x_i/sum(x_j) over every actual beneficiary, including other store departments, failed cohorts, idle and closed periods. Use cold occupied m3-hours with declared vacancy standby capacity, sanitation measured task-time and store lighting occupied m2-hours; verify the physical relationship and include every beneficiary in the denominator. Do not allocate merely by successful apple sales or omit zero-driver intervals. | `ghg-product` |\n| `idle_zero` | all inventory rows | Prospectively declare a same-cultivar/grade/route/configuration pool and observation period covering complete receiving cohorts and return resolution. Assign zero-driver standby by reserved capacity shares declared before outcomes; reconcile full Q including idle/closed time. Keep all failed and zero-sale cohorts and their actual burdens in this pool. A wholly zero-output pool has raw totals and unresolved normalization, never a zero service intensity or deletion; combine only with a prospectively justified same-configuration pool. |  |\n| `persistent_assets` | assets | Maintain one persistent asset and package ledger across every period and beneficiary: unique serial/package ID, full manufacturing/installation burden, actual service history, expected lifetime capacity, earlier cumulative fractions and residual. Assign period fractions against total life capacity; cumulative fractions must not exceed one, and allocate the terminal residual with documented beneficiaries. A lifetime revision recalculates remaining responsibility and corrections to earlier allocations without restarting manufacture. Manufacture/installation, operation, inspection, replacements and end-of-life scopes are disjoint. maintenance_service represents evidenced purchased inspection labour h ONLY; complete work-order count is not its quantity. Actual travel, consumables, tool manufacture/terminal carriers and replacement parts use their specific separate cards. Labour background excludes those sources; reverse the old full package before installing the split, never retain both. Attribute inspection labour and its actual event physical sources by all-beneficiary asset exposure during the supported work-order cycle, without another whole-device manufacturing-lifetime fraction; an inspection tool own manufacture/terminal follows its separate all-history lifetime ledger. Quantify physical replacements by their own complete-product cards. |  |\n| `no_coproduct_credit` | retail | The physical apple carriers are not additional retail services or allocation co-products. Donation, markdown, supplier credit, disposal proceeds and financial refund do not create a second functional output or an avoided-production credit. Keep physical return events separate from money events. |  |\n| split_attribution | maintenance_service; split_inspection_glove; split_inspection_glove_waste; split_leak_detector; split_leak_detector_waste; split_support_electricity; split_support_travel | Prefer exclusive direct measurements. For shared cleaning events attribute each raw physical quantity by actual cleaned area-events across all beneficiaries; for maintenance use the repaired asset physical driver over all beneficiaries of the actual supported work-order cycle. Retain idle, failed, closed and zero-driver loads and their original carryover rules, never discard them using sales. New tool manufacture/retirement uses persistent lifetime ledgers and historical revision deltas; installed replacement parts are charged once to their actual maintenance event, not again as an original whole-asset acquisition. Do not reapply a share to an already-attributed source or charge terminal tools only to the retirement period. Remove any contained quantity from its old background or replace the entire package with this split; never characterize both. |  |\n\n"
       headings:
@@ -1459,12 +1459,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44536
-              line: 656
+              offset: 44767
+              line: 658
               column: 1
             end:
-              offset: 44576
-              line: 656
+              offset: 44807
+              line: 658
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1479,16 +1479,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_90508"
+    - unit_id: "normative_90739"
       family: "validation"
       span:
         start:
-          offset: 90508
-          line: 740
+          offset: 90739
+          line: 742
           column: 1
         end:
-          offset: 92346
-          line: 751
+          offset: 92577
+          line: 753
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `v_scope` | all processes | Confirm cultivar/grade/state, ordinary-air R134a cold holding, ambient display and checkout net-mass gates; incompatible processing, mixed cultivar or refrigerant is outside scope. |  |\n| `v_reference` | retail_service | Require positive D, unique final accepted goods history, exact 1 kg service output and one normalization. Refusal, physical return, resale, money-only refund, internal transfer and donation must remain distinguishable. |  |\n| `v_balance` | all inventory rows | Reject unclosed stock, wet-state transition, water, refrigerant, source-meter or persistent asset balances; verify B_s+B_f=R and successful downstream coupling exactly once. Retain zero-output pools as unnormalizable. |  |\n| `v_complete` | all inventory rows | A target mechanical check does not approve methodology or unresolved identities. Complete datasets require bound row-specific UUID/property/unit/medium, actual quantities and background, all conditional occurrence decisions, additional actual atomic flows and bilingual alignment; no unsupported defaults. |  |\n| `v_returns` | all inventory rows | Audit late-return corrections against original numerators, D, wet-state mapping, background and fates, with dates and deltas; ensure reverse-handling events are not also charged to a later cohort. |  |\n| split_completeness | all inventory rows | Check every exact identity and single reference property, all actual work-order constituents, disjoint measurements, old-package reversal, no duplicated source/asset terminal scope, all-beneficiary historical attribution and one final normalization. Unverified sources, uncarded actual exchanges, unknown quantities or a mere claim of contract inclusion are incomplete. |  |\n\n"
       headings:
@@ -1507,12 +1507,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 90508
-              line: 740
+              offset: 90739
+              line: 742
               column: 1
             end:
-              offset: 90530
-              line: 740
+              offset: 90761
+              line: 742
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1661,145 +1661,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "full_pool"
       identity_kind: "explicit"
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 44649
-          line: 660
+          offset: 44880
+          line: 662
           column: 1
         end:
-          offset: 45236
-          line: 660
+          offset: 45467
+          line: 662
           column: 588
     - pointer: "/allocation_rules/1"
       rule_id: "idle_zero"
       identity_kind: "explicit"
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 45237
-          line: 661
+          offset: 45468
+          line: 663
           column: 1
         end:
-          offset: 45816
-          line: 661
+          offset: 46047
+          line: 663
           column: 580
     - pointer: "/allocation_rules/2"
       rule_id: "persistent_assets"
       identity_kind: "explicit"
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 45817
-          line: 662
+          offset: 46048
+          line: 664
           column: 1
         end:
-          offset: 47216
-          line: 662
+          offset: 47447
+          line: 664
           column: 1400
     - pointer: "/allocation_rules/3"
       rule_id: "no_coproduct_credit"
       identity_kind: "explicit"
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 47217
-          line: 663
+          offset: 47448
+          line: 665
           column: 1
         end:
-          offset: 47552
-          line: 663
+          offset: 47783
+          line: 665
           column: 336
     - pointer: "/allocation_rules/4"
       rule_id: "split_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 47553
-          line: 664
+          offset: 47784
+          line: 666
           column: 1
         end:
-          offset: 48612
-          line: 664
+          offset: 48843
+          line: 666
           column: 1060
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 90603
-          line: 744
+          offset: 90834
+          line: 746
           column: 1
         end:
-          offset: 90818
-          line: 744
+          offset: 91049
+          line: 746
           column: 216
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 90819
-          line: 745
+          offset: 91050
+          line: 747
           column: 1
         end:
-          offset: 91077
-          line: 745
+          offset: 91308
+          line: 747
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 91078
-          line: 746
+          offset: 91309
+          line: 748
           column: 1
         end:
-          offset: 91337
-          line: 746
+          offset: 91568
+          line: 748
           column: 260
     - pointer: "/validation_rules/3"
       rule_id: "v_complete"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 91338
-          line: 747
+          offset: 91569
+          line: 749
           column: 1
         end:
-          offset: 91686
-          line: 747
+          offset: 91917
+          line: 749
           column: 349
     - pointer: "/validation_rules/4"
       rule_id: "v_returns"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 91687
-          line: 748
+          offset: 91918
+          line: 750
           column: 1
         end:
-          offset: 91925
-          line: 748
+          offset: 92156
+          line: 750
           column: 239
     - pointer: "/validation_rules/5"
       rule_id: "split_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 91926
-          line: 749
+          offset: 92157
+          line: 751
           column: 1
         end:
-          offset: 92344
-          line: 749
+          offset: 92575
+          line: 751
           column: 419
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1828,27 +1828,27 @@ normative_context:
           column: 189
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44536"
+      unit_id: "normative_44767"
       source_span:
         start:
-          offset: 44536
-          line: 656
+          offset: 44767
+          line: 658
           column: 1
         end:
-          offset: 44576
-          line: 656
+          offset: 44807
+          line: 658
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_90508"
+      unit_id: "normative_90739"
       source_span:
         start:
-          offset: 90508
-          line: 740
+          offset: 90739
+          line: 742
           column: 1
         end:
-          offset: 90530
-          line: 740
+          offset: 90761
+          line: 742
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1857,5 +1857,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4bceda4f7d39f463362bab47f2a91980952175f3692304676b111ba33639bcff"
-  generated_content_sha256: "sha256:fba78a6fbac723c139224750d312d183a5044a838270ac06eef846794e3083fa"
+    sha256: "sha256:7755d31251b22123786136b276251708bdcf605d52bab13e103e13e080dab452"
+  generated_content_sha256: "sha256:5958cfc02e730c5741ecfea43775f1fdd4027de0a818392c6ae9cab2ceebb8a5"

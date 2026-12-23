@@ -488,9 +488,11 @@ Only actual sintered shaped aluminosilicate brick, Al2O3 above 48%, bauxite/kaol
 
 ###### Hydraulic system fluid (`hydraulic_oil`)
 
-Whole real mineral/synthetic-base hydraulic fluid with additives. Native reference is Volume/m3; preserve actual metered volume and independently measured fluid-specific density at stated temperature for mass closure. Retained in-machine fluid is stock, not loss; a whole supplied machine with included fluid cannot purchase it again.
+Whole real mineral/synthetic-base hydraulic fluid with additives. Use the measured volume in m3; preserve actual metered volume and independently measured fluid-specific density at stated temperature for mass closure. Retained in-machine fluid is stock, not loss; a whole supplied machine with included fluid cannot purchase it again.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use the single final quotient for this row in Section 8; retain raw numerator through cp_asset. Do not divide the result again.
 - Value mode: Calculated value (`calculated_value`)

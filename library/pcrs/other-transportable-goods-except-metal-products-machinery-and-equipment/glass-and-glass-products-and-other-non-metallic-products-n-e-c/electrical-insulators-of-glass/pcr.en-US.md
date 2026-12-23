@@ -58,7 +58,7 @@ Declare every qualifier in dataset metadata, process notes or reference comments
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is the sum of actual net assembled kg uniquely first released through cp_release. Include all fitted components and actual cement hydration/free moisture; no guessed kg/item or pure-shell denominator. |
 | normalization_once | all inventory rows | actual native extensive property | row unit per kg | Collect only raw unnormalised values. Convert and genuinely attribute numerators before normalize_exchange divides A_j/Q once. Cards and aggregation only cite that one result; Q=0 retains real burden without unit result. |
-| native_units | electricity and fuel and fluids | own energy or volume or mass property | MJ; m3; kg | Preserve electricity native MJ, pipeline-gas native m3 and hydraulic-fluid native m3. kWh×3.6 gives MJ once. Measure independent substance/state density and calorific value for separate carrier-mass/heat accounts; no universal Mass/kg rule. |
+| native_units | electricity and fuel and fluids | own energy or volume or mass property | MJ; m3; kg | Preserve electricity native MJ, pipeline-gas native m3 and hydraulic-fluid volume in m3. kWh×3.6 gives MJ once. Measure independent substance/state density and calorific value for separate carrier-mass/heat accounts; no universal Mass/kg rule. |
 | rates_counts_geometry | every physical stream | actual extensive quantity | native unit | Integrated gas/liquid volume is not multiplied by time again; only a true rate is integrated. Item(s) and item are one physical unit with factor1. Count-to-mass needs calibrated net assembled weighing by configuration. Drawing-specific nonrectangular geometry cannot use L×W bounding box or a secondary-property density. |
 
 ## 5. System Boundary
@@ -418,9 +418,11 @@ Conditional whole supplied mould-release product; measure formulation consumed, 
 
 ###### Hydraulic fluid (`hydraulic_fluid`)
 
-Whole actual hydraulic makeup/change serving the press or test equipment. Keep installed stock separate from campaign consumption and from losses assigned to individual sinks. Native engineered hydraulic fluid is whole base oil plus performance additives, mineral or synthetic; reference Volume/m3. Select the actual complete grade and viscosity with supplier records; additives and carrier oil are subaccounts rather than additional purchases. Record installed volume, makeup, leaks and removals; do not assume a water density or a full initial fill every campaign.
+Whole actual hydraulic makeup/change serving the press or test equipment. Keep installed stock separate from campaign consumption and from losses assigned to individual sinks. Native engineered hydraulic fluid is whole base oil plus performance additives, mineral or synthetic; measured by volume in m3. Select the actual complete grade and viscosity with supplier records; additives and carrier oil are subaccounts rather than additional purchases. Record installed volume, makeup, leaks and removals; do not assume a water density or a full initial fill every campaign.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Single unit result q_j for this exchange; raw records and the sole calculation are in section8; no further division.
 - Value mode: Calculated foreground (`calculated_value`)

@@ -208,10 +208,12 @@ Conditional actual startup/demould use; record compatibility, application and lo
 
 ###### Hydraulic oil makeup (`hydraulic_oil`)
 
-Conditional on actual hydraulic equipment; meter charge/makeup and drained oil separately. Electric drives do not justify an invented oil consumption. Native Hydraulic Fluid is Product with Volume as its sole reference property and factor1. Hydraulic oil synonyms and comment describe a formulated mineral-or-synthetic base oil with additives for hydraulic power transfer, lubrication and heat transfer. No CAS, grade, supply geography or mass property is declared; lubricant classification alone does not identify the base oil. Use only actual compatible hydraulic oil as one whole preparation, in measured m3 at declared temperature; independently measure that oil density for the physical mass ledger. Charge opening/closing and inherited burdens persist; no assumed kg per litre.
+Conditional on actual hydraulic equipment; meter charge/makeup and drained oil separately. Electric drives do not justify an invented oil consumption. Record actual hydraulic fluid by volume. Hydraulic oil synonyms and comment describe a formulated mineral-or-synthetic base oil with additives for hydraulic power transfer, lubrication and heat transfer. Verify grade, composition and supply geography; lubricant classification alone does not identify the base oil. Use only actual compatible hydraulic oil as one whole preparation, in measured m3 at declared temperature; independently measure that oil density for the physical mass ledger. Charge opening/closing and inherited burdens persist; no assumed kg per litre.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured undivided raw cohort numerator; use the sole section8 reporting operation after conversion and attribution. Preserve this card scope and original unit.
 - Value mode: foreground_record
 - Specificity: site_specific

@@ -612,9 +612,11 @@ Conditional actual whole supplied guitar buffing compound. Record supplied wet f
 
 ###### Coated abrasive paper sheet (`sandpaper`)
 
-One actual supplied coated abrasive paper sheet; measure actual wear/consumption and disposed mass. Binder/backing/adhesive is embedded, not extra procurement.  This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger. Native at-plant Product is abrasive paper, Mass/kg. Select this actual complete coated paper sheet with its backing, abrasive and binder embedded once; verify grit, backing, coating, wear and supplier. It is not loose abrasive powder, a grinding wheel, cotton polishing cloth or spent abrasive Waste; no formulation, yield or geography is fixed.
+One actual supplied coated abrasive paper sheet; measure actual wear/consumption and disposed mass. Binder/backing/adhesive is embedded, not extra procurement.  This is the once-owned burden dimension; raw U and inherited vectors yield undivided attributable A, with full V retained in the physical companion ledger. Weigh the purchased abrasive paper in kg. Select this actual complete coated paper sheet with its backing, abrasive and binder embedded once; verify grit, backing, coating, wear and supplier. It is not loose abrasive powder, a grinding wheel, cotton polishing cloth or spent abrasive Waste; no formulation, yield or geography is fixed.
 
-- Selected flow: Abrasive paper `ba6c99d4-60d9-46a5-9ef5-ca3d0b877d57`
+Verify the supplier, backing and abrasive grade for this application. A sanding consumable specific to furniture manufacture in China does not establish this supply.
+
+- Selected flow: Paper-backed abrasive sheet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Undivided attributable A / Q_basis from the same single section8 quotient
 - Value mode: `foreground_record`

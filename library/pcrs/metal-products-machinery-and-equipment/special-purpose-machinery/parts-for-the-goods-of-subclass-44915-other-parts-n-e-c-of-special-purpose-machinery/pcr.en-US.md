@@ -594,10 +594,12 @@ Actual DI supply through compatible ion-exchange/RO interface, own conductivity/
 
 ###### Retained first-supply Local petroleum hydraulic preparation (`retained_hydfluid`)
 
-Only actual compatible >=70% petroleum-oil hydraulic preparation for a compatible drive circuit. Measure native Volume/m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no special service approval is inferred. Record only measured charge actually retained in the accepted shipped assembly, independently from consumed trials, drained/reused fluids and returns. Empty circuits/catalogue options do not prove supplied fill.
+Only actual compatible >=70% petroleum-oil hydraulic preparation for a compatible drive circuit. Measure volume in m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no special service approval is inferred. Record only measured charge actually retained in the accepted shipped assembly, independently from consumed trials, drained/reused fluids and returns. Empty circuits/catalogue options do not prove supplied fill.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable native-unit amount divided by accepted configured-part net mass.
 - Value mode: foreground_record
 - Specificity: site_specific
@@ -930,10 +932,12 @@ Actual treated industrial process-water supplier/quality and own water fraction/
 
 ###### Local petroleum hydraulic preparation for trials (`hydfluid`)
 
-Only actual compatible >=70% petroleum-oil hydraulic preparation for a compatible drive circuit. Measure native Volume/m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no special service approval is inferred.
+Only actual compatible >=70% petroleum-oil hydraulic preparation for a compatible drive circuit. Measure volume in m3 at actual temperature and own composition/density, receipts/stocks/returns/retained charge; no special service approval is inferred.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable native-unit amount divided by accepted configured-part net mass.
 - Value mode: foreground_record
 - Specificity: site_specific

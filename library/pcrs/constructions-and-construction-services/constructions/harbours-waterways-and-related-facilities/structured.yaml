@@ -112,7 +112,7 @@ measurement_rules:
       name: "Net calorific value"
       uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
-    rule: "Preserve adopted reference properties and energy units. Metered electricity kWh converts by 3.6 MJ/kWh; fuel mass uses actual batch net calorific value in MJ/kg, volume additionally uses measured density. Public identity property coefficients do not prove physical fuel heat content."
+    rule: "Retain energy units for electricity and the secondary net calorific value for diesel. Metered electricity kWh converts by 3.6 MJ/kWh; fuel mass uses actual batch net calorific value in MJ/kg, volume additionally uses measured density. Public identity property coefficients do not prove physical fuel heat content."
   - id: sediment_state
     applies_to: "excavation and plume records"
     required_property_ref:
@@ -998,12 +998,12 @@ process_inventory:
       product:
         - row_id: diesel
           role: "Diesel"
-          name: "Diesel"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
-            uuid: "fbd79004-188c-47a4-900b-96005d994690"
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Public distilled/refined diesel production mix at factory, linked through the actual supplier and delivery chain to fuel consumed by documented dredger, excavator, pile plant, crane, workboat or generator tasks. Keep actual fuel grade, origin/fossil fraction, sulfur, batch mass, density and net calorific value; no assumed kg/MJ factor. If origin/route differs, replace identity."
+          description: "Public distilled/refined diesel production mix at factory, linked through the actual supplier and delivery chain to fuel consumed by documented dredger, excavator, pile plant, crane, workboat or generator tasks. Keep actual fuel grade, origin/fossil fraction, sulfur, batch mass, density and net calorific value; no assumed kg/MJ factor. If origin/route differs, replace identity. Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding."
           amount:
             expression: "Measure the actual attributable exchange for this entity using cp_energy; retain task/lot, physical state and original units. Apply only when the stated condition occurs."
             value_mode: "foreground_record"
@@ -1643,18 +1643,18 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1be2c7690966e56bda4f2e24573a9eeae1492225a0cbb43348c6f4958ce85940"
+  source_sha256: "sha256:fecc566cc3fc12df6078fcd1fb83dbc443ed08c79eeac6522cb8fafeb873fa66"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8214"
+    - unit_id: "normative_8244"
       family: "system_boundary"
       span:
         start:
-          offset: 8214
+          offset: 8244
           line: 63
           column: 1
         end:
-          offset: 12827
+          offset: 12857
           line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Surveyed actual site/bottom/river/canal conditions and existing assets before this campaign; actual supplied material/assembly gates and transport start points |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Complete declared harbour/navigation-waterway entity and integral facilities; classification is context, function defines applicability |\n| recursive_input_rule | Existing retained harbour/waterway is starting stock with surveyed extent, not new same-category production. Separately acquired completed works need an independently bounded upstream dataset; no recursion into own output or rebuilding historic impacts by assumption |\n| upstream_dataset_requirement | Link separately verified raw-material/manufactured-component/utility/equipment datasets by actual supplied state, production/transport boundary, geography and unit; report completeness independently |\n| disclosure | Site construction and initial acceptance only; report linked upstream stages separately with missing coverage. No unqualified cradle-to-gate or whole-life result |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| b_delivery | Include actual preparation, capital dredging/excavation, ground/fill works, selected civil structures, integral installed equipment, task utilities, logistics, temporary works, corrections and cleanup through accepted handover. A piled pier may need no foundation dredging; prove every route from project evidence. | cedd-piers-2025; cedd-seawalls-breakwaters-2026; usace-soo-lock-2026 |\n| b_consumed_inputs | For every purchased material and complete supplied component, local installed/placed/accepted wording specifies the evidenced route, configuration or delivered result; it does not restrict input manufacture to successful installation. This explicit exception also applies to the conditional amount rules below. Include actual attributable consumption before handover, including cutting, damage, rejection and rework/replacements before installation or acceptance, in each card’s native unit. Under cp_material, input = attributable gross receipts + opening stock - verified returns/transfers - closing reusable stock. Keep accepted installed quantities and measured wastes as separate reconciled records; neither cancels consumed input manufacture. Preserve all material, route and supplier-configuration conditions.  The stock-consumption equation covers consumed/permanent supplied materials, not the manufacturing-share portion of temporary or previously used assets. Temporary sheet_pile, timber_formwork and other reusable capital use the separate cp_reuse conserved manufacturing ledger even when returned/transferred or retained as usable stock. Physical movements do not set this use share to zero. |  |\n| b_supplied_state | Purchased fresh concrete, precast units, gates and equipment enter in actual supplied state. Cement/aggregate/steel and equipment manufacture remain separately linked upstream; onsite concrete batching or gate fabrication requires its own ingredient/process rows and measured recipe, never double-count a purchased assembly. | cedd-piers-2025; usace-soo-lock-2026 |\n| b_environment | Record sediment destinations separately from net constituent releases, water-resource abstraction separately from supplied water, and treatment-bound liquid separately from environmental discharge. Include actual containment, collection and pumping; do not assume all dredged material becomes an emission. | ifc-ports-ehs-2017; epa-concrete-washout-2012 |\n| b_later_stages | Routine port cargo/passenger operations, vessel supply/repair, maintenance dredging, future repair/replacement and final demolition are outside this initial-delivery inventory. Removal of existing assets for this construction is included. Noise/vibration, habitat change, land occupation and hydrodynamic effects need separately scoped assessment; missing characterization is not zero impact. | ifc-ports-ehs-2017 |\n| b_extensions | Cards cover specified atomic routes, not every possible configuration. Before asserting a complete dataset, add actual alternative gate/lift/pump/berthing systems, other rock/steel/concrete/soil specifications, coatings, joints, blasting charges, packaging or chemicals as separate physical exchanges with project records and verified identities. Never omit installed requirements by selecting a simpler route. | un-cpc3-waterworks-2025; cedd-piers-2025; cedd-seawalls-breakwaters-2026; usace-soo-lock-2026 |\n\n"
@@ -1674,11 +1674,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8214
+              offset: 8244
               line: 63
               column: 1
             end:
-              offset: 8235
+              offset: 8265
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -1694,16 +1694,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67699"
+    - unit_id: "normative_68171"
       family: "allocation"
       span:
         start:
-          offset: 67699
-          line: 1007
+          offset: 68171
+          line: 1009
           column: 1
         end:
-          offset: 69016
-          line: 1015
+          offset: 69488
+          line: 1017
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| a_subdivision | Assign shared dredger/plant, utilities, temporary works and transport to tasks/projects by metered activity and physical records first. Residual shared quantities use documented causal pump/engine hours or measured work, with denominator and uncertainty; no assumed equal shares, cost proxy or design throughput. | ifc-ports-ehs-2017 |\n| a_reuse | Keep one cross-project ledger per reusable equipment/component. Manufacturing attribution uses actual supported cumulative activity/uses or a justified lifetime basis; cumulative dimensionless allocated shares across projects, periods and repeated use must not exceed one. Unknown service life or beneficiaries stays explicit review. Operating fuel/repair is attributed to actual tasks separately; returned stock is not scrap. | cedd-piers-2025; cedd-seawalls-breakwaters-2026 |\n| a_sediment | Retained sediment/fill is an internal transfer. Exported beneficial-use sediment and disposal lots are mutually exclusive destinations for each physical portion. Avoided virgin-fill or recycling credits are not automatic; any extended downstream allocation needs a separate declared method, verified equivalence and conserved mass ledger. | ifc-ports-ehs-2017 |\n\n"
       headings:
@@ -1722,12 +1722,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67699
-              line: 1007
+              offset: 68171
+              line: 1009
               column: 1
             end:
-              offset: 67739
-              line: 1007
+              offset: 68211
+              line: 1009
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1742,16 +1742,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_82224"
+    - unit_id: "normative_82696"
       family: "validation"
       span:
         start:
-          offset: 82224
-          line: 1051
+          offset: 82696
+          line: 1053
           column: 1
         end:
-          offset: 84181
-          line: 1062
+          offset: 84653
+          line: 1064
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `validate_construction_output_identity` | reference product | Verify own-account physical-output ownership, production account and acceptance; reject a division 54 construction service as the division 53 reference output. | `unsd-cpc3-white-2026` |\n| v_identity | Reference name exactly equals finished_harbour; quantity is 1 item/1 件, with Count property, same site/configuration and complete acceptance record. No generic kg-per-facility, area/length conversion or declared capacity may stand in for actual delivered entity. | un-cpc3-waterworks-2025 |\n| v_route | Check as-built geometry, datum, facility schedule, actual methods, material states and all accepted installation/test corrections. For every non-applicable card retain evidence of absence; route gaps must be added before a completeness claim. | cedd-piers-2025; cedd-seawalls-breakwaters-2026; usace-soo-lock-2026 |\n| v_balance | Reconcile incoming, installed, returned and lost materials, segregated waste and sediment destinations. Wet/dry mass, in-situ/hopper/slurry volumes and carrier water require same-lot measured conversion evidence; no assumed yield, density, bulking or moisture. | ifc-ports-ehs-2017; epa-concrete-washout-2012 |\n| v_energy_release | Verify each adopted identity, property and unit; actual electricity geography/voltage; fuel origin/NCV; immediate air submedium and chemical speciation. NTU, dB, NOx-as-NO2 and pollutant concentrations cannot be silently renamed into kg elementary flows. Unquantified emissions remain gaps, not zero. | ifc-ports-ehs-2017; epa-heavy-construction-1995 |\n| v_boundary_allocation | Check supplier-gate versus site boundaries and transport legs, no duplicate assemblies/ingredients/fuel, conserved reuse shares and independently disclosed later-stage/impact gaps. Candidate checks do not grant scientific approval or publication. | ifc-ports-ehs-2017 |\n\n"
       headings:
@@ -1770,12 +1770,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 82224
-              line: 1051
+              offset: 82696
+              line: 1053
               column: 1
             end:
-              offset: 82246
-              line: 1051
+              offset: 82718
+              line: 1053
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1794,246 +1794,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 9467
+          offset: 9497
           line: 78
           column: 1
         end:
-          offset: 9869
+          offset: 9899
           line: 78
           column: 403
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_consumed_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 9870
+          offset: 9900
           line: 79
           column: 1
         end:
-          offset: 11103
+          offset: 11133
           line: 79
           column: 1234
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_supplied_state"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 11104
+          offset: 11134
           line: 80
           column: 1
         end:
-          offset: 11490
+          offset: 11520
           line: 80
           column: 387
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_environment"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 11491
+          offset: 11521
           line: 81
           column: 1
         end:
-          offset: 11864
+          offset: 11894
           line: 81
           column: 374
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_later_stages"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 11865
+          offset: 11895
           line: 82
           column: 1
         end:
-          offset: 12299
+          offset: 12329
           line: 82
           column: 435
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_extensions"
       identity_kind: "explicit"
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 12300
+          offset: 12330
           line: 83
           column: 1
         end:
-          offset: 12825
+          offset: 12855
           line: 83
           column: 526
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_67699"
+      unit_id: "normative_68171"
       source_span:
         start:
-          offset: 67793
-          line: 1011
+          offset: 68265
+          line: 1013
           column: 1
         end:
-          offset: 68146
-          line: 1011
+          offset: 68618
+          line: 1013
           column: 354
     - pointer: "/allocation_rules/1"
       rule_id: "a_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_67699"
+      unit_id: "normative_68171"
       source_span:
         start:
-          offset: 68147
-          line: 1012
+          offset: 68619
+          line: 1014
           column: 1
         end:
-          offset: 68637
-          line: 1012
+          offset: 69109
+          line: 1014
           column: 491
     - pointer: "/allocation_rules/2"
       rule_id: "a_sediment"
       identity_kind: "explicit"
-      unit_id: "normative_67699"
+      unit_id: "normative_68171"
       source_span:
         start:
-          offset: 68638
-          line: 1013
+          offset: 69110
+          line: 1015
           column: 1
         end:
-          offset: 69014
-          line: 1013
+          offset: 69486
+          line: 1015
           column: 377
     - pointer: "/validation_rules/0"
       rule_id: "validate_construction_output_identity"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 82300
-          line: 1055
+          offset: 82772
+          line: 1057
           column: 1
         end:
-          offset: 82550
-          line: 1055
+          offset: 83022
+          line: 1057
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 82551
-          line: 1056
+          offset: 83023
+          line: 1058
           column: 1
         end:
-          offset: 82856
-          line: 1056
+          offset: 83328
+          line: 1058
           column: 306
     - pointer: "/validation_rules/2"
       rule_id: "v_route"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 82857
-          line: 1057
+          offset: 83329
+          line: 1059
           column: 1
         end:
-          offset: 83184
-          line: 1057
+          offset: 83656
+          line: 1059
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 83185
-          line: 1058
+          offset: 83657
+          line: 1060
           column: 1
         end:
-          offset: 83509
-          line: 1058
+          offset: 83981
+          line: 1060
           column: 325
     - pointer: "/validation_rules/4"
       rule_id: "v_energy_release"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 83510
-          line: 1059
+          offset: 83982
+          line: 1061
           column: 1
         end:
-          offset: 83883
-          line: 1059
+          offset: 84355
+          line: 1061
           column: 374
     - pointer: "/validation_rules/5"
       rule_id: "v_boundary_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 83884
-          line: 1060
+          offset: 84356
+          line: 1062
           column: 1
         end:
-          offset: 84179
-          line: 1060
+          offset: 84651
+          line: 1062
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 8214
+          offset: 8244
           line: 63
           column: 1
         end:
-          offset: 8235
+          offset: 8265
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8214"
+      unit_id: "normative_8244"
       source_span:
         start:
-          offset: 8263
+          offset: 8293
           line: 67
           column: 1
         end:
-          offset: 9413
+          offset: 9443
           line: 74
           column: 179
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67699"
+      unit_id: "normative_68171"
       source_span:
         start:
-          offset: 67699
-          line: 1007
+          offset: 68171
+          line: 1009
           column: 1
         end:
-          offset: 67739
-          line: 1007
+          offset: 68211
+          line: 1009
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_82224"
+      unit_id: "normative_82696"
       source_span:
         start:
-          offset: 82224
-          line: 1051
+          offset: 82696
+          line: 1053
           column: 1
         end:
-          offset: 82246
-          line: 1051
+          offset: 82718
+          line: 1053
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2042,5 +2042,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1be2c7690966e56bda4f2e24573a9eeae1492225a0cbb43348c6f4958ce85940"
-  generated_content_sha256: "sha256:b4efa889ff27a8ae846b7143a8fa32f8146412e94398383dfd58a02213b1294d"
+    sha256: "sha256:fecc566cc3fc12df6078fcd1fb83dbc443ed08c79eeac6522cb8fafeb873fa66"
+  generated_content_sha256: "sha256:ba6a5de23422154fcb041b242134c8c7395f17526ca122397995a0975207c000"

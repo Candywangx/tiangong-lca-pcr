@@ -784,10 +784,12 @@ Only actual mineral lubricating oil of documented formulation and retained fill 
 
 ###### Hydraulic fluid retained initial fill (`hydraulic`)
 
-Only actual hydraulic fluid retained initial fill of documented formulation and retained fill in the selected supplied architecture. Separately measure retained versus factory-consumed quantity, own assay/water, density at temperature, stocks and drained returns; prefilled bought modules exclude duplicate fill. Electric-only architectures need no presumed hydraulic lubricant. Actual matching retained hydraulic base-oil/additive formulation; native m3 at measured temperature. If measured by mass use that fluid own measured density. Prefilled modules exclude duplicate issue; all-electric architectures need no presumed hydraulic fill.
+Only actual hydraulic fluid retained initial fill of documented formulation and retained fill in the selected supplied architecture. Separately measure retained versus factory-consumed quantity, own assay/water, density at temperature, stocks and drained returns; prefilled bought modules exclude duplicate fill. Electric-only architectures need no presumed hydraulic lubricant. Actual matching retained hydraulic base-oil/additive formulation; volume in m3 at the recorded temperature. If measured by mass use that fluid own measured density. Prefilled modules exclude duplicate issue; all-electric architectures need no presumed hydraulic fill.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

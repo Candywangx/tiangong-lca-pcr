@@ -195,7 +195,9 @@ Only actual factory well abstraction with source/aquifer records confirming rene
 
 Weigh segregated actual clean offcuts of this single certified alloy exported without treatment. Narrow public steel-offcut identity to this grade; internal reuse is not export and no avoided-primary-steel credit is automatic.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate. Use this general flow only when compatible with the certified grade and receiving route. Track each alloy separately and infer no recovery rate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_waste.
 - Value mode: calculated_value
@@ -210,7 +212,9 @@ Weigh segregated actual clean offcuts of this single certified alloy exported wi
 
 Weigh segregated actual clean offcuts of this single certified alloy exported without treatment. Narrow public steel-offcut identity to this grade; internal reuse is not export and no avoided-primary-steel credit is automatic.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate. Use this general flow only when compatible with the certified grade and receiving route. Track each alloy separately and infer no recovery rate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_waste.
 - Value mode: calculated_value

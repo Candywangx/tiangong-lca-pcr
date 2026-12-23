@@ -342,10 +342,8 @@ process_inventory:
           role: "Installed electric motor"
           name: "Electric motor"
           flow_type: "product"
-          flow_ref:
-            uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
-          property_unit: "Mass / kg"
-          description: "The electric motor crosses the assembly boundary when it is supplied as part of the saleable equipment. Record manufacturer, model, rated output, efficiency class, motor type, and installed mass. Source basis — per 1,000 kg finished equipment."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "The electric motor crosses the assembly boundary when it is supplied as part of the saleable equipment. Record manufacturer, model, rated output, efficiency class, motor type, and installed mass. Source basis — per 1,000 kg finished equipment. Require a motor matching the actual equipment, supplier, rated power and drive type. A module limited to special-purpose machinery assembly in China cannot establish this application."
           amount:
             expression: "Bill-of-materials or weighed installed motor mass in the declared equipment configuration"
             value_mode: "foreground_record"
@@ -797,7 +795,7 @@ data_sources:
     used_for: "Safety integration, functional testing, technical instructions, blockage handling, control safety, and applicable noise and hazardous-substance emission disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fd42c11ce9c8cdee63c51465a5435b7396ae6f98cae044d1d731d872e8f1726e"
+  source_sha256: "sha256:d923782b3c7ea0bae5d8d98909bba856c194489c812bb9af0a5f8531ba4e641d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6435"
@@ -848,16 +846,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26084"
+    - unit_id: "normative_26269"
       family: "allocation"
       span:
         start:
-          offset: 26084
-          line: 458
+          offset: 26269
+          line: 460
           column: 1
         end:
-          offset: 27302
-          line: 467
+          offset: 27487
+          line: 469
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | multi_product_manufacturing | Prefer direct metering, work-order records, and process subdivision to assign materials, energy, test media, scrap, and outsourced operations to the declared equipment configuration. |  |\n| `al_physical` | residual_shared_inputs | When subdivision is not feasible, allocate shared material-processing and energy inputs using a documented physical driver such as machine time, processed mass, weld length, coating area, or test duration that causally represents consumption. |  |\n| `al_economic_last_resort` | residual_shared_overheads | Use economic allocation only when no defensible physical driver exists; disclose the value basis, currency year, product mix, sensitivity result, and fraction assigned to the reference product. |  |\n| `al_scrap` | ferrous_scrap_and_recycling | Report scrap at the point it leaves the foreground process with its measured mass and destination. Do not subtract an avoided-primary-material credit from the foreground inventory; any recycling benefit belongs to a separately declared downstream modelling convention. |  |\n\n"
       headings:
@@ -876,12 +874,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26084
-              line: 458
+              offset: 26269
+              line: 460
               column: 1
             end:
-              offset: 26124
-              line: 458
+              offset: 26309
+              line: 460
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -896,16 +894,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38961"
+    - unit_id: "normative_39146"
       family: "validation"
       span:
         start:
-          offset: 38961
-          line: 508
+          offset: 39146
+          line: 510
           column: 1
         end:
-          offset: 40934
-          line: 520
+          offset: 41119
+          line: 522
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference` | reference_flow | Confirm the reference product UUID, mass property, mass unit group, exact 1,000 kg normalization, and all required qualifiers; reject packed mass substituted for unpacked equipment mass. | un-cpc-3-0-structure-2025 |\n| `vr_inventory` | process_inventory | Confirm every row is one atomic exchange, each UUID-bearing row matches the declared flow type, property, unit group, and official Chinese name, and every unresolved row appears in manifest review metadata. |  |\n| `vr_mass_balance` | material_fabrication_and_packing | Confirm carbon-steel plate, steel scrap, returned stock, installed mass, supplied packing, and reference product are reconciled without an unreported recycling credit. |  |\n| `vr_energy_separation` | energy_and_test_media | Confirm electricity, natural gas, and compressed air are separately metered or causally allocated, use their declared properties and units, and are not combined into one utility row. |  |\n| `vr_route` | conditional_rows | Confirm each conditional exchange is supported by the declared technology route and production records; do not apply belt, gas-curing, oxygen-cutting, compressed-air, or wooden-crate rows to an absent route. |  |\n| `vr_performance_safety` | factory_acceptance_testing | Confirm functional and safety acceptance evidence covers the declared configuration, reasonably foreseeable use, control and stopping functions, safe blockage handling, and declared conveying performance; document deviations and re-tests. | eu-machinery-regulation-2023-1230 |\n| `vr_disclosure` | published_dataset | Confirm required metadata, temporal and site coverage, allocation drivers, upstream dataset links, proxies, cut-offs, outsourced operations, noise and hazardous-substance emission information where applicable, and excluded stages are disclosed. | eu-machinery-regulation-2023-1230 |\n\n"
       headings:
@@ -924,12 +922,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38961
-              line: 508
+              offset: 39146
+              line: 510
               column: 1
             end:
-              offset: 38983
-              line: 508
+              offset: 39168
+              line: 510
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1013,145 +1011,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_26084"
+      unit_id: "normative_26269"
       source_span:
         start:
-          offset: 26197
-          line: 462
+          offset: 26382
+          line: 464
           column: 1
         end:
-          offset: 26433
-          line: 462
+          offset: 26618
+          line: 464
           column: 237
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26084"
+      unit_id: "normative_26269"
       source_span:
         start:
-          offset: 26434
-          line: 463
+          offset: 26619
+          line: 465
           column: 1
         end:
-          offset: 26724
-          line: 463
+          offset: 26909
+          line: 465
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "al_economic_last_resort"
       identity_kind: "explicit"
-      unit_id: "normative_26084"
+      unit_id: "normative_26269"
       source_span:
         start:
-          offset: 26725
-          line: 464
+          offset: 26910
+          line: 466
           column: 1
         end:
-          offset: 26981
-          line: 464
+          offset: 27166
+          line: 466
           column: 257
     - pointer: "/allocation_rules/3"
       rule_id: "al_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_26084"
+      unit_id: "normative_26269"
       source_span:
         start:
-          offset: 26982
-          line: 465
+          offset: 27167
+          line: 467
           column: 1
         end:
-          offset: 27300
-          line: 465
+          offset: 27485
+          line: 467
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39056
-          line: 512
+          offset: 39241
+          line: 514
           column: 1
         end:
-          offset: 39308
-          line: 512
+          offset: 39493
+          line: 514
           column: 253
     - pointer: "/validation_rules/1"
       rule_id: "vr_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39309
-          line: 513
+          offset: 39494
+          line: 515
           column: 1
         end:
-          offset: 39559
-          line: 513
+          offset: 39744
+          line: 515
           column: 251
     - pointer: "/validation_rules/2"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39560
-          line: 514
+          offset: 39745
+          line: 516
           column: 1
         end:
-          offset: 39789
-          line: 514
+          offset: 39974
+          line: 516
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "vr_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39790
-          line: 515
+          offset: 39975
+          line: 517
           column: 1
         end:
-          offset: 40028
-          line: 515
+          offset: 40213
+          line: 517
           column: 239
     - pointer: "/validation_rules/4"
       rule_id: "vr_route"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40029
-          line: 516
+          offset: 40214
+          line: 518
           column: 1
         end:
-          offset: 40275
-          line: 516
+          offset: 40460
+          line: 518
           column: 247
     - pointer: "/validation_rules/5"
       rule_id: "vr_performance_safety"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40276
-          line: 517
+          offset: 40461
+          line: 519
           column: 1
         end:
-          offset: 40609
-          line: 517
+          offset: 40794
+          line: 519
           column: 334
     - pointer: "/validation_rules/6"
       rule_id: "vr_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40610
-          line: 518
+          offset: 40795
+          line: 520
           column: 1
         end:
-          offset: 40932
-          line: 518
+          offset: 41117
+          line: 520
           column: 323
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1180,27 +1178,27 @@ normative_context:
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26084"
+      unit_id: "normative_26269"
       source_span:
         start:
-          offset: 26084
-          line: 458
+          offset: 26269
+          line: 460
           column: 1
         end:
-          offset: 26124
-          line: 458
+          offset: 26309
+          line: 460
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38961"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38961
-          line: 508
+          offset: 39146
+          line: 510
           column: 1
         end:
-          offset: 38983
-          line: 508
+          offset: 39168
+          line: 510
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1209,5 +1207,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fd42c11ce9c8cdee63c51465a5435b7396ae6f98cae044d1d731d872e8f1726e"
-  generated_content_sha256: "sha256:5bb274c89eff522d5e120569d5c77192103f0bca7e3d2fcb7cc154dddb9568ed"
+    sha256: "sha256:d923782b3c7ea0bae5d8d98909bba856c194489c812bb9af0a5f8531ba4e641d"
+  generated_content_sha256: "sha256:5fadbe7f48e046b683135922ab943fa404dbbcc4b69a65e751f3ecc4923d7838"

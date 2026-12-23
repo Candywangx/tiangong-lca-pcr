@@ -379,8 +379,10 @@ Weigh unrecovered powder sent off site; distinguish it from powder recycled in t
 
 For installed industrial AC drives; retain motor count, supply type, rated power, efficiency class and supplier mass per model. Traction, small/DC or separately specified servo configurations require their own exact identity review.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
-- Flow property / unit: Mass / kg
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Collect the physical exchange per one accepted finished machine using cp_component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

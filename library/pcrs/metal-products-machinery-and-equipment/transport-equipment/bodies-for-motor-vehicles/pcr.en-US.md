@@ -148,8 +148,10 @@ Meter the electricity attributable to forming, joining and, when present, coatin
 
 Weigh segregated steel cut-offs leaving forming and joining; distinguish them from returned reusable sheet.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
-- Flow property / unit: Mass / kg
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed steel offcuts per one accepted finished unit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

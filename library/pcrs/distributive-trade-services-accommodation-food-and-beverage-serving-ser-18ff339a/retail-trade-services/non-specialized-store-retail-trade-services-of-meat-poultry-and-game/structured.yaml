@@ -344,9 +344,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "V_import * measured applicable rho_water * cleaning attribution / Q kg; meter already excludes internal reuse."
+          description: "V_import * measured applicable rho_water * cleaning attribution / Q kg; meter already excludes internal reuse. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "V_import * measured applicable rho_water * cleaning attribution / Q kg; meter already excludes internal reuse."
             value_mode: "foreground_record"
@@ -1232,7 +1232,7 @@ data_sources:
     used_for: "Unit of analysis, transparent boundary and allocation hierarchy guidance; specific ledger formulas are PCR foreground design choices, not quoted standard mandates or full conformity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:534e58447b31c2fe59b6c7998d84d37bab677958f785833e37315a9bea508803"
+  source_sha256: "sha256:cf8a8a73ed9103a077fdd242bf06e704dc13b08bde07eca77426f6f9f0b60dc5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5410"
@@ -1283,16 +1283,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45880"
+    - unit_id: "normative_46111"
       family: "allocation"
       span:
         start:
-          offset: 45880
-          line: 636
+          offset: 46111
+          line: 638
           column: 1
         end:
-          offset: 49411
-          line: 645
+          offset: 49642
+          line: 647
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| subdivision | all | Use disjoint direct meters/subdivision first. For each remaining shared total T_j, define actual beneficiaries b and causal exposures d_bj: cold allocated occupied pack volume-hours with site heat-load validation; non-cold store power and building/HVAC floor-area-hours; checkout POS powered transaction-time; shelving volume-hours; truck loaded plus empty handling-time; hygiene cleaned area-events. Allocate A_bj=T_j*d_bj/sum_b(d_bj). Include idle/closed/failure totals, all beneficiaries and zero-sale cohorts. For zero-driver intervals use prospectively reserved capacity-time over all beneficiaries and disclose; do not discard intervals. Reconcile sum A=T. | ghg-product2011 |\n| asset_ownership | assets | Keep persistent serial asset ledger across all periods and beneficiaries. With measured mass m_a, expected total lifetime causal exposure D_a and current beneficiary exposure e_ap, f_ap=e_ap/D_a. Lifetime revisions replace all previously booked fractions with e_history/D_new and book signed corrections to the original cohorts; never restart manufacture. Cumulative fractions cannot exceed 1; at final retirement allocate the remaining residual once to all lifetime beneficiaries by their measured cumulative exposure, including idle reserved capacity. Apply each fraction once to manufacture and once to that asset terminal carrier. Events outside a cohort retain their dates and original attribution. | ghg-product2011 |\n| asset_partition | assets | Building covers envelope/foundation and fixed wiring/plumbing/lighting, excluding separately listed HVAC/cabinet/shelf/POS/truck. Complete dry cabinet excludes free R290 but includes initial complete compressor and its sealed factory mineral lubricant; replacement compressor provider likewise includes factory-sealed lubricant, never added again as oil supply. Complete cart_asset includes initial hydraulic fill and its manufacture once; hydraulic_oil is actual later additions only. A removed compressor is only refrigerant-evacuated, not assumed oil-drained. Sealed oil retained in a complete removed/terminal device stays in that real complete carrier. If physically drained, the separate measured compressor oil goes to used_compressor_oil; pallet-truck hydraulic oil goes only to waste_oil. For final original-fluid removal use the corresponding whole-asset f_cabinet or f_cart once; actual during-life oil/repair events use matched event attribution separately. Direct net weighing of the complete remaining device already excludes drained fluids/removed parts; component reconstruction is exclusive and cannot subtract them again. No second initial oil manufacture, full-device manufacture or extra terminal manufacture fraction. | jrc-retail2013 |\n| service_pool | all | Declare site/SKU/equipment configuration and contiguous reporting pool before observing outcomes. Retain all failure and zero-sale cohorts in that same pool, including their goods backgrounds and resources. Q is finally qualified accepted net contents, not gross physical handovers, revenue or refunds. Late physical returns revise the original numerator resources, lost backgrounds, Q and fates, with actual dates, never duplicate them in a new cohort. Financial refunds/discounts without physical return or qualification change do not reverse Q. No co-product credit, avoided-production credit or automatic waste substitution. | ghg-product2011 |\n\n"
       headings:
@@ -1311,12 +1311,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45880
-              line: 636
+              offset: 46111
+              line: 638
               column: 1
             end:
-              offset: 45920
-              line: 636
+              offset: 46151
+              line: 638
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1331,16 +1331,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_77934"
+    - unit_id: "normative_78165"
       family: "validation"
       span:
         start:
-          offset: 77934
-          line: 684
+          offset: 78165
+          line: 686
           column: 1
         end:
-          offset: 79797
-          line: 692
+          offset: 80028
+          line: 694
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| identity_binding | all | Before complete dataset use, independently bind each non-electricity flow (including service) to one appropriate Tiangong flow; verify public state, exact bilingual name, type, state, medium, property/unit and provider against original direct-read evidence. Mass support does not establish a pork/service flow. Historical electricity identity does not establish supplier mix or current availability. Preserve all unresolved identities and quantities explicitly; unknown is never zero. | ghg-product2011 |\n| balances | all | Require source-resolved actual-state contents stock and distinct corrected Q, plus original-gate-equivalent B_s/B_f/B_open/B_t closure; never equate endpoint wet kg with original production kg. Every native meat/purge transfer and species-water release has original source attribution; cleaning water, chemicals and environmental moisture are excluded from original content source mass. Terminal liquid whole-carrier mass is not a source-food loss. Require target propane source E_j independently reconciled to whole-room all-source flux, net capture stocks and disjoint exports. Require complete device/factory oil inclusion, retained/separately drained oil evidence and source-specific oil carrier fractions. Missing source/composition, stock, owner or uncertainty closure blocks completeness. | fao-cold04; ghg-product2011 |\n| zero_output | all | Normalize only when Q>0 and every required row/conditional absence has evidence. Entirely zero-output pools retain absolute exchanges, failed goods and unresolved fates, report unnormalizable and are never erased or assigned a fabricated denominator. A target PCR mechanical check is not scientific approval or standard-conformity certification. | ghg-product2011 |\n\n"
       headings:
@@ -1359,12 +1359,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 77934
-              line: 684
+              offset: 78165
+              line: 686
               column: 1
             end:
-              offset: 77956
-              line: 684
+              offset: 78187
+              line: 686
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1461,93 +1461,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_45880"
+      unit_id: "normative_46111"
       source_span:
         start:
-          offset: 45993
-          line: 640
+          offset: 46224
+          line: 642
           column: 1
         end:
-          offset: 46697
-          line: 640
+          offset: 46928
+          line: 642
           column: 705
     - pointer: "/allocation_rules/1"
       rule_id: "asset_ownership"
       identity_kind: "explicit"
-      unit_id: "normative_45880"
+      unit_id: "normative_46111"
       source_span:
         start:
-          offset: 46698
-          line: 641
+          offset: 46929
+          line: 643
           column: 1
         end:
-          offset: 47450
-          line: 641
+          offset: 47681
+          line: 643
           column: 753
     - pointer: "/allocation_rules/2"
       rule_id: "asset_partition"
       identity_kind: "explicit"
-      unit_id: "normative_45880"
+      unit_id: "normative_46111"
       source_span:
         start:
-          offset: 47451
-          line: 642
+          offset: 47682
+          line: 644
           column: 1
         end:
-          offset: 48737
-          line: 642
+          offset: 48968
+          line: 644
           column: 1287
     - pointer: "/allocation_rules/3"
       rule_id: "service_pool"
       identity_kind: "explicit"
-      unit_id: "normative_45880"
+      unit_id: "normative_46111"
       source_span:
         start:
-          offset: 48738
-          line: 643
+          offset: 48969
+          line: 645
           column: 1
         end:
-          offset: 49409
-          line: 643
+          offset: 49640
+          line: 645
           column: 672
     - pointer: "/validation_rules/0"
       rule_id: "identity_binding"
       identity_kind: "explicit"
-      unit_id: "normative_77934"
+      unit_id: "normative_78165"
       source_span:
         start:
-          offset: 78029
-          line: 688
+          offset: 78260
+          line: 690
           column: 1
         end:
-          offset: 78560
-          line: 688
+          offset: 78791
+          line: 690
           column: 532
     - pointer: "/validation_rules/1"
       rule_id: "balances"
       identity_kind: "explicit"
-      unit_id: "normative_77934"
+      unit_id: "normative_78165"
       source_span:
         start:
-          offset: 78561
-          line: 689
+          offset: 78792
+          line: 691
           column: 1
         end:
-          offset: 79407
-          line: 689
+          offset: 79638
+          line: 691
           column: 847
     - pointer: "/validation_rules/2"
       rule_id: "zero_output"
       identity_kind: "explicit"
-      unit_id: "normative_77934"
+      unit_id: "normative_78165"
       source_span:
         start:
-          offset: 79408
-          line: 690
+          offset: 79639
+          line: 692
           column: 1
         end:
-          offset: 79795
-          line: 690
+          offset: 80026
+          line: 692
           column: 388
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1576,27 +1576,27 @@ normative_context:
           column: 259
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45880"
+      unit_id: "normative_46111"
       source_span:
         start:
-          offset: 45880
-          line: 636
+          offset: 46111
+          line: 638
           column: 1
         end:
-          offset: 45920
-          line: 636
+          offset: 46151
+          line: 638
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_77934"
+      unit_id: "normative_78165"
       source_span:
         start:
-          offset: 77934
-          line: 684
+          offset: 78165
+          line: 686
           column: 1
         end:
-          offset: 77956
-          line: 684
+          offset: 78187
+          line: 686
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1605,5 +1605,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:534e58447b31c2fe59b6c7998d84d37bab677958f785833e37315a9bea508803"
-  generated_content_sha256: "sha256:dcbd03e674bb8ea466dc281d7f27d9b44d33a54c57900de890feae7ebe070ec2"
+    sha256: "sha256:cf8a8a73ed9103a077fdd242bf06e704dc13b08bde07eca77426f6f9f0b60dc5"
+  generated_content_sha256: "sha256:400f081ac28ec461f217ff5e0c4546322de6335f9183d87a58e352f2bef80396"

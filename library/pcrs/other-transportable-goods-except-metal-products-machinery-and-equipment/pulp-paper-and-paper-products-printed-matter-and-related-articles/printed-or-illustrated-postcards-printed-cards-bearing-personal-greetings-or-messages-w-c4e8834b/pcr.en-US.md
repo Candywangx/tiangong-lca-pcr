@@ -244,7 +244,9 @@ Include only when separately dosed into the fountain system. Verify CAS 67-63-0,
 
 Meter fresh tap water used for fountain preparation, replenishment and manual wet cleaning; exclude internally recirculated working liquid from fresh intake. Mass identity requires calibrated weighing or measured source-specific density and metered volume. Link actual water-supply provider; it is not a freshwater abstraction or effluent flow.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Actual campaign-attributable measured exchange, including stock change, reported on the declared reference basis.
@@ -356,7 +358,9 @@ Only actual PE single-card wrapping; verify CAS 9002-88-4, film grade, thickness
 
 One actual purchased paper label, including declared ink/adhesive already in the supplied article; weigh its delivered net mass. Do not silently omit label/adhesive or count the embedded adhesive twice. Different added glue or release liner is a separate exchange when present.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Actual campaign-attributable measured exchange, including stock change, reported on the declared reference basis.
@@ -488,7 +492,9 @@ Same actual component as the input, physically shipped with accepted cards, sepa
 
 Same actual component as the input, physically shipped with accepted cards, separately weighed. Reconcile input = shipped + actual damage/offcut + stock change; do not multiply physical output by a burden-allocation share.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct. Shipment or return is a physical transfer without a second purchase burden.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Actual campaign-attributable measured exchange, including stock change, reported on the declared reference basis.

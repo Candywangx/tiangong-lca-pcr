@@ -665,7 +665,9 @@ Only CN user-end electricity at 1–35 kV when the actual site meter is at that 
 
 Only matching actual diesel supplied for site engines/generators; retain batch fuel type, metered litres/mass, measured density if converting and actual net calorific value. Electricity generated internally is not a second purchased input.
 
-- Selected flow: Diesel `fbd79004-188c-47a4-900b-96005d994690`
+Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect the actual exchange amount using cp_site_utilities, retaining the row unit, physical state and this building attribution.
 - Value mode: `foreground_record`

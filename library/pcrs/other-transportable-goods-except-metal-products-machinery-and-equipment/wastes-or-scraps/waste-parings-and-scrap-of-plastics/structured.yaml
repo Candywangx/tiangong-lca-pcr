@@ -544,9 +544,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
-          property_unit: "Volume / m3"
-          description: "Conditional one actual whole mineral-or-synthetic-base hydraulic formulation with additives used in the electric hydraulic baler. Native Product reference is Volume/m3, not Mass; no CAS, recipe, grade, route or geography fixed. State which actual formulation is used and preserve its supply volume; mass balance requires independently measured density at that formulation and temperature, never water density or an inferred secondary coefficient."
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Conditional one actual whole mineral-or-synthetic-base hydraulic formulation with additives used in the electric hydraulic baler. Use the measured volume in m3; verify composition, grade, route and geography. State which actual formulation is used and preserve its supply volume; mass balance requires independently measured density at that formulation and temperature, never water density or an inferred secondary coefficient. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here."
             value_mode: "foreground_record"
@@ -586,12 +586,12 @@ process_inventory:
             ranges: []
         - row_id: tag
           role: "Label, paper"
-          name: "Label, paper"
+          name: "Paper label"
           flow_type: "product"
           flow_ref:
-            uuid: "7b25a54f-baa6-4593-9670-4240a3315eed"
-          property_unit: "Mass / kg"
-          description: "Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Native Product/Mass/kg leaves paper grade, adhesive/printing, dimensions, supply route and geography unspecified. Actual exchange is the one qualified uncoated paper identification tag; retained legacy classification is provenance, not a different physical product. No item-to-kg assumption."
+            uuid: "0b14a817-809e-4989-9172-5713bb4ee2a4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Verify paper grade, adhesive, printing, dimensions and supply route. Actual exchange is the one qualified uncoated paper identification tag. No item-to-kg assumption. Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct. Select a separate flow for an unprinted tag if the converting and printing route differs."
           amount:
             expression: "Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here."
             value_mode: "foreground_record"
@@ -794,12 +794,12 @@ process_inventory:
             ranges: []
         - row_id: service_tag
           role: "Label, paper"
-          name: "Label, paper"
+          name: "Paper label"
           flow_type: "product"
           flow_ref:
-            uuid: "7b25a54f-baa6-4593-9670-4240a3315eed"
-          property_unit: "Mass / kg"
-          description: "Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Native Product/Mass/kg leaves paper grade, adhesive/printing, dimensions, supply route and geography unspecified. Actual exchange is the one qualified uncoated paper identification tag; retained legacy classification is provenance, not a different physical product. No item-to-kg assumption."
+            uuid: "0b14a817-809e-4989-9172-5713bb4ee2a4"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Conditional one actual uncoated paper tag; identify attachment method and any separate ink/fastener as its own actual supply or included supplied-article constituent. Preserve full physical component ledger. Post-release replacement counts only real increment. Verify paper grade, adhesive, printing, dimensions and supply route. Actual exchange is the one qualified uncoated paper identification tag. No item-to-kg assumption. Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct. Select a separate flow for an unprinted tag if the converting and printing route differs."
           amount:
             expression: "Display the already calculated attributable exchange quantity on the stated reference basis; no additional normalization here."
             value_mode: "foreground_record"
@@ -1240,7 +1240,7 @@ data_sources:
     used_for: "Edge/roll trim purchasing and sample-specific acceptance. Also lists LDPE/nylon and laminates: PE label does not prove monolayer LDPE. No universal fractions or quantities."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:51d37c6c66fcb0ef9effb8a2a8b84d86ffc3b3342769ec191abeb1df4e90ef5f"
+  source_sha256: "sha256:8d5bc2b44501bb580fe5449cb26fc09838c619f111c3918ebf8d9158eaeeb465"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7926"
@@ -1291,16 +1291,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53480"
+    - unit_id: "normative_54409"
       family: "allocation"
       span:
         start:
-          offset: 53480
-          line: 679
+          offset: 54409
+          line: 685
           column: 1
         end:
-          offset: 57260
-          line: 690
+          offset: 58189
+          line: 696
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_context | all multifunctionality | Restrict these provisions to attributional cases requiring partitioning consistent with the declared goal/context. Determine actual waste/by-product and economic/legal states; a recyclable destination or positive/negative price alone does not choose a convention. No free choice of allocation versus substitution and no avoided-resin or avoided-disposal credit. | `ilcd-handbook-2010` |\n| a_subdivide | cast source and later preparation | First separate actually exclusive operations and inventories, including roll winding/cores and trim capture/compaction. Use justified virtual subdivision where full subdivision cannot be done. The incoming resin/material history and real source losses must be assigned once, not set to zero merely because trim is residual. Do not burden trim with exclusive finished-roll services or erase shared source manufacturing. | `ilcd-handbook-2010` |\n| a_physical | each remaining common exchange | For every remaining exchange test the determining physical causal relationship independently using real process/measurement evidence. Polymer/material partition uses measured source composition and actual fate; it is not a universal rule for heaters, chillers or overhead. Keep full physical outflows/stock gates independent from burden fractions. Reconcile all assigned co-output/beneficiary vectors back to the whole pre-allocation inventory with real losses retained; no unassigned or double-assigned source burden. | `ilcd-handbook-2010` |\n| a_residual | genuinely inseparable remainder | Only genuinely remaining indivisible inventory uses justified economic allocation. Measure contemporaneous representative market values at the common source-process gate and each actual state. Back-calculate later baled/shipped prices by removing actual later handling, preparation, packaging and transport costs consistently for all outputs. Preserve volumes, time, market, negative/zero prices, uncertainty and sensitivity; no fixed ratio or arbitrary physical/economic selection. | `ilcd-handbook-2010` |\n| a_recycling_state | source co-production versus waste recovery | Do not infer a recycling allocation from the feedstock label. Independently identify the actual source co-production and any true joint process; this gate alone does not prove a full multi-cycle recycling system. If the incoming waste has negative market value, identify actual initial treatment and the point/state where the first valuable function is formed before applying the ILCD recycling-specific provisions; do not force the same simple source-gate price split. A nonnegative price alone does not waive inherent-property/cycle information needed for a broader recycling claim. Unknown route/status or necessary recycling evidence leaves that quantitative interpretation unavailable, without erasing actual manufacturing and preparation burdens. | `ilcd-handbook-2010` |\n| a_assets | included reusable manufacture | Where manufacture of an already included asset or reusable article is attributed across uses, retain one persistent same-asset original burden vector B and whole installed-service denominator D covering all realised historical and supported remaining service. Match beneficiary use u to D units; all prior plus new shares u/D must total at most one. Period output, remaining-only capacity and bare asset mass are not D. Custody, period or provider changes never restart the ledger. Unknown D/history means the attributed result remains unavailable; actual repair/replacement/service increments remain real and separate. Full physical mass and stock movements are never amortised. | `ilcd-handbook-2010` |\n\n"
       headings:
@@ -1319,12 +1319,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53480
-              line: 679
+              offset: 54409
+              line: 685
               column: 1
             end:
-              offset: 53520
-              line: 679
+              offset: 54449
+              line: 685
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1339,16 +1339,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_76501"
+    - unit_id: "normative_77430"
       family: "validation"
       span:
         start:
-          offset: 76501
-          line: 731
+          offset: 77430
+          line: 737
           column: 1
         end:
-          offset: 78876
-          line: 741
+          offset: 79805
+          line: 747
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | reference | Verify actual single LDPE formulation, cast-film source and unprocessed flexible-strip cold-bale state, actual acceptance/legal handover and unique first release. Do not generalise to all CPC39270 or use postcommercial Grade A proof. | `lyb-film-extrusion`; `boa-plastic-baling`; `greenview-ldpe-scrap`; `rema-plastics-2026` |\n| v_native | each exchange | A UUID requires complete compatible native identity and exact property/unit chain. An unresolved edge-strip/reference commodity must not borrow the generic raw-material Polyethylene identity; independently verify formed scrap state, formulation, receiver function and actual provider. A broad basename or taxonomy alone is insufficient. It cannot borrow <=5 mm debris, cleaned waste-mixture, optical-assembly or regenerated PE. Preserve all adopted limits in the consumed row context and actual provider matching. | `lyb-film-extrusion`; `boa-plastic-baling`; `greenview-ldpe-scrap`; `ilcd-handbook-2010` |\n| v_balances | all gates | Check independent whole mass and relevant elements/species/water, actual source partitions and inherited WIP vectors, full FG and each packaging component gate. Internal handovers cancel. Released closing FG is already in Q; full gross V remains physical and not multiplied by allocation shares. A residual cannot identify two unknown species or fabricate reaction water. | `lyb-film-extrusion`; `ilcd-handbook-2010` |\n| v_normalization | all records | Audit raw unit/rate conversions and actual attribution before the single A_i/Q calculation. Raw collection never divides. Q0 preserves real burdens with no unit result. Old-cohort services use original Qc, never H/current Q/dispatch, and do not add inherited production again. | `ilcd-handbook-2010` |\n| v_evidence | applicability and completeness | Source scope and actual foreground evidence must support the route, exclusions and any quantitative claim. Industrial manufacturing evidence does not justify allocation by itself. Unknown native core, actual emissions or physical conversions are disclosed rather than passed; a finite engineering result is not scientific, translation, mapping or publication approval. | `lyb-film-extrusion`; `boa-plastic-baling`; `greenview-ldpe-scrap`; `ilcd-handbook-2010` |\n\n"
       headings:
@@ -1367,12 +1367,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 76501
-              line: 731
+              offset: 77430
+              line: 737
               column: 1
             end:
-              offset: 76523
-              line: 731
+              offset: 77452
+              line: 737
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1469,145 +1469,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_context"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 53593
-          line: 683
+          offset: 54522
+          line: 689
           column: 1
         end:
-          offset: 54018
-          line: 683
+          offset: 54947
+          line: 689
           column: 426
     - pointer: "/allocation_rules/1"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 54019
-          line: 684
+          offset: 54948
+          line: 690
           column: 1
         end:
-          offset: 54514
-          line: 684
+          offset: 55443
+          line: 690
           column: 496
     - pointer: "/allocation_rules/2"
       rule_id: "a_physical"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 54515
-          line: 685
+          offset: 55444
+          line: 691
           column: 1
         end:
-          offset: 55106
-          line: 685
+          offset: 56035
+          line: 691
           column: 592
     - pointer: "/allocation_rules/3"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 55107
-          line: 686
+          offset: 56036
+          line: 692
           column: 1
         end:
-          offset: 55663
-          line: 686
+          offset: 56592
+          line: 692
           column: 557
     - pointer: "/allocation_rules/4"
       rule_id: "a_recycling_state"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 55664
-          line: 687
+          offset: 56593
+          line: 693
           column: 1
         end:
-          offset: 56508
-          line: 687
+          offset: 57437
+          line: 693
           column: 845
     - pointer: "/allocation_rules/5"
       rule_id: "a_assets"
       identity_kind: "explicit"
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 56509
-          line: 688
+          offset: 57438
+          line: 694
           column: 1
         end:
-          offset: 57258
-          line: 688
+          offset: 58187
+          line: 694
           column: 750
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 76596
-          line: 735
+          offset: 77525
+          line: 741
           column: 1
         end:
-          offset: 76946
-          line: 735
+          offset: 77875
+          line: 741
           column: 351
     - pointer: "/validation_rules/1"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 76947
-          line: 736
+          offset: 77876
+          line: 742
           column: 1
         end:
-          offset: 77582
-          line: 736
+          offset: 78511
+          line: 742
           column: 636
     - pointer: "/validation_rules/2"
       rule_id: "v_balances"
       identity_kind: "explicit"
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 77583
-          line: 737
+          offset: 78512
+          line: 743
           column: 1
         end:
-          offset: 78028
-          line: 737
+          offset: 78957
+          line: 743
           column: 446
     - pointer: "/validation_rules/3"
       rule_id: "v_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 78029
-          line: 738
+          offset: 78958
+          line: 744
           column: 1
         end:
-          offset: 78364
-          line: 738
+          offset: 79293
+          line: 744
           column: 336
     - pointer: "/validation_rules/4"
       rule_id: "v_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 78365
-          line: 739
+          offset: 79294
+          line: 745
           column: 1
         end:
-          offset: 78874
-          line: 739
+          offset: 79803
+          line: 745
           column: 510
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1636,27 +1636,27 @@ normative_context:
           column: 151
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53480"
+      unit_id: "normative_54409"
       source_span:
         start:
-          offset: 53480
-          line: 679
+          offset: 54409
+          line: 685
           column: 1
         end:
-          offset: 53520
-          line: 679
+          offset: 54449
+          line: 685
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_76501"
+      unit_id: "normative_77430"
       source_span:
         start:
-          offset: 76501
-          line: 731
+          offset: 77430
+          line: 737
           column: 1
         end:
-          offset: 76523
-          line: 731
+          offset: 77452
+          line: 737
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1665,5 +1665,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:51d37c6c66fcb0ef9effb8a2a8b84d86ffc3b3342769ec191abeb1df4e90ef5f"
-  generated_content_sha256: "sha256:98c97b03c1aa739dd5d112aae54fcbf861d691ddcdbc9f51890b847e01ff34ad"
+    sha256: "sha256:8d5bc2b44501bb580fe5449cb26fc09838c619f111c3918ebf8d9158eaeeb465"
+  generated_content_sha256: "sha256:0a88ac4076f4346c53de3b79691ac37cec264c514aa581af1937b1f5916a7645"

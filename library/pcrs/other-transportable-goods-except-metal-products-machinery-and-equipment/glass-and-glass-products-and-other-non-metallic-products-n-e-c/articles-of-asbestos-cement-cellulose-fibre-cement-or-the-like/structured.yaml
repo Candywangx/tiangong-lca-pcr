@@ -149,7 +149,7 @@ measurement_rules:
       name: "Volume"
       uuid: ""
     required_unit: "m3"
-    rule: "Use cumulative liquid/gas volume once; integrate only a true rate over actual time. Density must be independently measured for that substance at actual composition, temperature, pressure and moisture; never use water density for oil or gas. Native hydraulic-fluid m3 and physical mass are linked by such density, not by its label."
+    rule: "Use cumulative liquid/gas volume once; integrate only a true rate over actual time. Density must be independently measured for that substance at actual composition, temperature, pressure and moisture; never use water density for oil or gas. Hydraulic fluid volume in m3 and physical mass are linked by such density, not by its label."
   - id: phase_basis
     applies_to: "water and mineral state"
     required_property_ref:
@@ -2381,12 +2381,12 @@ process_inventory:
             ranges: []
         - row_id: diesel
           role: "Diesel fuel for mobile plant handling"
-          name: "Diesel"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
-            uuid: "fbd79004-188c-47a4-900b-96005d994690"
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record actual diesel fuel for mobile plant handling as one physically specific whole exchange; retain supply/form/phase, original meter or weighing and complete composition without counting embedded constituents twice. Whole supplied refined/distillate diesel preparation for actual mobile handling, including real blend and sulfur specification. Native broad identity allows petroleum/biomass origin; separately establish actual fossil/biogenic carbon before emissions attribution. Its secondary energy-property coefficient is not a density or a verified heating value; independently measure density and net/gross heating value for the actual fuel. Reference unit group: Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; reference unit MJ. Record an evidenced absence as not_applicable only when this exact exchange is absent; unknown quantities are not zero. All quantities and source conditions are future foreground collection requirements rather than invented factory observations."
+          description: "Record actual diesel fuel for mobile plant handling as one physically specific whole exchange; retain supply/form/phase, original meter or weighing and complete composition without counting embedded constituents twice. Whole supplied refined/distillate diesel preparation for actual mobile handling, including real blend and sulfur specification. For blended fuel, select a matching flow and establish actual fossil/biogenic carbon before emissions attribution. Its secondary energy-property coefficient is not a density or a verified heating value; independently measure density and net/gross heating value for the actual fuel. Inventory unit group: Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; inventory unit MJ. Record an evidenced absence as not_applicable only when this exact exchange is absent; unknown quantities are not zero. All quantities and source conditions are future foreground collection requirements rather than invented factory observations. Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding."
           amount:
             expression: "Reuse the single section 8 normalized result for this row and original cohort; no further division."
             value_mode: "calculated_value"
@@ -2426,9 +2426,9 @@ process_inventory:
           name: "Hydraulic Fluid"
           flow_type: "product"
           flow_ref:
-            uuid: "30691a38-a947-4b41-991e-194f6c9aa88f"
+            uuid: "eafff56c-3487-4345-9f24-00429f61c556"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record actual mineral hydraulic oil as one physically specific whole exchange; retain supply/form/phase, original meter or weighing and complete composition without counting embedded constituents twice. One complete mineral-base hydraulic fluid with all supplied performance additives. Native allows mineral or synthetic base but this card is limited to verified mineral-base supply. Reference is Volume/m3, not Mass/kg; retain actual temperature, water/contamination and independently measured fluid density for the physical mass balance. Do not import a base-oil constituent again. Reference unit group: Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66; reference unit m3. Record an evidenced absence as not_applicable only when this exact exchange is absent; unknown quantities are not zero. All quantities and source conditions are future foreground collection requirements rather than invented factory observations."
+          description: "Record actual mineral hydraulic oil as one physically specific whole exchange; retain supply/form/phase, original meter or weighing and complete composition without counting embedded constituents twice. One complete mineral-base hydraulic fluid with all supplied performance additives. Native allows mineral or synthetic base but this card is limited to verified mineral-base supply. Use the measured volume in m3; retain actual temperature, water/contamination and independently measured fluid density for the physical mass balance. Do not import a base-oil constituent again. Inventory unit group: Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66; inventory unit m3. Record an evidenced absence as not_applicable only when this exact exchange is absent; unknown quantities are not zero. All quantities and source conditions are future foreground collection requirements rather than invented factory observations. The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor."
           amount:
             expression: "Reuse the single section 8 normalized result for this row and original cohort; no further division."
             value_mode: "calculated_value"
@@ -4496,18 +4496,18 @@ data_sources:
     used_for: "Attributional subdivision/virtual subdivision; exchange-specific determining physical causality; serial/parallel services; residual common-process exit-state market values and uncertainty; industrial product/recipe claims excluded"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7244adb870bf7e6d22033ac190fefd7b4b50417cd5e934138f3d929a8d7b48a8"
+  source_sha256: "sha256:9dde7d7af4cb851595845bbdf2e4d861e01f5d41e805a8c2193f58cf416e2224"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_10045"
+    - unit_id: "normative_10048"
       family: "system_boundary"
       span:
         start:
-          offset: 10045
+          offset: 10048
           line: 62
           column: 1
         end:
-          offset: 22048
+          offset: 22051
           line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receive cement pulp sand and each actual separate supply in its real supplied state; upstream and transport included |\n| starting_condition_role | Actual foreground supply fact with inherited history; not a history-free cut-off |\n| product_classification_scope | Semantic bare autoclaved cellulose-cement flat-board subset of CPC3.0:37570 |\n| recursive_input_rule | Same-category purchased/returned board retains origin/full inheritance and cannot replace omitted manufacture |\n| upstream_dataset_requirement | Match each real supply form route geography period and provider with disclosed boundary composition and allocation |\n| disclosure | First-release manufacturing gate; separate service H; full gross physical legs; per-exchange inheritance and native restrictions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_scope | whole route | Collect real whole purchased raw supplies and their transport, pulp dispersion/refining, actual silica wet milling if performed, dosing/mixing, Hatschek sieve/felt/format-roll forming, dewatering and green cutting, stacking/pressing, documented precuring then steam autoclaving, cooling/de-stacking, actual drying and dry trim, inspection and first quality release. Internal return loops retain actual wet mass, composition and inherited burden. Air-only curing, extrusion and flow-on are not interchangeable branches. Sources describe a transparent technical synthesis, not one complete contemporary factory order. | uac-fibre-cement-2024; bba-superflex-2019; iibcc-cutting-2010; swisspearl-manufacture |\n| b_gate | manufacturing cohort | Q is the sum of net intact whole boards newly passing first quality release in this cohort at measured moisture; retained closing FG from that cohort is already in Q. Do not deduct its manufacturing burden or add Q and closing FG as two manufacturing outputs. Gross shipments, returns and reinspection never create new production. Retain all failed boards, destructive samples, startup/shutdown, idle, cleaning and actual rework burdens. Q=0 retains actual burdens and stock/physical records without a unit result. | bba-superflex-2019; ilcd-allocation-2010 |\n| b_service | post-release service | Record actual performed packing/storage/handling/dispatch service increments by original cohort c and observation horizon H against its original Qc. Finished boards remaining in stock do not cancel service already performed. Only unused/unassigned service or charge may carry forward. The board-only FG bridge uses whole net board mass including actual incorporated water: opening released FG + newly first-released Q + actual returned-board mass + actual material/water incorporated into boards during permitted service = closing released FG + gross shipped-board mass + board destruction/waste + actual board-material/water outlegs. Packaging and supporting asset/fluid stocks are reconciled separately in the full service gate under b_physical/b_packaging, rather than added to a board-only bridge without their own stocks. Keep original delivery identity and original composition/burden links for each return; actual returned mass need not equal original delivered mass. Return handling, moisture changes and permitted rework are real increments. Combine manufacturing and FG/service gates by cancelling internal Q exactly once; this is not a net-delivery-Q method. Actual movements and caused loads are recorded even for unapproved, failed or rejected work. Permission, continued configuration, required postwork tests and acceptance govern authorization and qualifying stock only, never whether actual facts are collected. Keep actual hold/disjoint repair-WIP/waste custody once under original Qc/H; natural storage moisture exchange needs no fabricated work permission. Deduplicate material/water only against the same measured corresponding same-side flow term, never stock, opposite flow or an existing card. Retained influx and full closing wet stock both remain; one whole wet P/I receipt counts embedded water once. No event, restoration, fixed quantity, density or credit is presumed. | bba-superflex-2019; ilcd-allocation-2010 |\n| b_inheritance | each exchange vector | Use calc_burden for each exchange in its own extensive unit. Carry opening and closing raw material, unreleased WIP and genuinely unassigned non-WIP stores with their full inherited upstream and performed-processing vectors. Closing manufacturing vectors exclude first-released FG. Do not cancel physical new material/water ingress merely because it remains in a closing wet stock. Material consumption already corrected for stocks must not receive a second stock deduction. Keep item/batch transfers and every per-flow vector rather than transferring a mass-only total. Independently record each raw/WIP/non-WIP physical quantity and every complete historical exchange vector; a mass total cannot replace per-exchange history. | ilcd-allocation-2010 |\n| b_physical | each gross physical gate | Define physical ownership of every stock and leg before reconciling the gates. The manufacturing board-material gate contains raw materials, unreleased WIP and unreleased stores, and outputs first-release Q once; it excludes released FG stock. The board FG bridge contains released FG stocks and that same incoming Q, not raw/WIP. Each gate also retains its actual full packaging, installed asset, fluid and repair subledgers with no fractional physical stocks; a physically shared utility has one separately declared stock boundary. The combined gate takes the union of all physical stocks once and cancels internal Q and paired transfers. Reconcile the full wet opening/closing state in every declared stock boundary. For each gate: opening full physical stocks + all actual external inputs = closing full physical stocks + all actual external outputs. Enumerate each raw supply, each water phase, steam carrier mass, each ambient/exhaust species, condensate/product return, waste, sample, shipment and new/removed part. Deduplicate X_in/X_out only against other actual incoming/outgoing terms already counted, including whole-article P/I embedded inputs. Never suppress a real new ingress because it remains in closing stock. Cancel internal paired transfers only at the combined gate; do not scale physical gross legs by economic or other burden shares. | uac-fibre-cement-2024; ilcd-allocation-2010 |\n| b_chemistry | water and carbon balances | Establish actual cement/mineral phases, hydration extent, structural water, free water, liquid/gas phase transfer, cellulose moisture and carbon independently. Whole reference mass includes all actual board constituents and water at release. Element balances for relevant C/H/O/Ca/Si/Al/Fe/N/S and total physical mass are independent checks; one residual cannot solve two unknowns. No automatic calcination CO2, fibre oxidation, carbonation uptake or permanent storage/credit is assumed. NOx, VOC, COD, total carbon and dust-size results are indicators, not a specific molecular mass. Captured dust is not also an air release. | uac-fibre-cement-2024; iibcc-cutting-2010 |\n| b_packaging | each packaging article | For every physical packaging article use opening empty + opening WIP/FG-attached + opening reusable + P (paid procurement (standalone or bundled)d) + I (first non-purchased external ingress) + ER (external returns received) + X_in = closing empty + closing WIP/FG-attached + closing reusable + S (out with gross physical shipments) + EO (external returns out) + W (waste) + X_out. P and I are disjoint upstream owners; supplier inclusion never erases the real physical ingress. Embedded material/water/fasteners already in a whole article occur once. Internal reuse cancels; it creates no purchase, net-board Q or automatic coproduct. Record each actual return/transfer/waste leg and contamination/repair separately. Add actual separately measured material/water X_in on the incoming side and X_out on the outgoing side of this formal equation. Deduplicate only the same corresponding already-counted same-side flow term, never stocks/opposite flows/an existing card; retain actual retained influx and complete wet closing stock, with each wet P/I once. If there is one real co-collected waste stream, article W values are independently measured conserving origin subaccounts, not invented separated outlets or additive component-plus-whole treatment.  Apply packaging_receipt_basis to distinguish each actual P/I/ER receipt. | bba-superflex-2019; ilcd-allocation-2010 |\n| b_utilities | steam electricity assets and fluids | The selected autoclave requires real steam/thermal records; no boiler or supplier is inferred from a diagram. Choose and disclose the actual utility interface. A purchased whole steam supply has one energy/water upstream owner; record carrier mass and actual pressure/temperature/quality and enthalpy separately from MJ. Actual externally returned condensate or warm exchanger water is a Product return at measured mass/composition/thermal state; do not duplicate supplied water or assume nonexistent return. Electricity, each actual fuel and thermal supply remain separate exchanges. For machinery/autoclave/rollers/plates/mesh/felt/blades and every repair or fluid, retain full gross acquisitions, installed/unused/removed stocks, water and disposal; current service burden uses measured use and justified service attribution, with no fixed life or one machine per kg. Actual on-site boiler/fuel/water-treatment or different drying technology requires explicit additional atomic rows and evidence before use. | swisspearl-manufacture; bba-superflex-2019; ilcd-allocation-2010 |\n| b_supply | whole formulation and recursion | Each whole purchased cement blend, pulp preparation or chemical formulation has one upstream purchase owner; assay, active ingredient and carrier water are non-additive composition subledgers. Actual on-site preparation instead records each purchased component and real mixing energy/loss. Same-category returned/recovered material is traced by origin and inherited burdens; a bought finished board cannot substitute for omitted manufacture. Add every actual unlisted chemical, packaging component, water leg, emitted species or waste as a concrete atomic row with a protocol and reviewed identity; unknown is not zero or a plural other-material bucket. | uac-fibre-cement-2024; ilcd-allocation-2010 |\n| packaging_receipt_basis | each packaging receipt | For every actual packaging article, classify each whole external receipt once. P is paid procurement, including paid packaging bundled with another supply without a separate invoice. I is all first non-purchased external ingress: standalone gifts, loans, rental or pool receipts and non-purchased supplier-attached packaging; supplier attachment is only an I subset. ER requires this same item or an auditable configuration-matched batch linked to this site's own prior outward record; custody or another party's use alone does not prove a return. P, I and ER are disjoint. Existing I cards and their raw protocols cover the same physical article for every such I origin; no new material, UUID or quantity is presumed. X_in/X_out remain disjoint material/water-change terms, never a substitute for whole-article receipt. Retain gross physical quantity, owner/custodian, payment or non-purchase basis, origin, prior-outward link where required, native state/unit and inherited manufacturing/service vector. Non-purchase is neither a new manufacture nor automatic zero burden: attribute actual used service and incremental transport/handling once to its proper original cohort and denominator, retaining unused service separately without a default lifetime or credit. This is the declared conserving foreground accounting implementation, not a claim that the cited source prescribes these variable names. | `ilcd-allocation-2010` |\n\n"
@@ -4527,11 +4527,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 10045
+              offset: 10048
               line: 62
               column: 1
             end:
-              offset: 10066
+              offset: 10069
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -4547,16 +4547,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_242631"
+    - unit_id: "normative_243486"
       family: "allocation"
       span:
         start:
-          offset: 242631
-          line: 2268
+          offset: 243486
+          line: 2272
           column: 1
         end:
-          offset: 245000
-          line: 2277
+          offset: 245855
+          line: 2281
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | each multifunctional process | This is attributional accounting. Assign exclusive supplies/operations to their actual cohort/function first; use separate meters or defensible virtual subdivision before allocation. Retain zero/failed campaigns and their actual causal owner; lack of saleable output never deletes them. Industrial manufacturing descriptions do not justify an LCA allocation key. | ilcd-allocation-2010 |\n| a_causality | remaining shared exchanges | For every remaining exchange independently establish its determining physical cause with real records. Autoclave heat needs actual load composition/temperature/moisture/enthalpy and losses; installed equipment/pressing need actual occupied service and intensity; transport needs limiting mass/volume plus duration/distance; parallel storage needs actual occupied area/volume and time. A convenient overall tonne share or installed rating is not proof. Record alternatives, causal test, uncertainty and sensitivity; do not arbitrarily choose physical versus economic allocation. | ilcd-allocation-2010 |\n| a_residual | genuine common-process residue only | Only a genuine residual shared flow that cannot be subdivided or assigned by determining physical causality may use contemporaneous market value at the actual common-process gate, quantity and physical/quality condition. Derive gate values transparently by removing later product-specific conditioning/transport/packing from downstream prices; document actual sales/costs and sensitivity. No fixed fraction, catalogue retail price or automatic market-value key applies to every exchange. | ilcd-allocation-2010 |\n| a_waste | waste reject sample and outward sales | Ordinary manufacturing rejects, broken boards, samples, captured dust, sludge and their treatment retain the cohort manufacturing/treatment burdens despite off-site handover or sale. T_out is allowed once only for a real distinct cohort/function with a defensible allocation/handover decision and equal receiver inheritance vector; it is not a waste mass deduction or automatic avoided-product credit. All gross physical legs remain full. Internal wet scrap recovery is neither a new purchase nor an extra first-released output. | ilcd-allocation-2010 |\n\n"
       headings:
@@ -4575,12 +4575,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 242631
-              line: 2268
+              offset: 243486
+              line: 2272
               column: 1
             end:
-              offset: 242671
-              line: 2268
+              offset: 243526
+              line: 2272
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -4595,16 +4595,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_364793"
+    - unit_id: "normative_365648"
       family: "validation"
       span:
         start:
-          offset: 364793
-          line: 2409
+          offset: 365648
+          line: 2413
           column: 1
         end:
-          offset: 367396
-          line: 2419
+          offset: 368251
+          line: 2423
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | product and route | Confirm the actual bare whole flat terminal, cellulose-only reinforcement, supply composition and Hatschek/press/autoclave route against primary evidence and site records. Apply every native restriction in the adopted flow cards. Whole mineral-binder/plant-fibre identity is not authority to model asbestos, wood-wool/particle agglomerates, gypsum, polymer/glass reinforcement, coated products or installed systems. | uac-fibre-cement-2024; bba-superflex-2019 |\n| v_quantity | Q and normalization | Verify unique first-release IDs/Q, measured moisture/geometry/configuration, all zero/failed runs and original cohort service horizon. Q includes closing FG; manufacturing closing burden excludes it. Raw protocols do not divide; every non-reference amount reuses the one calc_normalize result. Q0 must not emit a unit result. Check each native numerator unit separately. | bba-superflex-2019; ilcd-allocation-2010 |\n| v_balances | manufacturing FG and combined physical/burden gates | Independently close wet mass, relevant elements, water phases, each packaging cycle, repair/asset/fluid stocks and inherited exchange vectors using b_physical/b_packaging and calc_burden. Check external steam/condensate enthalpy and provider ownership, gross species and true flow-rate integration. Do not close two unknowns with one residual, scale gross physical legs by allocation, or erase real ingress retained in closing stock. Quantitative unknowns remain unresolved. | uac-fibre-cement-2024; ilcd-allocation-2010 |\n| v_disposition | quality and post-release work | Retain actual specification permission, postwork tests, acceptance and disposition for post-release drying/trim/rework; a delivery/reinspection is not another release and a broken hydrated board is not presumed restored. Track wet/dry cut dimensional changes after autoclave, dust collection versus actual atmospheric releases and each actual residue destination. Do not substitute source test thresholds or assume wet cutting eliminated dry trim. | bba-superflex-2019; iibcc-cutting-2010 |\n| v_allocation | data use and uncertainty | Verify exclusive/virtual subdivision before each exchange-specific causal key and the genuine residual common-gate market-value decision. Waste sale/handover alone grants no burden subtraction or credit. Report missing evidence and sensitivity by rule; no numerical site balance, scientific approval or translation approval follows from structural checking. | ilcd-allocation-2010 |\n\n"
       headings:
@@ -4623,12 +4623,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 364793
-              line: 2409
+              offset: 365648
+              line: 2413
               column: 1
             end:
-              offset: 364815
-              line: 2409
+              offset: 365670
+              line: 2413
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4647,298 +4647,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_scope"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 11004
+          offset: 11007
           line: 77
           column: 1
         end:
-          offset: 11735
+          offset: 11738
           line: 77
           column: 732
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_gate"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 11736
+          offset: 11739
           line: 78
           column: 1
         end:
-          offset: 12329
+          offset: 12332
           line: 78
           column: 594
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_service"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 12330
+          offset: 12333
           line: 79
           column: 1
         end:
-          offset: 14309
+          offset: 14312
           line: 79
           column: 1980
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_inheritance"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 14310
+          offset: 14313
           line: 80
           column: 1
         end:
-          offset: 15103
+          offset: 15106
           line: 80
           column: 794
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_physical"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 15104
+          offset: 15107
           line: 81
           column: 1
         end:
-          offset: 16551
+          offset: 16554
           line: 81
           column: 1448
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_chemistry"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 16552
+          offset: 16555
           line: 82
           column: 1
         end:
-          offset: 17268
+          offset: 17271
           line: 82
           column: 717
     - pointer: "/system_boundary/rules/6"
       rule_id: "b_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 17269
+          offset: 17272
           line: 83
           column: 1
         end:
-          offset: 18680
+          offset: 18683
           line: 83
           column: 1412
     - pointer: "/system_boundary/rules/7"
       rule_id: "b_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 18681
+          offset: 18684
           line: 84
           column: 1
         end:
-          offset: 19814
+          offset: 19817
           line: 84
           column: 1134
     - pointer: "/system_boundary/rules/8"
       rule_id: "b_supply"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 19815
+          offset: 19818
           line: 85
           column: 1
         end:
-          offset: 20563
+          offset: 20566
           line: 85
           column: 749
     - pointer: "/system_boundary/rules/9"
       rule_id: "packaging_receipt_basis"
       identity_kind: "explicit"
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 20564
+          offset: 20567
           line: 86
           column: 1
         end:
-          offset: 22046
+          offset: 22049
           line: 86
           column: 1483
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_242631"
+      unit_id: "normative_243486"
       source_span:
         start:
-          offset: 242744
-          line: 2272
+          offset: 243599
+          line: 2276
           column: 1
         end:
-          offset: 243178
-          line: 2272
+          offset: 244033
+          line: 2276
           column: 435
     - pointer: "/allocation_rules/1"
       rule_id: "a_causality"
       identity_kind: "explicit"
-      unit_id: "normative_242631"
+      unit_id: "normative_243486"
       source_span:
         start:
-          offset: 243179
-          line: 2273
+          offset: 244034
+          line: 2277
           column: 1
         end:
-          offset: 243826
-          line: 2273
+          offset: 244681
+          line: 2277
           column: 648
     - pointer: "/allocation_rules/2"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_242631"
+      unit_id: "normative_243486"
       source_span:
         start:
-          offset: 243827
-          line: 2274
+          offset: 244682
+          line: 2278
           column: 1
         end:
-          offset: 244392
-          line: 2274
+          offset: 245247
+          line: 2278
           column: 566
     - pointer: "/allocation_rules/3"
       rule_id: "a_waste"
       identity_kind: "explicit"
-      unit_id: "normative_242631"
+      unit_id: "normative_243486"
       source_span:
         start:
-          offset: 244393
-          line: 2275
+          offset: 245248
+          line: 2279
           column: 1
         end:
-          offset: 244998
-          line: 2275
+          offset: 245853
+          line: 2279
           column: 606
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 364888
-          line: 2413
+          offset: 365743
+          line: 2417
           column: 1
         end:
-          offset: 365381
-          line: 2413
+          offset: 366236
+          line: 2417
           column: 494
     - pointer: "/validation_rules/1"
       rule_id: "v_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 365382
-          line: 2414
+          offset: 366237
+          line: 2418
           column: 1
         end:
-          offset: 365834
-          line: 2414
+          offset: 366689
+          line: 2418
           column: 453
     - pointer: "/validation_rules/2"
       rule_id: "v_balances"
       identity_kind: "explicit"
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 365835
-          line: 2415
+          offset: 366690
+          line: 2419
           column: 1
         end:
-          offset: 366426
-          line: 2415
+          offset: 367281
+          line: 2419
           column: 592
     - pointer: "/validation_rules/3"
       rule_id: "v_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 366427
-          line: 2416
+          offset: 367282
+          line: 2420
           column: 1
         end:
-          offset: 366967
-          line: 2416
+          offset: 367822
+          line: 2420
           column: 541
     - pointer: "/validation_rules/4"
       rule_id: "v_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 366968
-          line: 2417
+          offset: 367823
+          line: 2421
           column: 1
         end:
-          offset: 367394
-          line: 2417
+          offset: 368249
+          line: 2421
           column: 427
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 10045
+          offset: 10048
           line: 62
           column: 1
         end:
-          offset: 10066
+          offset: 10069
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_10045"
+      unit_id: "normative_10048"
       source_span:
         start:
-          offset: 10094
+          offset: 10097
           line: 66
           column: 1
         end:
-          offset: 10931
+          offset: 10934
           line: 73
           column: 146
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_242631"
+      unit_id: "normative_243486"
       source_span:
         start:
-          offset: 242631
-          line: 2268
+          offset: 243486
+          line: 2272
           column: 1
         end:
-          offset: 242671
-          line: 2268
+          offset: 243526
+          line: 2272
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_364793"
+      unit_id: "normative_365648"
       source_span:
         start:
-          offset: 364793
-          line: 2409
+          offset: 365648
+          line: 2413
           column: 1
         end:
-          offset: 364815
-          line: 2409
+          offset: 365670
+          line: 2413
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4947,5 +4947,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7244adb870bf7e6d22033ac190fefd7b4b50417cd5e934138f3d929a8d7b48a8"
-  generated_content_sha256: "sha256:1435085c13065e74f2954842701d6dada7de1c544f69db3effb01e406d537100"
+    sha256: "sha256:9dde7d7af4cb851595845bbdf2e4d861e01f5d41e805a8c2193f58cf416e2224"
+  generated_content_sha256: "sha256:1b07d1d178ba12dbde44afb98b00e6bf06f766f185fc362a5abdac3ab031d066"

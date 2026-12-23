@@ -838,12 +838,12 @@ process_inventory:
             ranges: []
         - row_id: site_diesel
           role: "Diesel"
-          name: "Diesel"
+          name: "Diesel oil"
           flow_type: "product"
           flow_ref:
-            uuid: "fbd79004-188c-47a4-900b-96005d994690"
+            uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Only matching actual diesel supplied for site engines/generators; retain batch fuel type, metered litres/mass, measured density if converting and actual net calorific value. Electricity generated internally is not a second purchased input."
+          description: "Only matching actual diesel supplied for site engines/generators; retain batch fuel type, metered litres/mass, measured density if converting and actual net calorific value. Electricity generated internally is not a second purchased input. Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding."
           amount:
             expression: "Collect the actual exchange amount using cp_site_utilities, retaining the row unit, physical state and this building attribution."
             value_mode: "foreground_record"
@@ -1514,7 +1514,7 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f2d1ba8460054ebcb443e26d73ee78ea91c83b43b0cd2ff6188182489b61f331"
+  source_sha256: "sha256:29542407bf6581d1bd14ca299013d2bb5e9d8d099115ba72eba3d250065002a0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7007"
@@ -1565,16 +1565,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55666"
+    - unit_id: "normative_56108"
       family: "allocation"
       span:
         start:
-          offset: 55666
-          line: 976
+          offset: 56108
+          line: 978
           column: 1
         end:
-          offset: 57646
-          line: 985
+          offset: 58088
+          line: 987
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_whole | dataset | The reference is one building. Private apartments/rooms, cores and common facilities are components, not co-products automatically requiring division by dwelling count. Keep the whole-building inventory. Supplementary dwelling/room reports must preserve the building total and identify common-space assignment. | rics-wlca-2024 |\n| allocation_shared | all inventory rows | First subdivide meters, deliveries and work packages to avoid allocation. Where shared basements, utilities or central facilities serve multiple buildings/uses, record their complete common ledger once, then justify shares by actual physical service, measured GIA, occupancy/capacity or other evidenced use relationships. No universal equal-per-dwelling or area ratio is prescribed. Declare numerator/denominator and unmatched uses; all assigned and unassigned shares reconcile to one, with sensitivity if the relation is uncertain. | rics-wlca-2024; ghg-allocation-2011 |\n| allocation_reuse | plywood_formwork; site_utilities | Keep asset identifiers for reused formwork, scaffolding and equipment. Manufacturing burdens use evidenced total lifetime activity/reuses and actual project deployment; transport, repairs, losses and end-of-life remain explicit. Cumulative manufacturing shares across projects, periods and reuse shall not exceed one; an observation period may allocate only its attributable manufacturing share. Unknown lifetime/total activity is a review gap, never a reset to full manufacture per project. | rics-wlca-2024; ghg-allocation-2011 |\n| allocation_waste | waste_transfer | Record actual waste transfer, treatment coverage and recovered-product destination separately; do not treat construction scrap as an automatic avoided-production credit. Declare recycling allocation and supplier gate overlap consistently. | ghg-allocation-2011 |\n\n"
       headings:
@@ -1593,12 +1593,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55666
-              line: 976
+              offset: 56108
+              line: 978
               column: 1
             end:
-              offset: 55706
-              line: 976
+              offset: 56148
+              line: 978
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1613,16 +1613,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_72170"
+    - unit_id: "normative_72612"
       family: "validation"
       span:
         start:
-          offset: 72170
-          line: 1022
+          offset: 72612
+          line: 1024
           column: 1
         end:
-          offset: 75151
-          line: 1035
+          offset: 75593
+          line: 1037
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_construction_output_identity` | reference product | Verify own-account physical-output ownership, production account and acceptance; reject a division 54 construction service as the division 53 reference output. | `unsd-cpc3-white-2026` |\n| validate_identity | reference_building | Verify the residential/community category and one real whole-building output, signed delivery state, actual count/capacity and all qualifiers. A room or construction service cannot use this reference identity. | un-cpc-3-53112 |\n| validate_geometry_shared | dataset | Check measured private/common/service area categories and conventions against as-built plans; reconcile all assigned shared facility/basement burdens and total project quantities. Any supplementary occupant/dwelling attribution must preserve whole-building totals and disclose its actual basis. | rics-wlca-2024 |\n| validate_atomic_units | all inventory rows | Check each single physical/chemical exchange, exact public reference property/unit group, conditional applicability, collection protocol and common denominator in both languages. Blank UUID identities remain registered gaps; a near label never authorizes substitution. |  |\n| validate_stages | dataset | Verify manufacture linkage, transport and construction coverage separately; no full cradle-to-gate/full-life claim when stages or required quantities are missing. Acceptance evidence does not establish PCR scientific approval or local occupancy permission. | rics-wlca-2024 |\n| validate_releases | site_utilities; waste_transfer | Check fossil/bio origin, NO vs NO2/N2O, nonoverlapping particulate fractions, natural intake vs technical water/wastewater and actual receiving medium. Prevent background combustion/treatment duplication and preserve unresolved required environmental data as incomplete coverage. | epa-concrete-washout-2012; epa-construction-dust-2010 |\n| validate_asset_shares | plywood_formwork; site_utilities | Verify reused-asset identity, lifetime-activity evidence and cumulative manufacturing shares across projects/periods not exceeding one. Missing denominators require review rather than resetting asset manufacture. | rics-wlca-2024; ghg-allocation-2011 |\n| validate_equipment_consumption | ceramic_toilet; led_luminaire; heat_pump; water_booster; passenger_lift; ventilation_fan; fire_door; water_tank; steel_duct | Verify row/model-specific receipts, stocks and returns/transfers under equipment_consumption in each native unit. Reconcile consumed damaged/replacement quantities, accepted installation and waste separately, including permanent common facilities. Exclude verified returned rejects and usable carryover from consumption; final installed counts or masses cannot substitute for input consumption. Reusable temporary manufacture follows allocation_reuse rather than this consumption equation. | jrc-levels-boq-2021 |\n\n"
       headings:
@@ -1641,12 +1641,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 72170
-              line: 1022
+              offset: 72612
+              line: 1024
               column: 1
             end:
-              offset: 72192
-              line: 1022
+              offset: 72634
+              line: 1024
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1730,158 +1730,158 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_whole"
       identity_kind: "explicit"
-      unit_id: "normative_55666"
+      unit_id: "normative_56108"
       source_span:
         start:
-          offset: 55779
-          line: 980
+          offset: 56221
+          line: 982
           column: 1
         end:
-          offset: 56139
-          line: 980
+          offset: 56581
+          line: 982
           column: 361
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_55666"
+      unit_id: "normative_56108"
       source_span:
         start:
-          offset: 56140
-          line: 981
+          offset: 56582
+          line: 983
           column: 1
         end:
-          offset: 56755
-          line: 981
+          offset: 57197
+          line: 983
           column: 616
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_55666"
+      unit_id: "normative_56108"
       source_span:
         start:
-          offset: 56756
-          line: 982
+          offset: 57198
+          line: 984
           column: 1
         end:
-          offset: 57343
-          line: 982
+          offset: 57785
+          line: 984
           column: 588
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_55666"
+      unit_id: "normative_56108"
       source_span:
         start:
-          offset: 57344
-          line: 983
+          offset: 57786
+          line: 985
           column: 1
         end:
-          offset: 57644
-          line: 983
+          offset: 58086
+          line: 985
           column: 301
     - pointer: "/validation_rules/0"
       rule_id: "validate_construction_output_identity"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 72265
-          line: 1026
+          offset: 72707
+          line: 1028
           column: 1
         end:
-          offset: 72515
-          line: 1026
+          offset: 72957
+          line: 1028
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 72516
-          line: 1027
+          offset: 72958
+          line: 1029
           column: 1
         end:
-          offset: 72787
-          line: 1027
+          offset: 73229
+          line: 1029
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "validate_geometry_shared"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 72788
-          line: 1028
+          offset: 73230
+          line: 1030
           column: 1
         end:
-          offset: 73140
-          line: 1028
+          offset: 73582
+          line: 1030
           column: 353
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_units"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 73141
-          line: 1029
+          offset: 73583
+          line: 1031
           column: 1
         end:
-          offset: 73461
-          line: 1029
+          offset: 73903
+          line: 1031
           column: 321
     - pointer: "/validation_rules/4"
       rule_id: "validate_stages"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 73462
-          line: 1030
+          offset: 73904
+          line: 1032
           column: 1
         end:
-          offset: 73767
-          line: 1030
+          offset: 74209
+          line: 1032
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "validate_releases"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 73768
-          line: 1031
+          offset: 74210
+          line: 1033
           column: 1
         end:
-          offset: 74160
-          line: 1031
+          offset: 74602
+          line: 1033
           column: 393
     - pointer: "/validation_rules/6"
       rule_id: "validate_asset_shares"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 74161
-          line: 1032
+          offset: 74603
+          line: 1034
           column: 1
         end:
-          offset: 74474
-          line: 1032
+          offset: 74916
+          line: 1034
           column: 314
     - pointer: "/validation_rules/7"
       rule_id: "validate_equipment_consumption"
       identity_kind: "explicit"
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 74475
-          line: 1033
+          offset: 74917
+          line: 1035
           column: 1
         end:
-          offset: 75149
-          line: 1033
+          offset: 75591
+          line: 1035
           column: 675
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1910,27 +1910,27 @@ normative_context:
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55666"
+      unit_id: "normative_56108"
       source_span:
         start:
-          offset: 55666
-          line: 976
+          offset: 56108
+          line: 978
           column: 1
         end:
-          offset: 55706
-          line: 976
+          offset: 56148
+          line: 978
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_72170"
+      unit_id: "normative_72612"
       source_span:
         start:
-          offset: 72170
-          line: 1022
+          offset: 72612
+          line: 1024
           column: 1
         end:
-          offset: 72192
-          line: 1022
+          offset: 72634
+          line: 1024
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1939,5 +1939,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f2d1ba8460054ebcb443e26d73ee78ea91c83b43b0cd2ff6188182489b61f331"
-  generated_content_sha256: "sha256:a055b4c7ff00f5e1302e3e28c1322649a05f420208f22f4db5363da8e7772441"
+    sha256: "sha256:29542407bf6581d1bd14ca299013d2bb5e9d8d099115ba72eba3d250065002a0"
+  generated_content_sha256: "sha256:3e19912e411193461bcfee3d0d73f0d41973c7c0f994489673758b8584222af4"

@@ -491,10 +491,12 @@ Actual ceramic grinding medium article, not body alumina powder; keep opening/cl
 
 ###### Hydraulic-fluid charge (`oil`)
 
-Only actual equipment fluid top-up or replacement; keep installed charge and retired fluid in the physical stock ledger while assigning observed service burden separately. Native Product whole formulated hydraulic fluid: mineral or synthetic base oil plus performance additives; no fixed grade/route/geography. Reference Volume in m3, not Mass. Collect the actual complete fluid and independently measure its state-specific density when kg is required; keep installed fluid stocks and recovered waste separately, never buy base oil/additives again.
+Only actual equipment fluid top-up or replacement; keep installed charge and retired fluid in the physical stock ledger while assigning observed service burden separately. Native Product whole formulated hydraulic fluid: mineral or synthetic base oil plus performance additives; verify actual grade, route and geography. Use the measured volume in m3. Collect the actual complete fluid and independently measure its state-specific density when kg is required; keep installed fluid stocks and recovered waste separately, never buy base oil/additives again.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use the sole unit result defined in Section 8 with this row attributable raw numerator and matching Q or original Qc; preserve actual m3 numerator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

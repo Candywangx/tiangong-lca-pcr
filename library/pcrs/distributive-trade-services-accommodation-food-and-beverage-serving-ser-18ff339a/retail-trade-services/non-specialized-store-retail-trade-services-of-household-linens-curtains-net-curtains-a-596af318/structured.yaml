@@ -402,9 +402,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conditional store floor cleaning only, not merchandise washing. Import meter already excludes internal reuse; do not subtract reuse again."
+          description: "Conditional store floor cleaning only, not merchandise washing. Import meter already excludes internal reuse; do not subtract reuse again. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "attributed_imported_water_kg / Q"
             value_mode: "foreground_record"
@@ -950,7 +950,7 @@ data_sources:
     used_for: "Subdivision before allocation and physical relationships; specific cohort, asset and completion equations are declared PCR collection design, not quotations or full-standard conformity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:eabca83695d8836ec3bf7c9f9f43da52561870af5ec02961539f2e42133ff9a7"
+  source_sha256: "sha256:5cc4a6d8f35733e99e93a78f6c1b841f53a6b2a85f260b577098e88d7af0fd48"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5066"
@@ -1001,16 +1001,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25364"
+    - unit_id: "normative_25595"
       family: "allocation"
       span:
         start:
-          offset: 25364
-          line: 371
+          offset: 25595
+          line: 373
           column: 1
         end:
-          offset: 27038
-          line: 379
+          offset: 27269
+          line: 381
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| alloc_direct | all inventory rows | Prefer disjoint direct meters and event attribution. For shared counter operation use observed active transaction seconds; for stock space use occupied volume-hours; for floor cleaning use actually cleaned area-times per event; allocate the complete shared pool over all actual beneficiaries. Keep closed/idle/failure periods in the prospectively fixed same-configuration pool. Zero total drivers block allocation unless a physically justified positive capacity/reservation-time driver was declared prospectively before opening the pool and covers every beneficiary including idle periods; a zero-output pool is unnormalizable and is not discarded. | ghg-product-2011 |\n| alloc_assets | completion modules | For building, shelf, checkout terminal, lighting, HVAC and reusable mop/bucket, calc_assets uses persistent asset IDs and all-beneficiary lifetime exposure. Separate manufacture/installation from actual operation, maintenance events and terminal treatment. Device acquisition/retirement counts validate the ledger; they are not additional consumed devices beside lifetime fractions. No automatic credit for scrap, donation, supplier returns or resale. | ghg-product-2011 |\n| alloc_normalize | all inventory rows | First retain raw event/meter totals, then attribute once, then divide the attributable numerator once by final Q. Apply no second SKU, destination, composition or responsibility fraction to a quantity already selected for that cohort. No allocation by sales price is prescribed. | ghg-product-2011 |\n\n"
       headings:
@@ -1029,12 +1029,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25364
-              line: 371
+              offset: 25595
+              line: 373
               column: 1
             end:
-              offset: 25404
-              line: 371
+              offset: 25635
+              line: 373
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1049,16 +1049,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_64209"
+    - unit_id: "normative_64440"
       family: "validation"
       span:
         start:
-          offset: 64209
-          line: 418
+          offset: 64440
+          line: 420
           column: 1
         end:
-          offset: 65804
-          line: 427
+          offset: 66035
+          line: 429
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| valid_reference | service_out | Require one declared actual SKU/configuration, unique positive Q and exact service/reference-output display match. Q = 0 is an explicit unnormalizable result; do not publish normalized values. Unresolved service UUID is candidate identity only, not verified dataset identity. |  |\n| valid_accounting | all processes | Require calc_stock physical balance separate from calc_background ownership and calc_accept denominator, plus original-cohort late corrections. Confirm every original item background is assigned once and no ancestor burden is duplicated among waste descendants. | ghg-product-2011 |\n| valid_projection | all inventory rows | Require all mandatory duties in supported rule/protocol/calculation/quality fields, matching bilingual IDs, formulas, qualifiers and conditions. Every card links exactly one real protocol process. Preserve verified UUID/property/unit chain and unresolved identities; unknown quantities, absent sources and partial modules are not passed completeness. |  |\n| valid_module | all processes | Before claiming full service, apply calc_complete and independently verify raw-denominator restoration, source-row unit compatibility, exact-ID deduplication, final single normalization, persistent assets, actual empty legs, HVAC external destinations and whole-liquid evidence. Disclose exclusions and unresolved uncertainty, never a complete-standard conformity claim from these design rules. | jrc-retail-2013; ghg-product-2011 |\n\n"
       headings:
@@ -1077,12 +1077,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 64209
-              line: 418
+              offset: 64440
+              line: 420
               column: 1
             end:
-              offset: 64231
-              line: 418
+              offset: 64462
+              line: 420
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1166,93 +1166,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_direct"
       identity_kind: "explicit"
-      unit_id: "normative_25364"
+      unit_id: "normative_25595"
       source_span:
         start:
-          offset: 25477
-          line: 375
+          offset: 25708
+          line: 377
           column: 1
         end:
-          offset: 26184
-          line: 375
+          offset: 26415
+          line: 377
           column: 708
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_assets"
       identity_kind: "explicit"
-      unit_id: "normative_25364"
+      unit_id: "normative_25595"
       source_span:
         start:
-          offset: 26185
-          line: 376
+          offset: 26416
+          line: 378
           column: 1
         end:
-          offset: 26695
-          line: 376
+          offset: 26926
+          line: 378
           column: 511
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_normalize"
       identity_kind: "explicit"
-      unit_id: "normative_25364"
+      unit_id: "normative_25595"
       source_span:
         start:
-          offset: 26696
-          line: 377
+          offset: 26927
+          line: 379
           column: 1
         end:
-          offset: 27036
-          line: 377
+          offset: 27267
+          line: 379
           column: 341
     - pointer: "/validation_rules/0"
       rule_id: "valid_reference"
       identity_kind: "explicit"
-      unit_id: "normative_64209"
+      unit_id: "normative_64440"
       source_span:
         start:
-          offset: 64304
-          line: 422
+          offset: 64535
+          line: 424
           column: 1
         end:
-          offset: 64618
-          line: 422
+          offset: 64849
+          line: 424
           column: 315
     - pointer: "/validation_rules/1"
       rule_id: "valid_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_64209"
+      unit_id: "normative_64440"
       source_span:
         start:
-          offset: 64619
-          line: 423
+          offset: 64850
+          line: 425
           column: 1
         end:
-          offset: 64938
-          line: 423
+          offset: 65169
+          line: 425
           column: 320
     - pointer: "/validation_rules/2"
       rule_id: "valid_projection"
       identity_kind: "explicit"
-      unit_id: "normative_64209"
+      unit_id: "normative_64440"
       source_span:
         start:
-          offset: 64939
-          line: 424
+          offset: 65170
+          line: 426
           column: 1
         end:
-          offset: 65336
-          line: 424
+          offset: 65567
+          line: 426
           column: 398
     - pointer: "/validation_rules/3"
       rule_id: "valid_module"
       identity_kind: "explicit"
-      unit_id: "normative_64209"
+      unit_id: "normative_64440"
       source_span:
         start:
-          offset: 65337
-          line: 425
+          offset: 65568
+          line: 427
           column: 1
         end:
-          offset: 65802
-          line: 425
+          offset: 66033
+          line: 427
           column: 466
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1281,27 +1281,27 @@ normative_context:
           column: 143
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25364"
+      unit_id: "normative_25595"
       source_span:
         start:
-          offset: 25364
-          line: 371
+          offset: 25595
+          line: 373
           column: 1
         end:
-          offset: 25404
-          line: 371
+          offset: 25635
+          line: 373
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_64209"
+      unit_id: "normative_64440"
       source_span:
         start:
-          offset: 64209
-          line: 418
+          offset: 64440
+          line: 420
           column: 1
         end:
-          offset: 64231
-          line: 418
+          offset: 64462
+          line: 420
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1310,5 +1310,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:eabca83695d8836ec3bf7c9f9f43da52561870af5ec02961539f2e42133ff9a7"
-  generated_content_sha256: "sha256:f382a548d65dda6ab3d4d9aba4e2deaca0f7fc6c2b9ba4810d490e4cdb46f271"
+    sha256: "sha256:5cc4a6d8f35733e99e93a78f6c1b841f53a6b2a85f260b577098e88d7af0fd48"
+  generated_content_sha256: "sha256:9c2b35a7668279624f0df3d4bfd8f180078acb0b735cfb9fc950c943e861f566"

@@ -132,7 +132,9 @@ Point-of-use foreground AC for actual fixed lighting and allowed operation. Reta
 
 Imported technosphere water at the actual cleaning supply meter. It is not an elementary withdrawal from nature. Actual density matches temperature; no reuse deduction from import readings.
 
-- Selected flow: Water, tap `c6fb2442-d527-4e3d-bf01-4c94ea2b71ec`
+Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct.
+
+- Selected flow: Water, tap `6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Attributed cleaning_water_kg / N kg.
 - Value mode: Calculated from collection (`calculated_value`)

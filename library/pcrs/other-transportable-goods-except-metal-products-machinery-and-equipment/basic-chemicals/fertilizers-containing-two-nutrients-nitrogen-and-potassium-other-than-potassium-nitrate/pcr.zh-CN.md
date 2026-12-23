@@ -55,7 +55,7 @@ translation_status: aligned
 | net_product | nk_product | Mass | kg | B为期间跨越最终释放门的唯一新完成合格散装净产量。用校准秤计毛重与皮重；排除已完成期初成品转售、内部回用次数、废弃不合格品及容器。每批最终合格只计一次，保留实际水分，不设假想干肥基准。 |
 | period_pool | all inventory rows | Consistent native property | per 1 kg reference flow | 保留同SKU、状态和路线的完整原始生产池，含开停、失败与零产出批次、清洗、返工、原料和在制库存变动及结转负荷。先换算原始单位，再归属负荷，最后仅除一次正B。期间总B=0时只保留总量，不产生归一结果。 |
 | feed_basis | feed_as; feed_kcl; nk_product | Mass | kg | 整份供货物料作为交换；氮、钾、氧化钾、硫、氯、水分和调理组分为实测子账。氧化钾是报告当量，不是实际氧化物试剂。保留元素与氧化物口径及有记录的摩尔换算，不重复计组分水或活性盐。 |
-| provider_basis | feed_kcl; hydraulic_oil; electricity; cleaning_water | Native reference property | native unit | 物理身份与供方背景数量分开。Volume/m3须定义实体或堆积或液体基准、装填、温度、水分及实测兼容密度；原生次级属性比值不提供密度。电力须匹配CN、低于1kV、用户消费组合；其他供应须核实兼容链接。 |
+| provider_basis | feed_kcl; hydraulic_oil; electricity; cleaning_water | 已核实的清单属性 | 清单单位 | 物理身份与供方背景数量分开。Volume/m3须定义实体或堆积或液体基准、装填、温度、水分及实测兼容密度；原生次级属性比值不提供密度。电力须匹配CN、低于1kV、用户消费组合；其他供应须核实兼容链接。 |
 | air_basis | pm25; pm2510; pm10plus; ammonia_air; water_vapour | Mass | kg | 用兼容浓度乘已积分气体体积，或对浓度乘气体流率按时间积分。已积分体积不得再乘时间。保留湿干、标况实况、温度、压力及检出限基准；总颗粒物与粒径区间不得重叠。 |
 
 ## 5. 系统边界
@@ -140,10 +140,12 @@ translation_status: aligned
 
 ###### 液压油 (`hydraulic_oil`)
 
-按实际辊压液压回路条件纳入与石油基类别相容的外购液压油整份制剂。原生润滑剂分类位于含至少70%石油油品的制剂之下，而宽泛备注也提及合成基础油；须有实际供方组成证明符合该类别，不将本身份扩展至水乙二醇或合成酯液压液。记录油品等级、全部添加剂、实际换油补油、回路期初期末存量和损耗。原生参考Volume/m3，没有路线或地区限定；匹配供方温度和体积定义，需要质量时独立测量密度。次级系数不是实测密度。不再把基础油和添加剂重复列为采购投入。
+按实际辊压液压回路条件纳入与石油基类别相容的外购液压油整份制剂。原生润滑剂分类位于含至少70%石油油品的制剂之下，而宽泛备注也提及合成基础油；须有实际供方组成证明符合该类别，不将本身份扩展至水乙二醇或合成酯液压液。记录油品等级、全部添加剂、实际换油补油、回路期初期末存量和损耗。按 m3 记录实际供货体积，核实生产路线及供货地区；匹配供方温度和体积定义，需要质量时独立测量密度。次级系数不是实测密度。不再把基础油和添加剂重复列为采购投入。
 
-- 选定流：液压油 `30691a38-a947-4b41-991e-194f6c9aa88f`
-- 流属性/单位：Volume / m3
+此工厂出厂流以质量（kg）为参考属性，体积为次级属性（每 kg 对应 0.00115 m3）。PCR 清单保留 m3。核对质量时，以体积乘以计量温度下独立实测的批次密度。仅在配方、供货路线和体积质量关系均与记录相符时绑定，否则另选相容流。不得从平台系数反推批次密度。
+
+- 选定流：液压油 `eafff56c-3487-4345-9f24-00429f61c556`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：用cp_maintenance采集匹配完整期间实际归属量；仅在正B时报告每 1 kg 参考流。不设默认量。
 - 数值来源模式：foreground_record
 - 适用范围：site_specific
@@ -372,7 +374,7 @@ translation_status: aligned
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | period_normalization | all inventory rows | 保留匹配完整期间原始总量及库存和在制负荷转移。完成兼容原始单位换算及有记录的负荷归属后，各归属交换仅除一次正B。参考输出恰为1 kg；B=0只保留总量，不造单位清单。 | cp_product; cp_feed; cp_energy; cp_maintenance; cp_waste; cp_water; cp_air | 每1 kg参考流交换、原始总量及结转负荷账 | toray-nk-compaction-2019; sahut-compaction-1999 |
-| provider_conversion | feed_kcl; hydraulic_oil; cleaning_water | 实物kg与供方原生m3分开。用相同材料、装填、水分和温度定义下独立实测的对应质量体积密度；不用数据库次级系数或无关专利密度。供方基准未决时不声称背景链接完整。 | cp_feed; cp_maintenance; cp_water | 归一前兼容期间kg及m3 | toray-nk-compaction-2019; sahut-compaction-1999 |
+| provider_conversion | feed_kcl; hydraulic_oil; cleaning_water | 实物kg与清单实测体积 m3分开。用相同材料、装填、水分和温度定义下独立实测的对应质量体积密度；不用数据库次级系数或无关专利密度。供方基准未决时不声称背景链接完整。 | cp_feed; cp_maintenance; cp_water | 归一前兼容期间kg及m3 | toray-nk-compaction-2019; sahut-compaction-1999 |
 | electricity_conversion | electricity | 实测kWh仅按3.6 MJ/kWh换算一次，保留原生净热值属性。覆盖重复辊压破碎筛分及实际公共负荷，再仅除B一次。 | cp_energy; cp_product | 每1 kg参考流MJ | toray-nk-compaction-2019; sahut-compaction-1999 |
 | physical_balance | all inventory rows | 在匹配完整期间边界下，完整实测生产投料、期初已投料过程存量及在制品、独立测得环境吸收之和，等于合格产品、实际废固体、收集废水、实际释放和期末已投料过程存量及在制品之和。未投料原料库存通过接收账单独核对。已释放B不得再入期末过程存量；成品仓库独立记账。内部回流两端等量且仅在整体相消。整份湿质量、干固体、氮钾硫氯及实际油和添加剂碳分别平衡；不以理论配方或残差指定损耗。 | cp_product; cp_feed; cp_maintenance; cp_waste; cp_water; cp_air | 完整未分配实物及元素账 | toray-nk-compaction-2019; sahut-compaction-1999 |
 | water_species | all inventory rows | 整份湿投入与组分和载水子账分开。干式压实本身不证明化学水的净生成或消耗。自由水相变和结构或结合水变化须独立测量。存在真实反应时须有物种化学计量及独立生成消耗证据，并复审范围；不得用同一残差拟合未知反应水和未知出口，也不以COD当作干物质或反应水。 | cp_feed; cp_water; cp_air; cp_product | 水和物种账及披露差额 | toray-nk-compaction-2019; sahut-compaction-1999 |

@@ -145,9 +145,11 @@ One supplied iron or non-alloy steel baling wire for the actual paper bale; reco
 
 ###### Purchased mineral hydraulic oil formulation (`hydraulic_oil`)
 
-Conditional on actual hydraulic equipment servicing. The native Product is an engineered hydraulic formulation consisting of mineral or synthetic base oil plus additives, with no fixed grade, CAS, route or geography. Here use one documented mineral-base supplied formulation only after viscosity/additive/provider compatibility review; not generic lubricant, fuel or water. Measure full received/top-up/drained stock in m3 (litres ×0.001); constituents are analytical subaccounts, not additional purchases. Use independently measured formulation density at stated temperature for physical mass reconciliation, never a water density or an inferred secondary property coefficient. This card’s q only references the existing result of the single normalize_exchange calculation in §8; collection retains undivided raw amounts.
+Conditional on actual hydraulic equipment servicing. The native Product is an engineered hydraulic formulation consisting of mineral or synthetic base oil plus additives, with documented grade, composition, route and geography. Here use one documented mineral-base supplied formulation only after viscosity/additive/provider compatibility review; not generic lubricant, fuel or water. Measure full received/top-up/drained stock in m3 (litres ×0.001); constituents are analytical subaccounts, not additional purchases. Use independently measured formulation density at stated temperature for physical mass reconciliation, never a water density or an inferred secondary property coefficient. This card’s q only references the existing result of the single normalize_exchange calculation in §8; collection retains undivided raw amounts.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: q per reference flow; raw records under cp_utilities.
 - Value mode: Foreground record (`foreground_record`)

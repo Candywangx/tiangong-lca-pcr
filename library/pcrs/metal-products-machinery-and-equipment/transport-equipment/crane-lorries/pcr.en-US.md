@@ -677,9 +677,11 @@ Only one actual separately installed starter-battery design outside supplier cha
 
 ###### One formulated mineral-oil hydraulic fluid (`hydraulic_oil`)
 
-Only the actual supplier-certified mineral-base hydraulic formulation with at least70% petroleum oil, narrowing the public lubricant category. Retain public Volume m3. Meter net fresh fill/top-up, returns and factory recovery; retained delivery oil is included in measured M. Actual density/temperature may reconcile its physical mass, but does not replace Volume with Mass. No nominal tank-capacity fill assumption.
+Only the actual supplier-certified mineral-base hydraulic formulation with at least70% petroleum oil, narrowing the public lubricant category. Retain measured volume in m3. Meter net fresh fill/top-up, returns and factory recovery; retained delivery oil is included in measured M. Actual density/temperature may reconcile its physical mass, but does not replace Volume with Mass. No nominal tank-capacity fill assumption.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_oil_volume.
 - Value mode: calculated_value

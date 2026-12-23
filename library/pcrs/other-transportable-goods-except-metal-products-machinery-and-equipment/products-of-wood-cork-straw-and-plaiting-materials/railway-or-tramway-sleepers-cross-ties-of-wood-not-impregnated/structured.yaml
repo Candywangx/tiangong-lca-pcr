@@ -746,9 +746,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Conditional actual indirect drying utility. Heat input equals boiler heat output, or is purchased once; passive air drying has no purchased heat. Tap water only if actually used."
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Conditional actual indirect drying utility. Heat input equals boiler heat output, or is purchased once; passive air drying has no purchased heat. Tap water only if actually used. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Actual unallocated campaign exchange in its stated unit divided by accepted B kg; use cp_material_drying."
             value_mode: "foreground_record"
@@ -1088,9 +1088,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Only the actual boiler input; record fuel origin, moisture, calorific basis and gas temperature/pressure. No fuel is required merely because it is listed."
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only the actual boiler input; record fuel origin, moisture, calorific basis and gas temperature/pressure. No fuel is required merely because it is listed. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Actual unallocated campaign exchange in its stated unit divided by accepted B kg; use cp_material_boiler."
             value_mode: "foreground_record"
@@ -1882,7 +1882,7 @@ data_sources:
     used_for: "Actual wood-fired boiler route/species and control screening; retain biogenic CO2 LCI despite statistical convention. No numeric boiler factor adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ebef73bd8aff6a24bd54df430bef3804a1d3cd0ce647a6e7c89d505d83a05131"
+  source_sha256: "sha256:d555889da78efb4cf80f4b6a1a201d5188124b27f617f63fde2dac1e00fbc76a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6457"
@@ -1933,16 +1933,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71319"
+    - unit_id: "normative_71781"
       family: "allocation"
       span:
         start:
-          offset: 71319
-          line: 1098
+          offset: 71781
+          line: 1102
           column: 1
         end:
-          offset: 73089
-          line: 1103
+          offset: 73551
+          line: 1107
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- `allocation_separate`: Avoid allocation through subdivision and dedicated measurements first. Packaging and final sleeper-only inspection burdens go entirely to the sleeper. For unavoidable joint machining burdens with saleable untreated sawdust/offcuts, use measured oven-dry product mass shares across the primary machined sleeper material and every actual saleable wood coproduct of that joint step, excluding internal duplicate links and discarded waste, when dry mass represents the physical relationship; disclose a justified alternative and sensitivity where it does not. CORRIM is a regional softwood precedent, not a universal sleeper allocation factor. [corrim-northern-lumber-2025]\n- `allocation_physical`: Apply burden shares only to environmental burdens of the relevant joint step. Do not multiply physical coproduct output or internal transfer quantity by a share. Waste gets no saleable-product allocation share. Internal fuel use is a matched handoff with actual boiler emissions; do not also claim exported fuel or avoided-product credit. Preserve physical quantities V separately from attributable burdens A, including the complete inherited provider/exchange vector and original owner/cohort. Pair each actual internal_out with internal_in at the same boundary and cancel both only when consolidating that boundary; a real transformation consumes the incoming material and creates measured outputs, not a fictitious external receipt. Carry each vector component through actual stock, transfer, loss and product attribution without replacing it by the material mass or a new generic provider. Normalize the applicable physical or burden numerator once by B after attribution. [corrim-northern-lumber-2025]\n\n"
       headings:
@@ -1961,12 +1961,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71319
-              line: 1098
+              offset: 71781
+              line: 1102
               column: 1
             end:
-              offset: 71359
-              line: 1098
+              offset: 71821
+              line: 1102
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1981,16 +1981,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_111817"
+    - unit_id: "normative_112279"
       family: "validation"
       span:
         start:
-          offset: 111817
-          line: 1150
+          offset: 112279
+          line: 1154
           column: 1
         end:
-          offset: 114003
-          line: 1157
+          offset: 114465
+          line: 1161
           column: 1
       markdown: "## 9. Validation Rules\n\n- `validate_identity`: Reject impregnated/coated/reclaimed or engineered composite inputs/outputs under this scope; confirm sawn sleeper geometry and buyer acceptance. No automatic CPC mapping acceptance.\n- `validate_mass`: Require measured M for any count-to-mass conversion, same-state B and 1 kg terminal output; inspect bilingual denominator, raw count/weight records and scale calibration. B includes each new lot's first quality release once, including newly accepted closing finished goods. Old finished goods, previously accepted production and genuine customer-return rework/reacceptance do not create new B. Preserve their original acceptance cohort and inherited quantities/burdens; later service requires evidenced attribution and cannot be assigned to current new B merely because it occurred in the reporting period. Retain idle, failed, start/stop and cleanup events and the B=0 pool without fabricating a normalized result.\n- `validate_inventory`: Each row is one exchange with verified flow type, species, carbon origin, medium, property and unit. Resolve applicable blank identities and screen additional species before claiming complete dataset quality. No correction flow substitutes.\n- `validate_ledgers`: Equal internal handoff amounts, unchanged physical coproduct outputs and separate burden allocation must reconcile. Check disjoint PM intervals, retained biogenic CO2, supplier/transport/heat duplication and actual drying/preservation evidence. For cp_energy_drying and cp_energy_boiler, m × (h_s − h_r) is valid only for matched supply/return mass m at the same boundary and period with compatible specific enthalpies. Otherwise measure supply and return masses and enthalpies independently, sum their actual enthalpy inflows/outflows and reconcile useful heat with actual leakage, other losses, makeup and stored-energy change; no assumed equal return mass or unrecorded storage term. Keep the original heat-identity/provider compatibility requirement pending until evidenced. Check component P/N_ext/ER/EO, original cohort/vector carryover and gross movements under cp_packaging. No arbitrary balance tolerance or invented factor.\n\n"
       headings:
@@ -2009,12 +2009,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 111817
-              line: 1150
+              offset: 112279
+              line: 1154
               column: 1
             end:
-              offset: 111839
-              line: 1150
+              offset: 112301
+              line: 1154
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2059,80 +2059,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71319"
+      unit_id: "normative_71781"
       source_span:
         start:
-          offset: 71361
-          line: 1100
+          offset: 71823
+          line: 1104
           column: 1
         end:
-          offset: 72055
-          line: 1100
+          offset: 72517
+          line: 1104
           column: 695
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_71319"
+      unit_id: "normative_71781"
       source_span:
         start:
-          offset: 72056
-          line: 1101
+          offset: 72518
+          line: 1105
           column: 1
         end:
-          offset: 73087
-          line: 1101
+          offset: 73549
+          line: 1105
           column: 1032
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_111817"
+      unit_id: "normative_112279"
       source_span:
         start:
-          offset: 111841
-          line: 1152
+          offset: 112303
+          line: 1156
           column: 1
         end:
-          offset: 112045
-          line: 1152
+          offset: 112507
+          line: 1156
           column: 205
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_111817"
+      unit_id: "normative_112279"
       source_span:
         start:
-          offset: 112046
-          line: 1153
+          offset: 112508
+          line: 1157
           column: 1
         end:
-          offset: 112780
-          line: 1153
+          offset: 113242
+          line: 1157
           column: 735
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_111817"
+      unit_id: "normative_112279"
       source_span:
         start:
-          offset: 112781
-          line: 1154
+          offset: 113243
+          line: 1158
           column: 1
         end:
-          offset: 113045
-          line: 1154
+          offset: 113507
+          line: 1158
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_111817"
+      unit_id: "normative_112279"
       source_span:
         start:
-          offset: 113046
-          line: 1155
+          offset: 113508
+          line: 1159
           column: 1
         end:
-          offset: 114001
-          line: 1155
+          offset: 114463
+          line: 1159
           column: 956
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2161,27 +2161,27 @@ normative_context:
           column: 136
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71319"
+      unit_id: "normative_71781"
       source_span:
         start:
-          offset: 71319
-          line: 1098
+          offset: 71781
+          line: 1102
           column: 1
         end:
-          offset: 71359
-          line: 1098
+          offset: 71821
+          line: 1102
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_111817"
+      unit_id: "normative_112279"
       source_span:
         start:
-          offset: 111817
-          line: 1150
+          offset: 112279
+          line: 1154
           column: 1
         end:
-          offset: 111839
-          line: 1150
+          offset: 112301
+          line: 1154
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2190,5 +2190,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ebef73bd8aff6a24bd54df430bef3804a1d3cd0ce647a6e7c89d505d83a05131"
-  generated_content_sha256: "sha256:e1657a959c473ee890c6289b49f358c9f551429204dcb4cc3a87d845a836e2c5"
+    sha256: "sha256:d555889da78efb4cf80f4b6a1a201d5188124b27f617f63fde2dac1e00fbc76a"
+  generated_content_sha256: "sha256:d4222f5b4db1c97941ba7dfde2a94ba06e40e3e22445cd6b6bd94125ed4d96fb"

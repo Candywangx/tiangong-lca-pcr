@@ -2044,7 +2044,9 @@ Record aluminium screw cap closure as one separate exchange.
 
 Record paper label as one separate exchange.
 
-- Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
+Match the finished paper label as supplied for packaging or identification. Confirm the converting and printing boundary. Count included ink, adhesive and liner once. Keep any separate printing inputs and bare label stock distinct.
+
+- Selected flow: Paper label `0b14a817-809e-4989-9172-5713bb4ee2a4`
 - Applicability: Include only when paper label crosses this process boundary; omit otherwise.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued quantity minus verified returns and ending stock, reconciled to packed output and line waste.

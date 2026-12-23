@@ -1168,9 +1168,11 @@ Conditional on a real complete polyester filter bag and its temperature/chemical
 
 ###### Whole purchased hydraulic fluid (`hydraulic_fluid`)
 
-Only actual hydraulic equipment and compatible oil-based complete fluid. Native reference is Volume/m3, and the formulation may be mineral or synthetic with performance additives; no density is supplied. Keep measured volume at recorded temperature and independent mass/density, including installed fluid, stock and losses. Native reference property `93a60a56-a3c8-22da-a746-0800200c9a66` → unit group `93a60a57-a3c8-12da-a746-0800200c9a66` → reference unit m3; preserve this extensive basis, actual form and the stated supplier/route/media limits.
+Only actual hydraulic equipment and compatible oil-based complete fluid. Use the measured volume in m3, and the formulation may be mineral or synthetic with performance additives; no density is supplied. Keep measured volume at recorded temperature and independent mass/density, including installed fluid, stock and losses. Inventory property `93a60a56-a3c8-22da-a746-0800200c9a66` → unit group `93a60a57-a3c8-12da-a746-0800200c9a66` → inventory unit m3; preserve this extensive basis, actual form and the stated supplier/route/media limits.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Reuse the single section 8 normalized result associated with cp_hydraulic_fluid; no further denominator division.
 - Value mode: `calculated_value`

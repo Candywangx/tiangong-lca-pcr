@@ -623,7 +623,9 @@ Only for separately metered CN customer supply at 1–35 kV; do not count transf
 
 Only for petroleum diesel actually burned by construction machinery. Use measured fuel and batch-specific net calorific value, retaining this public net-calorific property; other fuel scopes need separate identity. Record actual fossil fraction and sulphur; biomass blending requires a documented carbon-origin split, not fossil-only assignment.
 
-- Selected flow: Diesel `fbd79004-188c-47a4-900b-96005d994690`
+Use the refinery diesel flow only for a compatible petroleum grade. Its reference is mass (kg) and its secondary net calorific value is 42.652 MJ/kg. Retain the PCR exchange in MJ. Multiply measured kg by the verified batch net calorific value once. For litres, first use batch density at the recorded temperature. If the grade or heating value differs or is unknown, keep the measured basis and select a compatible flow before binding.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Collect the actual exchange amount using cp_utilities, retaining the row unit and attributable project scope.
 - Value mode: `foreground_record`

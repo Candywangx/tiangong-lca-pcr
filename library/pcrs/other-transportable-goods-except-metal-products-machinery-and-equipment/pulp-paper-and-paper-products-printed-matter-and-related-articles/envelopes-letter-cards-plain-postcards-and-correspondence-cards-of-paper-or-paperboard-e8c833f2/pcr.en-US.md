@@ -55,7 +55,7 @@ The official reference name is broader than this PCR. Metadata must bind this UU
 | reference_mass | envelope_output | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net accepted conditioned empty-envelope mass excluding dispatch packaging and contents. All cards and collection aggregation are per 1 kg reference flow; measure accepted period mass, not counts or dry fibre. |
 | wet_adhesive | seam_glue_input; flap_gum_input | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Wet delivered product mass and measured solids/carrier-water fractions must match the provider reference quantity. Keep component balance separate; do not link whole wet mass to a dry-polymer dataset or count its embedded water twice. |
 | electric_delivery | electricity_input | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered kWh to MJ using 1 kWh = 3.6 MJ from the verified unit group; match delivered electricity and supply-loss boundaries. No thermal efficiency or steam enthalpy assumption. |
-| hydraulic_volume | hydraulic_input | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | External fluid additions use volume reference; determine batch density when mass-balance conversion is needed. Existing circulating inventory and internal recirculation are not repeated inputs. |
+| hydraulic_volume | hydraulic_input | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | External fluid additions use the volume inventory basis; determine batch density when mass-balance conversion is needed. Existing circulating inventory and internal recirculation are not repeated inputs. |
 | disjoint_pm | pm25_output; pmcoarse_output; pmover10_output | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use disjoint size intervals at the same outdoor-air boundary; cumulative PM10 cannot be added to PM2.5. Retained dust and released PM are separately measured. |
 
 ## 5. System Boundary
@@ -189,8 +189,10 @@ One actual dispatch carton including its supplied integral seam, identified by d
 
 One mineral-base hydraulic working fluid formulation for the die press, measured as external additions/replacement volume. Confirm grade, additives, measured density and actual mineral-base identity. Reservoir recirculation is not consumed volume; retain opening/closing fluid stocks, additions, drained volume and leakage. The broad Hydraulic Fluid UUID permits the declared mineral-base subset but supplies no density, lifetime or allocation share.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66`; unit group `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66`, unit group `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - Amount rule: Measured attributable amount per 1 kg reference flow; cp_maintenance
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

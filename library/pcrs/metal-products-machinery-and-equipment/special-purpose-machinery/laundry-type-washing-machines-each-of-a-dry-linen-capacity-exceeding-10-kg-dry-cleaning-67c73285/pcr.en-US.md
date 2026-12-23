@@ -215,7 +215,9 @@ Weigh segregated offcuts exported from the declared sheet route without treatmen
 
 Only for the actual declared304 route; weigh segregated clean exported offcuts, retaining alloy certificate and receiver. Narrow the public steel-offcut category to this single alloy; no nickel recovery credit or universal yield.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate. Use this general flow only when compatible with the certified grade and receiving route. Track each alloy separately and infer no recovery rate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_waste.
 - Value mode: calculated_value
@@ -698,9 +700,11 @@ Only for the actual function/design present in the declared washer, dryer or int
 
 ###### Finished washer drum induction motor (`washer_motor`)
 
-Only for one separately supplied actual three-phase induction motor design; weigh kg and record voltage, output, mounting, cooling and supplier completeness. The public purchased washing-module motor identity is broader; its expert estimate is not adopted as an amount. Exclude motors included inside a bought blower/drum module.
+Only for one separately supplied actual three-phase induction motor design; weigh kg and record voltage, output, mounting, cooling and supplier completeness. Only the actual bill of materials establishes the motor specification and quantity. Exclude motors included inside a bought blower/drum module.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_parts.
 - Value mode: calculated_value
@@ -713,9 +717,11 @@ Only for one separately supplied actual three-phase induction motor design; weig
 
 ###### Finished dryer drum induction motor (`dryer_motor`)
 
-Only for one separately supplied actual three-phase induction motor design; weigh kg and record voltage, output, mounting, cooling and supplier completeness. The public purchased washing-module motor identity is broader; its expert estimate is not adopted as an amount. Exclude motors included inside a bought blower/drum module.
+Only for one separately supplied actual three-phase induction motor design; weigh kg and record voltage, output, mounting, cooling and supplier completeness. Only the actual bill of materials establishes the motor specification and quantity. Exclude motors included inside a bought blower/drum module.
 
-- Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
+Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly.
+
+- Selected flow: Electric motor `eb4e9abb-abd4-4f75-84a8-638c4d845e85`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_parts.
 - Value mode: calculated_value

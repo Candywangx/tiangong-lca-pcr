@@ -905,9 +905,11 @@ One actual new steel repair plate with retained wet mass and supply even when ke
 
 ###### Whole supplied hydraulic fluid (`hydraulic_oil`)
 
-One whole engineered hydraulic fluid including its actual base oil/additive formulation. Use native Volume/m3; independently measure fluid density/state only for a real mass bridge. Charge already included in a complete asset is not purchased twice. Native Hydraulic Fluid Product is a whole engineered noncompressible fluid with mineral or synthetic base oil and additives, referenced by Volume/m3, no fixed grade/geography. Retain actual formulation and independent state-specific density; never assume water density or purchase base oil/additives twice. Native reference chain: `93a60a56-a3c8-22da-a746-0800200c9a66` → `93a60a57-a3c8-12da-a746-0800200c9a66` → m3.
+One whole engineered hydraulic fluid including its actual base oil/additive formulation. Use measured volume in m3; independently measure fluid density/state only for a real mass bridge. Charge already included in a complete asset is not purchased twice. Native Hydraulic Fluid Product is a whole engineered noncompressible fluid with mineral or synthetic base oil and additives, measured by volume in m3, no fixed grade/geography. Retain actual formulation and independent state-specific density; never assume water density or purchase base oil/additives twice. Inventory unit chain: `93a60a56-a3c8-22da-a746-0800200c9a66` → `93a60a57-a3c8-12da-a746-0800200c9a66` → m3.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Reuse the single section8 normalized result associated with this collection protocol; no further denominator division.
 - Value mode: `calculated_value`

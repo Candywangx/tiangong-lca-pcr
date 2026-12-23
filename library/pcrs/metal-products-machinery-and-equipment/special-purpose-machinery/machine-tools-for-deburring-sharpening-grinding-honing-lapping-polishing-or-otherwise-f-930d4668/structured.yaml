@@ -330,10 +330,12 @@ process_inventory:
             ranges: []
         - row_id: motor
           role: "Installed AC motor"
-          name: "Industrial AC motor"
+          name: "Electric motor"
           flow_type: "product"
-          property_unit: "Mass / kg"
-          description: "Include separately purchased industrial AC motors installed in the machine. Record motor specification and total net installed mass; exclude motors already inside a purchased spindle assembly or auxiliary package."
+          flow_ref:
+            uuid: "eb4e9abb-abd4-4f75-84a8-638c4d845e85"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
+          description: "Include separately purchased industrial AC motors installed in the machine. Record motor specification and total net installed mass; exclude motors already inside a purchased spindle assembly or auxiliary package. Use this UUID only for a separately supplied motor module for special-purpose machinery assembly in China. Verify the actual duty, current type and rating from the order and nameplate. For other sourcing, specialised drives or a different assembly boundary, select a compatible motor flow. Exclude motors already covered by a purchased assembly."
           amount:
             expression: "Collect the actual exchange amount in kg per one accepted finished machine."
             value_mode: "foreground_record"
@@ -943,7 +945,7 @@ data_sources:
     used_for: "Multifunctionality decision hierarchy and justified allocation; cited selectively without claiming full PEF compliance"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2599e734ca3656de97bc7a5ed36b3ade71f5345f4d2373c22fe97f1bf96d584f"
+  source_sha256: "sha256:cce79f24c3a9b608c273217b1f8444413ba3f044a1ce9b54ca4b7b4bec2eb633"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5898"
@@ -994,16 +996,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32178"
+    - unit_id: "normative_32598"
       family: "allocation"
       span:
         start:
-          offset: 32178
-          line: 575
+          offset: 32598
+          line: 577
           column: 1
         end:
-          offset: 34016
-          line: 586
+          offset: 34436
+          line: 588
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | shared_processes | First investigate subdivision or system expansion. Prefer order-specific meters and material issues for the single-machine production dataset. Where subdivision is impossible and expansion would change the declared product function, allocate using a demonstrated causal physical relationship. Document why the preceding options cannot be used. | eu-pef-methods-2021 |\n| allocation_drivers | shared_utilities | Use measured energy or measured power-by-time for shared machines and operating hours for causally time-dependent overhead. Use mass only for genuinely mass-dependent handling. A plant-wide equal-per-machine split across dissimilar machines is not an acceptable unexplained default. | |\n| allocation_fallback | coproducts | If no physical relationship can be demonstrated, justify another relationship, state prices/time/market scope if economic allocation is used, and test sensitivity. Scrap sales do not establish a substitution credit. Record treatment/recycling burdens and any credits separately under an explicitly selected consistent recycling model. | eu-pef-methods-2021 |\n| allocation_rework | accepted_output | Attribute failed tests, rejects and rework to the accepted output of the same production cohort; reconcile the denominator and avoid counting recovered material both as avoided virgin input and as an exported credit. | |\n\nThe PEF citation supports only the multifunctionality allocation hierarchy and justification of allocation relationships on PDF pp. 87–88. Submetering, the specific foreground allocation drivers, and sensitivity checks prescribed here are author-defined collection and quality controls, not directly quoted PEF requirements.\n\n"
       headings:
@@ -1022,12 +1024,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32178
-              line: 575
+              offset: 32598
+              line: 577
               column: 1
             end:
-              offset: 32218
-              line: 575
+              offset: 32638
+              line: 577
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1042,16 +1044,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41165"
+    - unit_id: "normative_41585"
       family: "validation"
       span:
         start:
-          offset: 41165
-          line: 619
+          offset: 41585
+          line: 621
           column: 1
         end:
-          offset: 42731
-          line: 630
+          offset: 43151
+          line: 632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | reference_product | Confirm that the delivered product falls inside the complete-machine boundary, has all required qualifiers and is not a spare part or processed workpiece. | un-cpc-3-0-structure-2025 |\n| validate_basis | all inventory rows | Verify the common per-machine denominator and the cp_mass measurement of M for the accepted configuration. Reject a mixture of one-machine inventory and one-kg reference output without explicit conversion. | |\n| validate_completeness | foreground_package | Every applicable card and each additional BOM/process exchange needs a quantity, unit, source record and upstream/treatment link. Unresolved identity may remain explicitly disclosed but must not be replaced by a proxy or treated as zero. | |\n| validate_double_counting | component_and_fluid_balances | Reconcile stock, incorporated mass, process losses, returned parts, circulating fluid and off-site residues. Do not count components already contained in purchased assemblies twice. | jrc-fabricated-metal-bemp-2020 |\n| validate_acceptance | factory_test | Retain accuracy, function and declared quality acceptance evidence; attribute repeat tests and failures. Separate customer-use energy from factory tests. | |\n| validate_allocation | shared_operations | Verify causal drivers, fractions summing to the shared total and documented hierarchy/fallback justification; report sensitivity for material unresolved choices. | eu-pef-methods-2021 |\n\n"
       headings:
@@ -1070,12 +1072,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41165
-              line: 619
+              offset: 41585
+              line: 621
               column: 1
             end:
-              offset: 41187
-              line: 619
+              offset: 41607
+              line: 621
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1159,145 +1161,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 32291
-          line: 579
+          offset: 32711
+          line: 581
           column: 1
         end:
-          offset: 32702
-          line: 579
+          offset: 33122
+          line: 581
           column: 412
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_drivers"
       identity_kind: "explicit"
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 32703
-          line: 580
+          offset: 33123
+          line: 582
           column: 1
         end:
-          offset: 33031
-          line: 580
+          offset: 33451
+          line: 582
           column: 329
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 33032
-          line: 581
+          offset: 33452
+          line: 583
           column: 1
         end:
-          offset: 33427
-          line: 581
+          offset: 33847
+          line: 583
           column: 396
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 33428
-          line: 582
+          offset: 33848
+          line: 584
           column: 1
         end:
-          offset: 33688
-          line: 582
+          offset: 34108
+          line: 584
           column: 261
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 33690
-          line: 584
+          offset: 34110
+          line: 586
           column: 1
         end:
-          offset: 34014
-          line: 584
+          offset: 34434
+          line: 586
           column: 325
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 41260
-          line: 623
+          offset: 41680
+          line: 625
           column: 1
         end:
-          offset: 41486
-          line: 623
+          offset: 41906
+          line: 625
           column: 227
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 41487
-          line: 624
+          offset: 41907
+          line: 626
           column: 1
         end:
-          offset: 41736
-          line: 624
+          offset: 42156
+          line: 626
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 41737
-          line: 625
+          offset: 42157
+          line: 627
           column: 1
         end:
-          offset: 42025
-          line: 625
+          offset: 42445
+          line: 627
           column: 289
     - pointer: "/validation_rules/3"
       rule_id: "validate_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 42026
-          line: 626
+          offset: 42446
+          line: 628
           column: 1
         end:
-          offset: 42302
-          line: 626
+          offset: 42722
+          line: 628
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 42303
-          line: 627
+          offset: 42723
+          line: 629
           column: 1
         end:
-          offset: 42499
-          line: 627
+          offset: 42919
+          line: 629
           column: 197
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 42500
-          line: 628
+          offset: 42920
+          line: 630
           column: 1
         end:
-          offset: 42729
-          line: 628
+          offset: 43149
+          line: 630
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1326,27 +1328,27 @@ normative_context:
           column: 249
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32178"
+      unit_id: "normative_32598"
       source_span:
         start:
-          offset: 32178
-          line: 575
+          offset: 32598
+          line: 577
           column: 1
         end:
-          offset: 32218
-          line: 575
+          offset: 32638
+          line: 577
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41165"
+      unit_id: "normative_41585"
       source_span:
         start:
-          offset: 41165
-          line: 619
+          offset: 41585
+          line: 621
           column: 1
         end:
-          offset: 41187
-          line: 619
+          offset: 41607
+          line: 621
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1355,5 +1357,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2599e734ca3656de97bc7a5ed36b3ade71f5345f4d2373c22fe97f1bf96d584f"
-  generated_content_sha256: "sha256:9bd66bc8bce7651ce777d2dc2bb928a2b8795f91a63789f572afdbd88eba7604"
+    sha256: "sha256:cce79f24c3a9b608c273217b1f8444413ba3f044a1ce9b54ca4b7b4bec2eb633"
+  generated_content_sha256: "sha256:ddeb7b20d51c326bdf12af8c9ccab9a559262ba9a9b761b488d5d874aa58b6b1"

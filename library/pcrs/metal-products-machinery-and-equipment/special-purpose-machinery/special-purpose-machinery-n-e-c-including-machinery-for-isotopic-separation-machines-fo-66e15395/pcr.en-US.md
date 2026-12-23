@@ -61,7 +61,7 @@ Declare every required qualifier in dataset metadata or equivalent notes; missin
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_mass. |
-| `native_numerator` | all inventory rows | actual native reference property | kg; MJ; m; m3 | Preserve each native numerator; q_ref=q_item/M. Cable m uses own same-construction kg/m, hydraulic-oil m3 measured liquid-temperature density, compressed-gas m3 own absolute T/P/wet-dry density for physical balances only. No power/capacity-to-mass conversion. Additional solid volume needs own solid geometry/same-grade density, not gas T/P. |
+| `native_numerator` | all inventory rows | verified exchange property | kg; MJ; m; m3 | Preserve each native numerator; q_ref=q_item/M. Cable m uses own same-construction kg/m, hydraulic-oil m3 measured liquid-temperature density, compressed-gas m3 own absolute T/P/wet-dry density for physical balances only. No power/capacity-to-mass conversion. Additional solid volume needs own solid geometry/same-grade density, not gas T/P. |
 | `energy_conversion` | electricity and actual heat | Energy | MJ | Electricity kWh×3.6; actual matched voltage/geography. Supply/return heat own mass/enthalpy/common datum, gross/net return once; not rated power/customer production energy/supplier boiler fuel. |
 
 ## 5. System Boundary
@@ -294,8 +294,10 @@ Only actual CN user-side 1–35kV electricity delivery matching provider, voltag
 
 Actual measured outgoing steel machining offcuts only: own species/assay/formulation, water fraction/contamination/state, transfer/stocks, paired internal returns and actual external receiver/treatment. Separate captured solvent and non-air fates; no fresh input, air residual or default recycling credit. Actual untreated steel offcuts39340, own assay/moisture/receiver; no universal credit.
 
-- Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
-- Flow property / unit: Mass / kg
+Use this waste flow for segregated solid steel offcuts from cutting or forming at the plant. Retain the actual grade, contamination state and destination. Keep turnings, mixed scrap and internally reused pieces separate. Use this general flow only when compatible with the certified grade and receiving route. Track each alloy separately and infer no recovery rate.
+
+- Selected flow: Steel scrap, offcuts `57ac39af-dc0e-4c66-b357-56a68b7d892b`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -587,10 +589,12 @@ Actual furfural re-refined mineral lubricating oil from used oil, with supplier-
 
 ###### Hydraulic oil (`hydraulic_oil`)
 
-Actual petroleum-based hydraulic oil with≥70% petroleum oil basis, supplier grade/phase matching; native liquid Volume/m3. Measure actual liquid volume and corresponding temperature/own density for physical kg reconciliation, not gas T/P or bulk void volume. Retained/consumed/stocks separately tracked.
+Actual petroleum-based hydraulic oil with≥70% petroleum oil basis, supplier grade/phase matching; measured volume in m3. Measure actual liquid volume and corresponding temperature/own density for physical kg reconciliation, not gas T/P or bulk void volume. Retained/consumed/stocks separately tracked.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Apply normalize_mass to q_item; reference_mass; cp_liquid.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -1172,7 +1176,7 @@ PM10 is measured gross particulate mass of the specified size fraction; a separa
 | qualified_fastener | fastener | Only actual separately measured supplied steel screw with verified specific grade/formulation, completion, model fit and provider. Complete bought component embeds upstream manufacture once; own fabrication instead requires independently queried actual raw inputs/operations. Source architecture is not proof of any grade or universal quantity. Native property/unit group: 93a60a56-a3c8-11da-a746-0800200b9a66; 93a60a57-a4c8-11da-a746-0800200c9a66 | supplier specification/actual native metering |
 | qualified_hose | hose | Actual completed vulcanized-rubber hose under36230 with own reinforcement/construction/fluid/pressure compatibility; not TPU hose, metal pipe or every air/water tube. Native property/unit group: 93a60a56-a3c8-11da-a746-0800200b9a66; 93a60a57-a4c8-11da-a746-0800200c9a66 | supplier specification/actual native metering |
 | qualified_cable | cable | Actual completed0.6/1kV Cu/Al power cable under GB/T12706.1-2020 and supplier construction, not generic flex/signal cord. Native Length/m measured installed/cut/returned/stocks; own same-construction measured kg/m for physical balance only, no electrical-rating conversion. Native property/unit group: 838aaa23-0117-11db-92e3-0800200c9a66; 838aaa22-0117-11db-92e3-0800200c9a66 | supplier specification/actual native metering |
-| qualified_hydraulic_oil | hydraulic_oil | Actual petroleum-based hydraulic oil with≥70% petroleum oil basis, supplier grade/phase matching; native liquid Volume/m3. Measure actual liquid volume and corresponding temperature/own density for physical kg reconciliation, not gas T/P or bulk void volume. Retained/consumed/stocks separately tracked. Native property/unit group: 93a60a56-a3c8-22da-a746-0800200c9a66; 93a60a57-a3c8-12da-a746-0800200c9a66 | supplier specification/actual native metering |
+| qualified_hydraulic_oil | hydraulic_oil | Actual petroleum-based hydraulic oil with≥70% petroleum oil basis, supplier grade/phase matching; measured volume in m3. Measure actual liquid volume and corresponding temperature/own density for physical kg reconciliation, not gas T/P or bulk void volume. Retained/consumed/stocks separately tracked. Inventory property/unit group: 93a60a56-a3c8-22da-a746-0800200c9a66; 93a60a57-a3c8-12da-a746-0800200c9a66 | supplier specification/actual native metering |
 | unconfirmed_lubricant | lubricant | Actual furfural re-refined mineral lubricating oil from used oil, with supplier-confirmed refinery route, composition, viscosity and phase. A compatible finished-oil identity is not confirmed; a solvent CAS or PAO synthetic oil is not a substitute. Measure retained charge, factory consumption, returns and stocks separately; a bought charged module embeds its upstream fill once. Native property/unit group: 93a60a56-a3c8-11da-a746-0800200b9a66; 93a60a57-a4c8-11da-a746-0800200c9a66 | supplier specification/actual native metering |
 | qualified_test_yarn | test_yarn | Actual PET continuous filament yarn CAS25038-59-9, not sewing/multiple/cabled or retail yarn, with verified multifilament construction and actual rope/cable host function. Actual observed factory test only; issued/returned/stocks/assay separately measured, consumed yarn outside Dnet. HERZOG textile brochure alone does not prove this host or test. Native property/unit group: 93a60a56-a3c8-11da-a746-0800200b9a66; 93a60a57-a4c8-11da-a746-0800200c9a66 | supplier specification/actual native metering |
 | qualified_test_copper | test_copper | Actual bare drawn copper wire under41513 with own grade/purity/diameter/supply interface and measured observed factory stranding trials/returns/stocks. Not wire rod, solder or insulated power cable; consumed wire not Dnet. Native property/unit group: 93a60a56-a3c8-11da-a746-0800200b9a66; 93a60a57-a4c8-11da-a746-0800200c9a66 | supplier specification/actual native metering |

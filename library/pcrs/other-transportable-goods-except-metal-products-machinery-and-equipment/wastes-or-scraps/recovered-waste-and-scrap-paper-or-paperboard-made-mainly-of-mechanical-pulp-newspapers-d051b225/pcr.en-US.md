@@ -349,10 +349,12 @@ One whole supplied paper label at plant used as a tie-on identification tag. The
 
 ###### Whole hydraulic fluid formulation (`hydraulic_fluid`)
 
-One complete purchased mineral-base-oil hydraulic fluid formulation with its actual additives; confirm fluid family, viscosity, composition and equipment compatibility rather than selecting ingredients separately. Native description covers mineral or synthetic base oils but does not specify this supplier grade. Native reference is Volume/m3; convert measured litres by 0.001 m3/L. Any physical mass balance uses independently measured density for this actual fluid at its stated temperature, never water density or an inferred secondary property. Retain reservoir opening/closing stocks, changes, spills and spent-fluid collection; no loss is assumed zero.
+One complete purchased mineral-base-oil hydraulic fluid formulation with its actual additives; confirm fluid family, viscosity, composition and equipment compatibility rather than selecting ingredients separately. Native description covers mineral or synthetic base oils but does not specify this supplier grade. Use the measured volume in m3; convert measured litres by 0.001 m3/L. Any physical mass balance uses independently measured density for this actual fluid at its stated temperature, never water density or an inferred secondary property. Retain reservoir opening/closing stocks, changes, spills and spent-fluid collection; no loss is assumed zero.
 
-- Selected flow: Hydraulic Fluid `30691a38-a947-4b41-991e-194f6c9aa88f`
-- Flow property / unit: Volume / m3
+The plant-gate flow uses mass (kg) as its reference and volume as a secondary property (0.00115 m3 per kg). Retain the PCR exchange in m3. For mass reconciliation, multiply volume by the independently measured batch density at the recorded temperature. Bind only if the formulation, supply route and volume-to-mass relation agree with the records. Otherwise select a compatible flow. Never infer batch density from the platform factor.
+
+- Selected flow: Hydraulic Fluid `eafff56c-3487-4345-9f24-00429f61c556`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Use the attributable exchange total from the raw ledger; the single normalization in section 8 supplies this row’s value.
 - Value mode: Collected/calculated from foreground records (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

@@ -226,9 +226,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Only purchased tap water used in the log yard; freshwater abstraction is a separate upstream exchange, not tap water."
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Only purchased tap water used in the log yard; freshwater abstraction is a separate upstream exchange, not tap water. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Unallocated physical exchange total in the matching production cohort divided once by accepted terminal net wet kg. Retain raw totals and origin/destination; no co-product share multiplier."
             value_mode: "calculated_value"
@@ -1280,9 +1280,9 @@ process_inventory:
           name: "Water, tap"
           flow_type: "product"
           flow_ref:
-            uuid: "c6fb2442-d527-4e3d-bf01-4c94ea2b71ec"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Include when physically present on the declared route; measure separately and disclose absence or missing data."
+            uuid: "6a8b6455-e9bb-4cb9-81ea-5e83413d5fe1"
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Include when physically present on the declared route; measure separately and disclose absence or missing data. Use this flow for treated mains water at the point of consumption. Check treatment and distribution coverage with the supplier to avoid counting either twice. Keep direct abstraction and separately treated process water distinct."
           amount:
             expression: "Unallocated physical exchange total in the matching production cohort divided once by accepted terminal net wet kg. Retain raw totals and origin/destination; no co-product share multiplier."
             value_mode: "calculated_value"
@@ -2352,7 +2352,7 @@ data_sources:
     used_for: "Scope exclusion and cumulative PM method warning only; PTE is capacity, not actual mill emission; no numerical factors adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:598a03265161c74d45d8e3ae5fbe08dd9ad191a15b5e83dc4039f9276467e45a"
+  source_sha256: "sha256:40222cb9849c94afb94b8f1a75bd4457c75e92ccf081589f7cf45b5c0e3eb7b3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9703"
@@ -2403,16 +2403,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_87329"
+    - unit_id: "normative_87791"
       family: "allocation"
       span:
         start:
-          offset: 87329
-          line: 1386
+          offset: 87791
+          line: 1390
           column: 1
         end:
-          offset: 89261
-          line: 1394
+          offset: 89723
+          line: 1398
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate` | physical graph and burden account | Keep the unallocated physical process graph, dry-matter/water/carbon balances, equal internal links and complete co-product masses separate from the environmental burden ledger. Never multiply physical co-product outputs or internal handoffs by an allocation share. Allocate original shared energy/upstream/emission burdens only after reconciling measured physical totals; do not break the terminal 1 kg object. | corrim-hardwood-2020; usda-wood-handbook-2021 |\n| `allocation_steps` | joint wood-producing steps | First subdivide metered steps and assign exclusive operations directly. For inseparable same-material wood co-products use measured oven-dry mass shares a_i=m_od_i/sum(m_od_j) for products leaving that joint step; this is a PCR methodological choice informed by the report’s mass-allocation case, not reported site shares. Include internally used fuel residues in the joint-step product denominator and carry their production burden to heat. Green bark/chips leaving before drying receive no subsequent kiln/planing burden. Drying burdens attach to the lumber actually dried; planing shares apply only at planing. | corrim-hardwood-2020; usda-wood-handbook-2021 |\n| `allocation_destination` | residue and waste destinations | Separate each residue’s sold, internally burned and discarded portions using transfers and sales/treatment evidence. Waste without product function gets treatment burden, not a manufactured negative credit. Internal fuel cannot be simultaneously exported or assigned zero inherited burden. No automatic avoided fossil-fuel/disposal credit. Keep economic allocation or substitution as separately justified sensitivity cases with prices/time/boundary and results, not mixed with the baseline. | corrim-hardwood-2020 |\n\n"
       headings:
@@ -2431,12 +2431,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 87329
-              line: 1386
+              offset: 87791
+              line: 1390
               column: 1
             end:
-              offset: 87369
-              line: 1386
+              offset: 87831
+              line: 1390
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2451,16 +2451,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_131546"
+    - unit_id: "normative_132008"
       family: "validation"
       span:
         start:
-          offset: 131546
-          line: 1443
+          offset: 132008
+          line: 1447
           column: 1
         end:
-          offset: 134093
-          line: 1453
+          offset: 134555
+          line: 1457
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | one dataset reference | Require 1 kg net kiln-dried planed temperate non-coniferous >6-mm sawnwood and exactly one linked finished_kiln_product. Reject tropical, green/air-dried, rough, sliced/peeled, treated or alternate-kiln use of this reference. Check all qualifiers and identical EN/ZH denominators, formulas, row and source counts. | corrim-hardwood-2020; usda-wood-handbook-2021 |\n| `validate_balances` | all stages | Check dry wood, water, energy and carbon physical balances, stock movements, source-specific losses and equal internal links. Check burden shares separately and trace to original totals; do not scale co-product physical outputs. Explain residuals with measured uncertainty, not an invented tolerance. | corrim-hardwood-2020; usda-wood-handbook-2021 |\n| `validate_emissions` | air and other releases | No coniferous resin factors as hardwood measurements, no CORRIM secondary boiler LCI as kiln-specific monitoring, no PTE capacity factors as actual emissions and no sawmill dust memo for boilers. Require matched chemical/source/fossil-biogenic/medium and measured controls, disjoint PM; retain biogenic CO2. Report NOx as NO2-equivalent mass only when measurement basis supports it. | corrim-hardwood-2020; epa-wood-boiler-2022; epa-sawmill-pte-2014 |\n| `validate_energy_compatibility` | drying_heat; heat_out; heat_gas | Require site meter/supplier evidence and matching background quantitative-reference definitions. For steam check common delivery/loss boundary, condensate return and enthalpy datum; require evidence for any conversion and equal internal handoffs. A Gross calorific value label or common MJ units cannot prove equality of fuel HHV, total boiler heat and receiver net useful heat. For gas require pipeline-gaseous state, actual composition and matching temperature/absolute-pressure/dryness volume convention. Unsupported or missing compatibility is pending review/incomplete applicability, never a validated binding merely because the flow UUID is known. Builder reference-basis checks do not verify these site conditions. | corrim-hardwood-2020; epa-wood-boiler-2022 |\n| `validate_completeness` | site dataset readiness | Confirm every applicable identity, site-screened missing exchange and upstream boundary before claiming a complete resolved dataset. Blank identities are review gaps, not a pass; no scientific approval follows from builder checks. | corrim-hardwood-2020 |\n\n"
       headings:
@@ -2479,12 +2479,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 131546
-              line: 1443
+              offset: 132008
+              line: 1447
               column: 1
             end:
-              offset: 131568
-              line: 1443
+              offset: 132030
+              line: 1447
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2529,106 +2529,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate"
       identity_kind: "explicit"
-      unit_id: "normative_87329"
+      unit_id: "normative_87791"
       source_span:
         start:
-          offset: 87442
-          line: 1390
+          offset: 87904
+          line: 1394
           column: 1
         end:
-          offset: 87965
-          line: 1390
+          offset: 88427
+          line: 1394
           column: 524
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_steps"
       identity_kind: "explicit"
-      unit_id: "normative_87329"
+      unit_id: "normative_87791"
       source_span:
         start:
-          offset: 87966
-          line: 1391
+          offset: 88428
+          line: 1395
           column: 1
         end:
-          offset: 88681
-          line: 1391
+          offset: 89143
+          line: 1395
           column: 716
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_destination"
       identity_kind: "explicit"
-      unit_id: "normative_87329"
+      unit_id: "normative_87791"
       source_span:
         start:
-          offset: 88682
-          line: 1392
+          offset: 89144
+          line: 1396
           column: 1
         end:
-          offset: 89259
-          line: 1392
+          offset: 89721
+          line: 1396
           column: 578
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 131641
-          line: 1447
+          offset: 132103
+          line: 1451
           column: 1
         end:
-          offset: 132053
-          line: 1447
+          offset: 132515
+          line: 1451
           column: 413
     - pointer: "/validation_rules/1"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 132054
-          line: 1448
+          offset: 132516
+          line: 1452
           column: 1
         end:
-          offset: 132441
-          line: 1448
+          offset: 132903
+          line: 1452
           column: 388
     - pointer: "/validation_rules/2"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 132442
-          line: 1449
+          offset: 132904
+          line: 1453
           column: 1
         end:
-          offset: 132943
-          line: 1449
+          offset: 133405
+          line: 1453
           column: 502
     - pointer: "/validation_rules/3"
       rule_id: "validate_energy_compatibility"
       identity_kind: "explicit"
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 132944
-          line: 1450
+          offset: 133406
+          line: 1454
           column: 1
         end:
-          offset: 133782
-          line: 1450
+          offset: 134244
+          line: 1454
           column: 839
     - pointer: "/validation_rules/4"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 133783
-          line: 1451
+          offset: 134245
+          line: 1455
           column: 1
         end:
-          offset: 134091
-          line: 1451
+          offset: 134553
+          line: 1455
           column: 309
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2657,27 +2657,27 @@ normative_context:
           column: 183
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_87329"
+      unit_id: "normative_87791"
       source_span:
         start:
-          offset: 87329
-          line: 1386
+          offset: 87791
+          line: 1390
           column: 1
         end:
-          offset: 87369
-          line: 1386
+          offset: 87831
+          line: 1390
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_131546"
+      unit_id: "normative_132008"
       source_span:
         start:
-          offset: 131546
-          line: 1443
+          offset: 132008
+          line: 1447
           column: 1
         end:
-          offset: 131568
-          line: 1443
+          offset: 132030
+          line: 1447
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2686,5 +2686,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:598a03265161c74d45d8e3ae5fbe08dd9ad191a15b5e83dc4039f9276467e45a"
-  generated_content_sha256: "sha256:6be6a8f62a429adb1ee2e8c2075efc8dab414fe9ce180500fa376f7c1385b766"
+    sha256: "sha256:40222cb9849c94afb94b8f1a75bd4457c75e92ccf081589f7cf45b5c0e3eb7b3"
+  generated_content_sha256: "sha256:76d669548e54b30709fd3102abe6230bad228edcf9a8ac376d5dd1a94a559abb"
