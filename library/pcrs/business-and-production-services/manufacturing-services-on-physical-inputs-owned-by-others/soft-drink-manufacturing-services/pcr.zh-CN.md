@@ -324,6 +324,21 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
 
+###### 废弃聚丙烯瓶用标签（`discarded_pp_labels`）
+
+记录确认材质为聚丙烯并单独送废物处理的瓶用标签，包括有凭据的调机、裁切散件报废。另记留存、复用及退回材料。整瓶废品上的标签随整瓶原有去向核算。
+
+- 选定流：废弃聚丙烯瓶用标签
+- 流属性/单位：质量 / kg
+- 数量规则：可归属净质量 kg 除以同批正的验收饮料净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`label_discard_records`
+- 来源：`lebal-beverage-opp-labeling`
+
 ###### 送处理的冲瓶废水（`bottle_rinse_effluent`）
 
 单独排送处理时记录体积和接收方，合流时保留支路证据并仅计最终处理转移。
@@ -418,7 +433,7 @@ sync_with: pcr.en-US.md
 
 ###### CIP 加热用外供蒸汽（`cip_delivered_steam`）
 
-使用外供蒸汽时纳入，根据计量或有记录的蒸汽及冷凝水状态记录实际交付能量。场内供热时记录可归属能量投入，避免将内部蒸汽作为外购交换。
+使用外供蒸汽时纳入，根据计量或有记录的蒸汽及冷凝水状态记录实际交付能量。场内燃气供热按 cip_gas_supply_balance 记录实际燃气分支，内部蒸汽保留为内部转移。
 
 - 选定流：CIP 加热用外供蒸汽
 - 流属性/单位：能量 / MJ
@@ -429,6 +444,21 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
+
+###### 现场 CIP 供热用管输天然气（`cip_pipeline_natural_gas`）
+
+实际使用管输天然气直接或经厂内蒸汽为边界内 CIP 供热时纳入。供应计入有凭据的可归属未燃损失。核实设备、燃气等级和热值基准。
+
+- 选定流：管输天然气
+- 流属性/单位：能量 / MJ
+- 数量规则：可归属供气能量 MJ 除以同批正的验收饮料净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cip_actual_gas_firing`
+- 来源：`epa-ap42-natural-gas-combustion`；`ec-jrc-fdm-bref-2019`
 
 #### 输出
 
@@ -462,6 +492,53 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`
 
+##### 基本流
+
+###### 现场 CIP 燃气燃烧排入空气的化石二氧化碳（`cip_gas_fossil_co2`）
+
+用实测或匹配污染源的实际燃烧排放及经证实的化石来源。碳酸化放空气体另行核算。
+
+- 选定流：排入空气的化石二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属净质量 kg 除以同批正的验收饮料净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cip_actual_gas_firing`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 现场 CIP 燃气燃烧排入空气的甲烷（`cip_gas_methane`）
+
+按实际燃烧尾气实测值或匹配因子核算。另行追踪有证据的未燃气体损失与去向。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属净质量 kg 除以同批正的验收饮料净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cip_actual_gas_firing`
+- 来源：`epa-ap42-natural-gas-combustion`
+
+###### 现场 CIP 燃气燃烧排入空气的一氧化二氮（`cip_gas_nitrous_oxide`）
+
+采用实际代表性一氧化二氮实测值或与设备、燃气、负荷和控制匹配的因子。与氮氧化物分别记录。
+
+- 选定流：排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：可归属净质量 kg 除以同批正的验收饮料净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cip_actual_gas_firing`
+- 来源：`epa-ap42-natural-gas-combustion`
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -483,6 +560,8 @@ sync_with: pcr.en-US.md
 | `material_balance` | `blend_fill_release` | 配料、包装、碳酸化气体、退回和返工 | 配方、领用、库存、退回、报废和返工记录 | 配方标识、原料质量或可追溯的体积、交付的气体和库存、包装投用量、PET 瓶与盖的计数、使用的标签、期初期末库存、退货单、报废量及实测返工转移量。 | 按原料或组件及批次匹配领用、退回及实测转移。追踪二氧化碳从接收及库存至使用及有据可查的去向。 | 按实际计量使用 kg 或 m3，二氧化碳用 kg，并保留已记录的组件计数 | 每个领用的配方原料或包装批次和每次投料、退回或流出 | 配套批次报告期间，含期初及期末库存 | 声明的服务方和指定产线，含客户物料库存及领用记录 | 按配方原料或包装组件和批次核对数量。单列二氧化碳平衡，注明保留于产品、放空、库存及未核明部分。 | 可追溯的配方及库存记录、退货单、报废与返工计量及记录的平衡差 |
 | `utilities_and_cleaning` | `line_cleaning` | 产线及清洗公用工程、清洗物料和废水去向 | 产线、冷水机、压缩机、用水及 CIP 台账 | 带时间的生产线、冷水机和压缩机读数、计量表覆盖范围、能源载体及单位、运行及待机时长、各支路水量、CIP 循环及阶段、补充新水、回用、各清洗物料身份、溶液质量、有效成分浓度和废水去向。 | 读取有标识且带时间的仪表读数，按水路和 CIP 阶段记录供给、回用及去向。记录购入或厂内制备的公用工程。 | 水或压缩空气用 m3，电力用 kWh，冷量或蒸汽用 MJ，清洗溶液用 kg，浓度和时间使用记录单位 | 各生产班次、清洗循环及可归属的共用公用工程期间 | 涵盖运行、可归属待机及清洗的配套报告期间 | 指定产线与清洗水路，以及可归属的公用工程共用仪表和仪表的实际计量范围 | 区分配料水、冲瓶水和 CIP 用水。核对分表与总表，按记录的归属依据划分共用量，购入及厂内制备的公用工程各计一次。 | 带时间的仪表读数、仪表计量范围及校准、CIP 阶段记录、清洗物料身份及分表核对 |
 | `residue_and_release` | `line_cleaning` | 产线及清洗水路的不合格品、废水移交与实测排放 | 报废及移交台账、排口计量及排放或放空凭证 | 来源批次和原因、分离后的饮料与包装重量、去向及处理凭证、含饮料首遍冲洗水、后续 CIP 废水与冲瓶排水的计量和成分、入管网或排放口水量、实际排放分析或气体放空证据。 | 追踪每次报废或移交的来源批次和有据可查的去向。标识支路，计量排口，并保留实际排放的分析或放空凭证。 | 称重残余物和放空二氧化碳用 kg，废水用 m3，分析采用报告的浓度单位 | 每次报废或移交及每次受监测排口计量 | 配套批次及其可归属移交与排放的报告期间 | 声明产线及清洗水路至有据可查的入管网、处理、排口或放空接口 | 混合水流核对有标识的支路和最终排口，合并排口仅计一次。将实测排放与记录的去向对应。 | 批次和原因记录、重量和仪表读数、去向及处理记录，以及同期分析或放空凭证 |
+| label_discard_records | blend_fill_release | 单独丢弃的聚丙烯标签 | 供货规格、领用、称量及接收凭证 | 标签批号及确认材质，领用、安装、退回、留存、已附着整瓶废品、单独废弃量、接收方及日期，卷芯或衬纸区分 | 对账且称量净标签，或按同品种计数及实测单位质量。核对废品移交状态及接收。 | kg 或经核实的计数及每件质量 | 各领用、退回及移交 | 匹配验收批组与结转 | 贴标工序、备料及废物交接点 | 每 1 m3 参考流 | 批号、材料规格、净质量和实际去向 |
+| cip_actual_gas_firing | line_cleaning | 现场 CIP 燃气供应、实燃及排放 | 供气、仪表、设备及 CIP 运行日志与排放监测或因子资料 | 供热装置及排口、燃气等级、组分和碳来源、计量条件及热值基准、点火、负荷、控制、未燃去向、CIP 批次与覆盖、物种监测或因子类别 | 核对同批实际供热、实燃及非燃气去向，区分外供和厂内蒸汽，并匹配最终排放证据。 | MJ 或有基准的 m³ 及释放 kg | 各实际运行及监测时段 | 同批生产、CIP 和结转 | 服务于该 CIP 的实际供热装置及排口 | 每 1 m3 参考流 | 供气、点火、计量和覆盖依据及适用实测或因子 |
 
 ### 计算规则
 
@@ -491,6 +570,9 @@ sync_with: pcr.en-US.md
 | `accepted_volume_total` | 验收液体分母 | 按批次分层，将验收瓶数乘以相同声明温度和碳酸化基准下校准测得的代表性液体净灌装量后加总，并换算为 m3。若由质量推算净灌装体积，则使用相匹配的液体密度并保留测量与抽样不确定度。 | 验收瓶数; 实测平均液体灌装量; 声明温度和碳酸化状态; 必要时使用匹配密度 | 验收饮料净体积（m3） | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019`, `nist-hb133-2026` |
 | `service_intensity` | 所有清单行 | 核对批次并有依据地划分共用公用工程或清洗的实测数量后，将各交换的可归属批次量除以大于零的验收饮料净体积（m3）。保留各交换分子单位。 | 可归属交换总量; 验收饮料净体积（m3） | 每 1 m3 参考流的交换量 | `ec-jrc-food-emas-2018`, `ec-jrc-fdm-bref-2019` |
 | `effluent_load` | 实测直接排放 | 仅当代表性浓度与同期实测排放体积能够对应时，计算污染物组分质量。保留时间匹配、单位、去向以及浓度和流量测量不确定度。 | 排放体积; 代表性组分浓度; 去向与测量证据 | 已记录排口的组分质量 | `ec-jrc-fdm-bref-2019` |
+| label_waste_fate | discarded_pp_labels | 将配套的领用与安装、退回、库存、单独废物和已入整瓶废品的标签核对。仅单独移交部分用实测净质量，或同批核实数量乘实测净单位质量；区分卷芯和衬材。不从已计整瓶废品另拆质量建第二次处理负荷。按 service_intensity 用正的同批饮料净体积归一化。 | label_discard_records; material_balance; residue_and_release | 单独移交废聚丙烯标签净 kg | lebal-beverage-opp-labeling; ec-jrc-fdm-bref-2019 |
+| cip_gas_supply_balance | cip_pipeline_natural_gas; cip_delivered_steam | 按实际设备在统一基准上核对期初存量和供应与实燃、其他用途、有凭据未燃损失、退回及期末存量。设备燃气读数仅在点火有据且下游吹扫、旁路或退回等非燃去向已核对时用于实燃。实际供气计入归属实燃及有凭据的归属损失，并分别追踪损失去向。外购热量在外部交付界面核算，厂内蒸汽保持为内部转移。 | cip_actual_gas_firing; utilities_and_cleaning | 归属的供气能量与分设备、时段实燃量 | epa-ap42-natural-gas-combustion; ec-jrc-fdm-bref-2019 |
+| cip_combustion_load | 厂内 CIP 供热燃烧排放 | 优先采用各物种、排口与时段的代表性实测质量，或对参比温压、干湿和适用氧基相容的浓度与流量积分。仅用归属的实际未覆盖燃烧量乘匹配设备、燃料、负荷及控制的因子，换算至适用标准体积或高低位热值。共同排口同物种已计的部分仅核算一次。燃气背景只含供应时单列燃烧，区分外供热力覆盖及碳酸化放空。保留缺口及不确定性，按 service_intensity 归一化。 | cip_actual_gas_firing; cip_gas_supply_balance; residue_and_release | 各物种和排口归属 kg | epa-ap42-natural-gas-combustion; ec-jrc-fdm-bref-2019 |
 
 ### 数据质量要求
 
@@ -527,5 +609,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc-3-2025 | official_guidance | [联合国统计司，《中央产品分类》第 3.0 版解释性说明，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，PDF 第 450、473 和 475 页，子类 85400、第 88 部门和子类 88184。 | 所有权和收费条件、软饮料制造服务分类及单独包装服务的明确区分。 |
 | ec-jrc-food-emas-2018 | official_guidance | [欧盟委员会联合研究中心，《食品饮料制造业最佳环境管理实践》，JRC113418，2018 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC113418)，第 3.5 和 6.1–6.4 节，重点见图 6.1、表 6.1 和第 6.4.1 节。 | 混配及碳酸化、外购成品 PET 瓶准备与灌装、主要环境压力及清洗、水、能源、压缩空气和废弃物的监测。 |
+| lebal-beverage-opp-labeling | literature | [LEBAL，圆瓶 OPP/BOPP 卷筒贴标设备，选型及规格](https://lebal.com.tw/en/products/roll-fed-800r-round-bottle-labeler/) | 适用于部分 PET 碳酸饮料瓶的材料及设备选项。实际批次材质、废物量及去向以现场为准。 |
+| epa-ap42-natural-gas-combustion | official_guidance | [美国环保署 AP-42，天然气燃烧第 1.4 节](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，第 1.4.3 节及表 1.4-1、1.4-2 | 燃气设备的物种及因子选择。核对实际 CIP 设备、工况及控制。 |
 | ec-jrc-fdm-bref-2019 | official_guidance | [欧盟委员会联合研究中心，《食品、饮料和乳品工业最佳可行技术参考文件》，JRC118627，2019 年](https://publications.jrc.ec.europa.eu/repository/handle/JRC118627)，第 2.1.3.1–2.1.3.2、2.2.3 和 13.2–13.4 节。 | 分列各用途水与 CIP 水流、混配与碳酸化技术、整厂资料的适用限度、公用工程和废水监测及残余物分流。 |
 | nist-hb133-2026 | handbook | [美国国家标准与技术研究院，《第 133 号手册：预包装商品净含量检查》，2026 年版](https://doi.org/10.6028/NIST.HB.133-2026)，第 3.1–3.3 节。 | 预包装商品净含量的抽样、皮重、温度和密度计量原理。本 PCR 要求提供声明的碳酸化液态依据，未规定标签法定公差。 |

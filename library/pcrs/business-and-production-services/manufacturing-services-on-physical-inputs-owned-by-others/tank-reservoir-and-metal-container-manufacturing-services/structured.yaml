@@ -173,7 +173,7 @@ process_inventory:
           name: "Protective steel primer"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each actual primer formulation from the job log only when applied within the covered fabrication order. Retain its supplier identity and separate formulations at the dataset level."
+          description: "Use the actual formulation, lot, supplier and as-supplied state for primer applied in the covered shop order before acceptance. Record different formulations and evidenced separate thinner or cleaner individually."
           amount:
             expression: "Net attributable as-supplied mass, with unused return and stock changes reconciled, divided by N."
             value_mode: "calculated_value"
@@ -332,7 +332,7 @@ process_inventory:
           name: "Discarded protective steel primer"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record discarded primer only if present, separately from usable stock, deposited coating and independently characterized outlet releases."
+          description: "Record discarded primer when the actual transfer is evidenced. Keep reusable stock, adherent film, captured overspray and cleaning residues in their actual fate ledgers. Count distinct managed transfers once, including any mixed residue."
           amount:
             expression: "Attributable net waste mass supported by lot and actual manifest, divided by N."
             value_mode: "calculated_value"
@@ -352,7 +352,7 @@ process_inventory:
           name: "Particulate matter, PM10"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use this row only for a documented PM10 release to the environment from the covered activity. Match particle size, compartment and measurement coverage. Do not derive airborne mass from captured dust alone. Add any substantiated additional burden as its own exchange for the actual input, residual or emission. Include fuels, other consumables, fitted components, water sources and wastewater contaminants only on their supported site and cohort bases. Preserve the record even when a native identity requires review."
+          description: "Use this row only for a documented PM10 release to the environment from the covered activity. Match particle size, compartment and measurement coverage. Do not derive airborne mass from captured dust alone."
           amount:
             expression: "Measured emitted mass or documented site calculation for the covered interval and source, with uncertainty, divided by N."
             value_mode: "calculated_value"
@@ -364,6 +364,24 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - jrc-ilcd-2010
+            ranges: []
+        - row_id: weld_manganese_air
+          role: "Manganese in welding particulate to outdoor air, as Mn"
+          name: "Manganese in welding particulate to outdoor air, as Mn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material manganese only where the actual arc method and consumables support the final outlet measurement or compatible factor. Report elemental Mn mass and establish any specific oxide independently. Add any substantiated additional burden as its own exchange for the actual input, residual or emission. Include fuels, other consumables, fitted components, water sources and wastewater contaminants only on their supported site and cohort bases. Preserve the record even when a native identity requires review."
+          amount:
+            expression: "Divide the attributable actual outdoor manganese mass by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-electric-arc-welding
             ranges: []
 allocation_rules:
   - rule_id: a_job
@@ -438,6 +456,18 @@ dataset_production:
       site_scope: "Shop acceptance bay and associated supply meter"
       aggregation_rule: "per reference flow"
       quality_evidence: "Meter calibration, bill or verified supply record, matching serials and water-balance evidence"
+    - protocol_id: cp_weld_primer
+      process_id: "shop_fabrication"
+      flow_role: "Welding consumables, integral primer and release evidence"
+      record_type: "Serial traveller, batch, weigh and source records"
+      raw_fields: "electrode grade/lot, base material, actual arc method and mode, shielding gas, electrode used and deposits or unconsumed stubs, primer lot and formulation or safety data sheet, actual application and drying, species and particle fraction, recovery and capture, ventilation or fugitive path, final outlet and test coverage"
+      collection_method: "Match applicable operations and issues, returns and stock to serial, lot and interval. Verify actual air and capture boundaries and distinguish retained film, managed residue, fugitive and ducted fates."
+      unit: "kg, mg/m3, m3"
+      frequency: "Each relevant weld, application or drying event and monitoring interval"
+      temporal_coverage: "Same order including attributable pre-release rework and drying"
+      site_scope: "Actual in-gate welding and integral exterior primer work stations, controls and final discharge"
+      aggregation_rule: "Reconciled use and terminal fate by consumable lot, action and species"
+      quality_evidence: "Work traveller, weights and consumable specifications, control coverage and verified sampling or factor basis"
     - protocol_id: cp_outlets
       process_id: "shop_fabrication"
       flow_role: "waste, residual and release evidence"
@@ -490,6 +520,27 @@ dataset_production:
       output: "Source totals, attributable numerators, reconciled shares and unresolved gaps"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_welding_species
+      applies_to: "Actual welding particulate"
+      rule: "Prefer representative species mass at the final outlet, or use matched concentration times discharged volume converted to kg. For a demonstrably applicable species factor, multiply by actual consumed electrode on the matching factor basis. Deduct unused returns, remaining stock and unconsumed stubs; deposited metal remains part of electrode consumed. Match base and electrode material, arc mode, units and controls. Deduct evidenced capture of the same species, interval and fraction only from an uncontrolled estimate. Preserve the measured PM10 coverage and chemical fractions without adding constituents as a second total particulate release."
+      inputs:
+        - cp_weld_primer
+        - cp_outlets
+        - c_share
+      output: "Actual attributable mass of identified welding particulate constituents"
+      source_ids:
+        - epa-ap42-electric-arc-welding
+    - id: c_primer_fate
+      applies_to: "Integral in-gate primer application and drying for the same order"
+      rule: "Reconcile as-supplied net use by formulation from issues and opening stock less unused returns and closing stock. Trace evidenced film retention, usable recovery, captured overspray, managed residues, actual atmospheric discharge and any unexplained balance. Use matched exhaust or fugitive species measurement, or a compatible balance of documented actual species input and known fates. A measured post-control release receives no second capture deduction. Add individual vapour flows only for evidenced chemical identity, reporting basis and actual fate. Total VOC or a formulation fraction alone does not establish any single vapour discharge. Include atmospheric overspray only where a compatible particle fraction is supported."
+      inputs:
+        - cp_weld_primer
+        - cp_outlets
+        - c_share
+      output: "Disjoint primer and related consumable fates and verified released species masses"
+      source_ids:
+        - iocl-tank-boq-2022
+        - epa-eiip-surface-coating
     - id: c_emission
       applies_to: "direct substance release"
       rule: "Where a direct release can be quantified, obtain released mass from measured mass or matched concentration times actual discharge volume at comparable conditions with explicit unit conversion. Track detection limits, unmeasured intervals and direct versus captured or treated pathways."
@@ -507,6 +558,9 @@ dataset_production:
         - cp_utilities
         - cp_tap_test_water
         - cp_outlets
+        - cp_weld_primer
+        - c_welding_species
+        - c_primer_fate
       output: "Per-reference inventory amounts and linked audit ledgers"
       source_ids:
         - jrc-ilcd-2010
@@ -598,13 +652,21 @@ data_sources:
     type: "handbook"
     reference: "[Metallfors, Steel tanks and reservoirs, horizontal tanks and custom fabrication sections](https://metallfors.ru/en/proizvodstvo/metallokonstruktsii-na-zakaz/metallicheskie-emkosti-i-rezervuary.html)"
     used_for: "Provider account of horizontal liquid-storage tanks and distinct shop inspection and signed documentation before shipment. The offer includes other routes and supplies no order-specific title or fee proof."
+  - id: "epa-ap42-electric-arc-welding"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf), §12.19.2 and Tables 12.19-1 and 12.19-2"
+    used_for: "Weld particulate and Mn by verified method and electrode consumed. Match actual conditions, control and chemical mass basis."
+  - id: "epa-eiip-surface-coating"
+    type: "official_guidance"
+    reference: "[US EPA EIIP Volume II Chapter 7 Surface Coating](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101GJ20.txt), §§4.1–4.4"
+    used_for: "Supports formulation-specific measurement or compatible mass reconciliation, application, drying, overspray and capture evidence. Supplies no job formulation."
   - id: "jrc-ilcd-2010"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-Guidance-2010-ISBN-fin-v1.0-EN.pdf)"
     used_for: "Inventory system documentation, subdivision and physical allocation, multifunctionality, representativeness and quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e79f08e11f05b1f417a84b362c1cd050242124442178906e3122242e0f068b50"
+  source_sha256: "sha256:0d98ee7cb31254f215831a2ce4bf417785546eabc0ce2962abddb0e62966e21e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7269"
@@ -655,16 +717,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20267"
+    - unit_id: "normative_21153"
       family: "allocation"
       span:
         start:
-          offset: 20267
-          line: 288
+          offset: 21153
+          line: 302
           column: 1
         end:
-          offset: 22029
-          line: 297
+          offset: 22915
+          line: 311
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_job | shop_fabrication | Subdivide at the job and activity level first. Charge directly traced accepted work, normal setup, rework, repeat inspection and documented terminal rejects to the causal closed cohort. Carry open work and its traced burdens to disposition. An order with no eligible release has zero service output and requires separate study treatment. | jrc-ilcd-2010 |\n| a_shared | shared electricity, other utilities and capture | Subtract nested measurements before allocating the residual measured shared quantity. Match the physical driver to the actual source and period, such as measured equipment load times active time for shared electrical work. Include all competing jobs and attributable standby. Reconcile driver shares and leave unexplained or unrepresentative quantities unresolved. | jrc-ilcd-2010 |\n| a_title | purchaser plate and completed tank | Maintain the material-custody ledger separately from the paid service. In the linked product study include supplied upstream steel and attributable losses once. Neither fees, plate value, scrap proceeds nor total wet or dry mass allocates the shop burden by default. | unsd-cpc3-2025; cestat-sai-2018; jrc-ilcd-2010 |\n| a_residual | owner-returned material and discarded residual | Track usable plate returns and internal reuse by lot. Resolve discarded material with a measured quantity and verified receiving route. Assess a genuinely useful co-output only where its distinct quality, sale or use, and custody are documented. Apply the declared study allocation method if relevant. A scrap collection slip alone gives no avoided-production credit. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -683,12 +745,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20267
-              line: 288
+              offset: 21153
+              line: 302
               column: 1
             end:
-              offset: 20307
-              line: 288
+              offset: 21193
+              line: 302
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -703,16 +765,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31131"
+    - unit_id: "normative_35020"
       family: "validation"
       span:
         start:
-          offset: 31131
-          line: 331
+          offset: 35020
+          line: 348
           column: 1
         end:
-          offset: 32940
-          line: 341
+          offset: 36829
+          line: 358
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_applicability | executed manufacturing service | Confirm separate payable in-shop fabrication, retained title to principal plates and tank, one declared stationary horizontal unpressurized configuration and a new complete accepted output. Escalate any bundled goods sale or mixed freight, installation, engineering or storage charge that cannot be distinguished. | unsd-cpc3-2025; unsd-isic4-2512; cestat-sai-2018; gst-meera-2020 |\n| v_release | tank_fabrication_service | Verify same-serial traceability and the first signed conforming dry shop release before outbound handling or transport. Require unique positive N, exclude open and finally rejected units, and trace earlier attempts to their final disposition without duplicated output. | iocl-tank-shop-2024; metallfors-tanks |\n| v_closure | inventory reconciliation | Check measured dry net and actual tare, common plate basis and finite per-reference quantities, and match the closed cohort to each utility and outlet numerator. Investigate consequential balance differences, carry-in and unallocated amounts before asserting completeness. | jrc-ilcd-2010 |\n| v_release_evidence | waste, water and air | Verify the actual fate and separate material custody, captured residues, treated transfers and direct releases. Preserve uncertainty and missing evidence. No release or avoided burden may be inferred from a residual movement record alone. | jrc-ilcd-2010 |\n| v_identity | native model and comparison | Verify native service-flow compatibility and all required exchange identities before claiming a linked native model. Confirm the same boundary, configuration, unit, acceptance, evidence coverage and allocation for comparisons. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -731,12 +793,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31131
-              line: 331
+              offset: 35020
+              line: 348
               column: 1
             end:
-              offset: 31153
-              line: 331
+              offset: 35042
+              line: 348
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -807,119 +869,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_job"
       identity_kind: "explicit"
-      unit_id: "normative_20267"
+      unit_id: "normative_21153"
       source_span:
         start:
-          offset: 20380
-          line: 292
+          offset: 21266
+          line: 306
           column: 1
         end:
-          offset: 20764
-          line: 292
+          offset: 21650
+          line: 306
           column: 385
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_20267"
+      unit_id: "normative_21153"
       source_span:
         start:
-          offset: 20765
-          line: 293
+          offset: 21651
+          line: 307
           column: 1
         end:
-          offset: 21210
-          line: 293
+          offset: 22096
+          line: 307
           column: 446
     - pointer: "/allocation_rules/2"
       rule_id: "a_title"
       identity_kind: "explicit"
-      unit_id: "normative_20267"
+      unit_id: "normative_21153"
       source_span:
         start:
-          offset: 21211
-          line: 294
+          offset: 22097
+          line: 308
           column: 1
         end:
-          offset: 21577
-          line: 294
+          offset: 22463
+          line: 308
           column: 367
     - pointer: "/allocation_rules/3"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_20267"
+      unit_id: "normative_21153"
       source_span:
         start:
-          offset: 21578
-          line: 295
+          offset: 22464
+          line: 309
           column: 1
         end:
-          offset: 22027
-          line: 295
+          offset: 22913
+          line: 309
           column: 450
     - pointer: "/validation_rules/0"
       rule_id: "v_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 31226
-          line: 335
+          offset: 35115
+          line: 352
           column: 1
         end:
-          offset: 31661
-          line: 335
+          offset: 35550
+          line: 352
           column: 436
     - pointer: "/validation_rules/1"
       rule_id: "v_release"
       identity_kind: "explicit"
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 31662
-          line: 336
+          offset: 35551
+          line: 353
           column: 1
         end:
-          offset: 32013
-          line: 336
+          offset: 35902
+          line: 353
           column: 352
     - pointer: "/validation_rules/2"
       rule_id: "v_closure"
       identity_kind: "explicit"
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 32014
-          line: 337
+          offset: 35903
+          line: 354
           column: 1
         end:
-          offset: 32345
-          line: 337
+          offset: 36234
+          line: 354
           column: 332
     - pointer: "/validation_rules/3"
       rule_id: "v_release_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 32346
-          line: 338
+          offset: 36235
+          line: 355
           column: 1
         end:
-          offset: 32648
-          line: 338
+          offset: 36537
+          line: 355
           column: 303
     - pointer: "/validation_rules/4"
       rule_id: "v_identity"
       identity_kind: "explicit"
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 32649
-          line: 339
+          offset: 36538
+          line: 356
           column: 1
         end:
-          offset: 32938
-          line: 339
+          offset: 36827
+          line: 356
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -948,27 +1010,27 @@ normative_context:
           column: 216
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20267"
+      unit_id: "normative_21153"
       source_span:
         start:
-          offset: 20267
-          line: 288
+          offset: 21153
+          line: 302
           column: 1
         end:
-          offset: 20307
-          line: 288
+          offset: 21193
+          line: 302
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31131"
+      unit_id: "normative_35020"
       source_span:
         start:
-          offset: 31131
-          line: 331
+          offset: 35020
+          line: 348
           column: 1
         end:
-          offset: 31153
-          line: 331
+          offset: 35042
+          line: 348
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -977,5 +1039,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e79f08e11f05b1f417a84b362c1cd050242124442178906e3122242e0f068b50"
-  generated_content_sha256: "sha256:3938438d8259a6ce9a1ca06ae3a348924a7b0c428e740e830d2735d2aeadbfbc"
+    sha256: "sha256:0d98ee7cb31254f215831a2ce4bf417785546eabc0ce2962abddb0e62966e21e"
+  generated_content_sha256: "sha256:db241b4abc40dcd642687475b41650438b0444d388fc458db7fa2ae2057f2658"

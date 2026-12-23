@@ -99,12 +99,14 @@ sync_with: pcr.en-US.md
 
 - 选定流：柴油
 - 流属性/单位：体积 / L
-- 数量规则：记录服务商自行运营的外业路段、复查行程和返程所分担的已核对柴油体积。仅在确认使用柴油时启用。
-- 数值来源模式：`foreground_record`
+- 数量规则：可归属实际柴油燃烧量加独立证实的可归属未燃烧损失（L），除以 N
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
-- 证据类型：`source_rule`
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
 
 ###### 外业车辆用车用汽油（`field_motor_gasoline`）
 
@@ -112,12 +114,14 @@ sync_with: pcr.en-US.md
 
 - 选定流：车用汽油
 - 流属性/单位：体积 / L
-- 数量规则：记录实际自营汽油车路段分担的已核对汽油体积，包括范围内的复查及返程。
-- 数值来源模式：`foreground_record`
+- 数量规则：可归属实际车用汽油燃烧量加独立证实的可归属未燃烧损失（L），除以 N
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
-- 证据类型：`source_rule`
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
 
 ###### 外购轻型车辆运输（`purchased_field_road_transport`）
 
@@ -276,12 +280,59 @@ sync_with: pcr.en-US.md
 
 - 选定流：化石二氧化碳（排入大气）
 - 流属性/单位：质量 / kg
-- 数量规则：对前景车辆燃烧，按实际油品和用量采用经核实、仅覆盖直接化石二氧化碳的燃料专属因子，记录因子版本和混配比例。已由所连车辆运行数据集覆盖的排放不重复计入。
-- 数值来源模式：`foreground_record`
+- 数量规则：可归属直接化石燃料 CO2 kg 除以 N
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
-- 证据类型：`source_rule`
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
+
+###### 调查车辆燃烧排放的生物源二氧化碳（`field_biogenic_co2_air`）
+
+采用辨别碳来源的实测，或使用实际燃烧的混配燃料中经核实的生物源组分与匹配 CO2 因子。另计化石燃料 CO2，相同覆盖采用不重叠的组分质量或一个合计量，未经核实的来源保留未解决。
+
+- 选定流：调查车辆燃烧排放的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的燃料来源直接生物源 CO2 kg 除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
+
+###### 调查车辆燃烧排放的甲烷（`field_ch4_air`）
+
+采用匹配车辆或发动机、温度、燃料、控制及工况的结果。保留实测或因子的碳来源覆盖，仅在证据充分时绑定原生化石或生物源流。不仅凭掺混体积分配 CH4。
+
+- 选定流：调查车辆燃烧排放的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的直接燃烧 CH4 kg 除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
+
+###### 调查车辆燃烧排放的氧化亚氮（`field_n2o_air`）
+
+采用相容的实测排放或匹配车辆或发动机、燃料、控制及工况的 N2O 因子。纳入适用的启动及其他工况效应，避免与已覆盖的周期重叠。
+
+- 选定流：调查车辆燃烧排放的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的直接燃烧 N2O kg 除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_field_travel`
+- 来源：`epa-field-mobile-ghg`；`ipcc-field-mobile-combustion`
 
 ## 7. 分配与共产品处理
 
@@ -298,9 +349,10 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_plot_delivery | field_inventory | 调查设计面积、验收及异常证据 | 设计登记、外业案例及电子交付台账 | 合同编号；周期；场地；分层；设计单元及子样地编号；设计版本；到访和关联原案例编号；各变量组名义和实测面积；获验收文件版本；处置状态；批准人及时间 | 固定设计抽样框并保留修订记录。将外业表、空间记录、失败尝试、复测、纠正和验收文件匹配至唯一案例。独立于发票核实抽样和验收。 | Item(s)；m2；ha | 每个计划单元、到访、状态处置及交付 | 从设计授权至批次验收及结项 | 林分、分层和指定接收方 | 每个唯一合同、周期和设计单元计一项获验收服务。按组计量水平观测面积，代表的林分面积单列。 | 合同、有版本的设计、空间记录、外业表、异常台账、质量检查结果及授权签收 |
-| cp_field_travel | field_inventory | 可归属的动员及车辆使用 | 派遣、路线、油料和承运方台账 | 日期；车辆编号；作业；案例或路段编号；去程、样地间及返程里程；初末油量或计量读数；燃油类型和体积；承运方涵盖的路段 | 获取里程表或定位日志。将加油与油耗或油箱库存核对，按路段关联承运凭证。记录中止行程、复查及共用行程。 | km；L | 每个路段和油料事件 | 准备期车辆出行至末次范围内返程 | 派遣基地、进场点及实际路线 | 汇总专用路段和共有活动的因果份额。与基地合计核对，同时避免与外购服务重叠。 | 派遣单、燃油记录、油表或遥测证据、承运发票及路线核对 |
+| cp_field_travel | field_inventory | 归属调查行程及直接燃烧 | 派遣、车辆、燃料、因子及服务方记录 | 作业、案例及路段，车辆或发动机编号及经核实的道路类别，车型年、当地燃料牌号或混配及碳来源、控制、距离、启动、时长及负载、存量、收货、实际燃烧、未使用损失、服务方覆盖路段和交换 | 关联行程记录及计量，实测或匹配有记录的因子来源、版本、单位和工况覆盖，按路段核实服务方覆盖。对匹配调查记录实际燃料和返程。 | km、时长、启动车次、L 及各物种 kg | 按路段、发动机区间及燃料事件 | 自准备至末次可归因返程 | 派遣地、授权进场及调查车辆行程 | 每参考流 | 核查已结案失败和复访、共用资源及独立服务方工况覆盖，保留未解决的测量及活动。 |
 | cp_devices_and_data | field_inventory | 外业设备、充电和数据处理负荷 | 资产、电表及处理运行台账 | 设备与电路编号；计量日期和电量；仪表倍率；出库归还；处理版本；设备时长和寿命基准；分配动因；排除的负荷；供应者 | 按时间段取电表值或可追溯的监测负荷，与充电和数据处理任务匹配。核对共用电路及设备用时。 | kWh；h；Item(s) | 每个计量间隔、设备领用及处理运行 | 准备、复核、交接及结项 | 外业充电点、实际数据处理地点或供应方 | 核对专用及分摊用量并去除重叠时段。以独立证据支持的设备寿命计算供给份额。 | 仪表核验、原始任务日志、处理历史、资产清册及使用记录 |
 | cp_material_fates | field_inventory | 耗材与残余物结项核对 | 发放、回收、库存和去向台账 | 物品、材料和作业编号；期初；收货；领用；未用退回；复用或保留物；实测净量；期末；有据的接收方；排放物质、介质及采用的因子依据 | 按材料盘点外业使用及回收物。与经授权的设计核对留设标志，并用签收凭证核实转出废物。采用直接排放量或换算因子时校验实测或因子适用性。 | Item(s)；称重时为 kg | 每次领用、退回、留设、废物转出或有记录的排放 | 从准备至结项；用可追溯库存记录衔接后续转出 | 实际作业、暂存点及第一接收方 | 每种材料及其去向采用统一单位，区分观测到的损失和未解释差异。 | 领用台账、样地标志记录、计数或称重记录、处理接收凭证及排放证据 |
+
 
 ### 计算规则
 
@@ -309,6 +361,8 @@ sync_with: pcr.en-US.md
 | close_plot_cohort | 获验收的调查服务 | U = N + R + I + W + P。U 为唯一案例名册总数，含经授权的替补编号。N 为获验收数；R 为被拒绝或已结案失败且原因并非不可达的数量；I 为因不可达结案数；W 为到现场尝试前撤销数；P 为待处理数。每个编号仅有一种状态。复测更新原案例。替补应关联原案例，同一个设计位置不可同时计两个成果。最终归一化数据采用 P = 0 且 N 大于零的已结案批次。 | cp_plot_delivery | 获验收数 N 和核对后的批次结果 | `usfs-fia-national-field-guide-2025`；`fao-forest-inventory-qa-qc` |
 | determine_observed_area | 水平观测范围 | 按案例及变量组取设计抽样图形的并集计算名义水平面积，取符合规程的实测部分的并集计算实际水平面积。核对实际面积与该设计名义覆盖；实际面积扣除不可达部分，且不同变量组的嵌套观测域不相加。 | cp_plot_delivery | 各变量组名义及实际观测面积与覆盖差异 | `usfs-fia-national-field-guide-2025`；`fao-field-inventory-design` |
 | reconcile_resource_loads | 服务资源及废物台账 | 汇总直接活动及互不重叠的共用时段分配份额。共用时段有计量时，以期间总用量乘以该作业实测动因占同期同口径动因总量的比例，列明其他作业、排除负荷和未知份额。按期初加收货等于期末加经核实的退回、用量或去向核对实物，每项只计一次，并列出差异。 | cp_field_travel, cp_devices_and_data, cp_material_fates | 场地特定的可归属交换总量、分配及结项核对记录 |  |
+| reconcile_field_fuel | field_diesel、field_motor_gasoline | 按实际牌号和计量边界，在相容体积基准上将期初存量加收货量与期末存量、未使用退回或转拨、实际燃烧量及有证据的未燃烧损失对账。上游供应仅一次计入归属的燃烧量加独立证实的可归属未燃烧损失；另记损失去向，无法解释的差额保留未解决。排除无关工况及未使用结转库存。链接经证实的油品供应，或互斥且含混配过程的组分供应。 | cp_field_travel、燃料供应和存量记录、实际燃烧量、有记录的损失及外购覆盖 | 按 N 归一化前可归属的供应和燃烧量（L） | `epa-field-mobile-ghg` |
+| calculate_field_exhaust | field_fossil_co2_air、field_biogenic_co2_air、field_ch4_air、field_n2o_air | 汇总可归属的物种实测质量或不重叠的活动量 × 匹配的速率。二氧化碳采用实际燃烧燃料及经核实的化石或生物源组分和碳基准。CH4 和 N2O 将有记录的因子基准匹配车辆或发动机类别、年代、燃料、控制及实际工况。道路类别车辆采用匹配车辆公里或有依据的其他过程活动量。未铺装进场路段本身不改变车辆类别。单独核实的合格非道路类别调查行程采用匹配设备及因子基准的实耗燃油，或有支持的发动机时长及负载。分别匹配启动、怠速和行驶或采用一个经核验的组合工况。涵盖可归属的已结案失败、复访及返程，按路段和交换避免外购完整服务覆盖重复。缺依据的覆盖保留未解决，各物种归属原始质量传入按 N 归一化步骤。 | cp_field_travel、实际燃烧量、碳来源、实测或适用源因子及服务方覆盖 | 按 N 归一化前可归属的各直接排放物种 kg | `epa-field-mobile-ghg`；`ipcc-field-mobile-combustion` |
 | normalize_accepted_plot | 参考流之外的物质性交换 | 各项可归属交换总量仅除以 N 一次，且准备、已完成工作、已结案失败、必要的重复作业和结项均属同一服务批次。合并可比且不重叠的批次时，用交换量总和除以唯一获验收数总和，并保留设计分层。服务画像有实质差异时分开报告。 | cp_plot_delivery, cp_field_travel, cp_devices_and_data, cp_material_fates | 每项获验收样地或样地组服务的清单 |  |
 
 ### 数据质量要求
@@ -317,7 +371,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | document_design_and_coverage | `field_inventory` | 保留设计版本、样地类型、分层、可达性、总体纳入条件、计量容差及逐一采样案例的规程验收记录。记录计划中实际观测的范围、缺口原因和偏差是否获准。 | 有版本的设计、外业及空间记录、独立或有记录的质量检查及签字或电子客户验收 |
 | reconcile_resource_records | 外业和处理负荷 | 按来源和时期说明实测燃油、电量、设备和材料的覆盖，包括返程、复查、返工和可归属的失败到访。分别报告未知、删减、共用及直接计量的份额。 | 油耗及路线核对、仪表校准和日志、实际供电、资产使用、发票及分配表 |
-| verify_receivers_and_releases | 材料去向及直接排放 | 核实每项重要废物转移的接收方和物料状态。将观测到的重要直接排放按具体物质、介质、数量和方法逐项计入；实际前景路线存在其他重要尾气成分时，记录其处理方式。无支持的数量或去向标为缺失。 | 签收凭证、物资台账、直接计量或适用因子及运输数据集覆盖 |
+| verify_receivers_and_releases | 材料去向及直接排放 | 核实每项重要废物转移的接收方和物料状态。将观测到的重要直接排放按具体物质、介质、数量和方法逐项计入；按经核实的燃料碳来源报告 CO2，并在匹配源项基准上报告 CH4 和 N2O，评估其他有证据的重要物种，披露缺乏依据的覆盖。无支持的数量或去向标为缺失。 | 签收凭证、物资台账、直接计量或适用因子及运输数据集覆盖 |
 | establish_claim_limits | 外部来源及场地数值范围 | 技术来源仅用于支持操作和质量证据。资源范围、不确定性或覆盖度均须基于实际符合条件的场地及调查。不可因样地不可达或质检失败而推断资源耗用为零。 | 来源版本、场地观测汇总、有据的不确定性及排除项 |
 
 ## 9. 校验规则
@@ -349,3 +403,5 @@ sync_with: pcr.en-US.md
 | usfs-fia-national-field-guide-2025 | official_guidance | [美国林务局《全国森林清查国家核心外业指南》9.5 版，2025 年 9 月，第 0.0–0.1、1.17、1.19 和 2.0 节](https://research.fs.usda.gov/sites/default/files/2026-04/v9-5_sep2025_fg_nfi_natl.pdf) | 固定面积样地及子样地的几何、不可达部分、外业和定位记录及质量状态 |
 | fao-field-inventory-design | handbook | [联合国粮农组织《国家森林清查外业手册》模板，第 2 和 4 章](https://www.fao.org/4/ae578e/AE578E00.htm) | 有记录的抽样设计、样地记录表和野外调查的分项观测 |
 | fao-forest-inventory-qa-qc | official_guidance | [联合国粮农组织《国家森林清查质量保证与质量控制》](https://www.fao.org/sustainable-forest-management/toolbox/tools/tool-detail/en/c/1661587/) | 外业采集和数据管理的质量程序及有据的独立检查 |
+| epa-field-mobile-ghg | official_guidance | [美国环保署《移动燃烧源直接排放》，生物燃料、第 2–4 节，式 1–5](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 区分实际燃烧量、碳来源、适用道路里程或其他源项专项活动量，以及上游燃料与直接燃烧。 |
+| ipcc-field-mobile-combustion | method_factor | [IPCC《2006 年指南》第 2 卷第 3 章，第 3.2.1.1–3.2.1.2 及 3.3.1.1–3.3.1.4 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 分别提供道路及非道路燃烧活动量方法。国家级因子不能确定实际调查工况或单位范围。 |

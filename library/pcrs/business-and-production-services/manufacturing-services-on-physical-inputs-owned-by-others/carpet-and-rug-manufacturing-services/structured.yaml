@@ -205,6 +205,45 @@ process_inventory:
               source_ids:
                 - iso-14044-2006
             ranges: []
+        - row_id: binding_machine_needles
+          role: "Replacement sewing-machine needles for cotton-tape binding"
+          name: "Replacement binding sewing-machine needle"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for an identified needle installed and consumed in the covered machine. Verify the actual part and material, measured mass and life interval. Keep stock and reusable changes distinct."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+            ranges: []
+        - row_id: binding_machine_lubricating_oil
+          role: "Lubricating oil for the binding sewing machine"
+          name: "Binding sewing-machine lubricating oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include actual lubricant drawdown and documented attributable losses for the covered sewing machine. Verify the supplied oil grade and form, and reconcile any unused or retained oil."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+                - nc-binding-machine-lubricating-oil
+            ranges: []
       waste:
         []
       elementary:
@@ -397,6 +436,45 @@ process_inventory:
               source_ids:
                 - iso-14044-2006
             ranges: []
+        - row_id: discarded_binding_needles
+          role: "Discarded binding sewing-machine needles"
+          name: "Discarded binding sewing-machine needle"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual external waste dispatch of retired needles or identifiable recovered fragments weighed as a distinct material. Record returned or reused parts separately."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+            ranges: []
+        - row_id: spent_binding_machine_oil
+          role: "Spent binding sewing-machine oil sent for treatment"
+          name: "Spent binding sewing-machine oil sent for treatment"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when identifiable spent oil from this machine is separately collected and actually dispatched. Keep oil retained in the machine, recovered for reuse or in a mixed residue in its actual distinct fate."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_binding_maintenance
+              source_ids:
+                - nc-portable-carpet-binder-pbs
+                - nc-binding-machine-lubricating-oil
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -479,6 +557,18 @@ dataset_production:
       site_scope: "Workshop and first responsible receiver where applicable"
       aggregation_rule: "Keep unused returns, usable cutting offcuts, nonconforming owner returns, discarded residues and held material disjoint."
       quality_evidence: "Scale and container records, signed owner receipts, manifest or receiver confirmation and closing stock"
+    - protocol_id: cp_binding_maintenance
+      process_id: "rug_conversion"
+      flow_role: "Needle and lubricant issue, lifetime and fate"
+      record_type: "Parts and lubricant specification, maintenance issue and waste receipts"
+      raw_fields: "machine, part and material, needle net mass, installation and removal interval, orders and activity served, oil grade and measurement basis, opening and closing stock and in-machine retention, issues and returns, waste net mass and receiver"
+      collection_method: "Match actual equipment and supply to use. Record needle service life and lubricant use and dispatch separately."
+      unit: "kg, plus recorded count, original oil and lifetime activity units"
+      frequency: "Each issue, service, replacement and dispatch"
+      temporal_coverage: "Service interval and matched accepted cohorts with carryover"
+      site_scope: "Actual cotton-binding sewing machine and waste interface"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Parts, lubricant and measurement records, runtime and actual receiving evidence"
   calculation_rules:
     - id: first_accept_count
       applies_to: "eligible order cohort"
@@ -546,6 +636,29 @@ dataset_production:
       output: "per accepted service item"
       source_ids:
         - unsd-cpc-88-2025
+        - iso-14044-2006
+    - id: binding_needles_lifetime
+      applies_to: "binding_machine_needles; discarded_binding_needles"
+      rule: "Reconcile actual needle issues with installed use, reusable returns, stock and verified retired net mass. For a shared needle, attribute measured use across jobs over its documented service interval using their measured stitching activity and reconcile to actual needle consumption. Record net discard transfers and receivers separately. Retain unresolved lifetime or fate shares. Normalize by positive Q under normalize_at_release."
+      inputs:
+        - cp_binding_maintenance
+        - cp_shop_energy
+        - first_accept_count
+      output: "Attributable needle supply and separate waste kg"
+      source_ids:
+        - nc-portable-carpet-binder-pbs
+        - iso-14044-2006
+    - id: binding_oil_fate
+      applies_to: "binding_machine_lubricating_oil; spent_binding_machine_oil"
+      rule: "Reconcile supply and in-machine balances with opening and closing amounts, actual issues, fill, returns, attributable losses and drained oil. Use documented density and temperature for volume-to-mass conversion. Distinguish fresh consumption from carried oil, verify separate dispatch of net spent oil, and count a mixed waste once at its actual receiver. Oil supply is insufficient evidence for air release. Attribute using evidenced machine use and normalize under normalize_at_release."
+      inputs:
+        - cp_binding_maintenance
+        - cp_residual_fate
+        - first_accept_count
+      output: "Attributable oil kg by supply grade and actual fate"
+      source_ids:
+        - nc-portable-carpet-binder-pbs
+        - nc-binding-machine-lubricating-oil
         - iso-14044-2006
   data_quality_requirements:
     - id: dq_eligibility
@@ -620,6 +733,14 @@ data_sources:
     type: "extension_guidance"
     reference: "Carpet Barn, Bespoke Whipping & Binding Service. https://www.carpetsandbeds.com/bespoke-whipping-service"
     used_for: "Customer remnant cut-to-size rug practice and stitched cotton-tape binding as a distinct finishing alternative."
+  - id: "nc-portable-carpet-binder-pbs"
+    type: "extension_guidance"
+    reference: "[N-C Carpet Binding, PBS portable carpet binder and supplies](https://www.n-ccarpet.com/index.php?product_id=324&route=product%2Fproduct)"
+    used_for: "Equipment supplier identifies needles and oil. Actual issue and consumption require job evidence."
+  - id: "nc-binding-machine-lubricating-oil"
+    type: "extension_guidance"
+    reference: "[N-C Carpet Binding, QO sewing-machine oil](https://www.n-ccarpet.com/index.php?product_id=478&route=product%2Fproduct)"
+    used_for: "Example lubricant product. Verify actual grade, use and fate."
   - id: "cdc-carpets-binding"
     type: "extension_guidance"
     reference: "CDC Carpets, Professional Carpet Binding Services. https://www.cdccarpets.com/carpet-binding"
@@ -630,7 +751,7 @@ data_sources:
     used_for: "Goal and scope definition, LCI, allocation, interpretation, reporting and data quality principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:75d24b37cb4b52806f74be6a9554828707ed6d91bd7dcc134c4e8218c765341b"
+  source_sha256: "sha256:c398599a0a1c14b27ab7118362b197695313423929e366120b32db879b1f5d77"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7935"
@@ -681,16 +802,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22074"
+    - unit_id: "normative_25508"
       family: "allocation"
       span:
         start:
-          offset: 22074
-          line: 294
+          offset: 25508
+          line: 354
           column: 1
         end:
-          offset: 23728
-          line: 302
+          offset: 27162
+          line: 362
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_work | measured materials and shared loads | Assign net material issues, setup, trials, rework and disjoint submeter readings directly to orders. Split shared electricity by synchronized measured load and causal activity, such as machine time by operating state and measured extraction demand. Isolate idle and unrelated loads and justify any share left within scope. Reconcile allocated and direct inputs to the same supply meter and assess sensitivity for significant shared loads. Invoice length and fee are commercial fields. | iso-14044-2006; cdc-carpets-binding |\n| a_wip | accepted cohort, outstanding work and failures | Carry forward opening WIP burdens and move closing WIP with each job ID. Include failed attempts attributable to a first-accepted order. Attribute shared failures only to an evidenced causal cohort. Hold zero-output work separately when a positive eligible cohort cannot be justified and disclose the omitted quantity and effect. | iso-14044-2006 |\n| a_custody_residuals | physical rug and residual transfers | The accepted textile is a customer custody transfer, and the measured conversion service carries workshop burdens once. Verify separate states and actual use of usable returns, retained offcuts, discarded scraps and rejected rugs. Treat co-product status and any partition only with evidenced separate economic or functional output after subdivision where feasible. A remnant label, collection for recycling or unknown fate provides no default credit. | unsd-cpc-88-2025; iso-14044-2006 |\n\n"
       headings:
@@ -709,12 +830,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22074
-              line: 294
+              offset: 25508
+              line: 354
               column: 1
             end:
-              offset: 22114
-              line: 294
+              offset: 25548
+              line: 354
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -729,16 +850,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34064"
+    - unit_id: "normative_39813"
       family: "validation"
       span:
         start:
-          offset: 34064
-          line: 336
+          offset: 39813
+          line: 399
           column: 1
         end:
-          offset: 35838
-          line: 345
+          offset: 41587
+          line: 408
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_order_eligibility | owner, charge, lot and cut-and-bind route | Verify the executed charge and actual customer title for the same unused lot and finished article through first release. Reject a goods sale, previously used or completed rug, missing complete cotton-tape perimeter, non-rectangular result or a bundled installation where the eligible conversion cannot be isolated. | unsd-cpc-88-2025; unsd-isic-1393; american-steamers-rug-binding; cdc-carpets-binding |\n| v_count_geometry | positive Q and measured conformance | Reproduce the unique first-release count and accepted dimensional measurements. Verify side and diagonal agreement, edge and backing acceptance, and repeat-check coverage. Confirm that nominal geometry, billed perimeter and actual shop activity have distinct records and that no hold or duplicate event increases Q. | american-steamers-rug-binding; cdc-carpets-binding; iso-14044-2006 |\n| v_material_and_custody | materials, WIP and residuals | Reconcile remnant, tape and thread on net and documented condition bases. Check each physical output and destination is counted once, internal stock is carried by job, tare is excluded, and any asserted reuse or waste has party and evidence. Flag unexplained differences outside the documented uncertainty for review. | unsd-cpc-88-2025; iso-14044-2006 |\n| v_energy_and_links | electricity and dataset completeness | Reproduce metered and allocated disjoint totals for the matched accepted cohort. Compare the resulting amounts, units, flow identities and affected evidence with the dataset. Mark required checks that cannot be completed and distinguish gaps from confirmed absence. | iso-14044-2006 |\n\n"
       headings:
@@ -757,12 +878,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34064
-              line: 336
+              offset: 39813
+              line: 399
               column: 1
             end:
-              offset: 34086
-              line: 336
+              offset: 39835
+              line: 399
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -833,93 +954,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_work"
       identity_kind: "explicit"
-      unit_id: "normative_22074"
+      unit_id: "normative_25508"
       source_span:
         start:
-          offset: 22187
-          line: 298
+          offset: 25621
+          line: 358
           column: 1
         end:
-          offset: 22767
-          line: 298
+          offset: 26201
+          line: 358
           column: 581
     - pointer: "/allocation_rules/1"
       rule_id: "a_wip"
       identity_kind: "explicit"
-      unit_id: "normative_22074"
+      unit_id: "normative_25508"
       source_span:
         start:
-          offset: 22768
-          line: 299
+          offset: 26202
+          line: 359
           column: 1
         end:
-          offset: 23175
-          line: 299
+          offset: 26609
+          line: 359
           column: 408
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_22074"
+      unit_id: "normative_25508"
       source_span:
         start:
-          offset: 23176
-          line: 300
+          offset: 26610
+          line: 360
           column: 1
         end:
-          offset: 23726
-          line: 300
+          offset: 27160
+          line: 360
           column: 551
     - pointer: "/validation_rules/0"
       rule_id: "v_order_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_34064"
+      unit_id: "normative_39813"
       source_span:
         start:
-          offset: 34159
-          line: 340
+          offset: 39908
+          line: 403
           column: 1
         end:
-          offset: 34630
-          line: 340
+          offset: 40379
+          line: 403
           column: 472
     - pointer: "/validation_rules/1"
       rule_id: "v_count_geometry"
       identity_kind: "explicit"
-      unit_id: "normative_34064"
+      unit_id: "normative_39813"
       source_span:
         start:
-          offset: 34631
-          line: 341
+          offset: 40380
+          line: 404
           column: 1
         end:
-          offset: 35076
-          line: 341
+          offset: 40825
+          line: 404
           column: 446
     - pointer: "/validation_rules/2"
       rule_id: "v_material_and_custody"
       identity_kind: "explicit"
-      unit_id: "normative_34064"
+      unit_id: "normative_39813"
       source_span:
         start:
-          offset: 35077
-          line: 342
+          offset: 40826
+          line: 405
           column: 1
         end:
-          offset: 35489
-          line: 342
+          offset: 41238
+          line: 405
           column: 413
     - pointer: "/validation_rules/3"
       rule_id: "v_energy_and_links"
       identity_kind: "explicit"
-      unit_id: "normative_34064"
+      unit_id: "normative_39813"
       source_span:
         start:
-          offset: 35490
-          line: 343
+          offset: 41239
+          line: 406
           column: 1
         end:
-          offset: 35836
-          line: 343
+          offset: 41585
+          line: 406
           column: 347
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -948,27 +1069,27 @@ normative_context:
           column: 312
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22074"
+      unit_id: "normative_25508"
       source_span:
         start:
-          offset: 22074
-          line: 294
+          offset: 25508
+          line: 354
           column: 1
         end:
-          offset: 22114
-          line: 294
+          offset: 25548
+          line: 354
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34064"
+      unit_id: "normative_39813"
       source_span:
         start:
-          offset: 34064
-          line: 336
+          offset: 39813
+          line: 399
           column: 1
         end:
-          offset: 34086
-          line: 336
+          offset: 39835
+          line: 399
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -977,5 +1098,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:75d24b37cb4b52806f74be6a9554828707ed6d91bd7dcc134c4e8218c765341b"
-  generated_content_sha256: "sha256:f137230dd42b68905aef02f3e95ef973d9ba3fa134f0b8cbd2d889bad01802d8"
+    sha256: "sha256:c398599a0a1c14b27ab7118362b197695313423929e366120b32db879b1f5d77"
+  generated_content_sha256: "sha256:a2347a12bfb8d2a9b62aa3c13cc89b6b5362bbabf76726864adfb670755c36b9"

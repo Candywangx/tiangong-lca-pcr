@@ -211,6 +211,24 @@ process_inventory:
               source_ids:
                 - lakeland-motor-itb
             ranges: []
+        - row_id: nomex_410_slot_liner
+          role: "Slot liner made of Nomex Type 410 aramid paper"
+          name: "Slot liner made of Nomex Type 410 aramid paper"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if the actual rewind installs a separately issued single-material Nomex Type 410 slot liner. Match the retained stator job, liner drawing or preparation record, article thickness, supplier grade, batch and stock evidence. Keep laminates and different grades separate. Exclude liner already included in a received coil assembly. Reconcile the whole issued article to installed mass, separately identified cuttings and unused stock or returns."
+          amount:
+            expression: "Documented eligible issued mass net of unused returns and carryover divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dupont-nomex-rotating-equipment
+            ranges: []
         - row_id: outbound_road_freight
           role: "Return road freight"
           name: "Provider-contracted road freight of the original repaired motor"
@@ -311,6 +329,26 @@ process_inventory:
                 - lakeland-motor-itb
                 - ghgp-product-allocation
             ranges: []
+        - row_id: discarded_nomex_410_slot_liner
+          role: "Discarded Nomex Type 410 aramid paper slot liner"
+          name: "Discarded Nomex Type 410 aramid paper slot liner"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for actually discarded, separately identified Type 410 liner. Record original removed liner and fresh cuttings separately in the ledger. An old liner requires specific identity evidence for that motor. Keep combined winding scrap, adhered resin or composite liner material in its own documented stream. Collect tare and the actual waste receiver record. Owner returns and held stock are recorded in their actual custody."
+          amount:
+            expression: "Verified separate discarded net mass actually transferred, divided by N"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - dupont-nomex-rotating-equipment
+                - easa-aemt-retained-core-2021
+                - ghgp-product-allocation
+            ranges: []
       elementary:
         []
 allocation_rules:
@@ -355,7 +393,7 @@ dataset_production:
       flow_role: "Workshop and verification electricity"
       record_type: "Submeter and utility ledger"
       raw_fields: "Site, meter, interval, phase, job, readings, units, equipment active time, measured load, measured pool and missing shares"
-      collection_method: "Join interval readings to logged job activity. Use direct submeter data where available and reconcile remaining shared quantities to the parent meter without overlap."
+      collection_method: "Join interval readings to logged job activity. Use direct submeter data where available and reconcile remaining shared quantities to the parent meter without overlap. Join the actual included removal, cleanup, impregnation and cure intervals to the correct equipment and meter. Record the actual electrical versus fuel-fired power source and any supplier operation coverage."
       unit: "kWh"
       frequency: "Each metered interval, job phase and verification attempt"
       temporal_coverage: "All linked accepted-cohort activity and all users of its shared meter intervals"
@@ -367,7 +405,7 @@ dataset_production:
       flow_role: "Replacement materials and stock"
       record_type: "Material issue and mass ledger"
       raw_fields: "Root order, stock ID, formulation, supplier or owner source, unit, net issued, returned, retained, segregated offcut and other loss quantities"
-      collection_method: "Reconcile stock issue and unused return against actual job use, with calibrated weights or traceable item-specific source weights. Distinguish vendor-assembled coils from their composition."
+      collection_method: "Reconcile stock issue and unused return against actual job use, with calibrated weights or traceable item-specific source weights. Distinguish vendor-assembled coils from their composition. For a separately issued slot liner retain actual grade, laminate or single-material form, dimensions or thickness, batch, net issue and stock return. Link retained liner and documented fresh cuttings to the job. Confirm any separately issued impregnant or cleaner by its actual product and formulation record."
       unit: "kg or item by exchange"
       frequency: "Each issue, consumption, reuse and stock return"
       temporal_coverage: "All linked workshop events including repeated work before acceptance"
@@ -391,7 +429,7 @@ dataset_production:
       flow_role: "Removed mass, waste and emissions"
       record_type: "Weighing, stock, dispatch and release ledger"
       raw_fields: "Job key, material or named emitted substance and compartment, tare, net quantity, phase, storage state, waste status, receiver and fate, transfer date, method and uncertainty"
-      collection_method: "Pair equipment removal and material issue with segregation, weigh tickets and documented owner return, stock reuse or receiver acceptance. Use attributable monitoring or a substantiated material balance for releases; retain unresolved losses."
+      collection_method: "Pair equipment removal and material issue with segregation, weigh tickets and documented owner return, stock reuse or receiver acceptance. Use attributable monitoring or a substantiated material balance for releases; retain unresolved losses. Trace separately identified existing slot liner, clean cuttings, any spent media, and captured residue to independently verified custody or disposal. For potential direct releases retain the actual equipment or outlet, job and phase, substance, monitoring basis and actual receiving compartment. Document the measured or supported fuel-fired contribution where relevant. Record controls and capture or other fates distinctly from residual release."
       unit: "kg by material or substance"
       frequency: "At removal, transfer or monitoring interval"
       temporal_coverage: "Through first documented transfer for each stream, including after handback"
@@ -436,6 +474,22 @@ dataset_production:
       output: "Attributed tonne-kilometres by direction"
       source_ids:
         - lakeland-motor-itb
+        - ghgp-product-allocation
+    - id: measure_rewind_phase_releases
+      applies_to: "Actual rewind-phase releases by substance and receiving compartment"
+      rule: "For an observed process release from included stripping, cleaning, impregnation or curing, use compatible measured emitted mass or an applicable species-specific factor multiplied by matched actual activity. An applicable outlet method may integrate pollutant mass concentration multiplied by volumetric flow and active time on the same temperature, pressure and moisture basis. Use material balance only with substantiated constituent mass, transformation and fate coverage. Keep captured media or liquid in the material-fate ledger. Where equipment is demonstrably fuel-fired, its combustion estimate uses actual burn and a source-specific factor or measured mass. Use measured combined-outlet quantities once and resolve contributions only with evidence. Distinguish fumes generated by the work from fuel combustion and from linked carriers. Retain unresolved quantity and identity as gaps, including any unidentified loss from resin, old winding or liner."
+      inputs:
+        - cp_meter
+        - cp_material
+        - cp_residue
+        - "identified operation"
+        - species
+        - "compartment and receiving path"
+      output: "Attributable kg released by identified substance before division by N"
+      source_ids:
+        - easa-aemt-retained-core-2021
+        - epa-stationary-sampling-2023
+        - ipcc-stationary-combustion
         - ghgp-product-allocation
     - id: per_service_quantity
       applies_to: "motor_rewind"
@@ -492,6 +546,13 @@ validation_rules:
     rule: "Reconcile issued and removed material on their own bases, with declared tolerance supported by weighing uncertainty. Verify one evidenced fate per fraction, treatment coverage, compositional claims and any separate non-waste output. Flag unsupported copper credits or treating owner returns as both scrap and custody."
     source_ids:
       - ghgp-product-allocation
+  - rule_id: validate_liner_and_releases
+    applies_to: "Specific insulation, disposition and phase emissions"
+    rule: "Require actual grade and form, verified issue or receipt and first documented fate for each separately reported liner mass. Match any emitted amount to actual job phase, species, control boundary and receiving compartment. Reconcile any shared release interval or contracted module to count each exchange once. Treat unsupported formulations, emissions and destinations as missing evidence."
+    source_ids:
+      - dupont-nomex-rotating-equipment
+      - easa-aemt-retained-core-2021
+      - ghgp-product-allocation
   - rule_id: validate_dataset_linkage
     applies_to: "motor_rewind"
     rule: "Flag absent service flow identity, unidentified material or incompatible provider units for dataset linking. A review or comparison based on incomplete coverage must disclose that limitation and the exchange affected."
@@ -538,9 +599,25 @@ data_sources:
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, chapters 8–9](https://ghgprotocol.org/product-standard)"
     used_for: "Data quality, subdivision, physical burden allocation and disclosure of recycling approaches."
+  - id: "dupont-nomex-rotating-equipment"
+    type: "handbook"
+    reference: "[DuPont, Nomex papers and pressboards, printed pp. 12–13 (PDF p. 13 for rotating equipment)](https://www.dupont.com/content/dam/dupont/amer/us/en/safety/public/documents/en/NA_ES_K17461-1_Setting_the_Standard.pdf#page=13)"
+    used_for: "Identifies Type 410 aromatic polyamide insulating paper and its use as a motor slot liner. Conditioned on actual verified material and issue records."
+  - id: "easa-aemt-retained-core-2021"
+    type: "handbook"
+    reference: "[EASA and AEMT, Good Practice Guide to Maintain Motor Efficiency, 2021, §§3.3–3.4 and 4.6](https://www.theaemt.com/static/7e1eebd2-b565-49d7-912e2d2722eee4c5/Good-Practice-Gd-v1021-UK.pdf#page=21)"
+    used_for: "Evidence of retained-core removal and cleanup, residual slot insulation and impregnation or cure as documented stages. No formulation, release factor or operating settings are transferred."
+  - id: "epa-stationary-sampling-2023"
+    type: "method_factor"
+    reference: "[US EPA, Method 1, Sample and Velocity Traverses for Stationary Sources, §§1–2](https://www.epa.gov/system/files/documents/2023-09/2023%20Final%20MS%20%20Method%201_0.pdf#page=1)"
+    used_for: "Supports checking applicability and representative flow and pollutant observations at an actual duct or stack."
+  - id: "ipcc-stationary-combustion"
+    type: "method_factor"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 2, §2.3](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf)"
+    used_for: "Conditional source-matched stationary fuel combustion methods where the actual installed equipment qualifies."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:084a7aa71d9d813d3437fb2c44b82506dc76382f7d8e4bedba024fd632b03cfa"
+  source_sha256: "sha256:62370fa7ee86119d5e7f14981aac92d1a3a3fc65c03fcd1cc0b0d3816c21a55f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7784"
@@ -591,16 +668,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19679"
+    - unit_id: "normative_21746"
       family: "allocation"
       span:
         start:
-          offset: 19679
-          line: 242
+          offset: 21746
+          line: 270
           column: 1
         end:
-          offset: 22037
-          line: 251
+          offset: 24104
+          line: 279
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_before_shared` | motor_rewind | Assign direct readings and job-specific quantities first. For the remaining metered pool use an interval-matched physical driver such as measured load multiplied by observed active time. Include every recipient of the shared pool, including failed, open and out-of-scope jobs. Reconcile measured totals with direct, allocated, outside-scope and unresolved shares. Disclose the treatment of evidenced idle loads. | ghgp-product-allocation |\n| `failed_orders` | motor_rewind | Attach pre-handback retries to their root repair. Keep terminal rejects, cancellations, unaccepted returns and open orders in a separate attempt account with quantities and disposition. Their direct burdens stay there. Report rates and burdens beside accepted-job results so that the acceptance selection is visible. A later repeat service needs an independently qualified new fault and root order to add an item; track same-fault returns after the first handback separately as warranty follow-up without a second item. | lakeland-motor-itb; ghgp-product-allocation |\n| `residual_fate_and_credit` | removed_insulated_copper, copper_wire_offcuts, cured_polyester_residue | Assign each fraction once to evidenced customer return, recovery, treatment or unresolved storage/fate. Receipts and ownership determine the physical classification; scrap proceeds alone do not establish a non-waste co-product. When evidence identifies a separate non-waste material output, disclose its grade, owner, market handoff and any method for partitioning a shared burden as a separately identified scenario under the study's allocation rules. Keep measured foreground quantities and report any revenue, avoided new motor or displaced primary copper scenario separately. | ghgp-product-allocation |\n| `consolidated_transit` | inbound_road_freight, outbound_road_freight | Prefer carrier activity for the consignment. For shared trips, reconcile each consignment mass and distance basis with the manifest and use a measured or evidenced capacity driver for allocating any remaining vehicle activity exactly once. Include empty running only when evidenced and absent from the linked provider factor. | lakeland-motor-itb; ghgp-product-allocation |\n\n"
       headings:
@@ -619,12 +696,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19679
-              line: 242
+              offset: 21746
+              line: 270
               column: 1
             end:
-              offset: 19719
-              line: 242
+              offset: 21786
+              line: 270
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -639,18 +716,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30754"
+    - unit_id: "normative_35138"
       family: "validation"
       span:
         start:
-          offset: 30754
-          line: 282
+          offset: 35138
+          line: 311
           column: 1
         end:
-          offset: 32550
-          line: 292
+          offset: 37505
+          line: 322
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | motor_rewind | Reject eligibility if the motor, initial documented fault, retained core, original duty, or paid repair cannot be established. Flag inseparable higher-scope work and independent testing. | unsd-cpc3-87152; lakeland-motor-itb; portland-motor-rfp |\n| `validate_accepted_service` | accepted_motor_rewind | Require the unique linked product output with 1 item and compatible reference support. Match asset and root order from intake to acceptance, successful verification and settled fee. Unaccepted and duplicate records contribute zero accepted count. | lakeland-motor-itb; lakeland-motor-award; flint-motor-itb |\n| `validate_metrology` | motor_rewind | Require finite nonnegative quantities, coherent own units and a positive accepted denominator. Reconcile phases, all shared pool recipients, measured totals and one occurrence of each covered road or subcontract event. Record missing evidence and uncertainty without substituting zero or nameplate energy. | ghgp-product-allocation |\n| `validate_residuals` | motor_rewind | Reconcile issued and removed material on their own bases, with declared tolerance supported by weighing uncertainty. Verify one evidenced fate per fraction, treatment coverage, compositional claims and any separate non-waste output. Flag unsupported copper credits or treating owner returns as both scrap and custody. | ghgp-product-allocation |\n| `validate_dataset_linkage` | motor_rewind | Flag absent service flow identity, unidentified material or incompatible provider units for dataset linking. A review or comparison based on incomplete coverage must disclose that limitation and the exchange affected. | ghgp-product-allocation |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route` | motor_rewind | Reject eligibility if the motor, initial documented fault, retained core, original duty, or paid repair cannot be established. Flag inseparable higher-scope work and independent testing. | unsd-cpc3-87152; lakeland-motor-itb; portland-motor-rfp |\n| `validate_accepted_service` | accepted_motor_rewind | Require the unique linked product output with 1 item and compatible reference support. Match asset and root order from intake to acceptance, successful verification and settled fee. Unaccepted and duplicate records contribute zero accepted count. | lakeland-motor-itb; lakeland-motor-award; flint-motor-itb |\n| `validate_metrology` | motor_rewind | Require finite nonnegative quantities, coherent own units and a positive accepted denominator. Reconcile phases, all shared pool recipients, measured totals and one occurrence of each covered road or subcontract event. Record missing evidence and uncertainty without substituting zero or nameplate energy. | ghgp-product-allocation |\n| `validate_residuals` | motor_rewind | Reconcile issued and removed material on their own bases, with declared tolerance supported by weighing uncertainty. Verify one evidenced fate per fraction, treatment coverage, compositional claims and any separate non-waste output. Flag unsupported copper credits or treating owner returns as both scrap and custody. | ghgp-product-allocation |\n| `validate_liner_and_releases` | Specific insulation, disposition and phase emissions | Require actual grade and form, verified issue or receipt and first documented fate for each separately reported liner mass. Match any emitted amount to actual job phase, species, control boundary and receiving compartment. Reconcile any shared release interval or contracted module to count each exchange once. Treat unsupported formulations, emissions and destinations as missing evidence. | dupont-nomex-rotating-equipment; easa-aemt-retained-core-2021; ghgp-product-allocation |\n| `validate_dataset_linkage` | motor_rewind | Flag absent service flow identity, unidentified material or incompatible provider units for dataset linking. A review or comparison based on incomplete coverage must disclose that limitation and the exchange affected. | ghgp-product-allocation |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -667,12 +744,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30754
-              line: 282
+              offset: 35138
+              line: 311
               column: 1
             end:
-              offset: 30776
-              line: 282
+              offset: 35160
+              line: 311
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -743,119 +820,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_before_shared"
       identity_kind: "explicit"
-      unit_id: "normative_19679"
+      unit_id: "normative_21746"
       source_span:
         start:
-          offset: 19792
-          line: 246
+          offset: 21859
+          line: 274
           column: 1
         end:
-          offset: 20273
-          line: 246
+          offset: 22340
+          line: 274
           column: 482
     - pointer: "/allocation_rules/1"
       rule_id: "failed_orders"
       identity_kind: "explicit"
-      unit_id: "normative_19679"
+      unit_id: "normative_21746"
       source_span:
         start:
-          offset: 20274
-          line: 247
+          offset: 22341
+          line: 275
           column: 1
         end:
-          offset: 20876
-          line: 247
+          offset: 22943
+          line: 275
           column: 603
     - pointer: "/allocation_rules/2"
       rule_id: "residual_fate_and_credit"
       identity_kind: "explicit"
-      unit_id: "normative_19679"
+      unit_id: "normative_21746"
       source_span:
         start:
-          offset: 20877
-          line: 248
+          offset: 22944
+          line: 276
           column: 1
         end:
-          offset: 21588
-          line: 248
+          offset: 23655
+          line: 276
           column: 712
     - pointer: "/allocation_rules/3"
       rule_id: "consolidated_transit"
       identity_kind: "explicit"
-      unit_id: "normative_19679"
+      unit_id: "normative_21746"
       source_span:
         start:
-          offset: 21589
-          line: 249
+          offset: 23656
+          line: 277
           column: 1
         end:
-          offset: 22035
-          line: 249
+          offset: 24102
+          line: 277
           column: 447
     - pointer: "/validation_rules/0"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 30849
-          line: 286
+          offset: 35233
+          line: 315
           column: 1
         end:
-          offset: 31131
-          line: 286
+          offset: 35515
+          line: 315
           column: 283
     - pointer: "/validation_rules/1"
       rule_id: "validate_accepted_service"
       identity_kind: "explicit"
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 31132
-          line: 287
+          offset: 35516
+          line: 316
           column: 1
         end:
-          offset: 31496
-          line: 287
+          offset: 35880
+          line: 316
           column: 365
     - pointer: "/validation_rules/2"
       rule_id: "validate_metrology"
       identity_kind: "explicit"
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 31497
-          line: 288
+          offset: 35881
+          line: 317
           column: 1
         end:
-          offset: 31870
-          line: 288
+          offset: 36254
+          line: 317
           column: 374
     - pointer: "/validation_rules/3"
       rule_id: "validate_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 31871
-          line: 289
+          offset: 36255
+          line: 318
           column: 1
         end:
-          offset: 32256
-          line: 289
+          offset: 36640
+          line: 318
           column: 386
     - pointer: "/validation_rules/4"
-      rule_id: "validate_dataset_linkage"
+      rule_id: "validate_liner_and_releases"
       identity_kind: "explicit"
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 32257
-          line: 290
+          offset: 36641
+          line: 319
           column: 1
         end:
-          offset: 32548
-          line: 290
+          offset: 37211
+          line: 319
+          column: 571
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_dataset_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_35138"
+      source_span:
+        start:
+          offset: 37212
+          line: 320
+          column: 1
+        end:
+          offset: 37503
+          line: 320
           column: 292
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -884,27 +974,27 @@ normative_context:
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19679"
+      unit_id: "normative_21746"
       source_span:
         start:
-          offset: 19679
-          line: 242
+          offset: 21746
+          line: 270
           column: 1
         end:
-          offset: 19719
-          line: 242
+          offset: 21786
+          line: 270
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30754"
+      unit_id: "normative_35138"
       source_span:
         start:
-          offset: 30754
-          line: 282
+          offset: 35138
+          line: 311
           column: 1
         end:
-          offset: 30776
-          line: 282
+          offset: 35160
+          line: 311
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -913,5 +1003,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:084a7aa71d9d813d3437fb2c44b82506dc76382f7d8e4bedba024fd632b03cfa"
-  generated_content_sha256: "sha256:bb922e078ec1b56599fd70639122ebd130ca4b9fb8bdc333ee078363ce10391c"
+    sha256: "sha256:62370fa7ee86119d5e7f14981aac92d1a3a3fc65c03fcd1cc0b0d3816c21a55f"
+  generated_content_sha256: "sha256:9022b9c0c62590f877f0ce39394f1bc5fa357f194a0373a85baa4fd7a8bb5c2b"

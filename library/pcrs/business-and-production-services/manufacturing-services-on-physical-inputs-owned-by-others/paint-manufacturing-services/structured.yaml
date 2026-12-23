@@ -150,6 +150,66 @@ process_inventory:
                 - csiro-apas-toll-2025
                 - epa-paint-formulating
             ranges: []
+        - row_id: ground_calcium_carbonate_extender_in
+          role: "Dry ground calcium carbonate paint extender"
+          name: "Dry ground calcium carbonate paint extender"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use where a separately supplied dry ground calcium carbonate grade is actually specified and weighed into the approved water-based acrylic batch. Verify actual dry state, product grade and lot. An aqueous slurry or formulated premix uses its own product identity, with carrier water and mineral recorded as constituents of the same supply."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_additive_mass
+              source_ids:
+                - omya-paint-carbonate
+                - dow-flat-acrylic-formulation
+            ranges: []
+        - row_id: eastman_texanol_coalescent_in
+          role: "Eastman Texanol ester alcohol coalescent"
+          name: "Eastman Texanol ester alcohol coalescent"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use when the approved batch actually uses separately supplied Eastman Texanol ester alcohol, verified by supplier product label, SDS, lot and net issue. Use the measured as-supplied product mass. A coalescent already contained in the supplied acrylic dispersion or another premix remains a constituent of that material."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_additive_mass
+              source_ids:
+                - eastman-texanol-tds
+                - dow-flat-acrylic-formulation
+            ranges: []
+        - row_id: dow_orotan_731dp_dispersant_in
+          role: "Dow OROTAN 731DP dispersant"
+          name: "Dow OROTAN 731DP dispersant"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for actual separately supplied, measured OROTAN 731DP used in the approved water-based acrylic batch. Preserve the supplier lot and as-supplied formulation basis. Keep a premix constituent on the premix account, and record a different dispersant only on a row for that verified supplier identity."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_additive_mass
+              source_ids:
+                - dow-orotan-731dp
+                - dow-flat-acrylic-formulation
+            ranges: []
         - row_id: mains_batch_water
           role: "Mains water for batch incorporation"
           name: "Mains water for batch incorporation"
@@ -326,6 +386,26 @@ process_inventory:
                 - epa-paint-formulating
                 - eu-env-footprint-2021
             ranges: []
+        - row_id: captured_carbonate_extender_waste
+          role: "Separately captured calcium carbonate extender waste"
+          name: "Separately captured calcium carbonate extender waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for actual captured dry carbonate extender fines that remain identifiable and are separately weighed and transferred as waste. Keep recovered reusable material in stock and account for mixed captured dust, paint sludge or other combined wastes by their actual identities. Discarded solids do not determine the air release."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_additive_mass
+              source_ids:
+                - epa-paint-manufacturing-eiip
+                - omya-paint-carbonate
+            ranges: []
         - row_id: paint_washwater_sludge
           role: "Sludge from onsite acrylic paint washwater treatment"
           name: "Sludge from onsite acrylic paint washwater treatment"
@@ -351,7 +431,7 @@ process_inventory:
           name: "Titanium dioxide particulate emitted to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use only with a site measurement or a supported event-specific estimate for this substance actually released to air after controls. Reconcile any separately captured particles and report the basis and coverage. An unclosed mass balance alone provides no emission estimate."
+          description: "Use when a suitable site test supports independent identification and quantification of titanium dioxide particulate actually crossing to outside air, after control where present. Keep any captured material and separately measured total particulate traceable. An unclosed balance or titanium content alone does not establish a titanium dioxide release or its size fraction."
           amount:
             expression: "Attributable measured exchange I_i / Q for the matched release cohort"
             value_mode: "calculated_value"
@@ -361,9 +441,51 @@ process_inventory:
               kind: "process_output"
             evidence:
               kind: "method_formula"
+              collection_protocol_id: cp_paint_air_release
               source_ids:
                 - epa-paint-formulating
                 - eu-env-footprint-2021
+            ranges: []
+        - row_id: calcium_carbonate_extender_to_air
+          role: "Calcium carbonate particulate from paint charging to air"
+          name: "Calcium carbonate particulate from paint charging to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use when measured outlet particulate from actual use of dry calcium carbonate is chemically identified and quantified on the relevant post-control exterior-air basis. Keep captured material, measured bulk particulate and actual fractions distinguishable in the ledger. Use a particle-size basis only when established by the outlet test."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_air_release
+              source_ids:
+                - omya-paint-carbonate
+                - us-epa-filterable-pm-method-5
+            ranges: []
+        - row_id: texanol_ester_alcohol_to_air
+          role: "Texanol ester alcohol compound to air"
+          name: "Texanol ester alcohol compound to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for actual quantified release of the ester alcohol represented by CAS 25265-77-4 from matched in-boundary work. Confirm the analytical identity, covered forms and sampling suitability under actual conditions. An ingredient mass, SDS, formulation fraction or total VOC measurement is insufficient to specify or quantify this release."
+          amount:
+            expression: "Attributable measured mass I_i / Q for the matched release cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_paint_air_release
+              source_ids:
+                - eastman-texanol-tds
+                - eastman-texanol-cas
+                - epa-paint-manufacturing-eiip
             ranges: []
 allocation_rules:
   - rule_id: a_direct_shared
@@ -447,6 +569,42 @@ dataset_production:
       site_scope: "line, cleanup, internal treatment and first physical outlet"
       aggregation_rule: "Sum external input by identity and purpose without overlap. Attribute shared utilities and treatment using substantiated loads"
       quality_evidence: "meter checks, cleanup logs, water routing and treatment operating evidence"
+    - protocol_id: cp_paint_additive_mass
+      process_id: "paint_toll_batch"
+      flow_role: "Separate actual additive issues and measured captured carbonate"
+      record_type: "Approved recipe, supplier and stock records, calibrated mass and actual fate"
+      raw_fields: "Batch and approved revision, product state, supplier and lot, title, measured net issue or return, recovered and held mass, captured-only fraction and actual waste receipt"
+      collection_method: "Reconcile separately issued as-supplied mass and usable returns to actual batch use and closing stock. Confirm a captured waste by measurement and first receiver. Keep embedded premix constituents and reused solids in their respective formulation and stock accounts."
+      unit: "kg"
+      frequency: "Each issue, capture, return, stock check and final material handoff"
+      temporal_coverage: "Matched first accepted batch and associated material fate window"
+      site_scope: "Raw material stock, batch station, collection and documented first recipient"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Approved exact formulation, calibrated weights and tare, supplier lot and fate evidence"
+    - protocol_id: cp_paint_air_release
+      process_id: "paint_toll_batch"
+      flow_role: "Actual dry-charge particles and identified process chemicals reaching air"
+      record_type: "Batch and extraction logs, source-test report and capture measurements"
+      raw_fields: "Batch and approved recipe revision, material label and SDS, actual dry charging, vessel state or exposed transfer, source and atmosphere exit, capture and control state, control or bypass interval, measured species, phase or size fraction, concentration, matched gas volume and gas basis, detection limits and recovered mass"
+      collection_method: "Match the actual charging, mixing, tinting or transfer state to its exit. Use a suitable outlet or fugitive method and independently confirm the identified substance and fraction. Retain captured mass, actual transfer and reuse separately. Keep total readings as evidence only where individual compound identity remains unresolved."
+      unit: "kg, mg/m3, gas m3, h"
+      frequency: "Each applicable source, representative mode, test and matched interval"
+      temporal_coverage: "Accepted paint batch cohort and attributable startup, cleanup or rework within the declared gate"
+      site_scope: "Converter boundary, actual source and air outlet, and captured material stock point"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Recipe and lot coverage, actual control and flow match, valid species and fraction test, detection limits and custody"
+    - protocol_id: cp_paint_direct_water
+      process_id: "paint_toll_batch"
+      flow_role: "Actual direct water discharge distinct from transferred washwater"
+      record_type: "On-site treatment, outlet meter and laboratory records"
+      raw_fields: "Treatment boundary, source batches and other co-users, water reuse and stock, actual outlet and receiving compartment, discharge volume and interval, analytical substance, phase or fraction, original unit and assay basis, detection limits, off-site treatment receiver"
+      collection_method: "Use compatible representative sample and actual external discharge volume for each eligible substance. Reconcile mixed flows with evidenced site source allocation and measured treatment, and retain separate sludge, washwater transfer and reusable liquid records."
+      unit: "kg, mg/L, m3"
+      frequency: "Each actual discharge and matching sample interval or event"
+      temporal_coverage: "Matched cleaning and treatment contributing to the same accepted production cohort"
+      site_scope: "Actual in-boundary receiving-water outlet and separate technosphere handoff points"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Verified sample and outlet, compatible measured quantity, analyte support, assignment and fate"
     - protocol_id: cp_fate
       process_id: "paint_toll_batch"
       flow_role: "Returns, waste and direct releases"
@@ -493,6 +651,30 @@ dataset_production:
         - cp_fate
       output: "Attributable quantities by order and release cohort"
       source_ids:
+        - eu-env-footprint-2021
+    - id: calc_paint_air_release
+      applies_to: "titanium_dioxide_air, calcium_carbonate_extender_to_air, texanol_ester_alcohol_to_air and each other supported identified air release"
+      rule: "Use a directly measured mass or sum independently identified concentration in mg/m3 times actual discharged m3 over matched operating periods and compatible gas conditions. Multiply by 10^-6 to obtain kg. Confirm the appropriate specific chemical or particulate method for the actual phase and sensitivity. Use post-control or independently measured diffuse release. Keep recovered or captured mass, bulk measurements and overlapping constituent results traceable without modeling the same mass twice. No input-split assumption or total VOC result can provide a named emitted amount. Divide the matched quantity by positive Q."
+      inputs:
+        - cp_paint_air_release
+        - cp_material
+        - cp_fate
+        - calc_release_q
+      output: "kg of separately identified released substance per reference flow"
+      source_ids:
+        - epa-paint-manufacturing-eiip
+        - us-epa-filterable-pm-method-5
+    - id: calc_paint_direct_water
+      applies_to: "Actual supported direct water constituents"
+      rule: "For each actual water crossing use measured substance mass or sum representative outlet concentration times actual discharge volume over compatible intervals. For mg/L and m3 use 10^-3 kg per product of the recorded units. Preserve the analytical and compartment basis. Report external wastewater treatment transfers, treatment sludge and reuse on their own evidence. Assign only the evidenced batch share and divide by positive Q."
+      inputs:
+        - cp_paint_direct_water
+        - cp_water_cleaning
+        - cp_fate
+        - calc_release_q
+      output: "kg of each evidenced discharged substance per reference flow"
+      source_ids:
+        - epa-paint-formulating
         - eu-env-footprint-2021
     - id: calc_per_kg
       applies_to: "all inventory rows"
@@ -545,6 +727,13 @@ validation_rules:
     source_ids:
       - epa-paint-formulating
       - eu-env-footprint-2021
+  - rule_id: v_paint_formulation_and_release
+    applies_to: "Actual additive inputs, atmosphere and water fates"
+    rule: "Verify actual separately issued formulation inputs, retained constituents and first accepted wet mass. Match any release to the declared stage, real environmental crossing and independently quantified analyte and measured fraction, including control or treatment status. Keep captured and recirculated materials, sludge and wastewater transfers distinct from water or air release. Preserve measurement gaps and unresolved fractions explicitly."
+    source_ids:
+      - dow-flat-acrylic-formulation
+      - epa-paint-manufacturing-eiip
+      - epa-paint-formulating
   - rule_id: v_shared_and_native
     applies_to: "utilities and exchange identity"
     rule: "Verify physical allocation, coverage and no duplicated background or treatment linking. Require verified compatible native flow, property and unit identities before claiming usable native input, and check that each applicable exchange uses the matched denominator."
@@ -591,6 +780,34 @@ data_sources:
     type: "literature"
     reference: "[EMCO and EMCO-Inortech Terms and Conditions, rev. 22 January 2025, clauses 4, 8(a) and 8(f)](https://www.emcochem.com/wp-content/uploads/2024/04/EMCO-and-EMCO-Inortech-TCs-of-Sale-English-and-French-eff.-04.02.2024.pdf)"
     used_for: "Public mixed commercial terms for customer-supplied material and return of owned material or work in progress, and a separate delivery title provision."
+  - id: "omya-paint-carbonate"
+    type: "literature"
+    reference: "[Omya, Opacity Toolkit, p. 6, mineral solutions](https://www.omya.com/content/dam/omya/global/global/language-masters/en/files/products-and-solutions/building-and-construction/OMYA_Opacity_toolkit_brochure_11_2025_EN_Digital.pdf.coredownload.pdf#page=6)"
+    used_for: "Supplier technical evidence of dry ground calcium carbonate and distinct slurry products for water-based interior paint."
+  - id: "dow-flat-acrylic-formulation"
+    type: "literature"
+    reference: "[Dow, PRIMAL AC-261AN acrylic emulsion, Rev. 2, F-261AN-15 flat white starting formulation, p. 1](https://fr.scribd.com/document/952599784/883-00281-01-Primal-Ac-261an-Dcm-Apr-Fx-Flat-White-Paint-en-1)"
+    used_for: "Manufacturer-authored example documents ground calcium carbonate, Texanol and OROTAN 731DP in a water-based acrylic paint starting formulation. Use actual job records for material and quantity selection."
+  - id: "dow-orotan-731dp"
+    type: "literature"
+    reference: "[Dow, OROTAN 731DP product description](https://www.dow.com/en-us/pdp.orotan-731dp-dispersant.136898z.html)"
+    used_for: "Manufacturer identifies the actual dispersant product and its chemical class."
+  - id: "eastman-texanol-tds"
+    type: "literature"
+    reference: "[Eastman, Texanol Ester Alcohol technical data sheet](https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71000148)"
+    used_for: "Manufacturer confirms the coalescent product and its use in interior latex paints, with physical properties relevant to test suitability."
+  - id: "eastman-texanol-cas"
+    type: "literature"
+    reference: "[Eastman, Texanol ester alcohol identity, Table 3, p. 4](https://www.eastman.com/content/dam/eastman/corporate/en/literature/a/agc18279.pdf#page=4)"
+    used_for: "Manufacturer maps the product name to CAS 25265-77-4. The other uses and regulatory context are irrelevant to the paint route."
+  - id: "epa-paint-manufacturing-eiip"
+    type: "official_guidance"
+    reference: "[US EPA, EIIP, Chapter 8, §§2.2 and 4.4, surface evaporation and coating manufacturing sources](https://19january2021snapshot.epa.gov/sites/static/files/2015-08/documents/ii08_feb2005.pdf#page=50)"
+    used_for: "Supports separately identified process and actual chemical conditions for mixing and exposed transfer pathways. Solvent examples do not establish this service's releases."
+  - id: "us-epa-filterable-pm-method-5"
+    type: "official_guidance"
+    reference: "[US EPA, Method 5, §§1–2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf)"
+    used_for: "Example of a measured filterable outlet fraction. The actual chemical species requires separate characterization."
   - id: "epa-paint-formulating"
     type: "official_guidance"
     reference: "[US EPA, Paint Formulating Effluent Guidelines, industry description](https://www.epa.gov/eg/paint-formulating-effluent-guidelines)"
@@ -601,7 +818,7 @@ data_sources:
     used_for: "General inventory quality, subdivision and physical allocation principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9dd02a42d55232b8876343a60c7f2abbe36143b45102cc34b7481614a4334236"
+  source_sha256: "sha256:ac8dcbba2ff8a3fbeba0a2566c2deb353ba2608ef8e330b76c9fdd22dc00dddb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7187"
@@ -652,16 +869,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21211"
+    - unit_id: "normative_27071"
       family: "allocation"
       span:
         start:
-          offset: 21211
-          line: 284
+          offset: 27071
+          line: 375
           column: 1
         end:
-          offset: 23109
-          line: 292
+          offset: 28969
+          line: 383
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Resources and shared treatment or cleanup | Assign direct readings and actual cleanup to the responsible batch or order. Use measured branch demand or substantiated physical load and duty for jointly used equipment and measure shared water and treatment on an attributable volume, load or event basis suited to the actual mechanism. Reconcile the shares to the same meter or mass total, identify idle and nonproduction periods and document uncertainty and sensitivity. | epa-paint-formulating; eu-env-footprint-2021 |\n| a_stock_rework | Campaigns, rework and failed batches | Match rework authorization and movement from donor to recipient. Carry the associated burden once, add the new processing burden and cancel internal movement in the external balance. Assign failed batch work and residuals to the causal order, keeping held stock burdens with the stock and carrying traceable portions across periods. When a matched cohort has zero accepted mass, record its incurred burdens and retain the causal link without calculating a per-kg result. | eu-env-footprint-2021 |\n| a_title_fate | Conversion service, customer material and waste | Record the accepted paint and other customer material returns as custody transfers with actual mass. Assign the conversion burdens to the service. Maintain the returned paint as the physical output in the combined customer product account, with a single linkage to the service and each upstream material. Where an independently useful co-product is documented, subdivide first and justify any necessary allocation by causal relationship. Model residual treatment by observed fate and substantiate any separately claimed recovery benefit. | unsd-cpc3-2025; csiro-apas-toll-2025; emco-toll-terms-2025; eu-env-footprint-2021 |\n\n"
       headings:
@@ -680,12 +897,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21211
-              line: 284
+              offset: 27071
+              line: 375
               column: 1
             end:
-              offset: 21251
-              line: 284
+              offset: 27111
+              line: 375
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -700,18 +917,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32248"
+    - unit_id: "normative_43103"
       family: "validation"
       span:
         start:
-          offset: 32248
-          line: 325
+          offset: 43103
+          line: 421
           column: 1
         end:
-          offset: 33867
-          line: 334
+          offset: 45341
+          line: 431
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_toll_scope | order, title and manufacturing boundary | Check the separate conversion fee, identifiable customer-owned physical inputs, and customer title throughout to the approved bulk output. Reject merchant supply, supplier-owned principal feed, blending after the release gate, applied paint or a different coating grade or route. | unsd-cpc3-2025; unsd-isic4-paint; csiro-apas-toll-2025; emco-toll-terms-2025 |\n| v_release_basis | paint_toll_service; accepted_paint_return | Check the unique 1 kg service reference and reconcile the positive denominator to matched first conforming releases on measured net wet basis. Flag repeats, unmatched tare, rejected or held portions, inconsistent scope and missing actual acceptance evidence. | unsd-cpc3-2025; eu-env-footprint-2021 |\n| v_material_and_fate | material, water and residual accounts | Verify closed scope and time for each material and cleaning balance and retain rework links, recorded uncertainty and actual fate. Distinguish direct releases from managed residuals. Report material missing evidence or a quantity or fate with unresolved attribution as a gap. | epa-paint-formulating; eu-env-footprint-2021 |\n| v_shared_and_native | utilities and exchange identity | Verify physical allocation, coverage and no duplicated background or treatment linking. Require verified compatible native flow, property and unit identities before claiming usable native input, and check that each applicable exchange uses the matched denominator. | eu-env-footprint-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_toll_scope | order, title and manufacturing boundary | Check the separate conversion fee, identifiable customer-owned physical inputs, and customer title throughout to the approved bulk output. Reject merchant supply, supplier-owned principal feed, blending after the release gate, applied paint or a different coating grade or route. | unsd-cpc3-2025; unsd-isic4-paint; csiro-apas-toll-2025; emco-toll-terms-2025 |\n| v_release_basis | paint_toll_service; accepted_paint_return | Check the unique 1 kg service reference and reconcile the positive denominator to matched first conforming releases on measured net wet basis. Flag repeats, unmatched tare, rejected or held portions, inconsistent scope and missing actual acceptance evidence. | unsd-cpc3-2025; eu-env-footprint-2021 |\n| v_material_and_fate | material, water and residual accounts | Verify closed scope and time for each material and cleaning balance and retain rework links, recorded uncertainty and actual fate. Distinguish direct releases from managed residuals. Report material missing evidence or a quantity or fate with unresolved attribution as a gap. | epa-paint-formulating; eu-env-footprint-2021 |\n| v_paint_formulation_and_release | Actual additive inputs, atmosphere and water fates | Verify actual separately issued formulation inputs, retained constituents and first accepted wet mass. Match any release to the declared stage, real environmental crossing and independently quantified analyte and measured fraction, including control or treatment status. Keep captured and recirculated materials, sludge and wastewater transfers distinct from water or air release. Preserve measurement gaps and unresolved fractions explicitly. | dow-flat-acrylic-formulation, epa-paint-manufacturing-eiip, epa-paint-formulating |\n| v_shared_and_native | utilities and exchange identity | Verify physical allocation, coverage and no duplicated background or treatment linking. Require verified compatible native flow, property and unit identities before claiming usable native input, and check that each applicable exchange uses the matched denominator. | eu-env-footprint-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -728,12 +945,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32248
-              line: 325
+              offset: 43103
+              line: 421
               column: 1
             end:
-              offset: 32270
-              line: 325
+              offset: 43125
+              line: 421
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -791,93 +1008,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21211"
+      unit_id: "normative_27071"
       source_span:
         start:
-          offset: 21324
-          line: 288
+          offset: 27184
+          line: 379
           column: 1
         end:
-          offset: 21861
-          line: 288
+          offset: 27721
+          line: 379
           column: 538
     - pointer: "/allocation_rules/1"
       rule_id: "a_stock_rework"
       identity_kind: "explicit"
-      unit_id: "normative_21211"
+      unit_id: "normative_27071"
       source_span:
         start:
-          offset: 21862
-          line: 289
+          offset: 27722
+          line: 380
           column: 1
         end:
-          offset: 22416
-          line: 289
+          offset: 28276
+          line: 380
           column: 555
     - pointer: "/allocation_rules/2"
       rule_id: "a_title_fate"
       identity_kind: "explicit"
-      unit_id: "normative_21211"
+      unit_id: "normative_27071"
       source_span:
         start:
-          offset: 22417
-          line: 290
+          offset: 28277
+          line: 381
           column: 1
         end:
-          offset: 23107
-          line: 290
+          offset: 28967
+          line: 381
           column: 691
     - pointer: "/validation_rules/0"
       rule_id: "v_toll_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32248"
+      unit_id: "normative_43103"
       source_span:
         start:
-          offset: 32343
-          line: 329
+          offset: 43198
+          line: 425
           column: 1
         end:
-          offset: 32762
-          line: 329
+          offset: 43617
+          line: 425
           column: 420
     - pointer: "/validation_rules/1"
       rule_id: "v_release_basis"
       identity_kind: "explicit"
-      unit_id: "normative_32248"
+      unit_id: "normative_43103"
       source_span:
         start:
-          offset: 32763
-          line: 330
+          offset: 43618
+          line: 426
           column: 1
         end:
-          offset: 33127
-          line: 330
+          offset: 43982
+          line: 426
           column: 365
     - pointer: "/validation_rules/2"
       rule_id: "v_material_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_32248"
+      unit_id: "normative_43103"
       source_span:
         start:
-          offset: 33128
-          line: 331
+          offset: 43983
+          line: 427
           column: 1
         end:
-          offset: 33516
-          line: 331
+          offset: 44371
+          line: 427
           column: 389
     - pointer: "/validation_rules/3"
-      rule_id: "v_shared_and_native"
+      rule_id: "v_paint_formulation_and_release"
       identity_kind: "explicit"
-      unit_id: "normative_32248"
+      unit_id: "normative_43103"
       source_span:
         start:
-          offset: 33517
-          line: 332
+          offset: 44372
+          line: 428
           column: 1
         end:
-          offset: 33865
-          line: 332
+          offset: 44990
+          line: 428
+          column: 619
+    - pointer: "/validation_rules/4"
+      rule_id: "v_shared_and_native"
+      identity_kind: "explicit"
+      unit_id: "normative_43103"
+      source_span:
+        start:
+          offset: 44991
+          line: 429
+          column: 1
+        end:
+          offset: 45339
+          line: 429
           column: 349
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -906,27 +1136,27 @@ normative_context:
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21211"
+      unit_id: "normative_27071"
       source_span:
         start:
-          offset: 21211
-          line: 284
+          offset: 27071
+          line: 375
           column: 1
         end:
-          offset: 21251
-          line: 284
+          offset: 27111
+          line: 375
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32248"
+      unit_id: "normative_43103"
       source_span:
         start:
-          offset: 32248
-          line: 325
+          offset: 43103
+          line: 421
           column: 1
         end:
-          offset: 32270
-          line: 325
+          offset: 43125
+          line: 421
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -935,5 +1165,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9dd02a42d55232b8876343a60c7f2abbe36143b45102cc34b7481614a4334236"
-  generated_content_sha256: "sha256:8014eb2733112101c99f165a48ec40928be8c22ded0c9715a55b1920fafe018a"
+    sha256: "sha256:ac8dcbba2ff8a3fbeba0a2566c2deb353ba2608ef8e330b76c9fdd22dc00dddb"
+  generated_content_sha256: "sha256:01c416194c50e71c7064c7113e5675a66e36679c9a498c6d9e3876bbc8b44a87"

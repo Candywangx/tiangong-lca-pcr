@@ -137,17 +137,17 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 
 ###### 管道天然气（`natural_gas_in`）
 
-当本作业使用燃气加热的清洗热水时，按燃气表及供应方能量基准记录可归属燃料。保留已声明的热值基准，并逐项记录适用的燃烧排放。
+可归属的边界内燃气供应量由实际燃用量与有记录的可归属未燃供应损失组成，在供应界面只计一次。核对范围外用量、未用库存或移交以及仪表至设备用量。保留实际燃料来源、体积条件和热值基准。前景单独建模场址排气和损失时，链接仅含供应阶段的背景数据。增加其他流前，核对外购热或覆盖更广的数据集已包含的环节。 仅归属实际服务于范围内酒窖作业的燃气热水设备。
 
 - 选定流：管道天然气
 - 流属性/单位：能量 / MJ
-- 数量规则：同一批次组中可归属的实测数量或有记录的派生数量。
+- 数量规则：可归属的有据供应能量（MJ）除以匹配的首次净验收放行体积（m3）。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 m3 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`lbnl-best-winery-2005`
+- 来源：`lbnl-best-winery-2005`, `epa-ap42-natural-gas-2026`
 
 ###### 活性干酿酒酵母（`dry_wine_yeast_in`）
 
@@ -353,6 +353,118 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 - 证据类型：来源规则（`source_rule`）
 - 来源：`us-epa-wine-ap42-background`
 
+###### 排入空气的化石源二氧化碳（`gas_combustion_fossil_co2_air`）
+
+报告范围内设备实际燃用燃气中独立证据支持的化石碳产生的二氧化碳。将实测或燃料碳基准及氧化情况与实际源对应。具备实物证据的生物源部分单列。
+
+- 选定流：排入空气的化石源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### 排入空气的生物源燃烧二氧化碳（`gas_combustion_biogenic_co2_air`）
+
+仅在实物供应证据确认范围内实际燃气含生物源碳时使用。区分该燃烧二氧化碳、化石源燃烧及工艺排放。仅有合同声明无法证明实际燃料份额。
+
+- 选定流：排入空气的生物源燃烧二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon`
+
+###### 排入空气的燃烧甲烷（`gas_combustion_ch4_air`）
+
+采用运行设备治理后的排气甲烷实测量，或适用于同一燃气与燃烧工况的独立燃用活动系数。燃气侧泄漏和放空另按实际证据核算。
+
+- 选定流：排入空气的燃烧甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`
+
+###### 排入空气的燃烧一氧化二氮（`gas_combustion_n2o_air`）
+
+采用实际排气一氧化二氮实测量，或与已装燃烧器及其有记录的控制方式和工况相符的排放系数。核对燃气与排放单位并保留不确定性。
+
+- 选定流：排入空气的燃烧一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`
+
+###### 排入空气的燃烧一氧化碳（`gas_combustion_co_air`）
+
+采用治理后的实测一氧化碳，或匹配实际设备及燃烧状态的有据系数。清楚记录实测或系数覆盖范围以外的设备状态。
+
+- 选定流：排入空气的燃烧一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`
+
+###### 排入空气的燃烧氮氧化物（以 NO₂ 计）（`gas_combustion_nox_air`）
+
+采用实测出口 NOx 或与设备规模、燃烧方式和适用燃烧控制匹配且以 NO₂ 质量表示的系数。若所用模型采用相容的 NOx 汇总流，同一有证据的数量只记录一次。
+
+- 选定流：排入空气的燃烧氮氧化物（以 NO₂ 计）
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`
+
+###### 排入空气的未燃燃气甲烷（`gas_unburned_ch4_air`）
+
+仅当源点证据确认声明边界内燃气侧泄漏或放空及其质量时，记录实际释放的甲烷。采用实测甲烷量，或采用实测释放燃气量及其经核实的甲烷含量和相容工况。回收、移交或随后燃用燃气不计入此释放量。
+
+- 选定流：排入空气的未燃燃气甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-ap42-natural-gas-2026`
+
+###### 发酵前添加工序排入空气的二氧化硫（`sulfiting_so2_air`）
+
+在范围内工单中，于发酵前向葡萄、葡萄汁或葡萄醪添加已识别的二氧化硫产品时，仅在场址证据表明实际向室外空气排放 SO₂ 的情况下采用。根据实测排口或有效的源点专属证据量化捕集或处理后实际逸出的 SO₂。区分留存、捕集及移交去向，并识别与其他工序共用的物理排口。
+
+- 选定流：发酵前添加工序排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的出口物种质量（kg）除以匹配的首次净验收放行体积（m3）。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`us-epa-wine-ap42-background`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -375,6 +487,8 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 | cp_materials | toll_white_winemaking | 各项可识别投入添加物 | 库存卡、工单领用单及供应商规格 | 物料标识及组成、批号、数量、单位、浓度或含水率、日期、工段、工单、退料 | 使用核验的领料重量和供应商组成资料，核对库存变化与退料 | kg 或各流适用单位 | 每次领用或退料 | 整个匹配批次组 | 材料库和发料点 | 各实际材料分别加总净耗用量，再分别除以共同验收放行体积 | 库存分录、领料记录和技术资料 |
 | cp_residuals | toll_white_winemaking | 按实际去向归类的皮渣、酒泥和不合格酒 | 称量、罐体读数和去向证据 | 批次、来源环节、流身份、质量或体积、湿基和必要时的含水率、去向、交接时间、类别、接收方验收 | 称量单独收集残余物的净重，或使用校准罐体计量；核验外运、退回、排水和验收共产品的份额 | kg 或 m3 | 每次移出、移交或去向变化 | 该批次组实际产生的残余物 | 破碎压榨区、酒窖、装运点及实际接收方 | 分别加总互不重复的流及去向，再除以共同验收放行体积 | 称重凭证、接收方回执、排水记录及适用时的验收规格 |
 | cp_wastewater | toll_white_winemaking | 废水移交及实际排口 | 流量、工段记录、转运联单及实验室报告 | 排水与工单或分配份额、时段、体积、独立标识的液体残余物、处理、回用或排放、排口、匹配浓度、检出限 | 计量或核对储罐转移与排水台账，按许可证和接收证据核验实际路径，并将排口样品与实测出水量配对 | m3，取样成分为 mg/L | 各计量区间或移交，按实际排口要求匹配采样 | 所有归属的清洗及排放，包括酿造年份用水高峰 | 酒庄工艺排水以及相关处理或最终排口 | 分别汇总各实际接收路径，仅在实际环境排口核算匹配的实测成分负荷 | 校准记录、已签移交单或排水记录、路径记录及检测证据 |
+| cp_stationary_gas | toll_white_winemaking | 固定燃气供应、燃用及独立排口或损失 | 仪表、燃烧设备、供货和排气或事件记录 | 供应和燃烧设备编号、燃料来源及组成、标况体积和条件或热值基准、起停、运行状态、引火和重启、治理后排口及单位、实测或与系数相容的工况量、燃气侧损失及实际去向、外购热覆盖 | 将读数和事件与实际纳入的作业及受益期间匹配。按源点与物种确认有证据的排放质量，保留校准、取样和系数适用性证据。 | 声明基准 MJ 或标况 m3、排放质量 kg | 每次燃用、计量区间、检测或事件 | 范围内批次及同时段各共用负荷 | 声明边界内的实际燃气使用及有据空气排放点 | 优先使用直接实测值。核对剩余物理分配及外购已覆盖量。 | 供货规格、计量条件、源点检测或相容系数、事件及排放证据 |
+| cp_sulfiting_air | toll_white_winemaking | 发酵前亚硫酸处理的二氧化硫空气排放 | 产品、事件、监测及治理记录 | 葡萄、葡萄汁或葡萄醪批次与工单编号、发酵前添加事件、实际产品和添加量、移送方式、排气或逸散点、控制设施、排口 SO₂ 实测质量或浓度及匹配气体体积、运行条件和检出限，已测得的结合态、溶解态、留存、回收及处理去向 | 将称量领用与添加事件及场址记录匹配。追踪时段及释放至实际源点与室外空气界面。统一气体浓度和体积的条件与测量时段。保留经核实的开放操作排放及所纳入治理环节的证据。 | SO₂ 质量 kg，保留实际浓度、气体体积及原始基准 | 每次纳入范围的添加与对应排口测量时段 | 同一范围内工单、生产及源点运行时段 | 发酵前操作点及实际控制设施和出口 | 各可归属出口时段与互不重叠的实测逸散贡献只加总一次；按经核实的源点证据归属共用排口份额 | 供应商及领用记录、监测或经验证的源点方法、实际捕集和处理证据 |
 | cp_fermentation_air | toll_white_winemaking | 向空气排放的生物源二氧化碳及乙醇 | 排气实测或经验证的场址估算 | 实际罐批次和时段、排气质量或流量及成分浓度、单位及气体条件、路径、温度、相关糖与活动数据、捕集或残留证据 | 使用经校准的排气测量配对气体体积，或基于实际批次记录选用有依据的路径专用模型。记录碳来源、计量边界与控制措施 | kg、气体体积或原单位浓度 | 每个具代表性的发酵时段，以及每个捕集或控制事件 | 批次组全发酵期及可归属的放行前空气排放 | 罐排气口或实际排放点，区分有组织及无组织排放 | 按成分和实际排放介质加总，分开保留量和捕集量，再除以匹配放行体积 | 仪器质控或模型与适用性记录、原始批次数据、不确定性及控制日志 |
 
 ### 计算规则
@@ -384,7 +498,9 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 | calc_net_release | completed_white_wine_service 与 accepted_white_wine_custody_out | 按已声明的可比基准，加总匹配批次组中有唯一签认凭证的各首次放行份额的实测净液量。只在总读数仍包括实测不可放行罐底余液或无关、暂扣物料时扣除相应数量。保留实测温度及有凭证的修正，要求总量严格大于零。已验收量仅计一次，后续移转或发运不重复计。 | cp_release, cp_contract_lots, cp_cellar_stock | 共同净验收放行体积，单位 m3 | `sonoma-winegrowers-custom-crush`, `mazza-custom-crush-fees-2025` |
 | calc_cohort | 清单和库存核对 | 按批次把接收、期初库存、工艺流转、添加和损失追溯至唯一验收放行、其他外部去向和期末库存。配对内部转移，区分发酵转化和未解释的移交数量。结转在制品此前已记录的负荷，计入相关放行前返工和拒收份额且各计一次。全部失败的批次组视为零验收服务，单独报告实际负荷，无法计算单位服务结果。 | cp_grape_receipt, cp_release, cp_cellar_stock, cp_residuals | 含差异解释的匹配物料、库存与负荷台账 | `us-epa-wine-ap42-background`, `oiv-viti-641-2020` |
 | calc_exchange_intensity | 所有清单行 | 将匹配批次组的每项可归属交换总量除以共同净放行体积（m3），保留交换量的分子单位。按各总表的校准读数分别计算共享作业份额，计入或解释差额。避免汇总分母不同的批次比率。 | cp_release, cp_utilities, cp_materials, cp_residuals, cp_wastewater, cp_fermentation_air | 每 1 m3 参考流对应的各项独立归属量 | `lbnl-best-winery-2005`, `oiv-viti-641-2020` |
+| calc_stationary_gas | 计量供应、实际固定燃烧及燃气侧损失 | 将可归属供应与实际燃用、有记录未燃损失及其他已记录去向和库存核对，查明或披露剩余差额。燃烧活动量排除未燃损失。对各燃烧源和运行时段，采用有据的治理后物种质量，或用匹配的实际燃气燃用量乘以适用设备、燃料、燃烧状态及控制方式的系数。换算成 kg 前核对标况燃气体积和温压条件，或核对能量与热值基准。优先直接归属，再按覆盖所有受益负荷的实测物理工况分配并核对。按有证据的化石及生物源燃料碳区分燃烧 CO₂。对燃气侧有据空气损失，按单独源点证据采用实测甲烷质量或相容的燃气量和组成。核对外购热或已含燃烧的背景数据覆盖范围，确保同一来源只计一次。未解决的物种数量或去向记录为不完整。按现有归一化规则对匹配总量计算一次。 | cp_stationary_gas、适用的排口、交接和运行证据 | 归一化前按来源及去向区分的可归属供应 MJ 和独立识别物种 kg | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
 | calc_outlet_load | 每一项有证据的环境排放成分 | 将各时段匹配成分的浓度（mg/L）乘以同期实测直接排口体积（m3），除以 1,000 得出该时段质量（kg）。加总匹配时段，保留缺口与检出限。移交处理不在此计算直接排放负荷。 | cp_wastewater, cp_release | 声明前景边界内逐项成分的排放量 | `ca-water-board-winery-order`, `wa-ecology-winery-permit` |
+| calc_sulfiting_air | 实际发酵前添加工序排入室外空气的 SO₂ | 采用治理后的实际 SO₂ 实测质量，或对相同干湿基准与相容温压条件下的实测浓度和气体体积按时段积分。采用 mg/m3 与匹配 m3 时，乘积除以 1,000,000 得每个时段的 kg。源点无实测排口时，仅采用经验证、与实际条件匹配的逸散或源点专属估计，并体现实际逸出质量与有记录捕集。供应量或液体中留存量不能确认空气释放量。核对实际捕集及其他有记录去向，披露缺失的源点覆盖。按匹配批次加总各项互不重复的合格排放，再按现有首次放行强度规则归一化一次。 | cp_sulfiting_air、cp_materials 与 cp_release | 归一化前范围内添加实际释放的 SO₂ kg，及其源点覆盖与去向 | `us-epa-wine-ap42-background` |
 | calc_vent_species | 每项有证据的发酵空气排放 | 按时段使用相容的气体体积基准对各成分浓度积分，或以有记录且适用的批次模型定量。报告实际排口各成分的质量；如需从上游计量量扣除残留或捕集量，使用有凭证的质量平衡。区分生物源碳、乙醇和其他成分。 | cp_fermentation_air, cp_release | 归一化前按成分及空气环境介质分列的排放质量（kg） | `us-epa-wine-ap42-background`, `grape-must-fermentation-gas-2023` |
 
 ### 数据质量要求
@@ -404,6 +520,8 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 | validate_eligibility | 权属和加工作业 | 要求证实委托方持续持有葡萄及葡萄酒所有权、收费加工、入场时为鲜白葡萄、加工方进行葡萄汁发酵，并在另行委托的下游工序前首次验收放行罐内静止散装白葡萄酒。单独核查生产责任。 | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush`, `us-ttb-wine-permits-2025` |
 | validate_reference | 服务分母 | 要求唯一参考产品、严格为正的首次净验收放行量、实际测量温度及声明的体积基准、校准读数、唯一放行关联、静止散装状态及签认规格。拒绝以假定产率、计费体积、储罐额定体积、重复放行或不相容的温度汇总作分母。 | `mazza-custom-crush-fees-2025`, `oiv-viti-641-2020` |
 | validate_reconcile | 匹配批次与工段记录 | 要求接收与放行可追溯、可归属的公用工程用量与添加物、相关的期初期末库存和转移、明确返工与拒收去向、各项独立流与分子单位以及可追溯的共享负荷平衡。同一物料份额不得重复计入废物或共产品。 | `lbnl-best-winery-2005`, `oiv-viti-641-2020`, `ca-water-board-winery-order` |
+| validate_stationary_gas | 固定燃气供应、出口及结果 | 核查供应量及燃用量调和，实际设备和控制方式可追溯，排放系数基准与实测活动量相容，有证据的释放及其他去向互不重叠，供应商重复覆盖已处理。潜在重要但不具备源点或数量证据的项目须明确待核实。不得将排气汇总指标用作已知物种质量。 | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |
+| validate_sulfiting_air | 亚硫酸处理释放及独立来源 | 核实同一工单内实际添加二氧化硫以及 SO₂ 实际排放质量、控制设施、时段和实测或有据源点覆盖。核对有据留存、捕集和移交去向，无法核对的量不得视为空气释放。记录排放证据缺口或尚未解决的源点归属。共用排口中仅将已核实的可归属质量在工艺和燃料各源间计入一次。 | `us-epa-wine-ap42-background` |
 | validate_emissions | 排水路径与发酵排放 | 要求有凭证的收集、处理与排口路径及可归属的质量或体积基准。单报空气排放成分时，须有相容的排气证据或适用模型。拒绝把技术系统移交作为基本流排放、无依据的零排放或推定回收抵扣。 | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `us-epa-wine-ap42-background` |
 
 ## 10. 发布数据集画像
@@ -428,7 +546,7 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 | `sonoma-winegrowers-custom-crush` | extension_guidance | [索诺马县葡萄种植者组织，委托酿造设施及行业征费程序](https://sonomawinegrape.org/marketplace/custom-crush-facilities/) | 行业委员会明确记载委托方保留果实及所产葡萄酒产品所有权的实例 |
 | `mazza-custom-crush-fees-2025` | dataset | [Mazza 2025 年委托压榨与酿造收费表](https://enjoymazza.com/wp-content/uploads/2025/05/Custom-Crush-and-Winemaking-Fees.pdf) | 收费白葡萄破碎压榨、含发酵和换罐的酿造以及独立散装储存 |
 | `mazza-bottling-fees-2025` | dataset | [Mazza 2025 年委托酿造与装瓶收费表](https://enjoymazza.com/wp-content/uploads/2025/05/Custom-Winemaking-and-Bottling-Fees-2025.pdf) | 单独收费的装瓶及其自身的装瓶就绪条件 |
-| `us-epa-wine-ap42-background` | literature | [美国环保署 AP-42 第 9.12.2 节：葡萄酒和白兰地排放因子技术文档，1995 年](https://www.epa.gov/sites/default/files/2020-10/documents/b9s12-2.pdf)，工艺与排放章节 | 葡萄汁发酵路径、压榨、冷却、换罐、源测试以及乙醇和 CO₂ 排放的影响因素 |
+| `us-epa-wine-ap42-background` | literature | [美国环保署 AP-42 第 9.12.2 节：葡萄酒和白兰地排放因子技术文档，1995 年](https://www.epa.gov/sites/default/files/2020-10/documents/b9s12-2.pdf)，工艺与排放章节；第 2.2.1.5 和 2.3 节（PDF 第 16、22 页） | 葡萄汁发酵路径、压榨、冷却、换罐、源测试以及乙醇和 CO₂ 排放的影响因素；实际发酵前亚硫酸处理的潜在 SO₂ 释放及其与发酵的源点区分 |
 | `lbnl-best-winery-2005` | handbook | [Galitsky 等，《BEST 酒庄指南》，LBNL/PUB-3184，2005 年](https://escholarship.org/uc/item/7qb4h9g0) | 生产工段及制冷、泵送、热水和清洗等公用工程作业 |
 | `ca-water-board-winery-order` | standard | [加利福尼亚州水资源控制委员会 WQ 2021-0002-DWQ 命令](https://water.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2022/wqo2021-0002-dwq.pdf)，调查结论和附件 G | 工艺水与独立工艺固体的定义、计量及按废物区分的去向 |
 | `wa-ecology-winery-permit` | official_guidance | [华盛顿州生态部，酒庄许可证与常见问题](https://ecology.wa.gov/regulations-permits/permits-certifications/winery-permit) | 不同处理及去向路径、设备清洗水及可能进入排水的固体 |
@@ -436,3 +554,5 @@ CPC 第 88 类要求加工投入及产出由服务提供方以外的主体拥有
 | `wineaustralia-ryecroft-caustic` | extension_guidance | [澳大利亚葡萄酒协会，Ryecroft 酒庄碱洗液回收案例](https://www.wineaustralia.com/getmedia/9780ab94-40fb-41ba-b5bd-d0f2eb0081e1/Caustic-re-use-%E2%80%93-transportable-container.pdf) | 实际分流的碱洗作业及换罐酒泥去向证据 |
 | `grape-must-fermentation-gas-2023` | literature | [《葡萄汁发酵气体的捕集》，2023 年](https://pmc.ncbi.nlm.nih.gov/articles/PMC9914771/) | 发酵气体实测与不同捕集条件，用于区分发酵产生量和实际释放量 |
 | `oiv-viti-641-2020` | official_guidance | [国际葡萄与葡萄酒组织 OIV-VITI 641-2020，《可持续葡萄种植与酿造原则实施指南》](https://www.oiv.int/standards/oiv-guide-for-the-implementation-of-principles-of-sustainable-vitiviniculture-) | 酿酒环境监测，以及资源、副产品、废物和废水的区分 |
+| epa-ap42-natural-gas-2026 | official_guidance | [美国环保署 AP-42 第 1.4 节《天然气燃烧》，第 1.4.1–1.4.4 节及表 1.4-1、1.4-2（2026 年 10 月勘误）](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf) | 用于识别 CO₂、CH₄、N₂O、CO 和以 NO₂ 计的 NOx 适用固定设备、控制和燃用体积基准。核实场址适用性和报告基准。 |
+| ipcc-gas-stationary-carbon | official_guidance | [IPCC《2019 年细化报告》，第 2 卷第 2 章第 2.3.3.4 节](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4) | 按实际燃料中碳的物理来源区分化石源与生物源燃烧 CO₂。 |

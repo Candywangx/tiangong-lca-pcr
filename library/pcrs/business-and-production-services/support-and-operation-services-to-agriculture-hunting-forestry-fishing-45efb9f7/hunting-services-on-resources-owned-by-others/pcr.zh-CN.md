@@ -100,11 +100,11 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 
 ###### 可归属的石油柴油投入（`petroleum_diesel`）
 
-仅记录合同服务实际消耗且有证据的石油柴油，包括已匹配的验收前物流。确认燃料等级，核对领用量与实际消耗量。
+按申报的批次集合及实际燃料等级，记录已燃柴油与有据的可归属未燃装卸或库存损失。核对期初期末库存、领用、调拨及未用退回量，排除可用于其他批次集合的燃料。记录损失的有据去向并披露未解释差额。燃烧排放计算仅使用已燃部分。
 
 - 选定流：石油柴油
 - 流属性/单位：质量 / kg
-- 数量规则：可归属观测柴油质量 / Q
+- 数量规则：可归属的已燃柴油与有据的可归属未燃柴油损失之和除以 Q
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -192,7 +192,7 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 
 ###### 向空气排放的化石源二氧化碳（`co2_fossil_air`）
 
-独立于燃料供应和外购服务数据集，核算边界内化石源二氧化碳直接排放。核对空气环境介质，仅以相容的已记录活动量为依据，采用实测量或有来源支持的估计量。
+报告截至首个接收方验收时点的可归属燃烧直接化石源 CO2。采用区分碳来源的实测值，或以实际已燃燃料经核实的化石源碳份额结合相容因子估算。已核实的调和燃料另记生物源 CO2。燃料碳来源待核实时，保留已知总量并披露分源缺口。
 
 - 选定流：排入空气的化石源二氧化碳
 - 流属性/单位：质量 / kg
@@ -202,7 +202,105 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 - 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`eu-ef-2021`
+- 来源：`ipcc-mobile-combustion`; `eu-ef-2021`
+
+###### 柴油燃烧排入空气的甲烷（`diesel_methane_air`）
+
+按排放源与时段记录适用的直接排气甲烷质量。采用单独实测或由匹配因子推算的 CH4 数值。
+
+- 选定流：柴油燃烧排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：ipcc-mobile-combustion
+
+###### 柴油燃烧排入空气的一氧化二氮（`diesel_n2o_air`）
+
+按匹配发动机及排放控制基准记录适用的直接排气 N2O 质量。N2O 与 NOx 分开。
+
+- 选定流：柴油燃烧排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：ipcc-mobile-combustion
+
+###### 柴油燃烧排入空气的一氧化碳（`diesel_co_air`）
+
+按适用的排放源工况及时段记录直接排气 CO。采用实际测量值或与设备和已记录活动量基准相容的因子。
+
+- 选定流：柴油燃烧排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-moves-nonroad; epa-moves6-overview
+
+###### 柴油燃烧排入空气的氮氧化物（`diesel_nox_air`）
+
+按照观测或因子支持的质量口径记录直接排气 NOx，例如以 NO2 当量计的质量。核实选定流的口径。同一覆盖范围的 NOx 总量与组分互斥。
+
+- 选定流：柴油燃烧排入空气的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-moves-nonroad; epa-moves6-overview
+
+###### 柴油一次排气细颗粒物（≤ 2.5 µm）排入空气（`diesel_exhaust_pm25_air`）
+
+采用与测量值或因子相容的粒径切割口径计算一次排气 PM2.5 质量。非排气扬尘另计，同一颗粒物质量只通过一个粒级或总量计入。
+
+- 选定流：柴油一次排气细颗粒物（≤ 2.5 µm）排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-moves-nonroad; epa-moves6-overview
+
+###### 柴油燃烧排入空气的二氧化硫（`diesel_so2_air`）
+
+采用匹配的排气实测、相容的 SO2 因子，或具有气态硫份额证据并已从 S 换算为 SO2 的燃料硫平衡。用因子或平衡估算时核实实际燃料硫含量口径，区分被截留或已计入颗粒物的硫。
+
+- 选定流：柴油燃烧排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-moves-nonroad
+
+###### 调和柴油燃烧排入空气的生物源二氧化碳（`diesel_biogenic_co2_air`）
+
+已燃燃料含有据的生物源碳时，记录直接二氧化碳中匹配的生物源份额。采用有据的碳含量及碳来源，或按来源区分的相容排气结果。缺少分源证据时保留二氧化碳总量及碳来源缺口。
+
+- 选定流：调和柴油燃烧排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属物质质量 / Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：ipcc-mobile-combustion
 
 ## 7. 分配与共产品处理
 
@@ -221,6 +319,7 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 | cp_contract_closeout | closed_operation | 资格、权限和报酬 | 已签合同或等效记录、签认结项、服务费结算 | 合同、资源权利持有人、运营方和接收方编码标识，完整职责和食品目的，授权及货权状态，期间与批次集合标识，独立服务账项，结项签认或修订标识 | 核对责任各方同期形成的记录及其与已完成物料批次的凭证关联。区分运营服务费与货权、配额、土地及产品款。 | 编码记录 | 每份合同、批次集合结项及修订各一次 | 合同有效期内和账目关闭时 | 一个已申报单元和其独立获准接收方 | 每个合格批次集合保留一条已核清的结算链。分开记录非服务付款和排除的工作。 | 已签署文书、权限证明、结项、独立已付款服务账项及其与收据的核实链接 |
 | cp_receiver_mass | closed_operation | 合格验收净质量 | 获准接收方验收与归档称重记录 | 批次及接收方编码标识、类别及状态、原单位、毛质量和皮重或核实净质量、验收及拒收部分、称量证据、验收决定及修订 | 按批次和服务批次集合核对归档验收及称量记录。核实同期衡器校准记录与相容的皮重或经确认的净质量凭证。 | kg | 每次验收及修订 | 包括例外处理核对的已关闭批次集合 | 独立的首个食品接收方验收交接点 | 按 receiver_net_mass 为每个物料批次选择一个最终合格的验收净质量，并核定匹配的正质量基准。 | 匹配的验收凭证、衡器记录和核对轨迹 |
 | cp_aggregate_resources | closed_operation | 资源、分包及直接交换观测 | 计量、领用、供应商和服务记录 | 批次集合、资产或服务编码标识，汇总观测、有记录时填报可归属的总体工作量、资源等级，单位，来源，直接或共享归属，已纳入的供应商交换凭证 | 只使用已完成的记录，并按批次集合职责核对归属。所记录的汇总工作量仅用于检查覆盖和归属。识别直接交换的实测量或有据因子，并查明已纳入该交换的链接数据集。 | 原交换单位 | 按每次记录的观测或结算，结项时核对 | 含可归属重复及失败工作的完整已关闭批次集合 | 合同前景边界及有据的验收前分包环节 | 去重并区分其他合同活动后，按相容单位逐项汇总交换。以匹配质量归一化。 | 保留的计量记录、可用时的汇总工作量核对、分配依据及数据集边界证据 |
+| cp_engine_and_handoff | closed_operation | 燃烧、纳入的物料转运与接收关口 | 已完结服务、资产、燃料、运输与供应方记录 | 批次集合和资产编码、验收关口、覆盖的工况时段、排放源类别、燃料等级、燃烧量及库存量、体积与质量或能量换算基准、适用时的含硫量及碳来源、排放控制、实际接收关口、供应方数据集覆盖范围 | 将排放源时段匹配至已完结批次集合及实际接收记录。区分服务中有据的道路运输、非道路设备及固定辅助设备。使直接实测或适用因子与排放源相符。合同关口内有据活动产生水性残余物时，将其关联至实际收集或排放去向。 | kg 燃料、与排放源相容的活动量单位和 kg 排放物 | 每笔记录、运输区段或有据时段及结算时 | 已完结批次集合及核实的验收前时段 | 至首个独立获准接收方验收的实际合同前景及有据的外购作业 | 每 1 kg 参考流 | 领用、作业及验收记录、实际供应方边界、燃料规格、排口或接收方记录（如有）及排放计算过程 |
 | cp_custody_and_fate | closed_operation | 实体物料批次及残余物去向 | 保管权台账、接收记录和获准去向凭证 | 批次和修订编码标识、申报质量及单位、物料分类、保管权或货权事件、接收者和去向 | 将验收、拒收、分流及待定部分与已记录的物料移交核对。区分权利持有人移交货权和运营方临时保管。 | kg | 每项有据去向及最终核对时 | 已关闭批次集合及相关处理证据 | 合同边界、接收方验收交接点及获准处置交接点 | 每项物料交接及其去向仅保留一条记录。分别标记未核清的平衡和未知去向。 | 接收或处理收据、权限记录及经签署的质量核对记录 |
 
 ### 计算规则
@@ -228,7 +327,8 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_qualified_mass | contracted_wild_game_unit_operation | 每个唯一合格批次采用最终记录的验收净质量 kg。若验收部分仅记录毛质量和皮重，统一单位后从同一称量基准的毛质量扣除皮重。Q 等于上述正验收净质量之和。Q 不可得或非正时，不出具归一化结果。 | cp_contract_closeout; cp_receiver_mass | 合格的首次接收方验收质量 Q，单位 kg | namibia-game-payment-2010; victoria-game-receipt |
-| normalize_observation | petroleum_diesel, grid_electricity, mains_water, rejected_carcass_waste, co2_fossil_air | 以各交换按相容观测单位记录的批次集合总量除以 Q。纳入可归属同一集合的失败或修正工作资源。区分未知量与有证据的零量。 | Q; cp_aggregate_resources; cp_custody_and_fate | 每 1 kg 参考流的可归属交换量 | eu-ef-2021 |
+| normalize_observation | petroleum_diesel, grid_electricity, mains_water, rejected_carcass_waste, co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air | 以各交换按相容观测单位记录的批次集合总量除以 Q。纳入可归属同一集合的失败或修正工作资源。区分未知量与有证据的零量。 | Q; cp_aggregate_resources; cp_engine_and_handoff; cp_custody_and_fate | 每 1 kg 参考流的可归属交换量 | eu-ef-2021 |
+| calculate_engine_air | co2_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air | 按实际排放源和物质，采用相容的实际释放质量，或对互不重叠的排放源时段汇总有据的已燃燃料量或其他适用活动量乘以匹配因子所得结果。保留活动量及因子原始单位、换算和覆盖范围。依据有据的源类别及排放控制条件，区分道路工况、非道路工况及固定辅助设备。核实燃料碳来源，涉及硫修正时须有实际基准证据。使用完整的燃料及使用阶段活动数据集核算某一区段时，避免重复添加已覆盖的燃料供应及直接排气。分开建模时使用仅含供应的上游燃料数据。可能存在而未量化的排放作为缺项保留，仅在有证据证明不存在时报告零。 | cp_engine_and_handoff; cp_aggregate_resources | 以 Q 除算前按物质及实际空气环境介质分列的有据排放量，单位 kg | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; eu-ef-2021 |
 | reconcile_custody | accepted_carcass_custody, rejected_carcass_waste | 在每个共同质量边界内，将已记录实体质量与验收、拒收、单独分流及待定部分核对，结合有据的核对允差报告差额并保留原始数量及单位。Q 仅包含最终验收质量。未经有据换算，不得相加不同物料状态下计得的质量。 | cp_receiver_mass; cp_custody_and_fate | 已核对的物料交接与残余物流向台账，标记未核清差额 | victoria-game-receipt; eu-ef-2021 |
 
 ### 数据质量要求
@@ -246,6 +346,7 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 | --- | --- | --- | --- |
 | val_contract_and_receipt | 适用性及服务产出 | 要求可靠证据证明完整有偿运营、资源权利持有人和运营方的独立角色、独立获准接收方以及结项、服务结算和验收批次之间的关联。仅有土地、资源权或胴体购买、单独供应的辅助服务或种群控制的情形不通过。 | unsd-cpc3-2025; namibia-game-payment-2010; namibia-game-value-chain; victoria-game-receipt |
 | val_mass_and_effort | 分母与前景交换 | 核实唯一计入的验收净质量 kg、Q 为正、共同期间及申报胴体状态、单位相容、修订无重复计入、有产出及零产出的归属工作均完整覆盖。分母缺失或不可靠，或重要清单平衡未核清时，暂缓给出归一化结果。 | victoria-game-receipt; eu-ef-2021 |
+| val_engine_handoff | 燃烧源与保管权交接匹配 | 按排放源及覆盖时段，将辅助活动量与有据的接收关口、验收批次集合及适用时的实际废物或水性残余物去向核对。排放行须有相容的量值及身份依据，保留核算缺口。排除下游加工及选定建模方式已涵盖的供应方交换。 | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; victoria-game-receipt; eu-ef-2021 |
 | val_exchange_coverage | 原生数据集使用 | 在绑定各原生交换前核实身份、流类型、方向、单位、环境介质和来源链接。披露每项遗漏流或未核实流、未核清的保管权和不可得的观测。 | eu-ef-2021 |
 | val_claim_limits | 解释和复用 | 结论限于合格已完成合同范围的事后环境清单。排除运营规划、食品安全认证、合法性判定和野生动物或生境成效声明。 | victoria-game-receipt; eu-ef-2021 |
 
@@ -270,3 +371,6 @@ CPC 86131 涵盖有偿或按合同运营他人拥有资源的狩猎单元。本�
 | namibia-game-value-chain | official_guidance | [纳米比亚工业化、贸易和中小企业发展部《猎物肉行业及相关价值链发展战略》，第 18 至 19 页](https://mit.gov.na/documents/41692/64347/Game%2BMeat_Strategies_Web.pdf/6d135994-e74f-2e01-2a27-6d236e94cff0?download=true&t=1600687407555) | 在商业价值链中观察到的独立受托运营方和食品接收方角色。 |
 | victoria-game-receipt | official_guidance | [维多利亚州就业、技能、工业与区域发展部《野生鹿加工》，商业用途部分](https://djsir.vic.gov.au/game-hunting/processing-of-wild-deer) | 委托权限、获准运营方、获许可食品接收方的验收边界和非食品去向区分。 |
 | eu-ef-2021 | official_guidance | [欧盟委员会建议 (EU) 2021/2279，附件一第 3.2.2、4.3、4.5、4.6 节](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02021H2279-20211230) | 前景边界、过程细分、物理归属、清单和数据质量核算原则。 |
+| ipcc-mobile-combustion | method_factor | [IPCC《2006 年指南》，第 2 卷第 3 章第 3.2–3.3 节（含第 3.2.1.1 节）](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 有据排放源类别对应的活动量、化石源及生物源碳核算与分别计算 CH4 和 N2O。 |
+| epa-moves-nonroad | method_factor | [美国 EPA，MOVES3.0.2 非道路压燃式发动机排气及曲轴箱排放因子，EPA-420-R-21-021，第 2–9 及 11 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 实际非道路压燃式发动机的范围、工况及污染物基准，包括排气 PM2.5 及硫分配。 |
+| epa-moves6-overview | official_guidance | [美国 EPA，MOVES6 概述（EPA-420-R-26-005），第 3.1 及 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 区分移动源类别及道路与非道路模型范围。采用与实际源匹配的适用地区排放方法。 |

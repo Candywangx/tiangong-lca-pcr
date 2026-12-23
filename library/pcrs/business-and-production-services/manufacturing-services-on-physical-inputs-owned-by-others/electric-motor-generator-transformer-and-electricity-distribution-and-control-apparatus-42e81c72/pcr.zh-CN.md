@@ -121,17 +121,32 @@ sync_with: pcr.en-US.md
 
 ###### 受托方提供的绝缘树脂（`epoxy_insulation_in`）
 
-有记录证明时，将单独供应的环氧树脂作为进入场址且可归属的耗材记录。
+记录实际领用并用于电气绝缘的确切树脂或即用配方。获批双组分系统分别计量领用时，本行记录经核实的树脂组分，单独识别的固化剂另列。实物供应为单一配方时，按其供应商身份与实测净量记录一次。
 
 - 选定流：电气绝缘环氧树脂
 - 流属性/单位：质量 / kg
-- 数量规则：实际消耗环氧树脂时纳入有记录的净质量。其他单独供应的组分分别记录。使用不同树脂时另列清单行，识别实际流。
+- 数量规则：双组分分别领用时采用单独实测的树脂质量，实供为单一物料时采用实际配方的净耗用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-standard-2011`
+
+###### Epoxylite C 234 电气绝缘环氧固化剂（`epoxylite_c234_hardener_in`）
+
+适用于合格新制定子规格采用 Epoxylite E 234 树脂及可独立识别的 C 234 固化剂，且实际固化剂标签、供应商记录、批号和车间领用能予以确认的作业。对单独领用的固化剂扣皮称量，并核对库存及可用退料。在 epoxy_insulation_in 中按核实身份记录 E 234 树脂。两组分分别称量后，整套质量可作为核对量。以单一预混配方供货时，仅按实际供应产品记录。
+
+- 选定流：Epoxylite C 234 电气绝缘环氧固化剂
+- 流属性/单位：质量 / kg
+- 数量规则：每参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_epoxy_component_issue`
+- 来源：elantas-epoxylite-e234-c234, elantas-industrial-motor-epoxy
 
 ###### 外购电力（`grid_power_in`）
 
@@ -253,17 +268,47 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的环氧残余物（`epoxy_residual_waste`）
 
-仅在未固化环氧废物单独转出时使用本行。
+适用于实际分开收集并已移交的未固化电气绝缘环氧废物。记录来源配方，并确认残余物为未混合树脂或已混合但未固化配方。不同废物流分别追踪。可识别的未混合 C 234 固化剂及已固化环氧各有独立废物流。
 
 - 选定流：废弃未固化的电气绝缘环氧树脂
 - 流属性/单位：质量 / kg
-- 数量规则：此类废物实际产生且单独转出时称重，记录分类和处理。其他经核实的废物身份各自另列原子清单行。
+- 数量规则：采用已识别的实际未固化废物配方的称量质量，记录有据的分类和首个接收方。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghgp-product-standard-2011`
+
+###### 单独废弃的未混合 Epoxylite C 234 固化剂（`discarded_unmixed_c234_hardener`）
+
+适用于仍可识别为未混合 C 234、且实际作为独立废物移交的固化剂。记录实测质量、废物分类、暂存量、实际接收方及路径。组分已混合时，采用实际已混合的未固化废物流。
+
+- 选定流：单独废弃的未混合 Epoxylite C 234 固化剂
+- 流属性/单位：质量 / kg
+- 数量规则：每参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_epoxy_component_issue`
+- 来源：elantas-epoxylite-e234-c234, ghgp-product-standard-2011
+
+###### 分流收集的已固化电气绝缘环氧残余物（`discarded_cured_epoxy_drips`）
+
+适用于称量后实际分流并按有据路径移交的已固化滴落物或其他独立固态固化环氧。识别来源配方、批号和接收方。完整验收或拒收定子中留存的环氧计入该实物账户，混合废物仍按实际废物流记录。
+
+- 选定流：分流收集的已固化电气绝缘环氧残余物
+- 流属性/单位：质量 / kg
+- 数量规则：每参考流的可归属记录质量。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_epoxy_component_issue`
+- 来源：ghgp-product-standard-2011
 
 ## 7. 分配与联产品处理
 
@@ -282,6 +327,7 @@ sync_with: pcr.en-US.md
 | `cp_cohort` | `contract_stator_conversion` | 适用性判定与服务完成 | 订单、收费及签署的工厂交接台账 | 场址、作业和单件编号，规格修订版，权属条款和物料所有权，单列加工费及已付发票编号，新件或使用状态，作业尝试，合格放行、验收与交还的编号和日期，不合格或扣留状态 | 将订单、客户物料台账、已支付的单列加工费、签署的放行和交还记录匹配到同一可追溯的完整定子。报告截止前处理重复项和待处置事项。 | item | 每次接收、处置和首次交还 | 声明的交还期间与所有有关作业尝试，包括更早的库存和作业记录 | 一个声明场址与一个定子类别和修订版 | 每参考流 | 订单及权属文件、单列费用证据、客户或其授权代表签署记录、唯一作业和定子核对表 |
 | `cp_materials` | `contract_stator_conversion` | 物料和保管交接核对 | 净重和库存台账 | 身份和所有者、物料与单件编号、期初和期末库存及在制品、接收及发出质量、皮重、退回及验收质量、内部回用、废弃量、测量不确定性 | 将经校准的净重及库存变化匹配到同一作业批次。通过可追溯实装记录追踪合格或不合格件所含物料质量，内部回用与跨边界交换分开。 | kg | 每次移动和库存结账 | 核算批次的全部匹配活动及相邻库存截点 | 声明场址内单独记账的作业台账 | 每参考流 | 校准和皮重记录、物料批次与定子核对表、闭合和未解释差额记录 |
 | `cp_energy` | `contract_stator_conversion` | 电力和可归属共享负荷 | 供电表与分项作业表计台账 | 时间戳、起止示值、表计编号及单位、场址供电方和地区、作业时段关联、共享池及完整驱动总量、排除的负荷 | 读取经核实的作业表计和按时间连续记录的共享表计，与工厂主表或购电量核对，解释未分配电量、计量时段及换算。 | kWh | 每个测量期间或作业时段及账期结束 | 同一核算批次内的全部加工时段，具同期工厂控制总量 | 实际声明场址及纳入的设备负荷池 | 每参考流 | 表计校准、账单或工厂总表对账、重叠时段核对和分配记录 |
+| cp_epoxy_component_issue | contract_stator_conversion | 实际树脂、独立供应的固化剂及实物去向 | 已批准绕组绝缘规格、供应商及批次记录、领用称量与废物台账 | 工单及零件编号、树脂与固化剂标签和批次、匹配规格、现行安全数据表及收料、所有权、去皮领用和可用退库、未混合及已混合的期初期末库存、涂用及固化批次、留存在制品及拒收件、分流废物状态和实际接收方 | 采用实际组分领用重量，并记录采用即用供货配方的情况。厂内追踪配制物至使用、保留库存或首次单独废物移交。分别识别未固化和已固化状态，并保留实际接收方证据。 | kg | 每次收料、领用、退回、固化、库存截点及相关实际移交 | 匹配的已验收及可归属批组作业，包括有记录的返工 | 声明的材料库房、加工工位及经核实的首个废物接收方 | 每参考流 | 供应商标签、匹配规格及安全数据表、经核实的称量或同批数量记录、库存和接收方追溯 |
 | `cp_disposition` | `contract_stator_conversion` | 待处置、返工、不合格件、残余物和排放 | 不合格记录、残余物联单及直接排放台账 | 作业或批次编号、日期、处置方式和状态、分流净质量、物料或化合物身份、废物类别和接收方、排放介质和计量基准、待处理数量 | 将重复作业关联至原作业，将转出量与接收方证据匹配，记录待处置和重新开启事件。适用时对直接排放采用实测或经许可的来源记录。 | kg | 每次事件或计量时段 | 所匹配的作业、处置记录及截止日对账 | 声明场址及经核实的转出去向 | 每参考流 | 签署的处置及接收方证据、适用时的许可或实测记录、库存核对及截止说明 |
 
 ### 计算规则
@@ -291,6 +337,7 @@ sync_with: pcr.en-US.md
 | `calc_cohort_count` | `completed_stator_service` | 按场址、订单和单件编号对期间内首次验收合格并交还的符合项去重计数。未解决的待处置件暂不计入分母，保留其作业和负荷，待结案时仅计入一次。重复检验、放行、交还记录和返工不增加计数。 | `cp_cohort`, `cp_disposition` | 核算批次内已完成服务的正数计数 | `un-cpc-3-0-notes-2025` |
 | `calc_quantity_intensity` | 所有清单行 | 完成适用的因果分配后，对同一核算批次的每一原子交换求和，再除以已完成服务的正数计数。分子仅计入一次可归属于同一已结案生产批次的早期尝试和最终报废件，包括自身未形成合格件的作业。未匹配及未结案作业单列并与场址总量核对。若没有符合条件的交付结案，保留该批次分子，并报告服务强度不可得。 | `cp_cohort`, `cp_materials`, `cp_energy`, `cp_disposition` | 经核对的每项服务原子交换量 | `ghgp-product-standard-2011` |
 | `calc_stock_closure` | 实体物料和定子交接 | 对每种物料，期初库存加接收量应与期末库存、未使用退回、验收件中的物料净量、按客户自有物料交还并有非废物去向记录的不合格件中的物料净量、其他经核实交接、分类废物及有单独证据的损失或排放闭合。在制品计入库存，内部回用只计一次。每项转出只对应一种处置方式，包括作为废物转出的不合格件。以有记录的物料组成核对合格件总净质量，与服务计数分开。调查超出有记录的合并测量不确定性的差额，不使用任意容差。 | `cp_materials`, `cp_disposition`, 验收件记录 | 各物料平衡及剩余差异原因 | `ghgp-product-standard-2011` |
+| calc_epoxy_component_balance | 电气绝缘环氧、固化剂及独立残余物 | 将每种实供组分的实测收料及期初库存，与期末库存、可用退料和可归属净耗用量核对。核实各配制批次并追踪验收件或拒收件留存量、暂存配制物、有据的各项处置及独立定量的释放。整套数量或厂内配制批次不重复计入供应。实供产品为单一物料时，按其实际归属实物流核算，不推算组分。各适用交换按 calc_cohort_count 中的正计数归一化。 | cp_epoxy_component_issue, cp_materials, cp_disposition, calc_cohort_count | 各可归属材料或废物的 kg 每完成服务件 | elantas-epoxylite-e234-c234, ghgp-product-standard-2011 |
 | `calc_power_control` | `grid_power_in` | 将作业表计和共享份额统一至同一电量基准。直接及分配后纳入的作业、其他作业和已披露差额的合计，应与各时段的场址实测池闭合。核对后的 kWh 按 3.6 MJ 每 kWh 换算一次。 | `cp_energy`, 同期场址记录 | 核验后的电量分子及披露的未分配电量 | `ghgp-product-standard-2011` |
 
 ### 数据质量要求
@@ -308,6 +355,7 @@ sync_with: pcr.en-US.md
 | `val_gate_proof` | 分类和参考流 | 无法证实全新完整专用定子、客户主要物料、连续权属、单列代加工费或首次验收并工厂交还的，判定不适用。按声明用途及排除条件核验批次范围。 | `un-cpc-3-0-notes-2025`, `un-isic4-2710`, `un-cpc-3-0-46131`, `usitc-hts-8503-2026` |
 | `val_count_burden` | 归一化 | 独立从符合条件的交还记录重建唯一的正服务计数，并将分子与同一已结案批次匹配，含可归属的返工和不合格件。确认只有 `completed_stator_service` 是定量参考，实体交接质量另列。 | |
 | `val_closure` | 物料及场址电力 | 核查期初和期末库存、称重证据、待处置件及处置记录。核对场址负荷池实测量，在判定完整前披露并调查未解释的库存或电量差额。分别验证实际发生交换、未发生的依据及去向。 | `ghgp-product-standard-2011` |
+| val_epoxy_component_fates | 电气绝缘投入、实际去向及有据排放 | 核实实际产品及适用时经批准的配套组分、实物独立领用、库存、固化状态及首个有据接收方。套件、组分及混合物核查只计一次，完整定子或混合废物内的成分不重复作为单独废物。实质性固化释放须依据相容的独立定量数据及实际物种、排口、时段和治理证据识别。 | elantas-epoxylite-e234-c234, ghgp-product-standard-2011 |
 | `val_readiness` | 原生交换绑定和下游用途 | 进行 TIDAS 绑定时验证原生流身份、类型及属性与单位的兼容性。物料流身份未解决、必要数量缺失，或权属和分母证据未解决时，将交付物标记为不完整。前景检查本身无法得出完整电动机清单、产品性能、合规或比较结论。 | |
 
 ## 10. 发布数据集画像
@@ -333,4 +381,6 @@ sync_with: pcr.en-US.md
 | `cpi-contract-manufacturing` | `extension_guidance` | CPI Manufacturing，合同制造服务，https://consultingpoint-tx.com/services/contract-manufacturing/ | 工业电动机合同制造、定子加工和接受客户供料选项的一手证据 |
 | `windtech-custom-stators` | `extension_guidance` | Windtech Inc. 服务介绍中的定制完整定子和定制叠片铁芯，https://www.windtech.com/index.php/services-2/ | 独立一手证据，说明工厂制造和检验完整定制定子，以及允许客户提供叠片 |
 | `eriks-actual-rewind-case` | `extension_guidance` | ERIKS，ERIKS Chesterfield 定子重绕案例，https://eriks.co.uk/en/know-how-hub/blogs/engineering-repair-replace/record-rewind-for-ERIKS-Chesterfield/ | 设备在役后实施定子维修的已记录案例，属于排除项 |
+| `elantas-industrial-motor-epoxy` | `literature` | [ELANTAS PDG，工业电机，Epoxylite 树脂，第 2–3 页](https://www.elantas.com/fileadmin/elantas/companies/elantas_pgd/products/sales_brochures/elantas_pdg_industrial_motors_brochure__8-12___2_.pdf#page=2) | 制造商确认定子浸渍工艺及不同的电气绝缘产品。实际新制定子适用性依据声明规格。 |
+| `elantas-epoxylite-e234-c234` | `literature` | [ELANTAS PDG，Epoxylite E 234 技术数据表 R02，第 2 页，供货材料](https://res.cloudinary.com/eisinc/image/upload/product/elantas-pdg-inc/E234APAIL_Brochure.pdf#page=2) | 制造商编写的数据表将 E 234 树脂及 C 234 固化剂识别为用于电机绕组浸渍的独立供货组分。实际工单应采用匹配的现行供应文件及车间实测。 |
 | `ghgp-product-standard-2011` | `standard` | 世界资源研究所及世界可持续发展工商理事会，《温室气体核算体系产品生命周期核算与报告标准》第 6 至 10 章，https://ghgprotocol.org/product-standard | 方法背景，涉及边界证据、前景清单原始记录、一致性及分配优先顺序 |

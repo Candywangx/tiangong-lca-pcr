@@ -122,7 +122,7 @@ sync_with: pcr.en-US.md
 
 ###### 固定设备液压油（`stationary_hydraulic_oil`）
 
-实际使用时，按固定设备实际领用和退库调整购入库存。由液体体积换算质量时，保留对应油品的实测密度及温度。
+实际使用时，按 planer_hydraulic_stock_fate 区分新油库存、回路留存、净补加、退回和废油去向。由液体体积换算质量时，保留对应油品的实测密度及温度。
 
 - 选定流：液压油
 - 流属性/单位：质量 / kg
@@ -266,6 +266,21 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：corrim-pnw-lumber-2020
 
+###### 送处理的固定刨光设备废液压油（`used_stationary_hydraulic_oil`）
+
+仅纳入本路线实际固定液压回路排出或有凭据捕集、且单独移交处理或回收的已使用液压油。机内留存、继续回用、退还及其他混合物流按实际去向记录。
+
+- 选定流：送处理的固定设备废液压油
+- 流属性/单位：质量 / kg
+- 数量规则：可归属且已证实单独移交的废油净质量除以同批正的首次验收实木净体积。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 m3 参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_planer_hydraulic_fate`
+- 来源：`corrim-pnw-lumber-2020`；`epa-used-industrial-hydraulic-oil`
+
 ##### 基本流
 
 ###### 排入室外空气的木粉尘（`wood_dust_to_air`）
@@ -302,6 +317,7 @@ sync_with: pcr.en-US.md
 | cp_release | planing | 验收及体积 | 成品板检验和放行台账 | 批次、板件或同规格分层、实际尺寸读数、合格件数、刨削面、缺陷及验收处置、首次放行时间、验收限值、抽样、含水率、净质量和皮重 | 用校准仪器测量成品实际尺寸并保存抽样框及检验。关联放行、复检、拒收和发运，避免重复计量首次验收。 | m; m3; kg; % | 每次放行及合同约定的抽检 | 研究批群的全部合格放行板材 | 刨削生产线的检验和放行关口 | 合计合格板的实测体积得 Q，保留成品质量及含水率用于核对 | 仪器标识及校准、测量尺寸及含水率的方法、公差、原始尺寸和件数、首次放行凭证 |
 | cp_operations | planing | 能源与采购投入 | 计量和领用台账 | 设备、生产线、运行批、时间戳、负载或待机状态、用电读数、相关支路风量和压力条件、领退料、供应来源、结算级供电总量 | 对同步电表时段积分并盘点领退；归属负担需要时记录设备实测负荷。与总供电和采购记录核对。 | kWh; h; m3/h; kg | 每次运行、计量时段或领用 | 同批群订单的调机、运行、返工和待机时段，包括期初在制品结转 | 刨削、除尘及边界内辅助设备；共用表须标识全部使用方 | 将原始数量归属至匹配放行批群，识别专用与共用负荷并与供应总量核对 | 计量边界图、覆盖率、校准、库存或审计记录和共用负荷差额 |
 | cp_residues | planing | 木材平衡、残余物及空气排放 | 残余物及排放台账 | 来源、物料、所有权、容器及批次标识、净质量、含水率、留存及离场库存、日期、处置及接收方；排放位置、粒径定义、浓度或估算依据、气量和运行时长 | 在收集及移交时扣减皮重称量并核对库存。将直接空气测量或排放源计算关联至运行及除尘状态，分别跟踪捕集和排放量。 | kg; %; mg/m3; m3; h | 每次移动及期末，按代表性运行状态确定监测时段 | 匹配批群整体，含库存变化 | 刨削和除尘设备至室外空气、保管或处理交接 | 按物料和实际去向汇总可归属净量；将排放时段对齐且勿重复计入捕集粉尘 | 称量凭证、交接或处理单据、监测覆盖率及不确定性、平衡差额 |
+| cp_planer_hydraulic_fate | planing | 固定液压回路的液压油存量和去向 | 设备及维修记录、油品规格、领用库存、称量和接收凭证 | 回路、油品等级、批次、温度和密度，期初期末供油库存及设备存量，实测补加、退回、回用、排出、捕集泄漏、净重、废物流和接收方，覆盖工单及归属依据 | 统一计量基准后分别核对供油库存与回路存量。验证各去向和取样或换算，保留跨期结转与差额。 | kg，保留原始体积、温度和密度 | 每次补充、维护、实际移交和期末核对 | 匹配设备服务期间与验收批组 | 本刨光路线使用的固定液压设备、存储和移交点 | 每 1 m3 参考流 | 油品及回路证据、计量基准和真实接收凭证 |
 
 ### 计算规则
 
@@ -311,6 +327,7 @@ sync_with: pcr.en-US.md
 | dry_wood_balance | 木材实物移交和残余物 | 核对期初库存加入料与期末库存加合格木材、退回未加工或不合格板、回收产出、废物及单独量化的木材损失。用各自有依据的含水率基准将各项质量换算为绝干质量，保留原始值。期初和期末在制品及相关负担仅归属一次，排除内部循环。将含水变化与无法解释的绝干木材差额分开。按有依据的现场测量不确定性调查差额并披露未解决差异。 | cp_custody; cp_release; cp_residues | 绝干质量平衡、核算得率和差额，单位 kg | usda-fpl-wood-moisture-2021; corrim-pnw-lumber-2020 |
 | attribute_utilities | 电网电力及实测运行投入 | 将匹配运行和待机时段的专用消耗与共用设施中未分表计量部分的有据份额相加。分配共用计量时段时，合计所有使用方同口径的实测需求指标，仅将本批群需求份额用于该计量总量。零需求时段以因果追踪或有记录的共用负荷归属处理，确保能源全额计入。核对需求和消耗总量。 | cp_custody; cp_operations | 可归属原单位总量及核对记录 | corrim-pnw-lumber-2020 |
 | normalize_once | 所有清单行 | 完成库存及计量核对后，各可归属分子 A_i 除以 Q，且只除一次。保留分子、Q、单位、覆盖率和不确定性。同一关口合格板材移交量在数值上为每参考流 1 m3。服务参考仍为独立交换。 | cp_custody; cp_release; cp_operations; cp_residues | 每 1 m3 参考流的清单数量 | |
+| planer_hydraulic_stock_fate | stationary_hydraulic_oil; used_stationary_hydraulic_oil | 先分别对账新油库存及回路期初期末存量、实际净补加、回收回用、退回和排出。记录有凭据的泄漏收集或其他去向及未解差额。实测体积仅按对应油品和温度的密度转成质量。留存油及已归属负荷按段结转，共用设备按实际服务的有据物理驱动量归属。仅确认移交的废油记录一次，并单列混合废物，不从补加或差额推断环境排放。按同批正的验收净实木体积归一化。 | cp_planer_hydraulic_fate; cp_operations; cp_residues; cp_release | 归属净油投入及各去向废油 kg | corrim-pnw-lumber-2020; epa-used-industrial-hydraulic-oil |
 
 ### 数据质量要求
 
@@ -348,5 +365,6 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [联合国统计司，CPC 3.0 解释性说明，2025 年 6 月 30 日](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf)，第 473 和 477 页；[木材制造服务子类](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/88311) | 第 88 部门的费用及所有权依据、适用的木材制造服务子类，以及独立的单板、人造板和木工服务子类。 |
 | unsd-isic4-wood-planing | official_guidance | [联合国统计司，ISIC Rev. 4，木材锯切和刨削](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/27/1610)，解释性说明 | 确认刨削属于木材制造活动，区别于人造板制造。该活动类别也可纳入干燥，适用的服务范围以 CPC 和所声明关口为准。 |
+| epa-used-industrial-hydraulic-oil | official_guidance | [美国环保署，废油类别参考表](https://www.epa.gov/hw/reference-table-question-what-used-oil) | 工业废液压流体作为管理实例。以场址实证确定分类与接收路径。 |
 | corrim-pnw-lumber-2020 | literature | [Milota 著、Puettmann 修订，CORRIM/AWC，美国太平洋西北地区针叶树锯材生产生命周期评价，2020 年 3 月](https://corrim.org/wp-content/uploads/2020/06/CORRIM-AWC-PNW-Lumber.pdf)，第 5.3.7 节，第 36 页刨削清单（表目录编号为表 10，正文页面印为表 11） | 支持拆分刨削阶段、首次验收前的操作、实际尺寸、木材平衡和含水率口径、除尘及残余物类别。报告的一体化工厂数据及含包装和发运的较宽关口仅作研究背景。 |
 | usda-fpl-wood-moisture-2021 | handbook | [Bergman，美国农业部林产品实验室，《木材手册》FPL-GTR-282，第 13 章](https://research.fs.usda.gov/treesearch/62261)，2021 年，含水率测定部分 | 解释干基与湿基含水率、烘干测定，以及含水率电测仪的树种和温度修正。 |

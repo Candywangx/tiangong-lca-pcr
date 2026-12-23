@@ -75,6 +75,8 @@ In the foreground records, declare the full grade-year duration, actual qualifie
 | `trip_service` | provider-managed transportation | Include the school's arranged buses and curriculum trip transportation, related loading and empty movements, and actual vehicle technology and support. Split out transport dedicated to after-school or other programmes. Exclude independent household travel and employee commuting. | `sfusd-transport`, `flynn-aftercare`, `ec-pef-2021` |
 | `separate_campus_use` | overlapping school uses | Separate pre-primary and secondary grades, after-school care and third-party community use even on the same campus. Assign causally shared baseline operations and custodial support to all beneficiary uses before normalizing the primary grade. Split co-located programmes by curricular offering and verified actual timetable. | `un-cpc3-2025`, `flynn-schedule`, `flynn-aftercare`, `ec-pef-2021` |
 | `treatment_boundary` | consumer products and facility discharges | Trace school and supplier freight, sewered wastewater, recyclables, organics, residual disposal and end-of-use electronics to the actual receiving routes. Use operating licenses, tickets and downstream inventory coverage where available. Identify primary on-site emissions separately from downstream treatment loads. | `mitchell-lca-2024`, `epa-school-health`, `sfusd-meals`, `ec-pef-2021` |
+| `inventory_applicability` | inventory exchanges across all processes | Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. No illustrative product has a default quantity. | `ec-pef-2021` |
+| `loaned_devices` | classroom devices loaned for home use | Include the attributable share of the device life cycle. Identify any documented school charging electricity included in the model and disclose independent household electricity use excluded from the boundary. | `ec-pef-2021` |
 
 ## 6. Process Inventory Structure
 
@@ -750,8 +752,6 @@ Record direct nitrous oxide from the operated diesel bus when measured or derive
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_school_routes`
 - Sources: `ec-pef-2021`
-
-Each listed material, utility, emission and waste stream is conditional on the documented physical route. Build the site inventory from verified identities, covering each additional ingredient, packaging component, fuel, refrigerant, combustion species and destination separately. For example, an alternative fleet drive or boiler fuel needs a corresponding exchange and emission profile, rather than quantities entered under an example fuel. Where classroom devices are loaned home, include the attributable device life-cycle share, identify any documented charged electricity modeled at school and disclose independent domestic electricity excluded from the scope. No illustrative product identifies a default amount.
 - Range: IPCC road diesel factor screen
   - Range role: QA guardrail (`qa_guardrail`)
   - Lower: 1.3

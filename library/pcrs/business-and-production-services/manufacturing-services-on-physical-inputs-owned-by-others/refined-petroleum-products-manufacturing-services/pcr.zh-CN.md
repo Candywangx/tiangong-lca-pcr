@@ -137,7 +137,7 @@ sync_with: pcr.en-US.md
 
 ###### 外供天然气（`imported_natural_gas`）
 
-用实测供量及匹配低位热值归属燃烧投入，实际排放分物种另记。
+记录可归属的外供天然气净量，包括有证据的门内不燃损失，扣除退回、外转和未耗库存。使用匹配的低位热值，独立核对实际燃烧量。
 
 - 选定流：外供天然气
 - 流属性/单位：能量 / MJ
@@ -151,7 +151,7 @@ sync_with: pcr.en-US.md
 
 ###### 外供炼厂燃料气（`imported_refinery_fuel_gas`）
 
-按匹配低位热值记录厂界外输入实测量，界内产生及耗用保留为内部流。
+按匹配低位热值记录可归属厂界外燃料气净输入，含有证据的门内不燃损失并扣除退回、外转及未耗库存。界内产气、回收及耗用沿原物流追溯。
 
 - 选定流：外供炼厂燃料气
 - 流属性/单位：能量 / MJ
@@ -369,7 +369,7 @@ sync_with: pcr.en-US.md
 
 ###### 排入大气的化石甲烷（`emitted_fossil_ch4_air`）
 
-对可归属排放源采用甲烷专项监测或有记录的场址估算，区分实际排放与移交或送火炬气量。
+对可归属源使用甲烷专项监测或匹配场址估算。区分燃烧后的甲烷残余与未点燃放散或泄漏，核对覆盖。气体回收、移交和火炬入口气量另行追踪。
 
 - 选定流：排入大气的化石甲烷
 - 流属性/单位：质量 / kg
@@ -380,6 +380,34 @@ sync_with: pcr.en-US.md
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：jrc-ref-bref-2015
+
+###### 排入大气的燃烧源氧化亚氮（`emitted_combustion_nitrous_oxide_air`）
+
+仅对门内有证据的炉或火炬燃烧采用适用的物种实测或因子。核实源类别、实际气质和燃烧状态。
+
+- 选定流：排入大气的燃烧源氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：以可归属的实测或计算排放质量除以同批组的净加工进料质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement, epa-refinery-flare-ghg
+
+###### 排入大气的燃烧源一氧化碳（`emitted_combustion_carbon_monoxide_air`）
+
+若炉或火炬尾气的排放物种基准、实际出口及工况有证据，计入实质性一氧化碳排放。
+
+- 选定流：排入大气的燃烧源一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：以可归属的实测或计算排放质量除以同批组的净加工进料质量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement, epa-ap42-industrial-flares
 
 ###### 排入大气的二氧化硫（`emitted_sulfur_dioxide_air`）
 
@@ -470,6 +498,7 @@ sync_with: pcr.en-US.md
 | cp_feed_stocks | integrated_residue_tolling | 进料实测质量与库存 | 校准仪表记录及储罐台账 | 仪表编号、累计量、密度、温度、水分和硫分、期初期末库存、未加工退料、回流及结转标记 | 读取校准后的净进料计量并与保管接收和库存核对 | kg、m3、kg/m3、kg/kg | 连续计量和每个库存期点 | 匹配报告批组 | 进料、库存和一体化转换接口 | 按进料计量间隔和等级累加一次，排除内部回流 | 校准资料、化验报告和签署的库存核对 |
 | cp_output_fates | integrated_residue_tolling | 验收联产品、返工料和残余物 | 放行、称量及去向记录 | 唯一出口和物流、毛重和皮重或密度与体积、质量、水分基准、所有人、去向、接收方、库存和返工凭证 | 每次交接配对实测净量与接收方验收或废物联单 | kg、m3、有证据时为 MJ | 每次交接或计量积分区间 | 含结转库存的匹配批组 | 首次移交客户或处理保管边界 | 按个别物流及去向归集，核对当期及结转量 | 仪表验证、化验证书、验收和联单 |
 | cp_utilities | integrated_residue_tolling | 公用工程和供应商边界 | 仪表、供应来源和账单台账 | 仪表及供应方、交付量和单位、期间、低位热值或蒸汽及回水状态、负荷总池、接收对象和覆盖范围 | 关联专用和共用计量与供应记录并追踪排除的用途 | kWh、MJ、kg、m3 | 各计量间隔及账单期间 | 批组所含全部活动 | 专用、共用及供应接口 | 直接归属专用消耗，核对共用份额和损失 | 仪表校准、注明日期的账单和归属工作表 |
+| cp_furnace_flare | integrated_residue_tolling | 炉、火炬及煤气去向 | 校准支路表计、流程图、炉和火炬事件日志 | 装置及出口、负荷或启停、燃烧状态、事件时段、气质及组成、参比状态和热值、供应及去向、回收、放散、火炬长明灯及补燃气、吹扫及助燃介质、控制和监测覆盖 | 分列减压炉、延迟焦化炉、火炬及其他实际源。用活动燃烧证据和下游分流核验计量。将火炬前回收、未点燃放散、真实燃烧和各助燃支路分开。共享事件以有证据的来源或因果用量归属。 | kg、参比状态 m3、MJ 和污染物 kg | 每个实测计量区间、工况或事件 | 相同批组，含可归属启停和异常事件 | 门内炉、火炬及气体终端出口 | 分流股、用途和源核对供应、实际燃烧与不燃去向 | 校准、气质及热值基准、点火和控制记录、源分配及监测覆盖 |
 | cp_environment | integrated_residue_tolling | 排放、处理和移交 | 监测及事件登记 | 来源或事件编号、控制设施、排气或排口、物种、流量、浓度、参考条件、检出和覆盖情况、与供应方的匹配 | 将排放监测和可归属事件估算与气体、废水和处理接口核对 | kg、m3，浓度按声明基准 | 监测区间、采样或事件 | 匹配批组，含可归属异常事件 | 点源、无组织排放源组、共用控制和受纳排口 | 按物种和环境介质归集，消除同源时段重复 | 监测质控、事件核算依据和供应方边界审核 |
 
 ### 计算规则
@@ -479,7 +508,8 @@ sync_with: pcr.en-US.md
 | calc_reference_mass | integrated_toll_service | 将已验收批组实际进入转换工序的校准净进料质量累加一次。与接收量加期初加工前库存、减期末加工前库存和未加工退料核对，列出实测库存修正及明确归属的损失。仅以正值的加工总量作分母。 | cp_feed_stocks, cp_custody_cohort | 经核实的加工进料质量，单位 kg | sweeny-signed-toll-2017, jrc-ref-bref-2015 |
 | calc_service_intensity | 所有清单行 | 将应归属批组交换量以其原始单位除以同批组的正值加工进料质量，后者以千克计。每参考流的服务交换量为一。保留归一化前实测批组总量和因子。 | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | 每 1 kg 参考流的原始单位交换量 | eu-pef-2021-2279 |
 | calc_reconcile | 实物质量、碳、硫及排口去向 | 在一致基准上，将投入量加期初库存与实测验收产出、已核算残余物、期末库存及可归属排放核对。适用时分别编制进料物料、公用工程供水、碳和硫台账。总边界核算有必要时纳入其他物料投入及氧气或空气。不得以总烟气质量或含水废液量代替进料衍生质量。分别报告无法解释的差异及测量不确定度。 | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | 各批组台账的核对结果和不确定度 | sweeny-signed-toll-2017, jrc-ref-bref-2015 |
-| calc_release_mass | 直接排放及处理表征 | 将匹配的体积和浓度在一致条件下相乘，或使用可核实的质量流率积分。明确实测物种和受纳环境介质。分别保留移交负荷和实测排放，并区分估算时段。 | cp_environment | 各排放物种或移交污染物的质量，单位 kg | jrc-ref-bref-2015 |
+| calc_fuel_and_flare | 炉及火炬燃料和工艺气体 | 将外供燃料净投入与真正进入燃烧的量分列。燃烧器或火炬读数须匹配活动燃烧时段和实际气质，并核对下游旁通、未燃吹扫、回收及退回。分开跟踪长明灯、补燃气、进火炬工艺气及助燃介质。记录长明灯状态，并核实同批气体和时段在火炬头处实际燃烧。内部回收及验收外供仍按原物流去向核算。实测各污染物排出量，或将实际燃烧活动量乘与燃料、装置、工况、控制和单位兼容的因子。天然气炉因子仅用于匹配的天然气工况。火炬须用与其设计、气体组成和实际事件相符的依据，验证因子基于入口或实际燃烧量。若排放因子已包含不完全燃烧，避免再作效率修正。未点燃放散、泄漏和未燃残余按实际终端去向核算。 | cp_furnace_flare, cp_utilities, cp_environment, calc_reconcile | 按装置及事件核实实际燃烧和不燃去向并计算直排 | jrc-ref-bref-2015, epa-ap42-natural-gas-combustion-supplement, epa-ap42-industrial-flares, epa-refinery-flare-ghg |
+| calc_release_mass | 直接排放及处理表征 | 将匹配的体积和浓度在一致条件下相乘，或使用可核实的质量流率积分。明确实测物种和受纳环境介质。分别保留移交负荷和实测排放，并区分估算时段。按物种、源、出口和时段核对汇总烟囱或共用火炬的覆盖，仅补入无重叠的归属量。对独立核实的净排空气体用匹配物种质量分数计算未燃气体排放。保持未证实质量及未覆盖时段为未决。 | cp_environment, cp_furnace_flare | 各排放物种或移交污染物的质量，单位 kg | jrc-ref-bref-2015 |
 | calc_joint_burdens | 共用设施负荷总池及下游商品视图 | 先将专用交换直接归属，再将剩余总池乘以有证据的物理份额。验证应归属及其他接收方份额与实际总池相符。建立下游商品视图时保留完整的已归属服务负荷，并记录单独的共同功能分配。 | cp_feed_stocks, cp_output_fates, cp_utilities, cp_environment | 可归属服务负荷、可选商品分配和敏感性结果 | eu-pef-2021-2279, jrc-refinery-allocation-2017 |
 
 ### 数据质量要求
@@ -522,6 +552,9 @@ sync_with: pcr.en-US.md
 | sweeny-filing-2017 | literature | [Phillips 66 Partners 2017 年 10 月 Form 8-K](https://www.sec.gov/Archives/edgar/data/1572910/000110465917061401/a17-23040_18k.htm)，第 1.01 项 | 披露将重质高硫原油渣油加工为液体产品及燃料级石油焦并收费的既有安排。 |
 | psxp-10k-2019 | literature | [Phillips 66 Partners 2019 年度 Form 10-K](https://www.sec.gov/Archives/edgar/data/1572910/000157291020000007/mlp-2019123110xk.htm)，2018 与 2017 年对比及附注 4 | 历史加工收入及其与委托加工协议的关系。 |
 | conocophillips-10k-2002 | literature | [康菲石油 2002 年度 Form 10-K](https://www.sec.gov/Archives/edgar/data/1163165/000095012903001563/h03367e10vk.txt)，Sweeny 炼厂、投资及附注 25 | 较早的运行及关联方加工费证据。 |
-| jrc-ref-bref-2015 | official_guidance | [欧盟委员会联合研究中心《矿物油和天然气炼制最佳可行技术参考文件》](https://publications.jrc.ec.europa.eu/repository/handle/JRC94879)，第 2.7、3.7、3.19、3.23–3.24 和 4.7 节 | 环境清单接口及能量、大气排放、废水和固体物料去向。 |
+| jrc-ref-bref-2015 | official_guidance | [欧盟委员会联合研究中心《矿物油和天然气炼制最佳可行技术参考文件》](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf#page=357)，第 2.7、3.7、3.19、3.23–3.24 和 4.7 节 | 环境清单接口及能量、大气排放、废水和固体物料去向。 |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [美国 EPA AP-42 §1.4 天然气燃烧](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，表 1.4-1、1.4-2 | 仅支持与装置、工况和气质相符的天然气燃烧中的一氧化碳和氧化亚氮。 |
+| epa-ap42-industrial-flares | official_guidance | [美国 EPA AP-42 §13.5 工业火炬](https://www.epa.gov/sites/default/files/2020-10/documents/13.5_industrial_flares.pdf)，§§13.5.1–13.5.3 | 火炬装置构成、实际燃烧条件和不完全燃烧产物。仅采用适用的火炬证据。 |
+| epa-refinery-flare-ghg | official_guidance | [美国 40 CFR §98.253(b) 炼厂火炬温室气体量化](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol23/pdf/CFR-2025-title40-vol23-sec98-253.pdf#page=1) | 区分火炬燃烧量、气热值或组成及分物种核算，须核验实际事件和因子。 |
 | eu-pef-2021-2279 | official_guidance | [欧盟委员会建议 (EU) 2021/2279](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)，附录 I 第 4.5 节 | 多功能处理层级、物理分配和模型披露。 |
 | jrc-refinery-allocation-2017 | literature | [Moretti 等，炼厂分配方法分析，JRC105041](https://publications.jrc.ec.europa.eu/repository/handle/JRC105041) | 证明炼厂产品分配受炼制产品、物理关系及建模选择影响。 |

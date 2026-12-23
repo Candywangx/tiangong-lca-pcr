@@ -206,6 +206,24 @@ process_inventory:
               source_ids:
                 - philips-performer-specification
             ranges: []
+        - row_id: owner_washable_exhaust_filter
+          role: "Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          name: "Owner-issued washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the separately received, BOM-matched original washable HEPA 13 exhaust-filter assembly installed or consumed during eligible first factory assembly. The actual grade and compatibility must be backed by the build record. A filter already included in the owner body is accounted in its BOM without a second input. A separately marketed spare is outside the service."
+          amount:
+            expression: "Verified kg of filter assemblies actually issued and consumed within the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
         - row_id: owner_dust_bag
           role: "Customer-owned vacuum cleaner dust bag"
           name: "Customer-owned vacuum cleaner dust bag"
@@ -357,6 +375,24 @@ process_inventory:
                 - biazet-assembly-service
             ranges: []
       waste:
+        - row_id: rejected_washable_exhaust_filter
+          role: "Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          name: "Discarded washable HEPA 13 exhaust filter assembly for the Philips Performer FC9170/67"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Count only a separately taken-out filter identified to the actual eligible assembly and independently accepted into waste. A filter left inside a discarded complete vacuum remains in the whole-appliance waste exchange."
+          amount:
+            expression: "Confirmed net kg of the independently transferred filter waste divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 item reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - philips-performer-specification
+            ranges: []
         - row_id: rejected_appliance_waste
           role: "Rejected complete canister vacuum cleaner sent to waste treatment"
           name: "Rejected complete canister vacuum cleaner sent to waste treatment"
@@ -436,7 +472,7 @@ dataset_production:
       process_id: "vacuum_factory_assembly"
       flow_role: "Owner kit, provider issues, appliance handback and material returns"
       record_type: "Inventory ledger, goods receipt, calibrated weighing and lot mass records"
-      raw_fields: "order; stock item; lot; owner; unit or lot ID; opening stock; receipt; issue; return; final disposition; closing stock; net mass; tare or item mass basis; accessory scope"
+      raw_fields: "order; stock item; lot; owner; unit or lot ID; opening stock; receipt; issue; return; final disposition; closing stock; net mass; tare or item mass basis; accessory scope; filter part number and maker data, BOM revision, separate issue or preassembly, actual installed, net mass or count and matched unit weight, retentions and unused returns or separately received waste"
       collection_method: "Reconcile transaction histories to physical stock and calibrated net weights or verified lot-specific weights. Join consumption and replacements to unit, order and final disposition"
       unit: "kg"
       frequency: "Each stock movement or documented weighable lot, plus opening and closing stock checks"
@@ -488,6 +524,16 @@ dataset_production:
       output: "Reconciled observed exchange amounts per service"
       source_ids:
         - eu-ilcd-general-lca
+    - id: reconcile_exhaust_filter
+      applies_to: "owner_washable_exhaust_filter; rejected_washable_exhaust_filter"
+      rule: "For the verified separately issued washable exhaust filter, reconcile inventory change and new issues to fitted quantities, distinct serviceable returns and evidenced rejects by part and revision. Measure net filter mass directly or multiply verified item count by net mass per item of the same lot. Use the actual receiver and remove no estimated amount from a mixed whole-appliance reject. Normalize the two eligible filter exchanges once against the same first accepted count."
+      inputs:
+        - cp_custody_stock
+        - cp_material_fates
+        - derive_service_count
+      output: "kg per first accepted complete unit"
+      source_ids:
+        - philips-performer-specification
     - id: attribute_and_normalize_energy
       applies_to: "factory_electricity"
       rule: "Sum dedicated attributable energy and each measured shared pool multiplied by the cohort's justified driver share. Driver share equals the measured eligible driver divided by the measured driver total for every benefiting job or activity in the window. Divide cohort energy by N, with MJ conversion only if required."
@@ -595,7 +641,7 @@ data_sources:
     used_for: "Boundary, inventory, attribution hierarchy and physical allocation guidance."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17d1ee7f5852474588ae323be1a9def222f00b68d2482347230e6d6e512c88b4"
+  source_sha256: "sha256:b70b11fa8e16b55338fe49c9023e17fc7b15d5013d4d4d0a9f85ecc9920b55ea"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6925"
@@ -646,16 +692,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23461"
+    - unit_id: "normative_25396"
       family: "allocation"
       span:
         start:
-          offset: 23461
-          line: 330
+          offset: 25396
+          line: 358
           column: 1
         end:
-          offset: 25632
-          line: 339
+          offset: 27567
+          line: 367
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| separate_custody_and_service | Service and physical flows | Attribute the site's conversion burden to the accepted manufacturing service. Carry customer-owned components, WIP and the returned appliance in the physical ledger. For an integrated product model, give the appliance its component inventory and the conversion service once each. The physical handback has no separately sold co-function. | `unsd-cpc3-notes-2025`, `eu-ilcd-general-lca` |\n| partition_measured_energy | Shared site resources | Prefer separate job readings, dedicated feeder data or separately measured intervals. Where a meter covers several orders or services, allocate the measured pool using justified causal physical records, such as measured load-weighted logged equipment occupation across all benefiting jobs. Document window boundaries, driver observations, eligible and ineligible shares, idle or standby treatment, conservation and sensitivity. Where physical attribution is unsupported, report a gap. Do not allocate by goods value or nominal equipment power. | `eu-ilcd-general-lca` |\n| attribute_pre_acceptance_attempts | Rework, rejected jobs and delayed releases | Capture actual attempts, repeated checks and irrecoverable rejects attributable to the cohort. Count an eligible reworked appliance once when accepted. For units still held at cut-off, carry their traced resource use forward or reconcile an explicit opening and closing burden, excluding them from the completed count. Assign a failed attempt only once by traceable causal cohort. A zero-acceptance cohort has no per-service result. | `biazet-assembly-service`, `eu-ilcd-general-lca` |\n| trace_waste_fate | Treatment and recovery | Charge documented waste handling and treatment linked to the cohort. Record returned usable stock separately, and require receiver and treatment evidence for any resource recovery claim. If a separately sold recovery output establishes a genuine co-function, disclose the boundary and method and reassess allocation before claiming a credit. | `eu-ilcd-general-lca` |\n\n"
       headings:
@@ -674,12 +720,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23461
-              line: 330
+              offset: 25396
+              line: 358
               column: 1
             end:
-              offset: 23501
-              line: 330
+              offset: 25436
+              line: 358
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -694,16 +740,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33692"
+    - unit_id: "normative_36539"
       family: "validation"
       span:
         start:
-          offset: 33692
-          line: 368
+          offset: 36539
+          line: 397
           column: 1
         end:
-          offset: 35628
-          line: 377
+          offset: 38475
+          line: 406
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligible_service | Eligibility and reference | Reject applicability when title to the principal components or issued appliance transfers to the provider, the assembly charge is not identifiable, the scope is limited to assembly of an accessory or replacement module, or the product is outside the declared dry household configuration. Mark missing or insufficient fee, title or release evidence as unresolved and withhold a qualified dataset result. | `unsd-cpc3-notes-2025`, `unsd-isic4-2750`, `biazet-assembly-service` |\n| validate_gate_and_count | Quantitative reference and custody | Confirm one unit ID per accepted first factory handback. Cross-check conformance, written acceptance authority and physical transfer. Require a positive N over the same cohort as the inventory and reconcile separately reported physical goods with the counted units. Reject counts based on intake, cartons, attempted builds, retests or dispatch alone. | `biazet-household-appliances`, `biazet-assembly-service` |\n| validate_stock_and_power | Inventory coverage | Check opening/closing stock, owner physical receipts, separately identified provider inputs, actual metered consumption, treatment, timing and net mass bases. For shared loads verify each assigned share, total coverage and reproducibility. Flag unreconciled stock, physical plus service double counting, unsupported zeroes, nameplate-energy estimates and unjustified allocation. | `eu-ilcd-general-lca` |\n| validate_residuals_and_limits | Output scope and quality | Check actual custody transfer or waste disposition and treatment references. Reject speculative recovery credits or duplicated returns in waste. Report absent data and qualifiers as coverage gaps. Review unresolved native flow matches before using the dataset as interoperable guidance. | `eu-ilcd-general-lca` |\n\n"
       headings:
@@ -722,12 +768,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33692
-              line: 368
+              offset: 36539
+              line: 397
               column: 1
             end:
-              offset: 33714
-              line: 368
+              offset: 36561
+              line: 397
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -785,106 +831,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_custody_and_service"
       identity_kind: "explicit"
-      unit_id: "normative_23461"
+      unit_id: "normative_25396"
       source_span:
         start:
-          offset: 23574
-          line: 334
+          offset: 25509
+          line: 362
           column: 1
         end:
-          offset: 24023
-          line: 334
+          offset: 25958
+          line: 362
           column: 450
     - pointer: "/allocation_rules/1"
       rule_id: "partition_measured_energy"
       identity_kind: "explicit"
-      unit_id: "normative_23461"
+      unit_id: "normative_25396"
       source_span:
         start:
-          offset: 24024
-          line: 335
+          offset: 25959
+          line: 363
           column: 1
         end:
-          offset: 24647
-          line: 335
+          offset: 26582
+          line: 363
           column: 624
     - pointer: "/allocation_rules/2"
       rule_id: "attribute_pre_acceptance_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_23461"
+      unit_id: "normative_25396"
       source_span:
         start:
-          offset: 24648
-          line: 336
+          offset: 26583
+          line: 364
           column: 1
         end:
-          offset: 25216
-          line: 336
+          offset: 27151
+          line: 364
           column: 569
     - pointer: "/allocation_rules/3"
       rule_id: "trace_waste_fate"
       identity_kind: "explicit"
-      unit_id: "normative_23461"
+      unit_id: "normative_25396"
       source_span:
         start:
-          offset: 25217
-          line: 337
+          offset: 27152
+          line: 365
           column: 1
         end:
-          offset: 25630
-          line: 337
+          offset: 27565
+          line: 365
           column: 414
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_service"
       identity_kind: "explicit"
-      unit_id: "normative_33692"
+      unit_id: "normative_36539"
       source_span:
         start:
-          offset: 33787
-          line: 372
+          offset: 36634
+          line: 401
           column: 1
         end:
-          offset: 34320
-          line: 372
+          offset: 37167
+          line: 401
           column: 534
     - pointer: "/validation_rules/1"
       rule_id: "validate_gate_and_count"
       identity_kind: "explicit"
-      unit_id: "normative_33692"
+      unit_id: "normative_36539"
       source_span:
         start:
-          offset: 34321
-          line: 373
+          offset: 37168
+          line: 402
           column: 1
         end:
-          offset: 34797
-          line: 373
+          offset: 37644
+          line: 402
           column: 477
     - pointer: "/validation_rules/2"
       rule_id: "validate_stock_and_power"
       identity_kind: "explicit"
-      unit_id: "normative_33692"
+      unit_id: "normative_36539"
       source_span:
         start:
-          offset: 34798
-          line: 374
+          offset: 37645
+          line: 403
           column: 1
         end:
-          offset: 35252
-          line: 374
+          offset: 38099
+          line: 403
           column: 455
     - pointer: "/validation_rules/3"
       rule_id: "validate_residuals_and_limits"
       identity_kind: "explicit"
-      unit_id: "normative_33692"
+      unit_id: "normative_36539"
       source_span:
         start:
-          offset: 35253
-          line: 375
+          offset: 38100
+          line: 404
           column: 1
         end:
-          offset: 35626
-          line: 375
+          offset: 38473
+          line: 404
           column: 374
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -913,27 +959,27 @@ normative_context:
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23461"
+      unit_id: "normative_25396"
       source_span:
         start:
-          offset: 23461
-          line: 330
+          offset: 25396
+          line: 358
           column: 1
         end:
-          offset: 23501
-          line: 330
+          offset: 25436
+          line: 358
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33692"
+      unit_id: "normative_36539"
       source_span:
         start:
-          offset: 33692
-          line: 368
+          offset: 36539
+          line: 397
           column: 1
         end:
-          offset: 33714
-          line: 368
+          offset: 36561
+          line: 397
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -942,5 +988,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17d1ee7f5852474588ae323be1a9def222f00b68d2482347230e6d6e512c88b4"
-  generated_content_sha256: "sha256:549abfb55d87e89b5772f1139326dc02aefd6e2fd5b41bb8d62adacd2468e354"
+    sha256: "sha256:b70b11fa8e16b55338fe49c9023e17fc7b15d5013d4d4d0a9f85ecc9920b55ea"
+  generated_content_sha256: "sha256:ffabd268301c7238f4e9c077f49e546a29b87980c7202002f8ef0676815023ea"

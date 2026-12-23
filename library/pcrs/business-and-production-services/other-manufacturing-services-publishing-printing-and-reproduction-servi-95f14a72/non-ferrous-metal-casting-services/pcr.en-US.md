@@ -123,7 +123,7 @@ Reconcile interval bills and meters to attributable uses including site controls
 
 ###### Purchased natural gas (`natural_gas`)
 
-Include if attributable fuel is supplied to this route. Record billed energy or documented volume and its conversion basis, and distinguish unrelated use.
+Include gas used by this route and documented attributable nonburn losses. Under reconcile_gas_supply_and_burn reconcile supply metering, retained or returned gas, actual burn and other uses, preserving the heating-value basis for MJ.
 
 - Selected flow: Pipeline natural gas at the foundry supply point
 - Flow property / unit: Energy / MJ
@@ -285,7 +285,7 @@ Use metered wastewater transfers to the actual receiving system. Record its dest
 
 ###### Direct fossil carbon dioxide (`fossil_co2_air`)
 
-Include attributable direct fossil fuel emissions when applicable. Use measured loads or actual fuel activity with a documented source-specific factor, basis and uncertainty. Account for fuel production upstream separately.
+Use quantify_actual_gas_release for evidenced fossil-origin CO2 from actual gas-fired equipment. Where another attributable fossil fuel is evidenced, quantify it on its measured or compatible fuel-specific basis. Reconcile common-outlet and fuel supply coverage so the same release is counted once.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -299,7 +299,7 @@ Include attributable direct fossil fuel emissions when applicable. Use measured 
 
 ###### Nitrogen oxides from attributable combustion (`nox_air`)
 
-Record where attributable combustion releases nitrogen oxides. Use representative measured loads or a justified estimate with documented factor and actual activity. Preserve the reporting basis as nitrogen dioxide equivalents and verify native flow compatibility for that basis.
+Record where attributable combustion releases nitrogen oxides. Use representative measured loads or a justified estimate with documented factor and actual activity. Apply quantify_actual_gas_release to verify outlet coverage. Preserve the reporting basis as nitrogen dioxide equivalents and verify native flow compatibility for that basis.
 
 - Selected flow: Nitrogen oxides as nitrogen dioxide to air
 - Flow property / unit: Mass / kg
@@ -311,9 +311,54 @@ Record where attributable combustion releases nitrogen oxides. Use representativ
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-foundries-bat-2024
 
+###### Methane from actual natural gas firing (`gas_combustion_methane`)
+
+Include for actual gas-fired equipment serving eligible runs when representative outlet data or a compatible factor supports methane. Record fuel origin and separately resolve the fate of evidenced nonburn gas.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from actual natural gas firing (`gas_combustion_nitrous_oxide`)
+
+Include for actual firing with measurements or a factor compatible with the device, duty and control state. Keep N2O separate from NOx reported as NO2.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Carbon monoxide from actual natural gas firing (`gas_combustion_carbon_monoxide`)
+
+Use representative gas-firing outlet evidence, or a compatible source factor for uncovered intervals when justified. Reconcile casting and burner contributions before adding any separately estimated combustion load to a common-outlet total.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributed mass of the released species by positive net first-accepted blank mass of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_actual_gas_firing`
+- Sources: `epa-ap42-natural-gas-combustion`
+
 ###### Measured airborne dust (`emitted_dust`)
 
-Quantify the measured filterable dust discharge with representative records, aligned gas volume and concentration bases and disclosed coverage. Maintain a separate record when the method covers condensable species. Keep size fractions or identified constituents separate without counting overlapping particulate mass twice.
+Quantify the measured filterable dust discharge with representative records, aligned gas volume and concentration bases and disclosed coverage. Maintain a separate record when the method covers condensable species. Keep size fractions or identified constituents separate without counting overlapping particulate mass twice. Distinguish melting, casting and combustion dust by actual measurement coverage. Count any combustion particulate already covered by a measured common outlet once.
 
 - Selected flow: Filterable particulate matter to air
 - Flow property / unit: Mass / kg
@@ -346,6 +391,7 @@ Maintain the standalone ledgers below even when native exchange identities are u
 | cp_site | toll_casting | utility and consumable attribution | interval meter and issue ledger | Supply and meter identity; readings, units, coverage and time; applicable region, voltage, fuel basis; purchased materials, issues and stocks; served assets, duty and load; direct and shared usage; abatement activity and attributable time | Synchronize intervals to orders; cross-check metering against bills and stock movement; trace controls and common usage; document any justified physical driver | kWh; MJ; m³; kg | Interval read and material issue; reconcile at period close | Prior and current attributable activity for release cohort | Foundry operations and relevant site utility and control systems | Sum direct and physically attributed use by exchange; preserve independent supply totals and residual | Meter calibration, scope diagram, bills, records and allocation sensitivity |
 | cp_residue | toll_casting | residue reconciliation and fate | mass, composition and disposition ledger | Residue type, source lot, net mass, measured or documented alloy or aluminium content where needed, internal return, owner handback, reject status, container and custody, outlet and actual treatment | Weigh and segregate streams, keep initial and final disposition, verify receiver and source-matched composition basis, and reconcile residue stocks | kg | Each disposition and stock close | All cohort residue events and carried stock | Origin at foundry through treatment or custody handoff evidence | Sum distinct net departures by fate and retain internal moves separately | Consignment records, analytical or composition evidence and downstream fate |
 | cp_emissions | toll_casting | actual releases | discharge, monitoring and factor ledger | Source and receiving compartment; abatement state, representative sampling times, concentrations and compatible volumes or mass loads; detection limit; fugitive scope; direct fuel activity and factor evidence if used | Match monitored and estimated releases to operating intervals, check reference-condition consistency, identify unmapped outlets and estimated gaps without representing them as measured zero | kg; concentrations and gas or water volume in documented units | Each sample or supported estimation interval | Representative operating states and release cohort | Site emission points and identified fugitive sources | Sum attributed loads by substance and compartment and retain uncertainty and coverage | Original monitoring reports, method, calibration, time match, applicability and factor provenance |
+| cp_actual_gas_firing | toll_casting | Actual supplied gas, fuel burned and release attribution | Supply records, burner metering and run log, outlet measurements or factor documentation | equipment, fuel supply and outlet IDs, runs served, grade and composition, supply metering and period, standard-volume temperature and pressure or heating value basis, active firing and load, start and stop, controls and nonburn fates, speciated measured values or factor and applicable category | Match the supply and submeters to active firing periods and reconcile purge, bypass, gas returns, losses and unrelated operations. Link eligible measurements or factors to the same unit and operating state and record common-outlet coverage. | MJ or standard m³ with documented basis, and kg of emitted gas | Each operating and monitoring interval | Attributable operation, rework and traceable carryover | Actual gas-fired equipment serving the casting route and its release points | per 1 kg reference flow | Calibration and meter coverage, fuel and heating-value evidence, firing and control records, representative measurements or verifiably applicable factors |
 
 ### Calculation Rules
 
@@ -355,6 +401,8 @@ Maintain the standalone ledgers below even when native exchange identities are u
 | reconcile_metal | physical metal | Reconcile incoming charge and opening stocks with closing stocks, accepted blanks, unused returns, rejected or diverted exits and evidenced losses. Keep compatible internal returns within the cohort balance and track across cohorts with carried mass and burdens. If dross, captured dust or other residues include non-metal mass, document their gross amounts independently and use a consistent evidenced aluminium basis as needed for closure. Compare the residual with a tolerance supported by weighing, assay and coverage uncertainty and investigate an exceedance. | cp_custody; cp_release; cp_residue; cp_emissions | Physical balance with separately disclosed aluminium basis, unresolved residual and uncertainty | jrc-foundries-bref-2024; eu-foundries-bat-2024 |
 | attribute_site | utilities, consumables and releases | Sum direct use and reconciled shares across the relevant intervals for all served operations. Preserve overlap controls for meter totals and emission streams. For concentration data, integrate compatible representative volume and concentration over the matched monitoring interval with a documented unit conversion and justified representativeness; scale only with an evidenced activity relationship. | cp_site; cp_emissions | Attributable totals, residual and coverage by exchange | eu-foundries-bat-2024 |
 | normalize_release | all inventory rows | After reconciling the cohort, divide each attributable total A_i once by Q. The physical blank transfer also gives 1 kg per reference flow at this gate and is disclosed separately as a transfer. Preserve the totals and denominator. | cp_custody; cp_release; cp_site; cp_residue; cp_emissions | Inventory amount per 1 kg reference flow | |
+| reconcile_gas_supply_and_burn | natural_gas | On a common basis reconcile gas supplied and opening stock against actual burn, other uses, documented nonburn losses, returns and closing stock. Use burner readings as actual burn only during evidenced firing and with downstream nonburn fates reconciled. Supply MJ covers attributable burn and documented nonburn losses. Trace loss fate separately. | cp_actual_gas_firing; cp_site; cp_release | Attributable gas supply MJ and fuel actually burned by device and interval | epa-ap42-natural-gas-combustion; eu-foundries-bat-2024 |
+| quantify_actual_gas_release | fossil_co2_air; nox_air; gas_combustion_methane; gas_combustion_nitrous_oxide; gas_combustion_carbon_monoxide | Prefer representative measured mass for the matched outlet, species and interval. For paired flow and concentration, align wet or dry status, reference temperature and pressure and any oxygen correction before integrating under attribute_site. Fill only uncovered species and intervals with actual fuel burned times a factor matching the fuel, equipment, duty and controls, converting to the required standard volume or higher/lower heating-value basis. Count common-outlet measurements once, resolving source shares where evidenced and disclosing remaining gaps and estimation uncertainty. Use a supply-only background when direct firing is inventoried separately. Exclude nonburn losses from firing estimates and BAT concentration limits from factor use. Normalize under normalize_release. | cp_actual_gas_firing; cp_emissions; reconcile_gas_supply_and_burn | Attributable net kg released by species, equipment or actual outlet | epa-ap42-natural-gas-combustion; eu-foundries-bat-2024 |
 
 ### Data Quality Requirements
 
@@ -391,4 +439,5 @@ Maintain the standalone ledgers below even when native exchange identities are u
 | --- | --- | --- | --- |
 | unsd-cpc3-2025 | official_guidance | [United Nations Statistics Division, CPC 3.0 Explanatory Notes, 30 June 2025](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf), pp. 213, 481 and 485–488; [Subclass 89320](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/89320) | Light and other non-ferrous casting services, the intermediate goods description, and nearby ferrous casting and fee-based recovery boundaries. |
 | jrc-foundries-bref-2024 | official_guidance | [European Commission JRC, Smitheries and Foundries BREF, JRC140209](https://publications.jrc.ec.europa.eu/repository/handle/JRC140209), Ch. 2, especially §§ 2.2.6.2 and 2.2.7 | Route distinction and records for foundry activities, internal returns and residual monitoring; no transfer of process settings or typical values. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.3, 1.4.5 and Tables 1.4-1 and 1.4-2 | Natural gas firing species and factor bases. Use a compatible factor only for a matching unit type, fuel, operating condition and control basis. |
 | eu-foundries-bat-2024 | official_guidance | [Commission Implementing Decision (EU) 2024/2974, Annex](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32024D2974), BAT 2, 7, 10, 12, 29 and 43, and Table 1.11 | Environmental inventory, energy and residue records, and monitoring context for relevant channelled releases. Applicability and measured quantities are site-specific. |

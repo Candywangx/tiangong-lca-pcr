@@ -293,6 +293,79 @@ process_inventory:
               source_ids:
                 - jrc-ceramic-bref
             ranges: []
+        - row_id: body_hydrogen_fluoride_air
+          role: "Clay-body hydrogen fluoride to air"
+          name: "Clay-body hydrogen fluoride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use this HF-specific row only for a material atmospheric release supported by the declared body and the actual electric firing and identified outlet. Aggregate fluoride or fluorine in the clay alone does not establish HF mass."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+                - monfort-electric-firing-fluorine-2008
+            ranges: []
+        - row_id: body_sulfur_dioxide_air
+          role: "Clay-body sulfur dioxide to air"
+          name: "Clay-body sulfur dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material SO₂ where the sulfur-bearing body, firing evidence and identified species at the actual outlet support it. Preserve aggregate SOₓ reporting as evidence if the SO₂ share is unresolved."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+        - row_id: body_carbon_monoxide_air
+          role: "Clay-body carbon monoxide to air"
+          name: "Clay-body carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO where the body chemistry or organic constituents actually produce an independently supported outlet load during the electric bisque cycle."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
+        - row_id: body_hydrogen_chloride_air
+          role: "Clay-body hydrogen chloride to air"
+          name: "Clay-body hydrogen chloride to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material HCl only when the actual chloride-bearing body, firing and outlet evidence support a species-specific atmospheric release."
+          amount:
+            expression: "Divide the verified attributable atmospheric mass by the matched net accepted cooled mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - jrc-ceramic-bref
+            ranges: []
 allocation_rules:
   - rule_id: allocate_direct_loads
     applies_to: "Dedicated energy and support"
@@ -361,8 +434,8 @@ dataset_production:
       process_id: "bisque_order"
       flow_role: "Conditional site exchanges, treatment and direct releases"
       record_type: "Issue, stock, disposal, sampling and analytical records"
-      raw_fields: "Item identity, mass or native unit, actual consumption, captured and direct release quantities by substance, origin and compartment, body and run link, downstream receiver and uncertainty"
-      collection_method: "Link nonoverlapping measurements, batch-specific analysis or compatible documented evidence to each material or release. Distinguish captured waste, direct air releases and upstream power emissions"
+      raw_fields: "Item identity, mass or native unit, actual consumption, captured and direct release quantities by substance, origin and compartment, body grade and lot chemistry, loaded mass and kiln position, firing curve and atmosphere, sampling and vent coverage, control and final outlet, species concentration and matched exhaust volume and bases, downstream receiver, uncertainty and detection limits"
+      collection_method: "Match body lot, measured or demonstrably comparable run, and discharge interval to species and control. Distinguish retention in the body, captured waste, direct air releases and upstream power emissions"
       unit: "kg or recorded compatible unit"
       frequency: "Each material issue and disposition, and representative verified measurements for relevant releases"
       temporal_coverage: "The same cohort or a demonstrably comparable documented sampling interval"
@@ -400,6 +473,17 @@ dataset_production:
       source_ids:
         - jrc-ceramic-bref
         - jrc-ef-bisque
+    - id: calc_kiln_body_release
+      applies_to: "Clay-body releases during actual electric bisque"
+      rule: "Use a representative species mass from the final air outlet, or multiply concentration by net discharged volume for the same outlet and interval on matching reference conditions and convert to kg. Use a comparable event factor times measured dry loaded mass or its documented activity only where body composition, loading, firing curve, kiln atmosphere and outlet control match. Deduct evidenced retention or capture only from a gross estimate on a matching species and interval basis, and avoid a second deduction from monitored net mass. Reconcile shared runs using a supported species-specific physical driver and retain unresolved shares. Convert the confirmed HF fraction of a fluorine mass using the molecular mass ratio only when chemical evidence establishes its HF form and fraction. Keep other evidenced material releases by actual species and air outlet. Retain unresolved aggregate fluoride, total VOC and below-detection results as evidence. Trace dehydroxylation water, other moisture, mineral CO₂, organic carbon release and solid residues separately. No species quantity follows from the unexplained firing mass difference."
+      inputs:
+        - cp_release_and_support
+        - cp_clay_ledger
+        - cp_kiln_energy
+      output: "Attributable verified atmospheric species masses for the cohort"
+      source_ids:
+        - jrc-ceramic-bref
+        - monfort-electric-firing-fluorine-2008
     - id: calc_reference_intensity
       applies_to: "Attributable inventory of the same cohort"
       rule: "Divide each attributable exchange total by the matched positive net accepted cooled kg. Carry the original numerator unit, any verified conversion, the accepted mass and covered period with the result."
@@ -408,6 +492,7 @@ dataset_production:
         - cp_clay_ledger
         - cp_kiln_energy
         - cp_release_and_support
+        - calc_kiln_body_release
       output: "Separately normalized exchanges per 1 kg reference flow"
       source_ids:
         - unsd-cpc30-ceramic
@@ -510,15 +595,19 @@ data_sources:
     used_for: "Independent electric first bisque for completely dry external work with a separate charge and distinct glaze service."
   - id: "jrc-ceramic-bref"
     type: "official_guidance"
-    reference: "[European Commission JRC, Ceramic Manufacturing Industry BREF, 2007](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/cer_bref_0807.pdf), sections 1.4, 3.1.1.2.3 and 3.3.6"
-    used_for: "Industrial qualitative context for body-related emissions and energy. Use workshop-specific records for any emission or quantity."
+    reference: "[European Commission JRC, Ceramic Manufacturing Industry BREF, 2007](https://mepr.gov.ua/wp-content/uploads/2023/05/cer_bref_eng.pdf#page=117), §§3.1.1.2.1–3.1.1.2.7, printed pp. 89–91"
+    used_for: "Conditional HF, SO₂, CO, HCl and other body-release mechanisms. Workshop quantities require compatible species and outlet evidence. Industrial fuel factors do not apply to the electric kiln."
+  - id: "monfort-electric-firing-fluorine-2008"
+    type: "literature"
+    reference: "[Monfort et al., Evolution of fluorine emissions during the fast firing of ceramic tile, 2008](https://doi.org/10.1016/j.clay.2007.03.001), electric laboratory batch trials"
+    used_for: "Qualitative evidence of fluoride evolution in electrically heated bodies. Tile trial composition, species fractions, conditions and quantities do not substitute for workshop data."
   - id: "jrc-ef-bisque"
     type: "official_guidance"
     reference: "[European Commission JRC, Understanding Product Environmental Footprint and Organisation Environmental Footprint Methods, 2022](https://publications.jrc.ec.europa.eu/repository/handle/JRC129907)"
     used_for: "Exchange-specific attribution, preference for subdivision, physical allocation and data quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:145dae68e8ffda0233d5e6a200e5b66f579bd1d8e78acb92339a6411437efaed"
+  source_sha256: "sha256:7b4abbc9dc76d7d13340203f463b03da928826ef2f0ca3606d3d5ebc82359802"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7226"
@@ -569,16 +658,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18978"
+    - unit_id: "normative_21883"
       family: "allocation"
       span:
         start:
-          offset: 18978
-          line: 234
+          offset: 21883
+          line: 290
           column: 1
         end:
-          offset: 21651
-          line: 243
+          offset: 24556
+          line: 299
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_direct_loads` | Dedicated energy and support | Use nonoverlapping measured intervals for attributable kiln and support and distinguish kiln, active ventilation and other in-scope support meter boundaries. Assign job-specific setup, restart, cleanup, attributable idle intervals and failed loads directly when isolated. Reconcile other workshop activity and leave general standby or an unassigned remainder explicitly outside the service or unresolved according to evidence. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `allocate_shared_kiln` | Compatible mixed-customer electric bisque loads | Assign every loaded job to a compatible measured run with a single documented load and energy-accounting interval. Use the job's net dry loaded mass relative to all jobs, including provider and failed pieces, only where body behavior, article geometry and loading are sufficiently comparable for mass to explain load share. For different geometry use a measured occupied load-space or another physical driver only if its relationship to the measured load is demonstrated. If no defensible share exists, separate the runs or report allocation as unresolved. Reconcile assigned shares to the measured shared load including attributable setup, cooling support and empty capacity. Keep fee units, nominal capacity and unfired returns outside the physical loaded-job shares. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `allocate_failed_attempts` | Replacements, damage and stock | Tie failed work, controlled restarts before acceptance and any eligible new dry replacement piece to their responsible order and record the actual event. Keep their relevant energy, material loss and treatment burden even if they earn no accepted mass. Count a unique article once, at accepted first handback. A physically re-fired article falls outside this scope. Keep fully unsuccessful orders visible and allocate no fictitious service quantity to them. | `georgies-custom-firing`; `jrc-ef-bisque` |\n| `allocate_residual_fates` | Ownership and treatment | Keep each documented material outcome in one fate, including retained stock, usable owner return, rejects handed back for retention and rejects sent to actual treatment. Separate an owner return for use from an owner-directed treatment transfer. Keep physically retained material until destination is documented. Use no automatic avoided-production credit. An intentionally produced second useful output requires separate review of multifunctionality. | `unsd-cpc30-ceramic`; `jrc-ef-bisque`; `jrc-ceramic-bref` |\n\n"
       headings:
@@ -597,12 +686,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18978
-              line: 234
+              offset: 21883
+              line: 290
               column: 1
             end:
-              offset: 19018
-              line: 234
+              offset: 21923
+              line: 290
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -617,16 +706,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29795"
+    - unit_id: "normative_34348"
       family: "validation"
       span:
         start:
-          offset: 29795
-          line: 272
+          offset: 34348
+          line: 329
           column: 1
         end:
-          offset: 31860
-          line: 282
+          offset: 36413
+          line: 339
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_service` | Job admission | Require dry shaped unglazed ornaments of one declared commercial stoneware body, continuous external title, proof of separately paid workshop service, first electric firing and an accepted actual handback. Exclude any job missing one of these required facts from quantified applicable coverage. | `unsd-cpc30-ceramic`; `georgies-bisque-intake`; `viva-electric-bisque`; `yuniku-stoneware-firing`; `embassy-ornament-firing` |\n| `validate_mass_and_cohort` | Reference and raw observation | Check the positive net cooled accepted mass against unique piece identities, taring and handback evidence. Check that load and stock identities and original mass states are preserved. The kg service basis and separate count must agree with the underlying records. | `georgies-bisque-intake`; `jrc-ef-bisque` |\n| `validate_meter_and_allocation` | Reported energy and other shared burdens | Check meter boundary, site and matching intervals, physical driver and complete shared denominator. Reconcile all assigned and unassigned quantities to the measured totals. Unresolved significant shared use prevents complete qualification. | `viva-electric-bisque`; `jrc-ef-bisque` |\n| `validate_disposition_and_release` | Material and elementary flows | Check closing stocks, segregated transfers, actual recipients and treatment routes. Check that uncovered sources and any unassigned mass difference remain explicit. Substantiated releases require compatible material evidence, atomic identity and receiving compartment. | `jrc-ceramic-bref`; `jrc-ef-bisque` |\n| `validate_output_link` | Native dataset or owner's study | Verify the reference and conditional atomic exchange identities before native use. Keep customer goods and the service distinct, with the upstream and off-site treatment links counted once. Disclose skipped or inconclusive checks and hold unresolved required checks for review. | `unsd-cpc30-ceramic`; `jrc-ef-bisque` |\n\n"
       headings:
@@ -645,12 +734,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29795
-              line: 272
+              offset: 34348
+              line: 329
               column: 1
             end:
-              offset: 29817
-              line: 272
+              offset: 34370
+              line: 329
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -721,119 +810,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_direct_loads"
       identity_kind: "explicit"
-      unit_id: "normative_18978"
+      unit_id: "normative_21883"
       source_span:
         start:
-          offset: 19091
-          line: 238
+          offset: 21996
+          line: 294
           column: 1
         end:
-          offset: 19620
-          line: 238
+          offset: 22525
+          line: 294
           column: 530
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared_kiln"
       identity_kind: "explicit"
-      unit_id: "normative_18978"
+      unit_id: "normative_21883"
       source_span:
         start:
-          offset: 19621
-          line: 239
+          offset: 22526
+          line: 295
           column: 1
         end:
-          offset: 20511
-          line: 239
+          offset: 23416
+          line: 295
           column: 891
     - pointer: "/allocation_rules/2"
       rule_id: "allocate_failed_attempts"
       identity_kind: "explicit"
-      unit_id: "normative_18978"
+      unit_id: "normative_21883"
       source_span:
         start:
-          offset: 20512
-          line: 240
+          offset: 23417
+          line: 296
           column: 1
         end:
-          offset: 21079
-          line: 240
+          offset: 23984
+          line: 296
           column: 568
     - pointer: "/allocation_rules/3"
       rule_id: "allocate_residual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_18978"
+      unit_id: "normative_21883"
       source_span:
         start:
-          offset: 21080
-          line: 241
+          offset: 23985
+          line: 297
           column: 1
         end:
-          offset: 21649
-          line: 241
+          offset: 24554
+          line: 297
           column: 570
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_service"
       identity_kind: "explicit"
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 29890
-          line: 276
+          offset: 34443
+          line: 333
           column: 1
         end:
-          offset: 30361
-          line: 276
+          offset: 34914
+          line: 333
           column: 472
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 30362
-          line: 277
+          offset: 34915
+          line: 334
           column: 1
         end:
-          offset: 30734
-          line: 277
+          offset: 35287
+          line: 334
           column: 373
     - pointer: "/validation_rules/2"
       rule_id: "validate_meter_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 30735
-          line: 278
+          offset: 35288
+          line: 335
           column: 1
         end:
-          offset: 31097
-          line: 278
+          offset: 35650
+          line: 335
           column: 363
     - pointer: "/validation_rules/3"
       rule_id: "validate_disposition_and_release"
       identity_kind: "explicit"
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 31098
-          line: 279
+          offset: 35651
+          line: 336
           column: 1
         end:
-          offset: 31477
-          line: 279
+          offset: 36030
+          line: 336
           column: 380
     - pointer: "/validation_rules/4"
       rule_id: "validate_output_link"
       identity_kind: "explicit"
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 31478
-          line: 280
+          offset: 36031
+          line: 337
           column: 1
         end:
-          offset: 31858
-          line: 280
+          offset: 36411
+          line: 337
           column: 381
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -862,27 +951,27 @@ normative_context:
           column: 226
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18978"
+      unit_id: "normative_21883"
       source_span:
         start:
-          offset: 18978
-          line: 234
+          offset: 21883
+          line: 290
           column: 1
         end:
-          offset: 19018
-          line: 234
+          offset: 21923
+          line: 290
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29795"
+      unit_id: "normative_34348"
       source_span:
         start:
-          offset: 29795
-          line: 272
+          offset: 34348
+          line: 329
           column: 1
         end:
-          offset: 29817
-          line: 272
+          offset: 34370
+          line: 329
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -891,5 +980,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:145dae68e8ffda0233d5e6a200e5b66f579bd1d8e78acb92339a6411437efaed"
-  generated_content_sha256: "sha256:811694e04789e1bfae54b2ee5d479e36141f3aff3cb0e59f3d79ec8a2c55408f"
+    sha256: "sha256:7b4abbc9dc76d7d13340203f463b03da928826ef2f0ca3606d3d5ebc82359802"
+  generated_content_sha256: "sha256:645094293643bbdea490ec9c5c96b9ea7db37a5f5874c62d1887b181f0f760da"

@@ -170,6 +170,44 @@ process_inventory:
                 - etchells-splices-2018
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: polyester_open_reel_leader
+          role: "Uncoated polyester open-reel leader tape"
+          name: "Uncoated polyester open-reel leader tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the ordered configuration has documented uncoated polyester leader fitted to the eligible finished reel. Verify actual suitable width, grade and mass independently of coated tape."
+          amount:
+            expression: "Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-recorder-polyester-leader
+                - etchells-splices-2018
+            ranges: []
+        - row_id: polyester_adhesive_splicing_tape
+          role: "Polyester-backed pressure-sensitive open-reel splicing tape"
+          name: "Polyester-backed pressure-sensitive open-reel splicing tape"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include when the assembly uses a documented separately issued polyester-backed pressure-sensitive splice. Inventory the whole adhesive article on the observed supplied basis. Do not add an assumed adhesive or record a splice falsely as coated tape."
+          amount:
+            expression: "Attributable verified net kg issued for the matched cohort and consumed, including the corresponding separately documented losses, divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - smith-kettlewell-reel-splice
+                - etchells-splices-2018
+            ranges: []
         - row_id: finishing_reel
           role: "Empty open reel issued to finish the tape"
           name: "Open magnetic audio-tape reel"
@@ -328,6 +366,25 @@ process_inventory:
                 - jrc-ilcd-2010
             ranges: []
       waste:
+        - row_id: discarded_polyester_leader
+          role: "Separately discarded uncoated polyester leader offcuts"
+          name: "Discarded uncoated polyester open-reel leader tape"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Record the confirmed actual waste transfer of separately weighed uncoated leader. Leader retained on a fitting, returned, or already represented in a mixed discard is excluded from this transfer."
+          amount:
+            expression: "Net kg of the verified separate leader waste transfer attributable to the cohort divided by L."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - american-recorder-polyester-leader
+                - etchells-splices-2018
+            ranges: []
         - row_id: discarded_tape_trimmings
           role: "Discarded magnetic tape offcuts"
           name: "Discarded coated magnetic tape offcuts"
@@ -416,7 +473,7 @@ dataset_production:
       process_id: "tape_conversion"
       flow_role: "reel and packaging supplies"
       record_type: "Issue, stock and transfer ledger"
-      raw_fields: "Order or shared-store key, input identity, count, actual tare or unit mass, opening, receipts, closing, in-use status, returns and destinations"
+      raw_fields: "Order or shared-store key, input identity, count, actual tare or unit mass, opening, receipts, closing, in-use status, returns and destinations Record whether each fitted leader and splice was actually supplied under the order, supplier and backing/adhesive article, width, fitted or cut length, measured mass basis, unused returns, retained inventory and separate terminal trim or mixed scrap."
       collection_method: "Trace issues and actual net usage by distinct article or material. Reconcile reel supplies and temporary packaging separately"
       unit: "item or kg as recorded"
       frequency: "Each issue, transfer and stock close"
@@ -469,6 +526,18 @@ dataset_production:
       source_ids:
         - etchells-splices-2018
         - jrc-ilcd-2010
+    - id: c_leader_splice
+      applies_to: "polyester_open_reel_leader; polyester_adhesive_splicing_tape; discarded_polyester_leader"
+      rule: "For each confirmed distinct article reconcile beginning stock and receipts against ending stock, unused returns, fitted amounts and documented rework, trim or other losses. Determine kg by direct net weighing or matching length times width times verified areal mass for that article. Match separate waste to the receiving record and count mixed coated/leader scrap once at the linked receiver. Do not add leader or splice mass or length to the coated balance or L. Divide each actual study-specific total by positive L once."
+      inputs:
+        - cp_supplies
+        - cp_outlets
+        - c_length
+      output: "kg per accepted coated metre"
+      source_ids:
+        - american-recorder-polyester-leader
+        - smith-kettlewell-reel-splice
+        - etchells-splices-2018
     - id: c_supplies
       applies_to: "reel and packaging inputs and transfers"
       rule: "Use actual issues into order custody plus opening attributable stock, less closing stock and unused returns, for attributable consumption. Retain gross inputs, returns, reusable movements and identifiable waste separately where they cross the boundary. Reconcile counted articles with actual article-specific masses when changing units."
@@ -577,6 +646,14 @@ data_sources:
     type: "literature"
     reference: "[Wayne Etchells, Converting Quarterly, Q2 2018, pp. 54–56](https://metlon.com/wp-content/uploads/2021/06/material-splices-1.pdf)"
     used_for: "Converter-authored trade article on customer or third-party parent rolls, order and lot documentation and quality records."
+  - id: "american-recorder-polyester-leader"
+    type: "literature"
+    reference: "[American Recorder Technologies, REC-1004 product specification](https://www.americanrecorder.com/products/1-4-x-1000-ft-white-leader-tape)"
+    used_for: "Identifies one polyester leader article. Verify actual supply, width and grade for the matched order."
+  - id: "smith-kettlewell-reel-splice"
+    type: "literature"
+    reference: "[Smith-Kettlewell Eye Research Institute, Splicing and Editing Open-Reel Audio Tape](https://www.ski.org/sktf-spring-1982/)"
+    used_for: "Identifies open-reel splice tape with a polyester backing. Does not establish application width, adhesive formulation or quantities for the studied job."
   - id: "metlon-custody"
     type: "literature"
     reference: "[Metlon, About](https://metlon.com/about/)"
@@ -591,7 +668,7 @@ data_sources:
     used_for: "Foreground inventory subdivision, shared burdens, data quality and documentation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:69bdf5d82a3c61e24a4fe51e6abc50605c59bd3cd8264a6f6cc8d94ce24ae30b"
+  source_sha256: "sha256:3be4eaaec47bf1b8575b34394f051c3f502e84bf62c2a160711fa76a9d88425d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7899"
@@ -642,16 +719,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21018"
+    - unit_id: "normative_23621"
       family: "allocation"
       span:
         start:
-          offset: 21018
-          line: 289
+          offset: 23621
+          line: 331
           column: 1
         end:
-          offset: 22433
-          line: 297
+          offset: 25036
+          line: 339
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | eligible and other orders | Subdivide by metered equipment, source interval and identifiable order use. Attribute consumption of startup, integral checks, job-specific waiting, failed work and rework to the job that caused it. Keep separately identifiable activities for other grades, orders and out-of-scope production outside the chosen cohort. | jrc-ilcd-2010; etchells-splices-2018 |\n| a_shared | shared workshop quantity | Subtract separately attributable quantities from the source total. Distribute only the attributable shared remainder using evidence of physical demand such as time by measured comparable load, with all relevant users in the denominator. Reconcile the source total and report the unassigned fraction and uncertainty. | jrc-ilcd-2010 |\n| a_residuals | returns, waste and possible co-output | Owner stock and reusable core returns remain traceable custody transfers. Treat discarded coated tape by actual documented destination. Require a separately evidenced useful disposition, function and compatible quality before modeling any co-output. Prefer subdivision, then a documented relevant physical relationship for genuine shared burdens. Disclose the chosen study method and avoid automatic scrap credits or allocation by fee. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -670,12 +747,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21018
-              line: 289
+              offset: 23621
+              line: 331
               column: 1
             end:
-              offset: 21058
-              line: 289
+              offset: 23661
+              line: 331
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -690,16 +767,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31661"
+    - unit_id: "normative_35310"
       family: "validation"
       span:
         start:
-          offset: 31661
-          line: 330
+          offset: 35310
+          line: 373
           column: 1
         end:
-          offset: 33310
-          line: 339
+          offset: 36959
+          line: 382
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | order and stock | Require the actual separately paid conversion, customer title throughout, eligible new and previously unrecorded coated input, distinct finished width, ordered grade and recorder-ready open reels. Reject recording, formatting, erasure, used media and merchant supply as eligible service activity. | unsd-cpc3-2025; unsd-cpc3-47530; unsd-isic4-2680; metlon-toll-case |\n| v_length_gate | audio_tape_conversion_service | Check both physical handback and authenticated first acceptance for each matched reel, positive net L, a single format and grade, and consistent measured units. Reject repeat entries and references based on gross parent metres, nominal or billed length, count alone, held or rejected tape, or test specimens. | etchells-splices-2018; metlon-custody |\n| v_closure | inventory and waste | Reconcile measured inputs, output, carryover, owner returns and waste for the matched cohort. Check for independent tare, the actual disposition, evidenced attribution and one normalization per exchange. Unexplained material differences or unresolved material flows make completeness inconclusive. | jrc-ilcd-2010; etchells-splices-2018 |\n| v_native | native links, release evidence and comparison | Require verified native exchange identities and compatible properties before claiming a bound native model. Compare datasets only with compatible format, grade, accepted basis, gate, attribution and evidence coverage. Require characterized release evidence before assigning a direct elementary flow. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -718,12 +795,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31661
-              line: 330
+              offset: 35310
+              line: 373
               column: 1
             end:
-              offset: 31683
-              line: 330
+              offset: 35332
+              line: 373
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -794,93 +871,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21018"
+      unit_id: "normative_23621"
       source_span:
         start:
-          offset: 21131
-          line: 293
+          offset: 23734
+          line: 335
           column: 1
         end:
-          offset: 21531
-          line: 293
+          offset: 24134
+          line: 335
           column: 401
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21018"
+      unit_id: "normative_23621"
       source_span:
         start:
-          offset: 21532
-          line: 294
+          offset: 24135
+          line: 336
           column: 1
         end:
-          offset: 21905
-          line: 294
+          offset: 24508
+          line: 336
           column: 374
     - pointer: "/allocation_rules/2"
       rule_id: "a_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_21018"
+      unit_id: "normative_23621"
       source_span:
         start:
-          offset: 21906
-          line: 295
+          offset: 24509
+          line: 337
           column: 1
         end:
-          offset: 22431
-          line: 295
+          offset: 25034
+          line: 337
           column: 526
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31661"
+      unit_id: "normative_35310"
       source_span:
         start:
-          offset: 31756
-          line: 334
+          offset: 35405
+          line: 377
           column: 1
         end:
-          offset: 32153
-          line: 334
+          offset: 35802
+          line: 377
           column: 398
     - pointer: "/validation_rules/1"
       rule_id: "v_length_gate"
       identity_kind: "explicit"
-      unit_id: "normative_31661"
+      unit_id: "normative_35310"
       source_span:
         start:
-          offset: 32154
-          line: 335
+          offset: 35803
+          line: 378
           column: 1
         end:
-          offset: 32554
-          line: 335
+          offset: 36203
+          line: 378
           column: 401
     - pointer: "/validation_rules/2"
       rule_id: "v_closure"
       identity_kind: "explicit"
-      unit_id: "normative_31661"
+      unit_id: "normative_35310"
       source_span:
         start:
-          offset: 32555
-          line: 336
+          offset: 36204
+          line: 379
           column: 1
         end:
-          offset: 32929
-          line: 336
+          offset: 36578
+          line: 379
           column: 375
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_31661"
+      unit_id: "normative_35310"
       source_span:
         start:
-          offset: 32930
-          line: 337
+          offset: 36579
+          line: 380
           column: 1
         end:
-          offset: 33308
-          line: 337
+          offset: 36957
+          line: 380
           column: 379
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -909,27 +986,27 @@ normative_context:
           column: 263
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21018"
+      unit_id: "normative_23621"
       source_span:
         start:
-          offset: 21018
-          line: 289
+          offset: 23621
+          line: 331
           column: 1
         end:
-          offset: 21058
-          line: 289
+          offset: 23661
+          line: 331
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31661"
+      unit_id: "normative_35310"
       source_span:
         start:
-          offset: 31661
-          line: 330
+          offset: 35310
+          line: 373
           column: 1
         end:
-          offset: 31683
-          line: 330
+          offset: 35332
+          line: 373
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -938,5 +1015,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:69bdf5d82a3c61e24a4fe51e6abc50605c59bd3cd8264a6f6cc8d94ce24ae30b"
-  generated_content_sha256: "sha256:addfa6f2e4106404708dd628a8568f5f5069d247c2fa97bed51c39365a5640cd"
+    sha256: "sha256:3be4eaaec47bf1b8575b34394f051c3f502e84bf62c2a160711fa76a9d88425d"
+  generated_content_sha256: "sha256:8b4eb48cef828079dad1fa7af42ad862d9e99b4a7e34b04b7befab5845ac7d00"

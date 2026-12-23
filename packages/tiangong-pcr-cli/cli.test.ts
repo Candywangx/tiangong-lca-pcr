@@ -350,6 +350,20 @@ test("resolve prints deterministic classification mapping as JSON", () => {
   match(result.next_command, /--format json/);
 });
 
+test("resolve returns both restored CPC 99000 and newly authored CPC 92200 on the live catalog", () => {
+  for (const [code, id] of [
+    ["99000", "pcr.community-social-and-personal-services.services-provided-by-extraterritorial-organizations-and-bodies.services-provided-by-extraterritorial-organizations-and-bodies"],
+    ["92200", scaffoldPcrId],
+  ] as const) {
+    const result = json(runCli(["resolve", "--classification", "cpc:3.0:" + code, "--format", "json"]));
+    assert.equal(result.resolution_status, "mapped");
+    assert.equal(result.coverage_status, "mapped");
+    assert.equal(record(result.mapping).pcr_id, id);
+    assert.equal(record(result.mapping).mapping_type, "narrower");
+    assert.equal(record(result.pcr).id, id);
+  }
+});
+
 test("resolve returns retired classification leaves as known unmapped coverage", (t) => {
   const root = createCatalogFixture(t, "92200");
   const page = json(runCliAtRoot(root, [

@@ -151,6 +151,21 @@ If used, allocate recorded cotton polishing-wheel consumption from stock or actu
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard-2011`
 
+###### Separately issued jewellery polishing-compound bar (`jewellery_polishing_compound_bar_in`)
+
+Apply when a separate polishing-compound bar is actually issued to buff or polish the eligible yellow-gold band. Record the issued product, lot, abrasive identity, carrier and as-supplied state where verifiable. Keep distinct formulations separate. A cotton wheel or preloaded supplied article does not establish a separate compound input.
+
+- Selected flow: Jewellery polishing-compound bar
+- Flow property / unit: Mass / kg
+- Amount rule: Net stock-reconciled bar draw attributable to eligible polishing, including documented unusable discard, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_band_polishing`
+- Sources: `osborn-jewellery-polishing-bars`; `niosh-jewellery-manufacturing`
+
 #### Outputs
 
 ##### Product flows
@@ -269,9 +284,69 @@ If discarded, record the attributable net mass, known metal contamination and ac
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghg-product-standard-2011`
 
+###### Separately dispatched spent jewellery polishing compound (`spent_jewellery_polishing_compound_waste`)
+
+Use for separately collected and weighed spent compound actually sent to a verified recipient. Record its form and assay any supported metal fraction. If the material stays on a spent wheel, is carried in captured dust or is mixed into another measured shipment, keep that mass within the actual containing stream. Track reusable returns and held stock separately.
+
+- Selected flow: Spent jewellery polishing compound waste
+- Flow property / unit: Mass / kg
+- Amount rule: Measured attributable net mass of the separate managed transfer divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_band_polishing`
+- Sources: `osborn-jewellery-polishing-bars`; `epa-arts-jewellery`
+
+###### Separately dispatched aqueous residue from integrated band polishing cleanup (`spent_band_polishing_rinse_waste`)
+
+Use only when actual preparation for first handback includes an attributable aqueous cleanup of the polished band and the spent liquid is separately weighed and dispatched for documented treatment or recovery. Record the actual cleaning medium and determine the representative metal content if claimed. Solids removed and weighed separately must be separated from the remaining liquid mass. Exclude unrelated bath liquids and later refinishing; never infer an environmental discharge from liquid management.
+
+- Selected flow: Spent aqueous cleanup liquid from yellow-gold band polishing
+- Flow property / unit: Mass / kg
+- Amount rule: Measured attributable net mass of the separate managed transfer divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_band_polishing`
+- Sources: `gemoro-polish-residue-cleaning`; `epa-arts-jewellery`
+
 ##### Elementary flows
 
-Add an atomic elementary flow only when its substance, receiving compartment and amount have site evidence. Retain the evidence for capture and offsite transfer, and report an unresolved discharge pathway where measurement cannot establish a release or its absence.
+###### Filterable PM10 from band polishing released outdoors (`band_polishing_filterable_pm10_air`)
+
+Use for independently evidenced, size-compatible filterable PM10 actually discharged outdoors from the eligible band polishing stage after any operating controls. Verify the final outlet, time coverage and source attribution, including any directly released portion if separately verified. Retain the recorded total particulate mass separately from its assayed fractions.
+
+- Selected flow: Filterable PM10 from yellow-gold band polishing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable mass of outdoor filterable PM10 divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_band_polishing`
+- Sources: `niosh-jewellery-manufacturing`; `epa-arts-jewellery`; `epa-method-201a`
+
+###### Assayed particulate gold from band polishing released outdoors (`band_polishing_particulate_gold_air`)
+
+Use only where a representative assay of an actual outdoor source sample establishes particulate gold mass expressed as Au in a documented size fraction from the covered band polishing. Verify the assay on the sampled matrix, source coverage and associated discharge volume. Match any reported equivalent concentration or fraction to its actual sampled basis. Do not use incoming alloy grade, collector dust chemistry or a job-metal shortage as ambient Au evidence.
+
+- Selected flow: Particulate gold as Au to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable discharged particulate Au mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_band_polishing`
+- Sources: `epa-arts-jewellery`; `osha-particulate-element-assay`
+
+Add an atomic elementary flow only when its substance, receiving compartment and amount have site evidence. Record actual polishing cleanup water and separately issued cleaners by their actual supply identities, quantities and fates. Retain the evidence for capture and offsite transfer, and report an unresolved discharge pathway where measurement cannot establish a release or its absence.
 
 ## 7. Allocation and Co-product Handling
 
@@ -293,6 +368,7 @@ Maintain these standalone site ledgers with a shared deidentified job identifier
 | `cp_job_metals` | `band_fabricate_release` | Received gold, released net band mass, returned metal and stock | Job metal ledger and calibrated balance record | Tag and alloy grade, form, opening and closing stocks, raw and tare readings with units, scale calibration and resolution, accepted band net mass, unused returns, recoverable solids, rejects, remakes, timestamps and receiving lot or party | Apply segregated job identification at intake. Weigh net intake, actual accepted finished band without packaging, each return or discard and the closing job stock. Maintain separate work-in-process and residue holdings without treating internal movement as an additional boundary crossing. Verify material compatibility from documented alloy evidence. | kg net mass, original reading unit retained | Each stock cutoff, receipt, disposition and accepted handback | Opening stock through final closure or declared closing stock for the same order | Segregated intake, workbench, stock and transfer points at the declared workshop | Use one physical record per outward fate. Reconcile on the same documented metal basis across the job and report any unsupported difference. | Calibration and tare records appropriate to the job mass, alloy documentation, movement tags, custody receipts and documented disposition |
 | `cp_job_utilities` | `band_fabricate_release` | Metered and allocated utilities and workshop supplies | Meter intervals, equipment duty logs and stock issues | Meter, time and unit, served equipment, start and end reads, intervals, loads and occupied durations, other jobs, standby and setup, extraction coverage, consumed supply identity and amount | Record direct metering first and then the shared remainder. Reconcile with the parent meter, match equipment activity to the job or group of comparable jobs and validate load or airflow evidence. Document stock issue and actual consumption for identifiable supplies. | kWh for electricity, measured carrier or material unit for each other input, time and load in their observed units | Each matched meter interval, equipment event and attributable stock issue | Operating, setup, cleaning, idle and finishing intervals that serve the scoped order or matched group | Workshop circuits and applicable shared supports with attribution documented | Sum direct and defensible physical shares once for each separately recorded utility or material. Disclose unserved periods and unresolved shares. | Raw timed metering, coverage diagram or register, calibration or equipment evidence, reconciliation and sensitivity of attributed shares |
 | `cp_fates_and_release` | `band_fabricate_release` | Residue, recoverable material and verified releases | Residue receiving records, custody receipts and site observations | Job tag, material and physical state, separate residue gross mass and supported metal content, collection point, fate, custody party, date and treatment receipt, outlet and method for actual releases, limitations | Record actual transfer and custody outcome by individual material. For heterogeneous dust or used consumables, document sampling or assay and its uncertainty before computing the contained metal. Characterize measured direct releases with the applicable site data, receiving compartment and uncertainty. Investigate an unexplained difference as a gap. | kg by stream and measured metal basis, original assay and monitoring units retained | Each collection, stocktake, transfer or monitored event | Matched job period and documented subsequent transfer, with carried stock identified | Workshop capture points and first receiving custody or measured receiving environment | Reconcile collected, returned, discarded, held and independently evidenced released mass as distinct outcomes. Track residue fate and upstream or downstream links once. | Actual custody acknowledgement or treatment receipt, calibrated weighing, assay coverage or site monitoring, detection limits and uncertainty |
+| `cp_band_polishing` | `band_fabricate_release` | Separately issued compound, polishing residues and actual outdoor PM10/Au | Workbench, stock, capture, transfer and discharge records | Job and band ID, actual finishing operation, wheel and compound lot/formulation, opening and closing stock, issues, returns, capture and bypass, separate waste net weight and custody recipient, actual outlet and receiving compartment, sample time, discharge volume, fraction and laboratory Au assay including basis and detection limits | Trace identified unit materials and actual polishing to closed accepted jobs and actual separate material fates. Observe capture, recirculation and final outdoor outlet separately. At shared collectors and exhausts use disjoint intervals or independently justified attribution. | kg, original assay unit, mg/m3 and compatible m3 | Each issue, separate transfer and observed outlet interval | Matched active process and release coverage through eligible cohort close | Declared finishing area, receiving treatment and actual outdoor outlet | per reference flow | Supply and job records, separate transfer and weight, tared measurement, verified outlet matching, sample matrix, blanks and assay validation |
 
 ### Calculation Rules
 
@@ -300,7 +376,8 @@ Maintain these standalone site ledgers with a shared deidentified job identifier
 | --- | --- | --- | --- | --- | --- |
 | `count_accepted_services` | service denominator | Count the distinct eligible orders with a unique, documented first accepted workshop handback of one band. Use the same order tags when accumulating attributable exchange totals and normalize only with a positive count. | cp_title_release, accepted job and band IDs, signed or logged handback, period cutoff | N, accepted service items | `unsd-cpc-3-2025`, `petra-customer-gold-band` |
 | `assign_shared_electricity` | workshop_electricity | For each matched interval, subtract non-overlapping directly measured loads from the parent total. Multiply the measured shared remainder by the job's physical weight and divide by the sum of weights for all users in that interval. Add directly attributed energy and the interval shares once. | cp_job_utilities, matched parent and disjoint direct reads, observed load and duration weights, allowable idle basis | job-attributable electricity in kWh with coverage and uncertainty | `ghg-product-standard-2011` |
-| `normalize_job_exchange` | all inventory rows | Divide the attributable exchange total by positive N for the same cohort and period. Preserve the numerator unit and apply the same normalization basis to service and physical records. | exchange quantities, supported shared portions, matched eligible cohort, N | quantity per reference flow with the original numerator unit | `ghg-product-standard-2011` |
+| `calculate_band_polishing_fates` | Actual compound use, managed residues, filterable PM10 and assayed particulate gold | Compound net use equals attributable opening source stock plus assigned receipts minus closing stock and usable returns, with internal reissues canceled. Use each net separately transferred waste mass once and record the supported constituent content independently. For an outdoor source use measured released mass or multiply matching outlet PM10 or Au concentration by discharged air volume with the same physical basis and interval and convert to kg. Use an assayed fraction times independently verified total only for the same representative outlet material and size basis. When Au is contained in a PM10 total, identify it as the subset; never add the same mass to the total a second time. Reconcile retained stock, custody returns, treatment, recirculation and actual outdoor release without applying collection efficiency twice. Only the supported gold content enters the elemental metal ledger. Retain gaps and do not infer emissions from that ledger's difference. Apply the original accepted-band normalization once. | `cp_band_polishing`, `cp_job_metals`, `cp_fates_and_release`, `cp_title_release` | Attributable net input and waste masses, directly supported ambient mass and Au fraction, and gaps | `niosh-jewellery-manufacturing`, `epa-arts-jewellery`, `epa-method-201a`, `osha-particulate-element-assay` |
+| `normalize_job_exchange` | all inventory rows | Divide the attributable exchange total by positive N for the same cohort and period. Preserve the numerator unit and apply the same normalization basis to service and physical records. | exchange quantities including calculate_band_polishing_fates, supported shared portions, matched eligible cohort, N | quantity per reference flow with the original numerator unit | `ghg-product-standard-2011` |
 | `reconcile_job_metal` | metal amounts and fate | Compare opening stock plus weighed received metal with closing stock plus accepted band, unused material returned, recovered material transferred, rejects and residues transferred, and any independently supported direct release on the same mass basis. When streams contain other matter, use the supported alloy-equivalent or elemental gold content consistently across all terms and state basis and uncertainty. Leave unexplained difference visible and distinguish it from a measured release. | cp_job_metals, cp_fates_and_release, net weights, stock, material scope, assay and custody evidence, uncertainty | job metal difference and documented uncertainty by chosen mass basis | `crown-job-metal-custody`, `ghg-product-standard-2011` |
 
 ### Data Quality Requirements
@@ -345,4 +422,10 @@ Maintain these standalone site ledgers with a shared deidentified job identifier
 | stephen-einhorn-custody | extension_guidance | [Stephen Einhorn, Knowledge Base, bespoke jewellery](https://www.stepheneinhorn.co.uk/pages/knowledge-base) | Individual customer gold batches, unused-metal return or agreed disposition, with extra supplier metal possible in its wider offering. |
 | victoria-jeweller-labour | extension_guidance | [Victoria Jeweller, Frequently Asked Questions, remodelling and custom design](https://www.victoriajeweller.com.au/faq-custom-jewellery-designers) | Separate labour charge for a simple new design with customer gold, distinct from the trade-in route. |
 | crown-job-metal-custody | extension_guidance | [Crown Jewelry Casting, Terms and Precious Metal & Customer Materials Policy](https://www.crownjewelrycasting.com/legal) | Commercial practices for weighed customer material receipts, job-level processing records for weights, returns and losses, customer custody, and invoicing. The wider offering includes industrial casting and other alloy and finishing choices. |
+| niosh-jewellery-manufacturing | official_guidance | [NIOSH, Jewelry Manufacturing](https://stacks.cdc.gov/view/cdc/178956/cdc_178956_DS1.pdf#page=8) | Printed pp. 339–342, finishing and Table 2, describe separate abrasives and airborne particulate mechanism. No occupational quantity is transferred. |
+| osborn-jewellery-polishing-bars | handbook | [Osborn, Jewellery Polishing Compound Bars](https://www.osborn.com/en-us/brands/dialux~b22407) | Documents separately supplied bar forms, including products applicable to gold. Actual formulation, grade and amount remain job-specific. |
+| epa-arts-jewellery | official_guidance | [US EPA, Environmental Health and Safety in the Arts](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1003I69.TXT) | §5.3 and Metal Dusts discussion show jewellery cleanup, polishing particles and residuals. No other material or downstream finish is carried into this route. |
+| gemoro-polish-residue-cleaning | handbook | [GemOro Jewellery Ultrasonic Cleaner Manual, p. 15](https://products.riogrande.com/content/Instruction-Sheets/GemOro-Ultrasonic-ThreeQuart-IS.pdf#page=15) | Manufacturer example of aqueous removal of polishing products from gold. No installed equipment, cleaning product or waste fate is assumed. |
+| epa-method-201a | official_guidance | [US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | §§1–3 establish an example size-specific filterable particulate mass method at stationary outlets. |
+| osha-particulate-element-assay | official_guidance | [OSHA Method ID-121, airborne particulate element assay](https://obis.osha.gov/dts/sltc/methods/inorganic/id121/id121.pdf#page=2) | §§1 and 1.3 cover Au elemental mass on filters and distinguish elemental testing from particle size or compound identification. Actual outlet sampling requires independent verification. |
 | ghg-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Chapters 8–10 for collection of site data, subdivision and physical allocation, quality and uncertainty. No workshop operating values are drawn from the standard. |

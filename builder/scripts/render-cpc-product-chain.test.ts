@@ -624,7 +624,7 @@ test("rejects symlink and non-regular managed paths without mutation", () => {
       },
       // A populated registry inspects catalog paths before the projection reader.
       // With no aliases, the reader itself must reject the linked projection.
-      expected: fixtureAliases().length > 0
+      expected: (root: string) => readPcrIdAliases({ root }).length > 0
         ? /symbolic link.*structured\.yaml/u
         : /not usable for guidance.*structured_projection_unreadable/u,
     },
@@ -694,7 +694,7 @@ test("rejects symlink and non-regular managed paths without mutation", () => {
       const protectedBefore = protectedDigest(root);
       assert.throws(
         () => withNetworkTraps(() => buildOrCheckCpcProductChain(root)),
-        scenario.expected,
+        typeof scenario.expected === "function" ? scenario.expected(root) : scenario.expected,
         scenario.name,
       );
       assert.equal(protectedDigest(root), protectedBefore);

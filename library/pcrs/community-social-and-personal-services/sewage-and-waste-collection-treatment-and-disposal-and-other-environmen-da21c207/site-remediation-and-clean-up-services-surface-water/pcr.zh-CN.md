@@ -74,6 +74,7 @@ sync_with: pcr.en-US.md
 | b_gate | reach_stage | 从按批准方案可归属于该阶段的调运开始，纳入机械收集、配套围控、暂时储存、归属的设备清洗和实际终点核验。须由指定主管机构或书面授权方确认达到批准的阶段终点，并由授权接收方签收最后一个合格的首次交接批次，方可关闭阶段。 | `unsd-cpc-3-2025`、`epa-enbridge-plan-2010`、`epa-enbridge-qa` |
 | b_route | reach_stage | 适用于收集漂浮石油并保留回收液体待交接的路线，包括暂存期间的自然分层。排除所申报输出依赖岸带或底泥去除、扰动沉水油、化学或热处理，或例行交接前排水的河段。 | `epa-enbridge-fosc-2016`、`noaa-skimming-mixture` |
 | b_fate | reach_stage | 同一监管方负责的船至储罐和罐间移动记入内部台账。采用向授权接收方首次有记录的移交，即使该接收方下一步只是暂时储存。依据监管交接和特性鉴定证据确定实际废物类别与接收方。进入环境介质的归属排放作为独立基本流记录。研究涉及场外运输或处置时，纳入接收方系统。 | `epa-enbridge-fosc-2016`、`noaa-skimming-mixture` |
+| b_stage_duties_and_coverage | reach_stage | 仅纳入有记录且分配至获批准阶段的道路配套、作业船主辅机、回收机械和实际固定式发电，沿用既有终点和液体交接节点。分开未归属的行驶、泵送与转运及他方响应任务。使用排放方法前核实发动机源类。外购完整车船或设备作业已覆盖燃料及直接排放时，记录实际供应覆盖，对相同工况不重复列前景交换。 | `ipcc-mobile-combustion-2006` `epa-mobile-ghg` `epa-port-emission-guidance-2022` `epa-moves6-overview-2026` `epa-nonroad-ci-exhaust` `epa-stationary-ghg` `epa-ap42-industrial-engines` |
 
 ## 6. 过程清单结构
 
@@ -97,14 +98,14 @@ sync_with: pcr.en-US.md
 
 - 选定流：柴油
 - 流属性/单位：质量 / kg
-- 数量规则：根据标识车辆的计量记录核算实际用油，并与行程和设备记录核对。共用行程只分配一次。 将对应阶段的数量除以 Q。
+- 数量规则：按实际品级核对有记录行程的上游供油，并纳入归属的燃烧及有证据非燃烧损失一次。排除未用退回及其他作业燃料。仅计入完整供应服务未覆盖的部分。将对应阶段的数量除以 Q。
 - 数值来源模式：依据实际阶段记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 采集协议：
-- 来源：`epa-enbridge-fosc-2016`
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-enbridge-fosc-2016` `epa-mobile-ghg` `epa-moves6-overview-2026`
 
 ###### 清除设备用柴油（`recovery_diesel`）
 
@@ -112,14 +113,14 @@ sync_with: pcr.en-US.md
 
 - 选定流：柴油
 - 流属性/单位：质量 / kg
-- 数量规则：用实测或经核对的数据记录撇油机、泵、作业船或发电机用油。按资产分别记录后汇总同品级柴油。发电机自发电量作为内部能流。 将对应阶段的数量除以 Q。
+- 数量规则：用实际撇油机、泵、作业船主辅机及发电机记录核算。归属上游供油包含燃烧量和有证据的未燃烧损失，排除无关作业及全使用供应方已覆盖的数量。前景发电机自发电量作为内部能流。将对应阶段的数量除以 Q。
 - 数值来源模式：依据实际阶段记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 采集协议：
-- 来源：`epa-enbridge-fosc-2016`
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-enbridge-fosc-2016` `epa-port-emission-guidance-2022` `epa-stationary-ghg`
 
 ###### 回收与暂存所用电网电力（`staging_electricity`）
 
@@ -163,8 +164,23 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 采集协议：
-- 来源：`epa-enbridge-fosc-2016`
+- 采集协议：`cp_stage_sorbent_material`
+- 来源：`epa-enbridge-fosc-2016` `epa-ncp-sorbents`
+
+###### 本阶段使用的聚丙烯吸油围栏（`polypropylene_sorbent_boom`）
+
+仅用于实际服务于获批准机械回收阶段且构造经过核实的单独识别聚丙烯吸油围栏。根据实际产品证据确认吸油芯与外包构造。若使用不同的复合部件，按核实的实际产品身份或有证据的组成质量基准记账。将干态投入与吸油垫、可重复使用的非吸附围油栏及收集液体分开。扣除未用退回量。共用可重复使用围栏按有记录的使用范围归属，并排除设备服务已包含的部分。
+
+- 选定流：聚丙烯吸油围栏
+- 流属性/单位：质量 / kg
+- 数量规则：归属的干态聚丙烯吸油围栏千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_sorbent_material`
+- 来源：`epa-enbridge-recovery-plan-approved`；`epa-enbridge-waste-plan`；`epa-ncp-sorbents`
 
 #### 输出
 
@@ -229,8 +245,23 @@ sync_with: pcr.en-US.md
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 采集协议：
-- 来源：`epa-enbridge-fosc-2016`
+- 采集协议：`cp_stage_sorbent_material`
+- 来源：`epa-enbridge-fosc-2016` `epa-enbridge-waste-plan`
+
+###### 单独移交的废聚丙烯吸油围栏（`waste_polypropylene_sorbent_boom`）
+
+仅用于已核实构造的废吸油围栏确有独立授权废物移交凭证时。按扣除容器皮重的湿态净质量记录，包括附着油水。按受权移交文件的实际分类对共同管理的湿态废物去重。留存、回用和清洗后的设备仍记相应场内台账；分离的液体按实际合格的路径及交接节点计一次。仍附于围栏上的石油不进入获验收液体的服务基准。
+
+- 选定流：石油污染的聚丙烯吸油围栏
+- 流属性/单位：质量 / kg
+- 数量规则：归属的单独移交湿态围栏千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_sorbent_material`
+- 来源：`epa-enbridge-recovery-plan-approved`；`epa-enbridge-waste-plan`；`epa-ncp-sorbents`
 
 ##### 基本流
 
@@ -240,14 +271,14 @@ sync_with: pcr.en-US.md
 
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 / kg
-- 数量规则：按实际场址数据或已声明的燃料及设备对应因子，结合核对后的燃油消耗量计算。录入独立交换前确认供方覆盖范围。 将对应阶段的数量除以 Q。
+- 数量规则：采用实际相容场址测量，或按匹配源项的化石碳因子乘以核对后的实际燃烧量。与生物源燃烧及供应方覆盖对账，同一碳量只计一次。将对应阶段的数量除以 Q。
 - 数值来源模式：依据实际阶段记录计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 采集协议：
-- 来源：`epa-enbridge-fosc-2016`
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-enbridge-fosc-2016` `ipcc-mobile-combustion-2006` `epa-port-emission-guidance-2022` `epa-stationary-ghg`
 
 ###### 该阶段引起的大气苯排放（`benzene_to_air`）
 
@@ -279,13 +310,118 @@ sync_with: pcr.en-US.md
 - 采集协议：
 - 来源：`epa-enbridge-fosc-2016`
 
+###### 作业阶段柴油设备排放的生物源二氧化碳（`stage_biogenic_co2_exhaust`）
+
+仅用于有证据的生物源尾气部分。核实实际燃料混合比例及生物源碳基准。采用互不重叠的碳量，将化石源与生物源部分同一总二氧化碳量核对。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气生物源二氧化碳千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-port-emission-guidance-2022`；`epa-stationary-ghg`
+
+###### 作业阶段柴油设备排放的甲烷（`stage_ch4_exhaust`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气甲烷千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-port-emission-guidance-2022`；`epa-stationary-ghg`
+
+###### 作业阶段柴油设备排放的氧化亚氮（`stage_n2o_exhaust`）
+
+采用源项专项氧化亚氮测量数据，或采用明确覆盖该发动机和工况的相容因子及活动量。MOVES 非道路结果不包含氧化亚氮。未覆盖的量保持待核。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气氧化亚氮千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-moves6-overview-2026`；`epa-port-emission-guidance-2022`；`epa-stationary-ghg`
+
+###### 作业阶段柴油设备排放的一氧化碳（`stage_co_exhaust`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气一氧化碳千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`；`epa-port-emission-guidance-2022`；`epa-ap42-industrial-engines`
+
+###### 作业阶段柴油设备排放的以二氧化氮计的氮氧化物（`stage_nox_exhaust`）
+
+仅用于有明确相容的二氧化氮当量质量基准的尾气氮氧化物合计值。不得据此代替单独的二氧化氮排放，也不得与同一尾气覆盖范围内的一氧化氮或二氧化氮相加。采用组分报告时，按实测或经核实的单独物种及互不重叠的范围列示。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的以二氧化氮计的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气以二氧化氮计的氮氧化物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`；`epa-port-emission-guidance-2022`；`epa-ap42-industrial-engines`
+
+###### 作业阶段柴油设备排放的二氧化硫（`stage_so2_exhaust`）
+
+采用二氧化硫实测值，或采用实际燃料硫含量及具有证据的硫转化和控制覆盖相匹配的方法。燃料购入量或限值不能确定二氧化硫排放量。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气二氧化硫千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`；`epa-port-emission-guidance-2022`；`epa-ap42-industrial-engines`
+
+###### 作业阶段柴油设备排放的粒径不大于 2.5 微米的尾气颗粒物（`stage_pm25_exhaust`）
+
+仅采用具有相容空气动力学粒径截点及可过滤或可凝结基准的实测或建模尾气 PM2.5。记录相关的后处理与再生，排除磨损和再悬浮。粒径重叠部分及已经分列的组分不得重计。 仅用于有独立匹配覆盖记录的前景发动机与活动类别。
+
+- 选定流：柴油设备排向空气的粒径不大于 2.5 微米的尾气颗粒物
+- 流属性/单位：质量 / kg
+- 数量规则：归属的直接尾气粒径不大于 2.5 微米的尾气颗粒物千克数除以 Q
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_stage_engine_activity`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`；`epa-port-emission-guidance-2022`；`epa-ap42-industrial-engines`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
 | --- | --- | --- | --- |
 | a_assign | reach_stage | 依据可追溯日志直接归属专用行程燃油、收集作业、暂存、核验和撤场。对共用资产先作细分，再按可归属工时或实测负荷等有因果关系且有记录的依据分配剩余共用量。将归属本任务和其他任务的份额与原始总量核对，并披露分配不确定性。 | `epa-enbridge-fosc-2016` |
 | a_attempts | reach_stage | 将本阶段所需的重复收集、无回收班次和复测纳入分子。若延期关闭，库存及相关负荷留在原作业批次，直至完成界点条件。已取消或独立进行且无合格输出的阶段，须披露其活动和合格质量为零，不计入其他阶段的归一化输出。 | `epa-enbridge-plan-2010`、`epa-enbridge-fosc-2016` |
-| a_waste | recovered_oily_liquid, equipment_washwater, waste_polypropylene_pad | 前景负荷归属于清除服务。含油液体及其他废物按有记录的监管路线移交。后续回收价值、处置效益和避免的污染损害须另作下游分析或后果型分析。 | `epa-enbridge-fosc-2016`、`noaa-skimming-mixture` |
+| a_waste | recovered_oily_liquid, equipment_washwater, waste_polypropylene_pad, waste_polypropylene_sorbent_boom | 前景负荷归属于清除服务。含油液体及其他废物按有记录的监管路线移交。后续回收价值、处置效益和避免的污染损害须另作下游分析或后果型分析。 | `epa-enbridge-fosc-2016`、`noaa-skimming-mixture` |
 
 ## 8. 前景数据采集、计算与质量规则
 
@@ -299,15 +435,19 @@ sync_with: pcr.en-US.md
 | cp_liquid_mass | reach_stage | 液体全量、各相组成和验收石油量 | 交接、储罐和分析记录 | 唯一批次、罐及相态编号；时间；毛重与皮重，或实测条件下的体积和密度；各相质量或比例；实测石油及水的质量分数；固体或有记录的其他组分；方法、不确定性和监管归属 | 将校准称重或体积与密度测量配对至可追溯的代表性样品及记录明确的相覆盖；将签收的转移联单和实际首次交接与储罐移动和样品交接记录核对 | kg、kg/kg、m3、kg/m3 | 每个收集批次、储罐库存截点、相关相态样本及每次首次交接 | 最初收集至最终首次交接，包括报告截点库存结转 | 与河段关联的回收罐和接收交接点 | 每个获验收首次交接批次各相合格石油质量仅汇总一次，液体湿质量与水另行保留 | 校准和现场记录、含检出限与不确定性的实验室报告、签认的净质量、转移联单和样品转交记录 |
 | cp_resources | reach_stage | 投入、配套及归属的设备使用 | 资产、仪表、库存及行程记录 | 任务、班次和资产编号；实际作业和怠速时间；燃油品级及读数；行程范围；购电量及供电电网；清洗用水量；吸油垫干态库存及退回量；外购支持范围；分配依据 | 尽可能计量用量，核对库存变动、使用日志、到货与发票；归一化前核实供应方和直接作业的覆盖 | kg、kWh、MJ、h | 每次行程及每班，报告截点核对库存 | 可归属的调运及配套活动直至阶段完成，包括撤场和重复作业 | 所声明河段、近场暂存点和已识别的服务相关行程 | 按交换和作业批次汇总归属的未归一化数量，再除以合格石油质量 | 仪表或库存记录、匹配的调度日志、发票、资产工况与分配核对记录 |
 | cp_fates | reach_stage | 剩余库存、废物交接及直接排放 | 废物、平衡与事件台账 | 物流及批次编号；期初期末湿质量及组成；唯一转移记录；清洗废水、吸油垫与样品；接收方及处理状态；泄漏或损失；排放物质、介质、数量和方法 | 将毛重与皮重或经校准的体积估算及采样组成与库存和转移台账核对；关联实际去向，将实测或有方法支持的直接排放与平衡差额分开保留 | kg、带日期的事件 | 每次物料监管交接、库存截点和有记录的排放 | 自首次收集至首次交接并覆盖匹配的作业时段 | 前景暂存罐、操作设施、授权交接点和实际排放点 | 按物流核对库存移动与交接，保留各环境排放及尚未解释的差额 | 交接凭证、库存台账、授权接收证明、事件报告及方法证据 |
+| cp_stage_engine_activity | reach_stage | 柴油供应、实际燃烧及设备工况与尾气 | 油料核对、发动机与行程记录、源项测试或模型及供应方清单 | 设备、权属和合同工况、车辆类别或船舶与主辅机编号、功率与型号年份、排放级别及控制、品级和掺混、适用的碳和硫含量、燃料表计和库存退回、损失和去向、启动与怠速或负载及工时、发动机做功或行驶距离、工况及河段编号、模型或测量基准及覆盖 | 直接记录归属的行程、作业船运行及发动机工况，或采用有证据的分摊。核对供油与实际燃烧量，单列燃料换算、其他作业及全使用覆盖。 | L、kg、h、km、kWh | 每次行程、班次、源项观测区间及库存截点 | 全部归属调运、回收、核验及范围内撤场活动 | 道路区段、河段作业船及配套设备与实际陆上设备 | 每 1 kg 参考流 | 设备及功率资料、校准表计、燃料品级及有记录的源项方法相容性和供应方覆盖 |
+| cp_stage_sorbent_material | reach_stage | 实际干态吸油物料供应及单独移交废物 | 产品规格、领用和退回记录、已签收交接联单 | 吸油材类型和产品标识、芯体与外包组成、干态净质量、领用与未用退回、回用与共用工时或部署及负荷、湿态净重与皮重、作业或河段、首次独立监管移交、接收方、处理路径、任何回收的油水与库存变动 | 将供应及使用质量与整体湿态移交废物分开追踪。追踪回用围栏及独立收集液体的实际去向。按批准的分类关联拆分或混合批次，同一物量仅录入一次。 | kg | 每次领用、回用、库存截点及实际废物交付 | 同一批准阶段直至既有验收及移交节点 | 回收设备、近场暂存和有记录的固体废物交付点 | 每 1 kg 参考流 | 生产或供应商规格、作业原始记录、称重及签收的独立移交证据、期初与期末数量核对 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | calc_lot_petroleum | accepted_removal_service, recovered_oily_liquid | 对批次 j，先扣除计量容器的皮重。以 m_jk 表示各相 k 的湿基实测质量，f_jk 表示该相石油实测质量分数，P_j 为各相 m_jk × f_jk 之和。仅在全批次有代表性时，将全批合并视为一相。各相质量之和与独立测量的湿基总质量核对，并用分开实测的水分数核查水与其他组分。按实际计量基准评估不确定性。 | cp_liquid_mass; cp_fates | 各验收批次的石油质量、湿基总质量、水质量及其不确定性，质量以 kg 计 | `epa-enbridge-fosc-2016` `noaa-skimming-mixture` |
-| calc_stock_reconcile | reach_stage | 分别核对湿基总质量、石油和水，且差额应在有依据的测量不确定性内。期初库存 + 实测收集量 + 有凭证的阶段加入量 = 已签收首次交接量 + 其他有凭证的去向 + 期末库存 + 单独量化的损失。汇总时抵销配对的内部移动。独立废吸油垫和清洗废水中的石油排除在已签收回收液体的分母外，记录流入这些物流的移动，并与环境损失分别核算。查明未闭合差额，保留差额及声明的不确定性。 | cp_liquid_mass; cp_fates | 按介质与组分核对的库存、交接及实测损失 | `epa-enbridge-fosc-2016` `noaa-skimming-mixture` |
-| calc_service_basis | 所有清单行 | Q 为同一已完成并获验收河段作业阶段中所有唯一且符合要求的首次交接批次 P_j 之和。仅计入可追溯至本阶段的物料，共用设备中的既有物料或其他河段物料须分开，暂缓纳入来源无法厘清的批次。归属的分子用期初结转加本期实测数量，扣除期末结转及其他任务份额，每项调整单独识别并只计一次。Q 经实测支持且大于零时，每项交换以核对后的归属分子除以 Q 一次。接收方更正或退回、拒收时，先更正原批次结果，再计入后续符合条件的交接。 | cp_stage_gate; cp_liquid_mass; cp_resources; cp_fates | 每 1 kg 参考流对应的交换数量 | `epa-enbridge-plan-2010` `epa-enbridge-fosc-2016` `noaa-skimming-mixture` |
-| calc_direct_emissions | diesel_carbon_dioxide, benzene_to_air, benzene_to_freshwater | 采用与该阶段及物质对应的测量数据，或可追溯的适用模型或因子，配对相应实际物理活动或释放物料基准。核对采样时段和受纳介质。对柴油燃烧，在计入直接排放前核对供应方的作业边界。将未解释的损失作为需追查的不确定性。 | cp_resources; cp_fates | 按物质和受纳介质区分的可归属污染物质量、供应方覆盖与已披露缺口 | `epa-enbridge-fosc-2016` |
+| calc_stock_reconcile | reach_stage | 分别核对湿基总质量、石油和水，且差额应在有依据的测量不确定性内。期初库存 + 实测收集量 + 有凭证的阶段加入量 = 已签收首次交接量 + 其他有凭证的去向 + 期末库存 + 单独量化的损失。汇总时抵销配对的内部移动。独立废吸油垫、废吸油围栏和清洗废水中的石油排除在已签收回收液体的分母外，记录流入这些物流的移动，并与环境损失分别核算。查明未闭合差额，保留差额及声明的不确定性。 | cp_liquid_mass; cp_fates | 按介质与组分核对的库存、交接及实测损失 | `epa-enbridge-fosc-2016` `noaa-skimming-mixture` |
+| stage_fuel_supply_burn_and_exhaust | 阶段移动及固定柴油设备 | 按实际品级和设备对账。将期初可用库存、收货及转入与期末库存、未用退回及转出、经核实燃烧和非燃烧损失核对。将燃烧量和损失归属合格工况，扣除无关作业。仅在相容换算时使用核实的品级专用密度或热值。仅上游燃料投入为可归属实际燃烧量及有证据未燃烧损失，同一量计一次。单列损失实际收容、废物移交或环境去向。加注、领用或表计数量只有在排除或定量扣除未用退回、排液、旁通或回流和其他非燃烧用途后方可作为实际燃烧量。未解释余额作为缺口。按源项和物种使用有效尾气质量实测，或将配对因子乘相容活动量。燃料因子仅采用实际燃烧量；做功因子采用有证据的发动机做功，或按要求用功率乘实际或经证明的负载及工时；距离及工况因子采用相容道路中的实际区段、启动及怠速。区分作业船主辅机、移动非道路设备及固定发电机或泵。核实实际设备类别、年份、规格、排放控制及适用的硫或碳基准。匹配时段与掺混，并用不重叠碳量分列化石或证实为生物源的二氧化碳。全使用供方覆盖与前景工况不重叠。 | 工况与燃料台账、相配品级与设备记录、源项实测或因子、方法相容的工况和换算、已知非燃烧去向及可核查供应方范围 | 未归一化的归属燃料投入、实际燃烧或其他相容活动量、分源项及物种的尾气排放千克数及缺口 | `ipcc-mobile-combustion-2006` `epa-mobile-ghg` `epa-port-emission-guidance-2022` `epa-moves6-overview-2026` `epa-nonroad-ci-exhaust` `epa-stationary-ghg` `epa-ap42-industrial-engines` |
+| stage_sorbent_and_containment_fates | 吸油物料投入及实际净废物移交 | 按实际材质、干态质量、新领用、可用库存、未用退回及有凭证消耗追踪各垫或围栏。可重复使用的设备仅按其实际覆盖作业或有记录使用期归属一次。记录实际耗损或实测废物移交，扣除容器皮重后的湿质量不能用作干态物料量。对已核实的独立移交分开列废围栏。抵销配对的内部调动，同一实物首次单独对外交接仅记录一次。范围内回收的液体单独追踪，受污染吸油材及清洗废水排除在 Q 之外。不得依据净吸附量或未解释量推定环境释放。 | 干态库存和工况台账、产品构造、实际湿态皮重及接收记录、相匹配的作业阶段编号 | 未归一化的归属干态供给或分摊量，及按实际身份独立转交的湿态废物质量 | `epa-enbridge-recovery-plan-approved` `epa-enbridge-waste-plan` `epa-ncp-sorbents` |
+| calc_service_basis | 所有清单行 | Q 为同一已完成并获验收河段作业阶段中所有唯一且符合要求的首次交接批次 P_j 之和。仅计入可追溯至本阶段的物料，共用设备中的既有物料或其他河段物料须分开，暂缓纳入来源无法厘清的批次。对于未经调整的台账，归属量按期初结转和本期实测数量扣减期末结转及其他任务份额，仅调整一次。对于源项规则已核对的原始分子，直接采用，不再调整。Q 经实测支持且大于零时，每项交换以核对后的归属分子除以 Q 一次。接收方更正或退回、拒收时，先更正原批次结果，再计入后续符合条件的交接。 | cp_stage_gate; cp_liquid_mass; cp_resources; cp_fates | 每 1 kg 参考流对应的交换数量 | `epa-enbridge-plan-2010` `epa-enbridge-fosc-2016` `noaa-skimming-mixture` |
+| calc_direct_emissions | 阶段非燃烧释放与柴油源整合 | 仅量化有证据的阶段实际可归属物料释放。对空气采用源项实测质量，或配对同一阶段的已验证净通量或相容浓度与排出气体体积，分开事故背景。对淡水用实际归属的逸出量与该逸出液相匹配的代表性组分分析。将实测化合物浓度与相配质量或体积相乘并完成适用换算。不以整批液体石油含量、重叠烃类合计量、环境浓度、初始河流污染或受控存留量代替。其他已识别物种须有实际证据支持并定量后方可单列。发动机采用上述源项专项规则给出的原始排放及供应方覆盖。保留未获支持的数量、检出限和事故基线区别。 | cp_resources; cp_fates | 按物质和受纳介质区分的可归属污染物质量、供应方覆盖与已披露缺口 | `epa-enbridge-fosc-2016` |
 
 ### 数据质量要求
 
@@ -348,3 +488,13 @@ sync_with: pcr.en-US.md
 | epa-enbridge-qa | official_guidance | [美国环保署安桥应急问答，河流系统与围控](https://archive.epa.gov/region5/enbridgespill/web/html/qanda.html) | 河流控制点的浮油收集，以及与保护性围控或沉水油围控的区分。 |
 | epa-enbridge-fosc-2016 | official_guidance | [美国环保署《安桥 6B 管线溢油联邦现场协调员报告》，2016 年，第 5.1.4–5.1.5 节及第 5.10.1–5.10.3 节](https://www.epa.gov/sites/default/files/2016-04/documents/enbridge-fosc-report-20160407-241pp.pdf) | 淡水事故实际机械回收、暂存与废物流，及用分析证据配合实测废物数量估算回收石油。 |
 | noaa-skimming-mixture | official_guidance | [美国国家海洋和大气管理局应急与恢复办公室《清理溢油作业产生的废物需要做什么？》](https://response.restoration.noaa.gov/node/1312) | 机械撇油同时收集油和水，据此分别核算石油与混合液；场址用量与淡水适用性另行确定。 |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 3 章第 3.2.1 和 3.3.1 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 按实际源项及活动基准给出道路和非道路温室气体方法。本 PCR 不选用默认因子。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| epa-moves6-overview-2026 | method_factor | [美国环保署，《MOVES6 概述》，EPA-420-R-26-005，表 1-1、第 3.1–3.3 和 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 说明各模型的污染物与排放源覆盖，区分行驶、启动和怠速。非道路氧化亚氮须采用其他相容证据。不移用示例地区或车队的排放率。 |
+| epa-nonroad-ci-exhaust | method_factor | [美国环保署，《MOVES3.0.2 非道路压燃式发动机尾气和曲轴箱排放因子》，第 2 节及第 4–6 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 说明非道路发动机功率、年份、控制装置、适用污染物及活动基准。须证实因子适用性及版本方可使用。 |
+| epa-port-emission-guidance-2022 | method_factor | [美国环保署《港口排放清单指南》，第 4.2–4.6、6 和 7 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1014J1S.TXT) | 区分溢油响应作业船及船上主机辅机与其他移动源。使用实际设备规格、控制与工况，核实方法适用性。不选用车船队平均值。 |
+| epa-ap42-industrial-engines | method_factor | [美国环保署《AP-42》第 3.3、3.4 节，工业柴油机与大型固定式柴油机](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-3-stationary-0) | 用于核查实际固定式柴油发电机或泵的源项方法。在使用前核实发动机规格、控制、工况与污染物基准。因子粒径不相容时使用粒径专项证据。 |
+| epa-stationary-ghg | official_guidance | [美国环保署《固定燃烧源直接排放》，第 1–2 节](https://www.epa.gov/sites/default/files/2020-12/documents/stationaryemissions.pdf) | 说明源测量及基于燃料的燃料碳、固定源甲烷与氧化亚氮核算。固定源适用性与移动源方法分别判断。 |
+| epa-enbridge-recovery-plan-approved | official_guidance | [美国环保署批准的《安桥溢油回收与围控计划》，2010 年 8 月，第 6.2–6.5 节](https://www.epa.gov/sites/default/files/2016-06/documents/enbridge_final_oilrecovcontain_20100819.pdf) | 记载吸油围栏与围控及回收设备的分工、检查和更换。不确定其他场址的实际聚合物等级或使用情况。 |
+| epa-enbridge-waste-plan | official_guidance | [安桥 6B 管线《废物处理、运输及处置计划》，废物表征及固体废物管理部分](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1016WAV.txt) | 将受污染的围栏、垫和吸附材料列为潜在管理固体废物流。采用本河段阶段的实际移交、路径及废物表征。 |
+| epa-ncp-sorbents | official_guidance | [美国环保署《国家应急计划》J 分部产品指导，第 5 章](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101AQ0I.TXT) | 将聚丙烯列为可能的吸油材料之一。核实实际构造，不凭用途或废物类型推定聚合物。 |

@@ -72,6 +72,7 @@ Count each accepted physical sheet once, irrespective of press passes, counters 
 | `printing_gate` | Include on-press preparation, both-sided production including all loss and rework, attributable handling/inspection, cleanup, ventilation and the signed or electronically released unbound handoff. Exclude offsite prepress, separately contracted finishing and outward transport; a plate being ready is a starting condition. | un-cpc3-2025; epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |
 | `customer_materials` | Track paper and plates physically regardless of who paid. In a complete linked product model, account for the customer's paper supply once, including net stock used for spoiled sheets, and the attributable ready-plate supply once. Record custodial receipt and return without creating negative credits, and document actual return or treatment responsibility. | un-cpc3-2025; ec-pef-2021 |
 | `specific_crossings` | Add an individual exchange for each other actual attributable material, utility, waste, equipment or maintenance share when relevant to the declared model scope, and each air or water release with a suitable flow identity. Include foreground waste treatment interfaces even when materials belong to the customer. Document actual absence or report unsupported quantities and identities as unresolved. | epa-offset-1996; ec-pef-2021 |
+| `setoff_powder_scope` | Include actually used anti-set-off spray powder for the in-scope sheet pile and attributable setup, repeats and cleanup. Identify the supplied grade and lot. Separate material remaining on accepted sheets or spoilage, internal capture and deposits, discard transfers and actual releases to environmental air. Evidence of no powder use makes these powder exchanges inapplicable. Missing issue or fate evidence leaves coverage incomplete. | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |
 
 ## 6. Process Inventory Structure
 
@@ -215,6 +216,36 @@ Include when clean cotton wipes enter the selected job. For reusable wipes assig
 - Evidence kind: `source_rule`
 - Sources: epa-offset-1996; hse-litho-manual-cleaning
 
+###### Uncoated native vegetable starch anti-set-off powder (`setoff_starch_powder`)
+
+Use only for the documented uncoated native vegetable starch grade actually used on the job. Record its product, lot, source, grade and measured issue and stock changes.
+
+- Selected flow: Uncoated native vegetable starch anti-set-off powder
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net as-supplied powder mass per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: kb-sheetfed-consumables; archem-starch-1500s
+
+###### Uncoated mineral calcium carbonate anti-set-off powder (`setoff_calcium_carbonate_powder`)
+
+Use only when the job and supplier records establish an actual uncoated mineral calcium carbonate grade approved for the declared press, stock and conventional ink. Keep coated grades and other materials distinct.
+
+- Selected flow: Uncoated mineral calcium carbonate anti-set-off powder
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net as-supplied powder mass per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: ksl-calcium-carbonate-powder
+
 #### Outputs
 
 ##### Product flows
@@ -319,6 +350,36 @@ Use for spent dampening liquor leaving to separate collection or routed treatmen
 - Evidence kind: `source_rule`
 - Sources: epa-offset-1996; hse-litho-conventional-ink
 
+###### Discarded native vegetable starch anti-set-off powder (`spent_setoff_starch_powder`)
+
+Use only where discarded powder is segregated and confirmed as waste native starch powder at handoff. Record capture in the stock ledger and count the waste flow at the evidenced transfer. Use a separate actual waste identity for mixed press dust or contaminated filters.
+
+- Selected flow: Discarded native vegetable starch anti-set-off powder
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net waste mass transferred to the documented receiver per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: kb-sheetfed-consumables; archem-starch-1500s
+
+###### Discarded mineral calcium carbonate anti-set-off powder (`spent_setoff_calcium_carbonate_powder`)
+
+Use only where discarded powder is segregated and confirmed as waste mineral calcium carbonate powder at handoff. Record capture in the stock ledger and count the waste flow at the evidenced transfer. Use a separate actual waste identity for mixed press dust or contaminated filters.
+
+- Selected flow: Discarded mineral calcium carbonate anti-set-off powder
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable net waste mass transferred to the documented receiver per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: ksl-calcium-carbonate-powder
+
 ##### Elementary flows
 
 ###### Isopropanol released to air (`ipa_air`)
@@ -334,6 +395,36 @@ Include when site evidence shows this compound can leave the pressroom. Use appr
 - Basis kind: `reference_flow`
 - Evidence kind: `method_formula`
 - Sources: epa-offset-1996; hse-litho-conventional-ink
+
+###### Vegetable starch particles emitted to air (`setoff_starch_air`)
+
+Apply only with evidence of starch particles attributable to the spray powder crossing to environmental air at an identified outlet or fugitive pathway. Establish the material identity and measured particle fraction. Exclude indoor-only deposition and collected dust.
+
+- Selected flow: Vegetable starch particles emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured or otherwise substantiated emitted particulate starch mass on its documented size basis per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; epa-method-201a-2020
+
+###### Calcium carbonate particles emitted to air (`setoff_calcium_carbonate_air`)
+
+Apply only with evidence of calcium carbonate particles attributable to the spray powder crossing to environmental air at an identified outlet or fugitive pathway. Separate powder emissions from other mineral sources such as paper dust. Exclude indoor-only deposition and collected dust.
+
+- Selected flow: Calcium carbonate particles emitted to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured or otherwise substantiated emitted particulate calcium carbonate mass on its documented size basis per reference flow.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_setoff_powder`
+- Sources: epa-offset-powder-1973; ksl-calcium-carbonate-powder; epa-method-201a-2020
 
 ## 7. Allocation and Co-product Handling
 
@@ -353,6 +444,7 @@ Include when site evidence shows this compound can leave the pressroom. Use appr
 | cp_plates | print_job | Ready-plate receipt and return | Custody ledger | Plate ID, job, assigned face, receipt, condition, return and customer acknowledgment | Match each physical plate to the job and final receipt; disclose documented reuse shares where claiming upstream allocation | item | Each receipt and return | Through final disposition | Same job and receiving party | Record job totals; per reference flow after accepted-count normalization | Custody record and return confirmation |
 | cp_power | print_job | Attributable electricity | Submeter and activity record | Meter location; grid or supply identity; start/stop readings; makeready, running, idle, cleanup and ventilation intervals; measured state loads; shared users | Collect direct meter increments and allocate shared circuits with measured relationships and reconciled totals | kWh | Each operating interval or through matched submeter logging | Same job window including attributable standby and cleanup | Same meter boundary with shared users reconciled | Record attributable job totals; per reference flow after accepted-count normalization | Meter verification, raw readings, log and allocation residuals |
 | cp_materials | print_job | Consumables and waste transfers | Supply, stock, waste and treatment documents | Trade identity, lot, composition, density where needed, opening, issue, return and closing; waste mass, retained compound content, recipient and treatment | Meter or weigh actual supplies and residuals; reconcile stock movements and confirm waste custody and destination | kg | Each issue, return or waste handoff | Same reporting window with delayed offsite transfers traced back | Same site, task and treatment route | Record reconciled job totals; per reference flow after accepted-count normalization | Supplier technical data or SDS, calibrated scale, receipt and waste manifest |
+| cp_setoff_powder | print_job | Anti-set-off powder supply, fates and environmental release | Lot issue and stock, press delivery, collection, residue and ventilation records | Job and pass, powder product, lot, material, surface treatment and grade, contemporaneous label or SDS, opening and closing unused stock, weighed issues and unused returns, deposit and capture stock at period boundaries, quantities going to accepted or spoiled sheets, measured disposal or recovery and receiving record, outlet or fugitive path, test method, size basis, background or co-sources, measured concentration, discharged volume and coverage | Weigh actual issues and reconcile hopper and supply stock. Link on-sheet retention, deposits, capture and downstream transfers by job and lot. Verify post-control outlet or evidenced fugitive crossing to environmental air, source attribution and measured fraction. Preserve indoor measurements for diagnostics and distinguish them from environmental release evidence. | kg of supplied powder, waste or emitted constituent on declared mass basis, with mg/m³ and m³ for compatible outlet records | Each supply and return, dispense or press interval, cleanup or transfer, and representative release interval | Both printed faces, attributable setup, reprints and cleanup, with later waste handoff traced back once | Press and delivery stack, affected storage and collectors, actual receiving party and environmental release path | per reference flow | Calibrated weighing, tagged material and job ledger, applicable supplier specification, documented custody and control, sampling and sizing basis and uncertainty |
 | cp_air | print_job | Attributable air release | Measurement or constituent balance | Chemical identity; ingredients and mass fractions; opening and closing holdings; supplied mass; documented retention in accepted product, waste and recovery; destruction evidence; release compartment; meter/sample coverage | Use documented monitoring or close a constituent balance for the same job or reconciled pool; record control performance when used and quantify fugitive release where material | kg of each constituent | Each matching job or documented pool | Entire job and cleanup with any matched emissions lag | Pressroom and actual discharge points | Sum supported direct release by constituent; per reference flow after accepted-count normalization | Analysis or formulation, release evidence, treatment and capture records and uncertainty |
 
 ### Calculation Rules
@@ -363,6 +455,8 @@ Include when site evidence shows this compound can leave the pressroom. Use appr
 | `paper_mass` | stock; paper_spoil | When estimating blank paper mass from count on the declared conditioning basis, use count × sheet width (m) × sheet length (m) × job-lot grammage (g/m²) ÷ 1,000. Specify the stock conditioning of the grammage and disclose that the result covers substrate only. Use actual tared waste weights for inked spoilage, with a separate record of the substrate mass if needed. | Sheet counts, lot-specific dimensions and grammage, tared weights | Paper substrate estimate and separately measured spoil mass |  |
 | `normalize_job` | all inventory rows | For each non-reference exchange divide its total attributable amount by N_accepted, with N_accepted > 0 for the same job or documented comparable job pool. Sum quantities before division for a pool. Keep measured numerator units. The reference output is one accepted sheet printing service. | Job-level actual exchange totals and accepted physical sheets | Amounts per reference flow |  |
 | `release_balance` | ipa_air; other site-identified constituents | Use direct release measurement spanning the job where available. For a balance, reconcile each constituent over the matched period: opening holdings plus incoming constituent mass, less closing holdings, verified retained or captured outgoing mass and verified destruction, yields the attributable air release only after other pathways are accounted for. Count each sink once. Investigate an unclosed or negative result as incomplete evidence. | Matched material and release ledgers, measured or supplied composition, verified disposition and control records | Mass of each attributable constituent emitted to the stated air compartment, with uncertainty | epa-offset-1996 |
+| `close_setoff_powder` | Applied powder and separate powder fates | For each attributable lot, add opening unused stock at the job boundary and issues into that stock, then subtract unused returns and closing unused stock to determine net powder input. Keep recovered powder used internally as an internal movement. On a documented common mass basis reconcile net input and opening retained deposits or capture stock to closing deposits or capture stock, verified powder on accepted and spoiled sheets, measured waste or recovery transfers, and separately evidenced releases or other fates. Attribute each fraction once. Powder already attached to discarded sheets stays in their matched waste exchange. Record any unresolved difference without converting it to an air release. Normalize attributable quantities using N_accepted. | cp_setoff_powder, cp_materials, cp_job | Net supplied mass, separate evidenced fates and unresolved balance | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder |
+| `quantify_setoff_powder_air` | Actual powder-derived particulate reaching environmental air | Use released species mass or combine representative constituent concentration with matching discharged air volume by interval. When mg/m³ and m³ have the same reference conditions, multiply them and divide by 1,000,000 to obtain kg. For other measurement or estimation methods require the actual route, representative coverage and documented attribution to the powder rather than other pressroom dust. Sum disjoint verified releases and divide by N_accepted. Report any aerodynamic size fraction only from suitable emission evidence. Product granule size, dust in indoor air, particulate collected by filters and unclosed stock differences each provide insufficient evidence of environmental release. Keep totals and overlapping size fractions from being counted together. | cp_setoff_powder, cp_air, cp_job | Supported kg of each powder-derived particulate release by source, receiving air and reported size basis per reference flow | epa-offset-powder-1973; epa-method-201a-2020 |
 
 ### Data Quality Requirements
 
@@ -380,6 +474,7 @@ Include when site evidence shows this compound can leave the pressroom. Use appr
 | `validate_closure` | Verify nonnegative count categories, matched job/lot boundaries, the full stock equation and traceable treatment. Count one spoiled sheet once across its passes. Prevent overlap among accepted output, closing stock, blank returns and spoilage. Exclude linked customer stock and plate production already accounted for at the same upstream interface. | epa-offset-1996; ec-pef-2021 |
 | `validate_power` | Require a source for direct or shared electricity and a reconciled shared-load attribution across the same site and time window. Preserve setup, standby, reprints and cleanup where attributable. | ec-pef-2021 |
 | `validate_releases` | Require evidence for constituent identity, release compartment, matched period and measured or balanced mass. Keep verified recovered or externally treated material out of direct air releases. Unresolved measurement or composition evidence makes the relevant release check incomplete. | epa-offset-1996; hse-litho-conventional-ink; hse-litho-manual-cleaning |
+| `validate_setoff_powder` | For actual powder use check formulation, grade, lot, matched net issue and distinct observed fates. Verify each separately identified waste against actual handoff and account for retention on sheets or in closed stock. Require outlet or fugitive boundary evidence plus constituent, quantity, applicable particle fraction and sampling coverage for air exchanges. Withhold complete release coverage if evidence is missing. A product grain specification or occupational exposure reading supplies no environmental emission factor or fraction. | epa-offset-powder-1973; kb-sheetfed-consumables; archem-starch-1500s; ksl-calcium-carbonate-powder; epa-method-201a-2020 |
 
 ## 10. Published Dataset Profile
 
@@ -402,3 +497,8 @@ Include when site evidence shows this compound can leave the pressroom. Use appr
 | hse-litho-conventional-ink | official_guidance | UK Health and Safety Executive, P4 Printing with conventional inks. https://www.hse.gov.uk/pubns/guidance/p4.pdf | Conventional lithography, dampening variants and chemistry evidence |
 | hse-litho-manual-cleaning | official_guidance | UK Health and Safety Executive, P5 Manual cleaning of presses (conventional inks). https://www.hse.gov.uk/pubns/guidance/p5.pdf | Conditional cleaning inputs, removed residuals and exposure sources |
 | ec-pef-2021 | official_guidance | European Commission Recommendation (EU) 2021/2279, Annex I section 4.5, Handling multi-functional processes. https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng | Subdivision and causal physical allocation basis for separately measured job and shared burdens |
+| epa-offset-powder-1973 | official_guidance | [U.S. EPA, APTD-1463, May 1973, §1.12, printed p. 18](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=9100522M.TXT) | Sheet-fed anti-set-off powder use on setting conventional inks and the possibility of in-plant dust. Gives no environmental release factor. |
+| kb-sheetfed-consumables | handbook | [Koenig & Bauer, Consumables, PDF p. 5, printed pp. 8–9](https://www.koenig-bauer.com/assets/site/koenig-bauer/service/services-by-category/parts-consumables/product-info-consumables-sf-en.pdf#page=5) | Native vegetable starch spray powder for sheet-fed offset without dispersion coating. Product grades provide no emission size fractions. |
+| archem-starch-1500s | handbook | [Archem PRS, Grade 1500S Uncoated technical data sheet, p. 1](https://archemprs.com/wp-content/uploads/2021/01/Archem-PRS-1500S.pdf#page=1) | Uncoated vegetable starch identity, lot moisture and separate product-granule reporting basis. No use or release amount per sheet. |
+| ksl-calcium-carbonate-powder | handbook | [KSL Staubtechnik, K4 and K4plus product sheet, p. 1](https://www.ksl-staubtechnik.de/wp-content/uploads/2022/04/Produktbla%CC%88tter_K4K4PLUS_EN.pdf) | Regular mineral calcium carbonate anti-set-off powder and a separately surface-treated grade. Require evidence of the actual uncoated grade and compatibility with this press job. |
+| epa-method-201a-2020 | official_guidance | [U.S. EPA Method 201A, 7 October 2020, §§1, 3 and 12](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | Actual outlet sampling and aerodynamic size fraction reporting for filterable particulate. The method does not itself identify the powder constituent. |

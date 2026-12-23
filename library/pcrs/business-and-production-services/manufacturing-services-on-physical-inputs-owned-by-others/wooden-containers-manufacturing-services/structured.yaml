@@ -218,6 +218,24 @@ process_inventory:
               source_ids:
                 - usda-fpl-pallet-lci-2020
             ranges: []
+        - row_id: bostitch_air_tool_lubricant
+          role: "BOSTITCH Air Tool Lubricant for pneumatic pallet nailing"
+          name: "BOSTITCH Air Tool Lubricant for pneumatic pallet nailing"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only for the verified actual product separately issued to a compatible oil-lubricated tool used in the declared assembly. Confirm product grade and measured supply. Document other actually used grades separately. A pneumatic tool's presence does not establish oil use."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted pallet count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bostitch-n80cb-manual
+            ranges: []
         - row_id: grid_electricity_in
           role: "Grid electricity"
           name: "Grid electricity"
@@ -334,6 +352,24 @@ process_inventory:
               source_ids:
                 - usda-fpl-pallet-lci-2020
             ranges: []
+        - row_id: separately_collected_pallet_nailer_oil
+          role: "Separately collected spent pneumatic pallet nailer oil"
+          name: "Separately collected spent pneumatic pallet nailer oil"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for separately collected used oil from the matched tool or its circuit when actual waste quantity and receipt are verified. Keep co-collected condensate, filter media or mixed residues in their single characterized stream."
+          amount:
+            expression: "Attributable evidenced net kg divided by the matched positive first accepted pallet count N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bostitch-n80cb-manual
+            ranges: []
         - row_id: discarded_intact_pallet
           role: "Discarded intact nailed softwood stringer pallet"
           name: "Discarded intact nailed softwood stringer pallet"
@@ -387,6 +423,18 @@ dataset_production:
       site_scope: "Assembly line and nail store"
       aggregation_rule: "Per reference flow"
       quality_evidence: "Nail records in the site ledger, weigh tickets and material reconciliation"
+    - protocol_id: cp_pallet_nailer_oil
+      process_id: "pallet_assembly"
+      flow_role: "Nailer lubricant supply, equipment duty and distinct fates"
+      record_type: "Supplier, tool and service logs with stock and transfer records"
+      raw_fields: "Actual tool model and job; lubricating configuration, verified formulation and lot; measured issue, stock, unused return, fitted tool or airline reservoir quantity; recovered or separately collected oil, receiver and actual exhaust path"
+      collection_method: "Match site tool and supply spec to the same work and period. Reconcile dedicated use first; assign shared duty where supported by measured runs or activity and complete matching loads."
+      unit: "kg supplied or transferred, retain original issue units"
+      frequency: "Each issue, machine service and transfer with stock closure"
+      temporal_coverage: "Matched assembly and supported shared tool window"
+      site_scope: "Included pneumatic nailing tool or supply branch and actual spent-oil handover"
+      aggregation_rule: "Keep each formulation and independently verified receiving fate separate. Reconcile each charge and stock once."
+      quality_evidence: "Actual supplier, wet-mass or compatible density evidence, maintenance/stock, receiver or release records"
     - protocol_id: cp_accepted_pallet_transfer
       process_id: "pallet_release"
       flow_role: "accepted_pallet_custody_transfer"
@@ -435,6 +483,16 @@ dataset_production:
       output: "Net attributable nail input and signed balance difference"
       source_ids:
         - usda-fpl-pallet-lci-2020
+    - id: close_pallet_nailer_oil
+      applies_to: "Actual tool oil supply and verified external fates"
+      rule: "Use measured attributable issues with unused returns and usable stock carryover removed, or reconcile documented receipts and opening and closing storage. Use the actual as-supplied formulation and a verified conversion if needed. Tool or airline oil retained in service is stock. Separate verified recovery and waste from any release, and record any unresolved amount. Report oil mist as elementary only with an evidenced outdoor receiving path, identified material and independently supported released mass at the relevant boundary. Use one matching normalization and retain compressor energy in its existing reconciled electricity account."
+      inputs:
+        - cp_pallet_nailer_oil
+        - record_electricity_air
+        - record_rework_residuals
+      output: "Attributed kg of actual oil and separately verified waste before normalization, plus documented fate"
+      source_ids:
+        - bostitch-n80cb-manual
     - id: close_electricity_intervals
       applies_to: "Attributable line and compressor use"
       rule: "For each interval add covered directly metered kWh and the evidenced share of each residual parent load. Reconcile direct and residual shares to the parent before dividing by the accepted count. Keep air-volume allocations auxiliary."
@@ -477,6 +535,11 @@ validation_rules:
     source_ids:
       - usda-fpl-pallet-lci-2020
       - eu-pef-method-2021
+  - rule_id: validate_pallet_nailer_oil
+    applies_to: "Pneumatic nailer oil and compressor scope"
+    rule: "Check actual model, lubricating configuration, verified formulation and measured use. Reconcile return, stock, separate or mixed waste fates and any independently substantiated environmental release. Do not count a possible tool exhaust or lack of measurements as a quantified environmental release. Keep compressor electricity reconciled once."
+    source_ids:
+      - bostitch-n80cb-manual
   - rule_id: validate_model_linkage
     applies_to: "Customer model and residual treatment"
     rule: "Require a single service link per matching accepted unit and one upstream link for each customer material supply. Verify actual waste treatment responsibility, inventory flow identity, amount property and native unit before linking. Keep unresolved identities and significant data gaps explicit in completeness reporting."
@@ -516,9 +579,13 @@ data_sources:
     type: "official_guidance"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §§ 3.2.1, 4.4.2, 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
     used_for: "Reference basis, electricity disaggregation, physical attribution and primary-data quality"
+  - id: "bostitch-n80cb-manual"
+    type: "literature"
+    reference: "[BOSTITCH N80CB Series Operation and Maintenance Manual, p. 5, Lubrication and p. 11, Accessories](https://www.toolservicenet.com/i/BOSTITCH/GLOBALBOM/QUCA/N80CB-1/0/Instruction_Manual/EN/102775REVL_N80CB.pdf#page=5)"
+    used_for: "Documents oil names and the possibility of tool exhaust when oil is used. The actual job determines tool, grade, use and environmental fate."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7e1c5092554d29c8412fcb22bd8bc9b97d3f3b4a9d181a11d3506a2cd30c00e2"
+  source_sha256: "sha256:e903b7e92af891aeaad7ba976a9d82471386b5dd2cc6678d2a5a58707b636e6a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6844"
@@ -569,16 +636,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19402"
+    - unit_id: "normative_21090"
       family: "allocation"
       span:
         start:
-          offset: 19402
-          line: 268
+          offset: 21090
+          line: 296
           column: 1
         end:
-          offset: 21154
-          line: 276
+          offset: 22842
+          line: 304
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocate_matched_shared_energy` | line electricity and compressor loads shared between orders | Directly meter or subdivide by order first. Attribute remaining shared line electricity using measured equipment power and occupied time by operating state. For a shared compressor use attributable air demand at comparable pressure and meter reference conditions to partition the measured electricity for the same interval, with an evidenced driver for standby and leakage. Reconcile shares to the parent reading and disclose uncertainty and gaps. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n| `retain_single_service_burden` | service and customer-owned material transfers | Retain assembly and attributable rework and residual handling burdens on the single service result. Record prepared components and the finished pallet as customer property movements, without a second share of assembly burden. In customer goods calculations link the compatible service once and each upstream component once. | `unsd-cpc3-wooden-container-services-2025`; `eu-pef-method-2021` |\n| `classify_reject_disposition` | unused components, recovered pieces and waste | Return conforming unused components as customer property. Keep recovered parts reissued within the order in its stock ledger. Classify rejects using actual destination, custody and function. Keep wood, steel and intact composite rejects distinct. Apply the applicable wider study method before assigning any burden to a genuinely marketed residual or recovery route. Document which party links treatment so it is counted once. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -597,12 +664,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19402
-              line: 268
+              offset: 21090
+              line: 296
               column: 1
             end:
-              offset: 19442
-              line: 268
+              offset: 21130
+              line: 296
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -617,18 +684,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30729"
+    - unit_id: "normative_34420"
       family: "validation"
       span:
         start:
-          offset: 30729
-          line: 314
+          offset: 34420
+          line: 344
           column: 1
         end:
-          offset: 32790
-          line: 323
+          offset: 36931
+          line: 354
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_single_service_reference` | Applicability, count and acceptance | Require a fee and title record, the prepared-input and assembly-only route, one service reference, the drawing and acceptance requirements, and a positive deduplicated count with signed custody handoff. Require separate physical transfer evidence and exclude incomplete and rejected units from the denominator. A product rating requires its own evidence. | `unsd-cpc3-wooden-container-services-2025`; `unsd-cpc3-wooden-pallet-goods` |\n| `validate_component_and_reject_closure` | Wood and steel reconciliation | Require matched opening and closing cuts, returns, WIP, accepted units, rejects and rework. Check count and any reported mass balances and explain signed differences against documented tolerances. Check that each waste transfer has a status and destination and that dismantled wood or steel is excluded from any intact-reject total. Mark significant unresolved balances or losses as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n| `validate_measured_energy` | Meter and compressor boundary | Match measured and allocated electricity to the parent intervals and check the kWh-to-MJ conversion when used. Check that separate branch and compressor loads are counted only once and that the allocation driver and operating states represent the included orders. Mark material unmeasured loads, overlapping meters or unsupported shares as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n| `validate_model_linkage` | Customer model and residual treatment | Require a single service link per matching accepted unit and one upstream link for each customer material supply. Verify actual waste treatment responsibility, inventory flow identity, amount property and native unit before linking. Keep unresolved identities and significant data gaps explicit in completeness reporting. | `unsd-cpc3-wooden-container-services-2025`; `eu-pef-method-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_single_service_reference` | Applicability, count and acceptance | Require a fee and title record, the prepared-input and assembly-only route, one service reference, the drawing and acceptance requirements, and a positive deduplicated count with signed custody handoff. Require separate physical transfer evidence and exclude incomplete and rejected units from the denominator. A product rating requires its own evidence. | `unsd-cpc3-wooden-container-services-2025`; `unsd-cpc3-wooden-pallet-goods` |\n| `validate_component_and_reject_closure` | Wood and steel reconciliation | Require matched opening and closing cuts, returns, WIP, accepted units, rejects and rework. Check count and any reported mass balances and explain signed differences against documented tolerances. Check that each waste transfer has a status and destination and that dismantled wood or steel is excluded from any intact-reject total. Mark significant unresolved balances or losses as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n| `validate_measured_energy` | Meter and compressor boundary | Match measured and allocated electricity to the parent intervals and check the kWh-to-MJ conversion when used. Check that separate branch and compressor loads are counted only once and that the allocation driver and operating states represent the included orders. Mark material unmeasured loads, overlapping meters or unsupported shares as incomplete. | `usda-fpl-pallet-lci-2020`; `eu-pef-method-2021` |\n| `validate_pallet_nailer_oil` | Pneumatic nailer oil and compressor scope | Check actual model, lubricating configuration, verified formulation and measured use. Reconcile return, stock, separate or mixed waste fates and any independently substantiated environmental release. Do not count a possible tool exhaust or lack of measurements as a quantified environmental release. Keep compressor electricity reconciled once. | `bostitch-n80cb-manual` |\n| `validate_model_linkage` | Customer model and residual treatment | Require a single service link per matching accepted unit and one upstream link for each customer material supply. Verify actual waste treatment responsibility, inventory flow identity, amount property and native unit before linking. Keep unresolved identities and significant data gaps explicit in completeness reporting. | `unsd-cpc3-wooden-container-services-2025`; `eu-pef-method-2021` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -645,12 +712,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30729
-              line: 314
+              offset: 34420
+              line: 344
               column: 1
             end:
-              offset: 30751
-              line: 314
+              offset: 34442
+              line: 344
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -708,93 +775,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocate_matched_shared_energy"
       identity_kind: "explicit"
-      unit_id: "normative_19402"
+      unit_id: "normative_21090"
       source_span:
         start:
-          offset: 19515
-          line: 272
+          offset: 21203
+          line: 300
           column: 1
         end:
-          offset: 20114
-          line: 272
+          offset: 21802
+          line: 300
           column: 600
     - pointer: "/allocation_rules/1"
       rule_id: "retain_single_service_burden"
       identity_kind: "explicit"
-      unit_id: "normative_19402"
+      unit_id: "normative_21090"
       source_span:
         start:
-          offset: 20115
-          line: 273
+          offset: 21803
+          line: 301
           column: 1
         end:
-          offset: 20590
-          line: 273
+          offset: 22278
+          line: 301
           column: 476
     - pointer: "/allocation_rules/2"
       rule_id: "classify_reject_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_19402"
+      unit_id: "normative_21090"
       source_span:
         start:
-          offset: 20591
-          line: 274
+          offset: 22279
+          line: 302
           column: 1
         end:
-          offset: 21152
-          line: 274
+          offset: 22840
+          line: 302
           column: 562
     - pointer: "/validation_rules/0"
       rule_id: "validate_single_service_reference"
       identity_kind: "explicit"
-      unit_id: "normative_30729"
+      unit_id: "normative_34420"
       source_span:
         start:
-          offset: 30824
-          line: 318
+          offset: 34515
+          line: 348
           column: 1
         end:
-          offset: 31336
-          line: 318
+          offset: 35027
+          line: 348
           column: 513
     - pointer: "/validation_rules/1"
       rule_id: "validate_component_and_reject_closure"
       identity_kind: "explicit"
-      unit_id: "normative_30729"
+      unit_id: "normative_34420"
       source_span:
         start:
-          offset: 31337
-          line: 319
+          offset: 35028
+          line: 349
           column: 1
         end:
-          offset: 31860
-          line: 319
+          offset: 35551
+          line: 349
           column: 524
     - pointer: "/validation_rules/2"
       rule_id: "validate_measured_energy"
       identity_kind: "explicit"
-      unit_id: "normative_30729"
+      unit_id: "normative_34420"
       source_span:
         start:
-          offset: 31861
-          line: 320
+          offset: 35552
+          line: 350
           column: 1
         end:
-          offset: 32328
-          line: 320
+          offset: 36019
+          line: 350
           column: 468
     - pointer: "/validation_rules/3"
-      rule_id: "validate_model_linkage"
+      rule_id: "validate_pallet_nailer_oil"
       identity_kind: "explicit"
-      unit_id: "normative_30729"
+      unit_id: "normative_34420"
       source_span:
         start:
-          offset: 32329
-          line: 321
+          offset: 36020
+          line: 351
           column: 1
         end:
-          offset: 32788
-          line: 321
+          offset: 36469
+          line: 351
+          column: 450
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_model_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_34420"
+      source_span:
+        start:
+          offset: 36470
+          line: 352
+          column: 1
+        end:
+          offset: 36929
+          line: 352
           column: 460
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -823,27 +903,27 @@ normative_context:
           column: 216
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19402"
+      unit_id: "normative_21090"
       source_span:
         start:
-          offset: 19402
-          line: 268
+          offset: 21090
+          line: 296
           column: 1
         end:
-          offset: 19442
-          line: 268
+          offset: 21130
+          line: 296
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30729"
+      unit_id: "normative_34420"
       source_span:
         start:
-          offset: 30729
-          line: 314
+          offset: 34420
+          line: 344
           column: 1
         end:
-          offset: 30751
-          line: 314
+          offset: 34442
+          line: 344
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -852,5 +932,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7e1c5092554d29c8412fcb22bd8bc9b97d3f3b4a9d181a11d3506a2cd30c00e2"
-  generated_content_sha256: "sha256:64cab59d408ecf585b2357bfbceca8990726fb60c735ad19a6941c257bf75548"
+    sha256: "sha256:e903b7e92af891aeaad7ba976a9d82471386b5dd2cc6678d2a5a58707b636e6a"
+  generated_content_sha256: "sha256:bfee1c68ad518f0143413460738b70c2c44480674b6a435bf5c4b5deb47342a5"

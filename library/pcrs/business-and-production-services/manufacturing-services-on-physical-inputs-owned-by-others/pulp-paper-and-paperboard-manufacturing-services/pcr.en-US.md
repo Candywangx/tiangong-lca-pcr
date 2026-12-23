@@ -84,7 +84,7 @@ Declare each qualifier in the foreground package. Use one service reference and 
 | `mill_services` | Utility supply and residuals | required | Every covered cohort | Metered supplies, condensate, wastewater and residual handling | 1 kg reference flow |
 | `reel_release` | Reel finishing and release | required | Every covered cohort | Winding and trimming as specified, inspection, acceptance and custody handoff | 1 kg reference flow |
 
-The cards describe exchanges at the aggregated gate, assigned to the activity that uses or generates them. The pulp slurry, pressed web, white water, rewound web and stock of reusable broke stay within the mill. Add site-specific atomic exchanges for verified ancillary chemicals, core, wrap, other power or water supplies, actual discharges and separate residues where applicable. Distinguish water supply from abstraction and wastewater transfer from direct environmental discharge. For direct discharge, record only actual elementary emissions as separate species and receiving compartments using measured volume and representative concentration. Distinguish treatment sludge, screen rejects and exported broke, and use the actual treatment provider for each.
+The cards describe exchanges at the aggregated gate, assigned to the activity that uses or generates them. The pulp slurry, pressed web, white water, rewound web and stock of reusable broke stay within the mill. Add site-specific atomic exchanges for verified ancillary chemicals, core materials other than the paperboard specified below, wrap, other power or water supplies, actual discharges and separate residues where applicable. Distinguish water supply from abstraction and wastewater transfer from direct environmental discharge. For direct discharge, record only actual elementary emissions as separate species and receiving compartments using measured volume and representative concentration. Distinguish treatment sludge, screen rejects and exported broke, and use the actual treatment provider for each.
 
 ### Process: Pulp intake and custody (`pulp_intake`)
 
@@ -276,6 +276,40 @@ If on-site treatment generates sludge that crosses the gate, use weighed wet net
 
 ### Process: Reel finishing and release (`reel_release`)
 
+#### Inputs
+
+##### Product flows
+
+###### Paperboard winding core supplied by the mill (`paperboard_winding_core_in`)
+
+Use for mill-procured paperboard cores actually drawn from fresh stock for the matched work. Reconcile issuance, usable cores put back into stock and new cores left on open work. Allocate confirmed consumption to the corresponding cohort, including attributable trials and rejects. Do not count each cycle of an existing reusable core as new supply.
+
+- Selected flow: Paperboard winding core supplied by the mill
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_winding_core`
+- Sources: `sonoco-paperboard-mill-core`; `fefco-reel-finishing-2017`
+
+###### Customer-owned paperboard winding core received (`customer_paperboard_winding_core_in`)
+
+Record an actual customer-supplied core only as a physical custody receipt. Use net core mass, track title, and keep it out of the mill's purchased core supply. Link prior core production in the customer's model only when warranted and once.
+
+- Selected flow: Customer-owned paperboard winding core received
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_winding_core`
+- Sources: `sonoco-paperboard-mill-core`; `fefco-reel-finishing-2017`
+
 #### Outputs
 
 ##### Product flows
@@ -308,7 +342,52 @@ Record the accepted paper mass and reel identity separately as a customer-owned 
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `fefco-lci-2024-boundaries`
 
+###### Paperboard winding core handed over inside an accepted reel (`paperboard_winding_core_with_reel`)
+
+Record the net mass of identified cores actually crossing the gate within accepted reels. Match each core to the accepted reel and record who owns and supplies it. Keep core mass out of the accepted paper mass and any paper-only material balance. A carrier transfer is not an additional service or a co-product credit.
+
+- Selected flow: Paperboard winding core handed over inside an accepted reel
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_winding_core`
+- Sources: `fefco-reel-finishing-2017`
+
+###### Paperboard winding core separately returned to the owner (`returned_paperboard_winding_core`)
+
+Use only for an actual separate return of an unused or reusable core, with net mass, owner, condition and return receipt. Exclude cores on accepted reels and internal transfers or reusable stock awaiting the next run.
+
+- Selected flow: Paperboard winding core separately returned to the owner
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_winding_core`
+- Sources: `fefco-reel-finishing-2017`
+
 ##### Waste flows
+
+###### Discarded paperboard winding core (`discarded_paperboard_winding_core`)
+
+Record separately identified rejected or retired paperboard cores and separately collected core trim actually sent to a documented waste destination. Weigh core material only. If attached paper cannot be separated or reliably quantified, identify and weigh the actual combined waste separately and do not report it again as exported broke or core waste.
+
+- Selected flow: Discarded paperboard winding core
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `record_winding_core`
+- Sources: `fefco-reel-finishing-2017`
 
 ###### Off-grade kraftliner paper for recycling (`exported_paper_broke`)
 
@@ -344,6 +423,7 @@ Collect linked site records before constructing a native inventory. The ledgers 
 | `record_stock_and_broke` | `paper_machine` | Machine and internal circulation ledger | Mill production and batch log | machine, run interval, grade, furnish, additive quantities and solids, broke generated, reused, stored or exported, white-water loop and associated auxiliary loads | Match run historian, batches, dosing and stock or mass records and retain any transfers across cohort cuts | kg, solids fraction, m3, machine hours | Per run and stock cut | Same lot or campaign, including startup, cleanup and interruptions | Wet end, paper machine, broke tank and winding trims | Assign once to the documented cohort and cancel internal turnover from gate totals | Run histories, balances, meter and sampling checks |
 | `record_utilities` | `mill_services` | Electricity, water, steam and condensate | Meter logs, supplier and work records | meter point, units, timestamps, electricity, water source and volume, steam inlet mass and state, condensate return mass and state, shared operating events | Match meters and supplier records, exclude overlapping readings, and apply documented physical attribution to shared use | kWh, m3, kg and MJ where converted | By meter interval and billing reconciliation | Same campaign plus attributable setup, cleanup and outage portions | Covered line and assigned shared services at this mill | Reconcile allocated totals to parent meters and supply invoices on the same measurement basis | Calibration, meter hierarchy, steam and condensate documentation |
 | `record_effluent_residues` | `mill_services` | Wastewater, dryer moisture and solid residues | Discharge, sampling and disposition records | outlet, receiver, discharge volume, sample time, concentration and basis, residue type and weight, solids fraction, applicable evaporation estimate, destination | Sample relevant stream and flow on a matched basis and reconcile waste weight tickets, applicable site treatment and outbound records | m3, concentration, kg and solids fraction | By discharge interval and waste movement | Same campaign and associated treatment interval | Actual sewer or direct outlet and identified solid residue receiver | Attribute loads by measured flow and representative concentration and sum separated residue amounts once | Sample coverage, calibration, waste tickets and receiving evidence |
+| `record_winding_core` | `reel_release` | Paperboard winding core receipts and destinations | Purchase, issue, stock and custody ledger | Core material, grade, ID or lot, supplier and owner, confirmed net mass or verified piece mass, receipts, usable returns to stock, opening and closing new and reusable stock, attached reel ID, separate owner return, discarded quantities and receiver | Match supplier and custody records to individually weighed cores or verified piece masses by identical type. Trace each physical core at the first gate crossing or observed disposal. Verify material composition and separate paper from any waste core mass. | kg and item | Per receipt, issue, handoff, discard and stock cut | Same winding and accepted release cohort, with retained stock and open lots carried forward | Winding line and actual handoff or waste interface | per 1 kg reference flow | Supplier or custody evidence, stock counts, verified tare, reel handoff and waste receipts |
 | `record_reel_acceptance` | `reel_release` | Accepted reel mass and contract completion | Reel weighing, inspection and handoff records | reel ID, lot, grade, gross mass, tare by item, width, winding condition, grammage and conditioning, strength and defect result, wet-basis moisture, acceptance and handoff time, receiver | Weigh accepted reels and match moisture and performance sampling to identified reels or representative lot. Retain failed trials, holds and replacements separately. | kg, g/m2 and kg water/kg wet | Per accepted reel with representative lot sampling | Only the closed cohort and actual handoff interval | Agreed plant gate after specified reeling and winding | Sum net mass of unique accepted and handed-over reels for the same contract and grade | Calibration, test records and signed acceptance and handoff |
 
 ### Calculation Rules
@@ -352,6 +432,7 @@ Collect linked site records before constructing a native inventory. The ledgers 
 | --- | --- | --- | --- | --- | --- |
 | `sum_accepted_reel_mass` | `completed_papermaking_service` | Sum accepted reel scale weights less all documented tare at handoff for the matched cohort. This sum of actual net handoff kilograms is the positive service denominator. Keep repeat acceptance records for a reel auditably linked and count the final valid handoff once. | `record_reel_acceptance` | Cohort net handoff mass in kg | `iso-287-2017`; `eu-pef-method-2021` |
 | `normalize_service` | all inventory rows | Divide each attributable cohort exchange total by the cohort net handoff mass in kg. Aggregate like cohorts by the ratio of summed exchange to summed accepted mass, with the same grade, measurement basis and scope. Preserve attributable inputs, rework and losses for fulfilled lots in the numerator and explain burdens of cancelled and open jobs separately. | Net handoff mass and matched exchange totals | Exchange per 1 kg reference flow | `eu-pef-method-2021` |
+| `reconcile_winding_core` | Paperboard winding core supply, custody and waste | Reconcile opening stock plus receipts to closing stock plus unique attached handoffs, separate owner returns, documented waste and other verified exits on the same mass basis, by material and ownership. Assign mill-procured fresh core issues to the matched cohort after deducting usable returns to stock. Carry new core issues on open work to its eventual release cohort and count the original issue once. Customer receipts are custody only. Cancel internal moves and reuse cycles. Keep the signed unexplained difference visible. Match core tare to reel records without placing core mass in the accepted paper denominator or paper-only water or dry solids balance. | `record_winding_core`; `record_reel_acceptance` | Attributable mass for each core exchange and separate stock difference | `fefco-reel-finishing-2017`; `sonoco-paperboard-mill-core` |
 | `reconcile_dry_solids` | material and stock balance | For each stream multiply its wet net mass by one minus its measured wet-basis water fraction, or multiply by its documented dry-matter fraction. Sum dry inputs and opening stocks, then subtract dry outputs and closing stocks. Include accepted paper, unused pulp returns, exported residue solids and traceable solids borne by effluent. Use disjoint solids measurements and cancel recirculated broke and white-water solids. Exclude the nominal service output from the physical balance. Calculate dry-solids consumption as dry inputs plus opening dry stock, less closing dry stock and returned unused dry pulp. Divide accepted paper dry solids by that amount only if it is positive. Keep the signed unexplained residual and test against a site-specific tolerance supported by uncertainty. | `record_pulp_stock`, `record_stock_and_broke`, `record_reel_acceptance`, `record_effluent_residues` | Dry solids yield and signed residual | `iso-287-2017`; `iso-638-1-2022`; `jrc-pulp-paper-bref-2015` |
 | `reconcile_water` | water ledger | For the same period convert volumes to mass on a documented density basis when needed. Record water in pulp, additives, externally supplied water, delivered steam and opening stock. Subtract water in accepted paper, returns, residues, condensate exports, wastewater, supported evaporation and closing stocks. Reconcile recirculation internally and count each release once. Report the signed residual and investigate unexplained difference separately from dry solids. | `record_pulp_stock`, `record_stock_and_broke`, `record_utilities`, `record_reel_acceptance`, `record_effluent_residues` | Water residual and steam and condensate reconciliation | `jrc-pulp-paper-bref-2015`; `iso-287-2017` |
 
@@ -370,6 +451,7 @@ Collect linked site records before constructing a native inventory. The ledgers 
 | `validate_title_and_gate` | applicability and reference | Require a fee, retained customer title, one eligible pulp and paper grade route, documented mill acceptance and physical reel handoff. Verify a single completed-service reference and positive net accepted kg excluding tare, rejects and pending stock, with a measured moisture basis. | `unsd-cpc3-papermaking-services-2025`; `iso-287-2017` |
 | `validate_matching_and_balance` | quantities, rework and stocks | Check that accepted releases, material stocks and attributable exchange records refer to the same cohort. Confirm wet-basis fractions, dry solids, exclusion of credits for internal broke, and separate tests for dry-solids and water closure. Investigate signed residuals beyond the evidence-based tolerance. Report significant unresolved balances as incomplete. | `jrc-pulp-paper-bref-2015`; `iso-638-1-2022`; `eu-pef-method-2021` |
 | `validate_meters_and_residues` | utilities, wastes and releases | Reconcile meter hierarchy and allocated totals and verify supply and return conventions for steam. Verify separate custody or disposal for off-grade reels and residue and actual destination and compartment for wastewater and direct releases. Prevent overlap of wastewater transfer and elementary emissions within the same accounting responsibility. | `jrc-pulp-paper-bref-2015`; `eu-pef-method-2021` |
+| `validate_winding_core` | Paperboard winding cores and accepted paper | Compare matched types, stock and owner records with reel tares, first external handoffs and receiver receipts. Check that the same core is not counted again as fresh supply, separate return, or waste. Confirm separate core mass and paper denominator, and flag any unresolved material or disposal route. | `fefco-reel-finishing-2017`; `sonoco-paperboard-mill-core` |
 | `validate_model_linkage` | customer and mill model linkage | Require verified native identities and units for service, physical materials and supported exchanges, and declare outstanding gaps. Count service and customer pulp production once each in a combined product model, and track which model owns each applicable residual treatment. | `unsd-cpc3-papermaking-services-2025`; `eu-pef-method-2021` |
 
 ## 10. Published Dataset Profile
@@ -391,6 +473,8 @@ Collect linked site records before constructing a native inventory. The ledgers 
 | unsd-cpc3-papermaking-services-2025 | official_guidance | [UNSD, CPC 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473 and 477, Division 88 and subclass 88321 and 88322](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Fee and customer title requirements and distinction between papermaking and corrugating services |
 | jrc-pulp-paper-bref-2015 | official_guidance | [European Commission JRC, Production of Pulp, Paper and Board BREF, JRC95678, Chapter 7, §§ 7.1.1–7.1.4, 7.1.8, 7.1.10–7.1.11, and 7.2](https://publications.jrc.ec.europa.eu/repository/handle/JRC95678) | Non-integrated paper manufacture, machine and broke loops, water, electricity and steam, effluent and residues |
 | fefco-lci-2024-boundaries | dataset | [FEFCO and Containerboard Europe, European Database for Corrugated Board Life Cycle Studies, 2024 data, Boundaries and declared unit, Figs. 9–10](https://www.fefco.org/lca/methodology-questions/boundaries) | Base paper before corrugating, air-dry declared unit, limits of boundary comparison, mill inputs and causal attribution |
+| fefco-reel-finishing-2017 | extension_guidance | [FEFCO and Cepi ContainerBoard, Reel Identification and Finishing Guidelines, December 2017, §§3–4](https://www.fefco.org/sites/default/files/documents/GuidelinesReelIdentificationFinishing%282017%29.pdf#page=10) | Winding cores are separable from paper for identification, dimensions and use. Actual material, mass, ownership and fates are taken from site evidence. |
+| sonoco-paperboard-mill-core | extension_guidance | [Sonoco Europe, M-Core paper mill cores](https://sonocoeurope.com/industrial-solutions/paper-tubes-and-cores/paper-mill-cores/m-core/) | Manufacturer evidence of paperboard cores used in paper mill winders. Establishes no lot-specific quantity or reuse. |
 | fefco-lci-definitions | extension_guidance | [FEFCO, European Database for Corrugated Board Life Cycle Studies, Definitions](https://www.fefco.org/lca/definitions) | Distinguishes the net saleable basis including core plugs from the paper-only handoff basis |
 | iso-287-2017 | standard | [ISO 287:2017, Paper and board — Determination of moisture content of a lot](https://www.iso.org/standard/69063.html) | Paper lot moisture measurement and applicability limits |
 | iso-638-1-2022 | standard | [ISO 638-1:2022, Paper, board, pulps and cellulosic nanomaterials — Determination of dry matter content — Materials in solid form](https://www.iso.org/standard/83614.html) | Dry-matter testing of representative solid pulp specimens, distinct from saleable mass of a pulp lot |

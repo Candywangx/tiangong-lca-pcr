@@ -147,6 +147,62 @@ Include evidenced municipal piped tap water attributable to the jobs. Keep inter
 - Collection protocol: `cp_water`
 - Sources: `eu-pef-2021`
 
+###### Separately issued coil-forming lubricant (`coil_forming_lubricant`)
+
+Include only an identified as-supplied lubricant actually issued for in-gate fin forming, tube forming or expansion. Keep any supplier-applied material integral to incoming stock with that stock.
+
+- Selected flow: Separately issued coil-forming lubricant
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`
+
+###### Separately issued coil-cleaning material (`coil_cleaning_agent`)
+
+Use only for an identified cleaner consumed in the declared shop and order. Distinguish actual cleaning supply, water makeup and reused solution.
+
+- Selected flow: Separately issued coil-cleaning material
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003`
+
+###### Separately issued coil-joining filler (`coil_joining_filler`)
+
+Where the qualified order requires a separately issued joining filler, retain the verified material, lot and actual supplied form. Keep the part retained at the joint distinct from the separate material input in the custody balance.
+
+- Selected flow: Separately issued coil-joining filler
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`
+
+###### Separately issued coil-joining flux (`coil_joining_flux`)
+
+Include only separately used and identified flux for an evidenced operation. Flux already present in a received combined joining product remains in that product quantity.
+
+- Selected flow: Separately issued coil-joining flux
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`
+
 #### Outputs
 
 ##### Product flows
@@ -253,6 +309,48 @@ Use for an intact finally rejected coil delivered as waste. Keep it outside the 
 - Evidence kind: `method_formula`
 - Sources: `eu-pef-2021`
 
+###### Spent coil-forming oil sent for treatment (`coil_spent_forming_oil`)
+
+Record only an independently transferred and identified spent oil stream. Recoverable or recirculated oil stays in the inventory ledger. Oil in another manifested waste remains in that waste quantity.
+
+- Selected flow: Spent coil-forming oil sent for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003`
+
+###### Coil cleaning effluent transferred for treatment (`coil_washwater_to_treatment`)
+
+Use only for an actual outlet to an identified treatment receiver. Record transferred effluent separately from internal reuse and environmental discharge.
+
+- Selected flow: Coil cleaning effluent transferred for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003`
+
+###### Separately transferred coil-stage capture residue (`coil_captured_stage_residue`)
+
+Use for an identified separately removed and transferred residue from actual coil forming, cleaning or joining controls. Verify its as-transferred state and handling. Keep loaded media or blended waste in the actual single transfer it belongs to.
+
+- Selected flow: Separately transferred coil-stage capture residue
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the verified net mass attributable to the matched cohort by positive N.
+- Value mode: `calculated_value`
+- Specificity: `site_specific`
+- Normalization basis: per 1 item reference flow
+- Basis kind: `reference_flow`
+- Evidence kind: `method_formula`
+- Sources: `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003`
+
 Additional observed utilities, consumables, packaging, waste or releases require their own exchange identity, compartment where applicable, measured quantity and attributed fate. Document absence, detection limitations and unresolved quantities separately. Report recorded effluent transferred to treatment separately from a direct release, and trace the corresponding electricity and water without counting internal loops or shared auxiliaries twice.
 
 ## 7. Allocation and Co-product Handling
@@ -276,6 +374,7 @@ Use these site ledgers to build the evidence for each closed cohort. Exchange bi
 | `cp_electricity` | `coil_order` | Purchased grid electricity | Meter and machine-activity ledger | meter ID and scope, voltage and grid region, interval and readings, all served jobs, direct load, setup and idle, allocation driver and auxiliary inclusion | Join records to the cohort and reconcile disjoint submeters and shared pools to purchased supply. Check any generation or imported utility already covered elsewhere. | kWh | Meter interval and job or pool close | During actual cohort work and validated shared intervals | Workshop supply meters, feeders and identified pools | per 1 item reference flow | Calibration and time coverage, meter reconciliation and validated driver |
 | `cp_water` | `coil_order` | Supplied municipal tap water | Water meter or documented issue ledger | supply identity, net incoming reading, measured mass or documented density if volume is converted, makeup and recirculation, discharge or handoff route and coverage period | Reconcile supply records to jobs, preserve conversion basis and track supplied water and actual fate. Keep internal circulation separate. | kg | Each measurable issue or pool interval | Actual processing and reconciled water-account interval | Factory supply and accountable workshop boundary | per 1 item reference flow | Supply and meter documentation, unit conversion evidence and water reconciliation |
 | `cp_treatment` | `coil_order` | Offcuts, article rejection and residual destinations | Disposition, weighing and receiver ledger | material and lot, mixture and contamination, mass and unit, ownership, hazardous classification if documented, receiver, route, inventory carryover and acceptance or transfer ID | Reconcile removal notes and receiver evidence with calibrated quantities. Split offcuts, intact rejects, usable returns and other specifically measured streams. | kg by stream | Each disposition and stock close | Actual lot interval and verified common collection period | Shop storage, transfer gate and matched receiver | per 1 item reference flow | Waste manifest, acceptance of transfer, measurement and actual treatment evidence |
+| `cp_coil_stages` | `coil_order` | Actual forming, cleaning and joining | Job records, equipment and material ledger, outlet and manifests | order and coil role, actual operation and timing, equipment and energy source, forming lubricant, cleaner, filler and flux lot and form, stock issues and returns, retained material, recirculation and fate, actual outlet and controls, species concentration, matched discharge volume and detection limits | Match actual in-gate stages to job, equipment, consumables, controls and terminal fates. Subdivide dedicated or shared equipment only where coverage is demonstrated and match release or transfer to actual operation and interval. | kg, original units and emitted mass | Each relevant forming, cleaning, drying, joining and transfer or monitoring interval | Matched accepted order histories of the same configuration and role | Actual in-gate operations and their terminal outlets or handoffs | Reconciled distinct net use, releases and transfers, with unresolved amounts visible | Job, meter and material evidence, controls, monitoring coverage and receiver proof |
 | `cp_coverage` | `coil_order` | Remaining utilities, each material and each emission | Foreground completeness and monitoring log | actual identity, activity, interval, measurement and unit, receiving compartment or offsite destination, reason for absence, detection threshold and uncertainty | Compare utility and purchase records, workshop activity and environmental monitoring. Record named individual exchanges separately and document missing evidence. | Measured unit for each atomic exchange | Each cohort and changed scope | Matched intervals and supported monitoring overlap | Shop and actual release boundaries | per 1 item reference flow | Record provenance, monitoring coverage and reconciled exclusions |
 
 ### Calculation Rules
@@ -284,7 +383,9 @@ Use these site ledgers to build the evidence for each closed cohort. Exchange bi
 | --- | --- | --- | --- | --- | --- |
 | `count_accepted` | Reference service | N equals the number of distinct complete coils of the same declared configuration and role, linked to the qualified fee, acceptance and first factory handback. Use unique serials or reconcile mutually exclusive accepted lot quantities. | Order, title, material issue, conformance, custody return and paid settlement records | Positive count N in item for the closed cohort | `unsd-cpc30-2025`, `aomeisen-issuer-bse-2025` |
 | `allocate_pool` | One distinct shared material or utility pool | Attribute the reconciled measured pool quantity multiplied by the job's eligible measured physical driver divided by the sum of that driver across every job served. Record the driver test, finite positive denominator, included standby and nonoverlap with direct readings. | Measured pool, driver evidence and totals for all served jobs | Attributable job share in the original exchange unit | `eu-pef-2021` |
-| `normalize_item` | All inventory rows | Divide each attributable exchange's direct and eligible allocated totals by positive N. Preserve original and reported numerator units and convert electricity from kWh to MJ only when that reporting unit is used. | Matched cohort exchange totals, conversion lineage and N | Quantity per 1 item reference flow | `eu-pef-2021` |
+| `reconcile_coil_stages` | Actual forming, cleaning and drying, and joining | Reconcile attributable as-supplied use from opening stock plus issues less unused returns and closing stock. Distinguish retained joining material, metal and liquid reuse, captured residue, separate spent oil and cleaning effluent treatment, other transfers and actual environmental release. Count each actual as-transferred waste once, including capture retained on a carrier. Attribute shared loads only with evidenced coverage and physical driver. Verify actual purchased heat, electric heating or site firing. For evidenced firing reconcile net fuel supply separately from actual burned quantity and nonburn fate. | cp_coil_stages; cp_electricity; cp_water; cp_treatment; allocate_pool | Raw attributable stage usage, actual fates and differences | `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003` |
+| `quantify_coil_stage_release` | Evidenced actual air or water discharge | Use actual terminal species mass or multiply compatible concentration by net discharged volume for the same outlet, interval and conditions, with unit conversion. An estimate must match actual operation, material, phase or particle fraction, controls, factor activity and coverage. Use compatible fuel and equipment factors only for verified actual in-gate firing activity. Keep treatment transfers separate from direct air or water discharge. Include only verified named species as separate elementary flows and retain detection limits, coverage and unreconciled amounts. Supplied composition or an operation's presence cannot establish released mass. | cp_coil_stages; cp_coverage; cp_treatment; reconcile_coil_stages | Attributable emitted mass by species, compartment and outlet, with coverage gaps | `aomeisen-issuer-prospectus-2025`, `epa-metal-products-2003`, `eu-pef-2021` |
+| `normalize_item` | All inventory rows | Divide each attributable exchange's direct and eligible allocated totals by positive N. Preserve original and reported numerator units and convert electricity from kWh to MJ only when that reporting unit is used. | Matched cohort exchange totals, conversion lineage, reconcile_coil_stages, quantify_coil_stage_release and N | Quantity per 1 item reference flow | `eu-pef-2021` |
 | `close_each_metal` | Copper and aluminium custody reconciliation | For each metal separately, reconcile opening stock plus net receipts against closing stock, accepted coils' metal content, unused returns, final rejected metal, segregated offcuts and other evidenced exits. Convert constituents on a consistent mass basis. Report the residual and uncertainty without using it as a measured flow. | Net measured masses, separable content evidence, stock movement and actual fates | Separate copper and aluminium closure residuals in kg | `aomeisen-accountant-bse-2025`, `eu-pef-2021` |
 
 ### Data Quality Requirements
@@ -326,6 +427,8 @@ Use these site ledgers to build the evidence for each closed cohort. Exchange bi
 | `unsd-cpc30-43941` | `official_guidance` | [UN Statistics Division, CPC 3.0 subclass 43941](https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2100/43941) | Physical goods context for a documented part of air-conditioning machines in subclass 43912. |
 | `aomeisen-issuer-bse-2025` | `literature` | [Aomeisen and Cinda Securities, first BSE inquiry reply, 3 March 2025, pp. 166–168](https://www.bse.cn/disclosure/2025/2025-03-03/1740987034_368184.pdf) | Reported actual contract amendments, processing-only route and contrasting provider-stock sale. |
 | `aomeisen-accountant-bse-2025` | `literature` | [WUYIGE Certified Public Accountants, second BSE inquiry response, 9 May 2025, subsection on Guangdong Aosen's changes of business model, pp. 48–54](https://www.bse.cn/disclosure/2025/2025-05-09/1746787347_697823.pdf) | Accountant's review of copper tube and aluminium foil supply, custody risk, the deposit and distinction between the two business models. |
-| `aomeisen-second-bse-2025` | `literature` | [Aomeisen and Cinda Securities, second BSE inquiry reply, 9 May 2025, pp. 57–62](https://www.bse.cn/disclosure/2025/2025-05-09/1746787350_627629.pdf) | Named processing shop, material custody and separate commercial application context including special air conditioning. |
+| `aomeisen-second-bse-2025` | `literature` | [Aomeisen and Cinda Securities, second BSE inquiry reply, 9 May 2025, pp. 57–62](https://qxb-pdf-osscache.qixin.com/AnBaseinfo/950f40619ebf07c56509339c75d8ad5e.pdf#page=61) | Named processing shop, material custody and separate commercial application context including special air conditioning. |
+| `aomeisen-issuer-prospectus-2025` | `literature` | [Aomeisen issuer prospectus, 2025, printed pp. 1-1-107 to 1-1-109](https://qxb-pdf-osscache.qixin.com/AnBaseinfo/5d38380395d36e1c36f3d51f65320949.pdf#page=109) | Generic description of fin stamping, tube forming and expansion, degreasing and drying, joining and equipment alternatives. Actual job configuration, firing and quantities need separate evidence. |
+| `epa-metal-products-2003` | `official_guidance` | [US EPA, Metal Products and Machinery Effluent Guidelines development document, 2003](https://www.epa.gov/sites/default/files/2015-11/documents/mp-m_dd_2003.pdf), §4.2.2.1 and Chapter 5 | Distinguishes actual forming oil and cleaning liquids, recovery and waste treatment. Provides no values for this order. |
 | `aosen-fin-coil-catalogue` | `literature` | [Zhejiang Aosen Machinery, finned heat exchanger catalogue](https://cn.aosen-group.com/product/re-jiao-huan-qi/) | Copper-tube aluminium-fin product family and distinct foil types, without contract or lot-level warranty. |
 | `eu-pef-2021` | `official_guidance` | [European Commission Recommendation (EU) 2021/2279, Annex I, Environmental Footprint method](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Foreground data quality, physical allocation hierarchy and separately evidenced material and treatment interfaces. |

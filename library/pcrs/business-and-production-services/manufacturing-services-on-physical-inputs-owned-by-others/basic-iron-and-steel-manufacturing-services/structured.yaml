@@ -157,7 +157,7 @@ process_inventory:
           name: "Natural gas for on-site annealing"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Where used, record dedicated or physically attributed gas before combustion, by meter and reference conditions. Record any other actual supplied fuel or purchased heat on its own row."
+          description: "Where used, record attributable net external natural gas supply on matched meter and reference conditions, including documented in-gate nonburn losses after returns, retransfers and unused stock. Reconcile actual burn separately, and record evidenced other fuel and purchased heat separately."
           amount:
             expression: "Attributable cohort exchange A_i / Q"
             value_mode: "calculated_value"
@@ -524,7 +524,7 @@ process_inventory:
           name: "Carbon dioxide, fossil, emitted to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "For on-site combustion, use actual measured releases or calculate from verified metered fuel and appropriate disclosed site factors. Keep purchased energy generation in its linked dataset."
+          description: "For onsite combustion, use matching measured releases or calculate from verified actual burned fuel and a compatible factor. Keep purchased energy production in its linked dataset."
           amount:
             expression: "Attributable cohort exchange A_i / Q"
             value_mode: "calculated_value"
@@ -537,6 +537,100 @@ process_inventory:
               source_ids:
                 - jrc-fmp-bref-2022
                 - eu-fmp-bat-2022
+            ranges: []
+        - row_id: anneal_fossil_methane_air
+          role: "Fossil methane from the annealing furnace"
+          name: "Fossil methane emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use combustion methane from an evidenced in-gate furnace and separately trace any actual unburned leak or vent against the same source and interval."
+          amount:
+            expression: "Attributable cohort release A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: anneal_nitrous_oxide_air
+          role: "Nitrous oxide from the annealing furnace"
+          name: "Nitrous oxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use a matching discharge measurement or compatible factor only for the actual in-gate firing unit and mode."
+          amount:
+            expression: "Attributable cohort release A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+                - ipcc-stationary-fuel-2006
+            ranges: []
+        - row_id: anneal_carbon_monoxide_air
+          role: "Carbon monoxide from the annealing furnace"
+          name: "Carbon monoxide emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material CO with evidence matching the actual fuel, equipment, operating mode and controls."
+          amount:
+            expression: "Attributable cohort release A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: anneal_nitrogen_oxides_as_no2_air
+          role: "Annealing furnace nitrogen oxides reported as NO₂"
+          name: "Nitrogen oxides as nitrogen dioxide equivalent emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use an actual material aggregate on the documented NO₂-equivalent basis. Resolve compatibility with the native aggregate and count any separately verified NO and NO₂ inventory flows only for disjoint coverage."
+          amount:
+            expression: "Attributable cohort release A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - idem-intek-2004
+                - epa-ap42-natural-gas-combustion-supplement
+            ranges: []
+        - row_id: anneal_filterable_particulate_air
+          role: "Filterable particulate from the annealing furnace"
+          name: "Filterable particulate matter emitted to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material filterable particulate only where the actual outlet measurement or matched factor resolves that fraction. Keep other or unresolved PM conventions in the evidence and reconcile overlapping fractions."
+          amount:
+            expression: "Attributable cohort release A_i / Q"
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - idem-intek-2004
+                - epa-ap42-natural-gas-combustion-supplement
             ranges: []
         - row_id: pickling_hcl_air
           role: "Direct hydrogen chloride release"
@@ -651,6 +745,18 @@ dataset_production:
       site_scope: "Line, relevant treatment and residual holding or handoff"
       aggregation_rule: "Aggregate by specific stream, stage, wet/dry and composition basis and disposition; keep steel cuts, oxide, solids and liquid fractions distinct"
       quality_evidence: "Scale, sampling and assay records, stock ledger, signed destination and custody"
+    - protocol_id: cp_anneal_firing
+      process_id: "toll_roll_line"
+      flow_role: "Annealing furnace fuel and releases"
+      record_type: "Independent meter, line map, furnace state and monitoring"
+      raw_fields: "furnace and outlet ID, gas grade, heating value and reference state, metered supply, ignition and active firing interval, duty and starts/stops, control state, returns, unused stock, bypass, purge, losses and fate, species coverage"
+      collection_method: "Verify firing from dedicated or reconciled branch measurement and furnace state. Match outlet measurements to the same source and interval. Distinguish pickling control, adjacent coating, external heat and in-gate annealing, and reconcile any shared fuel or release coverage"
+      unit: "reference m3, MJ and kg per species"
+      frequency: "Each meter interval and material state change"
+      temporal_coverage: "Matched cohort including attributable starts, stops and rework"
+      site_scope: "Actual in-gate annealing furnace and its outlet"
+      aggregation_rule: "Attribute supply, actual burn and nonburn fate by unit and disjoint measured species"
+      quality_evidence: "Meter, operating, gas, controls and species measurement evidence"
     - protocol_id: cp_releases
       process_id: "toll_roll_line"
       flow_role: "actual external effluent and direct releases"
@@ -705,12 +811,26 @@ dataset_production:
       source_ids:
         - jrc-fmp-bref-2022
         - eu-fmp-bat-2022
+    - id: anneal_combustion
+      applies_to: "Actual in-gate fuel-fired annealing"
+      rule: "Reconcile dedicated or independently supported branch metering by furnace and interval. Use furnace readings for actual gas burned only during evidenced active firing after resolving meter-downstream bypass, unburned purge, returns and other nonburn paths. Use matched measured release or multiply actual fuel burned by a factor compatible with the gas, furnace technology, start or load mode, control and units. Match reference conditions and gross or net heating-value basis. Permit conditions identify equipment and controls. Treat any verified unburned leak or vent according to its final fate and compatible species evidence. Link purchased annealing heat upstream once."
+      inputs:
+        - cp_anneal_firing
+        - cp_utilities
+        - cp_releases
+        - utility_assignment
+      output: "Attributable net supply, actual fuel burned and measured or calculated releases by furnace"
+      source_ids:
+        - idem-intek-2004
+        - epa-ap42-natural-gas-combustion-supplement
+        - ipcc-stationary-fuel-2006
     - id: release_load
       applies_to: "evidenced foreground releases"
-      rule: "Calculate pollutant mass from the verified matched concentration and volume intervals or use verified integrated mass. For mg/m3 times m3 divide by 1,000,000 for kg. For mg/L times m3 divide by 1,000 for kg. Where justified for fossil combustion, multiply metered fuel by the approved matching factor on its declared quantity basis. Report below-detection treatment, method coverage and discharge destination."
+      rule: "Calculate pollutant mass from the verified matched concentration and volume intervals or use verified integrated mass. For mg/m3 times m3 divide by 1,000,000 for kg. For mg/L times m3 divide by 1,000 for kg. Reconcile joint measurement and separate components by species, source, outlet and interval. Keep annealing exhaust distinct from pickling HCl, other evidenced process releases and water outfalls. Use joint measurements once for covered releases. Report below-detection treatment, method coverage and discharge destination."
       inputs:
         - cp_utilities
         - cp_releases
+        - anneal_combustion
       output: "Attributable pollutant mass in kg by substance and receiving medium"
       source_ids:
         - eu-fmp-bat-2022
@@ -796,9 +916,17 @@ data_sources:
     type: "official_guidance"
     reference: "[USITC Publication 2316, Joint Venture Developments](https://www.usitc.gov/publications/332/pub2316.pdf), pp. G-14–G-15"
     used_for: "I/N Tek's linked pickling, tandem reduction, continuous annealing, temper rolling and inspection, and the separate downstream galvanizing at I/N Kote."
+  - id: "epa-ap42-natural-gas-combustion-supplement"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4 Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §§1.4.2–1.4.4 and Tables 1.4-1 and 1.4-2"
+    used_for: "Species, control and particulate basis for applicable natural gas firing only."
+  - id: "ipcc-stationary-fuel-2006"
+    type: "official_guidance"
+    reference: "[IPCC 2006 Guidelines, Volume 2 Chapter 2 Stationary Combustion](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), §2.3.1 and Eq. 2.3"
+    used_for: "Actual burned fuel and technology-specific greenhouse gas attribution."
   - id: "idem-intek-2004"
     type: "official_guidance"
-    reference: "[Indiana Department of Environmental Management, I/N Tek and I/N Kote Part 70 permit T141-7316-00159](https://permits.air.idem.in.gov/7316f.pdf), technical support pp. 2–3, and Response 37"
+    reference: "[Indiana Department of Environmental Management, I/N Tek and I/N Kote Part 70 permit T141-7316-00159](https://permits.air.idem.in.gov/7316f.pdf), PDF pp. 9 and 33–35 (EU7-1 and EU22), and Response 37"
     used_for: "Distinguishes cold rolling from adjacent coating; corroborates acid pickling with hydrogen chloride control, rolling, and gas-fired annealing boundaries."
   - id: "usitc-cold-rolled-2002"
     type: "official_guidance"
@@ -814,7 +942,7 @@ data_sources:
     used_for: "Separate monitoring of water, energy, materials, residues and releases, including hydrochloric-acid pickling, cold rolling and treatment."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:68caed7560f8202aa0a7a361098810f91aad4b107762248d97c1a148d999cc8b"
+  source_sha256: "sha256:47e1160ab3ad66a6e2b793bfb4ca2a6fbdf750e103db32c0325a2817a1f3ae56"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7747"
@@ -865,16 +993,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28766"
+    - unit_id: "normative_32382"
       family: "allocation"
       span:
         start:
-          offset: 28766
-          line: 441
+          offset: 32382
+          line: 511
           column: 1
         end:
-          offset: 30946
-          line: 450
+          offset: 34562
+          line: 520
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_subdivide | toll_roll_line | Separate processing by stage and assign measured order loads first. Include attributable startup, cleaning, trial, held or rejected work and all correction runs. Carry incurred burdens with WIP to its later first release. Retain a failed order with no accepted output in the ledger and document a physically justified assignment if it is a common cohort loss. | jrc-fmp-bref-2022; eu-fmp-bat-2022 |\n| a_shared | electricity, heat, water and treatment | Assign a shared remainder only after subtracting separate metered uses. Use measured causal quantities for all users within the same interval, or use synchronized loaded time and independently verified loads for energy and measured hydraulic or pollutant load for water or treatment as relevant. Include standby attributable to the cohort. Reconcile assignments and residuals to each shared supply or service, including routes outside this PCR. Disclose material allocation uncertainty and sensitivity. | jrc-fmp-bref-2022; eu-fmp-bat-2022 |\n| a_returns | accepted coil and owner returns | Keep accepted coil and returned customer assets as material custody transfers. Attribute conversion burdens to the sole reference service except where independently qualified co-production requires a reviewed rule. Assign each reject, trim, scale, liquor and sludge to one recorded final destination and include attributable handling and actual treatment. | unsd-cpc3-2025; jrc-fmp-bref-2022 |\n| a_cooutput | proposed independently useful output | Selling or returning a residue alone does not establish co-product status. Require documented specification and use, independent demand, contractual title and disposition, measured quantity and a consistent study method. Subdivide if feasible. Apply allocation or a substitution credit only under the reviewed method with matching market and functional evidence where relevant. Keep disposal and recovery records separate and prevent double credit between customer and mill. Use no default scrap credit. | unsd-cpc3-2025; jrc-fmp-bref-2022 |\n\n"
       headings:
@@ -893,12 +1021,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28766
-              line: 441
+              offset: 32382
+              line: 511
               column: 1
             end:
-              offset: 28806
-              line: 441
+              offset: 32422
+              line: 511
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -913,16 +1041,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42036"
+    - unit_id: "normative_47781"
       family: "validation"
       span:
         start:
-          offset: 42036
-          line: 484
+          offset: 47781
+          line: 556
           column: 1
         end:
-          offset: 43897
-          line: 494
+          offset: 49642
+          line: 566
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | dataset | Verify executed fee and retained title, hot-band grade and prior surface state, integrated line route, and specified first accepted uncoated coil release. Require evidence that separate service or goods transactions and out-of-scope stages are outside this contribution. | unsd-cpc3-2025; unsd-isic4-2410; intek-sec-2020; usitc-intek-1990 |\n| v_reference | cold_rolling_service | Require one reference product output at 1 kg and a finite positive Q derived from unique signed conforming releases. Check weighing, actual tare, contract quality methods and results, and agreement of the service and physical coil custody basis. Billing weight, gross weight, coil count and dispatch totals are insufficient. | |\n| v_balance | material and utility records | Reproduce each numerator and the cohort's iron, stock, utilities and destination reconciliation. Trace rejected and reworked coils, capture and external treatment, signed returns and any co-output claim. Hold completeness when a material mismatch, unjustified assignment, unknown fate or missing evidence prevents closure within documented uncertainty. | jrc-fmp-bref-2022; eu-fmp-bat-2022 |\n| v_link | combined coil model | Check that upstream hot band, on-site conversion, external treatment and downstream service stages each enter the owner's model once and that any substitution or allocation is documented and applied consistently at both boundaries. | unsd-cpc3-2025; jrc-fmp-bref-2022 |\n| v_native | native dataset linkage | Verify each exact native exchange identity, property and unit before linking. Keep evidence gaps and validation completeness visible. Verification of cohort arithmetic and acceptance does not establish scientific approval or native format conformance. | |\n\n"
       headings:
@@ -941,12 +1069,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42036
-              line: 484
+              offset: 47781
+              line: 556
               column: 1
             end:
-              offset: 42058
-              line: 484
+              offset: 47803
+              line: 556
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1017,119 +1145,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_28766"
+      unit_id: "normative_32382"
       source_span:
         start:
-          offset: 28879
-          line: 445
+          offset: 32495
+          line: 515
           column: 1
         end:
-          offset: 29310
-          line: 445
+          offset: 32926
+          line: 515
           column: 432
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_28766"
+      unit_id: "normative_32382"
       source_span:
         start:
-          offset: 29311
-          line: 446
+          offset: 32927
+          line: 516
           column: 1
         end:
-          offset: 29906
-          line: 446
+          offset: 33522
+          line: 516
           column: 596
     - pointer: "/allocation_rules/2"
       rule_id: "a_returns"
       identity_kind: "explicit"
-      unit_id: "normative_28766"
+      unit_id: "normative_32382"
       source_span:
         start:
-          offset: 29907
-          line: 447
+          offset: 33523
+          line: 517
           column: 1
         end:
-          offset: 30348
-          line: 447
+          offset: 33964
+          line: 517
           column: 442
     - pointer: "/allocation_rules/3"
       rule_id: "a_cooutput"
       identity_kind: "explicit"
-      unit_id: "normative_28766"
+      unit_id: "normative_32382"
       source_span:
         start:
-          offset: 30349
-          line: 448
+          offset: 33965
+          line: 518
           column: 1
         end:
-          offset: 30944
-          line: 448
+          offset: 34560
+          line: 518
           column: 596
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 42131
-          line: 488
+          offset: 47876
+          line: 560
           column: 1
         end:
-          offset: 42493
-          line: 488
+          offset: 48238
+          line: 560
           column: 363
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 42494
-          line: 489
+          offset: 48239
+          line: 561
           column: 1
         end:
-          offset: 42861
-          line: 489
+          offset: 48606
+          line: 561
           column: 368
     - pointer: "/validation_rules/2"
       rule_id: "v_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 42862
-          line: 490
+          offset: 48607
+          line: 562
           column: 1
         end:
-          offset: 43298
-          line: 490
+          offset: 49043
+          line: 562
           column: 437
     - pointer: "/validation_rules/3"
       rule_id: "v_link"
       identity_kind: "explicit"
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 43299
-          line: 491
+          offset: 49044
+          line: 563
           column: 1
         end:
-          offset: 43601
-          line: 491
+          offset: 49346
+          line: 563
           column: 303
     - pointer: "/validation_rules/4"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 43602
-          line: 492
+          offset: 49347
+          line: 564
           column: 1
         end:
-          offset: 43895
-          line: 492
+          offset: 49640
+          line: 564
           column: 294
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1158,27 +1286,27 @@ normative_context:
           column: 258
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28766"
+      unit_id: "normative_32382"
       source_span:
         start:
-          offset: 28766
-          line: 441
+          offset: 32382
+          line: 511
           column: 1
         end:
-          offset: 28806
-          line: 441
+          offset: 32422
+          line: 511
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42036"
+      unit_id: "normative_47781"
       source_span:
         start:
-          offset: 42036
-          line: 484
+          offset: 47781
+          line: 556
           column: 1
         end:
-          offset: 42058
-          line: 484
+          offset: 47803
+          line: 556
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1187,5 +1315,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:68caed7560f8202aa0a7a361098810f91aad4b107762248d97c1a148d999cc8b"
-  generated_content_sha256: "sha256:017d71f25fc4c74ec6dee61967cb5bb68f5347cc0d4cbde00019e0626f3eb6b4"
+    sha256: "sha256:47e1160ab3ad66a6e2b793bfb4ca2a6fbdf750e103db32c0325a2817a1f3ae56"
+  generated_content_sha256: "sha256:96f167d9fe8b6428fe85d93be56e1ce3044e9d60d505d330fbf1e667cebbec82"

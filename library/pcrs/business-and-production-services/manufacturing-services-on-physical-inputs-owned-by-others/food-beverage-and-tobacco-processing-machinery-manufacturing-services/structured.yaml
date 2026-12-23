@@ -189,6 +189,46 @@ process_inventory:
               source_ids:
                 - sb-food-tank-auger-case
             ranges: []
+        - row_id: joining_argon_in
+          role: "Argon for integral assembly welding"
+          name: "Argon"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use only if the actual prepared shaft and flight assembly requires welding and verified pure argon is metered or reconciled for that joining. Record actual supply identity for mixtures. Bolted assembly or the supplier case alone provides no evidence for gas use."
+          amount:
+            expression: "Attributed net mass actually delivered to covered welds divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
+        - row_id: stainless_filler_in
+          role: "Stainless-steel weld filler issued for integral joining"
+          name: "Stainless-steel welding filler metal"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Use for the actual documented filler grade and form issued to join the prepared shaft and flight sections or for qualifying pre-release correction. Autogenous joining uses no filler. Keep deposited metal, usable returns and separately documented unusable discard traceable."
+          amount:
+            expression: "Actual attributable net filler drawn into work after stock and usable returns are reconciled, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - epa-welding-ap42
+                - ghg-protocol-product-standard-2011
+            ranges: []
       waste:
         []
       elementary:
@@ -307,8 +347,47 @@ process_inventory:
                 - rely-assembly-ownership-faq
                 - ghg-protocol-product-standard-2011
             ranges: []
+        - row_id: captured_weld_fume_waste_out
+          role: "Separately transferred stainless-steel welding fume solids"
+          name: "Captured stainless-steel welding fume solids waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use when extraction at the covered joining operation collects identifiable welding fume solids that are weighed and separately dispatched for documented treatment. Shared collector solids require defensible attribution. If residue remains with a used filter or other mixed waste, record the actual transferred material once. Keep stock and steel offcuts separate."
+          amount:
+            expression: "Attributed net measured mass of the separate waste transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
       elementary:
-        []
+        - row_id: joining_particulate_nickel_air
+          role: "Particulate nickel from integral joining released to ambient air"
+          name: "Particulate nickel as Ni to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where constituent-specific monitoring establishes particulate nickel reported as Ni at the actual final outdoor outlet of in-scope stainless-steel welding. Match the actual joining method, base metal, filler if used, extraction state and sampled particle fraction. Occupational samples and measured collector solids remain outside this release quantity. A total Ni result cannot identify a particular nickel compound."
+          amount:
+            expression: "Verified attributed mass of particulate Ni discharged at the final outlet divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_integral_joining
+              source_ids:
+                - niosh-stainless-joining-measurements
+                - ghg-protocol-product-standard-2011
+            ranges: []
 allocation_rules:
   - rule_id: allocation_shared_loads
     applies_to: "measured utility and shared workshop activities"
@@ -389,6 +468,18 @@ dataset_production:
       site_scope: "Matching shop and attributed receipt or treatment"
       aggregation_rule: "Aggregate only evidenced qualifying activity and distinct physical fates"
       quality_evidence: "Hold and reinspection history, disposition approval, weights and actual receipt or treatment evidence"
+    - protocol_id: cp_integral_joining
+      process_id: "auger_workshop"
+      flow_role: "Covered joining inputs and post-control fates"
+      record_type: "Work order, weld, supply, collector and outlet records"
+      raw_fields: "Part, observed method, base material, filler grade and form, gas identity and delivery, stocks, returns, joint use and discard, capture and outlet state, separated waste weight and handoff, Ni mass or concentration and discharge volume, particle fraction, operating interval and detection limits"
+      collection_method: "Match the eligible joint or pre-release correction to actual records and the final outlet. Reconcile a shared collector or outlet over all users on a compatible physical basis. Exclude frame work and upstream preparation."
+      unit: "kg, source gas volume unit or mg/m3 and m3"
+      frequency: "Each material use, separate transfer and monitored interval"
+      temporal_coverage: "Matched cohort and time coverage"
+      site_scope: "Assembly bench or cell, actual waste handoff and outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Weld log, stock and calibration records, source partition, chemical and discharge measurements, treatment receipt"
   calculation_rules:
     - id: calc_service_count
       applies_to: "auger_assembly_service_out"
@@ -422,13 +513,25 @@ dataset_production:
       output: "Electricity per reference flow"
       source_ids:
         - ghg-protocol-product-standard-2011
+    - id: calc_integral_joining
+      applies_to: "joining_argon_in, stainless_filler_in, captured_weld_fume_waste_out and joining_particulate_nickel_air"
+      rule: "Measure actual net argon delivery in mass or convert compatible metered volume using verified density. Filler draw equals attributable opening stock plus issues less closing stock and usable returns. Keep separately measured unusable discards, deposited metal and fume fates distinct. Use the separately transferred net captured mass and the independently measured outlet Ni mass where each applies. For concentration data multiply compatible Ni concentration by discharge volume on the same interval and convert mg to kg. Keep Ni composition and particle basis, with no duplicate addition to a total particulate or equivalent-Ni quantity. Retain unmonitored intervals and non-detects separately."
+      inputs:
+        - cp_integral_joining
+        - cp_rework_fates
+      output: "Attributable kg by distinct flow before ordinary normalization"
+      source_ids:
+        - epa-welding-ap42
+        - niosh-stainless-joining-measurements
+        - ghg-protocol-product-standard-2011
     - id: calc_exchange_per_service
-      applies_to: "attributed materials, physical transfers and waste"
+      applies_to: "attributed materials, physical transfers, waste and direct releases"
       rule: "Divide each independently observed, attributed exchange by the same positive N, keeping its unit, material identity, direction and fate. Include pre-release corrective burdens and assign mutually exclusive stock, reuse and discard dispositions."
       inputs:
         - cp_material
         - cp_first_gate
         - cp_rework_fates
+        - cp_integral_joining
       output: "Atomic measured or derived exchange quantities per reference flow"
       source_ids:
         - ghg-protocol-product-standard-2011
@@ -510,13 +613,21 @@ data_sources:
     type: "literature"
     reference: "[Falcon Industries, Custom Auger Screw Manufacturing and Assembly](https://falconindustries.com/products/screw-auger-flights/)"
     used_for: "Separate offer for a complete assembly, actual customer-supplied shafts, tubes or pipes, and quotations. A generic auger offer supplies no evidence for the study's dedicated fitment, title or fee."
+  - id: "epa-welding-ap42"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19, Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf)"
+    used_for: "§§12.19.1–2 distinguish joining with or without separately supplied filler and process-specific emissions. No table factor is transferred to uncharacterized GTAW."
+  - id: "niosh-stainless-joining-measurements"
+    type: "literature"
+    reference: "[Personal and Area Exposure Assessment at a Stainless Steel Fabrication Facility](https://stacks.cdc.gov/view/cdc/249293/cdc_249293_DS1.pdf#page=7)"
+    used_for: "Reported argon use on actual GTAW shifts and particulate metal observations, including Ni. Personal and area monitoring here is occupational evidence and supplies no outdoor outlet rate."
   - id: "ghg-protocol-product-standard-2011"
     type: "standard"
     reference: "[GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8 and 9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Primary records, avoidance of duplicate allocation and justified causal physical partitioning"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bdb982e61ed3c00190fe971135741af8c0a947e2a02094a09e7c19a9e8e923a4"
+  source_sha256: "sha256:46dbfdb3b671bfec357f1cb4d1d015622b23426a856a6bb6831176bad652947a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7686"
@@ -567,16 +678,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18975"
+    - unit_id: "normative_22970"
       family: "allocation"
       span:
         start:
-          offset: 18975
-          line: 264
+          offset: 22970
+          line: 324
           column: 1
         end:
-          offset: 20937
-          line: 274
+          offset: 24932
+          line: 334
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n### Shared loads and unsuccessful assembly attempts\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_shared_loads` | measured utility and shared workshop activities | If an activity is separately measured for the cohort, assign its measured quantity directly. If a measured pool is shared, assign its remaining share using attributable readings or a matched, physically justified load driver across all users, including any unrelated orders. If readings are already included in a parent meter, subtract the directly attributed portions before partitioning the remainder. Disclose unassigned use and uncertainty. Fees or untested mass or time shares cannot substitute for a causal utility driver. | `ghg-protocol-product-standard-2011` |\n| `allocation_rework_and_residuals` | pre-release correction and documented waste disposition | If an in-scope attempt fails or requires correction before first acceptance, keep the attributable activity, repeat inspection and actual waste in the numerator. If that unit later first qualifies, count it once on handback. Assign no service count to unreleased rejects. If a residual is returned for use, record its custody transfer. If discarded, trace its measured amount, recipient, responsibility and treatment. Support any recovery treatment and credit under the whole-study method and account for it only once. | `rely-assembly-ownership-faq`, `ghg-protocol-product-standard-2011` |\n| `allocation_owner_article` | matching physical output and service | If the assembly is handed back under continuing customer title, record the physical article in custody and attribute the conversion burdens to the service. When linking to the customer's product model, attach input manufacture and the service once each. The transfer itself adds no co-product allocation. | `unsd-cpc3-food-machinery-services-2025`, `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -595,12 +706,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18975
-              line: 264
+              offset: 22970
+              line: 324
               column: 1
             end:
-              offset: 19015
-              line: 264
+              offset: 23010
+              line: 324
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -615,16 +726,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28374"
+    - unit_id: "normative_34465"
       family: "validation"
       span:
         start:
-          offset: 28374
-          line: 303
+          offset: 34465
+          line: 365
           column: 1
         end:
-          offset: 30721
-          line: 315
+          offset: 36812
+          line: 377
           column: 1
       markdown: "## 9. Validation Rules\n\n### Incomplete custody or workshop evidence\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_first_workshop_gate` | applicability and cohort identity | If title, physical issue, fee, fitment or first accepted handback cannot be matched to the same identifiable new assembly, mark applicability inconclusive and withhold the reference count for that unit. If the evidence positively shows a provider-owned article, used-equipment repair or field-only service, reject applicability. | `unsd-cpc3-food-machinery-services-2025`, `unsd-cpc3-food-machinery-parts-2025`, `rely-assembly-ownership-faq` |\n| `validate_count_and_mass` | reference and physical custody | Verify that the reference is 1 item and links only to the service row. Independently reconstruct N from unique first accepted handbacks, and reconcile measured net physical mass for the same order population. If a mass variance remains beyond evidenced tolerance or the numerator and denominator populations differ, mark the related inventory check incomplete. | `sb-food-tank-auger-case`, `ghg-protocol-product-standard-2011` |\n| `validate_utility_and_fates` | attribution and completeness | Check the meter interval partition and allocation evidence, and match each residual to one documented disposition. If a material utility branch, stock movement or disposal fate cannot be resolved, disclose it as missing and withhold completeness. Missing readings do not establish zero, and mere scrap sale or recoverability does not substantiate a treatment credit. | `ghg-protocol-product-standard-2011`, `rely-assembly-ownership-faq` |\n| `validate_coverage` | incomplete or contradictory evidence | If submitted evidence is incomplete or contradictory, distinguish failed applicability from an applicable order with missing inventory values. Record which checks were performed and which were skipped, with their evidence or reason. | `ghg-protocol-product-standard-2011` |\n| `validate_links` | downstream linkage | Preserve the distinct service and physical custody identities. Verify exchange-native compatibility before linkage and check the customer product model for duplicate input or treatment burdens. Use local evidence for site quantities. | `unsd-cpc3-food-machinery-services-2025`, `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -643,12 +754,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28374
-              line: 303
+              offset: 34465
+              line: 365
               column: 1
             end:
-              offset: 28396
-              line: 303
+              offset: 34487
+              line: 365
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -706,106 +817,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_shared_loads"
       identity_kind: "explicit"
-      unit_id: "normative_18975"
+      unit_id: "normative_22970"
       source_span:
         start:
-          offset: 19141
-          line: 270
+          offset: 23136
+          line: 330
           column: 1
         end:
-          offset: 19790
-          line: 270
+          offset: 23785
+          line: 330
           column: 650
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework_and_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_18975"
+      unit_id: "normative_22970"
       source_span:
         start:
-          offset: 19791
-          line: 271
+          offset: 23786
+          line: 331
           column: 1
         end:
-          offset: 20477
-          line: 271
+          offset: 24472
+          line: 331
           column: 687
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_owner_article"
       identity_kind: "explicit"
-      unit_id: "normative_18975"
+      unit_id: "normative_22970"
       source_span:
         start:
-          offset: 20478
-          line: 272
+          offset: 24473
+          line: 332
           column: 1
         end:
-          offset: 20935
-          line: 272
+          offset: 24930
+          line: 332
           column: 458
     - pointer: "/validation_rules/0"
       rule_id: "validate_first_workshop_gate"
       identity_kind: "explicit"
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 28514
-          line: 309
+          offset: 34605
+          line: 371
           column: 1
         end:
-          offset: 29028
-          line: 309
+          offset: 35119
+          line: 371
           column: 515
     - pointer: "/validation_rules/1"
       rule_id: "validate_count_and_mass"
       identity_kind: "explicit"
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 29029
-          line: 310
+          offset: 35120
+          line: 372
           column: 1
         end:
-          offset: 29520
-          line: 310
+          offset: 35611
+          line: 372
           column: 492
     - pointer: "/validation_rules/2"
       rule_id: "validate_utility_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 29521
-          line: 311
+          offset: 35612
+          line: 373
           column: 1
         end:
-          offset: 30023
-          line: 311
+          offset: 36114
+          line: 373
           column: 503
     - pointer: "/validation_rules/3"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 30024
-          line: 312
+          offset: 36115
+          line: 374
           column: 1
         end:
-          offset: 30360
-          line: 312
+          offset: 36451
+          line: 374
           column: 337
     - pointer: "/validation_rules/4"
       rule_id: "validate_links"
       identity_kind: "explicit"
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 30361
-          line: 313
+          offset: 36452
+          line: 375
           column: 1
         end:
-          offset: 30719
-          line: 313
+          offset: 36810
+          line: 375
           column: 359
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -834,27 +945,27 @@ normative_context:
           column: 189
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18975"
+      unit_id: "normative_22970"
       source_span:
         start:
-          offset: 18975
-          line: 264
+          offset: 22970
+          line: 324
           column: 1
         end:
-          offset: 19015
-          line: 264
+          offset: 23010
+          line: 324
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28374"
+      unit_id: "normative_34465"
       source_span:
         start:
-          offset: 28374
-          line: 303
+          offset: 34465
+          line: 365
           column: 1
         end:
-          offset: 28396
-          line: 303
+          offset: 34487
+          line: 365
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -863,5 +974,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bdb982e61ed3c00190fe971135741af8c0a947e2a02094a09e7c19a9e8e923a4"
-  generated_content_sha256: "sha256:a38c6e6fae0ea9254b1f1bd811d86f090fbb9f8c4c9ca7b85e12f759c2ec2c00"
+    sha256: "sha256:46dbfdb3b671bfec357f1cb4d1d015622b23426a856a6bb6831176bad652947a"
+  generated_content_sha256: "sha256:4b6522369efbb9af8822b6366bee031d999ca4f87f98fe5ee22b71aa9523c65a"

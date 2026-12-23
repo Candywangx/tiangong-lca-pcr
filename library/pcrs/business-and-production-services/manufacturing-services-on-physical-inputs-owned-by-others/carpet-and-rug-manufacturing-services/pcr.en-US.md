@@ -145,6 +145,36 @@ Electricity supports the recorded operations within the workshop meter boundary.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `iso-14044-2006`
 
+###### Replacement sewing-machine needles for cotton-tape binding (`binding_machine_needles`)
+
+Use for an identified needle installed and consumed in the covered machine. Verify the actual part and material, measured mass and life interval. Keep stock and reusable changes distinct.
+
+- Selected flow: Replacement binding sewing-machine needle
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_binding_maintenance`
+- Sources: `nc-portable-carpet-binder-pbs`
+
+###### Lubricating oil for the binding sewing machine (`binding_machine_lubricating_oil`)
+
+Include actual lubricant drawdown and documented attributable losses for the covered sewing machine. Verify the supplied oil grade and form, and reconcile any unused or retained oil.
+
+- Selected flow: Binding sewing-machine lubricating oil
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_binding_maintenance`
+- Sources: `nc-portable-carpet-binder-pbs`; `nc-binding-machine-lubricating-oil`
+
 #### Outputs
 
 ##### Product flows
@@ -291,6 +321,36 @@ The row describes collected solid material at the handling boundary.
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `iso-14044-2006`
 
+###### Discarded binding sewing-machine needles (`discarded_binding_needles`)
+
+Use for actual external waste dispatch of retired needles or identifiable recovered fragments weighed as a distinct material. Record returned or reused parts separately.
+
+- Selected flow: Discarded binding sewing-machine needle
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_binding_maintenance`
+- Sources: `nc-portable-carpet-binder-pbs`
+
+###### Spent binding sewing-machine oil sent for treatment (`spent_binding_machine_oil`)
+
+Use only when identifiable spent oil from this machine is separately collected and actually dispatched. Keep oil retained in the machine, recovered for reuse or in a mixed residue in its actual distinct fate.
+
+- Selected flow: Spent binding sewing-machine oil sent for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive first-accepted rug count Q of the matched order cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_binding_maintenance`
+- Sources: `nc-portable-carpet-binder-pbs`; `nc-binding-machine-lubricating-oil`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -310,6 +370,7 @@ The row describes collected solid material at the handling boundary.
 | cp_first_release | rug_conversion | individual conformity and first acceptance | Inspection and release register | Unique rug and order IDs, specified tolerances, finished sides and diagonals, edge datum, pile and backing condition, corners, full seam continuity, net mass, hold and repair states, owner or designated delegate approval and timestamp | Inspect each rug against the signed order, with a risk-based independent repeat measurement sample covering operators, materials and reported configuration. Retain original readings and approved exceptions or rejects. | item, m, m2, kg | Every attempted release, with documented repeat check at the sampled frequency | First acceptances and related attempts for the declared release cohort | Workshop inspection and release point | One earliest eligible acceptance per unique rug, linked to all previous attempts. Tabulate failed and unresolved pieces separately. | Approved order and inspection register, instrument verification, sample coverage, handback or availability record |
 | cp_shop_energy | rug_conversion | electricity and equipment activity | Meter log and operation records | Meter and circuit IDs, kWh or power traces and duration, machine and job IDs, equipment state, cutting and stitching passes, extraction where present, shared load users, idle and unrelated loads | Join calibrated submeter and supply readings to job intervals and measured load states. Document attribution for shared services that the records show. | kWh, kW, min, m | Every measured interval or job, with period meter reconciliation | Dates contributing to the release cohort, with carried burdens traceable | Cutting and sewing equipment and connected common loads | Sum mutually exclusive direct and shared energy by cohort and balance to the same control meter interval. | Meter calibration and interval records, time logs, boundary drawing and reconciliation |
 | cp_residual_fate | rug_conversion | segregated offcuts, returns, rejects and lint | Weighing, stock and receipt ledger | Parent job and lot, cut or reject state, material composition where known, container tare, actual net mass, current owner, destination and fate date, receiver or waste transfer evidence | Weigh each outgoing stream separately. Confirm unused owner return, verified reuse, retained stock or waste status and actual handoff. Record mixed material fractions only with measured or lot-specific support. | kg, item | Every return, transfer or treatment, with cohort close stock count | Same matched operations and actual transfer dates, tracing residual storage between periods | Workshop and first responsible receiver where applicable | Keep unused returns, usable cutting offcuts, nonconforming owner returns, discarded residues and held material disjoint. | Scale and container records, signed owner receipts, manifest or receiver confirmation and closing stock |
+| cp_binding_maintenance | rug_conversion | Needle and lubricant issue, lifetime and fate | Parts and lubricant specification, maintenance issue and waste receipts | machine, part and material, needle net mass, installation and removal interval, orders and activity served, oil grade and measurement basis, opening and closing stock and in-machine retention, issues and returns, waste net mass and receiver | Match actual equipment and supply to use. Record needle service life and lubricant use and dispatch separately. | kg, plus recorded count, original oil and lifetime activity units | Each issue, service, replacement and dispatch | Service interval and matched accepted cohorts with carryover | Actual cotton-binding sewing machine and waste interface | per reference flow | Parts, lubricant and measurement records, runtime and actual receiving evidence |
 
 ### Calculation Rules
 
@@ -321,6 +382,8 @@ The row describes collected solid material at the handling boundary.
 | edge_material_balance | cotton tape and sewing thread | Reconcile each of tape and thread independently. Opening stock and WIP plus net external receipts must balance with material in accepted rugs, rejected pieces or other external transfers, separated tape or thread waste, and closing stock and WIP. Track net job use as measured issues less internal reusable returns and cross-check the totals against the physical stock balance. Internal returns cancel in the stock balance. Track trials and rework in the causal job. Show component masses in composite rugs or residues only where supported by lot-specific issue or sample evidence. Report unresolved differences rather than forcing closure. | cp_lot_material; cp_first_release; cp_residual_fate | kg of net use and reconciled partitions for each edge material | american-steamers-rug-binding; carpet-barn-rug-binding; iso-14044-2006 |
 | reconcile_electricity | workshop electricity | Sum direct metered kWh and the job share of measured common loads. Subtract directly metered and out-of-scope loads from the common-meter balance before allocation. Include setup and rework once and retain the meter difference and its cause. | cp_shop_energy; cp_first_release | attributable kWh and reconciliation difference | iso-14044-2006 |
 | normalize_at_release | inventory | For each exchange sum the matched cohort numerator A_i in its declared unit and use A_i / Q once. Keep counts and gross physical transfers in the evidence. With no eligible positive Q keep a separate zero-output ledger and leave intensity unavailable. | first_accept_count; remnant_balance; edge_material_balance; reconcile_electricity; cp_residual_fate | per accepted service item | unsd-cpc-88-2025; iso-14044-2006 |
+| binding_needles_lifetime | binding_machine_needles; discarded_binding_needles | Reconcile actual needle issues with installed use, reusable returns, stock and verified retired net mass. For a shared needle, attribute measured use across jobs over its documented service interval using their measured stitching activity and reconcile to actual needle consumption. Record net discard transfers and receivers separately. Retain unresolved lifetime or fate shares. Normalize by positive Q under normalize_at_release. | cp_binding_maintenance; cp_shop_energy; first_accept_count | Attributable needle supply and separate waste kg | nc-portable-carpet-binder-pbs; iso-14044-2006 |
+| binding_oil_fate | binding_machine_lubricating_oil; spent_binding_machine_oil | Reconcile supply and in-machine balances with opening and closing amounts, actual issues, fill, returns, attributable losses and drained oil. Use documented density and temperature for volume-to-mass conversion. Distinguish fresh consumption from carried oil, verify separate dispatch of net spent oil, and count a mixed waste once at its actual receiver. Oil supply is insufficient evidence for air release. Attribute using evidenced machine use and normalize under normalize_at_release. | cp_binding_maintenance; cp_residual_fate; first_accept_count | Attributable oil kg by supply grade and actual fate | nc-portable-carpet-binder-pbs; nc-binding-machine-lubricating-oil; iso-14044-2006 |
 
 ### Data Quality Requirements
 
@@ -363,5 +426,7 @@ The service examples establish a route and separate charges. They provide no tra
 | unsd-cpc-tufted-2025 | official_guidance | UN Statistics Division, CPC 3.0 subclass 27230. https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/27230 | Identifies the contextual tufted floor-covering good separately from the outsourced service. |
 | american-steamers-rug-binding | extension_guidance | American Steamers, Rug Binding, provider description and frequently asked questions. https://www.american-steamers.com/services-pages/rug-binding | Customer's own remnant cut to size and bound as a new rug, sewn cotton-tape finish, edge-length charge, tufted compatibility and separate repair or pickup services. |
 | carpet-barn-rug-binding | extension_guidance | Carpet Barn, Bespoke Whipping & Binding Service. https://www.carpetsandbeds.com/bespoke-whipping-service | Customer remnant cut-to-size rug practice and stitched cotton-tape binding as a distinct finishing alternative. |
+| nc-portable-carpet-binder-pbs | extension_guidance | [N-C Carpet Binding, PBS portable carpet binder and supplies](https://www.n-ccarpet.com/index.php?product_id=324&route=product%2Fproduct) | Equipment supplier identifies needles and oil. Actual issue and consumption require job evidence. |
+| nc-binding-machine-lubricating-oil | extension_guidance | [N-C Carpet Binding, QO sewing-machine oil](https://www.n-ccarpet.com/index.php?product_id=478&route=product%2Fproduct) | Example lubricant product. Verify actual grade, use and fate. |
 | cdc-carpets-binding | extension_guidance | CDC Carpets, Professional Carpet Binding Services. https://www.cdccarpets.com/carpet-binding | Customer's remnant, sewn fabric binding charged by edge length, complete rug pickup and separate delivery or installation. |
 | iso-14044-2006 | standard | ISO 14044:2006, Environmental management — Life cycle assessment — Requirements and guidelines. https://www.iso.org/standard/38498.html | Goal and scope definition, LCI, allocation, interpretation, reporting and data quality principles. |

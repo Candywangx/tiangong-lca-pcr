@@ -221,11 +221,11 @@ Record the job's damaged zinc-plated steel screw discarded after an attempt. Kee
 
 ###### Provider vehicle gasoline (`dispatch_gasoline`)
 
-Apply when the inventory models provider-controlled gasoline-fueled dispatch directly. Record the fuel supply separately from other carriers and direct combustion outputs.
+Use actual motor gasoline for separately modelled attributable provider travel on the recorded legs. Confirm grade and blend, stock movement, actual burn and separately documented attributable unburned loss and its fate. Count verified complete transport once for its covered scope.
 
 - Selected flow: Automotive gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Use traceably measured gasoline for attributable route legs or a justified share of a measured vehicle-total record.
+- Amount rule: Attributable litres burned plus documented attributable unburned losses, divided by N.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -253,7 +253,7 @@ Apply when the inventory models an electric dispatch vehicle charged on a docume
 
 ###### Direct fossil carbon dioxide from gasoline mobilization (`dispatch_fossil_co2`)
 
-Record direct fossil carbon dioxide to air when the inventoried gasoline is combusted in a provider vehicle. Add other applicable direct constituents individually using compatible evidence.
+Use a compatible origin-resolved measurement or match actual burned fuel and its verified fossil carbon share to a compatible factor. Model the biogenic contribution separately where established. Disclose an unresolved split and any independently supported total.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -264,6 +264,104 @@ Record direct fossil carbon dioxide to air when the inventoried gasoline is comb
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ipcc-mobile-combustion-2006`, `ghg-product-standard-2011`
+
+###### Methane from road tailpipe to air (`dispatch_methane`)
+
+Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported.
+
+- Selected flow: Methane from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Nitrous oxide from road tailpipe to air (`dispatch_nitrous_oxide`)
+
+Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx.
+
+- Selected flow: Nitrous oxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from road tailpipe to air (`dispatch_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in the verified gasoline blend, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`dispatch_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`dispatch_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`dispatch_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`dispatch_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
 
 ## 7. Allocation and Co-product Handling
 
@@ -283,7 +381,7 @@ Record direct fossil carbon dioxide to air when the inventoried gasoline is comb
 | cp_order_handoff | installation_handoff | Service identity, receipt and handback | Fee and order register with custody and signed closure | Work order and device key, prior title, charge line, adjacent jobs, household class, support and utilities, custody events, check and acceptance dates, test result, opener and closer, attempt status | Link executed work order and fee confirmation to before-and-after evidence, scope, matching device, local check log and customer or delegate acknowledgment. Record reopened and rerouted order IDs. | item | Every order, occurrence and closure | Order-entry window with follow-up to observed final disposition | Each qualifying dwelling and actual performing provider | Count unique valid first acceptances per declared cohort. Keep non-accepted exits by status and recorded custody. | Invoice line or executed schedule, field task and check logs, device match and acknowledgement |
 | cp_electricity_windows | installation_handoff | Test and tool energy | Submeter or compatible tool charging records | Work order, attempt, source/voltage, meter ID and resolution, start and stop, measured total, baseline evidence, simultaneous load and charging beneficiary keys | Measure complete attributable intervals. Keep testing and tool meters or phases separate. Reconcile any subtractions or measured tool shares to original records. | kWh | Each check and attributable tool or charger interval | Dispatch through closure including earlier attempts and endpoint date | Dwelling and any measured provider or subcontractor staging point | Sum attributable energy separately by supply per reference flow. | Meter trace, time sync, sensitivity to baseline and tool allocation records |
 | cp_install_materials | installation_handoff | New supplies and residuals | Material and disposition ledger | Item and material spec, provider or customer responsibility, stock issues/returns, installed and loss quantities, new or existing status, waste type and custody, destination and treatment | Reconcile actual issue and return records by item. Weigh or apply verified item-specific unit mass. Follow each residual to the receiving party and actual destination. | kg | Each material issue, fitting, stock return or residue transfer | Order-entry window and follow-up to disposition | Dwelling, provider stock and actual waste receiving parties | Retain one balance for each material and normalize verified amounts per reference flow. | Issue log, spec, mass evidence, owner records, transfer and receiving record |
-| cp_dispatch_routes | installer_dispatch | Dedicated and shared visit resource | Dispatch and carrier records | All order and leg IDs, vehicle and operator, trip purpose, dispatch/return and idle timestamps, odometer or telematics, fuel or charging total and native unit, feasible baseline evidence, beneficiary weights, supplier coverage | Map actual legs and return to job records with the original route schedule and measured vehicle activity. Where available, reconstruct measured incremental legs from feasible documented dispatch without the add-on. Verify purchased service or carrier boundaries. | km, L or kWh as applicable | Each leg, vehicle resource interval and invoice | Declared cohort from dispatch through terminal closure | Actual provider, subcontractor and servicing region | Subdivide direct legs and allocate justified joint shares, then reconcile with complete measured pools per reference flow. | Dispatch notes, odometer, charging or fuel log, and representation for all actual beneficiaries |
+| cp_dispatch_routes | installer_dispatch | Dedicated and shared visit resource | Dispatch and carrier records | All order and leg IDs, vehicle and operator, trip purpose, dispatch/return and idle timestamps, odometer or telematics, fuel or charging total and native unit, feasible baseline evidence, beneficiary weights, supplier coverage | Map actual legs and return to job records with the original route schedule and measured vehicle activity. Where available, reconstruct measured incremental legs from feasible documented dispatch without the add-on. Verify purchased service or carrier boundaries. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. | km, L or kWh as applicable | Each leg, vehicle resource interval and invoice | Declared cohort from dispatch through terminal closure | Actual provider, subcontractor and servicing region | Subdivide direct legs and allocate justified joint shares, then reconcile with complete measured pools per reference flow. | Dispatch notes, odometer, charging or fuel log, and representation for all actual beneficiaries |
 | cp_closure_coverage | installation_handoff | Retry and primary-data coverage | Provider and attempt reconciliation | Attempt and parent IDs, success/terminal failure/open status, reason, actual provider, dates, residual or dispatch record IDs, covered and missing resources and data source | Reconcile affirmative scope, provider logs and first accepted closeout. Trace terminal failures and deferred open jobs separately, including handbacks and shares. Mark missing primary evidence and gaps by stream. | item and each native exchange unit | Each attempt and cohort close | Fixed entry cohort followed to closure and dated cut-off | All actual performers, dwellings and dispatch pools | Segregate open and closed resources with the same beneficiary ledger as the accepted count. | Cohort tally and source-level coverage by provider, stream and dates |
 
 ### Calculation Rules
@@ -293,7 +391,9 @@ Record direct fossil carbon dioxide to air when the inventoried gasoline is comb
 | calc_reference_normalization | Accepted service and attributable inventory | N = count of unique qualifying first accepted jobs. For each exchange divide summed direct plus physically attributed quantities in the matched closed cohort by N. Require N greater than zero. Track unsuccessful closed burdens and exclude held open burdens from both normalized results and acceptance count until closed. | cp_order_handoff; cp_closure_coverage; cp_electricity_windows; cp_install_materials; cp_dispatch_routes | Exchange quantity per item of accepted service | ghg-product-standard-2011 |
 | calc_material_balance | Material issue, installation and discard | For each actual material reconcile issued minus unused returned to installed plus discarded and any documented other destinations. Reconcile customer asset custody by device separately. | cp_install_materials; cp_order_handoff | Net material inventory and separate custody balance | ghg-product-standard-2011 |
 | calc_shared_resource | Genuinely joint activity | For one resource pool subtract uniquely attributable measured amounts, then allocate the evidenced joint remainder using each beneficiary's nonnegative causal weight divided by the positive total of weights. Require assigned amounts plus any unresolved remainder to equal the original pool. | cp_dispatch_routes; cp_electricity_windows | Conserved attribution per resource and beneficiary | ghg-product-standard-2011 |
-| calc_dispatch_co2 | Provider gasoline vehicle | Multiply attributable automotive gasoline by a compatible direct fossil carbon dioxide factor on the matched physical basis. Document fuel conversion, factor source, vehicle activity and whether a purchased transport factor already includes combustion. | cp_dispatch_routes; documented fuel and compatible factor | kg fossil carbon dioxide to air, per item | ipcc-mobile-combustion-2006, ghg-product-standard-2011 |
+| reconcile_dispatch_gasoline | dispatch_gasoline | Match actual gasoline supply pool to observed burns, opening and closing stock, issues, unused returns and any documented unburned attributable loss and fate. Only the separately inventoried supply includes actual burn plus documented loss. Reconcile direct and shared legs over all beneficiaries. Use the distinct evidence of the soundbar add-on if attributing joint travel. Unsupported shares, losses or quantities remain unresolved. | cp_dispatch_routes; cp_order_handoff | Matched supply and actual burn and loss in L | epa-mobile-combustion-2023 |
+| calc_other_dispatch_emissions | dispatch_methane, dispatch_nitrous_oxide, dispatch_biogenic_co2, dispatch_carbon_monoxide, dispatch_nox, dispatch_exhaust_pm25, dispatch_sulfur_dioxide | For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence. | cp_dispatch_routes; documented source, activity, compatible measured mass or factor | Attributable kg by species before normalization | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur |
+| calc_dispatch_co2 | Provider gasoline vehicle | For each attributable separately inventoried gasoline segment, use an actual origin-resolved mass or multiply actual burned fuel by its matched fossil carbon dioxide factor and verified fossil fraction when required. Document covered release and operation once. Do not substitute net supply loss for burn. | cp_dispatch_routes; documented fuel and compatible factor | Attributable fossil CO2 kg before normalization | ipcc-mobile-combustion-2006, ghg-product-standard-2011 |
 
 ### Data Quality Requirements
 
@@ -312,6 +412,7 @@ Record direct fossil carbon dioxide to air when the inventoried gasoline is comb
 | `validate_reference` | Positive denominator and matched cohort | Require one service reference of 1 item and at least one eligible accepted installation in the cohort. Reconcile counts, measured resources, unique keys and dates, and verify that retry, closed failure and open-job quantities follow their recorded cohort treatment. | `ghg-product-standard-2011` |
 | `validate_allocation` | Shared activity and site utilities | Validate underlying task and route records, meter intervals, causal allocation weights and the measured pool balance. Check that dedicated and shared allocations never exceed that pool and that same-provider fuel, utility or subcontractor supply is counted once. | `ghg-product-standard-2011`, `ipcc-mobile-combustion-2006` |
 | `validate_custody` | Material and actual fate | Reconcile receipt to handback or actual disposition per identified device. Reconcile new stock and individual discarded material. Report unverified applicable destination, meter coverage or applicable exchange identity as unresolved. | `best-buy-soundbar-bundle`, `ghg-product-standard-2011` |
+| `validate_dispatch_and_gate_measurements` | Actual add-on travel, fuel and direct release | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Reconcile added or shared trip attribution to actual soundbar and companion beneficiary records. Attribute measured check electricity only for the timed original-device verification. Keep observed mount inputs, tool duty and handback packaging decisions in the same job. No emissions or material losses are assigned based on bundled fees or equipment nominal values. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; just-push-play-install-sheet |
 | `validate_disclosure` | Limitations | State completeness by actual covered provider, cohort and exchange. Disclose any unverified identity or amount, provider proxy and shared route uncertainty. Use as a comparable narrow installation inventory only after the stated checks and study-specific review. | `ghg-product-standard-2011` |
 
 ## 10. Published Dataset Profile
@@ -338,3 +439,6 @@ Record direct fossil carbon dioxide to air when the inventoried gasoline is comb
 | tvright-soundbar-install | extension_guidance | [TVRight, Soundbar Installation](https://www.tvrightusa.com/soundbar-installation), service scope and existing-TV example | Independent provider's residential soundbar fitting with a test, including installation at an already mounted TV |
 | ghg-product-standard-2011 | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/product-standard), 2011, chapters 7–9 | Boundary and primary-data rationale, documentation of completeness and uncertainty, process subdivision and physical allocation principles |
 | ipcc-mobile-combustion-2006 | method_factor | [2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html), Mobile Combustion | Basis selection for actual fuel use and direct mobile combustion emissions |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |

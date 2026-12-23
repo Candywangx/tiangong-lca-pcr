@@ -192,9 +192,9 @@ process_inventory:
           name: "Natural gas supplied to an on-site boiler"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include if an on-site gas boiler serves the modeled load and its operation is included in the service boundary. Internal steam from this fuel is a metered driver and is not an additional purchased exchange."
+          description: "Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Include only when the actual on-site boiler serves the covered desizing or supporting operations. Internally delivered steam indicates the matched duty and adds no purchased exchange."
           amount:
-            expression: "Calculate attributable fuel energy from metered consumption and supplier calorific data on a stated heating-value basis."
+            expression: "Matched attributable gas supply in MJ on a stated heating-value basis, divided by the matched accepted moisture-free cloth mass in kg."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -204,6 +204,7 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - eu-textiles-bat
+                - epa-ap42-natural-gas-2026
             ranges: []
         - row_id: amylase_preparation
           role: "Desizing enzyme preparation"
@@ -422,9 +423,9 @@ process_inventory:
           name: "Fossil carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use when attributable onsite fuel combustion and its direct emissions are inside the boundary. Exclude the steam supplier's stack from this foreground emission."
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately. The purchased steam provider’s stack belongs within its supplier inventory."
           amount:
-            expression: "Use observed or fuel-specific documented calculation for the included boundary; preserve source and method."
+            expression: "Attributable fossil combustion CO₂ (kg) divided by the matched accepted moisture-free cloth mass (kg)."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -433,7 +434,117 @@ process_inventory:
             evidence:
               kind: "source_rule"
               source_ids:
-                - eu-textiles-bat
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Attributable supported outlet species mass (kg) divided by the matched accepted moisture-free cloth mass (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
             ranges: []
 allocation_rules:
   - rule_id: alloc_direct
@@ -481,6 +592,18 @@ dataset_production:
       site_scope: "Intake, processing, support utilities and dispatch at the plant"
       aggregation_rule: "Reconcile attributable totals and divide by the accepted kg of reference flow."
       quality_evidence: "Calibrations, utility balances, equipment state and chemical issue reconciliation"
+    - protocol_id: cp_stationary_gas
+      process_id: "desizing_service"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Installed boiler and steam distribution actually serving this desizing route. Identify purchased steam at its separate delivery boundary."
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
     - protocol_id: cp_effluent
       process_id: "desizing_service"
       flow_role: "Wastewater and emissions ledger"
@@ -537,6 +660,17 @@ dataset_production:
       output: "total and attributed load by sampling point"
       source_ids:
         - eu-textiles-bat
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals. Internal steam, logged as a duty, helps allocate the actual boiler burden. Report purchased steam at the supplier delivery boundary with its own net heat calculation."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
     - id: calc_net_heat
       applies_to: "Purchased steam"
       rule: "Multiply delivered steam mass by the documented specific enthalpy difference across the stated boundary and convert to MJ. Use direct billed or metered net heat instead if it matches that boundary. Include the evidenced losses between common supply and service where attributable."
@@ -578,6 +712,12 @@ validation_rules:
     rule: "Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record."
     source_ids:
       - eu-textiles-bat
+  - rule_id: val_stationary_gas
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
   - rule_id: val_transfers
     applies_to: "Residuals and supply links"
     rule: "Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities."
@@ -615,9 +755,17 @@ data_sources:
     type: "handbook"
     reference: "[European Commission JRC ILCD Handbook, General Guide for Life Cycle Assessment, 2010](https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf), §§7.4, 7.9.2 and 7.9.3"
     used_for: "Boundary, primary data and allocation hierarchy for multifunctional processes."
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ab199a0cc3bc4f74a94845be34025fbcd5d17ae315f10bedd7b079fd8433ee1b"
+  source_sha256: "sha256:da038814d992ce03539fd1334ea02cfd15e42c60c21fc1c8f266648b283360b3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6294"
@@ -668,16 +816,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22764"
+    - unit_id: "normative_28327"
       family: "allocation"
       span:
         start:
-          offset: 22764
-          line: 342
+          offset: 28327
+          line: 426
           column: 1
         end:
-          offset: 24491
-          line: 350
+          offset: 30054
+          line: 434
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_direct` | Shared premises and finishing stages | Trace dedicated meters, dosing and run records by order first. For unresolved shared loads use measured causal drivers such as line kWh, delivered heat, metered water volume, or verified machine-time and power estimates. Allocate cleaning and idle loads against the operations that required them. Document the split, check it reconciles to the same-period facility total and test sensitivity to plausible alternatives. | `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `alloc_treatment` | Shared wastewater treatment | Separate hydraulic drivers such as metered volume for pumping from load-sensitive drivers such as matched COD load for aeration only where operating evidence supports the relationship. Use unit-specific records for consumables, verified releases and residuals. Close the split across every contributing stream, account for any untreated bypass separately and disclose unresolved shares. | `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `alloc_custody` | Returned cloth and residuals | Assign service burdens to the accepted service, including rejected work and repeat treatment. Keep returned cloth as a custody transfer. A reject that is returned to the customer is material under custody rather than proven waste treatment. Assume no co-product credit for spent liquor, removed starch, rejects or sludge. Document recipient, acceptance specification, legal status and actual transfer and use before considering a separate recovery route under the study's explicit multifunctionality rules. | `un-cpc3-notes`, `jrc-ilcd-guide`, `jrc-textiles-bref` |\n\n"
       headings:
@@ -696,12 +844,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22764
-              line: 342
+              offset: 28327
+              line: 426
               column: 1
             end:
-              offset: 22804
-              line: 342
+              offset: 28367
+              line: 426
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -716,18 +864,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31665"
+    - unit_id: "normative_40003"
       family: "validation"
       span:
         start:
-          offset: 31665
-          line: 378
+          offset: 40003
+          line: 464
           column: 1
         end:
-          offset: 33609
-          line: 388
+          offset: 42442
+          line: 475
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Dataset scope and ownership | Verify that all represented lots are customer-owned woven cotton greige, carry declared starch-based size and use separately measured aqueous amylase desizing. Require the contract and custody evidence, as well as the explicit handoff gate. | `un-cpc3-notes`, `jrc-textiles-bref` |\n| `val_release` | Reference and cohort | Require one reference output and a strictly positive accepted mass. Confirm representative moisture measurements, a documented conversion and a test-backed release per counted lot. Reconcile the same-period inventory and treatment loads with accepted and failed work, and prevent duplicate counts from repeat passes and delayed dispatch. | `jrc-ilcd-guide`, `jrc-textiles-bref` |\n| `val_water` | Routes and quantities | Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record. | `eu-textiles-bat` |\n| `val_transfers` | Residuals and supply links | Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities. | `un-cpc3-notes`, `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `val_completeness` | Dataset qualification | Report material omissions, assumptions and evidence status separately from structural checks. Withhold qualification when missing scope, quantities, identities or release evidence prevent reliable use. A method or format check does not validate an actual plant or establish compliance. | `jrc-ilcd-guide` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_scope` | Dataset scope and ownership | Verify that all represented lots are customer-owned woven cotton greige, carry declared starch-based size and use separately measured aqueous amylase desizing. Require the contract and custody evidence, as well as the explicit handoff gate. | `un-cpc3-notes`, `jrc-textiles-bref` |\n| `val_release` | Reference and cohort | Require one reference output and a strictly positive accepted mass. Confirm representative moisture measurements, a documented conversion and a test-backed release per counted lot. Reconcile the same-period inventory and treatment loads with accepted and failed work, and prevent duplicate counts from repeat passes and delayed dispatch. | `jrc-ilcd-guide`, `jrc-textiles-bref` |\n| `val_water` | Routes and quantities | Require wastewater boundary points, actual treatment and receiver evidence, paired sampled loads and an independently reconciled water balance. Reject duplicate treatment or an unexplained conversion of sewered load to direct releases. Flag missing readings and below-detection treatment in the coverage record. | `eu-textiles-bat` |\n| `val_stationary_gas` | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |\n| `val_transfers` | Residuals and supply links | Verify custody transfers, treatment manifests and links. Require an audited upstream link before a supply is treated as resolved. Require affirmative evidence for inapplicable exchanges and a basis, operator, time coverage and uncertainty for allocated quantities. | `un-cpc3-notes`, `jrc-ilcd-guide`, `eu-textiles-bat` |\n| `val_completeness` | Dataset qualification | Report material omissions, assumptions and evidence status separately from structural checks. Withhold qualification when missing scope, quantities, identities or release evidence prevent reliable use. A method or format check does not validate an actual plant or establish compliance. | `jrc-ilcd-guide` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -744,12 +892,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31665
-              line: 378
+              offset: 40003
+              line: 464
               column: 1
             end:
-              offset: 31687
-              line: 378
+              offset: 40025
+              line: 464
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -820,106 +968,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_direct"
       identity_kind: "explicit"
-      unit_id: "normative_22764"
+      unit_id: "normative_28327"
       source_span:
         start:
-          offset: 22877
-          line: 346
+          offset: 28440
+          line: 430
           column: 1
         end:
-          offset: 23393
-          line: 346
+          offset: 28956
+          line: 430
           column: 517
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_22764"
+      unit_id: "normative_28327"
       source_span:
         start:
-          offset: 23394
-          line: 347
+          offset: 28957
+          line: 431
           column: 1
         end:
-          offset: 23872
-          line: 347
+          offset: 29435
+          line: 431
           column: 479
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_custody"
       identity_kind: "explicit"
-      unit_id: "normative_22764"
+      unit_id: "normative_28327"
       source_span:
         start:
-          offset: 23873
-          line: 348
+          offset: 29436
+          line: 432
           column: 1
         end:
-          offset: 24489
-          line: 348
+          offset: 30052
+          line: 432
           column: 617
     - pointer: "/validation_rules/0"
       rule_id: "val_scope"
       identity_kind: "explicit"
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 31760
-          line: 382
+          offset: 40098
+          line: 468
           column: 1
         end:
-          offset: 32087
-          line: 382
+          offset: 40425
+          line: 468
           column: 328
     - pointer: "/validation_rules/1"
       rule_id: "val_release"
       identity_kind: "explicit"
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 32088
-          line: 383
+          offset: 40426
+          line: 469
           column: 1
         end:
-          offset: 32508
-          line: 383
+          offset: 40846
+          line: 469
           column: 421
     - pointer: "/validation_rules/2"
       rule_id: "val_water"
       identity_kind: "explicit"
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 32509
-          line: 384
+          offset: 40847
+          line: 470
           column: 1
         end:
-          offset: 32882
-          line: 384
+          offset: 41220
+          line: 470
           column: 374
     - pointer: "/validation_rules/3"
+      rule_id: "val_stationary_gas"
+      identity_kind: "explicit"
+      unit_id: "normative_40003"
+      source_span:
+        start:
+          offset: 41221
+          line: 471
+          column: 1
+        end:
+          offset: 41715
+          line: 471
+          column: 495
+    - pointer: "/validation_rules/4"
       rule_id: "val_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 32883
-          line: 385
+          offset: 41716
+          line: 472
           column: 1
         end:
-          offset: 33253
-          line: 385
+          offset: 42086
+          line: 472
           column: 371
-    - pointer: "/validation_rules/4"
+    - pointer: "/validation_rules/5"
       rule_id: "val_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 33254
-          line: 386
+          offset: 42087
+          line: 473
           column: 1
         end:
-          offset: 33607
-          line: 386
+          offset: 42440
+          line: 473
           column: 354
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -948,27 +1109,27 @@ normative_context:
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22764"
+      unit_id: "normative_28327"
       source_span:
         start:
-          offset: 22764
-          line: 342
+          offset: 28327
+          line: 426
           column: 1
         end:
-          offset: 22804
-          line: 342
+          offset: 28367
+          line: 426
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31665"
+      unit_id: "normative_40003"
       source_span:
         start:
-          offset: 31665
-          line: 378
+          offset: 40003
+          line: 464
           column: 1
         end:
-          offset: 31687
-          line: 378
+          offset: 40025
+          line: 464
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -977,5 +1138,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ab199a0cc3bc4f74a94845be34025fbcd5d17ae315f10bedd7b079fd8433ee1b"
-  generated_content_sha256: "sha256:f38654c5c94c7d37750a0bf9c2b8542ae1b53a74a3d106b869958372cd3b257a"
+    sha256: "sha256:da038814d992ce03539fd1334ea02cfd15e42c60c21fc1c8f266648b283360b3"
+  generated_content_sha256: "sha256:61fcfa430ac894f0debdd121b9c53cc07d9dc6a94cffb2626489b7873f66a697"

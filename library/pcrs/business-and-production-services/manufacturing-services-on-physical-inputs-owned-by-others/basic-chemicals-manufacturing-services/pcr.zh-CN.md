@@ -98,7 +98,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：原料天然气
 - 流属性/单位：质量 / 千克
-- 数量规则：记录有凭证的客户原料接收量，与用于场址供能的天然气分开。依据进料、存量和来源记录核对归属量。
+- 数量规则：根据核实的进料、存量及实际去向追踪用于化学转化的客户天然气计量量，含该支路已归属的进料损失。若同一上游表计覆盖进料和燃烧，则根据配对的实测支路活动分拆。每部分仅计一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -112,7 +112,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：燃料天然气
 - 流属性/单位：质量 / 千克
-- 数量规则：存在燃料用天然气时，采用独立计量值。总表覆盖两种用途时，使用经核对的实测拆分值，各部分只计一次。
+- 数量规则：记录用于燃料的净进入天然气，包含有证据的可归属门内损失，扣除退回、转出及未用库存。独立核对实际燃烧量与相应燃烧排放覆盖。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -246,7 +246,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 / 千克
-- 数量规则：采用已核验的边界内按排放源记录的化石二氧化碳实际排放质量。核对重叠的源记录，每次排放只计一次。
+- 数量规则：对同一烟囱覆盖的工艺及燃烧排放使用配对的化石二氧化碳实测量。仅增加其他出口、排放源或时段内独立受证且无重叠的分量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -260,7 +260,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：排入空气的化石甲烷
 - 流属性/单位：质量 / 千克
-- 数量规则：依据排放源记录纳入已有凭证的可归属化石甲烷直接排放。上游供应损失在上游数据集中处理。
+- 数量规则：使用匹配燃烧出口的核实可归属化石甲烷量，或采用有独立证据的泄漏或放散量。每个源和时段仅计一次。上游供应损失在上游数据集中处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -268,19 +268,47 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021
 
-###### 氢气直接排放（`hydrogen_to_air`）
+###### 燃烧源氧化亚氮直接排放（`combustion_nitrous_oxide_to_air`）
 
-只有实测记录或经核验的场址排放清单证实排入空气时才报告此基本流。
+仅对有证据的相关门内燃烧装置计入，须有核实的排放质量，或与实际燃料、设备、燃烧模式和控制兼容的因子。
 
-- 选定流：排入空气的氢气
+- 选定流：燃烧排入空气的氧化亚氮
 - 流属性/单位：质量 / 千克
-- 数量规则：有凭证表明发生可归属的直接环境排放时，记录有证据支持的氢气质量。与物料退回及只记录为送往治理的数量分开。
+- 数量规则：核实同批组的可归属排放质量后，以千克计并除以 A 一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：ec-environmental-footprint-2021
+- 来源：epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006; epa-ap42-natural-gas-combustion-supplement
+
+###### 燃烧源一氧化碳直接排放（`combustion_carbon_monoxide_to_air`）
+
+实际门内源及控制工况具备匹配的实测或因子时，计入实质性燃烧一氧化碳。
+
+- 选定流：燃烧排入空气的一氧化碳
+- 流属性/单位：质量 / 千克
+- 数量规则：核实同批组的可归属排放质量后，以千克计并除以 A 一次。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：epa-ap42-natural-gas-combustion-supplement
+
+###### 氢气直接排放（`hydrogen_to_air`）
+
+仅对场址实测或经核实的源估算所支持的门内实际大气排放报告本基本流。
+
+- 选定流：排入空气的氢气
+- 流属性/单位：质量 / 千克
+- 数量规则：采用最终环境出口或泄漏的有证据氢气质量。追溯回用、火炬燃烧、处理、退回及单独验收气体的实际去向，仅在有证据时记录实际大气残余排放。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：uk-hydrogen-vent-evidence-2026; ec-environmental-footprint-2021
 
 ## 7. 分配与共产品处理
 
@@ -304,8 +332,9 @@ sync_with: pcr.en-US.md
 | cp_accepted_hydrogen | toll_hydrogen_conversion | 验收质量与冲销 | 交接计量及产品验收台账 | 唯一事件和区间标识、计量表、原读数及单位、气流基准、等级、质量记录、验收状态、对应的冲销事件及时区 | 核验每次首次交接的计量和质量状态，用具有记录的相同基准将可用的标准体积换算为质量并核对修正 | 千克 | 每个区间及每次验收或冲销 | 完整批组和关联的相邻期间调整 | 场址首次向客户移交保管的交接点 | 汇总对应批组唯一计入且经修正的已验收氢气净质量 | 计量表校准、已验收的放行记录和可反查的计算过程 |
 | cp_feed_stock | toll_hydrogen_conversion | 原料、存量和返工 | 接收及存量台账 | 进料仪表和计量区间、所有者、物料及用途、期初期末存量、循环或返工标识及前期关联 | 用场址交接和处置记录核对原料接收、物料角色及结转 | 千克 | 每次交付或每个区间，以及批组起止时 | 对应的批组及结转区间 | 场址进料点和明确的中间存量 | 将实测净量归属于批组，前期负荷只结转一次 | 计量表和存量摘录、差异说明及已出具的修正记录 |
 | cp_utility | toll_hydrogen_conversion | 可归属的公用工程用量及物理驱动量 | 公用工程表计和来源记录 | 表计和覆盖范围、区间、载能介质、原单位、来源和电力地区、所有权、直接或共用标记及实测驱动量 | 将表计摘录与供应凭证和生产线记录核对，使专用和共用消耗与场址总量相符 | 各载能介质原单位 | 每个计量区间 | 完整批组及适用的服务相关待机区间 | 范围内设备及有凭证的共用来源 | 各载能介质按其原计量单位归属于对应批组，再除以验收氢气质量 | 校准、共用表计核对和能源来源凭证 |
+| cp_firing_and_stack | toll_hydrogen_conversion | 进料、燃料、尾气和实际排放覆盖 | 流程图、计量表、燃烧记录和出口报告 | 进料及燃料支路；尾气来源和实测组成；购入量、存量和不燃去向；装置和烟囱标识；实际点火时段、燃料气质和热值基准、运行及控制状态、烟囱污染物覆盖、浓度和配对排气体积及单位 | 核对转化进料、现场供能及实际燃烧。仅在有证据的活动燃烧时段并核清支路下游的旁通、吹扫、退回及其他不燃路径后，采用燃烧器表计作为实际燃烧量。按污染物、源、出口和日期时段标注直接监测覆盖。 | 燃料及污染物 kg、参比状态 m3 或 MJ | 每个燃烧或出口时段 | 同批组的有效运行、相关启停和待机时段 | 门内转化装置、燃烧装置和终端出口 | 各流股实际燃烧量及无重叠的实测或计算排放 | 燃烧日志、气质、计量和烟囱覆盖凭证 |
 | cp_syngas | toll_hydrogen_conversion | 单独验收的合成气 | 产品计量及验收记录 | 独立计量点、唯一区间、实测量及基准、规格、验收标识、客户所有权及去向 | 将单独记录的实物交接关联至合同和共用生产计量区间，区别内部流转并确认验收 | 千克 | 每一符合条件的区间及交接 | 经核验的同步共用作业 | 同一场址符合条件的合成气交接点 | 保存共用负荷分配前单独验收的产出量 | 表计和验收摘录，以及共用负荷关联凭证 |
-| cp_disposition | toll_hydrogen_conversion | 不合格品、残余物流及直接排放 | 处置、处理及排放记录 | 物流身份、源事件、实测量和单位、验收或冲销状态、去向或受纳介质、取证方法及源边界 | 按存量、接收处置凭证和场址排放日志核对不合格品及移交，检查表计和场址报告重叠情况 | 各流原单位 | 每个事件或场址报告区间 | 对应的批组和有凭证的残余物流交接 | 可归属的场址物流及排放源 | 按单项物流及实际处置归集，每个事件仅追踪一次 | 废物接收凭证、客户退回、核准排放记录或缺口说明 |
+| cp_disposition | toll_hydrogen_conversion | 不合格品、残余物流及直接排放 | 处置、处理及排放记录 | 物流身份、源事件、实测量和单位、验收或冲销状态、终端去向及受纳介质、控制状态、放散或泄漏识别、物种及组成、气体量及状态、取证方法和源及出口覆盖 | 按存量、接收处置凭证和场址排放日志核对不合格品及移交，检查表计和场址报告重叠情况 | 各流原单位 | 每个事件或场址报告区间 | 对应的批组和有凭证的残余物流交接 | 可归属的场址物流及排放源 | 按单项物流及实际处置归集，每个事件仅追踪一次 | 废物接收凭证、客户退回、核准排放记录或缺口说明 |
 
 ### 计算规则
 
@@ -314,7 +343,10 @@ sync_with: pcr.en-US.md
 | calc_accepted_total | hydrogen_conversion_service, hydrogen_customer_transfer | A 为应用经过批准且可追溯的修正后，唯一计入的各次首次验收交接质量之和，以千克计。排除暂缓放行、不合格和重复量。只有 A 为正值时才可归一化。 | cp_title_gate; cp_accepted_hydrogen; cp_feed_stock | A，即批组的已验收净质量，以千克计 | air-products-ung-tolling-2024; holly-refinery-tolling-2015 |
 | calc_meter_mass | hydrogen_customer_transfer, syngas_customer_transfer | 缺少已核验的质量记录时，以所记录的标准体积乘以同一气流在同等记录参照条件及组成基准下经核验的质量密度。保留原始量和所得质量。换算依据缺失时将数量保留为未决。 | cp_accepted_hydrogen; cp_syngas | 以千克计的核验质量 | holly-refinery-tolling-2015 |
 | calc_shared_load | toll_hydrogen_conversion | 对各项有证据的共用余量，以氢气实测因果驱动量除以两个产出的可比驱动量之和，得到氢气份额。氢气负荷等于氢气直接归属量与按该份额分配的共用余量之和。其余份额分配给合成气，两个产出的归属总量须与原实测量相符。 | cp_utility; cp_syngas; cp_feed_stock; cp_disposition | 归一化前按流区分的直接归属量和共用量 | ec-environmental-footprint-2021; air-products-ung-tolling-2024 |
-| calc_service_intensity | toll_hydrogen_conversion | 各项经匹配和归属的数量均除以 A 一次。保留各分子单位，并将所得单位千克数值关联至服务输出。保留实物交接和分配背景以供对账。 | calc_accepted_total; calc_shared_load; cp_utility; cp_disposition | 每 1 kg 参考流对应的各项流量 | ec-environmental-footprint-2021 |
+| calc_fuel_fate | 进料、现场燃料、回用尾气及外供蒸汽 | 用计量的用途支路及存量去向核对各来源。在采用参比体积时，使用同一流股匹配组成及参比状态的密度或声明的热值基准。分别计入用于转化的进料和跨界供入的燃料，后者包含可归属的不燃损失。尾气若用于现场燃烧，保留实际供应和实耗活动量，并把上游负荷追至原进料。分开识别外供蒸汽与现场制蒸汽，外供蒸汽上游负荷与现场制蒸汽的实际直接排放分别按对应供应量计入一次。 | cp_feed_stock; cp_utility; cp_firing_and_stack | 已核对的物料角色、实际燃烧活动量及供热来源 | epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006 |
+| calc_combustion_outlets | 现场燃烧及共用工艺烟囱 | 对同一出口和时段合并工艺及燃烧的二氧化碳，使用代表性实测总量一次。对不重叠的排放覆盖，可用对应实测或有证据的计算。对于排放二氧化碳的物料衡算，跟踪新鲜进料碳、外部供入燃料碳、存量变化、产出、实物捕集转移及非二氧化碳损失。只把已证明排入空气的二氧化碳态化石碳按分子质量比换算，不重复计入内回用尾气碳。对有证据的适用燃烧源独立核算氧化亚氮、甲烷和一氧化碳，采用代表性物种实测质量，或以实际燃烧活动量乘以与燃料、装置、工况及控制兼容的物种因子。仅在气质、热值和因子基准匹配时换算。天然气因子限于匹配的天然气燃烧。若属其他实质性本地污染物，核实物种或实际报告基准，禁止用二氧化碳覆盖替代其他物种覆盖。 | cp_firing_and_stack; cp_disposition; calc_fuel_fate | 按物种、出口和时段核对的排放质量 | epa-hydrogen-monitoring-2024; ipcc-stationary-fuel-2006; epa-ap42-natural-gas-combustion-supplement |
+| calc_vent_species | 实际放散、泄漏及处理后残余 | 使用核实的物种排放质量，或将同一源和时段的浓度乘以匹配的净排气体积后换算为 kg。对独立核实的净外排混合气，可按其配对的物种质量分数计算。仅在有最终环境排放证据时计量送治理、回用或交接的气流的实际排放。核对直接监测与泄漏估算的重复覆盖，并保留检出限、未知量和未覆盖时段。 | cp_disposition; cp_firing_and_stack; calc_fuel_fate | 逐个源和物种的氢气及化石甲烷实际排放质量 | uk-hydrogen-vent-evidence-2026; epa-hydrogen-monitoring-2024 |
+| calc_service_intensity | toll_hydrogen_conversion | 各项经匹配和归属的数量均除以 A 一次。保留各分子单位，并将所得单位千克数值关联至服务输出。保留实物交接和分配背景以供对账。 | calc_accepted_total; calc_shared_load; cp_utility; cp_disposition; calc_fuel_fate; calc_combustion_outlets; calc_vent_species | 每 1 kg 参考流对应的各项流量 | ec-environmental-footprint-2021 |
 | calc_stock_reconciliation | toll_hydrogen_conversion | 在计量边界内核对各流的保管和存量记录。场址提供可比的计量记录时，用期末存量及包括残余物流在内的所有实测产出质量核对期初存量和投入质量之和。仅以能量计量的读数保留在独立的公用工程台账。内部循环物料追溯到原进料，前期存量与其负荷一并结转。按声明的平衡基准调查无法解释的重要差异。 | cp_feed_stock; cp_accepted_hydrogen; cp_syngas; cp_disposition | 可审核的存量及处置对账结果 | epa-hydrogen-monitoring-2024; ec-environmental-footprint-2021 |
 
 ### 数据质量要求
@@ -362,4 +394,7 @@ sync_with: pcr.en-US.md
 | holly-refinery-tolling-2015 | literature | [Holly Energy Partners–Operating 与适用炼厂业主 2015 年委托加工主协议（炼厂资产），第 2.3 条及附件 F](https://www.sec.gov/Archives/edgar/data/48039/000119312515364338/d36860dex102.htm) | 另一宗炼厂交易中保有物料所有权及独立计量进料和氢气交付的凭证。 |
 | holly-refinery-amendment-2017 | literature | [Holly Energy Partners–Operating 与适用炼厂业主 2017 年修正案，附件 C-1](https://www.sec.gov/Archives/edgar/data/48039/000004803917000026/amendmenttotollingagt-refi.htm) | 该另一份协议的埃尔多拉多项目天然气原料、氢气产出和收费凭证。 |
 | ec-environmental-footprint-2021 | official_guidance | [欧盟委员会建议（EU）2021/2279，附件 I 第 4.4、4.5 节](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | 能源来源、单列清单以及过程拆分或基于物理因果关系分配的取证原则。 |
-| epa-hydrogen-monitoring-2024 | official_guidance | [美国环境保护局《氢气生产》P 子部分资料表，2024 年 7 月](https://www.epa.gov/system/files/documents/2024-07/ghgrp_subpartp_infosheet.pdf) | 面向特定边界的场址计量和直接排放对账追踪的技术示例。 |
+| ipcc-stationary-fuel-2006 | official_guidance | [IPCC 2006 年指南，第 2 卷第 2 章《固定燃烧》](https://archive.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf)，第 2.3.1 节及公式 2.3 | 对配对燃料和装置技术采用实际燃烧活动量及匹配的温室气体因子。 |
+| epa-ap42-natural-gas-combustion-supplement | official_guidance | [美国 EPA AP-42 §1.4 天然气燃烧](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf)，§§1.4.2–1.4.4 及表 1.4-1 和 1.4-2 | 仅针对适用天然气设备及工况的条件性依据。尾气及混合燃料须独立核实适用性。 |
+| uk-hydrogen-vent-evidence-2026 | official_guidance | [英国低碳氢气标准，第 4 版](https://assets.publishing.service.gov.uk/media/69678bc53d6914d0c58d0d94/uk-low-carbon-hydrogen-standard-v4-january-2026.pdf#page=90)，第 10 节及印刷页 90–91 | 识别制氢净化尾气、放散和泄漏的实际终端去向及排放证据。未采用其合规阈值或通用排放量。 |
+| epa-hydrogen-monitoring-2024 | official_guidance | [美国环境保护局《氢气生产》P 子部分资料表，2024 年 7 月](https://www.epa.gov/system/files/documents/2024-07/ghgrp_subpartp_infosheet.pdf) | 第 1–2 页区分工艺与燃烧合并二氧化碳监测、仅工艺监测和独立固定燃烧装置。清单范围依据实际排放。 |

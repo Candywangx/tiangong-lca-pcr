@@ -78,6 +78,7 @@ sync_with: pcr.en-US.md
 | `foreground_activity` | immediate_diesel_response | 纳入可归属的派工交通、现场资源使用、该事件的外购资源、纠正工作、阶段内存货流转，以及形成应急结束和首次接收证据所需的现场活动。记录实际消耗及里程或运行工时等归属证据，明确各项活动的供应商覆盖范围。即使由同一方支付或开具同一账单，也须区分救援、消防、交通管理和后续治理。 | wa-des-emergency-09321; irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
 | `first_custody` | recovered_material | 每一回收批次均须有针对申报事件的已签收单据作为实际首次授权接收证据。在证据支持时，可采用应急结束时已有明确责任方的现场接收。记录物料身份、净量或明确的缺口、持有方、交接时间、实际接收方以及下游责任方。随后归档的接收记录可用于证明先前已发生的交接。交接未完成或缺失证据时，不得将服务计作已结束。用联单编号另行追踪后续设施实际接收和实际处置去向。后续转运和处理在响应清单之外核算，即使与响应合并计费也适用。 | phmsa-chs-veolia-work-order; irvine-diesel-incident-2016; wa-des-emergency-09321 |
 | `starting_spill_and_releases` | incident_material_balance | 为事前已泄漏的柴油单独保留起始状态及去向台账。初始估计、各批次实测回收物、已知留存物以及有依据的实际排放分别计量。有证据表明属于服务提供者在范围内活动导致的基本流排放时，采用实际物质和接收环境介质。保留尚无法解释的差额。 | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
+| `response_engine_and_service_coverage` | 调度车辆、现场设备和承包作业 | 将每台纳入设备及作业归入直接建模的燃料和尾气，或相容的服务商全使用过程清单。记录调度、应急结束、纠正作业及独立下游活动的覆盖。直接建模燃料时采用仅供应阶段的背景清单。只有在服务商清单实际覆盖时才省略相应的独立燃料供应、尾气及其他资源。披露供应商部分覆盖中的缺口，并将合并发票中的下游运输或处理排除。 | irvine-diesel-incident-2016; epa-mobile-ghg; jrc-ilcd-inventory-2010 |
 
 ## 6. 过程清单结构
 
@@ -97,11 +98,11 @@ sync_with: pcr.en-US.md
 
 ###### 响应活动购买的柴油（`response_diesel`）
 
-记录直接建模的交通和现场设备实际消耗的柴油。活动台账分别记录交通和现场燃油，仅汇总供应边界一致的同类柴油采购。事故逸散的柴油、添加剂和其他燃料分别记录。
+依据 `response_fuel_burn_split` 记录直接建模的交通和现场设备分牌号供应柴油。仅汇总供应边界一致的同类燃料采购。其他实际燃料或与本流不相符的混合燃料，应采用单独核实的投入。原事件泄漏柴油不计入响应燃油台账。
 
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：质量 / kg
-- 数量规则：采用可归属的实测质量，或用适用密度换算实测体积。归一化前核对重复的设备记录与外购服务的覆盖范围。
+- 数量规则：合格已关闭事件的可归属燃料供应质量除以 N。按经核实的供应体积和适用密度在归一化前换算。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
@@ -166,6 +167,21 @@ sync_with: pcr.en-US.md
 - 证据类型：`source_rule`
 - 来源：`irvine-diesel-incident-2016`、`jrc-ilcd-inventory-2010`
 
+###### 聚丙烯吸油垫（`polypropylene_sorbent_pad`）
+
+仅用于采购及投用记录确认为本次范围内硬质铺装事件使用的聚丙烯吸油垫。采用实际投入的垫材洁净干基质量。区分有证据的未用退回及复用退回，其他材质分别列示。
+
+- 选定流：聚丙烯吸油垫
+- 流属性/单位：质量 / kg
+- 数量规则：经库存调节、可归属聚丙烯吸油垫的干基质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_synthetic_sorbent`
+- 来源：`epa-sorbent-guidance-2024`；`irvine-diesel-incident-2016`
+
 #### 输出
 
 ##### 产品流
@@ -228,21 +244,141 @@ sync_with: pcr.en-US.md
 - 证据类型：`source_rule`
 - 来源：`irvine-diesel-incident-2016`、`jrc-ilcd-inventory-2010`
 
+###### 受柴油污染的废聚丙烯吸油垫（`spent_polypropylene_sorbent_pad`）
+
+仅用于已单独识别且已由经核实的首个授权接收方接管的废吸油垫。将吸附垫和其留存物共同计作废物流净质量，扣除容器皮重及单独回收的游离液。混合吸附材料按实际交付的物流只计一次。仅将有依据的组分量用于平衡。
+
+- 选定流：受柴油污染的废聚丙烯吸油垫
+- 流属性/单位：质量 / kg
+- 数量规则：达到首次授权接管的单独收集废物流湿基净质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_synthetic_sorbent`
+- 来源：`epa-sorbent-guidance-2024`；`irvine-diesel-incident-2016`
+
 ##### 基本流
 
 ###### 向空气排放的化石源二氧化碳（`combustion_co2_air`）
 
-有计量或有证据支持的适用因子时，记录直接建模的响应柴油燃烧导致的化石源二氧化碳直接排放。燃料生产排放及已纳入服务商数据集的直接燃烧分别核算。
+根据实测数据或相容燃料证据，记录直接建模的化石源二氧化碳尾气排放。按有凭证的燃料碳来源分列化石源份额。仅含供应阶段的背景负荷和全使用过程的服务商覆盖按 `response_engine_and_service_coverage` 核对。
 
 - 选定流：排放至空气的化石源二氧化碳
 - 流属性/单位：质量 / kg
-- 数量规则：采用可追溯的实测排放，或将符合单位基准的可归属化石柴油活动量乘以相应活动有据可查的排放因子。
+- 数量规则：符合要求的已关闭事件实测或计算得出的可归属化石源二氧化碳排放质量除以 N。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
 - 来源：`us-epa-ghg-emission-factors`、`jrc-ilcd-inventory-2010`
+
+###### 响应作业尾气排入空气的生物源二氧化碳（`response_exhaust_biogenic_co2`）
+
+仅用于有证据的生物源尾气部分。核实实际燃料混合比例及生物源碳基准。采用互不重叠的碳量，将化石源与生物源部分同一总二氧化碳量核对。
+
+- 选定流：生物源二氧化碳，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 响应作业尾气排入空气的甲烷（`response_exhaust_ch4`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。
+
+- 选定流：甲烷，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 响应作业尾气排入空气的氧化亚氮（`response_exhaust_n2o`）
+
+采用源项专项氧化亚氮测量数据，或采用明确覆盖该发动机和工况的相容因子及活动量。MOVES 非道路结果不包含氧化亚氮。未覆盖的量保持待核。
+
+- 选定流：氧化亚氮，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-moves6-overview-2026`
+
+###### 响应作业尾气排入空气的一氧化碳（`response_exhaust_co`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。
+
+- 选定流：一氧化碳，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 响应作业尾气排入空气的以二氧化氮计的氮氧化物（`response_exhaust_nox`）
+
+仅用于有明确相容的二氧化氮当量质量基准的尾气氮氧化物合计值。不得据此代替单独的二氧化氮排放，也不得与同一尾气覆盖范围内的一氧化氮或二氧化氮相加。采用组分报告时，按实测或经核实的单独物种及互不重叠的范围列示。
+
+- 选定流：以二氧化氮计的氮氧化物，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 响应作业尾气排入空气的二氧化硫（`response_exhaust_so2`）
+
+采用二氧化硫实测值，或采用实际燃料硫含量及具有证据的硫转化和控制覆盖相匹配的方法。燃料购入量或限值不能确定二氧化硫排放量。
+
+- 选定流：二氧化硫，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 响应作业尾气排入空气的粒径不大于 2.5 微米的尾气颗粒物（`response_exhaust_pm25`）
+
+仅采用具有相容空气动力学粒径截点及可过滤或可凝结基准的实测或建模尾气 PM2.5。记录相关的后处理与再生，排除磨损和再悬浮。粒径重叠部分及已经分列的组分不得重计。
+
+- 选定流：粒径不大于 2.5 微米的尾气颗粒物，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：符合要求的已关闭事件的可归属排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_response_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
 
 ## 7. 分配与共产品处理
 
@@ -263,16 +399,19 @@ sync_with: pcr.en-US.md
 | `cp_materials` | `immediate_diesel_response` | 实物供应和承包服务证据 | 供应商、发料及服务商记录 | 产品身份和批次、领用和未使用退库、实测质量或数量、市政供水用量、服务商范围和数量、排除事件或阶段、未使用证据或缺项 | 按活动匹配收货和实际使用。采用有证据支持的计量、单件质量或兼容的服务商记录。区分批量采购、合并收费和共用活动。 | 各交换原始计量单位 | 每次领用、退回、记录使用或承包商登记 | 获授权的派工到应急结束确认 | 已申报场地及可归属的独立服务商活动 | 按独立资源和事件核对后计算净归属量，消除重复。未能归属的数量单列在差异记录中。 | 对应的领退料记录、原始单位证据、合同范围与实际消耗记录的核对 |
 | `cp_custody` | `immediate_diesel_response` | 物料去向及首次接收 | 批次台账、签收联单和收货凭证 | 事件和批次编号、物料身份及分类、毛重和皮重或实测净重及时间、含水或成分基准、持有方及接收方、实际转移时间和签收、接收记录或现场留存授权、后续设施和去向、母批与子批编号和差异 | 将批次实际流转与同期首次交接和后续接收证据核对。记录有授权的现场留存、已知去向缺口和独立下游责任方。适用时用直接批次证据验证未产生回收物。 | 按独立物料类别和批次计的净质量 kg | 每次批次移动、拆分、更正或签收 | 首条范围内记录至首次交接核实，随后证据另行保存 | 已申报的响应场所及记录的物料交接接口 | 对同一批次的流转记录去重。每个物料数量仅计首次合规转移，并保留分批及现场留存的平衡关系。 | 可鉴真的首次接收记录、匹配的称量证据、设施实际签收或明确的后续去向缺口 |
 | `cp_releases` | `immediate_diesel_response` | 可归属的直接环境排放 | 实测、活动因子及事件去向台账 | 来源和阶段、燃料活动及分子责任、因子和版本、原始单位、物质、接收环境介质、计量和不确定性、单独记录的原始泄漏量、服务商纳入和排除边界 | 采用实测或有记录的活动量及兼容因子。核实原因、范围及接收环境介质。如实记录未解决的实际排放，不将原始事故排放归属于响应服务。 | 每种物质和环境介质对应的 kg | 每次有据排放或相关活动期间 | 获授权的派工到应急结束确认 | 可归属的直接建模活动及实际接收环境介质 | 按物质和受体环境介质汇总不重复的匹配排放，明确未能计量的排放。 | 计量追溯记录或因子和单位证据、服务商重叠核查及不确定性证据 |
+| `cp_response_engine_exhaust` | `immediate_diesel_response` | 响应燃料供应、发动机活动和尾气 | 设备、发动机及燃油台账关联服务与测试记录 | 事件、所有方及设备和发动机标识、时段和任务、车辆类别及车型年份、独立发动机型式额定功率及年份、实际燃料牌号混合成分及硫含量、实测燃料及回流循环和库存、供油或净燃烧表计基准、已记录回收和未燃烧损失、调度距离、启动次数、怠速、取力器带载或独立发动机的时间及负载、尾气控制、实际排口、环境条件、方法单位及覆盖 | 区分道路行驶和怠速、车辆发动机定点带载取力以及实际采用的独立泵、抽吸或清洗发动机。逐项识别是车辆发动机、独立发动机还是电力驱动。核验表计范围，在存在计量回流或旁路时扣除相关量，并用供油和发动机记录对账。核实物种质量或浓度与相应排气体积，或按设备与工况匹配模型或因子。逐项核对承包作业的具体数据集覆盖。 | 各燃料或物种 kg，以及 L、km、h、启动次数及相容功单位 | 每个覆盖工况、供应或库存变化以及排放测量 | 授权调度至首次有效应急结束和接管，纳入可归属纠正工作 | 调度路线、工作区及实际排口 | 每参考流 | 工单及计量、设备与控制装置记录、燃料性质、采样或因子来源、受益活动与边界核对、不确定性与缺口 |
+| `cp_synthetic_sorbent` | `immediate_diesel_response` | 聚丙烯吸油垫用量及废物 | 采购、领用、称重和接管记录 | 产品组成与形态、批号、干基净领用、可用退回、留存库存、事件、污染物料及有单独依据的原泄漏物份额、首次接管的实测净质量和皮重及接收方 | 按批号将实际投用的垫材关联到同一事件。保留接管凭证并区分单独回收的柴油和水。不能分离时按实际混合废物流只计一次。 | 供应干基 kg 和废物净质量 kg | 每次领用、收集、盘点及首次接管 | 匹配的响应和可追溯首次移交 | 作业铺装面及经核实的首个接管方 | 每参考流 | 产品规格、校准皮重记录、接收凭证及用量台账关联 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `episode_count` | closed_diesel_response | N 为申报批组内满足有偿授权、场所和柴油适用条件、首次应急结束确认及首次交接核对要求的独立事件编号数量。N 须为正整数，每一合格事件贡献一项。 | cp_episode, cp_custody | 合格事件计数 N，单位为项 | unsd-cpc-30-notes; irvine-diesel-incident-2016 |
-| `incident_normalization` | immediate_diesel_response | 各同质交换的强度等于与同一组 N 项已结束响应相匹配的已核对归属数量除以 N。纳入阶段内的返工并保留原始单位。合并可比批组时，先汇总可比的物理分子和独立的结束计数，再相除。 | N, cp_energy, cp_materials, cp_custody, cp_releases | 每 1 项经核实结束的响应所对应的交换量 | jrc-ilcd-inventory-2010 |
+| `incident_normalization` | immediate_diesel_response | 各同质交换的强度等于与同一组 N 项已结束响应相匹配的已核对归属数量除以 N。纳入阶段内的返工并保留原始单位。合并可比批组时，先汇总可比的物理分子和独立的结束计数，再相除。 | N, cp_energy, cp_materials, cp_custody, cp_releases, response_fuel_burn_split, direct_combustion, cp_synthetic_sorbent | 每 1 项经核实结束的响应所对应的交换量 | jrc-ilcd-inventory-2010 |
 | `shared_quantity` | 共用前景资源 | 范围内用量等于专属实测量，加上实测共用余量乘以事件的实测因果动因占同期总动因的比例。总动因须为有限正值，且所有受益方的分配份额须合计至共用余量。 | cp_energy, cp_materials | 已核对的可归属量及单独记录的未分配份额 | jrc-ilcd-inventory-2010 |
 | `net_waste_quantity` | 回收物批次 | 采用实测净质量，或由同一批次的实测毛质量减去实测皮重。保留独立类别和可核实的分批关系。有实测成分基准时，仅对互不重叠批次汇总柴油含量。明确未知量和初始估计不确定性，不据此倒推出排放或强制平衡。 | cp_episode, cp_custody, cp_releases | 交接净质量和注明证据限制的物料去向台账 | irvine-diesel-incident-2016; jrc-ilcd-inventory-2010 |
-| `direct_combustion` | combustion_co2_air | 使用直接实测值，或将相容的可归属燃油活动量乘以相应活动的化石源二氧化碳排放因子。相乘前用可追溯换算匹配质量、体积或能量基准和燃料成分。排除已纳入选定服务商清单的直接排放。 | cp_energy, cp_releases | 可归属的直接化石源二氧化碳排放量，单位 kg | us-epa-ghg-emission-factors; jrc-ilcd-inventory-2010 |
+| `response_fuel_burn_split` | 分列供应和实际燃烧的响应柴油 | 以期初可用库存及供入燃料核对期末可用存量、未用与外部退回、实测燃烧、单独证实的未燃烧损失及待解释差额。纳入范围的油箱间转移及重复表计记录在同一实物供应中抵消。对应供应量由可归属燃烧量加已记录的可归属非燃烧损失构成，仅计一次，排除转存或退回的可用回收燃料。按燃料计的尾气因子仅采用实际燃烧量。独立记录未燃烧损失实际去向，排除原泄漏柴油及其他事件。按核实的牌号分别记录独立设备和车辆发动机用油。 | cp_response_engine_exhaust, cp_energy, cp_releases | 按牌号分列响应燃料归属供应量和燃烧量及有记录的损失去向，归一化前 | epa-mobile-ghg; jrc-ilcd-inventory-2010 |
+| `direct_combustion` | 直接建模的响应尾气 | 按设备、工况和物质采用实测质量、有代表性浓度乘以相容排气体积，或以适用活动量乘有凭证的相容因子。按因子基准选择匹配道路里程或启动、行驶和怠速，实测燃烧量，或单独核实的功量或运行时间及负载。核实设备类别、发动机年份、温度、负载、后处理及燃料覆盖。行驶和普通怠速因子须证实适用后才能用于车辆定点带载取力。独立发动机采用自身类别及活动量，电力驱动采用有记录的供电。化石源和生物源二氧化碳、氮氧化物报告基准及颗粒物粒径截点均须相容并避免重计。同一源项同一时段实测和建模部分不得重叠。燃油附加费和原泄漏估计体积不能充当燃烧活动量或排放量。 | cp_response_engine_exhaust, cp_releases, response_fuel_burn_split | 按物种和源项计的尾气归属质量，事件归一化前 | epa-mobile-ghg; ipcc-mobile-combustion-2006; epa-moves6-overview-2026; epa-nonroad-ci-exhaust |
 
 ### 数据质量要求
 
@@ -317,3 +456,8 @@ sync_with: pcr.en-US.md
 | uscg-east-windsor-claim | dataset | [美国海岸警卫队国家污染基金中心，认定书 909066-001，2009 年 3 月 5 日](https://www.uscg.mil/Portals/0/npfc/Claims/2009/909066-001%20Unsigned%20determination%20RC%20Paid_Redacted.pdf) | 已支付的承包响应，以及对逐日活动记录和废物联单的核查实例。东温莎案例涉及雨水排水设施，其综合响应超出仅限铺装地面的边界。 |
 | jrc-ilcd-inventory-2010 | handbook | [欧盟委员会联合研究中心《ILCD 生命周期评价通用指南》，第 6.9.3 和 7.3 节](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 分配次序、原始清单计量、外购负荷与前景负荷避免重复核算 |
 | us-epa-ghg-emission-factors | method_factor | [美国环保署温室气体排放因子数据中心，移动源和固定源燃烧](https://www.epa.gov/climateleadership/ghg-emission-factors-hub) | 按排放源和活动区分、明确输入单位的燃烧因子示例。数据集作者记录采用的版本和假设。 |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 3 章第 3.2.1 和 3.3.1 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 按实际源项及活动基准给出道路和非道路温室气体方法。本 PCR 不选用默认因子。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| epa-moves6-overview-2026 | method_factor | [美国环保署，《MOVES6 概述》，EPA-420-R-26-005，表 1-1、第 3.1–3.3 和 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 说明各模型的污染物与排放源覆盖，区分行驶、启动和怠速。非道路氧化亚氮须采用其他相容证据。不移用示例地区或车队的排放率。 |
+| epa-nonroad-ci-exhaust | method_factor | [美国环保署，《MOVES3.0.2 非道路压燃式发动机尾气和曲轴箱排放因子》，第 2 节及第 4–6 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 说明非道路发动机功率、年份、控制装置、适用污染物及活动基准。须证实因子适用性及版本方可使用。 |
+| epa-sorbent-guidance-2024 | official_guidance | [美国环保署，《国家应急计划产品表及吸附材料表登记指南》，第 5 章，PDF 第 31 页](https://www.epa.gov/system/files/documents/2024-06/ncpsubpartj_listing_guidance-_6-11-2024_partial508.pdf#page=31) | 聚丙烯为可核实的吸附材料组成之一。事件发票仅标明吸附材料，不能证实聚合物标识、用量或效能。 |

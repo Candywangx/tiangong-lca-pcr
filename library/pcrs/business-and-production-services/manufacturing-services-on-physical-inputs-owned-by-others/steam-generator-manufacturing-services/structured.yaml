@@ -168,6 +168,24 @@ process_inventory:
               source_ids:
                 - bhel-screen-box-2025
             ranges: []
+        - row_id: purchaser_rust_preventive_oil
+          role: "Purchaser-issued rust preventive oil"
+          name: "Purchaser-issued rust preventive oil"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include the actual purchaser-issued oil where the covered work order documents workshop application. Reconcile approved attributable consumption and evidenced losses with the opened and unopened stock, receipts and returns."
+          amount:
+            expression: "Attributable as-supplied net oil mass before normalization, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+            ranges: []
       waste:
         []
       elementary:
@@ -267,13 +285,51 @@ process_inventory:
               source_ids:
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: discarded_rust_preventive_oil
+          role: "Separated rust preventive oil sent to waste handling"
+          name: "Separated rust preventive oil sent to waste handling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only for an actual segregated and manifested oil residue, including an evidenced waste return where that is the actual destination. Track usable returns, retained film and spilled or captured oil by their actual distinct fates."
+          amount:
+            expression: "Attributable gross waste less tare on the segregated transfer, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: rust_preventive_oil_wipes_waste
+          role: "Oil-contaminated wipes sent to waste handling"
+          name: "Oil-contaminated wipes sent to waste handling"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Include only separately transferred oil-contaminated wipes or an evidenced equivalent solid wiping medium. Use the actual waste identity and count the associated oil only as a constituent of the carrier in the oil balance."
+          amount:
+            expression: "Attributable measured net transferred wipe waste mass, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - bhel-screen-box-2025
+                - jrc-ilcd-2010
+            ranges: []
       elementary:
         - row_id: direct_pm10_air
           role: "Measured particulate release to ambient air"
           name: "Particulate matter, PM10"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Use only for a documented release of the specified particle size to ambient air. A capture record alone cannot establish emitted mass or environmental compartment. Record other evidenced purchases, purchaser-issued fitted parts, discarded builds, waste or emissions in separate actual exchange rows using verified identity, quantity and direction. Reconcile steel from discarded builds in the custody balance. Classify material still held as stock or work in progress until its actual fate is recorded. Apply zero or not applicable only where the actual data support that decision."
+          description: "Use only for a documented release of the specified particle size to ambient air. A capture record alone cannot establish emitted mass or environmental compartment."
           amount:
             expression: "Net mass emitted to ambient air as measured or calculated from compatible documented source measurements for the cohort, divided by N."
             value_mode: "calculated_value"
@@ -285,6 +341,24 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - jrc-ilcd-2010
+            ranges: []
+        - row_id: weld_manganese_air
+          role: "Manganese in welding particulate to outdoor air, as Mn"
+          name: "Manganese in welding particulate to outdoor air, as Mn"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when compatible actual final outlet evidence or a validated species-specific method supports a material release for the identified operation. Report elemental Mn mass; separately verify a named compound if available. Record other evidenced purchases, purchaser-issued fitted parts, discarded builds, waste or emissions in separate actual exchange rows using verified identity, quantity and direction. Reconcile steel from discarded builds in the custody balance. Classify material still held as stock or work in progress until its actual fate is recorded. Apply zero or not applicable only where the actual data support that decision."
+          amount:
+            expression: "Attributable Mn mass actually discharged to outdoor air, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-electric-arc-welding
             ranges: []
 allocation_rules:
   - rule_id: a_direct
@@ -341,6 +415,18 @@ dataset_production:
       site_scope: "Shop work areas and associated source meters"
       aggregation_rule: "Attribute direct quantities first and reconcile compatible shared remainder, documented drivers, actual consumption and unexplained amounts"
       quality_evidence: "Meter map and calibration, issue records, load evidence, source invoices and reconciliation"
+    - protocol_id: cp_oil_weld
+      process_id: "shop_manufacture"
+      flow_role: "Oil use and actual welding release"
+      record_type: "Purchaser issue and return, job, stock and release records"
+      raw_fields: "material and item IDs, oil lot and formulation, original units, opening and closing opened and unopened stock, receipts and issues, reusable returns, actual application, film, spent oil, wipe carrier and destination, base and filler grade and consumed amount, arc method and mode, controls, species fraction and outlet coverage"
+      collection_method: "Reconcile oil to order, issue and actual stock with custody and fate evidence. Verify actual welding by consumable and job records and match measurements or validated calculation to the actual final source and interval."
+      unit: "kg, original supplier units, mg/m3 or m3"
+      frequency: "Each issue, return, application, welding and release interval"
+      temporal_coverage: "Closed acceptance cohort and attributable pre-acceptance rework"
+      site_scope: "Shop storage, oiling, welding and control points for the order"
+      aggregation_rule: "Reconciled usage, fate and species mass by lot and process, with unresolved quantities visible"
+      quality_evidence: "Product specifications, issue/return and receiving proof, stock and scale, control state and actual source evidence"
     - protocol_id: cp_outlets
       process_id: "shop_manufacture"
       flow_role: "discarded, captured and direct outlet quantities"
@@ -384,6 +470,28 @@ dataset_production:
       output: "Matched numerators, share and source reconciliation"
       source_ids:
         - jrc-ilcd-2010
+    - id: c_rust_preventive_fate
+      applies_to: "Purchaser-issued rust preventive oil actually applied in the shop"
+      rule: "Reconcile opening inventory plus attributable receipts less closing inventory, verified reusable returns and retransfers, by lot on an as-supplied basis. Distinguish opened and unopened containers at each stock close. Retain the raw unit and convert volume only with density matched to actual lot and temperature basis. Retain actual application as an activity record. Reconcile net oil to disjoint terminal fates including adherent film, separately transferred spent oil, oil in wipes and actual environmental release. Trace any spill to its final fate. Keep recovered reusable oil in the stock or return ledger, and preserve any unclosed difference. Distinguish waste by actual receiving destination and avoid adding the oil in wipes as a second liquid waste stream. Link attributable net oil supply once upstream across purchaser and processor. Record air species only with actual formulation, use and final discharge evidence for identified chemicals."
+      inputs:
+        - cp_oil_weld
+        - cp_custody
+        - cp_outlets
+        - c_share
+      output: "Attributable oil and disjoint material amounts and fates, with unresolved difference"
+      source_ids:
+        - bhel-screen-box-2025
+        - jrc-ilcd-2010
+    - id: c_weld_species
+      applies_to: "Particulate constituents of actual welding"
+      rule: "Use representative final outlet species mass or compatible concentration times discharged volume. Apply a verified species factor only on matched base metal, filler, process mode, units and controls and multiply by actual electrode consumed. Exclude unused stock, unconsumed stubs and reusable returns, while deposited electrode remains part of consumption. Deduct actual matched capture only from an uncontrolled estimate for the same species, interval and fraction. Keep actual Mn chemical basis and matched PM10 coverage, without counting constituent mass again as total particulate."
+      inputs:
+        - cp_oil_weld
+        - cp_outlets
+        - c_share
+      output: "Actual released welding species masses and resolved coverage"
+      source_ids:
+        - epa-ap42-electric-arc-welding
     - id: c_release
       applies_to: "direct release"
       rule: "Sum documented emitted mass or calculate it from compatible measured concentration and actual discharged volume using explicit unit conversion, common conditions, substance, particle size and environmental compartment. Report the measurement window and detection limit."
@@ -400,6 +508,9 @@ dataset_production:
         - cp_custody
         - cp_utilities_supplies
         - cp_outlets
+        - cp_oil_weld
+        - c_rust_preventive_fate
+        - c_weld_species
       output: "Per-service-item inventory and auditable source totals"
       source_ids:
         - jrc-ilcd-2010
@@ -464,8 +575,8 @@ data_sources:
     used_for: "Physical-parts category for steam-generating boilers and auxiliary plant, distinct from the shop service."
   - id: "bhel-screen-box-2025"
     type: "official_guidance"
-    reference: "[BHEL, drum internals enquiry 002, 2 May 2025, §§2–8 and Annexes I–II](https://tenders.bhel.com/sites/default/files/NIT002-2025-05-02-03%3A57%3A08.pdf)"
-    used_for: "Named primary screen boxes and the Annex II item-count basis, complete new manufacture at vendor shop, purchaser-issued stock, reconciliation, documented return and job-work fees. A tender records offered terms."
+    reference: "[BHEL, drum internals enquiry 002, 2 May 2025, §§3.8 and 4.2, Annex I material returns and Annex II](https://tenders.bhel.com/sites/default/files/NIT002-2025-05-02-03%3A57%3A08.pdf)"
+    used_for: "Named primary screen boxes and the Annex II item-count basis, complete new manufacture at vendor shop, purchaser-issued oil, vendor application, stock and returns reconciliation, documented return and job-work fees. A tender records offered terms."
   - id: "bhel-drum-internals-2019"
     type: "official_guidance"
     reference: "[BHEL, drum internals enquiry 064, 5 October 2019, §§1–7 and GST annex](https://www.bhel.com/sites/default/files/tender-enquiry-64_-drum-internals-1570278437.pdf)"
@@ -478,13 +589,17 @@ data_sources:
     type: "literature"
     reference: "[SEAM, projects, boiler parts and services](https://seamlimited.co.in/projects.php)"
     used_for: "Supplier reports other dedicated boiler component work. Evidence is for related parts, with title conditions and any particular screen-box completion to be proven separately."
+  - id: "epa-ap42-electric-arc-welding"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §12.19 Electric Arc Welding](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf), §12.19.2 and Tables 12.19-1 and 12.19-2"
+    used_for: "Conditional process and consumed-electrode basis for measured or demonstrably compatible particulate and chemical species evidence."
   - id: "jrc-ilcd-2010"
     type: "official_guidance"
     reference: "[European Commission JRC, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf)"
     used_for: "Foreground inventory, subdivision, physical allocation, completeness and evidence quality."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:59f08e236bf55c59e3df263618839a399e0b8fc6e8ad9fdc9cdb4c65103b1fb8"
+  source_sha256: "sha256:0e5ba8efe65166bef3d4d63311da26860d71a13ec9567bde68bc874b35a9508a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7631"
@@ -535,16 +650,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17819"
+    - unit_id: "normative_20967"
       family: "allocation"
       span:
         start:
-          offset: 17819
-          line: 231
+          offset: 20967
+          line: 287
           column: 1
         end:
-          offset: 19204
-          line: 239
+          offset: 22352
+          line: 295
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | shop_manufacture | Subdivide records by job and activity. Charge directly traced conversion, setup, repeated integral acceptance and rework to their causal cohort. Retain attributable terminal rejection burdens in a closed cohort with positive N. Keep standalone failed orders or open items identifiable until separately resolved. | jrc-ilcd-2010 |\n| a_shared | pooled meters and outlet sources | Remove nested or direct readings from the measured source total first. Attribute the residual using a measured physical driver matched to the source and interval, such as observed equipment load and active time for shared electricity. Include all covered and competing users, relevant standby and unassigned quantities. Disclose a material unattributable remainder as a gap. | jrc-ilcd-2010 |\n| a_custody | purchaser materials and residuals | Protect against duplicate input and waste linkage in the purchaser's wider study. Ownership movements and residual collections alone establish no co-product or avoided burden. If a distinct beneficial co-output is demonstrated by quality and disposition records, document it and apply the study's attributed allocation method. Do not default to invoice price, mass or scrap proceeds. | unsd-cpc3-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -563,12 +678,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17819
-              line: 231
+              offset: 20967
+              line: 287
               column: 1
             end:
-              offset: 17859
-              line: 231
+              offset: 21007
+              line: 287
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -583,16 +698,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26519"
+    - unit_id: "normative_32866"
       family: "validation"
       span:
         start:
-          offset: 26519
-          line: 270
+          offset: 32866
+          line: 329
           column: 1
         end:
-          offset: 28000
-          line: 279
+          offset: 34347
+          line: 338
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | executed order | Confirm dedicated stationary civil parent equipment, new complete primary screen box, continuous purchaser ownership and identifiable paid conversion. Set evidence unresolved where commercial documents cannot separate merchant supply or actual offsite activity from the covered service. | unsd-cpc3-2025; unsd-isic4-2513; unsd-cpc3-parts; bhel-screen-box-2025 |\n| v_handover | screen_box_service | Verify a single matched first complete accepted handback per unique item key, positive N, one declared configuration and site, and linkage to the released cohort. Track repeat sign-offs, held items, rework and terminal rejects without creating duplicate output. | bhel-screen-box-2025; bhel-drum-internals-2019 |\n| v_closure | foreground quantities | Verify finite attributable numerators and one division by N. Match the net material, stock, attributable consumption and residual routes to the same cohort. Report unresolved differences and bound effects before asserting completeness. | jrc-ilcd-2010 |\n| v_native | native modeling and comparison | Require confirmed native service and exchange identities and compatible properties before claiming a linked native model. Describe evidence gaps, actual handback date and boundary. Compare datasets only on compatible configuration, production boundary, allocation, units and completeness. | jrc-ilcd-2010 |\n\n"
       headings:
@@ -611,12 +726,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26519
-              line: 270
+              offset: 32866
+              line: 329
               column: 1
             end:
-              offset: 26541
-              line: 270
+              offset: 32888
+              line: 329
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -687,93 +802,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_17819"
+      unit_id: "normative_20967"
       source_span:
         start:
-          offset: 17932
-          line: 235
+          offset: 21080
+          line: 291
           column: 1
         end:
-          offset: 18293
-          line: 235
+          offset: 21441
+          line: 291
           column: 362
     - pointer: "/allocation_rules/1"
       rule_id: "a_shared"
       identity_kind: "explicit"
-      unit_id: "normative_17819"
+      unit_id: "normative_20967"
       source_span:
         start:
-          offset: 18294
-          line: 236
+          offset: 21442
+          line: 292
           column: 1
         end:
-          offset: 18734
-          line: 236
+          offset: 21882
+          line: 292
           column: 441
     - pointer: "/allocation_rules/2"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_17819"
+      unit_id: "normative_20967"
       source_span:
         start:
-          offset: 18735
-          line: 237
+          offset: 21883
+          line: 293
           column: 1
         end:
-          offset: 19202
-          line: 237
+          offset: 22350
+          line: 293
           column: 468
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_26519"
+      unit_id: "normative_32866"
       source_span:
         start:
-          offset: 26614
-          line: 274
+          offset: 32961
+          line: 333
           column: 1
         end:
-          offset: 27004
-          line: 274
+          offset: 33351
+          line: 333
           column: 391
     - pointer: "/validation_rules/1"
       rule_id: "v_handover"
       identity_kind: "explicit"
-      unit_id: "normative_26519"
+      unit_id: "normative_32866"
       source_span:
         start:
-          offset: 27005
-          line: 275
+          offset: 33352
+          line: 334
           column: 1
         end:
-          offset: 27353
-          line: 275
+          offset: 33700
+          line: 334
           column: 349
     - pointer: "/validation_rules/2"
       rule_id: "v_closure"
       identity_kind: "explicit"
-      unit_id: "normative_26519"
+      unit_id: "normative_32866"
       source_span:
         start:
-          offset: 27354
-          line: 276
+          offset: 33701
+          line: 335
           column: 1
         end:
-          offset: 27645
-          line: 276
+          offset: 33992
+          line: 335
           column: 292
     - pointer: "/validation_rules/3"
       rule_id: "v_native"
       identity_kind: "explicit"
-      unit_id: "normative_26519"
+      unit_id: "normative_32866"
       source_span:
         start:
-          offset: 27646
-          line: 277
+          offset: 33993
+          line: 336
           column: 1
         end:
-          offset: 27998
-          line: 277
+          offset: 34345
+          line: 336
           column: 353
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -802,27 +917,27 @@ normative_context:
           column: 202
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17819"
+      unit_id: "normative_20967"
       source_span:
         start:
-          offset: 17819
-          line: 231
+          offset: 20967
+          line: 287
           column: 1
         end:
-          offset: 17859
-          line: 231
+          offset: 21007
+          line: 287
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26519"
+      unit_id: "normative_32866"
       source_span:
         start:
-          offset: 26519
-          line: 270
+          offset: 32866
+          line: 329
           column: 1
         end:
-          offset: 26541
-          line: 270
+          offset: 32888
+          line: 329
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -831,5 +946,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:59f08e236bf55c59e3df263618839a399e0b8fc6e8ad9fdc9cdb4c65103b1fb8"
-  generated_content_sha256: "sha256:76ace76e38a6ca282aa776908ecbd4cdf568873120b3ced55977aebe99c93eaf"
+    sha256: "sha256:0e5ba8efe65166bef3d4d63311da26860d71a13ec9567bde68bc874b35a9508a"
+  generated_content_sha256: "sha256:8720192e7c1c7a13d1a7fd1e7978f3eb9a85f177a7497328c7fad4e1759c0fcf"

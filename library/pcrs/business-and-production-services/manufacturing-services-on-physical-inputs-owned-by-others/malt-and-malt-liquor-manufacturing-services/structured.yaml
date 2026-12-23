@@ -153,7 +153,7 @@ process_inventory:
           name: "Pipeline natural gas delivered for on-site thermal use"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include only pipeline gas delivered for installed site combustion and attributable to the cohort. Record original meter data, heating value evidence and applicable direct emissions separately."
+          description: "Include only pipeline gas delivered for installed site combustion and attributable to the cohort. Retain original meter and heating-value evidence. Apply calc_malt_gas_supply to supply, actual burn and documented attributable nonburn losses and calc_malt_gas_release to direct exhaust."
           amount:
             expression: "Measured or documented cohort amount"
             value_mode: "foreground_record"
@@ -265,6 +265,25 @@ process_inventory:
               source_ids:
                 - jrc-fdm-bref-2019
             ranges: []
+        - row_id: useful_barley_screenings
+          role: "Raw malting barley screenings accepted for feed use"
+          name: "Raw malting barley screenings accepted for feed use"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Include separately identified screenings removed from this customer's raw barley before malting when the actual recipient documents accepted feed grade and use. Keep rootlets, later malt fines, discarded screenings and unverified destinations separate."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_barley_screenings
+              source_ids:
+                - jrc-fdm-bref-2019
+            ranges: []
       waste:
         - row_id: discarded_malt_rootlets
           role: "Discarded malt rootlets"
@@ -357,6 +376,44 @@ process_inventory:
               source_ids:
                 - jrc-fdm-bref-2019
             ranges: []
+        - row_id: gas_methane_air
+          role: "Methane from actual onsite gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative measured actual firing exhaust or a compatible factor. Track unburned gas loss and its evidenced fate separately."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_malt_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_nitrous_oxide_air
+          role: "Nitrous oxide from actual onsite gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include representative measured N2O or a factor matched to the actual device, duty and controls. Keep N2O separate from NOx."
+          amount:
+            expression: "Divide attributable net mass by positive first-accepted as-released malt mass of the matched cohort."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_malt_gas_firing
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
         - row_id: biogenic_carbon_dioxide
           role: "Biogenic carbon dioxide released to air"
           name: "Biogenic carbon dioxide released to air"
@@ -443,7 +500,7 @@ allocation_rules:
       - jrc-fdm-bref-2019
   - rule_id: residual_fate
     applies_to: "Rootlets, screenings and rejects"
-    rule: "Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets as a useful output only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split."
+    rule: "Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets and raw barley screenings as distinct useful outputs only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split."
     source_ids:
       - jrc-fdm-bref-2019
   - rule_id: joint_burdens
@@ -555,6 +612,30 @@ dataset_production:
       site_scope: "Installed combustion, process vents and environmental outlets"
       aggregation_rule: "Sum each substance by compartment with its appropriate share, separating fossil from biogenic carbon dioxide."
       quality_evidence: "Monitoring records or activity-and-factor evidence with matching periods"
+    - protocol_id: cp_malt_gas_firing
+      process_id: "toll_malting"
+      flow_role: "Malting gas supply, fuel burned and air release"
+      record_type: "Supplier and meter records, firing and monitored release or factor documentation"
+      raw_fields: "fuel grade and composition and carbon origin, equipment, outlet and cohort, reference gas conditions or heating value, firing, duty, controls, nonburn fates and emissions coverage or factor class"
+      collection_method: "Reconcile metering with firing and nonburn paths. Match measurements or compatible factors to actual emissions and timing."
+      unit: "MJ or reference m³, and kg emitted"
+      frequency: "Each firing and monitoring interval"
+      temporal_coverage: "Matched release, rework and carryover"
+      site_scope: "Actual malting heat devices and outlets"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Fuel, calibration, operation and release evidence"
+    - protocol_id: cp_barley_screenings
+      process_id: "toll_malting"
+      flow_role: "Useful raw barley screenings"
+      record_type: "Weighing, lot and receiver records"
+      raw_fields: "source lot and screen stage, net mass and moisture, grade specification and evidence, owner, recipient, signed acceptance and feed destination"
+      collection_method: "Match actual pre-malting screens to the source lot and reconcile stored, discarded and accepted amounts through transfer."
+      unit: "kg"
+      frequency: "Each separation, stock change and handoff"
+      temporal_coverage: "Same first-accepted malt cohort and carryover"
+      site_scope: "Raw barley intake screens, segregated stock and dispatch"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Weighing, lot, feed recipient acceptance and use records"
   calculation_rules:
     - id: calc_net_release
       applies_to: "malting_service"
@@ -624,6 +705,39 @@ dataset_production:
       output: "Inventory per 1 kg reference flow"
       source_ids:
         - unsd-cpc3-2025
+        - jrc-fdm-bref-2019
+    - id: calc_useful_screenings
+      applies_to: "useful_barley_screenings"
+      rule: "Match the raw barley lot, verified net handoff weights, title, receiving grade, documented acceptance and feed use. Reconcile useful dispatch, waste, stock and rework once by actual fate. Apply residual_fate and joint_burdens to recognition and attribution. Normalize under calc_inventory by positive accepted as-released malt mass of the same cohort."
+      inputs:
+        - cp_barley_screenings
+        - cp_title_intake
+        - cp_residuals
+        - cp_release
+      output: "Verified net useful screenings in kg for the cohort"
+      source_ids:
+        - jrc-fdm-bref-2019
+    - id: calc_malt_gas_supply
+      applies_to: "natural_gas; purchased_steam"
+      rule: "Reconcile supply and opening stocks with actual burn, other uses, documented nonburn losses, returns and ending stock by equipment on a common basis. Use burner readings as burned fuel only during evidenced firing and with downstream purge, bypass, return and nonburn paths resolved. Supply covers actual burn and documented attributable losses. Trace the actual loss fate separately. Keep site-generated steam internal and net purchased steam at the external delivery boundary."
+      inputs:
+        - cp_malt_gas_firing
+        - cp_energy
+        - calc_shared
+      output: "Attributable gas supply MJ and actual burn by equipment"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - jrc-fdm-bref-2019
+    - id: calc_malt_gas_release
+      applies_to: "Actual onsite gas combustion releases"
+      rule: "Prefer representative measured mass for the same species, outlet and interval or integrate concentration, flow and time with compatible wet or dry, reference conditions and applicable oxygen bases. Multiply only uncovered actual burn by a factor matched to device, fuel, duty and controls and align standard volume or higher/lower heating value. Keep germination CO2 and combustion origins separate and count species or particle fractions covered by shared outlet measurements once. Trace nonburn gas fate separately and use supply-only background when direct onsite firing is modelled separately. Normalize under calc_inventory."
+      inputs:
+        - cp_malt_gas_firing
+        - cp_direct
+        - calc_malt_gas_supply
+      output: "Attributed emitted kg by species, device and interval"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
         - jrc-fdm-bref-2019
   data_quality_requirements:
     - id: dq_custody_title
@@ -728,13 +842,17 @@ data_sources:
     type: "official_guidance"
     reference: "[Canadian Grain Commission, Malting barley methods used to measure quality](https://www.canada.ca/en/grain-commission/services/science/methods/methods-tests-barley.html), moisture and reporting-basis entries"
     used_for: "Distinct barley and malt moisture evidence and explicit analytical reporting basis"
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2"
+    used_for: "Species and factor basis. Verify actual malting equipment and duty."
   - id: "jrc-fdm-bref-2019"
     type: "official_guidance"
     reference: "[European Commission JRC118627, Food, Drink and Milk Industries BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries), section 16.9"
     used_for: "Identifies malting-site separation, thermal and electrical demand, water uses and exits, rootlets, dust and combustion sources. Site records determine eligible quantities and fates."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a584b1782a2a18fcbd2a83308229edf188b7304847eb5f2972785577f4643a36"
+  source_sha256: "sha256:bfab3dcc2af7dbbb4818c1482e8b6e6d0398981eb5e3329a77dcde0cb3940618"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7069"
@@ -785,18 +903,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22999"
+    - unit_id: "normative_25493"
       family: "allocation"
       span:
         start:
-          offset: 22999
-          line: 343
+          offset: 25493
+          line: 388
           column: 1
         end:
-          offset: 25166
-          line: 353
+          offset: 27694
+          line: 398
           column: 1
-      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_custody` | Customer barley and malt | Disclose customer material movements without allocating on barley value, malt value or toll revenue. Assign the measured malting burden once when linking the customer's malt system. | `unsd-cpc3-2025`, `molson-coors-2007-10k` |\n| `allocate_shared_supply` | Shared assets and support loads | Prefer subdivision or direct measurement. For a remaining shared interval, use a verified physical driver tied to demand, such as matched metered circuit use or equipment operating time under comparable load. Reconcile allocated shares to the whole measured load across all beneficiaries. Record the rationale, coverage and uncertainty. | `jrc-fdm-bref-2019` |\n| `residual_fate` | Rootlets, screenings and rejects | Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets as a useful output only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split. | `jrc-fdm-bref-2019` |\n| `joint_burdens` | Confirmed useful residual | Subdivide separately identifiable burdens first. If a genuine joint output receives any inseparable site burden, require a justified causal allocation and sensitivity disclosure, preserving the total. If the evidence cannot justify the share, disclose the unresolved allocation and limit use. Apply no avoided-product, recovery or waste-treatment credits. | `jrc-fdm-bref-2019` |\n| `stock_and_failures` | Work in progress, repeats and failed lots | Carry stock and its attributable burdens by lot across dates. Charge same-lot rework once with no new accepted output until actual release. Keep non-released jobs and rejects in the records, including attributable costs of failed attempts for a qualifying job and site-level failure burdens that demonstrably support the reported pool. Account separately for unrelated failed orders. A failed-only job has no per-kg service result. | `the-swaen-toll`, `jrc-fdm-bref-2019` |\n\n"
+      markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_custody` | Customer barley and malt | Disclose customer material movements without allocating on barley value, malt value or toll revenue. Assign the measured malting burden once when linking the customer's malt system. | `unsd-cpc3-2025`, `molson-coors-2007-10k` |\n| `allocate_shared_supply` | Shared assets and support loads | Prefer subdivision or direct measurement. For a remaining shared interval, use a verified physical driver tied to demand, such as matched metered circuit use or equipment operating time under comparable load. Reconcile allocated shares to the whole measured load across all beneficiaries. Record the rationale, coverage and uncertainty. | `jrc-fdm-bref-2019` |\n| `residual_fate` | Rootlets, screenings and rejects | Track quantity, ownership and fate by lot, receiver and transfer. Classify rootlets and raw barley screenings as distinct useful outputs only with documented acceptance and use. Treat waste as waste with its actual treatment. Keep unverified fate open. Count each physical amount once, with separate quantities when a stream is split. | `jrc-fdm-bref-2019` |\n| `joint_burdens` | Confirmed useful residual | Subdivide separately identifiable burdens first. If a genuine joint output receives any inseparable site burden, require a justified causal allocation and sensitivity disclosure, preserving the total. If the evidence cannot justify the share, disclose the unresolved allocation and limit use. Apply no avoided-product, recovery or waste-treatment credits. | `jrc-fdm-bref-2019` |\n| `stock_and_failures` | Work in progress, repeats and failed lots | Carry stock and its attributable burdens by lot across dates. Charge same-lot rework once with no new accepted output until actual release. Keep non-released jobs and rejects in the records, including attributable costs of failed attempts for a qualifying job and site-level failure burdens that demonstrably support the reported pool. Account separately for unrelated failed orders. A failed-only job has no per-kg service result. | `the-swaen-toll`, `jrc-fdm-bref-2019` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -813,12 +931,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22999
-              line: 343
+              offset: 25493
+              line: 388
               column: 1
             end:
-              offset: 23039
-              line: 343
+              offset: 25533
+              line: 388
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -833,16 +951,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37033"
+    - unit_id: "normative_43010"
       family: "validation"
       span:
         start:
-          offset: 37033
-          line: 388
+          offset: 43010
+          line: 438
           column: 1
         end:
-          offset: 39188
-          line: 398
+          offset: 45165
+          line: 448
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligible_service` | Ownership, payment and segregation | Require actual documentary evidence of customer title for raw barley and dry malt through first release, an identifiable paid service and a single declared barley cultivar and supply lot tied through production to receipt by the customer or its nominee. Exclude mixed, substituted and own-account production. | `unsd-cpc3-2025`, `molson-coors-2007-10k`, `the-swaen-toll` |\n| `validate_accepted_kg` | Reference amount and unit | Check one 1 kg as-released service reference, a supported positive cohort denominator and a separately traced physical return. Reject gross weights, assumed moisture, repeat releases and unaccepted outputs from the denominator. Check the order's brewing-grade criteria against actual sample and approval records. | `asbc-malt-methods`, `cgc-barley-methods`, `riverbend-toll` |\n| `validate_balance` | Material and utility inventory | Check cohort and interval links, opening and closing stock, rework, carryover, measured moisture and conversions, carrier-specific totals and reconciled shares. Investigate unexplained differences against a documented uncertainty allowance. Report missing or incompatible evidence as incomplete. | `jrc-fdm-bref-2019`, `cgc-barley-methods` |\n| `validate_destinations` | Residual treatment and direct releases | Check the owner, mass and final disposition of rootlets and other residuals and actual wastewater outlet routes. Reject double-counted transfers and treatment, unsupported recovery claims and avoided credits. Mark unresolved actual exits and unverified native flow compatibility. | `jrc-fdm-bref-2019` |\n| `validate_limits` | Report and dataset use | State the service boundary, unresolved identity or evidence, uncertainty and excluded downstream activities. Use site data only within its demonstrated sampling and route coverage. Release documentation establishes the reported acceptance for the lot and supplies no independent food-compliance finding. | `unsd-cpc3-2025`, `asbc-malt-methods`, `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -861,12 +979,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37033
-              line: 388
+              offset: 43010
+              line: 438
               column: 1
             end:
-              offset: 37055
-              line: 388
+              offset: 43032
+              line: 438
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -937,132 +1055,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_custody"
       identity_kind: "explicit"
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 23112
-          line: 347
+          offset: 25606
+          line: 392
           column: 1
         end:
-          offset: 23389
-          line: 347
+          offset: 25883
+          line: 392
           column: 278
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared_supply"
       identity_kind: "explicit"
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 23390
-          line: 348
+          offset: 25884
+          line: 393
           column: 1
         end:
-          offset: 23813
-          line: 348
+          offset: 26307
+          line: 393
           column: 424
     - pointer: "/allocation_rules/2"
       rule_id: "residual_fate"
       identity_kind: "explicit"
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 23814
-          line: 349
+          offset: 26308
+          line: 394
           column: 1
         end:
-          offset: 24193
-          line: 349
-          column: 380
+          offset: 26721
+          line: 394
+          column: 414
     - pointer: "/allocation_rules/3"
       rule_id: "joint_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 24194
-          line: 350
+          offset: 26722
+          line: 395
           column: 1
         end:
-          offset: 24621
-          line: 350
+          offset: 27149
+          line: 395
           column: 428
     - pointer: "/allocation_rules/4"
       rule_id: "stock_and_failures"
       identity_kind: "explicit"
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 24622
-          line: 351
+          offset: 27150
+          line: 396
           column: 1
         end:
-          offset: 25164
-          line: 351
+          offset: 27692
+          line: 396
           column: 543
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligible_service"
       identity_kind: "explicit"
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 37128
-          line: 392
+          offset: 43105
+          line: 442
           column: 1
         end:
-          offset: 37569
-          line: 392
+          offset: 43546
+          line: 442
           column: 442
     - pointer: "/validation_rules/1"
       rule_id: "validate_accepted_kg"
       identity_kind: "explicit"
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 37570
-          line: 393
+          offset: 43547
+          line: 443
           column: 1
         end:
-          offset: 38001
-          line: 393
+          offset: 43978
+          line: 443
           column: 432
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 38002
-          line: 394
+          offset: 43979
+          line: 444
           column: 1
         end:
-          offset: 38399
-          line: 394
+          offset: 44376
+          line: 444
           column: 398
     - pointer: "/validation_rules/3"
       rule_id: "validate_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 38400
-          line: 395
+          offset: 44377
+          line: 445
           column: 1
         end:
-          offset: 38772
-          line: 395
+          offset: 44749
+          line: 445
           column: 373
     - pointer: "/validation_rules/4"
       rule_id: "validate_limits"
       identity_kind: "explicit"
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 38773
-          line: 396
+          offset: 44750
+          line: 446
           column: 1
         end:
-          offset: 39186
-          line: 396
+          offset: 45163
+          line: 446
           column: 414
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1091,27 +1209,27 @@ normative_context:
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22999"
+      unit_id: "normative_25493"
       source_span:
         start:
-          offset: 22999
-          line: 343
+          offset: 25493
+          line: 388
           column: 1
         end:
-          offset: 23039
-          line: 343
+          offset: 25533
+          line: 388
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37033"
+      unit_id: "normative_43010"
       source_span:
         start:
-          offset: 37033
-          line: 388
+          offset: 43010
+          line: 438
           column: 1
         end:
-          offset: 37055
-          line: 388
+          offset: 43032
+          line: 438
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1120,5 +1238,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a584b1782a2a18fcbd2a83308229edf188b7304847eb5f2972785577f4643a36"
-  generated_content_sha256: "sha256:3f2b5398dca7dc7997ae87dc71045cb69c86254fb35855ea02fa0f65db59f7b2"
+    sha256: "sha256:bfab3dcc2af7dbbb4818c1482e8b6e6d0398981eb5e3329a77dcde0cb3940618"
+  generated_content_sha256: "sha256:26239fed2b0cf2515e83fde27693e57467e9688cb8329585b7ef7ebfb5f1b929"

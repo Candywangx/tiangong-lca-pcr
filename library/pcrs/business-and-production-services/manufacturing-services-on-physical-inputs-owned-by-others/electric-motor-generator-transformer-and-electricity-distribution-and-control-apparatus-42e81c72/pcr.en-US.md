@@ -121,17 +121,32 @@ New customer-owned winding wire crosses the intake gate in a traceable lot.
 
 ###### Provider-supplied insulating resin (`epoxy_insulation_in`)
 
-Record separately supplied epoxy entering the site as an attributable consumable when evidenced.
+Record the exact resin or ready-to-use formulation that is actually issued and used for electrical insulation. For an approved two-component system with separate measured issue, record the verified resin component here and the separately identified hardener on its own row. When the actual supply is a single formulation, record that product once with its supplier identity and measured net amount.
 
 - Selected flow: Electrical insulating epoxy resin
 - Flow property / unit: Mass / kg
-- Amount rule: Include documented net epoxy mass where actually consumed. Record any additional separately supplied ingredients individually. If a different resin is used, identify the actual flow on a distinct row.
+- Amount rule: Use the separately measured resin mass for a separately issued two-component system, or net consumed mass of the actual formulation when supplied as one material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-standard-2011`
+
+###### Epoxylite C 234 electrical-insulating epoxy hardener (`epoxylite_c234_hardener_in`)
+
+Apply when the qualified new-stator specification calls for Epoxylite E 234 resin and separately identified C 234 Hardener, and the actual hardener label, supplier record, lot and factory issue confirm it. Weigh the separately issued hardener net of tare and reconcile stock and usable returns. Record the E 234 resin by its own verified identity in epoxy_insulation_in. A kit total can cross-check the components once they are separately weighed. Use the actual supplied product alone for a single premixed formulation.
+
+- Selected flow: Epoxylite C 234 electrical-insulating epoxy hardener
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_epoxy_component_issue`
+- Sources: elantas-epoxylite-e234-c234, elantas-industrial-motor-epoxy
 
 ###### Purchased electricity (`grid_power_in`)
 
@@ -253,17 +268,47 @@ Track an intact rejected stator when it leaves for documented waste treatment.
 
 ###### Epoxy residual sent to treatment (`epoxy_residual_waste`)
 
-Apply this row only for separately dispatched uncured epoxy waste.
+Use for an actually segregated, transferred uncured electrical-insulating epoxy waste. Record the source formulation and whether the residue is unmixed resin or a mixed uncured formulation, tracking distinct waste streams separately. Identifiable unmixed C 234 and cured epoxy have their own waste entries.
 
 - Selected flow: Discarded uncured electrical insulating epoxy resin
 - Flow property / unit: Mass / kg
-- Amount rule: Where this distinct waste is actually generated and separately dispatched, weigh it and document classification and treatment. Create different atomic rows for other verified waste identities.
+- Amount rule: Use the weighed mass of the identified actual uncured waste formulation, with documented classification and first receiver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-standard-2011`
+
+###### Separately discarded unmixed Epoxylite C 234 hardener (`discarded_unmixed_c234_hardener`)
+
+Use for identifiable unmixed C 234 hardener actually transferred as separate waste. Track measured mass, waste classification, any holding stock, actual receiver and route. Use the actual mixed uncured stream when components have been combined.
+
+- Selected flow: Separately discarded unmixed Epoxylite C 234 hardener
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_epoxy_component_issue`
+- Sources: elantas-epoxylite-e234-c234, ghgp-product-standard-2011
+
+###### Segregated cured electrical-insulating epoxy residue (`discarded_cured_epoxy_drips`)
+
+Use for weighed cured drips or other distinct solid cured epoxy actually separated and transferred for a documented waste route. Identify the originating formulation, lot and receiver. Leave epoxy retained in an intact accepted or rejected stator in its article account, and keep mixed waste on its actual stream.
+
+- Selected flow: Segregated cured electrical-insulating epoxy residue
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_epoxy_component_issue`
+- Sources: ghgp-product-standard-2011
 
 ## 7. Allocation and Co-product Handling
 
@@ -282,6 +327,7 @@ Apply this row only for separately dispatched uncured epoxy waste.
 | `cp_cohort` | `contract_stator_conversion` | eligibility and completed service | order, fee and signed gate ledger | site, job and part IDs, specification revision, title clauses and materials ownership, separate fee and paid invoice reference, new/use declaration, job attempt, release/pass, acceptance and handback IDs and dates, reject/hold status | Match order, customer stock records, paid conversion line and signed release and handback to one traceable complete stator. Resolve repeat entries and holds before the reporting close. | item | Each intake, disposition and first handback | Declared handback window and all related attempts, including earlier stock and job records | One declared facility and one stator class/revision | per reference flow | Order and title documents, separate fee evidence, customer or authorized representative sign-off, unique job/part reconciliation |
 | `cp_materials` | `contract_stator_conversion` | material and custody reconciliation | net weigh and stock ledger | identity and owner, material and part IDs, opening/closing stock and work in progress, received and issued mass, tare, returned and accepted mass, internal recovery, discard, measurement uncertainty | Join calibrated net weighs and inventory movements to same job lots. Track component masses through accepted or rejected items using traceable as-built material records. Distinguish internal reuse from a boundary crossing. | kg | Each movement and inventory close | All matched cohort activity and adjacent stock boundaries | Segregated job ledger within the declared facility | per reference flow | Calibration and tare record, lot-to-part reconciliation, closure and unexplained variance log |
 | `cp_energy` | `contract_stator_conversion` | electricity and attributable shared load | supply meter and subsidiary job-meter ledger | timestamps, opening/closing registers, meter ID and unit, facility supplier and region, job-time link, shared pool and complete driver totals, excluded loads | Read verified task meters and rolls of shared meter intervals. Reconcile to plant registers or purchases and explain unassigned energy, intervals and conversion. | kWh | Each measured period or job interval and billing close | All matched cohort processing intervals, with concurrent facility control totals | Actual declared site and included asset pool | per reference flow | Meter calibration, invoice or plant meter agreement, overlap reconciliation and allocation record |
+| cp_epoxy_component_issue | contract_stator_conversion | Actual resin, separately supplied hardener and their material fates | Approved winding insulation specification, supplier and lot records, weighed issue and waste ledger | Job and part ID, resin and hardener labels and lots, matched specification, current SDS and receipt, ownership, tared issue and usable return, opening and closing unmixed and mixed stock, application and cure batch, retained and rejected items, segregated waste state, actual receiver | Use actual component issue weights and record when a ready-to-use formulation is supplied. Trace the mixture internally through use, retained stock or first separate waste transfer. Keep uncured and cured states and actual recipient evidence identifiable. | kg | Each receipt, issue, return, cure, stock cutoff and relevant actual transfer | Matched accepted and attributable cohort activity including recorded rework | Declared material stores, processing station and verified first waste destination | per reference flow | Supplier labels, matching specification and SDSs, verified weighing or same-lot quantity records, stock and receiver trace |
 | `cp_disposition` | `contract_stator_conversion` | hold, rework, rejects, residuals and releases | nonconformance, residual manifest and direct-release ledger | job or lot ID, dates, disposition and status, segregated net amounts, material or compound identity, waste classification and recipient, compartment and measurement basis, outstanding quantities | Trace repeated work to the original job, match dispatch to recipient evidence, track hold and reopen events, and use measured or permitted source records for direct releases where applicable. | kg | Each event or measured interval | Matched jobs, disposition records and reconciliation to the period cut-off | Declared site and verified outgoing destinations | per reference flow | Signed disposition and receiver evidence, permit or test records when applicable, inventory tie-out and cutoff notes |
 
 ### Calculation Rules
@@ -291,6 +337,7 @@ Apply this row only for separately dispatched uncured epoxy waste.
 | `calc_cohort_count` | `completed_stator_service` | Count unique site/order/part identities with qualifying first accepted handback in the window. Keep unresolved holds outside the denominator, bridge their work and burden on a retained job ledger and apply on closure once. Repeated inspection, release, handback documentation and rework generate no extra item. | `cp_cohort`, `cp_disposition` | Positive count of completed service items for the cohort | `un-cpc-3-0-notes-2025` |
 | `calc_quantity_intensity` | all inventory rows | Sum each atomic exchange across the matched cohort after any causal allocation and divide by the positive completed service count. Link earlier attempts and attributable terminal rejects of the same closed production cohort to that numerator once, including those with no accepted item of their own. Isolate unmatched or open work and reconcile it with the site total. If no eligible delivery closes, retain the numerator with its cohort and report the service intensity as unavailable. | `cp_cohort`, `cp_materials`, `cp_energy`, `cp_disposition` | Each reconciled atomic quantity per service item | `ghgp-product-standard-2011` |
 | `calc_stock_closure` | physical materials and part transfers | For each material, opening stock plus receipts must reconcile to closing stock, unused returns, net material in accepted parts, rejected parts returned as customer property for a documented non-waste destination, other verified transfers, segregated waste and any separately evidenced losses or releases. Count work in progress within stock and internal recovery once. Treat each exit as one disposition, including rejects sent as waste. Check accepted total net mass against recorded material content, keeping physical transfers independent of service count. Investigate residuals beyond the documented combined measurement uncertainty and avoid arbitrary tolerances. | `cp_materials`, `cp_disposition`, accepted part records | Per-material balance and reasons for remaining differences | `ghgp-product-standard-2011` |
+| calc_epoxy_component_balance | Electrical insulating epoxy, hardener and separate residues | Reconcile weighed receipts and opening stock of each actual supplied component with closing stock, usable returns and net attributable use. Verify each mix batch and trace retained material in accepted or rejected parts, held mixture, individually evidenced disposal and any independently quantified release. Do not count a kit or internal mixed batch again as supply. Where the supplied product is one material account for its actual physically assigned flows without inferred components. Normalize each eligible exchange by positive calc_cohort_count. | cp_epoxy_component_issue, cp_materials, cp_disposition, calc_cohort_count | kg of each attributable material or waste per completed service item | elantas-epoxylite-e234-c234, ghgp-product-standard-2011 |
 | `calc_power_control` | `grid_power_in` | Bring job readings and pooled shares onto one electricity basis. The sum of direct and allocated work, other jobs, and disclosed residuals must reconcile to the matching facility pool for each interval. Convert reconciled kWh to MJ once using 3.6 MJ per kWh. | `cp_energy`, concurrent facility records | Validated energy numerator and disclosed unassigned electricity | `ghgp-product-standard-2011` |
 
 ### Data Quality Requirements
@@ -308,6 +355,7 @@ Apply this row only for separately dispatched uncured epoxy waste.
 | `val_gate_proof` | classification and reference | Reject applicability when the new, complete dedicated stator, customer principal inputs and continuous title, separate conversion charge, or first accepted factory gate handback cannot be documented. Check cohort scope against the declared use and exclusions. | `un-cpc-3-0-notes-2025`, `un-isic4-2710`, `un-cpc-3-0-46131`, `usitc-hts-8503-2026` |
 | `val_count_burden` | normalization | Independently rebuild the positive unique service count from eligible handbacks and tie the numerator to the same closed cohort, including attributable rework and rejects. Confirm only `completed_stator_service` is the quantitative reference and physical transfer mass remains a separate exchange. | |
 | `val_closure` | material and site electricity | Review opening/closing stock, weigh evidence, held items and dispositions. Reconcile site pools to measurements, and disclose and investigate unexplained stock or energy differences before treating the result as complete. Verify observed exchanges, justified absences and destinations separately. | `ghgp-product-standard-2011` |
+| val_epoxy_component_fates | Electrical insulation input, actual fates and any evidenced emissions | Verify actual product and approved pair where used, physically separate issue, stock, cure state and first documented receiver. Check that kit, components and mixed material are counted once, and intact stator or mixed waste contents are not repeated as separate waste. Identify any material cure release only with compatible independently quantified actual substance, outlet, interval and control evidence. | elantas-epoxylite-e234-c234, ghgp-product-standard-2011 |
 | `val_readiness` | native exchange binding and downstream use | Verify native flow identity, type and property/unit compatibility for any TIDAS link. Mark incomplete any deliverable with unresolved material identities, essential missing quantities or unresolved ownership/denominator evidence. Foreground checks alone cannot establish a completed motor inventory, product performance, compliance or a comparative claim. | |
 
 ## 10. Published Dataset Profile
@@ -333,4 +381,6 @@ Apply this row only for separately dispatched uncured epoxy waste.
 | `cpi-contract-manufacturing` | `extension_guidance` | CPI Manufacturing, Contract Manufacturing Services, https://consultingpoint-tx.com/services/contract-manufacturing/ | Primary evidence of industrial motor contract manufacturing, stator work and the option to use customer-supplied materials |
 | `windtech-custom-stators` | `extension_guidance` | Windtech Inc., Services, Custom Stators and Custom Lamination Cores, https://www.windtech.com/index.php/services-2/ | Independent primary evidence of manufacture and testing of complete custom stators at an operating facility and the option for customer-supplied laminations |
 | `eriks-actual-rewind-case` | `extension_guidance` | ERIKS, A record rewind for ERIKS Chesterfield, https://eriks.co.uk/en/know-how-hub/blogs/engineering-repair-replace/record-rewind-for-ERIKS-Chesterfield/ | Documented excluded repair of a stator after prior equipment service |
+| `elantas-industrial-motor-epoxy` | `literature` | [ELANTAS PDG, Industrial Motors, Epoxylite resins, pp. 2–3](https://www.elantas.com/fileadmin/elantas/companies/elantas_pgd/products/sales_brochures/elantas_pdg_industrial_motors_brochure__8-12___2_.pdf#page=2) | Manufacturer confirms stator impregnation and different electrical insulation products. Actual new-stator compatibility comes from the declared specification. |
+| `elantas-epoxylite-e234-c234` | `literature` | [ELANTAS PDG, Epoxylite E 234 Technical Data Sheet, R02, p. 2, material as supplied](https://res.cloudinary.com/eisinc/image/upload/product/elantas-pdg-inc/E234APAIL_Brochure.pdf#page=2) | Manufacturer-authored sheet identifies E 234 resin and C 234 hardener as separate supplied components for motor-winding impregnation. Use current matching supplier documentation and shop measurements for the job. |
 | `ghgp-product-standard-2011` | `standard` | WRI and WBCSD, GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 6–10, https://ghgprotocol.org/product-standard | Boundary evidence, primary inventory records, consistency and allocation hierarchy as methodological context |

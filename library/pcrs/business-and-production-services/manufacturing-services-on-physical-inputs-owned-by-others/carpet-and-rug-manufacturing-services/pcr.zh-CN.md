@@ -145,6 +145,36 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`iso-14044-2006`
 
+###### 棉带包边缝纫机替换机针（`binding_machine_needles`）
+
+适用于安装并实际耗用于本工序设备的已识别机针。核实实际零件与材质、实测质量及使用周期。留存库存和更换后可复用件单列。
+
+- 选定流：包边缝纫机替换机针
+- 流属性/单位：质量 / kg
+- 数量规则：配套订单批组归属净质量除以同批正的首次合格验收件数 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_binding_maintenance`
+- 来源：`nc-portable-carpet-binder-pbs`
+
+###### 包边缝纫机润滑油（`binding_machine_lubricating_oil`）
+
+纳入本工序包边缝纫机实际润滑油耗用及有凭据的可归属损失。核实供货油品等级和形态，并核对未用或留存油量。
+
+- 选定流：包边缝纫机润滑油
+- 流属性/单位：质量 / kg
+- 数量规则：配套订单批组归属净质量除以同批正的首次合格验收件数 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_binding_maintenance`
+- 来源：`nc-portable-carpet-binder-pbs`；`nc-binding-machine-lubricating-oil`
+
 #### 输出
 
 ##### 产品流
@@ -291,6 +321,36 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`iso-14044-2006`
 
+###### 废弃包边缝纫机机针（`discarded_binding_needles`）
+
+适用于已退役机针或可识别回收断针作为独立物料称量并实际外送处理。退回和复用部件另记。
+
+- 选定流：废弃包边缝纫机机针
+- 流属性/单位：质量 / kg
+- 数量规则：配套订单批组归属净质量除以同批正的首次合格验收件数 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_binding_maintenance`
+- 来源：`nc-portable-carpet-binder-pbs`
+
+###### 外送处理的废包边缝纫机润滑油（`spent_binding_machine_oil`）
+
+仅在该设备废油经识别、单独收集且实际外送时纳入。机内留存、回收复用或混入其他残余物的油按实际独立去向记录。
+
+- 选定流：外送处理的废包边缝纫机润滑油
+- 流属性/单位：质量 / kg
+- 数量规则：配套订单批组归属净质量除以同批正的首次合格验收件数 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_binding_maintenance`
+- 来源：`nc-portable-carpet-binder-pbs`；`nc-binding-machine-lubricating-oil`
+
 ## 7. 分配与共产品处理
 
 | rule_id | applies_to | rule | source_ids |
@@ -310,6 +370,7 @@ sync_with: pcr.en-US.md
 | cp_first_release | rug_conversion | 单件合格及首次验收 | 检验与放行登记 | 块毯和工单唯一标识、规定公差、成品各边和对角线、边缘基准、绒面与背衬状态、边角、全周缝线连续性、净质量、待检和返工状态、客户或指定代理人批准及时间 | 按签署工单逐张检查，按风险开展独立复测抽样，并覆盖操作者、材料及报告型号。保留原始读数及经批准的例外或拒收记录。 | item, m, m2, kg | 每次尝试放行，按记录的抽样频次进行复测 | 声明放行批群的首次验收及相关尝试 | 车间检验和放行点 | 按块毯唯一标识仅登记最早合格验收，并关联先前尝试。分别统计失败与未决件。 | 批准工单、检验记录、计量器具核验、抽样覆盖及交回或可交付证明 |
 | cp_shop_energy | rug_conversion | 用电与设备活动 | 用电记录和作业日志 | 仪表与回路标识、电量或功率曲线及持续时间、设备和工单标识、设备状态、裁切及缝制遍数、实际抽排、共用负荷使用方、空闲和无关负荷 | 将经校准的分表和总表读数关联工单时段与实测负荷状态。记录台账内可证实的共用服务归属。 | kWh, kW, min, m | 每个测量时段或工单，按报告期对账 | 可归入放行批群的日期，保留负荷结转溯源 | 裁切与缝制设备以及所连接的共用负荷 | 按批群汇总互不重叠的直接与共用用电，并与相同控制电表时段对账。 | 仪表校准及区间记录、工时记录、表计范围图及对账结果 |
 | cp_residual_fate | rug_conversion | 分流的余料、退回、不合格件及纤维屑 | 称量、库存及接收凭证台账 | 原工单和批次、裁切或不合格状态、可知的材料成分、容器皮重、实测净质量、当前所有人、去向及处理日期、接收方或废物交接凭证 | 分别称量各输出流，核实未用料退回、实际再利用、留存库存或废物状态及实际接收。混合材料组成仅用实测或批次证据记录。 | kg, item | 每次退回、移转或处理，批群期末盘点 | 对应相同加工及实际转移日期，追溯跨期残余物库存 | 车间及适用时的首个责任接收方 | 将未用退回、可用裁切余料、客户收回的不合格件、废弃残余物与暂存物料分开。 | 称量和容器记录、客户签收、转移联单或接收确认以及期末库存 |
+| cp_binding_maintenance | rug_conversion | 机针及润滑油的领用、寿命和去向 | 零件与油品规格、保养领用和废物接收记录 | 设备、零件标识及材质、机针净重、安装及退役期、覆盖工单和运行量、油品和计量基准、期初期末库存和机内留存、领用及退回、废物净重和接收去向 | 匹配实际设备、领用及使用，分别记录机针寿命及润滑油耗用和外送。 | kg，保留计数、原始油量与寿命活动单位 | 各领用、保养、调换及移交 | 覆盖使用期间与匹配的验收批组，记录结转 | 现场棉带缝纫设备及相应废物交接 | 每参考流 | 部件、油品及计量资料、运行和凭证、实际去向 |
 
 ### 计算规则
 
@@ -321,6 +382,8 @@ sync_with: pcr.en-US.md
 | edge_material_balance | 棉质包边带及缝纫线 | 分别核对带和线。期初库存和在制品加外部净收料，须与合格毯、不合格件或其他外部交接中的用量、分流的废带或废线、期末库存及在制品平衡。实测领用减内部可用品退库得到工单净用量，与实物库存平衡交叉核对。内部退库在库存平衡中相互抵销。试作和返工归属对应工单。复合块毯或残余物内的组分质量须有批次领用或抽样证据方可列示。披露未解释差额，避免强行平衡。 | cp_lot_material; cp_first_release; cp_residual_fate | 两种包边材料各自净用量和平衡分项，单位 kg | american-steamers-rug-binding; carpet-barn-rug-binding; iso-14044-2006 |
 | reconcile_electricity | 车间用电 | 汇总直接计量的 kWh 和工单分摊的实测共用负荷。分配前从总表余额中扣除直接计量和范围外负荷。调机及返工仅计一次，保留表计差额与原因。 | cp_shop_energy; cp_first_release | 可归属电量及对账差额，单位 kWh | iso-14044-2006 |
 | normalize_at_release | 清单 | 各交换按其声明单位汇总匹配批群的分子 A_i，并计算一次 A_i / Q。留存原始计数和实物总交接量。没有合格正值 Q 时，单独留存零产出台账，强度标明不可用。 | first_accept_count; remnant_balance; edge_material_balance; reconcile_electricity; cp_residual_fate | 每件合格服务的交换量 | unsd-cpc-88-2025; iso-14044-2006 |
+| binding_needles_lifetime | binding_machine_needles; discarded_binding_needles | 将实际机针领用与已安装耗用、可复用退回、库存和以净质量记录的退役件核对。对共用机针按其有记录使用期间的各工单实测缝制活动分配，并将归属总量与期间实际消耗核对。单独记录废弃移交的净质量和接收方。缺少寿命或去向的份额保持未解决。按 normalize_at_release 用同批正的 Q 归一化。 | cp_binding_maintenance; cp_shop_energy; first_accept_count | 归属机针供给及单独废物 kg | nc-portable-carpet-binder-pbs; iso-14044-2006 |
+| binding_oil_fate | binding_machine_lubricating_oil; spent_binding_machine_oil | 分别核对供货库存和机内留存的期初、期末量、实际领用、补加、退回、可归属损失及排出量。按有凭据密度及温度换算油量。区分新油耗用与既有油的可追溯结转，核实送处理的净废油，只计有凭据的单独移交。混合废物在实际接收流中计一次。油输入或配件供应不作为空气排放证据。按同批有依据的使用份额归属并按 normalize_at_release 归一化。 | cp_binding_maintenance; cp_residual_fate; first_accept_count | 各油品及去向归属 kg | nc-portable-carpet-binder-pbs; nc-binding-machine-lubricating-oil; iso-14044-2006 |
 
 ### 数据质量要求
 
@@ -363,5 +426,7 @@ sync_with: pcr.en-US.md
 | unsd-cpc-tufted-2025 | official_guidance | 联合国统计司，CPC 3.0 子类 27230。 https://unstats.un.org/unsd/classifications/Econ/Detail/EN/2100/27230 | 提供簇绒铺地实物的分类背景，并与受托制造服务区分。 |
 | american-steamers-rug-binding | extension_guidance | American Steamers，块毯包边服务及常见问题。 https://www.american-steamers.com/services-pages/rug-binding | 客户自有余料裁切并包边成新毯、缝制棉质包边带、按边长计费、适用簇绒及独立修理或取送服务。 |
 | carpet-barn-rug-binding | extension_guidance | Carpet Barn，定制锁边及包边服务。 https://www.carpetsandbeds.com/bespoke-whipping-service | 按客户余料裁切定尺寸新毯，并区分缝制棉质带的包边方案。 |
+| nc-portable-carpet-binder-pbs | extension_guidance | [N-C Carpet Binding，PBS 手提式缝制包边机及配件](https://www.n-ccarpet.com/index.php?product_id=324&route=product%2Fproduct) | 设备商说明供货附件含机针和油。实际耗用及用量需工单证据。 |
+| nc-binding-machine-lubricating-oil | extension_guidance | [N-C Carpet Binding，QO 缝纫机润滑油](https://www.n-ccarpet.com/index.php?product_id=478&route=product%2Fproduct) | 特定油品示例，实际等级、用量及去向以设备和领用记录为准。 |
 | cdc-carpets-binding | extension_guidance | CDC Carpets，专业地毯包边服务。 https://www.cdccarpets.com/carpet-binding | 由客户提供余料、按边长收费的布带缝制包边、成品自提与另行运输或安装。 |
 | iso-14044-2006 | standard | ISO 14044:2006，环境管理，生命周期评价，要求与指南。 https://www.iso.org/standard/38498.html | 目标和范围、生命周期清单、分配、解释、报告及数据质量原则。 |

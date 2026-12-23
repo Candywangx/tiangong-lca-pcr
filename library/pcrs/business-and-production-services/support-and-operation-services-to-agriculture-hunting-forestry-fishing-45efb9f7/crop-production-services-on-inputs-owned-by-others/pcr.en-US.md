@@ -369,17 +369,32 @@ Field release of CO2 from applied urea is accounted for at its own source.
 
 ###### Diesel fuel (`diesel_input`)
 
-Actual diesel supplied to the contractor's equipment is a material input to the machinery operation.
+Record the actual diesel supplied for attributable equipment work. Match the stock ledger to actual in-scope engine combustion and documented attributable handling losses. Keep unused returns and available closing stock separate.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
-- Amount rule: Use attributable fuel consumption for the actual carrier grade and field-season operations including mobilization, routine work, rework and harvest. Reconcile acquired, combusted, spilled and transferred amounts.
+- Amount rule: Use attributed burned fuel plus documented attributable pre-combustion losses, without charging unused returns, carryover or out-of-scope fuel. Calculate combustion emissions on fuel actually used by the engine or the matching engine-work basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ipcc-mobile-2006`
+
+###### Aqueous urea solution for field-machinery SCR (`diesel_def_input`)
+
+Use where identified contracted equipment actually consumes aqueous urea solution in SCR inside the barley service. Verify the grade, measured dose and actual issue or stock. Keep undosed losses and unused returns on their actual ledgers.
+
+- Selected flow: Aqueous urea solution for field-machinery SCR
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_machine_activity`
+- Sources: ipcc-mobile-2006
 
 #### Outputs
 
@@ -391,7 +406,7 @@ Attribute fossil CO2 from combusted fuel to the equipment stage.
 
 - Selected flow: Fossil carbon dioxide from diesel equipment to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use motor fuel activity and applicable fossil CO2 factor or direct measurement on the declared source basis. Where fuel is blended, document the fossil and biogenic treatment.
+- Amount rule: Use actual nonroad engine fuel consumption or representative measured exhaust for the verified fossil carbon share. Separately account for any biogenic fuel or SCR contribution if supported and reconcile against total tailpipe coverage.
 - Value mode: Foreground calculation (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -426,6 +441,96 @@ Engine combustion N2O is recorded as an exhaust emission with independent activi
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ipcc-mobile-2006`
+
+###### Carbon monoxide from field diesel equipment to air (`diesel_carbon_monoxide`)
+
+Use supported emitted CO from matching eligible field engines and actual working state or compatible source measurement. Exclude separate road-carrier exhaust.
+
+- Selected flow: Carbon monoxide from field diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: epa-nonroad-field-ci
+
+###### Nitrogen oxides as NO2 from field diesel equipment to air (`diesel_nitrogen_oxides`)
+
+Apply a measured or matched engine- and aftertreatment-specific NOx result on its documented NO2 mass basis. Retain the relationship to any separately measured species without modeling the same fraction twice.
+
+- Selected flow: Nitrogen oxides as NO2 from field diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: epa-nonroad-field-ci
+
+###### Fine diesel exhaust particulate matter from field machinery to air (`diesel_exhaust_pm25`)
+
+Use only for the actual supported exhaust PM2.5 fraction, matching engine, duty and aftertreatment or equivalent measured basis. Keep soil and crop dust, whole particulate and overlapping fractions separate as identified observations.
+
+- Selected flow: Fine diesel exhaust particulate matter from field machinery to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: epa-nonroad-field-ci
+
+###### Sulfur dioxide from field diesel combustion to air (`diesel_sulfur_dioxide`)
+
+Use measured SO2 or a justified nonroad method using the actual combusted fuel and verified sulfur content and exhaust partition. Do not assign sulfate particulate or pre-use handling loss to gaseous SO2.
+
+- Selected flow: Sulfur dioxide from field diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: epa-nonroad-field-ci
+
+###### Biogenic carbon dioxide from field machinery fuel combustion to air (`diesel_biogenic_co2`)
+
+Use only for the verified biogenic carbon actually combusted from the documented blend. Use a supported carbon mass and oxidation basis and reconcile separately counted fossil fuel and reagent carbon.
+
+- Selected flow: Biogenic carbon dioxide from field machinery fuel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: ipcc-mobile-2006
+
+###### Carbon dioxide from field-machinery SCR urea to air (`diesel_scr_urea_co2`)
+
+Use where SCR actually consumes documented urea and the reagent-derived CO2 quantity is supported. Preserve a separate record from fuel carbon and field-applied fertilizer urea, and reconcile with any total tailpipe coverage.
+
+- Selected flow: Carbon dioxide from field-machinery SCR urea to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per 1 kg reference flow.
+- Value mode: Foreground calculation (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_machine_activity`
+- Sources: ipcc-mobile-2006
 
 ### Process: Harvest, residue handling and first accepted grain handoff (`harvest_handoff`)
 
@@ -508,7 +613,7 @@ Treat actual transfer to a waste handler separately from crop custody data.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_contract_fields | establishment | Contract eligibility and season cohort | Contract and field register | Contract and party IDs; scope; fee basis; ownership by input and output; operator and responsibility; field polygon; prior land use and crop; soil class; start date; planted, harvested and failed area | Cross-check signed scope and title with crop and machine work records; map unique field area and verify rain-fed status with site records | ha, date | At receipt and each scope, stock or disposition change | From field handover to cohort close | Declared farm and identified agreement fields | Join each field and unique area to one field-season; retain field area and overlap/disposition reconciliation | Contract extracts, maps, crop log and party confirmation |
 | cp_field_activity | growing | Crop operations and inputs | Timed work order, inventory issue and application ledger | Field and duty IDs; growth stage; time; product and lot; quantity, unit and formulation; moisture and nutrient basis; applicator; water source; stocks, returns and spill | Reconcile actual applicator and stock records with invoices and product specifications; confirm weather, repeated operations and opening-to-closing stocks | kg, L, m3, ha, date | Each input issue and work pass | First attributable field operation through gate, including failed area | Each field, parcel stage and actual application point | Distinguish amount applied and spent from issued, stored, transferred or spilled; save carrier and nutrient revisions | Calibration, field record, stock rollforward, weather, stockholder and supplier evidence |
-| cp_machine_activity | machinery | Machinery fuel, support and exhaust activity | Trip, telemetry, meter and service ledger | Equipment ID and configuration; carrier; measured fuel; field ID; trip or work order; duty; hours; equipment share; density or heating value if needed | Reconcile meter, stock and refuelling records and split shared journeys or shifts using a supported physical driver | kg, L, MJ, h | Each trip, shift or tank reconciliation | Attributable mobilization through accepted gate | Contractor and subcontractor equipment serving the field-season | Attribute once at operation level and retain mutually exclusive fuel use and spill or transfer entries | Meter checks, maintenance records, route logs and shared reconciliation |
+| cp_machine_activity | machinery | Actual equipment, field combustion, SCR and separate road legs | Trip, telemetry, refuelling and stock records, engine and exhaust records | Equipment and engine ID, mobility and actual duty, tier, rated power and controls, fuel grade or blend and supplier certificates, carbon and sulfur basis, density, heating value, opening and closing stock, measured fills, returns and handling loss, actual fuel burned or engine work, SCR use, trip leg and contract coverage | Trace each included shift and trip to actual field work or documented mobilization. Reconcile fuel burned and documented unburned loss with measured stock and returns. Keep engine use, workload, emissions and aftertreatment on separate disjoint source records. For a vehicle carrying machinery on road use the separate actual carrier activity and road basis for each covered leg. | kg, L, MJ, engine work, h, km | Each matched shift, refill, trip or control interval | Attributable mobilization and operations up to accepted first grain handoff | Actual field equipment and each evidenced contracted mobilization leg | per 1 kg reference flow | Equipment and trip logs, tank and meter reconciliation, fuel grade and composition, actual controls and assay or compatible factor evidence |
 | cp_soil_and_fate | growing | Soil and field emissions | Field activity inputs and model or monitoring ledger | Field-season ID; soil, climate and weather; fertilizer N and form, organic additions, crop-residue N and disposition; liming and urea; individual substances; water pathways; model or source, version, tier, units, compartments and uncertainty | Combine field observations and records with evidence of pathway applicability; select factors and speciation by local conditions or use a documented measured/modelled result | kg N, kg compound, kg C, ha, date | Each input or fate event and each factor run | Full field-season with explicitly attributed delayed and legacy effects | Eligible fields, air and identified receiving waters/soils and declared indirect location | Keep compound, compartment and source distinct, reconcile each modeled source and avoid duplicate indirect coverage | Event-level trace, raw values or model provenance, coefficients, site applicability and uncertainty |
 | cp_grain_acceptance | harvest_handoff | Accepted grain and reference mass | Net weighing, moisture and release ledger | Field and lot IDs; split and parent IDs; gross, tare and evidenced deductions; calibrated wet-basis moisture; gate; date; disposition; accepted amount and receiving signature | Calibrated weighing and representative lot moisture sampling against matched acceptance and custody records; reconcile split or revised loads before normalization | kg, fraction, date | Each first physical handoff, resample or disposition change | Harvest to first accepted handoff and settlement of the season ledger | Farm gate on the included route | Count only eligible accepted net portions once per reference cohort and retain moisture weighted by accepted wet mass | Scale and moisture verification, samples, unique ticket and receiver acknowledgement |
 | cp_residual_fate | harvest_handoff | Grain balances, straw and other residuals | Lot, mass, material fate and transfer ledger | Subparcel and batch IDs; sampled crop loss; removed and retained straw mass and moisture; rejected grain; waste type; mass, stock date and receiver or treatment | Check stocks, weigh transfers, sample field losses and retained residues defensibly, and verify fate and custody with receiving or treatment records | kg, fraction, ha, date | Each harvest parcel, transfer or disposition change | Within season through handoff, with attributable downstream waste links and open balances disclosed | Included fields, on-farm route and first recipient | Reconcile branches and opening-to-closing inventory; compare storable components on a matched moisture basis | Field sample plan, weigh ticket, receiver record, waste docket and residual uncertainty |
@@ -522,7 +627,8 @@ Treat actual transfer to a waste handler separately from crop custody data.
 | grain_dry_matter_check | barley_grain_custody, rejected_barley, barley_straw_removed | For each fraction multiply its as-received mass by one minus the measured wet-basis moisture fraction. Close grain and straw balances separately for the actual harvest and stock boundaries with time, losses and unresolved difference disclosed. Use dry matter totals for reconciliation. | wet net masses; wet-basis sample fractions; stocks and dispositions; measured or documented losses | Dry matter reconciliation and uncertainty by physical stream | ahdb-barley-growth |
 | recorded_n_components | growing | For every applied product multiply matched product mass by documented nutrient mass fraction; for dry-basis assays on wet material first convert to dry mass. Inventory fertilizer inputs by formulated product. Assign crop-residue N with actual returned biomass and supported N composition by component and season. | input specifications; field activity; residue disposition, dry matter and N concentration | kg N by actual source and kg formulated product | ipcc-soils-2019 |
 | soil_n2o_accounting | soil_n2o_direct, soil_n2o_deposition, soil_n2o_leaching, liming_carbon_dioxide, urea_carbon_dioxide | Use the applicable documented method with actual source activity, intake and local conditions. For the selected IPCC mass-basis method, apply each method-specific factor to matching activity or volatilized/leached N as required. Convert a result expressed as kg N2O-N to kg N2O by multiplying by 44/28 once. Apply liming and urea carbon releases separately on actual activity using applicable composition and method. | kg N per actual source and pathway; applicable tier and factors; field coverage; liming and urea material | kg N2O by pathway and kg CO2 by lime or urea pathway | ipcc-soils-2019 |
-| fuel_and_exhaust | diesel_input, diesel_fossil_co2, diesel_methane, diesel_n2o | Convert reconciled attributed fuel volume to mass with fuel density when required, and mass to energy with documented lower heating value for energy factors. Apply separate applicable pollutant factors or direct measurements matching actual mobile equipment and fuel, and track fossil and biogenic fractions if relevant. | allocated consumed fuel, density or energy basis, equipment and duty, applicable factors | kg fuel, MJ if required and kg per emitted substance | ipcc-mobile-2006 |
+| fuel_and_exhaust | Actual field equipment fuel supply and exhaust | Use measured stock and flows to reconcile attributable receipts and opening fuel against closing stock, unused returns and transfers, actual engine burn and documented handling loss. Include the matched burn plus attributable documented unburned fuel losses once in supply. Exclude those losses and unused stock from engine activity and follow their actual fates. Use measured exhaust or a documented factor matched to equipment, power, engine age, duty, fuel and active controls. Convert to factor units with verified density or lower heating value where applicable. Use upstream-only fuel with separate exhaust or verified full-use background coverage with disjoint direct inventory. For actual road carrier mobilization keep each leg and appropriate road method separate, using compatible supplier coverage once. Normalize eligible totals by positive A. | cp_machine_activity, accepted_cohort_mass | Attributable fuel supply, burned activity and mass by separately identified pollutant | ipcc-mobile-2006, epa-nonroad-field-ci |
+| field_engine_chemical_basis | Actual diesel and SCR emission species | Report CO, NOx and particulate by measured or verified factor basis. Use the documented NO2 mass basis for NOx and actual exhaust size fractions for PM. For modeled sulfur dioxide use actual burned fuel sulfur and evidenced gas, particulate and retained sulfur partition before converting sulfur in SO2 by M(SO2)/M(S), or match a verified SO2-specific nonroad method. Split fossil and biogenic CO2 by verified fuel carbon basis and oxidation. For SCR use actual consumed urea solution and verified urea mass fraction with an applicable conversion M(CO2)/M(urea), or measured reagent CO2. Do not add a measured exhaust total to its already included sources, or use a soil or field-applied urea source for engine emissions. | cp_machine_activity, fuel_and_exhaust | Each actual mass, reporting basis and verified source before season normalization | ipcc-mobile-2006, epa-nonroad-field-ci |
 | site_fate_compound_basis | soil_ammonia_air, soil_nitrate_groundwater, soil_orthophosphate_freshwater, field_prothioconazole_soil | Apply a measured or modelled loss rate only to the source activity, species and receiving compartment that its method covers. Where evidence reports elemental mass for an identified compound, multiply by the compound-to-constituent molar mass ratio. Preserve the formulation-to-active mass conversion and supported compartment split for a crop-protection release. Flag bulk loss without species or receiving medium as unresolved. | Actual activity; documented chemical identity and mass basis; release fractions or measurements; compartment; cp_soil_and_fate | Attributable kg of each verified compound by receiving compartment | ipcc-soils-2019 |
 | land_occupation_area_time | arable_occupation | Multiply each disjoint occupied area by the observed attributable duration, convert to the declared area-time unit and sum. With shared rotation activities reconcile the sum of allocated durations and areas with the land records. | Unique plot area; occupation dates; attributable duration or fraction; cp_contract_fields | Attributable occupation in m2·yr before cohort normalization | ahdb-barley-growth, ec-pef-2021 |
 | shared_activity_check | Shared activities | Multiply a measured shared total by each recipient's causal driver divided by the sum of compatible drivers across all recipients. Verify the shares sum to the measured total within justified measurement uncertainty. | total amount; disjoint matched driver records for each recipient; uncertainty | Attributed activity and residual report | ec-pef-2021 |
@@ -545,6 +651,7 @@ Treat actual transfer to a waste handler separately from crop custody data.
 | verify_net_mass | Reference and grain | Require a positive accepted as-received net mass A, matching field-season, gate and wet-basis moisture evidence. Reject duplicate split portions, unverified mass or undisclosed moisture adjustments. Keep payments and reference amount tied to their own records. | un-cpc-86113, ahdb-barley-growth |
 | verify_coverage | Processes, failed fields and exclusions | Require season and site coverage, actual operations, causal shares and all fates. Investigate discrepancies and quantify material unresolved differences before claiming complete coverage. A failed season without accepted grain remains explicitly unnormalizable. | ahdb-barley-growth, ec-pef-2021 |
 | verify_emissions | Atomic emission and upstream inventory | Check units and occurrence of each material pathway, with separate process and compartment attribution and a traceable method. Reject duplicate supply and field emissions among bound inventories; missing evidence remains explicitly unresolved. | ipcc-soils-2019, ipcc-mobile-2006 |
+| verify_machinery_coverage | Actual machinery, fuel and emissions | Verify separate field-engine and actual road carrier activity, opening and closing fuel reconciliation and actual loss fate, fuel burned, engine and duty coverage, aftertreatment and sulfur or carbon reporting evidence. Screen any materially applicable additional emission using its actual source, mode and supported substance identity. Preserve non-detections and unresolved emissions, and verify fuel supply does not repeat tailpipe coverage. | ipcc-mobile-2006, epa-nonroad-field-ci, ec-pef-2021 |
 | verify_compatibility | Dataset link and use | Confirm reference service identity and mass support before native exchange linkage. Require equivalent service, scope, measured moisture, crop condition and gate for pooling or comparison; reject transfer of default site figures or the use of the service as a mass exchange of grain. | un-cpc-86113, fas-contract-farming |
 
 ## 10. Published Dataset Profile
@@ -568,5 +675,6 @@ Treat actual transfer to a waste handler separately from crop custody data.
 | fas-contract-farming | official_guidance | [Scottish Farm Advisory Service, Contract Farming Agreements Explained, 8 July 2024](https://www.fas.scot/article/contract-farming-agreements-explained/) | Entire agronomic operation, service fee, crop proceeds and arable contract accounts |
 | ahdb-barley-growth | official_guidance | [AHDB, Key development phases and growth stages in barley](https://ahdb.org.uk/knowledge-library/key-development-phases-and-growth-stages-in-barley) | Full crop-season process context; no site values, grade thresholds or agronomic prescriptions transferred |
 | ipcc-soils-2019 | method_factor | [IPCC 2019 Refinement, Vol. 4, Ch. 11, §§ 11.2–11.4](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf) | Pathways, applicable factors, activity and reporting bases for managed-soil N2O, liming and urea CO2 |
-| ipcc-mobile-2006 | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§ 3.2–3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Match actual off-road fuel, equipment and factor basis for covered engine GHG emissions |
+| epa-nonroad-field-ci | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§ 2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Nonroad engine CO, NOx, PM and SO2 source and technology basis, including actual operating conditions and fuel sulfur adjustment. |
+| ipcc-mobile-2006 | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, §3.2.1.1, §3.3.1 and Equation 3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Distinct road and nonroad methods, verified fuel carbon origin and separately estimated aftertreatment reagent CO2 based on actual consumption. |
 | ec-pef-2021 | method_factor | [Commission Recommendation (EU) 2021/2279, Annex I, §§ 4.5–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/oj/eng) | Subdivision, causal attribution, multifunctionality and declared modelling choices |

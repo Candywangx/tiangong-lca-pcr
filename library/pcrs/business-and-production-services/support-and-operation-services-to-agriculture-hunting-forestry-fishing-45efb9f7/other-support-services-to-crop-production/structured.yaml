@@ -142,9 +142,9 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg"
-          description: "Diesel fuels the engine during attributed dispatch and field operations."
+          description: "Account for attributable diesel actually burned by the combine and documented attributable unburned handling loss, once in the fuel-supply input. Trace separately identifiable idle, pre-gate dispatch and field operations against the actual cohort. Fuel remaining available for later jobs or returned unused is stock or custody."
           amount:
-            expression: "Record reconciled and attributed diesel consumption and preserve the actual grade, blend and supplier data. Exclude documented spills, transfers out and engine fuel outside the service gate from combustion activity."
+            expression: "Reconciled attributable fuel burned plus evidenced attributable unburned handling loss, excluding unused returns, carryover and use outside the service. Only actual engine fuel use supports a fuel-based exhaust estimate."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -161,9 +161,9 @@ process_inventory:
           name: "Aqueous urea solution for diesel exhaust aftertreatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A urea solution is consumed if the declared combine operates a selective catalytic reduction system."
+          description: "Use only where the declared combine operates SCR using actual documented aqueous urea solution. Keep the dosing ledger distinct from the supplier quantity and verified stock losses."
           amount:
-            expression: "Reconcile actual attributable use from issue or refill records and measured stock, and retain the solution specification. Document the absence of this system where applicable."
+            expression: "Reconcile actual attributable solution issue, stock, dosing and documented handling losses. Report actual physical reagent consumed by SCR separately from unused stock and undosed losses within the reagent account."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -228,9 +228,9 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Combustion releases fossil carbon dioxide to outdoor air."
+          description: "Use for carbon dioxide emitted by combustion of the verified fossil share of the combine fuel."
           amount:
-            expression: "Use representative measured exhaust or reconciled diesel consumption with a matching fuel carbon or combustion factor, retaining fuel composition and fossil carbon basis."
+            expression: "Use representative source-resolved exhaust data or actual matched fuel burned on a supported fossil carbon content and oxidation basis. Reconcile biogenic fuel and SCR reagent contributions to any measured tailpipe total without adding that total again."
             value_mode: "modelled_estimate"
             specificity: "site_specific"
             basis:
@@ -249,9 +249,9 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record the fossil methane fraction of direct engine exhaust as its own substance."
+          description: "Record the substantiated fossil methane fraction of direct engine exhaust by its actual emission basis."
           amount:
-            expression: "Use representative exhaust data or a documented nonroad agricultural diesel factor consistent with engine and activity. Exclude any aggregate gas category that duplicates the reported methane."
+            expression: "Use representative exhaust data or an applicable nonroad factor for the actual engine and duty. Confirm the fossil fraction where a blend is used, and do not assign total measured methane to fossil by default. Preserve other supported origins and any unresolved split separately."
             value_mode: "modelled_estimate"
             specificity: "site_specific"
             basis:
@@ -320,6 +320,82 @@ process_inventory:
               source_ids:
                 - epa-moves-nonroad-2021
             ranges: []
+        - row_id: combine_co
+          role: "Carbon monoxide from combine exhaust to air"
+          name: "Carbon monoxide from combine exhaust to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for attributable carbon monoxide from the actual nonroad compression-ignition combine. Match the engine, aftertreatment, operating mode and duration to measurement or a documented applicable factor. Keep road-transport exhaust and soil or crop dust on separate source records."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air_accounting
+              source_ids:
+                - epa-moves-nonroad-2021
+            ranges: []
+        - row_id: combine_so2
+          role: "Sulfur dioxide from combine fuel combustion to air"
+          name: "Sulfur dioxide from combine fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual quantified sulfur dioxide from attributable engine exhaust, or calculate using the actual burned fuel, lot-specific sulfur mass fraction and a supported nonroad method for sulfur partition. Avoid adding sulfate already represented in exhaust particles, or treating a sulfur specification limit as an observed concentration."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air_accounting
+              source_ids:
+                - epa-moves-nonroad-2021
+            ranges: []
+        - row_id: combine_biogenic_co2
+          role: "Biogenic carbon dioxide from combine fuel combustion to air"
+          name: "Biogenic carbon dioxide from combine fuel combustion to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only for the substantiated biogenic carbon in an actually combusted blend. Determine carbon origin from the actual supplier specification or valid carbon accounting, and reconcile with separately stated fossil fuel CO2 and any reagent-derived CO2. A blend's volume share alone does not establish its carbon mass share."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air_accounting
+              source_ids:
+                - ipcc-mobile-combustion-2006
+            ranges: []
+        - row_id: combine_scr_urea_co2
+          role: "Carbon dioxide from combine SCR urea to air"
+          name: "Carbon dioxide from combine SCR urea to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where verified urea solution is actually consumed in operating SCR aftertreatment and supports a distinct quantity of reagent-derived CO2. Identify the reagent grade, urea mass fraction and carbon origin where supported. Reconcile any full tailpipe CO2 measurement or model that already covers this release."
+          amount:
+            expression: "Attributable recorded mass per 1 kg reference flow."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              collection_protocol_id: cp_air_accounting
+              source_ids:
+                - ipcc-mobile-combustion-2006
+            ranges: []
 allocation_rules:
   - rule_id: direct_assignment
     applies_to: "dispatch, starts, operating inputs and failed attempts"
@@ -367,16 +443,16 @@ dataset_production:
       quality_evidence: "Scale and sensor checks, original tickets or unadjusted exports, paired calibration loads, sampling and acceptance records"
     - protocol_id: cp_machine_activity
       process_id: "maize_combine_harvest"
-      flow_role: "fuel and contracted activity"
-      record_type: "telemetry, refill tickets, machine logs and stock records"
-      raw_fields: "engine and vehicle identifiers, fuel grade and blend, start and end stock, issued fuel, transfers, spills, density and temperature when used, time by operating state, dispatch leg, engine power, control and aftertreatment, DEF use"
-      collection_method: "Use telemetry checked against stock and fuel receipts, or measured refill and stock reconciliation. Identify load, idle and dispatch periods. For a low-loader used in mobilization, use its own activity and on-road supply and emissions basis. Reconcile fuel consumed, then assign verified quantities and activity to the same cohort. Retain each engine's activity for direct emissions."
+      flow_role: "Fuel supply and burn, aftertreatment and separate mobilization activity"
+      record_type: "Telemetry, refill and stock records, machine and vehicle logs"
+      raw_fields: "Machine and engine ID and vintage, grade, batch, actual blend, fuel sulfur and carbon origin, density and temperature basis, receipts, opening and closing stock, unused returns and transfers, attributed handling losses, metered engine use, engine work and time by duty, dispatched leg, aftertreatment and verified DEF dose and urea fraction"
+      collection_method: "Reconcile measured fuel and stock for the actual combine, separating fuel fed and burned, unused quantities and attributable losses. Use independently checked telemetry or tared quantity and stock records. Retain actual load, idle and dispatch intervals and any relevant active control or regeneration. If a low-loader is used in mobilization, record its own applicable road activity, supply and emissions basis for each leg."
       unit: "kg, L, h, kW, km"
-      frequency: "Each job, refill and period close"
-      temporal_coverage: "Same closed cohort and attributable dispatch"
-      site_scope: "In-scope machines, including attributable third-party mobilization"
+      frequency: "Each field job, refill, event, co-measured duty and stock cutoff"
+      temporal_coverage: "Same field and harvest cohort linked to actual operation and attributed mobilization"
+      site_scope: "Combine, its fuel and reagent stores, and individually evidenced in-scope mobilization legs"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Meter and tank evidence, fuel specification, logs, reconciliation and allocation driver"
+      quality_evidence: "Meter and stock evidence, lot and sulfur and carbon documentation, working state and aftertreatment trace"
     - protocol_id: cp_field_disposition
       process_id: "maize_combine_harvest"
       flow_role: "field losses and residues"
@@ -391,16 +467,16 @@ dataset_production:
       quality_evidence: "Paired plot observations, area, sample masses and moisture, receiver and disposition records"
     - protocol_id: cp_air_accounting
       process_id: "maize_combine_harvest"
-      flow_role: "direct emissions"
-      record_type: "source test or compatible emission estimates"
-      raw_fields: "substance and compartment, engine and fuel, model and controls, test conditions, power or fuel and hours, factor version and basis, size fraction, emission source and boundary"
-      collection_method: "Prefer representative measured emissions, or record a compatible factor with matched activity and units. Distinguish combine exhaust, transport exhaust and fugitive field dust. Aggregate separately by substance and compatible size definition, and document incomplete categories."
-      unit: "kg, factor-compatible activity units"
-      frequency: "Each test and calculation interval"
-      temporal_coverage: "Same closed cohort and relevant duty"
-      site_scope: "Each included equipment engine and assessed fugitive source"
+      flow_role: "Matched combine tailpipe source and applicable substances"
+      record_type: "Source test, validated nonroad estimate and source reconciliation"
+      raw_fields: "Engine family, tier, power and age, duty and idle intervals, measured fuel burned or work, fuel lot and sulfur or carbon content, control and regeneration, exhaust scope and reported species and fraction, factor basis and version, treatment dose, supplier coverage and uncertainty"
+      collection_method: "Use representative actual tailpipe evidence or a source- and duty-matched nonroad factor with checked activity and units. Reconcile fuel, sulfur partition and reagent attribution and verify the actual relevance of the recorded controls. Keep combine exhaust, third-party road activity and observed fugitive field dust distinct."
+      unit: "kg and factor-compatible fuel or engine-work units"
+      frequency: "Each source test, condition and matched interval"
+      temporal_coverage: "Same closed field cohort and selected mobilization scope"
+      site_scope: "Identified combine tailpipe, separate vehicle paths and separately evidenced fugitive sources"
       aggregation_rule: "per 1 kg reference flow"
-      quality_evidence: "Test records or factor provenance, applicability and uncertainty"
+      quality_evidence: "Test or factor provenance, controls and activity, source coverage and specific fuel, species and reagent data"
   calculation_rules:
     - id: accepted_reference_mass
       applies_to: "accepted loads"
@@ -437,14 +513,25 @@ dataset_production:
         - isu-combine-loss-2019
         - nelson-onfarm-corn-2015
     - id: fuel_and_exhaust
-      applies_to: "mobile exhaust"
-      rule: "Multiply each compatible factor by its corresponding fuel or work activity in stated units. For energy-based fuel factors use documented lower heating value. For power-based estimates apply the matched duty and operating time and document control coverage. Retain direct emissions once apart from the fuel supply dataset."
+      applies_to: "Combine supply, actual engine consumption and mobile exhaust"
+      rule: "Reconcile attributable receipt and opening stock with closing stock, unused returns or other transfers, actual engine burn and documented handling loss. Include actual engine use and attributable documented losses of unburned fuel from handling or stock once in supply. Keep handling loss in its actual fate ledger, separate from fuel burned. For exhaust use matched tailpipe measurements or multiply a source-appropriate factor by actual engine fuel or engine work on its basis. Apply measured or documented LHV for energy factors and the matched power, duty and aftertreatment coverage for work factors. Distinguish justified actual zero from non-detection and incomplete coverage. Use upstream-only fuel supply with separate direct exhaust or verify exact included gas and activities in any full-use background and avoid duplicate direct exhaust. Preserve the separately evidenced on-road mobilization legs under their own activity and coverage."
       inputs:
-        - "Consumed fuel or assigned engine work"
-        - "factor basis"
-        - control
-        - "operating evidence"
-      output: "Attributed mass per substance and disclosed uncertainty"
+        - cp_machine_activity
+        - cp_air_accounting
+        - accepted_reference_mass
+      output: "Assigned supply and fuel burned and kg of each independently evidenced release"
+      source_ids:
+        - ipcc-mobile-combustion-2006
+        - epa-moves-nonroad-2021
+    - id: fuel_sulfur_and_carbon
+      applies_to: "combine_co, combine_so2, combine_fossil_co2, combine_biogenic_co2, combine_scr_urea_co2"
+      rule: "Use matched measurements or an applicable nonroad engine factor for CO. For SO2 verify sulfur by actual fuel lot and reconcile sulfur partition to gas, particulate and other supported fates before converting sulfur in the SO2 fraction by M(SO2)/M(S). A matched nonroad method may instead supply a compatible emitted SO2 result. Do not import a default sulfur value. Split fuel-derived CO2 by verified fossil and biogenic carbon and supported oxidation, without assuming the blend volume ratio is a carbon share. For SCR use measured reagent CO2 or actual solution consumed by SCR times the verified urea mass fraction and M(CO2)/M(urea) for a justified IPCC conversion. Undosed stock or spills do not contribute. Reconcile each estimate with any measured or modeled tailpipe total for the same coverage. Divide attributable masses by D."
+      inputs:
+        - cp_machine_activity
+        - cp_air_accounting
+        - fuel_and_exhaust
+        - accepted_reference_mass
+      output: "kg of pollutant by separate gas, source and confirmed carbon origin per reference flow"
       source_ids:
         - ipcc-mobile-combustion-2006
         - epa-moves-nonroad-2021
@@ -482,8 +569,8 @@ validation_rules:
       - isu-combine-loss-2019
       - nelson-onfarm-corn-2015
   - rule_id: check_supply_and_exhaust
-    applies_to: "energy, equipment and emission evidence"
-    rule: "Verify diesel and field service activity match and independently reconcile refills and stock. Check direct versus upstream emissions, factors, engine and size class, fossil basis and correct exclusion of receiver haul. Confirm that engine-driven electrical generation has no second electricity exchange and any external supply is separately measured. Review additional material substances and unresolved identities before assigning a native exchange."
+    applies_to: "Energy, equipment and emission evidence"
+    rule: "Verify matched physical fuel supply and the independent engine-burn basis against stock and loss fates. Reconcile included road end points and actual provider coverage separately. Check CO, sulfur and SO2, engine tier, actual aftertreatment and exhaust fraction, and the fossil, biogenic and SCR carbon assignments. Require compatible flow and factor basis and preserve unknown amounts or material gaps and unsupported zeros as incomplete evidence."
     source_ids:
       - epa-moves-nonroad-2021
       - ipcc-mobile-combustion-2006
@@ -523,19 +610,19 @@ data_sources:
     used_for: "Pre-harvest, header and separation grain-loss sampling and interpretation"
   - id: "epa-moves-nonroad-2021"
     type: "method_factor"
-    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, 2021](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
-    used_for: "Equipment-specific nonroad emission bases, control technology, power, duty and particulate evidence"
+    reference: "[US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, 2021, §§ 3–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT)"
+    used_for: "Applicable nonroad technology, rated power, engine duty and controls, CO estimation, fuel sulfur and SO2 partition, and size-resolved exhaust particulate evidence."
   - id: "ipcc-mobile-combustion-2006"
     type: "method_factor"
-    reference: "[IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol. 2, Ch. 3, §3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
-    used_for: "Off-road fuel and greenhouse gas measurement and estimation methods"
+    reference: "[IPCC 2006 Guidelines, Vol. 2, Ch. 3, § 3.2.1.1, § 3.3.1 and Equation 3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf)"
+    used_for: "Supports reporting combustible fuel carbon by origin, matching actual nonroad activities and separately calculating aftertreatment urea carbon where SCR is verified."
   - id: "ec-pef-method-2021"
     type: "method_factor"
     reference: "[Commission Recommendation (EU) 2021/2279, Annex I, §4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
     used_for: "Process subdivision, physical attribution and treatment of multiple functions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e01d6e45227933ec4aa6d1cc95630a9c149c7a306b9904022a50b1dd312309e5"
+  source_sha256: "sha256:1b7fca5e1e5984db37e225f628a7bd9b6783034312b90295ff0f249a6312d71a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6334"
@@ -586,16 +673,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18560"
+    - unit_id: "normative_22719"
       family: "allocation"
       span:
         start:
-          offset: 18560
-          line: 242
+          offset: 22719
+          line: 302
           column: 1
         end:
-          offset: 19885
-          line: 250
+          offset: 24044
+          line: 310
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| direct_assignment | dispatch, starts, operating inputs and failed attempts | Assign measured activity to each eligible job first. Keep in-scope idle time, repeat passes, recovery, rejected loads and failed attempts within the closed cohort's numerators. Count accepted grain once at its final actual handoff. | `ec-pef-method-2021`, `isu-custom-rates-2026` |\n| shared_dispatch | unsegregated equipment activity | Reconcile shared mobilization and consumption to machine totals using attributable measured segments and a documented physical driver for residual shared loads, such as engine time within similar duty states. Use area only for comparable field work with evidence of similar intensity. Hold a material unresolved attribution for review. | `ec-pef-method-2021` |\n| single_service | accepted handoff and field-retained matter | Assign attributable service burdens to the single reference service. Retain the customer grain transfer and field-retained biomass in linked physical ledgers with no coproduct credit. A separate stover service or marketed residue requires a different boundary and a new assessment of shared activity. | `un-cpc-3-0-86119`, `isu-custom-rates-2026`, `ec-pef-method-2021` |\n\n"
       headings:
@@ -614,12 +701,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18560
-              line: 242
+              offset: 22719
+              line: 302
               column: 1
             end:
-              offset: 18600
-              line: 242
+              offset: 22759
+              line: 302
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -634,18 +721,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29562"
+    - unit_id: "normative_36235"
       family: "validation"
       span:
         start:
-          offset: 29562
-          line: 281
+          offset: 36235
+          line: 342
           column: 1
         end:
-          offset: 31476
-          line: 290
+          offset: 38141
+          line: 351
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_scope_and_gate | applicability | Verify operator and diesel combine, customer-owned standing grain maize, actual gate and acceptance, and subdivision of any bundled post-gate or upstream work. Reject unmatched combinations and confirm retained crop ownership. | `un-cpc-3-0-86119`, `isu-custom-rates-2026` |\n| check_reference_basis | moisture, accepted loads and area | Require a positive D and recalculate from accepted net wet masses and matched wet-basis moisture. Verify calibration, grain-only mass, unique load and field coverage and separately reported area. Flag billed acreage, predicted yield, discounted ticket weights or repeated monitor and scale counts used for the denominator. | `sdsu-yield-monitor-2019`, `nelson-onfarm-corn-2015`, `isu-combine-calibration-2025` |\n| check_closure_and_loss | release, stock and field losses | Require measured or defensibly estimated grain losses and separate non-grain residue dispositions. Check baseline subtraction, duplicate spill records, bin carryover, rejected and recovered grain, and uncertainty. Resolve material discrepancies and missing coverage before using a complete reference record. | `isu-combine-loss-2019`, `nelson-onfarm-corn-2015` |\n| check_supply_and_exhaust | energy, equipment and emission evidence | Verify diesel and field service activity match and independently reconcile refills and stock. Check direct versus upstream emissions, factors, engine and size class, fossil basis and correct exclusion of receiver haul. Confirm that engine-driven electrical generation has no second electricity exchange and any external supply is separately measured. Review additional material substances and unresolved identities before assigning a native exchange. | `epa-moves-nonroad-2021`, `ipcc-mobile-combustion-2006`, `ec-pef-method-2021` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| check_scope_and_gate | applicability | Verify operator and diesel combine, customer-owned standing grain maize, actual gate and acceptance, and subdivision of any bundled post-gate or upstream work. Reject unmatched combinations and confirm retained crop ownership. | `un-cpc-3-0-86119`, `isu-custom-rates-2026` |\n| check_reference_basis | moisture, accepted loads and area | Require a positive D and recalculate from accepted net wet masses and matched wet-basis moisture. Verify calibration, grain-only mass, unique load and field coverage and separately reported area. Flag billed acreage, predicted yield, discounted ticket weights or repeated monitor and scale counts used for the denominator. | `sdsu-yield-monitor-2019`, `nelson-onfarm-corn-2015`, `isu-combine-calibration-2025` |\n| check_closure_and_loss | release, stock and field losses | Require measured or defensibly estimated grain losses and separate non-grain residue dispositions. Check baseline subtraction, duplicate spill records, bin carryover, rejected and recovered grain, and uncertainty. Resolve material discrepancies and missing coverage before using a complete reference record. | `isu-combine-loss-2019`, `nelson-onfarm-corn-2015` |\n| check_supply_and_exhaust | Energy, equipment and emission evidence | Verify matched physical fuel supply and the independent engine-burn basis against stock and loss fates. Reconcile included road end points and actual provider coverage separately. Check CO, sulfur and SO2, engine tier, actual aftertreatment and exhaust fraction, and the fossil, biogenic and SCR carbon assignments. Require compatible flow and factor basis and preserve unknown amounts or material gaps and unsupported zeros as incomplete evidence. | epa-moves-nonroad-2021, ipcc-mobile-combustion-2006, ec-pef-method-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -662,12 +749,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29562
-              line: 281
+              offset: 36235
+              line: 342
               column: 1
             end:
-              offset: 29584
-              line: 281
+              offset: 36257
+              line: 342
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -738,94 +825,94 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_18560"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 18673
-          line: 246
+          offset: 22832
+          line: 306
           column: 1
         end:
-          offset: 19033
-          line: 246
+          offset: 23192
+          line: 306
           column: 361
     - pointer: "/allocation_rules/1"
       rule_id: "shared_dispatch"
       identity_kind: "explicit"
-      unit_id: "normative_18560"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 19034
-          line: 247
+          offset: 23193
+          line: 307
           column: 1
         end:
-          offset: 19448
-          line: 247
+          offset: 23607
+          line: 307
           column: 415
     - pointer: "/allocation_rules/2"
       rule_id: "single_service"
       identity_kind: "explicit"
-      unit_id: "normative_18560"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 19449
-          line: 248
+          offset: 23608
+          line: 308
           column: 1
         end:
-          offset: 19883
-          line: 248
+          offset: 24042
+          line: 308
           column: 435
     - pointer: "/validation_rules/0"
       rule_id: "check_scope_and_gate"
       identity_kind: "explicit"
-      unit_id: "normative_29562"
+      unit_id: "normative_36235"
       source_span:
         start:
-          offset: 29657
-          line: 285
+          offset: 36330
+          line: 346
           column: 1
         end:
-          offset: 29972
-          line: 285
+          offset: 36645
+          line: 346
           column: 316
     - pointer: "/validation_rules/1"
       rule_id: "check_reference_basis"
       identity_kind: "explicit"
-      unit_id: "normative_29562"
+      unit_id: "normative_36235"
       source_span:
         start:
-          offset: 29973
-          line: 286
+          offset: 36646
+          line: 347
           column: 1
         end:
-          offset: 30446
-          line: 286
+          offset: 37119
+          line: 347
           column: 474
     - pointer: "/validation_rules/2"
       rule_id: "check_closure_and_loss"
       identity_kind: "explicit"
-      unit_id: "normative_29562"
+      unit_id: "normative_36235"
       source_span:
         start:
-          offset: 30447
-          line: 287
+          offset: 37120
+          line: 348
           column: 1
         end:
-          offset: 30870
-          line: 287
+          offset: 37543
+          line: 348
           column: 424
     - pointer: "/validation_rules/3"
       rule_id: "check_supply_and_exhaust"
       identity_kind: "explicit"
-      unit_id: "normative_29562"
+      unit_id: "normative_36235"
       source_span:
         start:
-          offset: 30871
-          line: 288
+          offset: 37544
+          line: 349
           column: 1
         end:
-          offset: 31474
-          line: 288
-          column: 604
+          offset: 38139
+          line: 349
+          column: 596
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
@@ -853,27 +940,27 @@ normative_context:
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18560"
+      unit_id: "normative_22719"
       source_span:
         start:
-          offset: 18560
-          line: 242
+          offset: 22719
+          line: 302
           column: 1
         end:
-          offset: 18600
-          line: 242
+          offset: 22759
+          line: 302
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29562"
+      unit_id: "normative_36235"
       source_span:
         start:
-          offset: 29562
-          line: 281
+          offset: 36235
+          line: 342
           column: 1
         end:
-          offset: 29584
-          line: 281
+          offset: 36257
+          line: 342
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -882,5 +969,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e01d6e45227933ec4aa6d1cc95630a9c149c7a306b9904022a50b1dd312309e5"
-  generated_content_sha256: "sha256:c217a3d92a4bba148f75c179374413a8c1dc1537c9f2a53b034358ef2c474f4f"
+    sha256: "sha256:1b7fca5e1e5984db37e225f628a7bd9b6783034312b90295ff0f249a6312d71a"
+  generated_content_sha256: "sha256:168529a7f1dd76f56f38861d71ca9245c5cd26fa0e51fcc38c5d62c85874ba27"

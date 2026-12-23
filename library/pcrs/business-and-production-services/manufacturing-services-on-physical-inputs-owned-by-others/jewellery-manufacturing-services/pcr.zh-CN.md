@@ -151,6 +151,21 @@ CPC 解释性说明以主要物料和制成货物的所有权来识别来料加�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghg-product-standard-2011`
 
+###### 单独领用的首饰棒状抛光剂（`jewellery_polishing_compound_bar_in`）
+
+仅用于对合格黄金素圈进行抛光、且确有独立棒状抛光剂领用的情况。记录实际发放产品、批次及可核实的磨料身份、载体和供货状态。不同配方分别记录。棉质抛光轮或预装磨料的供货制品不能证明有独立的抛光剂投入。
+
+- 选定流：首饰用棒状抛光剂
+- 流属性/单位：质量 / kg
+- 数量规则：按库存和可用退料核对并计入实际弃置量后，合格抛光作业的棒状抛光剂可归属净领用质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_band_polishing`
+- 来源：`osborn-jewellery-polishing-bars`；`niosh-jewellery-manufacturing`
+
 #### 输出
 
 ##### 产品流
@@ -269,9 +284,69 @@ CPC 解释性说明以主要物料和制成货物的所有权来识别来料加�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`ghg-product-standard-2011`
 
+###### 单独转出的首饰废抛光剂（`spent_jewellery_polishing_compound_waste`）
+
+用于实际单独收集及称量，并转交经核实接收方的废抛光剂。记录实际形态及有证据的金属含量检验。抛光剂若滞留在废轮、进入捕集粉尘或混入其他已称量批次，随实际含有该材料的物流核算。单列可用退料和留存库存。
+
+- 选定流：首饰废抛光剂
+- 流属性/单位：质量 / kg
+- 数量规则：实测可归属的独立受管理移交净质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_band_polishing`
+- 来源：`osborn-jewellery-polishing-bars`；`epa-arts-jewellery`
+
+###### 单独转出的婚戒抛光配套清理水性废液（`spent_band_polishing_rinse_waste`）
+
+仅用于首次交还前的合格作业实际包括抛光后婚戒的可归属水性清理，且废液独立称量并有处理或回收移交凭证的情形。记录实际清洗介质，报告金属含量时须有代表性检验。已单独分离称量的固体从剩余液体质量中区分。排除无关槽液和后续翻新，不能由液体管理推断环境排放。
+
+- 选定流：黄金素圈抛光配套清理废液
+- 流属性/单位：质量 / kg
+- 数量规则：实测可归属的独立受管理移交净质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_band_polishing`
+- 来源：`gemoro-polish-residue-cleaning`；`epa-arts-jewellery`
+
 ##### 基本流
 
-仅在物质、受纳环境及数量有工坊证据时增列原子基本流。保留捕集与场外交接证据，计量无法确认是否释放时将该排放路径报告为待查。
+###### 婚戒抛光排入室外空气的可过滤 PM10（`band_polishing_filterable_pm10_air`）
+
+用于合格婚戒抛光工序中粒径基准相容、经独立证据核实并在实际控制后排至室外的可过滤 PM10。核实最终排口、时间覆盖与来源归属，包含另有证据支持的直接外排份额。颗粒物总质量与检验组分分开记录其计量关系。
+
+- 选定流：黄金素圈抛光排至空气的可过滤 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：经核实且归属工单的室外可过滤 PM10 排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_band_polishing`
+- 来源：`niosh-jewellery-manufacturing`；`epa-arts-jewellery`；`epa-method-201a`
+
+###### 婚戒抛光排至室外的实测颗粒态金（`band_polishing_particulate_gold_air`）
+
+仅用于实际室外源样本的代表性检验可确定本边界内婚戒抛光颗粒态金质量，并按有记录的粒径组分以 Au 元素计的情况。核实检验方法适合该采样基质、源项覆盖及对应排气量。任何折算浓度或组分须与实际采样基准一致。不得以入料合金牌号、捕集粉尘组成或工单金属短缺作为室外 Au 排放凭证。
+
+- 选定流：排至空气的颗粒态金（以 Au 计）
+- 流属性/单位：质量 / kg
+- 数量规则：经核实且可归属的颗粒态 Au 排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_band_polishing`
+- 来源：`epa-arts-jewellery`；`osha-particulate-element-assay`
+
+仅在物质、受纳环境及数量有工坊证据时增列原子基本流。按实际身份记录抛光清理用水及单独领用的清洁介质，留存用量及去向。保留捕集与场外交接证据，计量无法确认是否释放时将该排放路径报告为待查。
 
 ## 7. 分配与共产品处理
 
@@ -293,6 +368,7 @@ CPC 解释性说明以主要物料和制成货物的所有权来识别来料加�
 | `cp_job_metals` | `band_fabricate_release` | 收取金料、放行婚戒净质量、返还金属及库存 | 工单金属台账和经校准的天平记录 | 标识及牌号、物理形态、期初期末库存、原始读数及单位、皮重、天平校准和分辨力、验收婚戒净质量、未用退回、可回收固体、废品、重制、时间和接收批号或接收方 | 入料时标识并隔离工单。称量净入料、去包装的验收成品、每项返还或废弃物及工单期末库存。分别保留在制品和残余物库存，内部流转不重复计为跨界。用已记录的合金证据确认来料相容性。 | 千克净质量并保留原始读数单位 | 每个库存截止点、入料、处置及验收交还 | 同一工单从期初库存至工单结束，或截至申报期末库存 | 工坊内隔离料接收点、工作台、库存点和交接点 | 各外部去向仅计一次实物流。按同一金属计量基准核对工单，并报告无证据解释的差额。 | 适合工单质量的校准和皮重记录、合金记录、流转标识、交接凭证及去向记录 |
 | `cp_job_utilities` | `band_fabricate_release` | 实测及分摊的能源与工坊投入 | 分时段计量、设备运行记录及物料领用记录 | 表计、时间和单位、覆盖设备、起止读数、区间、负荷及使用时间、其他工单、待机及准备、抽排覆盖、耗用品及用量 | 先记录直接计量，再记录共享余量。与上级总表核对，将设备活动匹配到具体工单或可比较的工单群，验证负荷或风量依据。记录各项可识别耗材的领用及实际消耗。 | 电力用千瓦时，其他投入按实测能源或材料单位，时间及负荷保留观测单位 | 每个匹配计量时段、设备事件和可归属领用 | 覆盖为该工单或匹配组提供服务的作业、准备、清洁、待机及整饰时段 | 申报工坊电路和适用的共享辅助系统，记录归属依据 | 每项单列能源或材料仅汇总一次直接计量与有证据的物理份额，披露未覆盖时段和待查份额。 | 带时间的原始计量、覆盖图或登记表、校准或设备证据、总分表核对及归属敏感性 |
 | `cp_fates_and_release` | `band_fabricate_release` | 残余物、可回收材料及确认释放 | 残余物接收记录、交接凭证及现场观测 | 工单标识、材料及状态、残余物总质量与有证据的金属含量、收集点、去向、保管人、日期及处理回执、实际排放的出口和方法、限制 | 按单一物料记录实际交接和去向。对成分不均的粉尘或废耗材，记录取样或检验和不确定性后计算其所含金属。依据适用的现场数据、受纳环境和不确定性表征实测直接排放。无法解释的差额作为证据缺口调查。 | 按流和实测金属基准分别记录千克，保留检验和监测的原始单位 | 每次收集、盘点、交接或监测事件 | 与工单周期匹配，并关联之后有凭据的交接以及结转库存标识 | 工坊捕集点和首次接管点，或已测的受纳环境 | 分别核对收集、返还、废弃、留存以及有独立证据的排放数量。残余物去向和上下游连接各核算一次。 | 实际交接确认或处理回执、经校准的称量、检验覆盖或现场监测、检测限及不确定性 |
+| `cp_band_polishing` | `band_fabricate_release` | 单独领用的抛光剂、抛光残余物及实际室外 PM10 和 Au | 操作台、库存、捕集、移交及排放记录 | 工单及婚戒标识、实际整饰工序、抛光轮及抛光剂批次配方、期初期末库存、领用、退回、捕集及旁路、独立废物净质量和保管接收方、实际排口和受纳介质、采样时间、排气量、粒径和实验室 Au 检验基准及检出限 | 将已识别的单件物料和实际抛光追溯至已结合格验收工单及各实际去向。分别观察捕集、内部回流和最终室外排口。共用捕集设施和排口采用不重叠时段或有独立依据的归属。 | kg、原始检验单位、mg/m3 和相容的 m3 | 每次领用、独立移交及实测排放时段 | 匹配实际作业和排放覆盖至合格批组结清 | 声明整饰区、接收处理点及室外实际排口 | 每参考流 | 供应及工单记录、独立转移与扣皮称量、核实排口匹配、样品基质、空白及检验验证 |
 
 ### 计算规则
 
@@ -300,7 +376,8 @@ CPC 解释性说明以主要物料和制成货物的所有权来识别来料加�
 | --- | --- | --- | --- | --- | --- |
 | `count_accepted_services` | 服务分母 | 统计在工坊有记录地首次验收交还了一枚婚戒的独立合格工单。汇总可归属交换总量时使用同一工单标识，仅当服务项数大于零时归一。 | cp_title_release、已验收工单及婚戒标识、签认或有记录的交还、报告期截止点 | N，已验收服务项数 | `unsd-cpc-3-2025`、`petra-customer-gold-band` |
 | `assign_shared_electricity` | workshop_electricity | 在每一个匹配时段，从上级总表量扣除互不重叠的直接实测负荷。以实测共享余量乘以工单的物理权重，再除以该时段所有使用者的权重之和。直接归属电量与各分时份额仅汇总一次。 | cp_job_utilities、匹配的总表及互不重叠直接读数、实测负荷与时长权重、适用的待机基准 | 可归属工单的千瓦时用电及覆盖与不确定性 | `ghg-product-standard-2011` |
-| `normalize_job_exchange` | 所有清单行 | 将可归属交换总量除以同批组同报告期内大于零的 N。保留分子的原始单位，服务和实物记录均按同一基准归一化。 | 交换数量、有证据的共享份额、匹配的合格批组、N | 保留原分子单位的每参考流交换量 | `ghg-product-standard-2011` |
+| `calculate_band_polishing_fates` | 实际抛光剂用量、受管理残余物、可过滤 PM10 和实测颗粒态金 | 抛光剂净用量为归属期初存量加本工单领入，减期末存量和可用退料，抵消内部再领用。各单独转出的废物净质量只计一次，并独立记录有证据的组分含量。采用室外实际排放实测质量，或采用同一物理基准及时段的排口 PM10 或 Au 浓度乘实际排气体积，再换算为 kg。仅对同一代表性排口物料和粒径基准，方可将检验组分与已独立核实的总质量相乘。Au 包含于 PM10 总量时标明为其中组分，不得把同一质量再次加入总量。核对留存库存、保管退回、处理、回流及实际室外排放，捕集效率不重复应用。仅将有证据的金含量记入元素金台账。缺口应保留，不得由台账差额推算排放。按原验收婚戒基准归一化一次。 | `cp_band_polishing`、`cp_job_metals`、`cp_fates_and_release`、`cp_title_release` | 可归属的净投入和废物质量、有直接证据的环境质量和 Au 组分及缺口 | `niosh-jewellery-manufacturing`、`epa-arts-jewellery`、`epa-method-201a`、`osha-particulate-element-assay` |
+| `normalize_job_exchange` | 所有清单行 | 将可归属交换总量除以同批组同报告期内大于零的 N。保留分子的原始单位，服务和实物记录均按同一基准归一化。 | 交换数量（含 calculate_band_polishing_fates）、有证据的共享份额、匹配的合格批组、N | 保留原分子单位的每参考流交换量 | `ghg-product-standard-2011` |
 | `reconcile_job_metal` | 金属数量及去向 | 按同一质量基准，对比期初金属加称量的收取金属，与期末金属、验收婚戒、未用退料、回收移交料、已移交废品及残余物和有独立证据的直接释放之和。各流如含其他物质，对各项统一使用有证据支撑的合金当量或元素金含量，并注明基准和不确定性。保留不明差额并与实测释放区分。 | cp_job_metals、cp_fates_and_release、净质量、库存、材料口径、检验和交接证据、不确定性 | 选定质量基准下的工单金属差额及记录的不确定性 | `crown-job-metal-custody`、`ghg-product-standard-2011` |
 
 ### 数据质量要求
@@ -345,4 +422,10 @@ CPC 解释性说明以主要物料和制成货物的所有权来识别来料加�
 | stephen-einhorn-custody | extension_guidance | [Stephen Einhorn，定制珠宝知识库](https://www.stepheneinhorn.co.uk/pages/knowledge-base) | 客户金料单独分批及未用金属返还或约定处置。其他较宽范围的服务有可能添加供方金属。 |
 | victoria-jeweller-labour | extension_guidance | [Victoria Jeweller，重制与定制常见问题](https://www.victoriajeweller.com.au/faq-custom-jewellery-designers) | 用客户金料制作新款简单饰件，单独收取人工费，并区分抵价安排。 |
 | crown-job-metal-custody | extension_guidance | [Crown Jewelry Casting，商务条款及客户贵金属保管政策](https://www.crownjewelrycasting.com/legal) | 客户来料称量、按工单记录加工重量、返料、损失、实物保管和开票的商务做法，整体服务还包含工业铸造及其他合金和整饰选项。 |
+| niosh-jewellery-manufacturing | official_guidance | [美国 NIOSH，首饰制造行业资料](https://stacks.cdc.gov/view/cdc/178956/cdc_178956_DS1.pdf#page=8) | 印刷版第 339–342 页整饰及表 2 说明实际抛光磨料和金属颗粒产生，仅采用机理，不转用职业接触量。 |
+| osborn-jewellery-polishing-bars | handbook | [Osborn 首饰抛光棒产品资料](https://www.osborn.com/en-us/brands/dialux~b22407) | 独立供应的棒状抛光耗材及可用于黄金的实例，配方、牌号及量由工单核实。 |
+| epa-arts-jewellery | official_guidance | [美国环保署，艺术工艺环境健康与安全指南](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1003I69.TXT) | 第 5.3 节与金属粉尘段给出首饰清理、磨抛颗粒和材料残余路径，不将其他材质或后处理带入。 |
+| gemoro-polish-residue-cleaning | handbook | [GemOro 首饰超声清洁设备手册，第 15 页](https://products.riogrande.com/content/Instruction-Sheets/GemOro-Ultrasonic-ThreeQuart-IS.pdf#page=15) | 黄金及首饰可从水性清理中移除抛光剂的供应商示例。设备、介质及去向由工坊记录核实。 |
+| epa-method-201a | official_guidance | [美国环保署 Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | 第 1–3 节说明实际固定排口可过滤颗粒物的粒径及质量计量基准。 |
+| osha-particulate-element-assay | official_guidance | [美国 OSHA ID-121，空气颗粒元素检验](https://obis.osha.gov/dts/sltc/methods/inorganic/id121/id121.pdf#page=2) | 第 1 和 1.3 节列出滤膜颗粒态 Au 的元素质量检测，并说明元素分析不区分粒径或化合物。室外源采样基准须独立验证。 |
 | ghg-product-standard-2011 | standard | [WRI 与 WBCSD，产品生命周期核算与报告标准](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 第 8 至 10 章关于场址数据采集、过程细分和物理分配、质量和不确定性。不据此引用工坊运行数值。 |

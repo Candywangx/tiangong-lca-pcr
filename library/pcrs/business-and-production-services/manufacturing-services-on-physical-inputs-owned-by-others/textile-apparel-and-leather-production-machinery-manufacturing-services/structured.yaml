@@ -112,7 +112,7 @@ process_inventory:
           name: "Principal-owned moulding-grade thermoplastic pellet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Track the one actual resin grade used for the scoped moulded part. Reconcile its principal-owned physical receipt and use by lot. Record any additional distinct grade separately and review route comparability."
+          description: "Verify the polymer name, actual grade and supply form for the declared moulded part against supplier and issued-lot records before any native flow is used. The pulley brand or an unspecified plastic description does not establish polymer identity. Reconcile the principal-owned receipt and use by lot. Record any additional distinct grade separately and review route comparability."
           amount:
             expression: "Attributable measured or derived cohort amount / N"
             value_mode: "calculated_value"
@@ -150,7 +150,7 @@ process_inventory:
           name: "Jacquard harness cord stock"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the issued cord by its actual specification and tared mass. Keep returned and discarded cord separate in the material ledger."
+          description: "Record separately received cord by its actual specification and tared mass. Cord already included in a received preassembled fitting remains in that article. Keep returned and discarded cord separate in the material ledger."
           amount:
             expression: "Attributable measured or derived cohort amount / N"
             value_mode: "calculated_value"
@@ -163,6 +163,66 @@ process_inventory:
               source_ids:
                 - sino-jacquard-parts
                 - wenzhou-pulley-patent
+            ranges: []
+        - row_id: harness_hook_in
+          role: "Separately received Jacquard harness hook"
+          name: "Jacquard harness hook"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for a separately received finished harness hook issued for fitting on this order. Verify the article specification, material, supplier lot and owner. A hook formed inside this cell is carried in the resin or other actual inputs and the internal material ledger."
+          amount:
+            expression: "Count actual external receipts assigned to the closed cohort and divide by N, with unused returns explicit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - sunny-m5-pulley
+            ranges: []
+        - row_id: harness_quick_connector_in
+          role: "Separately received Jacquard harness quick connector"
+          name: "Jacquard harness quick connector"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for the finished quick connector separately received and issued to this order. Match its interface, verified article material and supply lot. A connector moulded inside the cell remains an internal intermediate."
+          amount:
+            expression: "Count actual external receipts assigned to the closed cohort and divide by N, with unused returns explicit."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - sunny-m5-pulley
+            ranges: []
+        - row_id: prefitted_harness_subassembly_in
+          role: "Externally received prefitted Jacquard harness subassembly"
+          name: "Prefitted Jacquard harness subassembly"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for an actual received article with its hook or quick connector already fitted, if the order still meets the moulding-and-fitting gate. Record the exact supplied configuration and materials. Record the external article once. Record other loose parts only when independently received and issued."
+          amount:
+            expression: "Actual attributable prefitted article receipts divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - jrc-ilcd-2010
             ranges: []
         - row_id: grid_electricity_in
           role: "Purchased grid electricity"
@@ -300,6 +360,46 @@ process_inventory:
                 - unece-global-production-2015
                 - jrc-ilcd-2010
             ranges: []
+        - row_id: unused_hook_return_out
+          role: "Unused harness hook returned to its owner"
+          name: "Usable returned Jacquard harness hook"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for usable loose parts actually transferred back to their owner. Same-site restocking is recorded in closing stock. A part inside a returned subassembly or complete pulley is carried with the containing article."
+          amount:
+            expression: "Matched actual separate usable handback count divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: unused_connector_return_out
+          role: "Unused harness quick connector returned to its owner"
+          name: "Usable returned Jacquard harness quick connector"
+          flow_type: "product"
+          property_unit: "Number of items / item"
+          description: "Use for usable loose parts actually transferred back to their owner. Same-site restocking is recorded in closing stock. A part inside a returned subassembly or complete pulley is carried with the containing article."
+          amount:
+            expression: "Matched actual separate usable handback count divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - jrc-ilcd-2010
+            ranges: []
       waste:
         - row_id: runner_waste_out
           role: "Discarded thermoplastic moulding runner"
@@ -354,6 +454,46 @@ process_inventory:
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
+              source_ids:
+                - wenzhou-pulley-patent
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_hook_waste_out
+          role: "Separately discarded harness hook"
+          name: "Discarded Jacquard harness hook"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an identifiable part that is actually discarded separately, including an independently verified reject from in-cell moulding or fitting. Record material, condition and verified receiver. Complete assemblies, mixtures, separately transferred runners and material held or reused each retain their actual fate."
+          amount:
+            expression: "Attributable weighed net mass actually transferred separately for treatment divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
+              source_ids:
+                - wenzhou-pulley-patent
+                - jrc-ilcd-2010
+            ranges: []
+        - row_id: discarded_connector_waste_out
+          role: "Separately discarded harness quick connector"
+          name: "Discarded Jacquard harness quick connector"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for an identifiable part that is actually discarded separately, including an independently verified reject from in-cell moulding or fitting. Record material, condition and verified receiver. Complete assemblies, mixtures, separately transferred runners and material held or reused each retain their actual fate."
+          amount:
+            expression: "Attributable weighed net mass actually transferred separately for treatment divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_harness_fittings
               source_ids:
                 - wenzhou-pulley-patent
                 - jrc-ilcd-2010
@@ -423,6 +563,18 @@ dataset_production:
       site_scope: "named workshop stores and cell"
       aggregation_rule: "Balance each resin grade and component specification with opening, external receipts, closing, accepted incorporation, non-waste returns, waste and other measured losses. Cancel internal movements."
       quality_evidence: "stock movement ledger, supplier identities, scale and tare, physical count and matched custody"
+    - protocol_id: cp_harness_fittings
+      process_id: "jacquard_pulley_cell"
+      flow_role: "Loose hook, loose quick connector and received prefitted article"
+      record_type: "Item, lot, custody and disposition ledger"
+      raw_fields: "Order and assembly ID, BOM position, part revision, material and supplier, owner, received configuration, receipts and issue counts, opening and closing stock, incorporation, removals, reuse, rejects, separate discard and tare, actual transfer or receiver"
+      collection_method: "Match supplier and cell records to the declared geometry and same cohort. Separate actual external receipts from pieces produced within the cell. Join removals and returns to their actual fate and avoid charging embedded inputs again."
+      unit: "item and kg"
+      frequency: "Each stock cut, receipt, fitment/removal and external disposition"
+      temporal_coverage: "Closed cohort including actual rework and held stock"
+      site_scope: "Named cell, stores and recorded handback or treatment gate"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "BOM revision, material and supply proof, reconciled lot counts, stock/acceptance records and signed transfers"
     - protocol_id: cp_utilities
       process_id: "jacquard_pulley_cell"
       flow_role: "electricity and actual support utilities"
@@ -468,6 +620,18 @@ dataset_production:
       source_ids:
         - jrc-ilcd-2010
         - wenzhou-pulley-patent
+    - id: calculate_harness_fittings
+      applies_to: "Separately supplied hook, quick connector, prefitted article and their fates"
+      rule: "Reconcile opening stock plus external receipts and any identified internal output against closing stock, incorporation, usable return, discard and documented losses, by lot and article form. Cancel internal fitment, removal and reissue between tracked states. Use each actual external receipt once and exclude parts already charged within a received prefitted article. Keep unusable pieces separately transferred as measured net waste, counted service items unchanged. Use counted or weighed cohort totals in the general normalization rule."
+      inputs:
+        - cp_harness_fittings
+        - cp_order_and_gate
+        - cp_residual
+      output: "Separate receipts and returns in item, waste in net kg, and unresolved balances"
+      source_ids:
+        - wenzhou-pulley-patent
+        - sunny-m5-pulley
+        - jrc-ilcd-2010
     - id: calculate_shared_utility
       applies_to: "electricity and measured shared support"
       rule: "Add direct usage to each nonoverlapping pool amount multiplied by the job's measured driver divided by the positive pool-wide driver total in the same coverage interval. Retain parent meter reconciliation and source units."
@@ -485,6 +649,7 @@ dataset_production:
         - cp_material
         - cp_utilities
         - cp_residual
+        - cp_harness_fittings
       output: "Attributable exchange quantities per one reference service"
       source_ids:
         - jrc-ilcd-2010
@@ -576,7 +741,7 @@ data_sources:
     used_for: "System boundaries, subdivision, foreground inventory quality, allocation and fate documentation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4791d071a0c77162fc4fd3e68477b1f3438e4eabc12194a5c116ba1fa92206d"
+  source_sha256: "sha256:9a7079801b60e37462ef89be1d3a93ce072e7c94637f223eedf378b68e037c24"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7118"
@@ -627,16 +792,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21012"
+    - unit_id: "normative_27619"
       family: "allocation"
       span:
         start:
-          offset: 21012
-          line: 300
+          offset: 27619
+          line: 405
           column: 1
         end:
-          offset: 22257
-          line: 308
+          offset: 28864
+          line: 413
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | dedicated inputs, utilities and work | Assign recorded direct exchanges and attributable repeat work by order. Subdivide identifiable other production and open work before allocating a shared pool. Reconcile with the parent meter and stock records. | nist-mould-energy-2010; jrc-ilcd-2010 |\n| allocation_shared | measured shared utility pool | For a pool shared by multiple jobs, allocate by documented causal load or measured active time in comparable power states. Retain all covered jobs and other loads in the same interval and driver denominator. Disclose uncovered material loads and uncertainty. | nist-mould-energy-2010; jrc-ilcd-2010 |\n| allocation_residual | customer property, internal regrind and offsite treatment | Keep returned stock, the physical accepted assembly and non-waste rejected returns in the custody ledger without assigning them a second paid output. Cancel verified same-cohort internal regrind at consolidation. Record offsite reuse, recycling and treatment only as evidenced and document any separately justified modelling treatment. | unsd-cpc3-machinery-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -655,12 +820,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21012
-              line: 300
+              offset: 27619
+              line: 405
               column: 1
             end:
-              offset: 21052
-              line: 300
+              offset: 27659
+              line: 405
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -675,16 +840,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29509"
+    - unit_id: "normative_37966"
       family: "validation"
       span:
         start:
-          offset: 29509
-          line: 336
+          offset: 37966
+          line: 443
           column: 1
         end:
-          offset: 31276
-          line: 345
+          offset: 39733
+          line: 452
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_route | service and configuration | Verify the complete bearing-equipped quick-connect assembly matches a dedicated electronic Jacquard weaving machine and the order revision. Reject generic wheels, unfinished blanks, whole modules, restoration, supplier-owned finished parts and evidence of fees only for incidental work. Require linked owner stock, continuous title and separate fee evidence. | unsd-cpc3-machinery-2025; unsd-cpc3-textile-parts; unsd-isic4-textile-machinery; sunny-m5-pulley; sino-jacquard-parts |\n| validate_gate_and_count | positive reference and accepted transfer | Require a first accepted handback and a positive deduplicated matched count. Check sublot overlap, rework, outstanding holds, rejection and ordered versus received versus accepted quantities. Confirm the fixed reference amount of one item and the separate accepted custody count. | sunny-m5-pulley; jrc-ilcd-2010 |\n| validate_material_and_load | material movements, meters and residuals | Check nonnegative quantities, consistent units, stock and residual reconciliation and actual fate. Validate disjoint meter coverage and positive, period-matched shared drivers. Require evidence for zero, measured uncertainty or an explicit missing value. Mark material gaps as incomplete. | nist-mould-energy-2010; jrc-ilcd-2010 |\n| validate_profile | dataset evidence and use | Report checks performed and skipped, findings, coverage and unresolved identities. Verify a native count-compatible service identity before using a native model. Preserve custody and ownership qualifiers when linking the foreground to the owner product model. | unsd-cpc3-machinery-2025; jrc-ilcd-2010 |\n\n"
       headings:
@@ -703,12 +868,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29509
-              line: 336
+              offset: 37966
+              line: 443
               column: 1
             end:
-              offset: 29531
-              line: 336
+              offset: 37988
+              line: 443
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -779,93 +944,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_21012"
+      unit_id: "normative_27619"
       source_span:
         start:
-          offset: 21125
-          line: 304
+          offset: 27732
+          line: 409
           column: 1
         end:
-          offset: 21437
-          line: 304
+          offset: 28044
+          line: 409
           column: 313
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_21012"
+      unit_id: "normative_27619"
       source_span:
         start:
-          offset: 21438
-          line: 305
+          offset: 28045
+          line: 410
           column: 1
         end:
-          offset: 21791
-          line: 305
+          offset: 28398
+          line: 410
           column: 354
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_21012"
+      unit_id: "normative_27619"
       source_span:
         start:
-          offset: 21792
-          line: 306
+          offset: 28399
+          line: 411
           column: 1
         end:
-          offset: 22255
-          line: 306
+          offset: 28862
+          line: 411
           column: 464
     - pointer: "/validation_rules/0"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_29509"
+      unit_id: "normative_37966"
       source_span:
         start:
-          offset: 29604
-          line: 340
+          offset: 38061
+          line: 447
           column: 1
         end:
-          offset: 30131
-          line: 340
+          offset: 38588
+          line: 447
           column: 528
     - pointer: "/validation_rules/1"
       rule_id: "validate_gate_and_count"
       identity_kind: "explicit"
-      unit_id: "normative_29509"
+      unit_id: "normative_37966"
       source_span:
         start:
-          offset: 30132
-          line: 341
+          offset: 38589
+          line: 448
           column: 1
         end:
-          offset: 30517
-          line: 341
+          offset: 38974
+          line: 448
           column: 386
     - pointer: "/validation_rules/2"
       rule_id: "validate_material_and_load"
       identity_kind: "explicit"
-      unit_id: "normative_29509"
+      unit_id: "normative_37966"
       source_span:
         start:
-          offset: 30518
-          line: 342
+          offset: 38975
+          line: 449
           column: 1
         end:
-          offset: 30922
-          line: 342
+          offset: 39379
+          line: 449
           column: 405
     - pointer: "/validation_rules/3"
       rule_id: "validate_profile"
       identity_kind: "explicit"
-      unit_id: "normative_29509"
+      unit_id: "normative_37966"
       source_span:
         start:
-          offset: 30923
-          line: 343
+          offset: 39380
+          line: 450
           column: 1
         end:
-          offset: 31274
-          line: 343
+          offset: 39731
+          line: 450
           column: 352
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -894,27 +1059,27 @@ normative_context:
           column: 224
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21012"
+      unit_id: "normative_27619"
       source_span:
         start:
-          offset: 21012
-          line: 300
+          offset: 27619
+          line: 405
           column: 1
         end:
-          offset: 21052
-          line: 300
+          offset: 27659
+          line: 405
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29509"
+      unit_id: "normative_37966"
       source_span:
         start:
-          offset: 29509
-          line: 336
+          offset: 37966
+          line: 443
           column: 1
         end:
-          offset: 29531
-          line: 336
+          offset: 37988
+          line: 443
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -923,5 +1088,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4791d071a0c77162fc4fd3e68477b1f3438e4eabc12194a5c116ba1fa92206d"
-  generated_content_sha256: "sha256:5158edcac396bbe9e341b88240c16328fc7caca5a7ffa402d013011ea44fe50c"
+    sha256: "sha256:9a7079801b60e37462ef89be1d3a93ce072e7c94637f223eedf378b68e037c24"
+  generated_content_sha256: "sha256:c2f2c5f2bd624ae4728a339066300996eed0fe2b15c236e0821ca4583de437fb"

@@ -100,7 +100,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：车用柴油
 - 流属性/单位：体积 / L
-- 数量规则：已登记批组可归属的车用柴油净消耗量，以 L 计并除以已验收的林区报告期数量。
+- 数量规则：可归属的实际燃烧柴油升数加经独立核实的边界内柴油损失升数，除以已验收的林区报告期数量。仅衔接尚未计入的燃料供给环节。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
@@ -114,7 +114,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：车用汽油
 - 流属性/单位：体积 / L
-- 数量规则：已登记批组可归属的车用汽油净消耗量，以 L 计并除以已验收的林区报告期数量。
+- 数量规则：可归属的实际燃烧汽油升数加经独立核实的边界内汽油损失升数，除以已验收的林区报告期数量。仅衔接尚未计入的燃料供给环节。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每参考流
@@ -185,7 +185,119 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
-- 来源：`ghgp-product-standard`
+- 来源：`epa-mobile-ghg`
+
+###### 排入空气的生物源二氧化碳（`biogenic_co2_air`）
+
+须有实际掺混燃料中生物源碳及道路燃料燃烧量的佐证。与化石源二氧化碳分列。
+
+- 选定流：排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的生物源二氧化碳质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-ghg`
+
+###### 排入空气的甲烷（`tailpipe_methane_air`）
+
+采用发动机尾气实测量，或以车型、车型年份和燃料相匹配的单位里程因子计算。保留选择原生流所需的碳来源依据。
+
+- 选定流：排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的甲烷质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-ghg`
+
+###### 排入空气的氧化亚氮（`tailpipe_n2o_air`）
+
+采用发动机尾气实测量，或使用与实际车辆、燃料和排放控制系统匹配的道路行驶里程因子。
+
+- 选定流：排入空气的氧化亚氮
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的氧化亚氮质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-ghg`
+
+###### 排入空气的一氧化碳（`tailpipe_co_air`）
+
+按照实际道路发动机尾气边界核算，仅在来源或实测区分时分别核算启动、行驶和怠速。
+
+- 选定流：排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的一氧化碳质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eea-road-exhaust`
+
+###### 排入空气的以二氧化氮计的氮氧化物（`tailpipe_nox_air`）
+
+因子或实测必须统一到以二氧化氮计的 kg 口径。避免再计总量已包含的分项。
+
+- 选定流：排入空气的以二氧化氮计的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的以二氧化氮计的氮氧化物质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eea-road-exhaust`
+
+###### 排入空气的一次细颗粒物 PM2.5（`tailpipe_pm25_air`）
+
+采用实测或模型确定的尾气一次 PM2.5 粒径组分。此流不含轮胎磨损、制动磨损和道路再悬浮扬尘。
+
+- 选定流：排入空气的一次细颗粒物 PM2.5
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的一次细颗粒物 PM2.5质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eea-road-exhaust`
+
+###### 排入空气的二氧化硫（`tailpipe_so2_air`）
+
+采用实测尾气量，或使用与已记录的燃料硫含量和道路工况匹配的计算依据。
+
+- 选定流：排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的二氧化硫质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eea-road-exhaust`
+
+###### 排入空气的氨（`tailpipe_nh3_air`）
+
+采用尾气实测量，或使用与实际车辆、后处理装置和工况相符的排放因子。
+
+- 选定流：排入空气的氨
+- 流属性/单位：质量 / kg
+- 数量规则：可归属的自营道路发动机实际排入空气的氨质量 kg，除以已验收的林区报告期数量。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`eea-road-exhaust`
 
 ## 7. 分配与共产品处理
 
@@ -204,7 +316,7 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_closure | block_period_support | 订单资格与服务计数 | 订单、付费范围记录及签署或正式授权的结项登记 | 匿名订单及林区报告期标识、授权范围、核实的面积与单位、报告区间、验收状态、验收编号及修订处置 | 将主管机构订单及付费范围与正式结项记录匹配。核对服务项并去除重复的结项版本。 | Item(s)、ha | 每项已登记服务 | 包括最终处置及可归属更正在内的已关闭批组 | 匿名管理林区及委托机构 | 每个符合条件且与订单匹配的独立林区报告期计一项验收服务 | 独立主管机构记录、订单关联及查重记录 |
-| cp_travel_fuel | block_period_support | 汇总的自营出行、燃料及外购运输 | 里程表或车辆台账、燃料发放及期初期末余额、外购运输记录 | 服务标识、资产假名标识、已结束期间、汇总里程、燃料身份、燃料净配发、共用总量及提供方边界 | 将匹配的车辆核算期与汇总用量核对。将单独的外购运输与发票和提供方声明的覆盖范围匹配。 | km 和 L | 每个匹配的资源或供应商核算期 | 包含符合条件的更正及未成功事项的已登记工作 | 服务提供方、可证明的分包部分及共用车队 | 按燃料或提供方分别加总可归属量，并与整车或提供方台账核对 | 仪表或台账佐证、提供方凭证、燃料库存核对及能源去重复检查 |
+| cp_travel_fuel | block_period_support | 汇总的自营道路出行、燃料及外购运输 | 里程表、车辆和油箱台账、掺混凭证、提供方边界及尾气实测报告或因子 | 匿名服务、车辆及核算期匹配键，道路工况与里程、车型、车型年份、排放控制技术、燃料牌号和掺混比例、购入、期初期末量、退回、调拨、损失、实际燃烧量、实测物种及方法或因子单位 | 将燃料体积和去向单独核对。记录代表性行程的尾气实测量，或逐物种和工况匹配因子基准。只保留匿名的批组汇总。 | km、L、kg 及因子标示单位 | 每个匹配的车辆、油箱或提供方核算期 | 包含可归属的初次工作、复作及未成功事项 | 符合条件的自营道路作业及有凭证的供应商环节 | 根据整项资源的匹配总量开展细分及归属；各路段、燃料、污染物和提供方环节不重叠 | 油箱或发票台账、车辆与工况凭证、因子范围及量纲核对、完整覆盖或缺口登记 |
 | cp_utilities_assets | block_period_support | 公用事业与耐用品资源核算 | 仪表及账单、使用台账及资产寿命记录 | 服务标识、资源标识、供给及计量期间、kWh、符合条件的使用小时和总使用小时、实测或有证据的寿命、提供方覆盖范围 | 将分表或有依据的使用份额与同一计费期匹配。将有凭证的耐用品使用和寿命与提供方边界关联。 | kWh 和 h | 每个相关计量及使用期 | 已登记工作和可归属的结项及更正 | 提供方控制的设施、耐用品及可识别的第三方服务 | 按资源归属用量，将已分配及排除的使用者核对至合计值 | 仪表或账单匹配、使用台账、寿命证据及不确定性和排除项 |
 | cp_custody | block_period_support | 实物交接和去向的实际汇总 | 发出及验收台账、库存核对和接收凭证 | 匿名订单和交接标识、物料身份、发出方及接收方责任、实测净质量或记录件数、接收、拒收、留存量及核实去向 | 用匿名标识匹配汇总发出量与接收记录。根据证据，将延迟或拒收的移交物料核对至留存或已确认的后续去向。 | kg 或记录件数，分别保留 | 每次可归属的交接或库存核对 | 符合条件的批组截至清单截止日，另行标明之后核实的去向 | 主管机构、承包方及首个有记录的接收方 | 按物料身份、单位和报告期核对数量，将未解决事项保留为开放项 | 核实的接收记录、权属条款、数量口径及未解决差异台账 |
 | cp_cohort_use | block_period_support | 汇总工时、未成功工作与完整性 | 独立完工登记、承包方汇总及台账核对 | 匿名服务标识、状态、记录期间、汇总工时、异常或返工归属、最终处置、证据缺口及来源修订 | 将承包方汇总工时及最终处置与主管机构结项登记和资源台账交叉核对。 | h 及按状态统计的事项数 | 每项已登记服务及批组关闭时 | 完整的已登记批组，包括未成功和更正工作 | 指定的匿名林区报告期批组及可归属的提供方范围 | 各最终处置互斥，返工资源消耗只计一次 | 主管机构登记、匹配的资源台账及差异记录 |
@@ -217,7 +329,9 @@ sync_with: pcr.en-US.md
 | allocate_measured_use | 共用出行、电力与耐用品 | 优先直接归集用量。对共用量，在同一记录边界内用匹配的共用总量乘以符合条件的动因量与总动因量之比。计入耐用品生产时，将资产生产清单乘以同口径的可归属使用量与经核实寿命使用量之比。分母须为正，汇总前核对各份额。 | cp_travel_fuel; cp_utilities_assets; cp_cohort_use | 各资源可归属的用量及有依据的耐用品清单份额 | ghgp-product-standard |
 | average_cohort_inventory | 非参考流交换 | 将每项可归属的资源、排放或符合条件的产出总量除以 N。按流身份、单位及去向分别保留分子。纳入可归属的未成功工作和返工，且不增加 N。保留数量或去向未解决状态。 | count_accepted; allocate_measured_use; cp_cohort_use; cp_custody | 匹配批组中每参考流的数量 | ghgp-product-standard |
 | reconcile_custody | 实物交接台账 | 对同一物料身份和单位，将期初留存量加有凭证的增加量，与期末留存量加互不重叠的已确认转出量核对。将拒收记录匹配到留存或其他已确认去向。记录未核平差额、单位不一致和待定去向。 | cp_custody; cp_order_closure | 已核平交接台账或明确的差异 | fls-procurement-2023-24; ghgp-product-standard |
-| derive_fossil_co2 | fossil_co2_air | 加总经核实的直接化石源二氧化碳实测量，或将每种适用燃料的可归属量乘以匹配的直接化石源二氧化碳因子，并注明单位及覆盖范围。每一活动仅用一种方式。直接排放总量除以 N，排除运输提供方数据集已计入的排放。 | cp_travel_fuel; count_accepted; 具备地域与边界说明的核实实测或因子 | 每参考服务项直接排放的化石源二氧化碳 kg 数，或明确的数据缺口 | ghgp-product-standard |
+| derive_fossil_co2 | fossil_co2_air | 采用实测化石源二氧化碳，或将可归属的实际燃烧道路燃料量乘以相应的化石源碳排放因子。使用兼容单位，分别核算化石源和生物源碳后除以 N。披露掺混比例缺口。 | cp_travel_fuel; reconcile_road_fuel; count_accepted | 每个已验收林区报告期的化石源二氧化碳 kg | epa-mobile-ghg |
+| reconcile_road_fuel | road_diesel; road_petrol | 将期初库存加购入和调入量，扣除期末库存、退回和调出量，并与实际燃烧量加有独立凭证的边界内损失核对。按匹配核算期总量分配。按已核实的环境去向或处理方式记录损失。账面差异不能认定为燃烧或损失。外购运输数据已覆盖的同一路段资源环节只计一次。 | cp_travel_fuel; allocate_measured_use | 各燃料供给量与实际燃烧量 L，及已核实或待核实去向 | epa-mobile-ghg; ghgp-product-standard |
+| calculate_road_exhaust | biogenic_co2_air; tailpipe_methane_air; tailpipe_n2o_air; tailpipe_co_air; tailpipe_nox_air; tailpipe_pm25_air; tailpipe_so2_air; tailpipe_nh3_air | 逐物种采用因子规定的活动量并乘以相符的因子，或直接采用已核实的排放质量。例如，适用的尾气因子 g/km 乘以可归属道路里程 km 再除以 1,000，得到 kg。加总互不重叠的来源后除以 N。排除重复的启动、行驶或怠速结果、运输过程已包含的排放，以及总量与分项的重叠。不匹配或未覆盖的重大排放记录为证据缺口。 | cp_travel_fuel; reconcile_road_fuel; count_accepted | 各物种每个已验收林区报告期的 kg，注明质量口径 | epa-mobile-ghg; eea-road-exhaust |
 
 ### 数据质量要求
 
@@ -257,3 +371,5 @@ sync_with: pcr.en-US.md
 | pcs-fls-773077 | official_guidance | 苏格兰公共合同平台，苏格兰林业与土地管理机构授标 773077，https://www.publiccontractsscotland.gov.uk/Contracts/Contracts_View.aspx?id=773077 | 证明森林野生动物管理服务单独采购并授标 |
 | fls-procurement-2023-24 | official_guidance | 苏格兰林业与土地管理机构，《2023–24 年度采购报告》，附录 2 的采购管理与接收证据，https://forestryandland.gov.scot/media/xdwcaiuc/fls-annual-procurement-report-2023-24.pdf | 合同服务监督与有记录的实物接收和拒收 |
 | ghgp-product-standard | standard | 世界资源研究所与世界可持续发展工商理事会，《温室气体核算体系产品生命周期核算与报告标准》，第 6 至 10 章，https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | 分析单位、匹配的过程边界、证据质量和因果分配的核算依据 |
+| epa-mobile-ghg | official_guidance | 美国环保署，《移动燃烧源直接排放》，2023 年 12 月，第 2–4 节，https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf | 区分燃烧与购入，核算碳来源及适用的道路甲烷和氧化亚氮。指南不能单独证明当地的车型和因子。 |
+| eea-road-exhaust | official_guidance | EMEP/EEA《大气污染物排放清单指南》，第 1.A.3.b.i–iv 章，https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/ | 识别道路尾气物种及匹配燃料、控制和工况。实测或模型基准须适合相关区域及年份。 |

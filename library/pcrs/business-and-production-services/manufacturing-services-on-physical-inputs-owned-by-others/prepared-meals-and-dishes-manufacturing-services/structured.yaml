@@ -333,7 +333,7 @@ process_inventory:
           name: "Natural gas at plant inlet"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This entry covers the site inlet. Assign separately supported elementary emissions at the combustion boundary."
+          description: "This entry covers actual gas supplied at the site inlet. Reconcile attributable burn and documented nonburn losses and fate under calc_process_gas_supply and assign supported combustion emissions separately."
           amount:
             expression: "Include when imported for attributable on-site thermal supply. Retain the supplier-meter volume basis and condition, including any documented conversion used by the site."
             value_mode: "calculated_value"
@@ -522,7 +522,7 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Bind the air compartment and inventory evidence for each attributable fossil source."
+          description: "Bind the air compartment and inventory evidence for each attributable fossil source. Verify equipment, carbon origin and any common-outlet coverage under calc_process_gas_release."
           amount:
             expression: "Include actual attributable on-site fossil combustion emissions only. Use site measurement or an independently traceable applicable emission calculation. Exclude upstream combustion embedded in purchased utility supply."
             value_mode: "calculated_value"
@@ -534,6 +534,82 @@ process_inventory:
               kind: "method_formula"
               source_ids:
                 - eu-jrc-fdm-2019
+            ranges: []
+        - row_id: gas_methane_to_air
+          role: "Methane from onsite process gas firing"
+          name: "Methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured or source-matched exhaust from actual firing. Track evidenced losses of unburned gas and their fate separately."
+          amount:
+            expression: "Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_actual_process_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_nitrous_oxide_to_air
+          role: "Nitrous oxide from onsite process gas firing"
+          name: "Nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use representative measured N2O or a factor matched to actual device, duty and control. Keep this species distinct from NOx."
+          amount:
+            expression: "Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_actual_process_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_carbon_monoxide_to_air
+          role: "Carbon monoxide from onsite process gas firing"
+          name: "Carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material actual burner release where representative outlet measurements or a compatible factor establish it. Keep cooking and combustion measurements distinct before checking outlet overlap."
+          amount:
+            expression: "Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_actual_process_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
+            ranges: []
+        - row_id: gas_nox_to_air
+          role: "Nitrogen oxides from onsite process gas firing"
+          name: "Nitrogen oxides as nitrogen dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include material actual burner releases with a verified NO2 reporting basis and actual device and control fit."
+          amount:
+            expression: "Divide the net released mass in kg by the matched cohort's positive first-accepted net food mass."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_actual_process_gas
+              source_ids:
+                - epa-ap42-natural-gas-combustion
             ranges: []
 allocation_rules:
   - rule_id: direct_then_shared
@@ -626,6 +702,18 @@ dataset_production:
       site_scope: "Site gate and evidenced treatment interfaces"
       aggregation_rule: "Apply the same covered cohort and avoid adding internal transfers, treated outflows or offsite emissions twice."
       quality_evidence: "Discharge and transfer records, treatment receipt, stated gaps"
+    - protocol_id: cp_actual_process_gas
+      process_id: "canning_order"
+      flow_role: "Actual gas supply, firing and emissions"
+      record_type: "Supply, meter, equipment and order logs, outlet monitoring or factor record"
+      raw_fields: "fuel grade, composition and carbon origin, device and outlet, heat role and cohort, reference gas volume or heating value, actual firing and duty, controls, nonburn fate, species and coverage or factor"
+      collection_method: "Separate direct onsite heat, onsite steam generation and purchased heat. Reconcile burn and nonburn fates by device and interval and match release evidence."
+      unit: "Documented m³ or MJ and released kg"
+      frequency: "Actual operating and monitoring intervals"
+      temporal_coverage: "Matched accepted cohort, including attributable rework and carryover"
+      site_scope: "Actual heating device and final outlet"
+      aggregation_rule: "per 1 kg reference flow"
+      quality_evidence: "Gas and firing records, outlet and meter coverage, representative measured release or compatible factor"
   calculation_rules:
     - id: calc_net_food
       applies_to: "Accepted sealed output"
@@ -671,6 +759,28 @@ dataset_production:
         - "meter boundaries"
       output: "Attributable actual utility or cleaning pool quantity with evidence"
       source_ids:
+        - eu-jrc-fdm-2019
+    - id: calc_process_gas_supply
+      applies_to: "natural_gas_input; steam_input"
+      rule: "On common conditions reconcile opening stock and receipts with actual burn, nonburn paths, other use, returns and ending stock by device. Use burner readings as burned fuel only during evidenced firing with downstream purge, bypass, return and other nonburn fates resolved. Include actual burn and documented attributable losses in gas supply and trace loss fate. Distinguish onsite direct heat and onsite steam generation from purchased steam. Keep onsite steam internal. Attribute under calc_shared_pools."
+      inputs:
+        - cp_actual_process_gas
+        - cp_metering
+        - calc_shared_pools
+      output: "Attributable gas supply volume and actual burn by device"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
+        - eu-jrc-fdm-2019
+    - id: calc_process_gas_release
+      applies_to: "Species from actual gas firing"
+      rule: "Prefer representative measured mass by species, outlet and interval, or integrate concentration and flow at compatible volume conditions, wet or dry basis and any oxygen correction. For uncovered burning multiply actual fuel burned by the factor applicable to fuel, equipment, duty and controls. Convert to the required standard volume or higher/lower heating value and retain uncertainty. Verify fossil carbon origin and record other evidenced fractions separately. Count common-outlet species once. Use supply-only natural gas background when onsite exhaust is inventoried separately, and keep combustion covered by purchased steam separate. Exclude nonburn losses from combustion estimates. Normalize through calc_normalize with positive M."
+      inputs:
+        - cp_actual_process_gas
+        - calc_process_gas_supply
+        - calc_net_food
+      output: "Attributable kg by actual outlet and substance"
+      source_ids:
+        - epa-ap42-natural-gas-combustion
         - eu-jrc-fdm-2019
   data_quality_requirements:
     - id: dq_route_title
@@ -738,13 +848,17 @@ data_sources:
     type: "official_guidance"
     reference: "[Agreste EAPC 2021 IAA questionnaire, p. 2](https://agreste.agriculture.gouv.fr/agreste-web/download/methode/S-EAPC-2021/EAPC_2021_questionnaire_20220201.pdf#page=2)"
     used_for: "Definition of physically supplied raw materials and separate remuneration in subcontract manufacture."
+  - id: "epa-ap42-natural-gas-combustion"
+    type: "official_guidance"
+    reference: "[US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2"
+    used_for: "Stationary combustion species and factor bases. Applicability depends on actual heat equipment, duty and controls."
   - id: "eu-jrc-fdm-2019"
     type: "official_guidance"
     reference: "[European Commission JRC, Food, Drink and Milk Industries BREF, 2019](https://eippcb.jrc.ec.europa.eu/reference/food-drink-and-milk-industries)"
     used_for: "Food manufacture resource accounting, separate energy and water systems and waste and wastewater inventory context."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c32603d13f1fb85fcc81e3c3d82c255815229645acf849357cf5f4a192f6974b"
+  source_sha256: "sha256:d0f08aef4338aab12b3b996869f191ad41d2d7b718bb06b808d1c4e43c5fb7c9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6886"
@@ -795,16 +909,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24641"
+    - unit_id: "normative_27915"
       family: "allocation"
       span:
         start:
-          offset: 24641
-          line: 426
+          offset: 27915
+          line: 486
           column: 1
         end:
-          offset: 26664
-          line: 434
+          offset: 29938
+          line: 494
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `direct_then_shared` | Shared utilities and cleanup | Prefer direct lot or campaign metering and subdivide distinct load and cleaning pools. For each remaining shared pool, use a measured causal driver over every job served during the same period. Suitable drivers include attributable thermal duty for a common heat pool, metered equipment electricity or load-weighted run time for shared electric equipment, and measured cleaning-water volume or cleaning time for comparable cleaning events. Preserve the full pool, total driver, covered cohort and rationale. Use neither sales value nor the manufacturing fee as a utility driver. | eu-jrc-fdm-2019 |\n| `disjoint_energy_pools` | Electricity, delivered heat, fuel and cooling | Reconcile submeter shares to plant imports. A submetered cooking or cooling load already in purchased electricity is a share of the same import. Attribute heating fuel and purchased steam to separate imports. Treat on-site steam and recovered heat as internal transfers with their generating inputs allocated once. For shared cooling or heat support, disclose the assigned meter and driver separately. Hold allocation when the pools overlap or the driver has no supporting observations. | eu-jrc-fdm-2019 |\n| `failed_work_and_fates` | Unsuccessful work, recoveries and additional outputs | Assign supported setup and failed-attempt inputs and treatment burdens to the eligible order that incurred them. A corrected jar earns accepted mass only at its first authorized conforming release. Document rejection, approved internal rework and treatment fate without separate output credit. Any independently verified valuable co-output needs an explicit ownership, function and allocation decision before association with the service. The returned dish represents physical custody of the service outcome and carries no coproduct allocation. | bateleur-toll-canning; eu-jrc-fdm-2019 |\n\n"
       headings:
@@ -823,12 +937,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24641
-              line: 426
+              offset: 27915
+              line: 486
               column: 1
             end:
-              offset: 24681
-              line: 426
+              offset: 27955
+              line: 486
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -843,16 +957,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34485"
+    - unit_id: "normative_40319"
       family: "validation"
       span:
         start:
-          offset: 34485
-          line: 464
+          offset: 40319
+          line: 527
           column: 1
         end:
-          offset: 36417
-          line: 473
+          offset: 42251
+          line: 536
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_eligibility` | Scope and contract | Require one predeclared fully cooked, preserved, sealed ratatouille specification with at least two distinct main vegetables and a documented nonprocessor owner of traceable main inputs, work in progress and entire finished lot. Require the matched invoice, segregated principal intake and authorized first release. Reject processor-owned goods, substitution and incompatible product or processing scope. Mark unresolved title, fee or missing release evidence as inconclusive and stop applicability approval. | unsd-cpc30-2025; unsd-isic4-1075; bateleur-toll-canning |\n| `validate_denominator` | Reference flow and lot ledger | Verify the sole accepted service reference is positive net kg with measured tare and a unique lot release. Reconcile original and corrected releases, held or rejected quantities, returned stock and authorized rework. Reject a nominal pack weight or gross mass used as the denominator without corresponding measurements. | bateleur-toll-canning |\n| `validate_exchange_basis` | Inventory and allocation | Check common cohort, net food denominator, meter coverage and units, and reconciliation of utility partitions and material stock. Require separate measured or supported quantities and identified fates for distinct exchanges. Mark unresolved material residuals or unsupported shared drivers as inconclusive. | eu-jrc-fdm-2019 |\n| `validate_dataset_links` | Linking and validation coverage | A native service or exchange UUID requires a verified identity, compatible property and unit basis. Confirm case-specific background links and list checks performed, skipped checks, findings and coverage. Confirm no double counting of the food supply, physically returned product, internal energy or separately modeled treatment. | unsd-cpc30-2025; eu-jrc-fdm-2019 |\n\n"
       headings:
@@ -871,12 +985,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34485
-              line: 464
+              offset: 40319
+              line: 527
               column: 1
             end:
-              offset: 34507
-              line: 464
+              offset: 40341
+              line: 527
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -947,93 +1061,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "direct_then_shared"
       identity_kind: "explicit"
-      unit_id: "normative_24641"
+      unit_id: "normative_27915"
       source_span:
         start:
-          offset: 24754
-          line: 430
+          offset: 28028
+          line: 490
           column: 1
         end:
-          offset: 25408
-          line: 430
+          offset: 28682
+          line: 490
           column: 655
     - pointer: "/allocation_rules/1"
       rule_id: "disjoint_energy_pools"
       identity_kind: "explicit"
-      unit_id: "normative_24641"
+      unit_id: "normative_27915"
       source_span:
         start:
-          offset: 25409
-          line: 431
+          offset: 28683
+          line: 491
           column: 1
         end:
-          offset: 25991
-          line: 431
+          offset: 29265
+          line: 491
           column: 583
     - pointer: "/allocation_rules/2"
       rule_id: "failed_work_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_24641"
+      unit_id: "normative_27915"
       source_span:
         start:
-          offset: 25992
-          line: 432
+          offset: 29266
+          line: 492
           column: 1
         end:
-          offset: 26662
-          line: 432
+          offset: 29936
+          line: 492
           column: 671
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_34485"
+      unit_id: "normative_40319"
       source_span:
         start:
-          offset: 34580
-          line: 468
+          offset: 40414
+          line: 531
           column: 1
         end:
-          offset: 35196
-          line: 468
+          offset: 41030
+          line: 531
           column: 617
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_34485"
+      unit_id: "normative_40319"
       source_span:
         start:
-          offset: 35197
-          line: 469
+          offset: 41031
+          line: 532
           column: 1
         end:
-          offset: 35601
-          line: 469
+          offset: 41435
+          line: 532
           column: 405
     - pointer: "/validation_rules/2"
       rule_id: "validate_exchange_basis"
       identity_kind: "explicit"
-      unit_id: "normative_34485"
+      unit_id: "normative_40319"
       source_span:
         start:
-          offset: 35602
-          line: 470
+          offset: 41436
+          line: 533
           column: 1
         end:
-          offset: 35985
-          line: 470
+          offset: 41819
+          line: 533
           column: 384
     - pointer: "/validation_rules/3"
       rule_id: "validate_dataset_links"
       identity_kind: "explicit"
-      unit_id: "normative_34485"
+      unit_id: "normative_40319"
       source_span:
         start:
-          offset: 35986
-          line: 471
+          offset: 41820
+          line: 534
           column: 1
         end:
-          offset: 36415
-          line: 471
+          offset: 42249
+          line: 534
           column: 430
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1062,27 +1176,27 @@ normative_context:
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24641"
+      unit_id: "normative_27915"
       source_span:
         start:
-          offset: 24641
-          line: 426
+          offset: 27915
+          line: 486
           column: 1
         end:
-          offset: 24681
-          line: 426
+          offset: 27955
+          line: 486
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34485"
+      unit_id: "normative_40319"
       source_span:
         start:
-          offset: 34485
-          line: 464
+          offset: 40319
+          line: 527
           column: 1
         end:
-          offset: 34507
-          line: 464
+          offset: 40341
+          line: 527
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1091,5 +1205,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c32603d13f1fb85fcc81e3c3d82c255815229645acf849357cf5f4a192f6974b"
-  generated_content_sha256: "sha256:43ddbc126e4fd13d921696983d43e32626211c677d248df5640f2983bb6ab5c9"
+    sha256: "sha256:d0f08aef4338aab12b3b996869f191ad41d2d7b718bb06b808d1c4e43c5fb7c9"
+  generated_content_sha256: "sha256:d7f62ed014881e4e5907dda8a2c0888d379a4339e2b6ee8beaf504af392f1f88"

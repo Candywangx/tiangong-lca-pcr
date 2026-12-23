@@ -95,7 +95,7 @@ Apply an exchange only where the workshop documents that flow. The material and 
 
 ###### Polyvinyl acetate emulsion wood adhesive (`pva_wood_adhesive`)
 
-Use this row only where the supplier identifies the actual formulation as polyvinyl acetate emulsion. Keep distinct purchased formulations separate.
+Use this row only for the actual recorded polyvinyl acetate emulsion formulation approved for the declared original-chair joint and actually consumed. Match the supply identity and lot to the eligible repair episode and attempt. Keep distinct formulations separate.
 
 - Selected flow: Polyvinyl acetate emulsion wood adhesive
 - Flow property / unit: Mass / kg
@@ -148,6 +148,21 @@ Include separately supplied mains water only if used for the eligible workshop s
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
+
+###### Separately issued cloth for wet joint adhesive cleanup (`joint_pva_cleanup_cloth_in`)
+
+Use for an identified cloth actually issued separately to remove wet PVAc during the approved joint-only repair. Record its actual supplied material, reusable status and dry net mass basis. Attribute reusable stock over observed use and keep premoistened products separate under their actual supplied identities.
+
+- Selected flow: Cleaning cloth for wet PVAc joint adhesive
+- Flow property / unit: Mass / kg
+- Amount rule: Measured or supported attributed dry cloth supply mass for the eligible closed cohort divided by A.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `chair_cleanup_and_outlet`
+- Sources: `veritas-chair-joint-cleanup`; `ghgp-product-allocation`
 
 #### Outputs
 
@@ -239,6 +254,55 @@ Apply only to separately identified cured polyvinyl acetate residue. Keep remove
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ghgp-product-allocation`
 
+###### Separately discarded PVAc-contaminated joint cleanup cloth (`discarded_pva_joint_cleanup_cloth`)
+
+Use only for the actual used cloth separately weighed and transferred as waste with a documented receiver. Report net mass in its transfer condition. Keep cloth held for reuse, returned for laundering or already included in a weighed mixed waste shipment on its observed disposition. Adhesive and liquid retained on the cloth stay with the measured waste and its constituent ledger.
+
+- Selected flow: Discarded PVAc-contaminated chair joint cleanup cloth
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable independently measured net waste mass at actual handoff divided by A.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `chair_cleanup_and_outlet`
+- Sources: `veritas-chair-joint-cleanup`; `ghgp-product-allocation`
+
+###### PVAc joint cleanup wastewater transferred for treatment (`pva_joint_cleanup_wastewater_to_treatment`)
+
+Use only for measured wastewater actually leaving the workshop for a verified treatment route after eligible wet cleanup. Identify actual composition, discharge or collection point, conduit or separate dispatch, and first treatment recipient. Keep water retained in wipes, internal reuse and directly evidenced releases to the environment separate. A damp cloth alone establishes no liquid discharge.
+
+- Selected flow: PVAc chair joint cleanup wastewater to treatment
+- Flow property / unit: Volume / m3
+- Amount rule: Independently measured or reconciled attributable m3 actually transferred for treatment divided by A.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `chair_cleanup_and_outlet`
+- Sources: `veritas-chair-joint-cleanup`; `ghgp-product-allocation`
+
+##### Elementary flows
+
+###### Filterable PM10 from verified joint wood preparation released outdoors (`joint_prep_filterable_pm10_air`)
+
+Use only for measured final outdoor filterable PM10 attributed to actual permitted bare-hardwood joint or dowel preparation. Match the operation and sampled portion to the declared repair and its ventilation and capture state. Distinguish any independently evidenced adhesive-bearing dust in the source record. Captured dust, indoor samples and a missing wood-balance quantity do not measure this release.
+
+- Selected flow: Filterable PM10 from hardwood chair joint preparation to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable final outdoor filterable PM10 mass divided by A.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `chair_cleanup_and_outlet`
+- Sources: `osha-wood-dust-supplement`; `epa-method-201a`
+
+Record a named volatile constituent or direct water release only when identity, attributable release quantity and actual receiving environment are verified for this operation. Adhesive product information may establish the substance but does not measure its release. Report capture-only, no-liquid and unmeasured cases using their observed evidence.
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -257,6 +321,7 @@ Apply only to separately identified cured polyvinyl acetate residue. Keep remove
 | chair_supply_ledger | chair_joint_repair | Incremental material evidence | Stock issue, returns and net-weighing record | Episode, attempt, material identity and formulation or wood species if known, lot, container tare, gross mass, issue and reusable return, measurement condition | Weigh net supply issues and unused returns or measure attributable stock depletion using matched tared container readings. Check wood-piece counts and verified lot mass where used. | kg, pieces | Each material lot, issue, return or episode weigh-back | Include supply events for all included closed-cohort attempts | Eligible operations at declared workshop | Independently sum net usage by lot and flow. Exclude intact returns and include discards already removed from stock as consumed material. | Purchase identity, formulation/specification, stock receipts, scale checks and conservation records |
 | chair_utility_ledger | chair_joint_repair | Measured or attributed electricity and supplied water | Meter, activity and workshop occupancy record | Meter ID, interval, before/after or logged load, job minutes, correction attempts, concurrent noncohort activities, shared load basis and meter coverage | Measure direct attributable electricity and water independently. Use actual readings and log each competing use of the shared pool. Record scale and uncertainty for measured proxies. | kWh, m3, hours | Each attributable event or shared meter interval | Cover all applicable activities through each included episode closure and align shared pool periods | Defined benches and shared circuits or water supplies | Assign direct loads once and split only remaining justified pools across their actual users. Reconcile attributed amounts to metered totals and mark gaps. | Meter boundary and coverage, calibrated readings, job times and reconciliation records |
 | chair_residual_ledger | chair_joint_repair | Waste, owner return and evidenced release | Segregation, weighing and custody record | Episode or interval, origin, composition, measured condition, tare and mass, retained or returned status, tag, receiver and receipt or closing stock, any substance and compartment evidence | Weigh separately identified residues and link to custody or destination evidence. Keep captured material separate from release records. Record unknown or mixed streams without guessing composition or destination. | kg | Each waste transfer or stock movement and each relevant measurement interval | Same closed-cohort activities with subsequent retained stock or receiver reconciliation | Shop segregation and documented first receiving point | Sum independent physical streams and reconcile stock and transfers. Separate old and newly supplied materials on available evidence. | Scales and resolution, dated receiver receipt or stock tag, owner return record and direct release evidence where applicable |
+| chair_cleanup_and_outlet | chair_joint_repair | Wet adhesive cleanup supplies, actual waste and independently measured dust release | Issue, cleaning, transfer, capture and outlet record | Episode, joint and attempt, approved product and lot, cloth condition and dry supply mass, reuse/disposition, actual cleanup water intake and measured volume out, stream identity, tare or density basis, first treatment party or environmental outlet, capture/recirculation and operating state, sampled fraction and concentration/mass, discharge volume, interval and detection limits | Link actual use and measured receiving fates to the same eligible preparation or cleanup. Identify separate cloth/liquid fates, and distinguish outdoor sampling from captured or room dust. Keep shared or uncertain coverage documented. | kg, L or m3, mg/m3 and compatible m3 | Each separate issue or use, transfer and monitored interval | Same closed eligible episodes and corresponding cleanup, waste and outlet periods | Declared workshop and documented treatment or outdoor receiving point | per reference flow | Verified item and adhesive records, measured amount, receiver or outlet evidence, time and source reconciliation |
 
 ### Calculation Rules
 
@@ -265,7 +330,8 @@ Apply only to separately identified cured polyvinyl acetate residue. Keep remove
 | calc_accepted_outputs | accepted_joint_repair | Within the declared intake cohort and cut-off, let A be the distinct eligible original chair episodes with a matched paid repair order and settlement record, passed release check and documented first workshop handback. Join attempts by episode and chair identifiers. Closed failed or open episodes add no outputs. Require A greater than zero. | chair_job_ledger, matched fee, defect, acceptance and handback | A Item(s) | fizz-repair-terms; chair-repair-shop |
 | calc_net_material | chair_joint_repair | Use issued net kg less reusable returned net kg, or equivalent measured net depletion, for each material line. Keep actual adhesive as supplied, count rejected new materials in issues, and avoid adding measured discarded masses again as purchases. Track old and newly supplied components separately. | chair_supply_ledger, chair_residual_ledger, net issue and return records | Consumed kg by supplied flow, before normalization | chair-repair-shop; ghgp-product-allocation |
 | calc_attributed_utilities | chair_joint_repair | Assign direct readings, subtract portions already assigned from a shared pool, then for each interval add the remainder times the supported episode driver divided by total driver across all users in that interval. Treat electricity and water independently. Require a positive applicable driver total and preserve separate electricity and water units. | chair_utility_ledger, meter quantities, site-specific allocation evidence | Attributed kWh and m3 per episode before normalization and disclosed unattributed quantities | ghgp-product-allocation |
-| calc_cohort_inventory | chair_joint_repair | For each flow, divide the summed burdens for all eligible closed episodes in the same intake cohort and cut-off, including failed jobs and pre-handoff retries, by A. Account separately for open episodes and their burdens through the cut-off and withhold their quantities from this calculation. Recalculate after closure or disclose any partial coverage. Never estimate zero from a missing record. | A, chair_job_ledger, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger | Each applicable resource or residual amount per Item(s) with cohort coverage | ghgp-product-allocation |
+| calc_joint_cleanup_fates | Separate cloth supply and discard, PVAc cleanup wastewater and actual outdoor PM10 | Keep cloth issues and usable returns on a net dry basis; allocate a reusable article's attributable input once over evidenced uses. Record each separate waste transfer as measured net mass or gross less matched tare. For wastewater to treatment sum measured actual discharge volumes or divide matched net mass by verified density and convert to m3 once. Reconcile supplied water and water in adhesive, reuse, liquid held or removed with cloth and documented losses on a consistent water basis without setting discharge equal to intake. For PM10 use independently measured outdoor mass or compatible concentration times actual discharged volume and convert mg to kg. Keep captured masses separate and leave any unsupported difference, composition or interval unresolved. Normalize the distinct cohort quantities once by A. | chair_cleanup_and_outlet, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger | Separated kg and m3 amounts and unresolved fates before cohort normalization | veritas-chair-joint-cleanup; osha-wood-dust-supplement; epa-method-201a; ghgp-product-allocation |
+| calc_cohort_inventory | chair_joint_repair | For each flow, divide the summed burdens for all eligible closed episodes in the same intake cohort and cut-off, including failed jobs and pre-handoff retries, by A. Account separately for open episodes and their burdens through the cut-off and withhold their quantities from this calculation. Recalculate after closure or disclose any partial coverage. Never estimate zero from a missing record. | A, chair_job_ledger, chair_supply_ledger, chair_utility_ledger, chair_residual_ledger, calc_joint_cleanup_fates | Each applicable resource or residual amount per Item(s) with cohort coverage | ghgp-product-allocation |
 
 ### Data Quality Requirements
 
@@ -304,4 +370,7 @@ Apply only to separately identified cured polyvinyl acetate residue. Keep remove
 | fizz-chair-cases | handbook | Fizz Repair Works, completed works, Dining Chair A and Fanett Chair examples. https://www.fizz-r.com/example/#article-2419-6-0-1 and https://www.fizz-r.com/example/#article-2419-1-0-151 | Existing chairs with loose frame or leg joints, identified repair work, indicative reference fees and custody durations |
 | fizz-repair-terms | handbook | Fizz Repair Works, Price List, Repair & Restoration and Delivery Area. https://www.fizz-r.com/price-list/ | Separate chair joint re-tightening, fabrication, upholstery and carriage prices and provider payment arrangements |
 | chair-repair-shop | handbook | The Chair Repair Shop, Repairs, Re-glue Chairs and Dining room chairs. https://peacefultimes.org/repairs | Dining-chair re-gluing as a distinct charged service, replacement of internal dowels if needed and policy for repeat work |
+| veritas-chair-joint-cleanup | handbook | [Veritas Chair Doctor Glue, material specifications and care/use](https://www.veritastools.ca/en-ca/shop/tools/supplies/adhesives/glue/30261-chair-doctor-glue) | Primary example of a PVA product for loose chair joints, damp-cloth excess removal and water cleaning of applicators. The actual product and fate require local evidence. |
+| osha-wood-dust-supplement | official_guidance | [OSHA, Wood Dust, Engineering Controls](https://www.osha.gov/etools/woodworking/production/wood-dust) | Demonstrates the distinction between generation and local capture during woodworking. It supplies no environmental release mass for chair repair. |
+| epa-method-201a | official_guidance | [US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | §§1–3 describe source and filterable aerodynamic PM10 measurement basis. No rate is supplied for this route. |
 | ghgp-product-allocation | standard | WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 8 and 9. https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf | Site data quality, subdivision, transparent causal allocation and consistent system boundaries |

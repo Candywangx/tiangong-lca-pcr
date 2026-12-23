@@ -166,6 +166,24 @@ process_inventory:
                 - universal-sec-2019
                 - ec-pef-2021
             ranges: []
+        - row_id: leaf_conditioning_water
+          role: "Supplied water for leaf conditioning"
+          name: "Supplied water for leaf conditioning"
+          flow_type: "product"
+          property_unit: "Volume / m3"
+          description: "Record fresh supplied water only where a dedicated meter or reconciled site record shows that it enters the covered leaf-conditioning mist. Confirm the actual source and treatment grade for any upstream link. Internal transfers or reused water are tracked in the water balance and add no fresh supply."
+          amount:
+            expression: "Attributable supplied water (m3) divided by the positive matched net packed-leaf reference mass Q (kg)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-tobacco-products-study-2006
+            ranges: []
       waste:
         []
       elementary:
@@ -371,6 +389,18 @@ dataset_production:
       site_scope: "Actual site supply and measured activity boundary"
       aggregation_rule: "Sum disjoint measurements per carrier, then allocate each measured shared remainder once and reconcile totals."
       quality_evidence: "Meter map, calibration, supply bills, driver and closure evidence"
+    - protocol_id: cp_conditioning_water
+      process_id: "toll_leaf"
+      flow_role: "Misting water, leaf moisture and verified heat carrier"
+      record_type: "Submeter, stage stock, moisture and equipment records"
+      raw_fields: "Order, stage and source grade; meter window, opening/closing supply or tank quantity; reused or transferred water, verified net leaf weights and matched wet-basis moisture at inlet and exit; actual thermal equipment, carrier, metering and supply coverage; observed residues, evaporation or drain/outlet"
+      collection_method: "Match dedicated water readings to conditioning, separately trace internal transfers and match concurrent net leaf weights and moisture. Verify heat technology and actual supplier or meter boundaries for the same covered run. Trace any distinct outlet to actual monitoring, treatment and receiver."
+      unit: "m3 water, kg leaf and wet-basis mass fraction; actual heat or energy record unit"
+      frequency: "Each matched conditioning interval and the stock/mass closure"
+      temporal_coverage: "Covered conditioned, reworked and accepted lots, with attributed shared load"
+      site_scope: "Conditioning to redrying and existing first release, through any implicated treatment or air/water interface"
+      aggregation_rule: "Sum disjoint fresh metered volumes or documented fresh withdrawals, retain internal circuits and stage transitions for balances, and assign shared utilities by documented physical support."
+      quality_evidence: "Meter and tare checks, moisture method, verified source and later water fate records"
     - protocol_id: cp_fates
       process_id: "toll_leaf"
       flow_role: "Physical waste transfer and direct outlets"
@@ -414,6 +444,18 @@ dataset_production:
       output: "Reconciled attributable numerator per carrier in its own unit"
       source_ids:
         - ec-pef-2021
+    - id: c_conditioning_water
+      applies_to: "Conditioning water and distinct redrying moisture fates"
+      rule: "Sum the attributable external fresh water actually supplied to the conditioning mist, using reconciled meter or verified withdrawals and inventory changes. Keep reused water and internal transfers within the process balance only. For a moisture balance, obtain water in each leaf quantity by multiplying the corresponding net mass by its measured wet-basis moisture fraction. Use verified density when converting the measured water volume to mass. Reconcile incoming leaf water and actual external additions with water in outgoing leaf, net stock change, measured or supported evaporation and other verified fates. Document unknown differences. Measure any actual wastewater or contact runoff separately at its receiving route and link only independently characterized outlet or transfer quantities. Keep all attributable raw totals on their own units for c_normalize."
+      inputs:
+        - cp_conditioning_water
+        - cp_receipt
+        - cp_release
+        - cp_stock
+        - cp_fates
+      output: "Attributable external supplied volume in m3 and separately reconciled leaf-water, evaporation and transfer quantities before normalization"
+      source_ids:
+        - epa-tobacco-products-study-2006
     - id: c_fate_load
       applies_to: "waste and direct emissions"
       rule: "Sum net transfers separately by material and actual treatment. Use validated integrated load for a named direct emission or integrate measured rate over the corresponding interval. Where deriving a load from concentration, multiply representative concentration by compatible measured outlet volume for that interval. Use one method per outlet and interval."
@@ -471,6 +513,11 @@ validation_rules:
     rule: "Verify stock and accrued burden continuity, cancelled internal movements, documented residual fates, disjoint utility assignment, actual supply and treatment boundaries and direct outlet coverage. Keep missing significant values, unresolved identities, incompatible measurements and unassigned shares visible as incomplete. Require site evidence for zero or absence."
     source_ids:
       - ec-pef-2021
+  - rule_id: v_conditioning_utilities
+    applies_to: "Conditioning water, redrying heat and water outlets"
+    rule: "Verify the actually measured fresh supply, its grade, any heat utility or onsite fuel and the matched cohort allocation. Where heat is used, link separately purchased heat by its verified scope or quantify actual onsite input and the independently supported emissions from its installed source, with each covered stage counted once. A dryer alone does not establish the heat carrier. Require separate source and destination records for evidenced wastewater and any dust-contact runoff, with actual outlet constituents and volume where applicable. Keep absent and unresolved paths explicit."
+    source_ids:
+      - epa-tobacco-products-study-2006
   - rule_id: v_linkage
     applies_to: "model and disclosure"
     rule: "Check that upstream customer leaf, individual packaging, operator activity, offsite treatment and direct site emissions each have one accounting owner. Record checks performed and skipped, evidence gaps and shared allocation sensitivity. Reject unsupported proxy claims from issuer revenue, volumes or shipment summaries."
@@ -511,9 +558,13 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng)"
     used_for: "Life-cycle inventory coverage and subdivision before evidence-based physical allocation."
+  - id: "epa-tobacco-products-study-2006"
+    type: "official_guidance"
+    reference: "[US EPA, Final Engineering Report: Tobacco Products Processing Detailed Study (2006), §3.2.4, printed pp. 3-11–3-12](https://www.epa.gov/sites/default/files/2015-09/documents/tobacco-products-processing-study_2006.pdf#page=26)"
+    used_for: "Actual misting in surveyed stemming/redrying and distinct possible dust-contact stormwater. The survey does not establish a current site-specific water source, flow or outlet."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:516104153be440f89a521f0a962d5efb1d07664420f951eb4f7dfd78004017e8"
+  source_sha256: "sha256:9c76f8960c805a611171fbd53dbf39743db5b41ad44ce6e6330ad199b59e5052"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7007"
@@ -564,16 +615,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18025"
+    - unit_id: "normative_18899"
       family: "allocation"
       span:
         start:
-          offset: 18025
-          line: 247
+          offset: 18899
+          line: 261
           column: 1
         end:
-          offset: 19533
-          line: 255
+          offset: 20407
+          line: 269
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | site exchanges | Assign dedicated attributable burdens directly. Reconcile parent and child measurements. Allocate only a measured shared remainder with a demonstrably causal physical driver covering all served activities during the same interval. Disclose the driver denominator, residual unallocated amount and material sensitivity. A material unsupported share prevents completeness. | ec-pef-2021 |\n| a_rework | stock and failed work | Carry physically matched quantities and their accrued exchange totals with stock across periods. Charge pre-release attempts and rework to the same lineage. Maintain permanently failed orders in a distinct zero-output ledger. Investigate traceable shared contributions and disclose any remaining failed or unallocated burdens without dividing by zero or spreading them to unrelated grades. | ec-pef-2021 |\n| a_outputs | leaf, stems and residues | The owner’s leaf output is the corresponding physical transfer with no second service contribution. Classify documented residual disposition before modelling treatment. Keep a separately marketed output, where evidenced, under explicit review for scope, materiality and multifunctionality before dataset use. Apply subdivision where possible and document supported physical allocation where needed. Do not assign substitution credits from waste diversion alone. | unsd-cpc3-2025; ec-pef-2021 |\n\n"
       headings:
@@ -592,12 +643,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18025
-              line: 247
+              offset: 18899
+              line: 261
               column: 1
             end:
-              offset: 18065
-              line: 247
+              offset: 18939
+              line: 261
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -612,18 +663,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28674"
+    - unit_id: "normative_32115"
       family: "validation"
       span:
         start:
-          offset: 28674
-          line: 288
+          offset: 32115
+          line: 304
           column: 1
         end:
-          offset: 30460
-          line: 297
+          offset: 34610
+          line: 314
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | applicability and factory release | Exclude orders showing processor ownership, a merchandise sale, farm first curing, another leaf type or separate post-release service. Treat missing title, actual separate fee, intake, lot genealogy or first factory acceptance records as incomplete. Check for duplicate and overlapping released sublots. | unsd-cpc3-2025; unsd-isic4-1200; universal-sec-2016; universal-sec-2019 |\n| v_reference | leaf_toll_service and physical leaf | Verify exactly one quantitative reference of 1 kg of service on a finite, positive, matched cohort Q. Verify calibrated net quantity, all tare, one grade and the as-released moisture report. Check that physical output, dry matter, gross packed mass, invoice mass and later handoff do not enter the denominator twice or replace Q. | universal-sec-2019; ec-pef-2021 |\n| v_coverage | balances and site inventory | Verify stock and accrued burden continuity, cancelled internal movements, documented residual fates, disjoint utility assignment, actual supply and treatment boundaries and direct outlet coverage. Keep missing significant values, unresolved identities, incompatible measurements and unassigned shares visible as incomplete. Require site evidence for zero or absence. | ec-pef-2021 |\n| v_linkage | model and disclosure | Check that upstream customer leaf, individual packaging, operator activity, offsite treatment and direct site emissions each have one accounting owner. Record checks performed and skipped, evidence gaps and shared allocation sensitivity. Reject unsupported proxy claims from issuer revenue, volumes or shipment summaries. | universal-sec-2009; universal-sec-2019; ec-pef-2021 |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_gate | applicability and factory release | Exclude orders showing processor ownership, a merchandise sale, farm first curing, another leaf type or separate post-release service. Treat missing title, actual separate fee, intake, lot genealogy or first factory acceptance records as incomplete. Check for duplicate and overlapping released sublots. | unsd-cpc3-2025; unsd-isic4-1200; universal-sec-2016; universal-sec-2019 |\n| v_reference | leaf_toll_service and physical leaf | Verify exactly one quantitative reference of 1 kg of service on a finite, positive, matched cohort Q. Verify calibrated net quantity, all tare, one grade and the as-released moisture report. Check that physical output, dry matter, gross packed mass, invoice mass and later handoff do not enter the denominator twice or replace Q. | universal-sec-2019; ec-pef-2021 |\n| v_coverage | balances and site inventory | Verify stock and accrued burden continuity, cancelled internal movements, documented residual fates, disjoint utility assignment, actual supply and treatment boundaries and direct outlet coverage. Keep missing significant values, unresolved identities, incompatible measurements and unassigned shares visible as incomplete. Require site evidence for zero or absence. | ec-pef-2021 |\n| v_conditioning_utilities | Conditioning water, redrying heat and water outlets | Verify the actually measured fresh supply, its grade, any heat utility or onsite fuel and the matched cohort allocation. Where heat is used, link separately purchased heat by its verified scope or quantify actual onsite input and the independently supported emissions from its installed source, with each covered stage counted once. A dryer alone does not establish the heat carrier. Require separate source and destination records for evidenced wastewater and any dust-contact runoff, with actual outlet constituents and volume where applicable. Keep absent and unresolved paths explicit. | epa-tobacco-products-study-2006 |\n| v_linkage | model and disclosure | Check that upstream customer leaf, individual packaging, operator activity, offsite treatment and direct site emissions each have one accounting owner. Record checks performed and skipped, evidence gaps and shared allocation sensitivity. Reject unsupported proxy claims from issuer revenue, volumes or shipment summaries. | universal-sec-2009; universal-sec-2019; ec-pef-2021 |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -640,12 +691,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28674
-              line: 288
+              offset: 32115
+              line: 304
               column: 1
             end:
-              offset: 28696
-              line: 288
+              offset: 32137
+              line: 304
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -716,93 +767,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_18025"
+      unit_id: "normative_18899"
       source_span:
         start:
-          offset: 18138
-          line: 251
+          offset: 19012
+          line: 265
           column: 1
         end:
-          offset: 18553
-          line: 251
+          offset: 19427
+          line: 265
           column: 416
     - pointer: "/allocation_rules/1"
       rule_id: "a_rework"
       identity_kind: "explicit"
-      unit_id: "normative_18025"
+      unit_id: "normative_18899"
       source_span:
         start:
-          offset: 18554
-          line: 252
+          offset: 19428
+          line: 266
           column: 1
         end:
-          offset: 18996
-          line: 252
+          offset: 19870
+          line: 266
           column: 443
     - pointer: "/allocation_rules/2"
       rule_id: "a_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_18025"
+      unit_id: "normative_18899"
       source_span:
         start:
-          offset: 18997
-          line: 253
+          offset: 19871
+          line: 267
           column: 1
         end:
-          offset: 19531
-          line: 253
+          offset: 20405
+          line: 267
           column: 535
     - pointer: "/validation_rules/0"
       rule_id: "v_gate"
       identity_kind: "explicit"
-      unit_id: "normative_28674"
+      unit_id: "normative_32115"
       source_span:
         start:
-          offset: 28769
-          line: 292
+          offset: 32210
+          line: 308
           column: 1
         end:
-          offset: 29195
-          line: 292
+          offset: 32636
+          line: 308
           column: 427
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_28674"
+      unit_id: "normative_32115"
       source_span:
         start:
-          offset: 29196
-          line: 293
+          offset: 32637
+          line: 309
           column: 1
         end:
-          offset: 29615
-          line: 293
+          offset: 33056
+          line: 309
           column: 420
     - pointer: "/validation_rules/2"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_28674"
+      unit_id: "normative_32115"
       source_span:
         start:
-          offset: 29616
-          line: 294
+          offset: 33057
+          line: 310
           column: 1
         end:
-          offset: 30043
-          line: 294
+          offset: 33484
+          line: 310
           column: 428
     - pointer: "/validation_rules/3"
-      rule_id: "v_linkage"
+      rule_id: "v_conditioning_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_28674"
+      unit_id: "normative_32115"
       source_span:
         start:
-          offset: 30044
-          line: 295
+          offset: 33485
+          line: 311
           column: 1
         end:
-          offset: 30458
-          line: 295
+          offset: 34193
+          line: 311
+          column: 709
+    - pointer: "/validation_rules/4"
+      rule_id: "v_linkage"
+      identity_kind: "explicit"
+      unit_id: "normative_32115"
+      source_span:
+        start:
+          offset: 34194
+          line: 312
+          column: 1
+        end:
+          offset: 34608
+          line: 312
           column: 415
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -831,27 +895,27 @@ normative_context:
           column: 261
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18025"
+      unit_id: "normative_18899"
       source_span:
         start:
-          offset: 18025
-          line: 247
+          offset: 18899
+          line: 261
           column: 1
         end:
-          offset: 18065
-          line: 247
+          offset: 18939
+          line: 261
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28674"
+      unit_id: "normative_32115"
       source_span:
         start:
-          offset: 28674
-          line: 288
+          offset: 32115
+          line: 304
           column: 1
         end:
-          offset: 28696
-          line: 288
+          offset: 32137
+          line: 304
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -860,5 +924,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:516104153be440f89a521f0a962d5efb1d07664420f951eb4f7dfd78004017e8"
-  generated_content_sha256: "sha256:265b1c41995d998f80bf5ff4aa4e1c433324b3b163b286b034b00d1ba8e9580b"
+    sha256: "sha256:9c76f8960c805a611171fbd53dbf39743db5b41ad44ce6e6330ad199b59e5052"
+  generated_content_sha256: "sha256:eacc92bed1825889c28a2e56f253d75ec2491dd1651ea8fe81d65d1efc141f84"

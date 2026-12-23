@@ -181,11 +181,11 @@ Cover service-related purchased electricity at the declared rearing unit.
 
 ###### Diesel fuel (`diesel_fuel`)
 
-Account for the purchased fuel supplied to and consumed in service equipment.
+Record diesel supplied for actual eligible on-site equipment duty. Use measured burned fuel and documented attributable pre-use handling loss on the supply side once. Keep idle periods, cleaning, feeding, bedding and manure work tied to the matched cohort where actual.
 
 - Selected flow: Diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: Record actual litres used in included equipment. Separate fuel for forage production inventoried in a linked supply process and off-site animal transport.
+- Amount rule: Record attributable litres from actual equipment use and evidenced unburned loss once. Exclude unused returns, carryover, forage production already in a linked supply process, and off-site animal transport.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -271,6 +271,21 @@ Include only a separately collected and evidenced washwater route.
 - Evidence kind: `source_rule`
 - Sources: `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure`
 
+###### Separately discarded grass silage feed refusals (`grass_silage_refusal_to_treatment`)
+
+Use only for weighed, identifiable grass silage refusals actually segregated and sent to a documented receiver as waste. Keep as-fed mass and representative dry matter by actual lot. Return or reuse remains a stock or custody event. Refusals mixed into slurry, bedding or a managed solid stream follow that actual stream once. Distinguish refused feed from animal intake and excreted manure nitrogen.
+
+- Selected flow: Separately discarded grass silage feed refusals
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_manure_n_and_refusals`
+- Sources: heifer-grass-silage-intake-study, cafre-contract-heifer-rearing-2020
+
 ###### Heifer carcass sent to treatment (`carcass_to_treatment`)
 
 Assign the documented treatment route for an in-scope loss of an animal.
@@ -335,12 +350,147 @@ Attribute combustion emissions to the actual equipment duty in the service bound
 
 - Selected flow: Fossil carbon dioxide from on-site diesel combustion to air
 - Flow property / unit: Mass / kg CO2
-- Amount rule: Use measured or calculated fossil CO2 for actual included fuel combustion where the linked equipment or fuel dataset leaves combustion at this gate.
+- Amount rule: Use source-separated CO2 for the verified fossil portion of actual burned fuel. Track any biogenic fuel or evidenced reagent carbon separately, and reconcile coverage before using a complete fuel-use supply activity or tailpipe measurement.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
+
+###### Ammonia from heifer manure and pasture deposition to air (`manure_ammonia_air`)
+
+Use for independently supported NH3 emitted from the actual eligible housing, storage or documented pasture deposition stage. Identify each stage and exposure or control, and count its released mass once. Where modeled, use an applicable species-specific nitrogen-flow method. Joint volatilized NH3 plus NOx as N is retained for indirect N2O evidence and does not determine NH3 by itself.
+
+- Selected flow: Ammonia from heifer manure and pasture deposition to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_manure_n_and_refusals`
+- Sources: eea-2023-manure-nh3, ipcc-2019-livestock-manure, ipcc-2019-managed-soils
+
+###### Measured manure-derived nitrate discharged to freshwater (`manure_nitrate_to_freshwater`)
+
+Use only when a specific nitrate result and quantity establish an attributable direct crossing to freshwater from the declared rearing service. Match the outlet or documented runoff event to actual volume and source contribution. A transfer for wastewater treatment or aggregate leached nitrogen does not establish this species release.
+
+- Selected flow: Measured manure-derived nitrate discharged to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_manure_n_and_refusals`
+- Sources: ipcc-2019-livestock-manure, ipcc-2019-managed-soils
+
+###### Methane from on-site diesel equipment to air (`rearing_diesel_ch4_air`)
+
+Use for independently supported exhaust methane from actual in-scope equipment duty. Record actual fuel, engine and control coverage and the verified carbon origin when resolved. Keep enteric and manure methane separate.
+
+- Selected flow: Methane from on-site diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: ipcc-nonroad-diesel-2006
+
+###### Nitrous oxide from on-site diesel equipment to air (`rearing_diesel_n2o_air`)
+
+Use for verified engine and applicable aftertreatment N2O with a representative test or documented source-specific nonroad method. Keep animal and soil pathway records separate.
+
+- Selected flow: Nitrous oxide from on-site diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: ipcc-nonroad-diesel-2006
+
+###### Carbon monoxide from on-site diesel equipment to air (`rearing_diesel_co_air`)
+
+Use only for matched measured or justified source-specific nonroad CO from eligible on-site equipment and actual work and control state.
+
+- Selected flow: Carbon monoxide from on-site diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: epa-nonroad-diesel-rearing
+
+###### Nitrogen oxides as NO2 from on-site diesel equipment to air (`rearing_diesel_nox_air`)
+
+Use a compatible source-specific NOx result for actual on-site equipment on the documented NO2 mass basis. Keep manure-volatilized nitrogen separately identified for its own pathways.
+
+- Selected flow: Nitrogen oxides as NO2 from on-site diesel equipment to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: epa-nonroad-diesel-rearing
+
+###### Diesel equipment exhaust PM2.5 to air (`rearing_diesel_exhaust_pm25_air`)
+
+Use only for the supported exhaust fraction with aerodynamic diameter at most 2.5 micrometres from actual equipment. Match controls and active duty. Keep fodder, bedding, yard and field dust separate.
+
+- Selected flow: Diesel equipment exhaust PM2.5 to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: epa-nonroad-diesel-rearing
+
+###### Sulfur dioxide from on-site diesel combustion to air (`rearing_diesel_so2_air`)
+
+Use actual measured exhaust SO2 or an applicable source method with verified burned fuel sulfur and partition. Keep unburned storage or handling loss and particle-bound sulfur separate.
+
+- Selected flow: Sulfur dioxide from on-site diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: epa-nonroad-diesel-rearing
+
+###### Biogenic carbon dioxide from on-site diesel fuel combustion to air (`rearing_diesel_biogenic_co2_air`)
+
+Use where documented combusted fuel contains demonstrable biogenic carbon. Determine the biogenic carbon mass basis and oxidation from relevant evidence. Reconcile separately reported origins with the actual fuel-origin total.
+
+- Selected flow: Biogenic carbon dioxide from on-site diesel fuel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable recorded mass per reference flow.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_rearing_diesel`
+- Sources: ipcc-nonroad-diesel-2006
 
 ## 7. Allocation and Co-product Handling
 
@@ -361,6 +511,8 @@ Link site ledgers by contract, cohort, animal and interval. Formally link indivi
 | cp_custody | heifer_rearing | Contract, animal identity, custody and acceptance | Contract and animal event ledger | contract_id; owner_id; rearer_id; cohort_id; animal_id; age; weaning_record; entry_gate; entry_time; pen_or_parcel; body_weight_kg; scale_id; weight_time; development_method; development_result; exit_gate; exit_time; exit_status; disposition_id; receiver_id; acceptance_id; linked_attempt | Reconcile owner, rearer and every animal ID. Verify custody intervals and applicable contract criteria against the matched entry and exit live weights and measured development evidence. Record authorized acceptance or the actual exception fate and link repeat attempts. | Item(s); kg; d | Each intake, movement, weighing, exception and handback | Intake through accepted handback or other actual closure | Declared rearing unit and matching handback gate | Reconcile grouped outcomes and distinct animal-days within cohort | Signed contract, tag record, scale verification and acceptance or disposition evidence |
 | cp_feed_bedding | heifer_rearing | Feed and bedding supply and use | Materials and stock ledger | cohort_id; interval; pen_or_parcel; supplier; provider_party; product; lot_id; mass_as_fed; dm_fraction; refusal; loss; opening_stock; received; returns; closing_stock; bedding_used; forage_method | Use scale, supplier and inventory records for each actual product. Separate intake and losses from issued feed. Record a traceable same-lot dry-matter fraction. For grazing record forage supply and product-specific intake estimates with calculation evidence. | kg as-fed; kg DM | Each material movement, measurement and grazing interval | Matched in-gate cohort and attributable supply periods | Included pens, parcels and linked forage supply activities | Balance each lot. Summarize by attributable cohort and type of use. | Weigh tickets, supplier records, dry-matter evidence, inventories and parcel records |
 | cp_site_utilities | heifer_rearing | Water, electricity, fuel and shared loads | Meter and equipment records | cohort_id; site_id; source; meter_id; reading_start; reading_end; time_start; time_end; multiplier; fuel_grade; litres; task; measured_pool; causal_driver; other_share | Read matched meters or checked equipment records. Document measured duty power and time for common electricity loads. Reconcile fuel issues with equipment use and record each water supply separately. | m3; kWh; L | Each matched interval and fuel issue | Actual custody, setup and attributable closeout | Included equipment and documented common source pools | Sum dedicated use and nonoverlapping shares of common loads | Meter map and readings, fuel records, task logs and pool reconciliation |
+| cp_manure_n_and_refusals | heifer_rearing | Feed refusals and site N pathways by actual fate | Feed weighings and dry-matter samples, manure stock and transfer ledger, site and laboratory records | Cohort, housing or pasture intervals, feed lot and offered and refused mass and dry matter, reuse or waste receiver, manure route ID, stage deposits, volatile solids and excreted N and TAN basis, additional N entering residue streams, stock and transfers, assigned mass, pathway, actual destination or release, identified substance, volume or outlet flow, test basis and uncertainty | Trace refusals by physical state and disposal. Follow measured or defensibly estimated excretion N by distinctly housed and grazed periods. Track housing and store N after losses, internal transfers and terminal destination. For environmental release collect compound-resolved measurements or an applicable species-specific nitrogen flow estimate with actual system and receiving basis. | kg as-fed, kg DM, kg N, kg substance, m3 | Each relevant feed issue and collection, source interval, stock cutoff and residual handoff | Actual matched cohort, with attributable closeout and separately evidenced treatment boundary | Included housing, actual pasture and stores, first transfer and documented direct receiving points | per reference flow | Weigh and dry-matter evidence, nitrogen balance and field assignment, receiving records, analyte and method and uncertainty |
+| cp_rearing_diesel | heifer_rearing | Equipment fuel supply and actual combustion | Engine, supplier, refill, meter, stock and operation evidence | Equipment ID, engine class, age and power, actual work and idle by task, fuel batch and grade or blend, density and lower heating value, sulfur and carbon origin, opening and closing stock, receipts or transfers, measured actual fuel use and handling loss, controls and active aftertreatment, supplier coverage, emission method | Reconcile actual engine burn and evidenced unburned loss against stock, refunds and shared tasks. Verify a representative source test or match factor to actual engine and operating and control state. Separate any independently modeled forage work or animal transport and match each eligible equipment load to the same cohort. | L, kg, MJ, kWh of work, h | Each refill, task and matched operating state or measurement interval | Same custody and eligible closeout period as the qualified cohort | Only actual included on-site machines and fuel handling points | per reference flow | Verified meters, stock and tasks, supplier specifications, actual engine and emission evidence and boundary overlap checks |
 | cp_fates_emissions | heifer_rearing | Residual destination and measured or estimated emissions | Route, stock and emissions ledger | cohort_id; interval; housing_or_pasture; stream_id; state; opening_stock; generation; closing_stock; gross; tare; volume; density; animal_days; volatile_solids; nitrogen_basis; receiving_stage; receipt_id; gas; compartment; method_version; factor_scope; uncertainty | Record and reconcile custody dispositions, residual generation, internal movement, storage, measured transfer and receiver. Characterize actual manure routes and collect evidence for gas measurement or an applicable calculation, including site conditions, period, nitrogen and volatile solids where required. | kg; m3; animal-days; kg by emitted gas | Each transfer, inventory cutoff and emission interval | Custody and evidenced later attributable treatment or releases | Actual housing, parcels, stores, treatment stages and receiver gates | Reconcile by stream, route, substance and compartment, with transfers documented once | Stock and receiver records, direct measurements or evidenced activity and applicable factors |
 
 ### Calculation Rules
@@ -372,6 +524,9 @@ Link site ledgers by contract, cohort, animal and interval. Formally link indivi
 | derive_resource_quantities | heifer_rearing | Reconcile each actual input and stock state. For feed, multiply as-fed mass by the matching dry-matter fraction for dry mass and separate losses from intake. A meter interval is end minus start times its verified multiplier. The attributable common share is measured interval use times cohort driver divided by total driver over that interval. Reconcile attributed, excluded and unassigned shares against the meter. | cp_feed_bedding; cp_site_utilities; cp_custody | Actual attributable cohort quantities by exchange | `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |
 | derive_emission_pathways | heifer_rearing | Use measured enteric CH4 or sum category- and interval-specific animal-days times a compatible documented daily factor. Convert an annual factor using the number of days in its reference year. Measure or calculate manure CH4 and N2O with an appropriate method and actual route-specific activity, including volatile solids and nitrogen evidence as applicable. Apply managed-soils accounting to N2O from actual pasture deposition. Trace emitting stages and any indirect pathways to the relevant receiving process once, with no overlap with linked treatment inventories. | cp_custody; cp_feed_bedding; cp_fates_emissions | Cohort gas quantities by pathway and compartment | `ipcc-2019-livestock-manure`; `ipcc-2019-managed-soils` |
 | reconcile_residuals | heifer_rearing | Check opening and closing stock, generation, internal movements, actual external transfers and in-scope treatment by stream and state. Net weighed mass is gross minus tare. Document density for any mass calculated from measured volume. Keep unresolved fates and unweighed streams visible. Measure exports independently of animal headcount, weight gain and total estimated excretion. | cp_custody; cp_fates_emissions | Verified residual transfers, stock and route coverage | `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure`; `ipcc-2019-managed-soils` |
+| reconcile_feed_refusal_and_manure_n | Actual feeding and manure nitrogen fates | Reconcile weighed feed and refusal on matching as-fed and dry-matter bases against actual intake, closing stock, usable return, reuse, separate discard and any documented inclusion in a combined stream. Allocate measured or method-supported excreted N by actual housing and pasture intervals. Treat pasture deposition under managed soils and route housing N through actual collection, storage, treatment or transfer. For each stage reconcile incoming N and opening stock to closing and transferred stock and independently supported lost N, preserving TAN separately when the method requires it. Keep aggregate volatilized and leached N as inputs to the applicable indirect N2O method, without reporting aggregate N as a specific emitted compound. Keep the same source and interval out of any linked downstream treatment inventory that already accounts for it. | cp_manure_n_and_refusals, cp_custody, cp_feed_bedding, cp_fates_emissions, derive_emission_pathways | Verified feed destinations and stage-resolved manure N balance | heifer-grass-silage-intake-study, eea-2023-manure-nh3, ipcc-2019-livestock-manure, ipcc-2019-managed-soils |
+| manure_species_release_basis | manure_ammonia_air, manure_nitrate_to_freshwater | Use measured NH3 mass or a matching NH3-specific manure or pasture N-flow method. Convert only confirmed NH3-N to NH3 using M(NH3)/M(N). For verified nitrate reaching freshwater use actual measured mass or multiply matched concentration in mg/L by discharged m3 and 10^-3 for kg. If the assay confirms nitrate as N, convert the nitrate-specific result by M(NO3)/M(N). Keep unassigned analyte and missing volume separate from actual zero. Use only the documented actual release and attributable share. Divide each supported exchange by positive N through normalize_service. | cp_manure_n_and_refusals, reconcile_feed_refusal_and_manure_n, cp_fates_emissions | kg of each confirmed released species in its actual receiving medium | eea-2023-manure-nh3, ipcc-2019-livestock-manure, ipcc-2019-managed-soils |
+| reconcile_rearing_diesel_and_exhaust | On-site diesel supply and actual engine exhaust | Reconcile receipts and opening stock to actual burn, closing stock, usable returns or custody transfers and documented losses. Include attributable actual engine use plus documented attributable unburned losses once in the fuel input. Keep unused or held volumes and documented handling loss out of exhaust activity, tracing cause and fate. Use measured exhaust or factors matched to actual equipment class, engine and load, fuel, work units and controls. For SO2 use actual sulfur and justified source-method partition before converting sulfur to compound mass, or use actual measured SO2. Separate supported fossil and biogenic carbon and any evidenced aftertreatment source. If linked fuel use or equipment datasets already include the same direct emissions, account for each source once. Exclude separately linked feed production and off-site transport from the actual engine ledger. | cp_rearing_diesel, cp_site_utilities, normalize_service | Attributable supplied L, actual burned fuel and each exhaust species mass before normalization | ipcc-nonroad-diesel-2006, epa-nonroad-diesel-rearing |
 | normalize_service | accepted_rearing_stage | Divide each single attributable exchange total by N once. Use the matched closed cohort, including applicable operations, failed outcomes and residual closeout. For compatible cohorts divide summed exchange totals by the sum of nonoverlapping accepted counts. Retain the unnormalized totals and interval evidence. | cp_custody; cp_feed_bedding; cp_site_utilities; cp_fates_emissions | Inventory per accepted rearing stage | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |
 
 ### Data Quality Requirements
@@ -391,6 +546,7 @@ Link site ledgers by contract, cohort, animal and interval. Formally link indivi
 | check_gate_count | accepted_rearing_stage | Require 1 Item(s) per reference with unique same-animal handbacks, authorized acceptance and a reconciled positive N. Check body weights, stage dates, observed development, loss, other closures and custody duration against actual records. An invoice is cross-check evidence. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020` |
 | check_cohort_totals | heifer_rearing | Check that each exchange numerator matches the cohort and the in-scope activities and residuals of its accepted and other closed cases. Verify shared pools, inputs and one normalization. Flag unknown coverage or an unmatched open-case bridge. | `penn-state-heifer-contracting-2025`; `cafre-contract-heifer-rearing-2020`; `ipcc-2019-livestock-manure` |
 | check_fate_emissions | heifer_rearing | Require actual transfer or retained-stock evidence and separate compatible enteric and manure pathway accounting. Recheck each receiving treatment gate, gas mass unit and coverage of direct, indirect and linked-stage emissions. Treat missing or overlapping material routes as an inventory gap. | `ipcc-2019-livestock-manure`; `ipcc-2019-managed-soils` |
+| check_manure_and_diesel_sources | Manure nitrogen, refused feed and actual diesel coverage | Verify intake and separate refused-feed disposition, excreted and additional residual N and distinct actual pasture, housing, storage and transfer paths. Require independently supported species identity and receiving medium for each accounted direct release, and maintain an explicit coverage gap for unmeasured applicable forms. Check actual on-site fuel burn, stock, duty and controls, carbon and sulfur basis and compatible supplier coverage without repeated tailpipe or downstream treatment loads. | eea-2023-manure-nh3, ipcc-2019-livestock-manure, ipcc-2019-managed-soils, ipcc-nonroad-diesel-2006, epa-nonroad-diesel-rearing |
 | check_native_identity | accepted_rearing_stage | Verify the selected service product flow, count property compatibility and every native exchange's actual identity, unit and relevant compartment before releasing native data for this service. The evidence applies within the environmental inventory boundary. |  |
 
 ## 10. Published Dataset Profile
@@ -412,5 +568,9 @@ Link site ledgers by contract, cohort, animal and interval. Formally link indivi
 | unsd-cpc-3-0-explanatory-notes-2025 | official_guidance | [UNSD Central Product Classification Version 3.0 Explanatory Notes, 30 June 2025, p. 463](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=463) | Fee operation of a farm animal production unit and separate husbandry support and veterinary scope. |
 | penn-state-heifer-contracting-2025 | extension_guidance | [Penn State Extension, Dairy Heifer Contracting Fundamentals, 2025 update, Types of Contracts and Contract Contents](https://extension.psu.edu/dairy-heifer-contracting-fundamentals) | Full fee contract versus sell/buy-back, animal identity, gate, body and duration evidence, animal losses and other exceptions. |
 | cafre-contract-heifer-rearing-2020 | extension_guidance | [College of Agriculture, Food and Rural Enterprise, Contract Dairy Heifer Rearing, 19 May 2020, contract roles and return dates](https://www.cafre.ac.uk/2020/05/19/contract-dairy-heifer-rearing/) | Daily stock management, feed, water, housing and electricity, contracted handback and evidence of development. |
-| ipcc-2019-livestock-manure | method_factor | [IPCC 2019 Refinement, Volume 4 Chapter 10, Emissions from Livestock and Manure Management, sections 10.2–10.5](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch10_Livestock.pdf) | Growing dairy replacement heifer category, actual animal activity, enteric and manure methane, manure nitrous oxide and coordination with managed soils. |
-| ipcc-2019-managed-soils | method_factor | [IPCC 2019 Refinement, Volume 4 Chapter 11, managed soils emissions, section 11.2](https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf) | Grazing deposition nitrous oxide pathways distinct from housing collection and managed manure processes. |
+| heifer-grass-silage-intake-study | literature | [Zanton and Heinrichs (2008), Rumen Digestion and Nutritional Efficiency of Dairy Heifers Limit-Fed a High Forage Ration, Abstract and Materials and Methods](https://www.journalofdairyscience.org/article/S0022-0302%2808%2971072-5/fulltext) | Primary heifer study confirms grass silage ration use and observable feed refusals. Collection and receiver quantities require actual rearing evidence. |
+| eea-2023-manure-nh3 | method_factor | [EMEP/EEA 2023 Guidebook, 3.B Manure Management, §§2.1.1 and 3.4.1](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023/part-b-sectoral-guidance-chapters/3-agriculture/3-b-manure-management-2023/@@download/file) | Actual manure-system and stage-specific ammonia evidence, using analytical or method-matched nitrogen flows and reporting NH3 separately. |
+| epa-nonroad-diesel-rearing | method_factor | [US EPA MOVES3.0.2, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Applicable equipment classes, controls, duty adjustment, actual sulfur assumptions and exhaust size fractions. No factor is transferred to an unidentified engine. |
+| ipcc-nonroad-diesel-2006 | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2.1.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Matching observed engine activity and actual fuel type, GHG coverage and fossil versus biogenic carbon origin. |
+| ipcc-2019-livestock-manure | method_factor | [IPCC 2019 Refinement, Volume 4 Chapter 10, Emissions from Livestock and Manure Management, sections 10.2–10.5](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch10_Livestock.pdf) | Growing dairy replacement heifer category, actual animal activity, enteric and manure methane, manure nitrous oxide and coordination with managed soils. |
+| ipcc-2019-managed-soils | method_factor | [IPCC 2019 Refinement, Volume 4 Chapter 11, managed soils emissions, section 11.2](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch11_Soils_N2O_CO2.pdf) | Grazing deposition nitrous oxide pathways distinct from housing collection and managed manure processes. |

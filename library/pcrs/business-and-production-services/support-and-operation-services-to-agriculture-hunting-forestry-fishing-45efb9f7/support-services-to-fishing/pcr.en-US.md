@@ -132,6 +132,21 @@ Record purchased water ice issued to this job during the service when actually u
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 
+###### Sodium hypochlorite solution for station sanitation (`station_sodium_hypochlorite_solution`)
+
+Use only the documented actual grade and concentration of solution issued for cleaning or sanitation of the included job's equipment and surfaces. Verify supplier identity and supplied solution basis. Exclude unused stock, unrelated areas and supplier burdens already covered. Record any other confirmed formulation by its actual identity and evidence.
+
+- Selected flow: Sodium hypochlorite solution for station sanitation
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed supplied solution kg divided by positive accepted net fish kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_station_sanitation`
+- Sources: `codex-fish-cleaning-cxc52`; `fao-fish-sodium-hypochlorite`
+
 #### Outputs
 
 ##### Product flows
@@ -190,6 +205,53 @@ Use only when on-site collection and discharge to an identified sewer are suppor
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 
+##### Elementary flows
+
+###### Total suspended solids from a verified station water outlet (`station_direct_tss`)
+
+Use only the documented ambient outlet and a representative direct-outlet TSS test on its filtration and dry mass basis. Separate screened solids and sewer or waste transfers. Verify the actual freshwater or marine receiving compartment.
+
+- Selected flow: Total suspended solids from a verified station water outlet
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct discharge total suspended solids kg divided by positive accepted net fish kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_station_direct_outlet`
+- Sources: `fao-fishing-harbour-washwater`; `epa-station-water-method-bases`
+
+###### Five-day biochemical oxygen demand from a verified station water outlet (`station_direct_bod5`)
+
+Use only representative matched actual direct-outfall BOD5 in oxygen-equivalent terms with recorded protocol and inhibition basis. Distinguish treatment transfers, other duration tests and overlapping COD. Do not infer oxygen demand from washed fish mass.
+
+- Selected flow: Five-day biochemical oxygen demand from a verified station water outlet
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct outlet BOD5 kg as O2 divided by positive accepted net fish kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_station_direct_outlet`
+- Sources: `fao-fishing-harbour-washwater`; `epa-station-water-method-bases`
+
+###### Total residual chlorine expressed as chlorine from a verified station water outlet (`station_direct_total_residual_chlorine`)
+
+Use only a time- and matrix-compatible direct-outlet total residual chlorine assay reported as Cl2 and a matching native indicator. Keep free residual chlorine, total residual oxidants and individual molecular substances distinct. Assign no residual concentration from sodium hypochlorite purchased or issued.
+
+- Selected flow: Total residual chlorine expressed as chlorine from a verified station water outlet
+- Flow property / unit: Mass / kg
+- Amount rule: Attributed direct outlet total residual chlorine kg as Cl2 divided by positive accepted net fish kg
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_station_direct_outlet`
+- Sources: `epa-residual-chlorine-method`; `fao-fishing-harbour-washwater`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -211,6 +273,8 @@ Use only when on-site collection and discharge to an identified sewer are suppor
 | cp_ice_issue | landing_grading | Job-specific ice where used | Ice supply and issue register | Lot and time; ice supplier or stock reference; measured amount issued and returned; tare and outstanding stock | Reconcile issues, returns and stock independently from the fish scale tickets. Link on-site ice production to measured inputs separately where applicable. | kg | Each recorded issue and return | Cohort and relevant stock closeout | Only stock issued to the service station | Sum verified consumed in-scope purchased ice and divide by the matched accepted net kg | Stock and weigh records supporting net ice draw and owner-material separation |
 | cp_solid_disposition | landing_grading | Rejected fish and separated solids | Disposition, stock and receiving records | Job, lot and event; waste stream and condition; actual net mass; owner-return or waste status; receiver, treatment and dates; stock changes | Match weighed transfers and owner returns to corresponding receiving evidence. Reconcile earlier generation and held stock independently. | kg | Each disposition and stock close | Matched cohort including later evidenced transfer of its residues | Service station custody points and actual receiving routes | Aggregate each verified waste stream on its own basis and divide by matched accepted net kg | Tare and weight records, signed receipts or transfer notes and documented remaining stock |
 | cp_sewer_disposition | landing_grading | Attributable washdown wastewater | Discharge or water balance record | Job or attributable interval; receiving route; meter or verified balance inputs; actual drain-to-sewer connection; known other losses or transfers; volume | Trace the receiving route and use a measured wastewater volume or a documented mass-balance derivation. Disclose unsupported volumes or treatment. | m3 | Each attributable washdown or verified shared interval | Matched cohort and closeout | Named station and verified receiving point | Sum job-attributable volumes by destination and divide by matched accepted net kg | Drainage record and receiving evidence with metering or reproducible water-balance data |
+| cp_station_sanitation | landing_grading | Attributable cleaning product and fixture use | Supply, stock, service and shared work logs | Product identity, grade and concentration, mass or volume and density, open and closed stock, actual issue or return, event, area and equipment served, supplier scope and station/lot use | Record supplier formulation and weigh net issues or use compatible volume and density. Attribute dedicated wash work directly; use a validated causal driver for shared intervals. Document verified fixture or tote shares only where within scope and separately covered. | kg product, equipment use and stock records | Per issue, job and shared interval | Matched jobs and closeout, including rework | Actual sorting/grade station only | per 1 kg reference flow | Confirm actual product and measured attribution, retained or returned stock and covered contractor burdens. |
+| cp_station_direct_outlet | landing_grading | Direct station releases with actual receiving and measured basis | Drainage, verified endpoint, discharge meter and lab records | Outlet ID, job and time, routing, upstream solids/controls, actual freshwater or marine compartment, volume and discrete discharges, analyte and method, range, report limit and sample timing | Match actual outlet proof and representative analyte test to documented discharge intervals, and segregate externally routed wastewater and retained solids. | m3, mg/L and kg by compatible analytical reporting basis | Each documented outfall interval and corresponding representative sample | Same accepted/rework cohort and attributable station duty | Verified direct ambient endpoint only | per 1 kg reference flow | Confirm compatible unit, medium and endpoint, and separate missing, non-detect and verified inapplicable cases. |
 
 ### Calculation Rules
 
@@ -218,7 +282,9 @@ Use only when on-site collection and discharge to an identified sewer are suppor
 | --- | --- | --- | --- | --- | --- |
 | net_accepted_mass | accepted_grading_service | Sum the fish-only kg in unique sublots with both signed accepted grade and verified handback. Fish-only kg equals gross kg less tare and separately measured ice or free water only to the extent still included in gross and not covered by tare. Reconcile observed received net kg to accepted, returned rejected, verified waste and retained net fish kg plus a signed measured difference. Record fish solids only on a documented compatible fish-mass basis for this balance, with wet waste and wastewater retained on their distinct inventory bases. | cp_order_and_custody; cp_grade_mass; cp_solid_disposition | Positive accepted net kg for a closed cohort, or an unresolved closure and no intensity | |
 | allocate_common_pool | shared station utilities | Multiply the nonduplicated measured common pool by the eligible job's driver share of all users over that same interval. Subtract dedicated measurements already in the pool before applying shares to the remainder. Keep any unassigned amount visible and treat materially incomplete attribution as an evidence gap. | cp_station_electricity; cp_station_water; cp_sewer_disposition | Attributable pool share per job and utility with a reconciled remainder | |
-| cohort_intensity | purchased_grid_electricity, piped_potable_water, purchased_water_ice, rejected_whole_fish_waste, screened_fish_solids, grading_washdown_wastewater | For each exchange divide the sum of actual in-scope quantities over the cohort by the same cohort's accepted net fish kg from net_accepted_mass. Both totals cover the same jobs, including the attributable resources and residuals from failed work and rework. Where the denominator is zero or unknown, withhold the normalized result. | net_accepted_mass; allocate_common_pool; cp_station_electricity; cp_station_water; cp_ice_issue; cp_solid_disposition; cp_sewer_disposition | Each covered exchange quantity per 1 kg reference flow with coverage disclosed | |
+| calc_station_cleaning | station_sodium_hypochlorite_solution and verified cleaning provision | Reconcile opening stock and receipts with closing, unused returns, actual issued product, independently evidenced losses and unrelated use. Use product mass as supplied or measured volume times compatible grade density. Assign measured dedicated work first, then evidenced shares across coincident uses. Keep independently measured purchased water and ice separate, and count wash carrier water only once. Track losses by fate, with no chemical discharge inferred from dosage. | cp_station_sanitation, supplier and stock records, actual usage and service scope | Attributed raw supplied product kg before normalization | codex-fish-cleaning-cxc52, fao-fish-sodium-hypochlorite |
+| calc_station_direct_outlet | actual direct station water releases | Link compatible measured or defensibly reconciled volume V in m3 and representative discharge concentration C in mg/L from the same outlet and interval. Sum V × C × 0.001 as raw kg by analyte and exact analytical basis. Keep direct, sewer, retained, screened and separately transferred parcels disjoint. Preserve QA, sampling representativeness, reporting limits, method coverage and any compatible non-detect convention. Leave unobserved or unsupported discharge unresolved. Record combustion as inapplicable only where actual equipment and duty demonstrate no included fuel burning. | cp_station_direct_outlet, matched water routing, meter, analytical results and equipment evidence | Direct raw constituent load on compatible measured basis before normalization | fao-fishing-harbour-washwater, epa-residual-chlorine-method |
+| cohort_intensity | All evidenced in-scope inventory rows | Divide each raw attributable amount by matched positive accepted net fish kg from net_accepted_mass. Match captured and directly released amounts to the same cohort, including attributable failed work and rework. Count each independently established event and constituent once, and withhold normalized output where the denominator is zero or unknown. | net_accepted_mass; allocate_common_pool; cp_station_electricity; cp_station_water; cp_ice_issue; cp_solid_disposition; cp_sewer_disposition; calc_station_cleaning; calc_station_direct_outlet | Each compatible exchange quantity per 1 kg reference flow with coverage disclosed | |
 
 ### Data Quality Requirements
 
@@ -258,5 +324,11 @@ Use only when on-site collection and discharge to an identified sewer are suppor
 | id-oss-kbli03133 | official_guidance | [Indonesia Online Single Submission, KBLI 2020 class 03133, Marine Fishing Post-Harvest Services](https://oss.go.id/en/kbli/detail/875802ed-c576-4bd8-a4ea-be5f05b3e975) | Indonesian activity scope explicitly includes fee or contract sorting and grading after marine fishing |
 | id-kkp-marine-postharvest | official_guidance | [Indonesian Ministry of Marine Affairs and Fisheries, post-harvest marine fishing business standard, KBLI 03133, p. 608](https://ppid.kkp.go.id/media/uploads/document_information_public/Persyaratan_perizinan._1xCPibA.pdf) | Distinguishes sorting and weighing from other market preparation, testing, storage and distribution activities |
 | cefas-discard-trial-2014 | literature | [Cefas, Final Report: The English Discard Ban Trial, 2014, § 2.3 and § 3.4, Table 7](https://assets.publishing.service.gov.uk/media/5a7de62aed915d74e6222c97/Discard_Ban_Trial_Report_v11.pdf#page=32) | Separately charged onshore handling and distinct custody and transport stages in an observed government-funded trial |
+| codex-fish-cleaning-cxc52 | official_guidance | [Codex Alimentarius CXC 52-2003, §§3.2.2 and 3.4.1](https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+52-2003%2FCXC_052e.pdf#page=58) | Supports job-attributable cleaning, rinse and disinfection material evidence. Does not determine actual station chemistry or amount. |
+| fao-fish-sodium-hypochlorite | official_guidance | [FAO, Assessment and Management of Seafood Safety and Quality, Chapter 7, cleaning chemicals and disinfectants](https://www.fao.org/4/y4743e/y4743e0h.htm) | Documents a specific sodium hypochlorite supply option. Verify actual product from procurement and service records; do not use source examples as a dose or release. |
+| fao-fishing-harbour-washwater | official_guidance | [FAO Bay of Bengal Programme, Cleaner Fishery Harbours, Chapter 4, Table 4-1 and Fish Handling Areas](https://www.fao.org/4/x5624e/x5624e07.htm) | Identifies separately managed harbour wash water and material in fish handling floor washes. Does not establish this station's endpoint or actual pollutant mass. |
+| epa-residual-chlorine-method | method_factor | [U.S. EPA, Methods for Aquatic Toxicity Identification Evaluations, Phase II, total residual chlorine discussion](https://www.epa.gov/sites/default/files/2015-09/documents/owm0343.pdf#page=55) | Method reference for separately measured total residual chlorine in effluent, distinct from solution use. Method and matrix compatibility and actual native contrast remain project evidence. |
+| epa-station-water-method-bases | method_factor | [U.S. EPA, 40 CFR 136.3, Table IB, BOD5, CBOD5 and total suspended solids analytical distinctions](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-136/section-136.3) | Method definitions distinguish five-day and inhibited oxygen-demand assays and measured suspended solids. Verify the actual recorded method and water matrix. |
+
 
 These sources establish classification and activity context. Transferable per-kg electricity, water, waste, effluent, yield and fee ranges are unavailable for this defined service. Derive actual quantities from eligible site records. The trial's spending and material quantities belong to its particular jobs, gates and destinations.

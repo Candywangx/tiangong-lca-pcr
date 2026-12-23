@@ -195,6 +195,26 @@ process_inventory:
               source_ids:
                 - ghg-product-standard-2011
             ranges: []
+        - row_id: jewellery_polishing_compound_bar_in
+          role: "Separately issued jewellery polishing-compound bar"
+          name: "Jewellery polishing-compound bar"
+          flow_type: "product"
+          property_unit: "Mass / kg"
+          description: "Apply when a separate polishing-compound bar is actually issued to buff or polish the eligible yellow-gold band. Record the issued product, lot, abrasive identity, carrier and as-supplied state where verifiable. Keep distinct formulations separate. A cotton wheel or preloaded supplied article does not establish a separate compound input."
+          amount:
+            expression: "Net stock-reconciled bar draw attributable to eligible polishing, including documented unusable discard, divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_band_polishing
+              source_ids:
+                - osborn-jewellery-polishing-bars
+                - niosh-jewellery-manufacturing
+            ranges: []
       waste:
         []
       elementary:
@@ -353,8 +373,88 @@ process_inventory:
               source_ids:
                 - ghg-product-standard-2011
             ranges: []
+        - row_id: spent_jewellery_polishing_compound_waste
+          role: "Separately dispatched spent jewellery polishing compound"
+          name: "Spent jewellery polishing compound waste"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use for separately collected and weighed spent compound actually sent to a verified recipient. Record its form and assay any supported metal fraction. If the material stays on a spent wheel, is carried in captured dust or is mixed into another measured shipment, keep that mass within the actual containing stream. Track reusable returns and held stock separately."
+          amount:
+            expression: "Measured attributable net mass of the separate managed transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_band_polishing
+              source_ids:
+                - osborn-jewellery-polishing-bars
+                - epa-arts-jewellery
+            ranges: []
+        - row_id: spent_band_polishing_rinse_waste
+          role: "Separately dispatched aqueous residue from integrated band polishing cleanup"
+          name: "Spent aqueous cleanup liquid from yellow-gold band polishing"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Use only when actual preparation for first handback includes an attributable aqueous cleanup of the polished band and the spent liquid is separately weighed and dispatched for documented treatment or recovery. Record the actual cleaning medium and determine the representative metal content if claimed. Solids removed and weighed separately must be separated from the remaining liquid mass. Exclude unrelated bath liquids and later refinishing; never infer an environmental discharge from liquid management."
+          amount:
+            expression: "Measured attributable net mass of the separate managed transfer divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_band_polishing
+              source_ids:
+                - gemoro-polish-residue-cleaning
+                - epa-arts-jewellery
+            ranges: []
       elementary:
-        []
+        - row_id: band_polishing_filterable_pm10_air
+          role: "Filterable PM10 from band polishing released outdoors"
+          name: "Filterable PM10 from yellow-gold band polishing to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for independently evidenced, size-compatible filterable PM10 actually discharged outdoors from the eligible band polishing stage after any operating controls. Verify the final outlet, time coverage and source attribution, including any directly released portion if separately verified. Retain the recorded total particulate mass separately from its assayed fractions."
+          amount:
+            expression: "Verified attributable mass of outdoor filterable PM10 divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_band_polishing
+              source_ids:
+                - niosh-jewellery-manufacturing
+                - epa-arts-jewellery
+                - epa-method-201a
+            ranges: []
+        - row_id: band_polishing_particulate_gold_air
+          role: "Assayed particulate gold from band polishing released outdoors"
+          name: "Particulate gold as Au to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where a representative assay of an actual outdoor source sample establishes particulate gold mass expressed as Au in a documented size fraction from the covered band polishing. Verify the assay on the sampled matrix, source coverage and associated discharge volume. Match any reported equivalent concentration or fraction to its actual sampled basis. Do not use incoming alloy grade, collector dust chemistry or a job-metal shortage as ambient Au evidence. Add an atomic elementary flow only when its substance, receiving compartment and amount have site evidence. Record actual polishing cleanup water and separately issued cleaners by their actual supply identities, quantities and fates. Retain the evidence for capture and offsite transfer, and report an unresolved discharge pathway where measurement cannot establish a release or its absence."
+          amount:
+            expression: "Verified attributable discharged particulate Au mass divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_band_polishing
+              source_ids:
+                - epa-arts-jewellery
+                - osha-particulate-element-assay
+            ranges: []
 allocation_rules:
   - rule_id: subdivide_and_assign_load
     applies_to: "equipment and shared utilities"
@@ -425,6 +525,18 @@ dataset_production:
       site_scope: "Workshop capture points and first receiving custody or measured receiving environment"
       aggregation_rule: "Reconcile collected, returned, discarded, held and independently evidenced released mass as distinct outcomes. Track residue fate and upstream or downstream links once."
       quality_evidence: "Actual custody acknowledgement or treatment receipt, calibrated weighing, assay coverage or site monitoring, detection limits and uncertainty"
+    - protocol_id: cp_band_polishing
+      process_id: "band_fabricate_release"
+      flow_role: "Separately issued compound, polishing residues and actual outdoor PM10/Au"
+      record_type: "Workbench, stock, capture, transfer and discharge records"
+      raw_fields: "Job and band ID, actual finishing operation, wheel and compound lot/formulation, opening and closing stock, issues, returns, capture and bypass, separate waste net weight and custody recipient, actual outlet and receiving compartment, sample time, discharge volume, fraction and laboratory Au assay including basis and detection limits"
+      collection_method: "Trace identified unit materials and actual polishing to closed accepted jobs and actual separate material fates. Observe capture, recirculation and final outdoor outlet separately. At shared collectors and exhausts use disjoint intervals or independently justified attribution."
+      unit: "kg, original assay unit, mg/m3 and compatible m3"
+      frequency: "Each issue, separate transfer and observed outlet interval"
+      temporal_coverage: "Matched active process and release coverage through eligible cohort close"
+      site_scope: "Declared finishing area, receiving treatment and actual outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Supply and job records, separate transfer and weight, tared measurement, verified outlet matching, sample matrix, blanks and assay validation"
   calculation_rules:
     - id: count_accepted_services
       applies_to: "service denominator"
@@ -449,11 +561,25 @@ dataset_production:
       output: "job-attributable electricity in kWh with coverage and uncertainty"
       source_ids:
         - ghg-product-standard-2011
+    - id: calculate_band_polishing_fates
+      applies_to: "Actual compound use, managed residues, filterable PM10 and assayed particulate gold"
+      rule: "Compound net use equals attributable opening source stock plus assigned receipts minus closing stock and usable returns, with internal reissues canceled. Use each net separately transferred waste mass once and record the supported constituent content independently. For an outdoor source use measured released mass or multiply matching outlet PM10 or Au concentration by discharged air volume with the same physical basis and interval and convert to kg. Use an assayed fraction times independently verified total only for the same representative outlet material and size basis. When Au is contained in a PM10 total, identify it as the subset; never add the same mass to the total a second time. Reconcile retained stock, custody returns, treatment, recirculation and actual outdoor release without applying collection efficiency twice. Only the supported gold content enters the elemental metal ledger. Retain gaps and do not infer emissions from that ledger's difference. Apply the original accepted-band normalization once."
+      inputs:
+        - cp_band_polishing
+        - cp_job_metals
+        - cp_fates_and_release
+        - cp_title_release
+      output: "Attributable net input and waste masses, directly supported ambient mass and Au fraction, and gaps"
+      source_ids:
+        - niosh-jewellery-manufacturing
+        - epa-arts-jewellery
+        - epa-method-201a
+        - osha-particulate-element-assay
     - id: normalize_job_exchange
       applies_to: "all inventory rows"
       rule: "Divide the attributable exchange total by positive N for the same cohort and period. Preserve the numerator unit and apply the same normalization basis to service and physical records."
       inputs:
-        - "exchange quantities"
+        - "exchange quantities including calculate_band_polishing_fates"
         - "supported shared portions"
         - "matched eligible cohort"
         - N
@@ -561,13 +687,37 @@ data_sources:
     type: "extension_guidance"
     reference: "[Crown Jewelry Casting, Terms and Precious Metal & Customer Materials Policy](https://www.crownjewelrycasting.com/legal)"
     used_for: "Commercial practices for weighed customer material receipts, job-level processing records for weights, returns and losses, customer custody, and invoicing. The wider offering includes industrial casting and other alloy and finishing choices."
+  - id: "niosh-jewellery-manufacturing"
+    type: "official_guidance"
+    reference: "[NIOSH, Jewelry Manufacturing](https://stacks.cdc.gov/view/cdc/178956/cdc_178956_DS1.pdf#page=8)"
+    used_for: "Printed pp. 339–342, finishing and Table 2, describe separate abrasives and airborne particulate mechanism. No occupational quantity is transferred."
+  - id: "osborn-jewellery-polishing-bars"
+    type: "handbook"
+    reference: "[Osborn, Jewellery Polishing Compound Bars](https://www.osborn.com/en-us/brands/dialux~b22407)"
+    used_for: "Documents separately supplied bar forms, including products applicable to gold. Actual formulation, grade and amount remain job-specific."
+  - id: "epa-arts-jewellery"
+    type: "official_guidance"
+    reference: "[US EPA, Environmental Health and Safety in the Arts](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1003I69.TXT)"
+    used_for: "§5.3 and Metal Dusts discussion show jewellery cleanup, polishing particles and residuals. No other material or downstream finish is carried into this route."
+  - id: "gemoro-polish-residue-cleaning"
+    type: "handbook"
+    reference: "[GemOro Jewellery Ultrasonic Cleaner Manual, p. 15](https://products.riogrande.com/content/Instruction-Sheets/GemOro-Ultrasonic-ThreeQuart-IS.pdf#page=15)"
+    used_for: "Manufacturer example of aqueous removal of polishing products from gold. No installed equipment, cleaning product or waste fate is assumed."
+  - id: "epa-method-201a"
+    type: "official_guidance"
+    reference: "[US EPA, Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1)"
+    used_for: "§§1–3 establish an example size-specific filterable particulate mass method at stationary outlets."
+  - id: "osha-particulate-element-assay"
+    type: "official_guidance"
+    reference: "[OSHA Method ID-121, airborne particulate element assay](https://obis.osha.gov/dts/sltc/methods/inorganic/id121/id121.pdf#page=2)"
+    used_for: "§§1 and 1.3 cover Au elemental mass on filters and distinguish elemental testing from particle size or compound identification. Actual outlet sampling requires independent verification."
   - id: "ghg-product-standard-2011"
     type: "standard"
     reference: "[WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard](https://ghgprotocol.org/sites/default/files/ghgp/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf)"
     used_for: "Chapters 8–10 for collection of site data, subdivision and physical allocation, quality and uncertainty. No workshop operating values are drawn from the standard."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c093cdfd5667e294e512afe358682a503c646799ad262abed1b1cc6aab0b0627"
+  source_sha256: "sha256:ff1b0eb16f3e0a84b9b59aa317d1f3c790c7a813936e0f0223137524aeb7d51f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7366"
@@ -618,16 +768,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21188"
+    - unit_id: "normative_26774"
       family: "allocation"
       span:
         start:
-          offset: 21188
-          line: 276
+          offset: 26774
+          line: 351
           column: 1
         end:
-          offset: 23268
-          line: 284
+          offset: 28854
+          line: 359
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_and_assign_load` | equipment and shared utilities | Prefer a job meter, equipment read or documented job stock issue. For an indivisible measured shared interval, weight the eligible job by observed equipment load multiplied by its occupied time and divide by the same sum for all users of that interval. Time alone is acceptable only for demonstrably similar loads. Use the relevant physical measure for different supports, such as measured extraction airflow multiplied by time. Reconcile all shares to their original meter and keep overlapping submetered loads out of the shared remainder. Document the evidence and sensitivity of indirect shares. | `ghg-product-standard-2011` |\n| `assign_failed_job_burdens` | same-order rework, rejects and abandoned work | Attribute setup, waiting, controlled recovery, rejected attempts and authorized remakes to their causal order. Keep each internal rework movement under the same tag. A wholly failed or pending job yields no completed service. Carry unfinished order burdens until its own disposition, and retain abandoned-order burdens separately unless a justified representative pool of equivalent scoped orders includes them consistently. Report both the inclusion rule and the burdens so failed work cannot disappear or be counted twice. | `crown-job-metal-custody`, `ghg-product-standard-2011` |\n| `custody_without_credit` | band, returned gold and residues | The accepted service bears attributable work and supports. Account separately for the band and metal returned to the customer as custody movements, with no allocation by the gold price or refund value and no assumed recovery, avoided burden or co-product credit. Charge attributable residue treatment once to the responsible stage using actual records. Any separately sold output requires its own documented scope and allocation method. | `unsd-cpc-3-2025`, `stephen-einhorn-custody`, `crown-job-metal-custody`, `ghg-product-standard-2011` |\n\n"
       headings:
@@ -646,12 +796,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21188
-              line: 276
+              offset: 26774
+              line: 351
               column: 1
             end:
-              offset: 21228
-              line: 276
+              offset: 26814
+              line: 351
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -666,16 +816,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33189"
+    - unit_id: "normative_41491"
       family: "validation"
       span:
         start:
-          offset: 33189
-          line: 315
+          offset: 41491
+          line: 392
           column: 1
         end:
-          offset: 35233
-          line: 324
+          offset: 43535
+          line: 401
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_contract_and_newness` | applicability | Require same-order proof of prior and continuous customer title, physical segregation and continuity, separately paid work, eligible feed, new stone-free solid plain band and first accepted handback. A substitute gold, seller stock blended into the product, same-article repair, inlay or independently traded gold route fails applicability. Seek review for missing or inconsistent site evidence. | `unsd-cpc-3-2025`, `petra-customer-gold-band`, `victoria-jeweller-labour`, `stephen-einhorn-custody` |\n| `validate_reference_and_mass` | acceptance and inventory | Require one reference service output, one counted first acceptance per qualified band's order and measured positive net weight for the associated article, with alloy grade and finish confirmed. Verify a positive matched denominator and consistent row units. A goods flow, invoice count, held sample or gross mass cannot establish the service quantity. | `unsd-cpc-3-2025`, `petra-customer-gold-band`, `diana-porter-grandfather-band` |\n| `validate_resources_and_fate` | utility coverage, reconciliation and dispositions | Reconcile direct plus allocated use to measured shared and dedicated inputs. Close the metal account within its evidenced uncertainty or explain and flag the unresolved difference. Require proof for each claimed return, recovery, disposal or release. A balance gap or missing monitoring cannot establish an emission or zero. | `crown-job-metal-custody`, `ghg-product-standard-2011` |\n| `validate_linked_data` | native identities and intended use | Confirm native flow identity and compatible property and unit for each linked exchange and for the service reference. Report unverified identities and checks that could not be completed. Require independent applicable evidence for hallmark, recycled-content, metal savings or a complete jewellery footprint claim. | `unsd-cpc-3-2025`, `ghg-product-standard-2011` |\n\n"
       headings:
@@ -694,12 +844,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33189
-              line: 315
+              offset: 41491
+              line: 392
               column: 1
             end:
-              offset: 33211
-              line: 315
+              offset: 41513
+              line: 392
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -770,93 +920,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_and_assign_load"
       identity_kind: "explicit"
-      unit_id: "normative_21188"
+      unit_id: "normative_26774"
       source_span:
         start:
-          offset: 21301
-          line: 280
+          offset: 26887
+          line: 355
           column: 1
         end:
-          offset: 21996
-          line: 280
+          offset: 27582
+          line: 355
           column: 696
     - pointer: "/allocation_rules/1"
       rule_id: "assign_failed_job_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_21188"
+      unit_id: "normative_26774"
       source_span:
         start:
-          offset: 21997
-          line: 281
+          offset: 27583
+          line: 356
           column: 1
         end:
-          offset: 22660
-          line: 281
+          offset: 28246
+          line: 356
           column: 664
     - pointer: "/allocation_rules/2"
       rule_id: "custody_without_credit"
       identity_kind: "explicit"
-      unit_id: "normative_21188"
+      unit_id: "normative_26774"
       source_span:
         start:
-          offset: 22661
-          line: 282
+          offset: 28247
+          line: 357
           column: 1
         end:
-          offset: 23266
-          line: 282
+          offset: 28852
+          line: 357
           column: 606
     - pointer: "/validation_rules/0"
       rule_id: "validate_contract_and_newness"
       identity_kind: "explicit"
-      unit_id: "normative_33189"
+      unit_id: "normative_41491"
       source_span:
         start:
-          offset: 33284
-          line: 319
+          offset: 41586
+          line: 396
           column: 1
         end:
-          offset: 33836
-          line: 319
+          offset: 42138
+          line: 396
           column: 553
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_and_mass"
       identity_kind: "explicit"
-      unit_id: "normative_33189"
+      unit_id: "normative_41491"
       source_span:
         start:
-          offset: 33837
-          line: 320
+          offset: 42139
+          line: 397
           column: 1
         end:
-          offset: 34332
-          line: 320
+          offset: 42634
+          line: 397
           column: 496
     - pointer: "/validation_rules/2"
       rule_id: "validate_resources_and_fate"
       identity_kind: "explicit"
-      unit_id: "normative_33189"
+      unit_id: "normative_41491"
       source_span:
         start:
-          offset: 34333
-          line: 321
+          offset: 42635
+          line: 398
           column: 1
         end:
-          offset: 34802
-          line: 321
+          offset: 43104
+          line: 398
           column: 470
     - pointer: "/validation_rules/3"
       rule_id: "validate_linked_data"
       identity_kind: "explicit"
-      unit_id: "normative_33189"
+      unit_id: "normative_41491"
       source_span:
         start:
-          offset: 34803
-          line: 322
+          offset: 43105
+          line: 399
           column: 1
         end:
-          offset: 35231
-          line: 322
+          offset: 43533
+          line: 399
           column: 429
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -885,27 +1035,27 @@ normative_context:
           column: 189
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21188"
+      unit_id: "normative_26774"
       source_span:
         start:
-          offset: 21188
-          line: 276
+          offset: 26774
+          line: 351
           column: 1
         end:
-          offset: 21228
-          line: 276
+          offset: 26814
+          line: 351
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33189"
+      unit_id: "normative_41491"
       source_span:
         start:
-          offset: 33189
-          line: 315
+          offset: 41491
+          line: 392
           column: 1
         end:
-          offset: 33211
-          line: 315
+          offset: 41513
+          line: 392
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -914,5 +1064,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c093cdfd5667e294e512afe358682a503c646799ad262abed1b1cc6aab0b0627"
-  generated_content_sha256: "sha256:7d529bf3974c1ad124a3ad25c3f2ca21ee6fa1382eadca19d68d34833414de91"
+    sha256: "sha256:ff1b0eb16f3e0a84b9b59aa317d1f3c790c7a813936e0f0223137524aeb7d51f"
+  generated_content_sha256: "sha256:688b252609b14170946a08ec36ee144289f3734547cb8b4513a2c6f5aac75799"

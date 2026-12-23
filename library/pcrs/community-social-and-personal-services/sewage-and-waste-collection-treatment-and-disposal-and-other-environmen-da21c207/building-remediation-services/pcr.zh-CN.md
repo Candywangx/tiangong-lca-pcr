@@ -76,6 +76,7 @@ sync_with: pcr.en-US.md
 | `site_activities` | school_floor_remediation | 纳入可归属的方案编制、获授权现场作业、项目完工核验，以及首次废物交接前的资源用量。纳入同一项目批次的失败、复核及返工。未受影响区域不计入参考面积，无关清洁、拆除与恢复工程不计入分子。 | park-hill-renner-2024; flint-floor-awards-2024; nyc-school-asbestos-audit |
 | `existing_stock_and_fate` | school_floor_remediation | 以期初、期末状态台账记录校方既有材料。记录实际残余、保留存量、外运签收、目的地及下游数据集责任方。签收凭据证明首次接收责任转移。凭后续记录识别实际去向并标记未解决差异。独立计量的环境排放按实际受纳介质入账。 | us-asbestos-custody-record |
 | `no_duplicate_service` | school_floor_remediation | 按工单、发票和核验范围核对校方与分包方台账，避免重复计入核验服务和交接界面负荷。后续运输、处理和其他工种分别指定数据集责任方，即使由同一承包方开票。 | park-hill-renner-2024; flint-floor-awards-2024; us-asbestos-custody-record |
+| `control_media_and_outdoor_release_boundary` | 控制物料与经核实的室外排放 | 纳入有证据且属于付费一体化学校地面治理的过滤及截留任务，保持匹配原房间组及经核实完工交付。按实际使用归属和交接边界纳入新供或退役材料。分开记录内部过滤或留存、首次有权废物接收方交接及有独立量化证据的室外释放。排除单独下游运输及处理及其他无关工种。 | us-school-response-record; us-asbestos-floor-hepa; us-asbestos-custody-record; jrc-ilcd-inventory-2010 |
 
 ## 6. 过程清单结构
 
@@ -149,6 +150,21 @@ sync_with: pcr.en-US.md
 - 证据类型：`source_rule`
 - 来源：`mass-independent-clearance`
 
+###### 本治理作业用替换 HEPA 滤芯（`replacement_hepa_filter_elements`）
+
+仅用于声明房间组内有记录的 HEPA 吸尘或相容过滤设备中实际投入使用的已核实干态替换滤芯。按实际产品、质量与设备服务区分可单独替换的型号和部件。一体式一次性框架仅在属于相匹配替换件时纳入。未用退回、可复用外壳及承包或租用全使用供应已计入的滤芯另行核对。跨房间或跨期继续使用的滤芯按实际使用量归属。
+
+- 选定流：学校地面治理设备用替换 HEPA 滤芯
+- 流属性/单位：质量 / kg
+- 数量规则：核对后的归属干态替换滤芯千克数除以经核实的原受影响地面验收面积
+- 数值来源模式：`foreground_record`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`source_rule`
+- 采集协议：`cp_hepa_media_and_custody`
+- 来源：`us-asbestos-floor-hepa`；`us-school-response-record`；`us-asbestos-custody-record`
+
 #### 输出
 
 ##### 产品流
@@ -211,11 +227,41 @@ sync_with: pcr.en-US.md
 - 证据类型：`source_rule`
 - 来源：`us-asbestos-custody-record`
 
+###### 单独移交的石棉污染废 HEPA 滤芯（`asbestos_contaminated_spent_hepa_element`）
+
+仅在本批次实际移出的 HEPA 滤芯有石棉污染记录，且按独立废物批次或已实测分量在校址首次获授权交接时采用。扣除已独立计量的外包装皮重，使用核实的交接净质量。滤芯截留粉尘归入该物料移交。仍装机、由前景方保管或随可复用设备留存的滤芯留在台账。不得仅凭合并批次毛重或名义新件质量分配未计量分量。
+
+- 选定流：石棉污染废 HEPA 滤芯
+- 流属性/单位：质量 / kg
+- 数量规则：首次交接的归属实测废滤芯净千克数除以经核实的原受影响地面验收面积
+- 数值来源模式：`foreground_record`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`source_rule`
+- 采集协议：`cp_hepa_media_and_custody`
+- 来源：`us-asbestos-floor-hepa`；`us-school-response-record`；`us-asbestos-custody-record`
+
+###### 单独移交的石棉污染 HEPA 吸尘截留残渣（`separate_asbestos_hepa_captured_debris`）
+
+仅用于实际 HEPA 吸尘设备收集的石棉污染清理残渣在校址首次获授权交接时已独立识别、称重并签收的情况。采用有记录的交接状态质量及实际组成，仅在实际废物身份中与一次性收集件不可分时含收集件。排除单独扣皮的外包装及已独立计量的废滤芯、带胶层地砖、残留胶黏剂或受污染废水。无法分量的共用容器仅按核实的整批废物身份记一次，不由同一净质量推算另一废物流。
+
+- 选定流：单独收集的石棉污染 HEPA 吸尘截留残渣
+- 流属性/单位：质量 / kg
+- 数量规则：首次交接的归属实测截留残渣净千克数除以经核实的原受影响地面验收面积
+- 数值来源模式：`foreground_record`
+- 适用范围：`site_specific`
+- 归一化基准：每参考流
+- 基准类型：`reference_flow`
+- 证据类型：`source_rule`
+- 采集协议：`cp_hepa_media_and_custody`
+- 来源：`us-asbestos-floor-hepa`；`us-school-response-record`；`us-asbestos-custody-record`
+
 ##### 基本流
 
 ###### 有凭据的石棉纤维环境空气排放（`asbestos_fibres_ambient_air`）
 
-仅在独立证据可量化本项目批次越过前景边界进入环境空气的石棉纤维质量时使用。已截留的材料归入实际废物记录。完工核验观测本身不足以确定环境排放量。
+仅用于已核实的实际外部石棉纤维释放，且能归至申报作业并以有效质量基准定量。确认实际室外路径及受纳介质。光学或电子显微镜的完工核验与职业暴露计数按其原记录基准保留。截留材料按实际废物交接或库存记录。质量或归属未明时保留明确缺口。
 
 - 选定流：排入环境空气的石棉纤维
 - 流属性/单位：质量 / kg
@@ -225,7 +271,8 @@ sync_with: pcr.en-US.md
 - 归一化基准：每参考流
 - 基准类型：`reference_flow`
 - 证据类型：`source_rule`
-- 来源：`jrc-ilcd-inventory-2010`
+- 采集协议：`cp_releases`
+- 来源：`jrc-ilcd-inventory-2010`; `us-school-response-record`; `us-asbestos-custody-record`
 
 ## 7. 分配与共产品处理
 
@@ -246,14 +293,17 @@ sync_with: pcr.en-US.md
 | `cp_resources` | `school_floor_remediation` | 能耗水耗、作业及外购物品台账 | 仪表、库存、供应商及活动记录 | 仪表标识及读数；单位和时戳；实测场址活动与资源用量；材料或供应商标识；采购、领用与未用退回；发票及服务范围；项目和事件编号；未使用和缺失凭据；共享驱动量及总量 | 采集项目仪表读数和可追溯的供应方实测用量，以及其他场址专用采购的出入库及供应商记录。保留原始单位，核对共享资源、范围重叠和所有重复事件。 | 各独立交换原生单位 | 每个抄表区间、发票、库存流转及失败或重复事件 | 从首笔可归属的方案工作到最后一项完工条件满足 | 申报项目批次及独立识别的共享场址活动 | 每项实测数量归属至唯一项目批次、实物交换和阶段。核对后将同类总量除以匹配的验收面积。 | 仪表范围及校准或供应商证明、发票及范围链、库存领退记录和分配凭据 |
 | `cp_verification` | `school_floor_remediation` | 独立核验服务覆盖 | 供应商记录及完工台账 | 委托方和供应商；独立性；委托编号和覆盖区段；日期和签署结果；重复或失败事件；发票；供应商资源覆盖；是否在别处按资源拆分 | 将每项实际核验工作对应至所覆盖的房间组、日期、独立核验结果及单独采购或分解后的范围。失败和重复的每项委托在清单台账只计一次。 | 按供应商已核实单位记录的委托 | 每项完工核验委托，含重复事件 | 首次核验至最终完工核验 | 同一房间组的已覆盖区段 | 在实施方、校方和独立核验方之间核对事件唯一编号和负荷责任。 | 核验方身份及签署记录、供应商覆盖范围及分配可追溯性 |
 | `cp_fate` | `school_floor_remediation` | 存量变化及实际外运材料 | 状态、存量、称重及交接台账 | 废物批次和房间标识；期初及留存状况；残余物身份；原生单位与质量状态；实测毛重、皮重、净重、外加物及不确定性；交接日期及签收；首位接收方和授权凭据；计划目的地、实际接收及去向、下游责任方；异常 | 将存量变化与每个实际独立识别的外运批次或保留组分匹配，保留称重凭据及现场首次获授权交接签收。跟踪后续接收记录及未解决差异，其运输或处理负荷归于前景边界之外。 | kg 及交接记录 | 每次存量修订和实际废物交接 | 从期初已确认存量至首次交接，后续凭证用于确认去向 | 同一项目批次及校址实际首位获授权接收方 | 按废物批次及身份只加总一次。在相容的计量基础上保存原有材料、可识别的新增物、保留存量、排放和未解释差额。 | 称量及皮重记录、授权签收、责任流转链和后续凭据或声明缺口 |
-| `cp_releases` | `school_floor_remediation` | 直接环境排放凭据 | 事件及有独立依据的排放资料 | 事件、物质和受纳介质；日期及时段和位置；实测或有独立依据的质量及基础；未发生、缺失和不确定性的证据；记录责任方 | 核查现场独立环境排放记录。证据足够时，按物质和实际受纳介质记录可归属数量。记录缺失或不能判定的证据。 | 按指定物质及介质计 kg | 每项有证据的排放或每次差异复核 | 项目批次的完整作业及返工周期 | 所覆盖服务及其边界处的环境受纳介质 | 按物理上各自独立的排放记录，与外运材料核对以防重复，保留未解决缺口。 | 可追溯的质量证据及其不确定性，独立于完工核验结论 |
+| `cp_releases` | `school_floor_remediation` | 直接环境排放凭据 | 事件及有独立依据的排放资料 | 事件、物质和实际外部受纳介质；源项及路径、控制及区间；实测质量或匹配的浓度与载流量或现场净通量；方法、计数和纤维基准及背景和覆盖重叠；未发生、检出限、缺失和不确定性 | 将诊断性室内观察对应到完工核验。确认实际环境出口及代表性同时段的测量或经验证的源项归属以确定室外排放。保留计数与质量基准，记录缺失或无法判定的覆盖及实际控制情况。 | 按指定物质及介质计 kg | 每项有证据的排放或每次差异复核 | 项目批次的完整作业及返工周期 | 所覆盖服务及其边界处的环境受纳介质 | 每参考流 | 可追溯的质量证据及其不确定性，独立于完工核验结论 |
+| `cp_hepa_media_and_custody` | `school_floor_remediation` | 已核实 HEPA 滤芯供应、截留残余物及控制废物去向 | 设备使用、供应库存记录及独立签署的转移和接收凭证 | 设备、房间及项目批次、实际 HEPA 滤芯与一体部件、新领用及实测或核实的供应干态质量、备用库存及未用退回、实际安装及退役、耗用或供应方覆盖、已用滤料截留物性质与废物身份、来源及批次、毛重与皮重、实测独立分量、实际接收方及首次交接、库存或处置去向、不确定性 | 将更换件身份及设备任务关联到房间组记录。核对用量与留存库存，使实测废品净量与各独立识别废物批次对应；抵销重复转运及空包装记录。后续处理或处置凭证仅用于去向确认，不纳入付费治理交付边界。 | kg 及有记录的供货或交接计数单位 | 每次库存移动、安装与移出或交接事件 | 含重复工作直至既有独立完工核验及首次交接 | 声明房间组及有凭据的校址首次交接 | 每参考流 | 对应部件与安装证据、产品干态质量证据、交接及皮重和共用归属核对及供应方范围 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `area_denominator` | accepted_remediation | A 为匹配的原受影响多边形中经过独立核验并由校方签署验收部分的并集面积，且须核实首次授权废物交接。要求以 m2 计量的 A 有限且大于零。任一交付条件未闭合或 A 无法取得时，不可归一化。 | cp_scope; cp_area; cp_fate | 经核实的验收面积 A 及其全部交付凭据 | unsd-cpc-30-notes; us-school-response-record; mass-independent-clearance; us-asbestos-custody-record |
-| `normalize_area_totals` | school_floor_remediation | 各独立交换 I = Q / A。Q 为同一付费项目批次及报告期内以原生单位核对得到的可归属数量，含失败和重复尝试。保存原始量及单位。合并互不重叠且相容的批次时，将同类分子和验收面积分别加总后相除。 | Q; A; cp_resources; cp_verification; cp_fate; cp_releases | 经核实的原受影响地面每 1 m2 的独立交换 I | jrc-ilcd-inventory-2010 |
+| `reconcile_hepa_supplies_and_captured_fates` | school_floor_remediation | HEPA 滤芯供应、留存截留物及管理废物 | 按核实的相容产品和实际使用追踪更换件干态供应。由有记录的安装、零件、退回及库存确定归属净用量；可计数的相同元件只有在供应商质量已核实时才采用该值换算。共用的在用元件按记录的覆盖使用区间及其活动份额归属，排除供应方已包含范围。废滤芯或截留物在实际移交前保留在库存台账。独立称重转交采用实测毛重减去同一转交批次及状态的外包装或容器实测皮重，将已包含的截留物保留在该废物净质量内。共同管理且分量未计量的仅保留一个有据的整体废物身份和实测量。分开回用装备、留存原物、管理废物和实际环境释放。未归一化的干态投入及实际净废物千克数仅传至面积归一化一次。 | 供应与安装退役、可比部件计量、库存、实际共用工况及供应方范围、皮重与首次交接证据 | 归属未归一化干料投入及单独或整体管理废物净质量与未解决去向 | us-school-response-record; us-asbestos-floor-hepa; us-asbestos-custody-record; jrc-ilcd-inventory-2010 |
+| `quantify_supported_ambient_asbestos_mass` | school_floor_remediation | 实际可归属的室外石棉释放 | 确认实际室外环境介质和可实物归属的排放路径。对有组织释放，采用经实际控制后所测的归属净排放质量，或将最终出口的代表性石棉质量浓度乘以同一时段相容的实际排放气体体积。mg/m3 乘 m3 后除以 1,000,000 得到千克数，并记录相容参比状态。对无组织路径，采用经过源项归属的净释放质量，或将独立验证的场址专用通量或其他质量方法在实际覆盖源及时段积分，划清无关来源与背景。完工核验滤膜载荷、相差显微镜纤维计数、透射电子显微镜结构计数、采样体积和未见可见排放的观察均保留原报告基准，不能提供实际室外释放质量。仅用于实际已核实外部路径的计数可支持质量估算，且须由独立验证方法确定矿物身份、相关粒径与形态分布、材料密度基准、检出与覆盖，并已有证据支持可实物归属的实际载流通量或释放量。排除已截留的纤维、室内循环及管理废物。未知或低于检出限应明确记录。仅计量互不重叠的已确认实际室外释放，原始质量直接传至面积归一化。 | 实际排放源项图、室外排放质量或相容代表性浓度与流量或已验证通量、对应区间及控制、适用时计数质量换算验证、背景及交接和质量记录 | 分室外路径的未归一化归属石棉纤维千克数或明确的量值与介质证据缺口 | us-school-response-record; us-asbestos-floor-hepa; us-asbestos-custody-record; jrc-ilcd-inventory-2010 |
+| `normalize_area_totals` | school_floor_remediation | 各独立交换 I = Q / A。Q 为同一付费项目批次及报告期内以原生单位核对得到的可归属数量，含失败和重复尝试。保存原始量及单位。合并互不重叠且相容的批次时，将同类分子和验收面积分别加总后相除。 | Q; A; cp_resources; cp_verification; cp_fate; cp_releases; cp_hepa_media_and_custody 及未归一化的排放与控制物料数量 | 经核实的原受影响地面每 1 m2 的独立交换 I | jrc-ilcd-inventory-2010 |
 | `net_custody` | school_floor_remediation | 净质量 = 同一批次和质量状态的实测毛重减独立实测皮重。拒绝负值和无法识别实测组分的交接记录。单独追踪可辨识的项目新增物及剩余存量。确认实际首次接收，报告已记录的输出、存量和后续接收记录之间的差异；无依据的差额保留为未解决。 | cp_scope; cp_fate; cp_releases | 不重复的实测废物数量及交接核对结果 | us-asbestos-custody-record |
 | `shared_residual` | school_floor_remediation | 可归属数量 = 独立实测用量 + 已核实的共享余量 × 该项目批次实测驱动量占总驱动量的份额。驱动量总量须大于零，完整覆盖所有受益方，并与共享仪表或供应方总量对账。 | cp_resources; cp_verification | 归一化前仅归属于一方的可归属数量 | jrc-ilcd-inventory-2010 |
 
@@ -297,7 +347,8 @@ sync_with: pcr.en-US.md
 | park-hill-renner-2024 | dataset | [帕克希尔教育委员会 2024 年 8 月 22 日第 6.8 项及表决记录](https://boepublic.parkhill.k12.mo.us/com/print_agenda_item.aspx?eId=3YLbFsgq5P0%3D&itemId=25340) | 伦纳小学教室翻修内单独列明的地砖及其胶黏剂石棉治理实际完工和教育委员会批准付款 |
 | flint-floor-awards-2024 | dataset | [弗林特教育委员会 2024 年 6 月 5 日议案，第 154 卷第 11.36 项](https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4307/FCS/4677063/6-5-24_Agenda_for_Board_Committee_of_the_Whole_Meeting_-_Volume_154.pdf#page=3) | 学校地面治理单独采购以及随后铺设替换地面另有目的的证据 |
 | nyc-school-asbestos-audit | dataset | [纽约市审计长的学校石棉管理项目审计](https://comptroller.nyc.gov/reports/audit-report-on-the-new-york-city-department-of-education-school-construction-authoritys-asbestos-management-program/) | 校舍项目的独立职责，以及记录和监督存在缺陷的证据 |
-| us-school-response-record | standard | [美国环境保护署《联邦法规汇编》第 40 编第 763.90(i) 和 763.94 节，学校应对措施的完成及记录](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol34/xhtml/CFR-2025-title40-vol34-part763.html) | 校舍完工凭据和记录管理职责的示例，其适用性须在实际场址核实 |
+| us-school-response-record | standard | [美国环境保护署《联邦法规汇编》第 40 编第 763.90(i)、763.91、763.94 节及分部 E 附录 A](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol34/xhtml/CFR-2025-title40-vol34-part763.html) | 区分校舍完工计数基准、有记录的清理残余物与责任主体记录。以实际场址的适用要求和实测量为据 |
 | mass-independent-clearance | standard | [马萨诸塞州劳动标准部门第 454 CMR 28.00 号规定，承包商及项目监督方职责](https://www.mass.gov/doc/454-cmr-28-the-removal-containment-maintenance-or-encapsulation-of-asbestos/download) | 特定管辖区独立完工核验职责的依据，用于本规则界定独立性证据 |
-| us-asbestos-custody-record | standard | [美国环境保护署《联邦法规汇编》第 40 编第 61.150(d) 节图 4，废物运输记录](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol10/pdf/CFR-2025-title40-vol10-sec61-150.pdf) | 首位承运人签收与下游接收记录相互独立的示例，用于区分实际接收与差异 |
+| us-asbestos-custody-record | standard | [美国环境保护署《联邦法规汇编》第 40 编第 61.150(a)、(d) 节及图 4，废物运输记录](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol10/pdf/CFR-2025-title40-vol10-sec61-150.pdf) | 说明所涵盖作业的独立废物控制、首位承运人签收及下游接收记录。未见可见排放的监管观察不能确定室外释放质量 |
 | jrc-ilcd-inventory-2010 | handbook | [欧盟委员会联合研究中心《ILCD 手册：生命周期评价通用指南》，第 6.9.3 和 7.3 节](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | 过程一手实测、背景数据一致性及有明确边界的产品、废物与排放核算。指南未提供校舍工程具体用量。 |
+| us-asbestos-floor-hepa | standard | [美国职业安全与健康管理局 29 CFR 1926.1101 (g)(1)(i)、(g)(8)(i)(B) 及 (l)(2)，石棉地面作业与清理控制](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1101) | 说明美国所涵盖地面作业中的 HEPA 吸尘、单独截留材料及废物管理。不能据此确定所建模房间组的控制设施、废物量或环境排放。 |

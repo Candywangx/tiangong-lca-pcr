@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `accepted_lane_length` | reference_product | 长度 `838aaa23-0117-11db-92e3-0800200c9a66` | km | 按事件、车道、方向和起止点将已确认的铲雪区间与签署的验收记录匹配。只合并同一方向同一车道的重叠区间。采用经核验的几何数据，记录版本及定位不确定性，由米换算为千米时除以 1,000。一趟作业清理多条车道时，应采用实际核验的清理区间。 |
-| `fuel_basis` | 柴油燃料和尾气核算 | 体积 | L | 对每项任务使用已校准的油耗计数器或经核对的燃料平衡。保留体积基准和产品身份。供方数据或排放核算需要质量时，应记录相匹配的实测密度或供方支持的密度及温度基准。 |
+| `fuel_basis` | 柴油燃料和尾气核算 | 体积 | L | 对任务使用校准计数器证据和经核对的库存平衡。区分供入量和实际燃烧量，保留燃料牌号及体积基准。供方数据或排放核算需要质量时，采用记录温度基准下匹配的实测密度或供方支持的密度。 |
 | `edge_wear_basis` | 耗用和报废的钢制铲刃 | 质量 | kg | 将铲刃标识、可用磨损量、质量及作业暴露相匹配。在相同位置进行可重复测量，使用称量结果或经验证的几何与材料换算。报废件的剩余实物质量与作业磨耗分别核算。 |
 
 ## 5. 系统边界
@@ -77,6 +77,7 @@ sync_with: pcr.en-US.md
 | `boundary_event` | 路线作业调度和结清 | 将派工单和首次可归属的准备工作关联至该降雪事件。纳入准备、到场行驶、铲雪、调位、可归属的怠速、返工、检查和完成任务所需的返程或接续行程。记录放行时间及任何车道封闭、暂停作业或尚未完成区间。分开记录其他事件和路线作业。 | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
 | `boundary_acceptance` | 车道状况交接 | 保留任务适用的地方验收标准，将各验收区间与铲雪证据和规定的铲雪后检查相匹配。获取管理方或授权方对该区间的注明日期的验收决定。分别记录拒收和待验收区间。只有符合所声明的事件识别规则时才另定事件标识。 | `unsd-cpc3-notes-2025`; `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
 | `boundary_separate_work` | 组合作业与积雪路侧去向 | 将积雪路侧堆置记录为作业条件，并记录事故、污染物观察或交接。按首次实际交接点识别独立提供的处理、清理或运输服务。仅在实物跨越已界定边界且有计量依据时记录数量。同步撒布时，分别记录化学品、设备作业投入及相关释放。 | `unsd-cpc3-notes-2025`; `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `boundary_engine_coverage` | 铲雪动力、设备和采购覆盖 | 识别道路车辆及各铲板或附件的实际动力源。同一发动机驱动的附件，其有证据的负载在该机工况内仅计一次。仅在有证据确认动力源及作业属于边界内时，使用独立发动机或供电记录。排除独立吹雪、装载、处理和运输。采用相容的服务商全使用过程清单或对相同作业的能源和排放直接建模。直接建模时仅链接燃料供应阶段，区分承包作业覆盖及已披露的排除项。 | `iowa-dot-winter-equipment`; `iowa-winter-avl-2020`; `epa-mobile-ghg` |
 
 ## 6. 过程清单结构
 
@@ -96,11 +97,11 @@ sync_with: pcr.en-US.md
 
 ###### 铲雪设备耗用的柴油（`plow_diesel`）
 
-实际耗用柴油时纳入。涵盖所有可归属的活动，包括未达到验收要求的铲雪趟次、调位、怠速和返程。确认燃料规格和实际消耗体积，核对转入和留存在车载油箱的燃料。
+纳入本事件直接建模的铲雪车辆作业获得的相符牌号车用柴油，包括可归属的失败趟次、调位、怠速和返程。核对库存、实际燃烧及有记录的可归属未燃烧损失。使用与本流不相符的燃料混合物或独立动力设备时，将其实际燃料单独列示。
 
 - 选定流：铲雪车用柴油
 - 流属性/单位：体积 / L
-- 数量规则：归属柴油消耗量 L / Q
+- 数量规则：相符牌号的归属柴油供应量 L / Q
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 km 参考流
@@ -186,6 +187,111 @@ sync_with: pcr.en-US.md
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-ilcd-general-lca-2010`
 
+###### 机械铲雪尾气排入空气的生物源二氧化碳（`plow_exhaust_biogenic_co2`）
+
+仅用于有证据的生物源尾气部分。核实实际燃料混合比例及生物源碳基准。采用互不重叠的碳量，将化石源与生物源部分同一总二氧化碳量核对。
+
+- 选定流：生物源二氧化碳，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 机械铲雪尾气排入空气的甲烷（`plow_exhaust_ch4`）
+
+采用源项专项甲烷测量数据，或采用与实际发动机、燃料和工况匹配的活动量及因子。尾气与非燃烧释放分开。
+
+- 选定流：甲烷，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`
+
+###### 机械铲雪尾气排入空气的氧化亚氮（`plow_exhaust_n2o`）
+
+采用源项专项氧化亚氮测量数据，或采用明确覆盖该发动机和工况的相容因子及活动量。MOVES 非道路结果不包含氧化亚氮。未覆盖的量保持待核。
+
+- 选定流：氧化亚氮，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-mobile-ghg`；`ipcc-mobile-combustion-2006`；`epa-moves6-overview-2026`
+
+###### 机械铲雪尾气排入空气的一氧化碳（`plow_exhaust_co`）
+
+采用涵盖实际发动机控制装置、冷态或暖态及负载的物种专项尾气证据。其他一氧化碳来源另计。
+
+- 选定流：一氧化碳，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 机械铲雪尾气排入空气的以二氧化氮计的氮氧化物（`plow_exhaust_nox`）
+
+仅用于有明确相容的二氧化氮当量质量基准的尾气氮氧化物合计值。不得据此代替单独的二氧化氮排放，也不得与同一尾气覆盖范围内的一氧化氮或二氧化氮相加。采用组分报告时，按实测或经核实的单独物种及互不重叠的范围列示。
+
+- 选定流：以二氧化氮计的氮氧化物，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 机械铲雪尾气排入空气的二氧化硫（`plow_exhaust_so2`）
+
+采用二氧化硫实测值，或采用实际燃料硫含量及具有证据的硫转化和控制覆盖相匹配的方法。燃料购入量或限值不能确定二氧化硫排放量。
+
+- 选定流：二氧化硫，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
+###### 机械铲雪尾气排入空气的粒径不大于 2.5 微米的尾气颗粒物（`plow_exhaust_pm25`）
+
+仅采用具有相容空气动力学粒径截点及可过滤或可凝结基准的实测或建模尾气 PM2.5。记录相关的后处理与再生，排除磨损和再悬浮。粒径重叠部分及已经分列的组分不得重计。
+
+- 选定流：粒径不大于 2.5 微米的尾气颗粒物，排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：同一事件的可归属排放质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 km 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 采集协议：`cp_plow_engine_exhaust`
+- 来源：`epa-moves6-overview-2026`；`epa-nonroad-ci-exhaust`
+
 ## 7. 分配与共产品处理
 
 | rule_id | Applies to | Rule | source_ids |
@@ -207,15 +313,17 @@ sync_with: pcr.en-US.md
 | `cp_energy` | mechanical_plowing | 燃料和电力台账 | 已校准计数器、油箱核对及供电计量记录 | 车辆或仪表标识、燃料标识和收货凭证、油箱或计数器起止数、燃料发放与退回、车场读数、供应边界、修正、共用负荷及活动分配依据 | 根据独立发放或油箱记录核对燃料消耗，适用时对电力进行计量。将记录与事件及工况时段对齐，记录分配输入。 | L、kWh 及时间 | 每个有读数的工况时段及各发放或计量周期 | 同一事件及涵盖事件的已核对计量周期 | 车辆及可归属车场负荷 | 按能源品种汇总直接和有据分配的用量，并保留其他用途和未知量 | 仪表检查、供方记录、台账及核对后的事件合计 |
 | `cp_edges_fates` | mechanical_plowing | 零件、磨损及残余物台账 | 维修单、测量、库存和移交记录 | 铲刃标识、材料、质量或几何、安装和拆除时间、磨损位置、事故、各工况的铲刃作业记录、库存、毛重和皮重、去向和接收方、积雪堆置及跨界实物交接 | 核对同一零件寿命内的检查和称重记录并区分拆除钢件和观测磨损。凭出场证据追踪移交废物，保留在场库存。 | kg、尺寸读数、时间及地点 | 安装、每次有记录的检查、拆除和出场时 | 事件所处的可追溯零件寿命及后续移交 | 车辆、路侧堆置和车场库存或出口 | 采用有依据的零件使用份额，独立核对实测残余物库存及出场量。保留未定量的损失。 | 零件规格、可追溯计量、维修及运输或废物交接记录 |
 | `cp_releases` | mechanical_plowing | 尾气和其他环境释放台账 | 仪器记录或有记录的场址核算 | 事件、车辆、工况、燃料基准、污染物、环境区室、实测量或因子及版本、覆盖情况、独立撒布及既有污染 | 采用实测或有文件支持的适用核算，核验排放源归属。其他重大释放须识别物质、接收区室和实测数量或有依据的估算。 | 各物质的 kg | 每个实测或核算的片段 | 同一降雪事件及其可归属活动 | 排气及有记录的实际释放地点 | 核查边界和重叠后按独立物质和区室汇总 | 仪器质控或可追溯因子及活动证据，分别记录已证实无排放和数据缺失 |
+| `cp_plow_engine_exhaust` | mechanical_plowing | 发动机工况、燃料供应和直接尾气 | 同期车辆和发动机活动、燃油对账及尾气凭证 | 事件、车道和车辆标识、动力源及类别、发动机年份和额定功率、实际控制和再生状态、燃料牌号及硫含量和生物源比例、温度、停机冷却时间、启动、怠速及行驶、铲板和翼板带载状态、附件或取力负载、独立动力或供电、撒布状态、功量和运行时间及行程终点、表计和库存退回及损失记录、源和排口、排放物或粒径截点、换算基准及不确定性 | 将源活动与车辆定位、作业日志、验收路线及实际动力匹配。区分调位、冷态或暖态启动、带载铲雪行驶、怠速与纠正。将独立动力设备与有记录的范围内铲雪作业匹配。对共用动力时段以实测功量或其他有物理依据的方式分离撒布负荷。核实控制装置及实际燃料或相容测试数据。标记缺测时段，不以验收车道公里替代尾气活动量。 | L、按燃料或排放物计 kg、km、h、启动次数与相容功单位 | 每个事件阶段或匹配工况与控制时段 | 准备至可归属返程或放行，包括单独识别的返工 | 申报车场、通行及铲雪车道和实际设备排口 | 每 1 km 参考流 | 路线与天气、同步设备记录、源项测试或模型分类、燃料证据及方法覆盖 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `unique_accepted_length` | reference_product | Q 等于已声明事件和路线内按车道和方向对合格验收区间取并集后，以 km 表示的长度总和。米到千米仅换算一次。Q 必须大于零。排除重复覆盖、作废、拒收和未核验区间，保留范围内的相关作业投入。 | cp_event_lanes; cp_vehicle_duty; 经核验的几何数据和匹配的验收记录 | 正值 Q，单位为不重复验收车道长度 km | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
-| `resource_reconciliation` | plow_diesel, depot_electricity | 将车载燃料期初量加已接收量，再扣除期末量和外拨量，核对实际消耗并检查计数器或怠速数据。电网电力采用归属的外购电表净计量，避免重复叠加分表。仅增加有依据的共用份额，保留尚未解释的差额。 | cp_vehicle_duty; cp_energy; 相匹配的燃料和供电记录 | 分列批次柴油量 L 和车场用电量 kWh | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
-| `edge_reconciliation` | steel_cutting_edge, retired_steel_edge | 用同一铲刃有证据的本事件磨损除以有证据的全寿命磨损得到代表性使用份额，并用于分配铲刃供应及最终实测移交的废钢。采用铲刃实际接地工况作为替代指标时，须观测相应路面和工况下的可比磨损。记录并仅一次归属有证据的事故损失，核对归属、其他用途和无依据份额，以及在用和已拆除库存。 | cp_edges_fates; cp_vehicle_duty; 经校准或核验的零件测量值和出场称重 | 归属零件供应量及已移交废钢量 kg，并记录覆盖缺口 | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
-| `fossil_exhaust` | exhaust_fossil_co2 | 汇总已归属的实测化石来源二氧化碳质量，或将归属的燃烧燃料用量乘以同一燃料基准下适用且有依据的化石来源二氧化碳因子。采用多类证据时，每一时段只采用一种方法，并按作业边界核对合计。 | cp_releases; cp_energy; 有验证的因子基准或直接测量 | 排入空气的化石来源二氧化碳 kg | `eu-ilcd-general-lca-2010` |
+| `resource_reconciliation` | plow_diesel, depot_electricity | 按发动机及牌号将可用燃料期初库存和收料量与可用期末库存、退回及其他外拨、实测燃烧、已证实的未燃烧损失和待解释差额核对。内部转移抵消。事件燃料供应量为可归属燃烧量与独立证实的可归属未燃烧损失之和，各计一次并排除退回或结转的可用燃料。按燃料量计的尾气因子仅采用燃烧量，核实计数器读数为净燃烧量而非供油或循环量。未燃烧损失的实际去向另行记录。外购电力采用互不重叠且已对账的归属电表量。其他事件、撒布和证据不足的份额另列。 | cp_vehicle_duty; cp_energy; cp_plow_engine_exhaust; 相匹配的燃料和供电记录 | 分列批组燃料供应和实际燃烧量 L、记录的损失和实际去向，以及车场用电量 kWh | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `edge_reconciliation` | steel_cutting_edge, retired_steel_edge | 用同一铲刃有证据的本事件磨损除以有证据的全寿命磨损得到代表性使用份额，并用于分配铲刃供应及最终实测移交的废钢。采用铲刃实际接地工况作为替代指标时，须观测相应路面和工况下的可比磨损。记录并仅一次归属有证据的事故损失，核对归属、其他用途和无依据份额，以及在用和已拆除库存。不得仅凭铲刃失重估算排放质量或判定受纳介质。仅对另有因果质量及介质证据的磨损或涉雪环境释放列账，并与实测废钢区分。 | cp_edges_fates; cp_vehicle_duty; 经校准或核验的零件测量值和出场称重 | 归属零件供应量及已移交废钢量 kg，并记录覆盖缺口 | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `calc_event_engine_exhaust` | 直接建模尾气 | 按发动机和不重叠的事件时段，采用有代表性的实测质量、质量浓度乘以相容气体体积，或以实际功量、燃烧量、时间、里程或启动次数乘以匹配其说明基准的因子。匹配车型类别、技术或独立发动机类型、车型年份、燃料、速度及负载、启动温度和控制装置。仅对已核实的启动及相容停机冷却状态采用冷启动法。分配铲雪尾气前，核实行驶或怠速因子是否代表铲板或附件负载。按物种、源项和时段采用互斥证据。使用非道路模型须独立核实实际非道路类别和活动。归一化前归入符合范围的工作，排除单独建模的撒布及服务商覆盖。 | cp_plow_engine_exhaust; cp_vehicle_duty; cp_releases; resource_reconciliation | 按实际尾气物种和源项计 kg，Q 归一化前 | `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust` |
+| `fossil_exhaust` | exhaust_fossil_co2 | 采用匹配的直接尾气计算方法，根据有源项归属证据的实测质量或同一因子基准下实际燃烧量及燃料碳来源确定化石源二氧化碳。按有记录的实际燃料或混合物，将化石源及可能的生物源份额与总量核对，各计一次。 | calc_event_engine_exhaust; cp_plow_engine_exhaust; 实测或经核实的化石碳基准 | 排入空气的化石来源二氧化碳 kg | `eu-ilcd-general-lca-2010` |
 | `normalize_event_inventory` | 所有前景清单行 | 每项归属的非参考交换总量只除以 Q 一次。分子包含重复铲雪、调位、未成功的作业、怠速和可归属辅助投入。将独立建模活动和未识别贡献保留在核对台账中。 | 正值 Q; 经核对的交换和范围证据 | 每 1 km 参考流的各项交换 | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
 
 ### 数据质量要求
@@ -256,3 +364,8 @@ sync_with: pcr.en-US.md
 | iowa-dot-snow-operations | official_guidance | [美国艾奥瓦州交通运输部，道路清雪作业](https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/snow-removal-operations) | 道路运维中车道长度、路线派工、服务等级和地方条件的依据 |
 | iowa-winter-avl-2020 | literature | [霍金斯等，艾奥瓦州交通运输部养护局冬季决策支持工具，InTrans 17-616，2020 年，第 2–3 章](https://rosap.ntl.bts.gov/view/dot/55767) | 路线几何、车辆自动定位、铲刃状态、撒布记录及铲刃磨损和作业趟次数据局限的实地证据 |
 | eu-ilcd-general-lca-2010 | official_guidance | [欧盟委员会联合研究中心，ILCD 手册详细指南，2010 年，第 7.4 和 7.9 节](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | 清单边界、过程拆分、物理分配、流的归属和下游处置区分 |
+| ipcc-mobile-combustion-2006 | official_guidance | [IPCC《2006 年国家温室气体清单指南》第 2 卷第 3 章第 3.2.1 和 3.3.1 节](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | 按实际源项及活动基准给出道路和非道路温室气体方法。本 PCR 不选用默认因子。 |
+| epa-mobile-ghg | official_guidance | [美国环保署，《移动燃烧源直接排放》，第 2.1–2.4 节及第 4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 道路及非道路二氧化碳、甲烷和氧化亚氮方法、生物源碳与实测活动，以及燃料购入与燃烧量对账。 |
+| epa-moves6-overview-2026 | method_factor | [美国环保署，《MOVES6 概述》，EPA-420-R-26-005，表 1-1、第 3.1–3.3 和 4.1 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 说明各模型的污染物与排放源覆盖，区分行驶、启动和怠速。非道路氧化亚氮须采用其他相容证据。不移用示例地区或车队的排放率。 |
+| epa-nonroad-ci-exhaust | method_factor | [美国环保署，《MOVES3.0.2 非道路压燃式发动机尾气和曲轴箱排放因子》，第 2 节及第 4–6 节](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | 说明非道路发动机功率、年份、控制装置、适用污染物及活动基准。须证实因子适用性及版本方可使用。 |
+| iowa-dot-winter-equipment | official_guidance | [爱荷华州交通厅，《冬季风暴装备》，车辆与附件说明](https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/equipment-winter-storms) | 说明实际铲雪车辆的铲板、翼板及撒布设备配置，并区分其他冬季设备。不能据此判断建模事件所用装备。 |

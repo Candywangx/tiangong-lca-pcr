@@ -74,6 +74,7 @@ Exclude generator-side storage, upstream collection and haulage, after-dispatch 
 | `eligible_paid_stage` | battery_holding_transfer | Require a contract, operator schedule, order or invoice that identifies a paid holding and consolidation stage. For bundled services require a documented non-overlapping allocation of the paid scope and independent site activity evidence. A bundled gate charge or regulated facility status alone cannot establish either stage attribution or the hazardous classification of the lot. | unsd-cpc-30-notes; columbia-transfer-fees; columbia-transfer-rfp-2025; oregon-ors-459; oregon-deq-waste-batteries |
 | `gate_cutoffs` | battery_holding_transfer | Include accepted gate activities, attributable custody, intact-lot consolidation, in-facility movement and loading, record reconciliation and the authorized first outbound handoff. Exclude pre-acceptance collection and producer storage, downstream transportation and processing, and any battery purchase or sorting and treatment transaction. | unsd-cpc-30-notes; columbia-battery-program-2026; ea-grange-mill-ar8-2026; oregon-ors-459 |
 | `failed_and_residual_scope` | battery_holding_transfer | Keep attributable attempts, rejected dispatches and repeated internal moves in the resource ledger. Intake refusals remain outside the accepted stock. After acceptance, isolate newly nonqualifying units and any measured residuals in accounting records and track their actual separate fate. An unexplained stock difference is neither a waste output nor a direct emission. | ea-grange-mill-ar8-2026; jrc-ilcd-inventory-2010 |
+| `in_custody_electrolyte_exception` | Incidental leakage after intact acceptance | Keep any in-custody breakage, contained leak or verified environmental escape linked to the original accepted lot. This exception covers documented containment, retained waste and actual first handoff only. Deliberate draining, opening, neutralization as treatment and after-dispatch processing lie outside the service. A closed, unchanged battery remains the qualifying dispatch. | ea-grange-mill-ar8-2026; ea-battery-damage-exceptions; ea-battery-storage; ea-battery-chemistry |
 
 ## 6. Process Inventory Structure
 
@@ -104,6 +105,21 @@ Record the actual attributable grid supply for the declared activities and repea
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
 - Sources: `jrc-ilcd-inventory-2010`
+
+###### Polypropylene chemical spill sorbent pad (`polypropylene_electrolyte_sorbent`)
+
+Record only separately issued pads with documented polypropylene identity and suitable actual-product use for a qualifying in-custody electrolyte exception. Verify lot, net dry mass and use; exclude unused stock and other response materials. Model another product by its actual identity.
+
+- Selected flow: Polypropylene chemical spill sorbent pad
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `brady-polypropylene-chemical-pad`; `ea-battery-storage`
 
 ###### Newly used wooden pallets (`wooden_pallet_input`)
 
@@ -171,7 +187,7 @@ Include each directly weighed lot once at the first documented outbound custody 
 
 ###### Separately transferred spent vehicle batteries that became damaged in custody (`damaged_vehicle_battery_waste`)
 
-When an initially qualifying unit is later documented as damaged and leaves on an independent exception route, retain its distinct transfer evidence. An in-facility change of status alone creates no outbound exchange.
+When an initially qualifying unit is later documented as damaged and leaves on an independent exception route, retain its distinct transfer evidence and actual net remaining battery mass. If battery, captured electrolyte and response media are transferred inseparably, measure the actual mixed waste once. No in-facility status change alone constitutes an outbound exchange.
 
 - Selected flow: Damaged spent vehicle lead-acid battery waste
 - Flow property / unit: Mass / kg
@@ -182,6 +198,98 @@ When an initially qualifying unit is later documented as damaged and leaves on a
 - Basis kind: `reference_flow`
 - Evidence kind: `source_rule`
 - Sources: `jrc-ilcd-inventory-2010`
+
+###### Separately transferred leaked lead-acid battery electrolyte (`leaked_battery_electrolyte_waste`)
+
+Use for the separately contained liquid from incidental leakage after qualifying intact intake, where actually handed to a documented receiver. Record measured net liquid, composition and disposition without inferring a pure acid mass. Keep retained stock, captured liquid and actual external releases separate. If capture streams are mixed, model the verified mixed waste once and keep downstream treatment outside this stage.
+
+- Selected flow: Separately transferred leaked lead-acid battery electrolyte
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `ea-battery-chemistry`; `ea-battery-storage`
+
+###### Lead-acid battery electrolyte-contaminated polypropylene pad waste (`spent_electrolyte_sorbent_pad`)
+
+Use only for a separately weighed waste pad fraction with verified first receiver. Record wet net mass, excluding container tare and separately drained liquid. If packed together and inseparable from the damaged battery or free electrolyte, record one identified mixed waste at its actual net mass. Use independently verified constituent splits only in the material ledger.
+
+- Selected flow: Lead-acid battery electrolyte-contaminated polypropylene pad waste
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `brady-polypropylene-chemical-pad`; `ea-battery-storage`
+
+##### Elementary flows
+
+###### Lead from a battery custody incident to freshwater (`battery_exception_lead_to_freshwater`)
+
+Only use for an independently verified facility-caused release to freshwater from an in-custody exception with a documented path beyond containment. Use attributable lead mass on a documented compatible elemental Pb reporting basis. Preserve the measured dissolved or recoverable fraction and never sum overlapping fractions. Neither waste mass nor receiving-medium concentration alone establishes released lead mass.
+
+- Selected flow: Lead to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `ea-battery-chemistry`; `ea-battery-storage`; `epa-method-200-8`
+
+###### Lead from a battery custody incident to soil (`battery_exception_lead_to_soil`)
+
+Only use for an independently verified facility-caused release to soil from an in-custody exception with a documented path beyond containment. Use attributable lead mass on a documented compatible elemental Pb reporting basis. Preserve the measured dissolved or recoverable fraction and never sum overlapping fractions. Neither waste mass nor receiving-medium concentration alone establishes released lead mass.
+
+- Selected flow: Lead to soil
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `ea-battery-chemistry`; `ea-battery-storage`; `epa-method-200-8`
+
+###### Sulfuric acid from a battery custody incident to freshwater (`battery_exception_sulfuric_acid_to_freshwater`)
+
+Only use for an independently verified facility-caused release to freshwater from an in-custody exception with a documented path beyond containment. Require validated sulfuric acid mass in the actual released stream on the confirmed environmental path, accounting for any containment or chemical transformation before it reached the receptor. pH, sulfate or total electrolyte mass alone does not establish this quantity.
+
+- Selected flow: Sulfuric acid to freshwater
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `ea-battery-chemistry`; `ea-battery-storage`
+
+###### Sulfuric acid from a battery custody incident to soil (`battery_exception_sulfuric_acid_to_soil`)
+
+Only use for an independently verified facility-caused release to soil from an in-custody exception with a documented path beyond containment. Require validated sulfuric acid mass in the actual released stream on the confirmed environmental path, accounting for any containment or chemical transformation before it reached the receptor. pH, sulfate or total electrolyte mass alone does not establish this quantity.
+
+- Selected flow: Sulfuric acid to soil
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable kilograms divided by D.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_electrolyte_exception`
+- Sources: `ea-battery-chemistry`; `ea-battery-storage`
 
 ## 7. Allocation and Co-product Handling
 
@@ -202,6 +310,7 @@ When an initially qualifying unit is later documented as damaged and leaves on a
 | `cp_handoff` | `battery_holding_transfer` | Loaded qualifying net mass and separate outbound exceptions | Dispatch scale and signed custody records | Unique dispatch, component lot and carrier IDs; gross, tare, net and qualifying fraction measurement; timestamp; custody signature and authorization; fallback, refusal or return marker; holder of legal title; planned and later confirmed destination when available | Match scale and custody records to accepted lot and opening-stock lineage. Record refusals and returns against original dispatches. Use later destination confirmation as traceability evidence outside the gate. | kg and custody record | Every attempted and actual outbound event | Through first verified facility handoff and later documentary verification | Named facility transfer gate and first authorized receiving party | Deduplicate records and count each fulfilled qualifying dispatch once. Separately total measured exceptions and reconcile any boundary corrections. | Instrument and tare record, unique signed handoff, authorization, traceable corrections and return evidence |
 | `cp_site_resources` | `battery_holding_transfer` | Site resources, repeat effort and shared pools | Meter, activity and stores ledger | Meter and unit; boundary and timestamps; opening and closing readings; inventory purchases, use and returns; equipment duty and area-time records; repeat event ID; all shared pool uses and unaffected work; evidence on missing quantities | Collect actual metered and traceable site purchases and issues. Match the attributable activities to the lot/stage/period, quantify repeat work once, and preserve physical drivers for shared pools. | Native exchange units and observed activity units | Each meter interval, stores change and attributed operational event | Same cohort and stage span, with attributable earlier opening-stock use retained and checked for prior attribution | Dedicated site resources and measured portions of shared site pools | Partition assigned and unresolved amounts by resource identity and matched cohort before normalization. | Calibrated meter or supplier readings, activity coverage, purchase and return reconciliation and pool closure |
 | `cp_exception_evidence` | `battery_holding_transfer` | Residuals and releases | Exception, receiving record and measurement ledger | Event and time; affected lot; identified material or substance and receiving compartment; measured mass or documented calculation and factor; actual authorized recipient or retained state; uncertainty and source record | Compare independently evidenced exception or release quantities with stock and handoff records. Preserve additions, transfers and unresolved differences as distinct states. | kg by identified material or emitted substance | Each exception and subsequent reconciliation | From accepted gate entry through first handoff of each affected item, with dated stock at cutoffs | Declared facility boundary and the documented disposition interface | Sum each attributable material and compartment once with measured or supported evidence. Keep unknown quantities separate. | Observed event, scale or traceable measured basis, compartment or custody evidence and missing-data status |
+| `cp_electrolyte_exception` | `battery_holding_transfer` | Actual electrolyte exceptions and independent residuals | Incident, lot, scale, stock and monitoring ledger | intact-at-acceptance and affected lot, timing, breach and containment path, sorbent specification and dry issue/return, net leaked liquid, material retained inside battery or pad, mixed stock, tare and actual receiver, leak/discharge volume and chemical basis, sampled fractions, controls, detection limit and evidence of receiving soil or water | Track contemporaneous lot, containment and actual receiving evidence. Weigh net whole damaged units and separately held streams independently or obtain a verified net split in a combined package. Match any measured release to the actual environmental source interface, sampling conditions and quantity released, and distinguish retained material or any separate later recovery using physical interface evidence. | kg by material or verified substance, L or m3 for paired liquid measurement | each custody incident, measurement interval, stock cutoff and handoff | first acceptance through disjoint exits and traceable later evidence | actual storage, containment, facility gate and observed receptor | per reference flow | authority and receiver records, calibrated mass, composition and pathway documentation, analytical basis, uncertainty and gap log |
 
 ### Calculation Rules
 
@@ -210,7 +319,8 @@ When an initially qualifying unit is later documented as damaged and leaves on a
 | `net_qualified_dispatch` | completed_holding_service | For each matched authorized first transfer use a scale net or N = G − T from measured gross G and tare T on the same load. Exclude any independently weighed ineligible mass from N and require a directly weighed qualifying portion on mixed loads. D is the sum of unique eligible N values in kg after evidenced reversals of premature handoffs. Require D to be finite and greater than zero. | cp_paid_scope; cp_stock; cp_handoff | D, verified net qualifying loaded mass in kg | unsd-cpc-30-notes; columbia-transfer-rfp-2025; ea-grange-mill-ar8-2026 |
 | `close_mass_ledger` | battery_holding_transfer | U = O + I − D − E − C, where O and C are counted opening and closing stock supported by net kg records, I is net accepted intake, and E is independently substantiated nonqualifying outbound mass or a separately substantiated physical loss from the same original battery stock. Opening and closing stock include retained exceptions, identified separately. Keep a failed dispatch in closing stock if still present at cutoff and remove it from D. Correct duplicate tickets using original event links. Propagate measurement uncertainty and retain unexplained difference U explicitly. | cp_stock; cp_handoff; cp_exception_evidence; D | kg reconciliation with source-linked exceptions and signed U | columbia-transfer-rfp-2025; jrc-ilcd-inventory-2010 |
 | `allocate_metered_pools` | facility_grid_electricity; wooden_pallet_input | For each independently reconciled shared pool, allocate the observed quantity times the attributable physical driver divided by the same driver summed across all users. Add directly measured quantities once. Document window, attribution rationale, uncertainties and equality of allocated and observed pool totals. | cp_site_resources; cp_paid_scope | Attributable quantity for each atomic exchange in its native unit | jrc-ilcd-inventory-2010 |
-| `normalize_completed_cohort` | battery_holding_transfer | For each actual exchange use Q / D, where Q is the attributable exchange quantity matched to the same closed cohort, scope and original unit. Reconcile the reporting-period movements separately. Carry documented earlier quantities for completed opening stock into its cohort calculation only when unallocated elsewhere, and carry the quantities of unfinished closing stock forward. Include rework tied to the completed cohort. Pool compatible independent cohorts by adding their quantities and qualifying masses before dividing. Report missing or non-reconcilable quantities without extrapolating from fees or counts. | D; cp_stock; cp_handoff; cp_site_resources; cp_exception_evidence | Each attributable exchange per 1 kg of verified net qualifying waste loaded and transferred | jrc-ilcd-inventory-2010 |
+| `exception_mass_and_release` | Separately handled electrolyte incident and receiving compartment | Link the affected material and dry response media by event and lot. For the original battery balance E, count net remaining battery mass and separately evidenced battery-origin content in each distinct transferred or lost stream once. Keep the measured gross material stream net of tare at its actual handoff. Exclude added pads, diluent and packaging from the battery-origin calculation. Measure stock of retained material in C. If composite weights cannot be resolved independently, preserve the composite physical waste and flag the battery-only split. For a verified environmental exit use measured pollutant mass, representative substance concentration times actual discharged fluid volume, or substantiated equivalent inventory of material that reached that compartment. Keep captured waste, direct release and transport to a treatment provider distinct. If verified environmental release is followed by collection, trace any re-entry and subsequent waste separately without counting the original battery mass twice in E. Recovery outside this service is evidence of subsequent fate only. No end-of-life treating, unexplained battery difference, pH or site ambient concentration alone quantifies a release. Pass distinct quantities to normalize_completed_cohort. | cp_handoff; cp_stock; cp_exception_evidence; cp_electrolyte_exception | Disjoint stock and handoff quantities and actual environmental mass by substance and compartment before normalization | ea-battery-storage; ea-battery-chemistry; epa-method-200-8; jrc-ilcd-inventory-2010 |
+| `normalize_completed_cohort` | battery_holding_transfer | For each actual exchange use Q / D, where Q is the attributable exchange quantity matched to the same closed cohort, scope and original unit. Reconcile the reporting-period movements separately. Carry documented earlier quantities for completed opening stock into its cohort calculation only when unallocated elsewhere, and carry the quantities of unfinished closing stock forward. Include rework tied to the completed cohort. Pool compatible independent cohorts by adding their quantities and qualifying masses before dividing. Report missing or non-reconcilable quantities without extrapolating from fees or counts. | D; cp_stock; cp_handoff; cp_site_resources; cp_exception_evidence; exception_mass_and_release | Each attributable exchange per 1 kg of verified net qualifying waste loaded and transferred | jrc-ilcd-inventory-2010 |
 
 ### Data Quality Requirements
 
@@ -252,3 +362,8 @@ When an initially qualifying unit is later documented as damaged and leaves on a
 | oregon-deq-waste-batteries | official_guidance | [Oregon DEQ, Management of Waste Batteries under the Universal Waste Rule](https://www.oregon.gov/deq/FilterDocs/UWBatteryManagement.pdf) | Distinguishes waste status, lead-acid reclamation regimes and other exemptions from blanket universal-waste applicability. |
 | ea-grange-mill-ar8-2026 | standard | [Environment Agency permit variation EPR/KB3902KR/V003, activity AR8 and Table S2.6](https://assets.publishing.service.gov.uk/media/6a86d5fab0504df9f2c89859/Permit_Review_-_Variation_Notice_-_14082026.pdf) | A distinct authorized receipt, storage and off-site transfer activity at a multi-activity site, with lead batteries listed as an accepted hazardous waste and treatment and repackaging excluded for AR8. The permit supplies no commercial terms or actual inventory. |
 | jrc-ilcd-inventory-2010 | handbook | [European Commission JRC, ILCD Handbook general LCA guide, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | Measured inventory collection, foreground boundary and separate attribution of actual inputs, wastes and releases. |
+| ea-battery-chemistry | official_guidance | [Environment Agency, Waste batteries appropriate measures, 1. When appropriate measures apply, lead-acid chemistry](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/1-when-appropriate-measures-apply) | Describes dilute sulfuric acid and distinct forms of lead in batteries. It establishes neither a spill composition nor facility amounts. |
+| ea-battery-storage | official_guidance | [Environment Agency, Waste batteries appropriate measures, 4. Storage and handling, liquid containment provisions](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/4-waste-storage-and-handling-appropriate-measures) | Distinguishes captured electrolyte and other retained liquids at storage or handling. It does not extend this route to battery treatment or establish local permits. |
+| brady-polypropylene-chemical-pad | handbook | [Brady SPC BASIC Series Chemical Absorbent Pad, material and product characteristics](https://www.bradyid.com/absorbents/chemical-spill-pads/basic-chemical-absorbent-pad-cps-brus-10844) | Primary product specification identifies a polypropylene chemical sorbent material. Verify the actual product and deployment independently. |
+| ea-battery-damage-exceptions | official_guidance | [Environment Agency, Waste batteries appropriate measures, 3. Waste pre-acceptance, acceptance and tracking, paragraph 16](https://www.gov.uk/guidance/waste-batteries-appropriate-measures-for-permitted-facilities/3-waste-pre-acceptance-acceptance-and-tracking) | Supports separate custody when a damaged battery is identified during storage. Does not establish actual leak or eligibility for damaged intake. |
+| epa-method-200-8 | official_guidance | [U.S. EPA Method 200.8, Rev. 5.4, §1.1 and element list](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017DGY.txt) | Identifies method-defined lead reporting and distinguishes dissolved and total recoverable elemental bases by sampled matrix. Incident source and actual transported quantity require separate evidence. |

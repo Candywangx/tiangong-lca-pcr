@@ -224,7 +224,7 @@ Use final disposition and measured net mass for discarded trial web and rejected
 
 ###### Captured flax fibre fines (`captured_flax_fines`)
 
-When extraction or equipment cleanout yields segregated flax fines, record the collected mass, source and verified destination. Measure or substantiate any separate airborne release after controls independently.
+When extraction or equipment cleanout yields segregated flax fines, record the collected mass, source and verified destination. Use independent source evidence under c_flax_air_release for any separate outdoor release after controls.
 
 - Selected flow: Captured flax fibre fines
 - Flow property / unit: Mass / kg
@@ -250,6 +250,23 @@ If collected for disposal or recovery, match the actual steel needle scrap to is
 - Evidence kind: Method formula (`method_formula`)
 - Sources: jrc-ilcd-2010
 
+##### Elementary flows
+
+###### Filterable flax-process particulate to outdoor air (`flax_filterable_particulate_to_air`)
+
+Use for verified outdoor release from actual opening, airlay formation, needle punching or edge trimming. Record the outlet after any installed controls or the evidenced fugitive source, the reported particle fraction and receiving outdoor air.
+
+- Selected flow: Filterable particulate matter to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net outdoor release mass by the same cohort's positive first-accepted net conditioned roll mass.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_flax_air_release`
+- Sources: `cormatex-airlay`; `hysek-flax-2016`; `hse-textile-dust`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -272,6 +289,7 @@ These order-linked ledgers supply observations for the calculation rules. The in
 | cp_equipment | flax_airlay | equipment and utility attribution | equipment, operation and meter logs | Line and stage ID, actual forming and bonding equipment, run and idle intervals, job IDs, meter boundary and IDs, timed kWh, load by operating state, shared users, upstream supply and any additional utility and consumption | Match time-stamped job events to submeter and supply readings and verify dedicated and shared equipment coverage | kWh; kW; h; recorded units for additional exchanges | By available meter interval and job event | Setup, production, failed attempts, rework and attributable support for the same cohort | Opening, forming, punching, extraction, trimming, winding, testing and release support used at site | Reconcile direct and apportioned amounts by non-overlapping meter boundaries and keep any unresolved residual visible | Equipment lists and run logs, meter map and calibration, time alignment and supply reconciliation |
 | cp_disposition | flax_airlay | trials, rejects and residual fate | material and disposition register | Lot, roll, trial or rework ID, stream and composition, gross and tare, net mass, moisture observations, internal return or external outlet, owner, receiver and destination, treatment evidence, any measured discharge | Weigh segregated edge trim, off-spec web and collected fines. Track re-feed and reruns by linked ID. Record external moves against receipts or manifests with independent evidence for any measured release | kg; kg/kg | Each residual event, return, external transfer and period close | Complete matched cohort, including held material and final fate evidence when available | Line, collection equipment and first custody transfer to each documented outlet | Separate internal re-feed, retained inventory, customer returns and external treatment. Count final external movement once | Weigh tickets, rework history, destination receipt and treatment or release documentation |
 | cp_consumables | flax_airlay | cores and tooling used through release | issue, lifetime use and take-back logs | Core identifiers, material, net mass and actual reuse or transfer, needle part and material, measured part mass, installation and retirement dates, jobs served, spent needle mass and receiver | Join issue and service life records to attributable jobs and shipment or treatment receipts | kg; item; h | Per issue, replacement, release, disposal and period close | All jobs served by shared tooling covering the release cohort | Winding and needle-punch stations through tracked transfer | Attribute consumption from actual inventory change and use history, keeping core tare and spent needle output separate | Supplier identity, issue and recovery logs, actual weights and receiver receipts |
+| cp_flax_air_release | flax_airlay | Actual environmental particulate release from airlay | Equipment and duct map, operating logs, sampling and capture ledger | stage, cohort and interval, outdoor outlet or fugitive source, return air and capture paths, operation and controls, particle fraction and method, detection limit, measured mass or paired concentration, reference flow and runtime, capture and fate | Verify environmental discharge from actual duct and operating records. Pair observed mass or concentration, flow and time by representative conditions and reconcile capture, return air and common branches. | kg with original concentration, gas flow and operating time | Each representative operating state and change in control | Matched qualified release cohort | Covered flax stages, installed controls and actual outdoor outlet or fugitive source | per 1 kg reference flow | Actual paths, site monitoring, fraction and detection basis, capture and allocation evidence |
 
 ### Calculation Rules
 
@@ -282,6 +300,7 @@ These order-linked ledgers supply observations for the calculation rules. The in
 | c_fibre | fibre mass reconciliation | For wet-basis measured moisture fraction w, scale observed mass by (1 − w) to compare fibre dry matter. If moisture is recorded as dry-basis regain r, divide observed mass by (1 + r). On the common basis compare newly attributed staple entering the cohort plus opening WIP with accepted textile, unused or off-grade transfers as applicable, collected and measured external losses and closing WIP. Keep residuals visible. Internal return stays in the ledger and is excluded from net external flows. | cp_order; cp_release; cp_disposition | Cohort material reconciliation and residual with uncertainty | |
 | c_power | grid_electricity | Sum dedicated metered kWh and each compatible interval's shared grid kWh times the attributable driver divided by the sum of that driver for all users. Use measured state loads and actual duration where that driver is supported. Trace zero-driver idle through documented attribution and retain unsupported amounts for review. | cp_order; cp_equipment | Attributed grid kWh and meter closure | jrc-ilcd-2010 |
 | c_normalize | all inventory rows | Divide attributable A_i in its recorded unit by Q in kg after matching the cohort and reconciling evidence. Keep Q and unnormalized A_i. The physical roll transfer uses Q as its numerator and the service amount stays fixed at 1 kg. | cp_order; cp_release; cp_equipment; cp_disposition; cp_consumables | Service inventory quantities and separately auditable custody | jrc-ilcd-2010 |
+| c_flax_air_release | flax_filterable_particulate_to_air | For each verified outdoor source, fraction and interval use measured net mass or multiply representative concentration (mg/m³) by compatible flow (m³/h), operating hours and 0.000001 for kg. Match dry or wet and reference temperature and pressure bases. Estimates require matching stage, control state, particle fraction and an evidenced environmental path. Sum disjoint channelled and fugitive loads only. Keep return air and collected fines for reuse or waste outside the outdoor load, and avoid adding nested fractions. Do not infer releases from indoor dust or a fibre balance residual. Distinguish unmeasured, nondetect and verified absence. Normalize under c_normalize with positive Q of the same cohort. | cp_flax_air_release; cp_equipment; cp_disposition; c_release_mass | Attributable kg of outdoor release by actual path and particle fraction | cormatex-airlay; hysek-flax-2016; hse-textile-dust |
 
 ### Data Quality Requirements
 
@@ -324,6 +343,7 @@ These order-linked ledgers supply observations for the calculation rules. The in
 | green-fox-toll | handbook | [Green Fox Manufacturing FAQ, toll processing](https://mfg.greenfoxcompanies.com/faqs) | First-party evidence of customer-supplied fibres and retention of title to inputs and product. |
 | green-fox-airlay | handbook | [Green Fox Manufacturing, airlaid manufacturing and capabilities](https://mfg.greenfoxcompanies.com/airlaid-manufacturing) | First-party evidence of flax-capable Cormatex airlay and separate toll offering. |
 | cormatex-airlay | handbook | [Cormatex Lap Formair H](https://cormatex.it/en/machinery/lap-formair-h/) and [airlay line and bonding equipment](https://cormatex.it/en/lines/airlay-line-needle-punching-and-thermobonding/) | Manufacturer evidence of dry aerodynamic formation and subsequent needle punching as a bonding route. Equipment and collection boundaries are verified at the site. |
+| hse-textile-dust | official_guidance | [UK Health and Safety Executive, textile dust and control measures](https://www.hse.gov.uk/textiles/dust.htm) | Context for verifying capture and local extraction. Occupational results do not quantify environmental discharge. |
 | hysek-flax-2016 | literature | [Hýsek, Wimmer and Böhm, Optimal Processing of Flax and Hemp Fibre Nonwovens, 2016](https://bioresources.cnr.ncsu.edu/resources/optimal-processing-of-flax-and-hemp-fibre-nonwovens/) | Experimental evidence of air laying and needle punching prepared flax fibre. No test settings or performance values are adopted. |
 | shadhin-flax-roll-2021 | literature | [Md. Shadhin, Comparative Evaluation of Flax, Cattail, and Hemp Fiber Composites, University of Manitoba, 2021](https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/3b2ca836-d53e-434b-b77b-e4e84c1d15fe/content), § 3.2.1, p. 30 | Pilot evidence of air laying, needle punching and winding flax nonwoven into textile rolls. |
 | iso-9092 | standard | [ISO 9092:2026, Nonwovens vocabulary](https://www.iso.org/standard/90537.html), § 3 | Textile nonwoven identity and distinctions from paper-making and other materials. |

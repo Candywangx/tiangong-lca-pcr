@@ -197,7 +197,7 @@ The relevant boundary is the release from forming and its attributable handling.
 
 ###### Pipeline natural gas for drying and firing (`kiln_natural_gas`)
 
-The exchange is the supplied pipeline fuel entering thermal operations.
+Apply the supply and firing rules in Section 8. Retain the matched kiln gas supply separately from actual fired activity and documented noncombustion losses.
 
 - Selected flow: Pipeline natural gas for drying and firing
 - Flow property / unit: Energy / MJ
@@ -243,19 +243,50 @@ Use this waste row for collected dry mineral dust removed from the thermal contr
 
 ##### Elementary flows
 
-###### Carbon dioxide released to air from thermal operations (`kiln_co2`)
+###### Fossil carbon dioxide from thermal operations to air (`kiln_co2`)
 
-Thermal conversion can release carbon dioxide from fuel combustion and from carbon in the clay body.
+Use only the fossil component established by measurements or supported actual fuel carbon and oxidation evidence. Keep any documented fossil organic carbon in the feed separate from fossil fuel attribution in the source ledger. Exclude independently identified mineral carbonate or biogenic carbon dioxide.
 
-- Selected flow: Carbon dioxide released to air from thermal operations
+- Selected flow: Fossil carbon dioxide from thermal operations to air
 - Flow property / unit: Mass / kg
-- Amount rule: Where reported, use measured emitted carbon dioxide or supported site-specific carbon accounting. Preserve separate fuel and feed-derived estimates and fossil, mineral or biogenic origin with their evidence. Use separate compatible native flows when the chosen inventory distinguishes those origins and reconcile to any measured total without addition to it.
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
-- Sources: `epa-brick-ap42-1997`
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-brick-ap42-1997`; `ipcc-stationary-combustion-2006`
+
+###### Carbon dioxide from clay-body carbonate decomposition to air (`kiln_mineral_co2`)
+
+Use only when the actual bodies contain mineral carbonates and evidence supports decomposition in the declared kiln operation. Quantify the attributable process release separately from fuel and organic feed emissions. Use a compatible native representation for the evidenced mineral origin and do not relabel it as burning fossil fuel or as biogenic.
+
+- Selected flow: Carbon dioxide from clay-body carbonate decomposition to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-brick-ap42-1997`; `ipcc-carbonate-process-2006`
+
+###### Biogenic carbon dioxide from brick thermal operations to air (`kiln_biogenic_co2`)
+
+Include only the portion supported by actual biogenic carbon provenance and attributable release. Verify the relevant constituent and conversion evidence. Do not classify all organic matter in clay as biogenic or use a stack total as the measured biogenic amount.
+
+- Selected flow: Biogenic carbon dioxide from brick thermal operations to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-brick-ap42-1997`; `ipcc-stationary-combustion-2006`
 
 ###### Carbon monoxide released to air from thermal operations (`kiln_co`)
 
@@ -283,6 +314,66 @@ The relevant thermal outlet is downstream of any installed treatment.
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-brick-ap42-1997`
+
+###### Kiln nitrogen oxides to air as NO2 equivalent (`kiln_nox`)
+
+Use verified thermal-operation NOx reported as NO2-equivalent mass. Record the original method and convention and convert independently measured species only with documented compatible evidence. Keep NOx aggregates separate from species mass where the same constituents are already covered, and from nitrous oxide.
+
+- Selected flow: Kiln nitrogen oxides to air as NO2 equivalent
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-brick-ap42-1997`; `epa-natural-gas-ap42`
+
+###### Methane from natural gas firing to air (`kiln_ch4`)
+
+Use for substantiated methane from actual gas firing. Include burner exhaust methane during matched start-up or shutdown firing when covered by evidence. Do not include separate upstream supply losses or site purges in combustion emissions. Match measurement or factor to the fuel, device and operating state.
+
+- Selected flow: Methane from natural gas firing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006`
+
+###### Nitrous oxide from natural gas firing to air (`kiln_n2o`)
+
+Use for substantiated nitrous oxide from actual gas firing. Match the test or applicable factor to installed equipment, duty and controls. A total nitrogen oxides result, including one expressed as NO2 equivalent, provides no N2O quantity.
+
+- Selected flow: Nitrous oxide from natural gas firing to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
+- Sources: `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006`
+
+###### Hydrogen chloride from thermal operations to air (`kiln_hcl`)
+
+Use only for an independently evidenced post-control air release of HCl from the actual clay-body heating operation. Require a representative HCl-specific stack test or documented site-specific calculation with identified chlorine source and applicable controls. Total feed chlorine, captured chloride, and total halides are not emitted HCl mass.
+
+- Selected flow: Hydrogen chloride from thermal operations to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable emitted mass per 1 kg reference flow.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_kiln_species`
 - Sources: `epa-brick-ap42-1997`
 
 ###### Hydrogen fluoride released to air from thermal operations (`kiln_hf`)
@@ -400,6 +491,7 @@ Fired ware removed before qualifying release has a separate disposal or recovery
 | cp_form | receipt_form | Conditioning, forming and green-stock use | forming_meter_and_material_log | linked clay and green batch; additions by material; water volume and basis; electricity interval; forming equipment and load driver; green scrap net weight, condition, fate and cleanup | Match meters and issue records to the handling and forming windows. Trace separately recorded additions and scrap and retain actual condition and disposition. | kg, m3, kWh, MJ | each work order event and meter interval | receipt through green-lot exit, including attributable setup and cleanup | relevant forming equipment, grids, water branches and collection points | Sum independent meter increments and track each actual material or residue as a distinct stream. | scale and meter calibration, supplier data, job time and scrap records |
 | cp_thermal | dry_fire_cool | Drying, firing and cooling resources and mass states | thermal_meter_and_wip_register | equipment and linked green, dried and cooled fired lot IDs and net weights; free-moisture evidence; dated electricity and fuel total or gas volume and conditions; supplier calorific value and basis; time windows; controls and internal heat recovery; physically documented pool drivers | Join lot and WIP histories to submeters, stock changes, fuel statements and monitored operating periods. Retain time of start, hold, failure, repeat and cleanup attributable to the order. | kg, m3, kWh, MJ, h | each linked lot transfer and meter interval, calorific data by supplier period | from green input through cooled fired output with attributable operating and idle windows | dryers, kilns, cooling and controls serving the measured pool | Reconcile parent and child meters and fuel totals on the same period; preserve mass by state; match only evidenced shared totals and exclude internally recovered heat from purchased energy. | traceable time joins, meter coverage and calibration, supplier volume and energy basis, stock and scale histories |
 | cp_release | inspect_release | Accepted service, physical custody return and residue dispositions | inspection_scale_and_fate_register | order and fired lot; grade and acceptance criterion; inspection results and the approval timestamp; gross and measured tare; first release ID; net custody return and handover ID; rejects, holds, samples, cleanup, electricity and actual residue destination | Join the signed release and factory control record to calibrated scale evidence and corresponding custody handoff. Retain separate event records and treatment documentation for other dispositions. Use each eligible first release once and sum actual waste treatment and attributable inspection loads independently. Retain later custody return by its original identifier. | kg, kWh, MJ | each release, disposition and meter interval | cooled fired lot through first release; linked custodial handover and attributable treatment documentation | inspection line, release point, scales and residual tracking sites | per 1 kg reference flow | traceable QC decision, scale and tare records, signed handoff, metering and receiving documents |
+| cp_kiln_species | dry_fire_cool | Kiln fuel activity and emission coverage | Burner, fuel and outlet coverage register | Asset; meter and interval; fuel state and corrected quantity; ignition, firing, low fire and shutdown logs; unused gas fates; fuel specification and origin; heating-value basis; feed lot and composition where relevant; stack source and controls; sampled species, original gas basis, concentration and volume or validated mass; factor applicability and background process boundary | Link metering to actual fuel-fired intervals and retain test, instrument and coverage records. Document fuel and feed at the same operations and assign shared quantities only with causal evidence. | kg of emitted substance, original fuel units, MJ and hours where used | By operating interval and representative monitoring window | Matched thermal campaign through startup, operation, shutdown and attributable rework | Actual dryer/kiln, defined burner, treatment and discharge points | per 1 kg reference flow | Meter and operating records, laboratory or verified source evidence, coverage and factor source readback |
 | cp_air | dry_fire_cool | Direct emissions and capture evidence | source_monitoring_register | source and controls; species or particle fraction; gas reference conditions, moisture and dilution basis; sample and gas volume intervals; measured masses or concentrations; analytical limits; carbon origin where evidenced; captured mass, fate and coverage | Use traceable testing, monitoring or documented site-specific calculations representative of the matched route. Record changes in controls and estimate coverage from documented equivalent states only. | kg with original test units retained | each test, monitoring period and removal | order-linked operating windows at applicable sources, with unmatched intervals and coverage limits disclosed | relevant forming, drying, firing, cooling and release sources and controls | Calculate by source, medium and species or physically defined fraction. Keep (nonoverlapping) emission estimates, capture and external fate records separate. | source tests, instrument and laboratory records, control configuration and waste transfer confirmation |
 
 ### Calculation Rules
@@ -411,6 +503,9 @@ Fired ware removed before qualifying release has a separate disposal or recovery
 | reconcile_cohort | stock and load across reporting periods | Match each order's feed, green, dry and fired lots to the unique release and link all attributable attempts. Preserve opening and closing unreleased stock in physical quantities and as inherited per-exchange burdens. Transfer opening burdens when released and carry closing burdens to the later cohort only once. Do not remove burden as closing stock for already first-released bricks still held on site. A failed order with no release supplies no normalized result, but its causally related rework or retry burdens stay with the eventual qualifying cohort when demonstrably matched. | cp_order_mass, cp_form, cp_thermal, cp_release | reconciled first-release cohort and matched burden amounts | `jrc-ilcd-detailed-2010`, `jrc-ceramic-bref-2007` |
 | compute_shared_quantity | each shared load pool | Multiply the residual measured pool quantity by the order's measured or justified physical driver divided by the sum of the same driver's values for all users in the same interval. Use a positive denominator and reconcile the allocated shares to the pool total. Add any directly attributable quantity once. | cp_form, cp_thermal, cp_release, cp_air | cohort-attributed nonoverlapping quantities by exchange | `jrc-ilcd-detailed-2010` |
 | compute_air_mass | each emitted species or fraction | Use independently supported emitted mass where available. Otherwise sum compatible concentration × exhaust volume from matching periods with explicit units and common gas, moisture and reporting conditions, retaining justified site-specific extrapolation and uncertainty. Treat established capture as a separate managed material. Preserve analytical non-detect and unmeasured quantities distinctly from supported zero and do not infer molecular quantities from total NOx, total fluorides or other group measurements alone. | cp_thermal, cp_air | mass by actual released species or nonoverlapping particulate fraction, control boundary and coverage | `epa-brick-ap42-1997`, `jrc-ceramic-bref-2007` |
+| calc_active_kiln_fuel | Fired activity and supply coverage | Reconcile fuel supplied to each dryer or kiln by metered interval and burner state. Use the actual fuel fired as activity for combustion factors, including attributable ignition, low fire, hot holding and shutdown only while fuel is fired. Keep unburned purges, vents and supply leaks outside the combustion activity and account for their verified fate separately. Retain original fuel volume or mass, reference conditions, measured gas composition and carbon origin, and the matching net or gross heating value if converted to energy. When separately reporting foreground burner emissions, link fuel supply to the site inlet using a dataset that excludes the same combustion. If a compatible fuel-use dataset includes the operation, document exactly which device, intervals and exchanges it covers and omit duplicate foreground amounts for those emissions. Recovered heat is internal. | cp_thermal; cp_kiln_species | Matched fuel activity and supply or use coverage by asset and interval | `epa-brick-ap42-1997`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
+| calc_kiln_species_coverage | Additional kiln species and outlet coverage | Prefer validated post-control emitted mass for each species at the actual outlet. Otherwise multiply representative, compatible stack concentration by exhaust volume for the same interval after aligning units, gas reference conditions and wet/dry, oxygen or dilution basis. If measurement does not cover a combustion contribution, use actual fired activity multiplied by a documented applicable species-specific factor. Match fuel and burner or kiln design, duty, control and factor basis. Use kg per matching fuel unit or kg per energy unit with consistent net or gross basis. Apply source-specific uncertainty to extrapolated operation. Treat combined-stack mass as the total for its covered species and interval. Add separately estimated burner or feed contributions only for demonstrably uncovered sources or periods. Do not infer a release from material use, an unmatched factor, an unexplained balance, or a non-detect. Disclose applicable flows with missing coverage as unresolved. | cp_air; cp_kiln_species | Source- and interval-matched emitted mass in kg and uncovered amounts | `epa-brick-ap42-1997`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
+| calc_kiln_carbon_origin | Kiln carbon dioxide by origin | First identify fossil fuel, separately evidenced fossil organic feed, mineral carbonate and evidenced biogenic carbon sources on the same kiln and interval. Use valid origin-resolved observations or a supported carbon balance on the actual inputs, oxidation, retained carbon and other evidenced exits. Convert oxidized carbon mass to CO2 by the molar-mass ratio 44/12 when that is the calculation basis. For mineral feed use verified carbonate composition and reacted fraction or an equivalent site-specific balance that accounts for retained carbonate and removed solids. Compare all supported portions with any matched measured total and retain the unresolved component in the monitoring ledger. Report only the supported disjoint portions, never the combined total plus components. A measured total alone cannot assign origin. | cp_kiln_species; cp_air; cp_thermal | Separately supported carbon dioxide amounts by origin and unresolved stack coverage | `epa-brick-ap42-1997`; `ipcc-carbonate-process-2006`; `ipcc-stationary-combustion-2006` |
 | normalize_service | all recorded exchanges | Divide each attributable external exchange amount by A to report its inventory coefficient per 1 kg reference flow. The service reference amount is 1 kg. Disclose independently normalized customer custody quantities separately from attributable exchanges in the service graph. | compute_release_mass, reconcile_material, reconcile_cohort, compute_shared_quantity, compute_air_mass | coefficients per 1 kg of service reference flow and separate custody quantities | `unsd-cpc-3-0-2025`, `jrc-ilcd-detailed-2010` |
 
 ### Data Quality Requirements
@@ -428,6 +523,7 @@ Fired ware removed before qualifying release has a separate disposal or recovery
 | --- | --- | --- | --- |
 | validate_scope | ownership, fee and route | Reject application without proof of a distinct conversion fee, continuous customer ownership, segregated prepared clay from one grade, and first authorized release of conforming ordinary unglazed non-refractory fired brick of one grade. The activity ends at that factory quality gate. Do not substitute a commodity sale, custody label, or tax category for evidence of the actual order. | `unsd-cpc-3-0-2025`, `unsd-isic-2392`, `accc-clay-brick-toll-2014`, `gujarat-clay-brick-job-work-2022` |
 | validate_reference | quantity and cohort | Require one service reference output of 1 kg with a unique positive finite net released mass A for normalization. Verify tare, condition and lot links. Exclude repeat acceptance, dispatch, holds, rejects and destroyed test pieces from A while retaining their attributable burdens. | `wienerberger-kingsbury-epd`, `jrc-ilcd-detailed-2010` |
+| verify_kiln_source_coverage | Kiln emissions and source boundary | Check device and interval coverage, fuel fired versus separately evidenced noncombustion fates, test or factor applicability and unit conversion. Verify combined exhaust and fuel supply/use linkage without duplication. Keep unresolved origin or release coverage visible. | `epa-brick-ap42-1997`; `epa-natural-gas-ap42`; `ipcc-stationary-combustion-2006` |
 | validate_inventory | measured resources and balance | Verify common cohort matching, wet and fired states, utility conversions and shares, actual air media and species or fractions, residual fates and finite nonnegative amounts in the declared directions. Document verified absences separately from missing values. If material balance, causal assignment or coverage remains unresolved, the inventory is incomplete. No universal numeric yield, energy, loss or emission range qualifies a dataset. | `epa-brick-ap42-1997`, `jrc-ceramic-bref-2007`, `jrc-ilcd-detailed-2010` |
 | validate_binding | native flow and provider | Before using native exchanges, verify each applied flow's identity, compatible property and unit and relevant provider or receiving medium. Require a dedicated valid service identity compatible with the verified mass property and kg. Keep unresolved identities open and preserve custody separately. The qualified physical brick identity cannot serve as the service reference. | `unsd-cpc-3-0-2025`, `jrc-ilcd-detailed-2010` |
 
@@ -453,6 +549,9 @@ Fired ware removed before qualifying release has a separate disposal or recovery
 | gujarat-clay-brick-job-work-2022 | official_guidance | Department of Gujarat State Tax, GST Updates Legal 12, 3 October 2022, §2.1 item 4, https://commercialtax.gujarat.gov.in/vatwebsite/download/cir_noti/GST_Corner/GST_Menu/GST_Updates/2022/GST%20Updates%20Legal%2012%20%2047th%20Council%20Recommendations%2003October2022%20Branch_03.10.2022.pdf | Historical recognition of clay brick job work as a service. Tax terms do not qualify orders or supply inventory factors. |
 | pib-brick-job-work-2025 | official_guidance | Government of India Press Information Bureau, GST Reforms for a New Generation, 20 September 2025, section on job work for manufacture of bricks, https://www.pib.gov.in/FactsheetDetails.aspx?Id=150302&lang=1&reg=1 | Independently identifies brick kiln operators performing job work. Used for sector context only. |
 | wienerberger-kingsbury-epd | literature | Wienerberger Limited, Kingsbury Brickworks environmental product declaration for 2022 production, https://manage.epdhub.com/declarations/ceramic-and-clay-products/wienerberger-limited/5282/wienerberger-kingsbury-brickworks-2/ | Actual industrial manufacture, declared masonry-unit grades and specification context. Product-average numbers and factory-specific technical parameters are not used for toll inventory. |
+| epa-natural-gas-ap42 | official_guidance | [US EPA, AP-42 §1.4 Natural Gas Combustion, corrected October 2026, §§1.4.1–1.4.2 and Tables 1.4-1–2](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf#page=7) | Combustion species and factor basis by source and control. Document source applicability before use. Boiler factors alone do not establish kiln values. |
+| ipcc-stationary-combustion-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.3.1–2.3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf#page=11) | Supports fuel activity and applicable species-specific factors on compatible bases. No national default is adopted as a kiln-specific value. |
+| ipcc-carbonate-process-2006 | official_guidance | [IPCC 2006 Guidelines, Volume 3, Chapter 2, §§2.5.1–2.5.1.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf#page=33) | Identifies carbonate process emissions in ceramics and supports source-specific carbonate composition and activity data, separately from fuel combustion. No generic clay composition or reaction fraction is assumed. |
 | epa-brick-ap42-1997 | official_guidance | US EPA, AP-42 §11.3 Brick and Structural Clay Product Manufacturing, August 1997, §§11.3.1–11.3.3, https://www.epa.gov/sites/default/files/2020-10/documents/c11s03.pdf | Process stages, direct drying and firing sources, fuel and feed effects, particulate fractions and control boundaries. No generic factors applied. |
 | jrc-ceramic-bref-2007 | official_guidance | European Commission JRC, Ceramic Manufacturing Industry BREF, August 2007, §2.3.1, https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/cer_bref_0807.pdf | Brick manufacturing stages, internal heat and material reuse, emissions, captured matter and material/energy measurement context. No facility-independent operating values adopted. |
 | jrc-ilcd-detailed-2010 | official_guidance | European Commission JRC, ILCD Handbook, General Guide for Life Cycle Assessment, Detailed Guidance, March 2010, §§7.4, 7.7 and 7.8, https://eplca.jrc.ec.europa.eu/uploads/ILCD-Handbook-General-guide-for-LCA-DETAILED-GUIDANCE-12March2010-ISBN-fin-v1.0-EN.pdf | Subdivision and physically justified allocation, measurable foreground data quality and LCI calculation conventions. |

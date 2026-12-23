@@ -115,11 +115,11 @@ Use documented purchased use in the declared period for attributable site and op
 
 ###### Petroleum diesel (`petroleum_diesel`)
 
-Record measured attributable consumption when the fuel record confirms petroleum diesel. Separate actual grades and road versus off-road applications in the ledger. Reconcile bulk receipts with tank stock and issues; count subcontractor fuel once.
+Report the documented petroleum diesel grade actually burned for the qualified programme plus its attributable documented unburned handling or stock loss. Reconcile receipts, issues, opening and closing stock, transfers and unused returns. Exclude unused stock and transfers to other activities. Keep the amount and actual fate of any loss separate and retain unexplained differences. Combustion uses the burned portion alone.
 
 - Selected flow: Petroleum diesel
 - Flow property / unit: Mass / kg
-- Amount rule: Attributable measured consumption A_i / Q
+- Amount rule: Attributable burned petroleum diesel plus documented attributable unburned losses, divided by Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
@@ -142,6 +142,20 @@ If used, count measured oil issued to equipment for the in-scope activities, adj
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
 - Sources: ec-pef-2021
+
+###### Mineral chain oil with additives (`mineral_chain_oil`)
+
+Include only an actual in-programme issue of documented mineral chain oil with additives. Verify product, batch and composition against the delivery documentation and applicable supplier formulation. Subtract unused returns and stock carried forward. Record actual custody or fate for separately recovered quantities and distinguish this material from mineral hydraulic oil and different lubricant formulations.
+
+- Selected flow: Mineral chain oil with additives
+- Flow property / unit: Mass / kg
+- Amount rule: Documented attributable net issued mass A_i / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: husqvarna-chain-oil-sds; ec-pef-2021
 
 #### Outputs
 
@@ -183,7 +197,7 @@ When generated, keep the documented service-origin mass, stock or transfer statu
 
 ###### Fossil carbon dioxide to air (`carbon_dioxide_fossil_air`)
 
-Retain direct fossil combustion emissions with the attributable fuel, asset class and interval. Use a documented direct measurement or an applicable factor with quantity basis and origin established for actual fuel. Account for biogenic carbon and other constituents separately where supported.
+Account for direct fossil CO2 from verified actual fuel burn, separated by source and interval. Use a compatible origin-resolved measurement or an applicable fuel factor with the verified fossil share. Record a verified biogenic fraction in its own row. Keep supported total CO2 and disclose any unresolved split where the origin of blended fuel is unknown.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -195,6 +209,104 @@ Retain direct fossil combustion emissions with the attributable fuel, asset clas
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
 - Sources: ec-pef-2021; ipcc-mobile-combustion
+
+###### Methane from diesel combustion to air (`diesel_methane_air`)
+
+Record the applicable direct exhaust methane mass by source and interval. Use an individually measured or factor-derived CH4 value.
+
+- Selected flow: Methane from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
+
+###### Nitrous oxide from diesel combustion to air (`diesel_n2o_air`)
+
+Record the applicable direct exhaust N2O mass on the matched engine and emissions-control basis. Keep N2O separate from NOx.
+
+- Selected flow: Nitrous oxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
+
+###### Carbon monoxide from diesel combustion to air (`diesel_co_air`)
+
+Record direct exhaust CO by applicable source duty and interval. Use an actual measurement or a factor compatible with the equipment and the documented activity basis.
+
+- Selected flow: Carbon monoxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Nitrogen oxides from diesel combustion to air (`diesel_nox_air`)
+
+Record direct exhaust NOx using the mass convention supported by the observation or factor, such as NO2-equivalent mass. Confirm the convention of the selected flow. Keep the covered NOx aggregate and its components mutually exclusive.
+
+- Selected flow: Nitrogen oxides from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Primary diesel exhaust particulate matter ≤ 2.5 µm to air (`diesel_exhaust_pm25_air`)
+
+Use the PM2.5 exhaust mass on a size-cut basis compatible with the measurement or factor. Keep non-exhaust dust separate and avoid adding the same particulate mass via another size fraction or total.
+
+- Selected flow: Primary diesel exhaust particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad; epa-moves6-overview
+
+###### Sulfur dioxide from diesel combustion to air (`diesel_so2_air`)
+
+Use a matched exhaust measurement, a compatible SO2 factor, or a fuel-sulfur balance with an evidenced gaseous sulfur fraction and conversion from S to SO2. For factor or balance estimates verify the actual fuel sulfur basis and separate any sulfur retained or already represented in particulate matter.
+
+- Selected flow: Sulfur dioxide from diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: epa-moves-nonroad
+
+###### Biogenic carbon dioxide from blended diesel combustion to air (`diesel_biogenic_co2_air`)
+
+If the burned fuel contains evidenced biogenic carbon, report the matching biogenic share of direct carbon dioxide. Use documented carbon content and origin or a compatible origin-resolved exhaust result. Preserve total CO2 and the origin gap where the split lacks evidence.
+
+- Selected flow: Biogenic carbon dioxide from blended diesel combustion to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supported species mass / Q
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: ipcc-mobile-combustion
 
 ## 7. Allocation and Co-product Handling
 
@@ -212,9 +324,9 @@ Retain direct fossil combustion emissions with the attributable fuel, asset clas
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_duty_and_closeout | annual_plantation_operation | operating responsibility and accepted delivery | Signed agreement, work programme and closeout register | Rights holder and title, unit and stand IDs, fee basis, effective dates, scheduled activities and responsibilities, day and stand for each actual event, deviations and corrections, first signed year-end acceptance and attached map revision | Reconcile operator and subcontract work logs to the applicable approved programme. Obtain the rights holder's dated sign-off on actual delivered operations, eligible areas and material exceptions. Keep missing and waived items distinguishable under the contract. | Record IDs, dates, activity hours where measured | At delegation or amendment, per work event and at closeout | Opening date to first signed closeout for the qualified operating year | One declared plantation management unit | Join by unit, stand, activity and period. Keep active supervision and no-work periods with their evidence. Keep unresolved obligations out of accepted totals. | Executed contract, proof of rights and fee, programme revision log, actual dated work records and signed closeout |
 | cp_area_geometry | annual_plantation_operation | accepted managed area | Spatial stand register, opening and acceptance maps | Stand and polygon IDs, softwood and stand state, geometry version and source, survey or GIS date, coordinate system and area method, exclusions, acceptance markers and uncertainty | Verify surveyed or traceable GIS boundaries against the executed scope and signed closeout. Record overlapping parcels, holes, boundary changes and exclusions. Confirm qualification for the entire declared period. | m2, ha, dates | At opening, boundary change and acceptance | Entire qualified operating year | Declared unit, stand polygons and exceptions | Intersect eligible assigned and accepted footprints and measure the deduplicated horizontal union. Keep treatment and transit footprints separate. | GIS/survey provenance, projection check, topology check, reconciliation to registry and signed acceptance |
-| cp_site_use | annual_plantation_operation | site resource and activity quantities | Meter, field equipment, fuel, material and supplier ledgers | Period, event, stand, asset, original grade and unit, meter start and end, density when needed, opening and closing stock, issues, returns, operating or staff hours, travel records, supplier coverage and competing activity | Use meters or equipment and material issue logs supported by receipts and stock checks. Match field time and travel to work events. Reconcile subcontractor resource or dataset scope to the operator's own ledger. | kWh, MJ, kg, L, hours and km as recorded | Per reading, issue, trip, work event or supplier statement | Matched annual operating period and attributable service corrections | In-scope stands and attributable travel, operational support and purchased activities | Assign dedicated activity directly and allocate pooled physical use only with supported drivers. Reconcile total across all uses. Keep distinct inputs and missing readings separate. | Meter checks, asset and issue logs, stock reconciliation, supplier statement and allocation record |
-| cp_timber_and_waste | annual_plantation_operation | timber and residue custody | Owner timber and operational waste ledgers | Rights holder, stand and event, stock or lot ID, identity, status, quantity and scaling convention or measured gross and tare, time and receiver, custody and destination, documents for residual fate | Match removal and load records to the owner register and first handoff. Record stand residues, pending stock and outbound waste separately. Obtain receiving evidence for documented external routes. | m3 or kg on documented basis, dates and record IDs | Per stock count, load, removal event or waste handoff | Opening stock through closeout and confirmed linked receiving records | Declared stands, on-unit storage, first owner or authorized receiver and documented waste receiver | Reconcile opening plus inflow or generation with closing stock plus outgoing custody and other supported fates by material on the same basis. Keep unknown fates open. | Scaling tickets, stock counts, measured tare, receiver signature or manifest, and resolution log |
-| cp_direct_and_land | annual_plantation_operation | direct emissions and land observations | Direct measurement, fuel and land-status evidence | Time and location, stand or source asset, measured quantity, substance and compartment, fuel and factor documentation, opening and closing mapped land state, known disturbances, monitoring gaps and uncertainty | Match measured or calculated emissions to actual sources and intervals. Reconcile area and dates for documented land condition and changes. Track scope and comparability of any independent stock observations. | kg, ha and dates as applicable | Per observation, event or supported calculation interval | Evidence-bearing intervals in the qualified period | Declared unit and attributable emission sources and receiving compartments | Sum attributable supported quantities by substance and compartment, keep inventory evidence of land status by mapped period, and carry unobserved events and pools as gaps. | Measurement or factor documentation, fuel reconciliation, mapped land observations and coverage record |
+| cp_site_use | annual_plantation_operation | site resource and activity quantities | Meter, field equipment, fuel, material and supplier ledgers | Period, event, stand, asset, original grade and unit, meter start and end, density when needed, opening and closing stock, issues, returns, operating or staff hours, travel records, supplier coverage and competing activity | Use meters or equipment and material issue logs supported by receipts and stock checks. Match field time and travel to work events. Reconcile subcontractor resource or dataset scope to the operator's own ledger. For each included task and documented resource, distinguish actual forestry machinery duty, included road support and supplier operations. Record the actual chain oil product, issue, unused stock and returns. | kWh, MJ, kg, L, hours and km as recorded | Per reading, issue, trip, work event or supplier statement | Matched annual operating period and attributable service corrections | In-scope stands and attributable travel, operational support and purchased activities | Assign dedicated activity directly and allocate pooled physical use only with supported drivers. Reconcile total across all uses. Keep distinct inputs and missing readings separate. | Meter checks, asset and issue logs, stock reconciliation, supplier statement and allocation record |
+| cp_timber_and_waste | annual_plantation_operation | timber and residue custody | Owner timber and operational waste ledgers | Rights holder, stand and event, stock or lot ID, identity, status, quantity and scaling convention or measured gross and tare, time and receiver, custody and destination, documents for residual fate | Match removal and load records to the owner register and first handoff. Record stand residues, pending stock and outbound waste separately. Obtain receiving evidence for documented external routes. For task-specific consumables such as confirmed chain oil, record verified recovered material retained on site, accepted by a waste receiver, or actually released. Identify recipient or receiving compartment and support the quantity independently of the amount issued. Keep missing portions open. | m3 or kg on documented basis, dates and record IDs | Per stock count, load, removal event or waste handoff | Opening stock through closeout and confirmed linked receiving records | Declared stands, on-unit storage, first owner or authorized receiver and documented waste receiver | Reconcile opening plus inflow or generation with closing stock plus outgoing custody and other supported fates by material on the same basis. Keep unknown fates open. | Scaling tickets, stock counts, measured tare, receiver signature or manifest, and resolution log |
+| cp_direct_and_land | annual_plantation_operation | direct emissions and land observations | Direct measurement, fuel and land-status evidence | Time and location, stand or source asset, measured quantity, substance and compartment, fuel and factor documentation, opening and closing mapped land state, known disturbances, monitoring gaps and uncertainty | Match measured or calculated emissions to actual sources and intervals. Reconcile area and dates for documented land condition and changes. Track scope and comparability of any independent stock observations. For combustion, match the actual source ID, equipment/engine class, duty and control characteristics, fuel and carbon origin, fuel sulfur where relevant, activity units and supplier coverage. For direct material releases retain the individual substance, amount and actual receiving compartment. | kg, ha and dates as applicable | Per observation, event or supported calculation interval | Evidence-bearing intervals in the qualified period | Declared unit and attributable emission sources and receiving compartments | Sum attributable supported quantities by substance and compartment, keep inventory evidence of land status by mapped period, and carry unobserved events and pools as gaps. | Measurement or factor documentation, fuel reconciliation, mapped land observations and coverage record |
 
 ### Calculation Rules
 
@@ -223,7 +335,7 @@ Retain direct fossil combustion emissions with the attributable fuel, asset clas
 | c_area | annual_plantation_operation_service | Q = S / 10000, where S is the horizontal union area in m2 of eligible assigned and accepted polygons after exclusions. Check programme acceptance and period before using positive Q. | Signed programme and closeout, stable polygon IDs and geometry, exclusions and overlap check | Distinct accepted managed area Q in ha | sec-hancock-simons-2002; fao-forest-contracts-2001 |
 | c_inventory | All inventory rows | For each non-reference exchange report A_i / Q, with A_i measured or transparently derived for the matched eligible cohort on the exchange's native quantity basis. Retain the absolute quantities and calculation records. | Positive Q, direct and attributed annual totals, original units and conversion evidence | Each exchange quantity per reference flow | ec-pef-2021 |
 | c_shared_use | Pooled inputs | For a validated common driver, A_share = A_pool × U_unit / U_total. Require the same resource and interval and a complete positive pool driver U_total. Document the alternative split or gap when those conditions fail. | Total actual pool use A_pool and matched driver for the unit U_unit and full pool U_total | Attributed share by resource and period | ec-pef-2021 |
-| c_combustion | carbon_dioxide_fossil_air | When direct measurement is unavailable and applicable factor evidence exists, multiply each attributable quantity of combusted fuel by its applicable fossil CO2 factor on a common basis. Sum only disjoint intervals. | Fuel type and combusted quantity, measured or documented factor and its units, asset and interval coverage | Supported kg of direct fossil CO2 before normalization | ipcc-mobile-combustion; ec-pef-2021 |
+| c_combustion | carbon_dioxide_fossil_air, diesel_methane_air, diesel_n2o_air, diesel_co_air, diesel_nox_air, diesel_exhaust_pm25_air, diesel_so2_air, diesel_biogenic_co2_air | For each species and actual source use a compatible measurement of emitted mass, or sum the matched activity × applicable source-specific factor for disjoint intervals. Use actual burn for fuel-based factors. Where energy is required, convert verified volume to mass with the actual fuel density and mass to energy with the applicable net calorific value. For other factor bases preserve documented duty time, work or distance, as applicable. Keep forest machinery and included road support separate and match the actual fuel and controls. Use an exhaust-specific value for exhaust rows. Where the factor also covers evaporative releases, resolve coverage or keep the combined result separately with its actual boundary. Use a fuel-supply-only dataset plus calculated foreground exhaust, or the complete fuel-and-use activity for the same covered source. Reconcile integrated supplier coverage to avoid duplicate supply or direct emissions. Keep possible unquantified emissions unresolved and zero only with evidence of absence. | cp_direct_and_land; cp_site_use | Supported kg by species and actual air compartment before division by Q | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; ec-pef-2021 |
 | c_custody_reconciliation | Actual material or waste records | For each material on a common quantity and condition basis, opening stock plus generation or inward custody must reconcile to ending stock plus outgoing quantities and supported other fates within documented uncertainty. Identify other sources, open stock, differences and unavailable fates separately. | Opening and closing stock, generated or inward amounts, documented onward custody, condition and receipt records | Traceable stock and custody balance by material | sec-hancock-simons-2002; ec-pef-2021 |
 
 ### Data Quality Requirements
@@ -242,6 +354,7 @@ Retain direct fossil combustion emissions with the attributable fuel, asset clas
 | v_scope_and_acceptance | Reference service | Reject a task-only job, own-account forestry, changed operator timber title or a file lacking evidenced whole-unit assignment, annual coverage, completed programme and first rights-holder acceptance. | unsd-cpc3-2025; sec-hancock-simons-2002; fao-forest-contracts-2001 |
 | v_denominator | Reference and inventory | Require one positive deduplicated Q and the same declared operating cohort for each numerator. Reject event-area totals, acreage inferred from fee alone, unverified area or prorated partial years as the reference. Document measurement uncertainty and area exceptions. | sec-stv-claw-2005; fao-forest-contracts-2001; ec-pef-2021 |
 | v_burden_and_fate | Foreground evidence | Reconcile measured/shared use, failed attempts and documented custody including residuals. Detect overlap between supplier modules and metered inputs and distinguish missing values, supported zeros and scope exclusions. Material missing evidence leaves the result incomplete for comparison. | ec-pef-2021; sec-hancock-simons-2002 |
+| v_combustion_and_task_fate | Machinery, included support and task material fate | Match equipment and covered intervals to the signed annual programme. Verify the applicable exhaust definition and cross-check that supplier, road and forestry equipment quantities and species are treated once. Require actual material identity and verified handoff or receiving compartment before describing an evidenced fate. Screen for product-form differences and keep unknown quantities unresolved. | ipcc-mobile-combustion; epa-moves-nonroad; epa-moves6-overview; sec-hancock-simons-2002; husqvarna-chain-oil-sds; ec-pef-2021 |
 | v_native_and_claims | Native exchange links and interpretation | Require verified flow, property and unit compatibility before using a native exchange. Demand attribution and measurement or a qualified documented method before posting elementary flows. Keep the service result separate from a timber footprint, causal forestry performance assertion or carbon claim. | ec-pef-2021; ipcc-mobile-combustion; fao-forest-contracts-2001 |
 
 ## 10. Published Dataset Profile
@@ -265,4 +378,7 @@ Retain direct fossil combustion emissions with the attributable fuel, asset clas
 | sec-hancock-simons-2002 | literature | [Hancock–Simons Master Timber Management Agreement, effective 1998, SEC Exhibit 10.11, sections 1, 5.03–5.05 and 8](https://www.sec.gov/Archives/edgar/data/784011/000110465902001282/j3165_ex10d11.htm) | Actual property operating and subcontract obligations, management records, scope controls and retained title to property and timber. |
 | fao-forest-contracts-2001 | official_guidance | [FAO, Governance principles for concessions and contracts in public forests, 2001, chapter 7, annual contractor report](https://www.fao.org/4/y1398e/y1398e07.htm) | Evidence structure for a contract area, operating work programme and annual completion reporting. |
 | ec-pef-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.4–4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Resource inventory, documented land and waste flows, attribution by subdivision or relevant physical relationship, and support for primary data. |
-| ipcc-mobile-combustion | method_factor | [IPCC 2006 Guidelines, Volume 2 Energy, Chapter 3, sections 3.2–3.3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Fuel-linked direct combustion emissions method and road and off-road activity distinction. |
+| ipcc-mobile-combustion | method_factor | [IPCC 2006 Guidelines, Vol. 2, Ch. 3, §§3.2–3.3, Table 3.3.1 (PDF p. 36)](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf#page=36) | Differentiated actual on-road and off-road activity, separate forest machinery CO2, CH4 and N2O, factor scope and fuel-carbon origin. |
+| epa-moves-nonroad | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, EPA-420-R-21-021, §§2–9 and 11](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Scope, duty and pollutant bases for actual non-road compression-ignition engines, including exhaust PM2.5 and sulfur partition. |
+| epa-moves6-overview | official_guidance | [US EPA, Overview of EPA’s Motor Vehicle Emission Simulator (MOVES6), EPA-420-R-26-005, §§3.1 and 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Distinguish the mobile source classes and road/non-road modelling boundaries. Select a matched local emissions method before use. |
+| husqvarna-chain-oil-sds | literature | [Husqvarna Chain Oil Australia SDS 942743, v03, 28 November 2025, §§1 and 3, p. 1](https://www-static-nw.husqvarna.com/hbd/tdrdownload/v2/pub000091720/doc000218595/SDS/vYl1Kq1mhnu-YONM6ClwTZu3YmY?httproute=True#page=1) | Identifies one commercial mineral chain oil with additives. Match actual supplier and formulation before use. |

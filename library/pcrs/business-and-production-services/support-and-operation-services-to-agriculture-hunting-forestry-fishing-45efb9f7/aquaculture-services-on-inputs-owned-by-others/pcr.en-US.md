@@ -169,6 +169,51 @@ This row covers any externally supplied oxygen recorded as a purchased product.
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `radaqua-management`
 
+###### Sodium bicarbonate supplied for RAS water conditioning (`ras_sodium_bicarbonate_supply`)
+
+Use for the actual supplied sodium bicarbonate grade issued to included process-water conditioning. Record product purity and supplied state for native matching. Exclude unused returns, ongoing stock and separate disease-care materials. Supply mass does not establish a constituent concentration or gas release.
+
+- Selected flow: Sodium bicarbonate supplied for RAS water conditioning
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable supplied sodium bicarbonate product kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_auxiliaries`
+- Sources: `davidson-trout-ras-2019`
+
+###### Filter-grade sand for a RAS biofilter (`ras_filter_sand_supply`)
+
+Use only for the actual filter-grade sand used as documented media in the included unit. Verify supplied material grade and dry basis. Attribute observed replacements or a documented duty share of media used across lots, and check disjoint equipment inventory coverage.
+
+- Selected flow: Filter-grade sand for a RAS biofilter
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable dry filter sand supply kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_auxiliaries`
+- Sources: `davidson-trout-ras-2019`
+
+###### Diesel for actual in-scope backup generation (`ras_backup_diesel_supply`)
+
+Use only when a verified combustion generator supplies actual in-scope unit duty or its attributable declared operating test. Record the fuel grade and reconcile supply separately from burn. Purchased generator operation or generation already covered by a supplier cannot be added again.
+
+- Selected flow: Diesel for actual in-scope backup generation
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable diesel burn plus independently evidenced attributable unburned loss kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_backup`
+- Sources: `srac-ras-backup`; `ipcc-ras-stationary-2006`
+
 ##### Elementary flows
 
 ###### Groundwater withdrawn at unit inlet (`groundwater_withdrawal`)
@@ -275,6 +320,21 @@ This is an output to another treatment process at the recorded transfer point.
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ifremer-trout-ras`
 
+###### Spent RAS filter sand transferred as waste (`ras_replaced_filter_sand_waste`)
+
+Use only for a separately evidenced terminal transfer of spent sand. Record actual loaded wet or dry basis, receiving state and measured mass. Keep retained or reused sand in material stock. If spent media is mixed into the already reported sludge transfer, do not add the same mass separately.
+
+- Selected flow: Spent RAS filter sand transferred as waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable separately received spent filter sand kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_auxiliaries`
+- Sources: `davidson-trout-ras-2019`; `epa-ras-solids-2006`
+
 ##### Elementary flows
 
 ###### Freshwater returned at direct discharge (`ras_direct_freshwater_return`)
@@ -319,6 +379,156 @@ Use the laboratory total-P result on its stated basis and identify the discharge
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `ifremer-trout-ras`
 
+###### Total suspended solids in direct freshwater discharge (`ras_outfall_tss`)
+
+Use actual representative post-control direct-outfall TSS on the laboratory's defined filtration and drying basis, including evidenced bypass intervals if attributable. Do not include settled/captured sludge, stock or wastewater routed to external treatment.
+
+- Selected flow: Total suspended solids in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct TSS kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `epa-ras-solids-2006`; `vfa-ras-effluent`
+
+###### Five-day biochemical oxygen demand in direct freshwater discharge (`ras_outfall_bod5`)
+
+Use representative direct BOD5 reported in oxygen-equivalent mass, with actual incubation and inhibition method. Keep CBOD5 and other test durations separate unless the method and native basis match. Do not add BOD5 and COD as disjoint contaminant mass.
+
+- Selected flow: Five-day biochemical oxygen demand in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct BOD5 kg expressed as O2 divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `vfa-ras-effluent`; `cardenas-trout-ras-effluent`
+
+###### Chemical oxygen demand in direct freshwater discharge (`ras_outfall_cod`)
+
+Use direct-outfall evidence for the actual COD protocol, analytical fraction and oxygen-equivalent basis. Report as a separate analytical indicator with its native compatibility. Do not combine with BOD5 or infer organic compounds from COD alone.
+
+- Selected flow: Chemical oxygen demand in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct COD kg expressed as O2 divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `cardenas-trout-ras-effluent`
+
+###### Total ammonia nitrogen as N in direct freshwater discharge (`ras_outfall_total_ammonia_n`)
+
+Use measured paired volume and total ammonia nitrogen as the combined NH3 and NH4 nitrogen result. This is an aggregate with specified method coverage, and cannot establish the mass of molecular NH3 or ammonium ions. Keep its coverage disjoint from reported total N and verified individual ammonia species.
+
+- Selected flow: Total ammonia nitrogen as N in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct total ammonia nitrogen kg as N divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `vfa-ras-effluent`; `epa-ras-solids-2006`
+
+###### Nitrite as N in direct freshwater discharge (`ras_outfall_nitrite_n`)
+
+Use supported nitrite separately measured at the direct outfall on the declared nitrogen or convertible molecular basis. Do not infer from dissolved total nitrogen or use a combined nitrate-plus-nitrite assay as nitrite alone.
+
+- Selected flow: Nitrite as N in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct nitrite kg as N divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `vfa-ras-effluent`; `cardenas-trout-ras-effluent`
+
+###### Nitrate as N in direct freshwater discharge (`ras_outfall_nitrate_n`)
+
+Use measured nitrate at the outfall and verified as-N basis. Separate a combined nitrate-plus-nitrite result until constituent coverage and method permit a disjoint representation. Do not infer nitrate from feed nitrogen or an internal tank measurement.
+
+- Selected flow: Nitrate as N in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct nitrate kg as N divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `vfa-ras-effluent`; `cardenas-trout-ras-effluent`
+
+###### Orthophosphate as P in direct freshwater discharge (`ras_outfall_orthophosphate_p`)
+
+Use only a matching actual direct-outfall orthophosphate result with reported filtration status and verified phosphorus mass basis. Separate total phosphorus and any dissolved or molecular claims on the same coverage.
+
+- Selected flow: Orthophosphate as P in direct freshwater discharge
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable direct orthophosphate kg as P divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_outfall`
+- Sources: `trout-ras-orthophosphate`; `ifremer-trout-ras`
+
+###### Fossil carbon dioxide from actual backup generation (`ras_backup_fossil_co2_air`)
+
+Use a verified fossil carbon factor for the actual burned diesel grade, or a source-matched measurement. For blends preserve carbon origin and separately quantify only verified nonfossil carbon.
+
+- Selected flow: Fossil carbon dioxide from actual backup generation
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable backup generation fossil CO2 kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_backup`
+- Sources: `ipcc-ras-stationary-2006`
+
+###### Methane from actual backup generator exhaust (`ras_backup_ch4_air`)
+
+Apply only a matched stationary generator factor or outlet result for the verified fuel, load, technology and operating interval. Record whether origin is resolved, and keep biological sources separate.
+
+- Selected flow: Methane from actual backup generator exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable backup generation direct CH4 kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_backup`
+- Sources: `ipcc-ras-stationary-2006`
+
+###### Nitrous oxide from actual backup generator exhaust (`ras_backup_n2o_air`)
+
+Use a matching stationary engine and control basis with measured mass or evidence-backed load and fuel activity. Separate the water system's nitrogen transformations from backup generator exhaust.
+
+- Selected flow: Nitrous oxide from actual backup generator exhaust
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable backup generation direct N2O kg divided by D
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_ras_backup`
+- Sources: `ipcc-ras-stationary-2006`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -341,7 +551,9 @@ The following are standalone site evidence specifications. Tie each record to th
 | cp_feed | ras_cycle | Declared commercial feed crossing the lot boundary | Delivery, stock and issue register | product, supplier lot, received mass, beginning and ending stock, issued mass, unused return, loss, date, lot and owner | Match actual delivery evidence to store and lot issue records, including unused returns and separate stock adjustments | kg | Each delivery, issue, return and stocktake | Full service interval plus opening and closing stocks | In-scope store and declared RAS unit | Reconcile by declared product and actual lot. Record known damaged stock and unresolved differences separately | Supplier net quantities, dated stock count and lot-coded draw records |
 | cp_supply | ras_cycle | Site electricity, external water and separately delivered supplies | Site meter and supply register | meter, source, readings, timestamps, multiplier, unit, bill or receipt, interval, stock and parent relationship, unit-duty evidence and interruption | Take actual readings and invoices or delivered quantity records. Match parent/child readings and identify affected intervals and boundary for each utility | kWh, m3 or kg by resource | At meter intervals, delivery, interruption and start/close of period | All in-scope operating and attributable idle intervals | Declared unit and each separately evidenced shared supply | Compute intervals by source. Assign direct quantities, then evidenced causal shares, preserve idle and prevent duplicate use of parent readings | Meter identifiers and checks, time coverage, supplier receipt, reconciliation and residual |
 | cp_residual | ras_cycle | Mortalities, collected sludge and transferred wastewater | Site waste, outfall destination and handler records | lot, stream identity, event date, wet/net basis or water volume, stock, treatment custody, destination and ticket | Match field weights or volume readings to waste consignment, storage and accepted handler receipt | kg or m3 by stream | Each removal or transfer and opening/closing stock check | From intake through attributable on-site residual handling and lot reconciliation | Unit, named material storage and first handler/transfer gate | Close each stream separately and exclude reused internal stock from exterior transfers | Matched destination tickets, tare checks, storage records and exception trail |
-| cp_outfall | ras_cycle | Direct discharge volume and analyte records | Outfall log and laboratory results | endpoint, receiving compartment, lot and interval, discharge volume, analyte, units, concentration, sample timing, coverage, reporting limit, qualifiers and QA | Pair actual measured discharge volume and representative analytical records by outfall and interval. Verify relevant receiving medium and distinguish routed wastewater | m3, mg/L and kg by analyte | Each evidenced discharge interval and its applicable samples | Declared lot's attributable discharge through actual on-site boundary | Each real direct outfall separately | Aggregate only compatible time, volume and analyte data. Disclose missing intervals, analytical limits and uncharacterized releases | Meter and lab QA, outfall and custody records, matching rationale and uncertainty |
+| cp_outfall | ras_cycle | Direct outfall volume and laboratory records | Outlet, controls, meter and analytic evidence | Actual direct endpoint and freshwater compartment, lot, interval, measured volume, sampler location and timing, batch/continuous and bypass route, analyte, exact method, filtration or fraction, mg/L as reported, relevant N/P, compound or O2 basis, detection or report limit, uncertainty and total/constituent coverage | Pair representative post-control flow and lab results by coincident endpoint and interval. Log which aliquots and outfall periods cover aggregate and constituent assays. Keep discharge and routed waste paths distinct. | m3, mg/L and kg by reported analyte basis | Each discharge interval and corresponding representative assays | Same attributable lot coverage and actual outflow from unit boundary | Verified direct freshwater endpoint separately from external treatment or internal loop | per 1 kg reference flow | Check meter and lab QA, tag missing intervals, bypasses and non-detects, and identify overlapping coverage and native unit qualifications. |
+| cp_ras_auxiliaries | ras_cycle | Routine conditioning supplies and distinct filter media | Invoices, stock, issue, media service and waste logs | Lot, operating unit, actual supplied product and grade, closed receipts and issue records, equipment identity, replacement and actual media duty/lifetime, waste state and weight, stored or reused material, supplier and receiver coverage | Join metered or weighed actual inputs and separately evidenced outputs to identified unit, cohort and receiving record. Preserve physical state and supplier measurement basis. | kg on recorded mass basis, use-time units for shared durable media | Each receipt, issue, replacement or waste handoff | Applicable unit operation and attributed lot period | Existing in-scope RAS and actual terminal recipient | per 1 kg reference flow | Check actual water-conditioning and filter-media boundary. Compare stocks, type and receiver; exclude unrelated services and overlap with equipment, sludge and linked suppliers. |
+| cp_ras_backup | ras_cycle | Actual backup fuel and stationary exhaust | Fuel, generator, load and verified emissions evidence | Generator and rated class/model, fuel grade and carbon origin, meter, hours, measured generation/load, supplied and burned fuel, unused returns and unburned losses, verified outlet and emission units, sharing and supplier coverage | Match outage and test logs to actual power delivery or unit-attributable test and measured fuel. Link exhaust evidence to the same generator and intervals. | L or kg by grade, kWh, h, kg by species | Each eligible operating or fuel interval | Same closed attributed production period and duty | Actual in-scope stationary generator and operating unit | per 1 kg reference flow | Check standby without fuel use, meter boundary and coverage of separate bought power, direct release, maintenance/test and unrelated duty. |
 
 ### Calculation Rules
 
@@ -351,7 +563,9 @@ The following are standalone site evidence specifications. Tie each record to th
 | calc_fate | Cohort completeness | Reconcile initial count to distinct accepted, returned unaccepted, mortalities, other documented terminal fates and closing unresolved stock. Pair internal moves, track recorded discrepancies and quantify uncertainty. | Intake and timestamped fate, stock and transfer ledger | Reconciled counts and recorded masses, unresolved disposition and quality flag | nith-contract, aca-trout-gate, ifremer-trout-ras |
 | calc_feed | Single declared purchased feed product | Compute net issued mass from lot-coded issues minus recorded unused returns. Reconcile with opening stock plus deliveries minus closing stock, separating spill, returns to supplier and other lot issues. Attribute observed in-scope losses once. | Actual issues, returns, purchase records, stocks and attributed losses | Attributable net feed mass by product, kg | ifremer-trout-ras |
 | calc_site_share | Shared utilities and quantities | Determine each interval quantity from meter difference times multiplier or actual delivered net quantity. Assign directly measured quantities first. Divide the relevant unit driver by the sum for all covered users and idle activity when causal, then apply that share to the corresponding unassigned quantity. Reconcile the shares to the interval total and convert kWh to MJ only when needed. | Aligned meter reads or invoices, unit conversions and measured causal records for all shares | Attributable quantity by supply and lot interval and any unresolved residual | ifremer-trout-ras |
-| calc_outfall | Verified direct freshwater outfall | For a compatible interval multiply the measured cubic metres by its representative concentration in mg/L and by 0.001 kg per combined m3 × mg/L. Sum by analyte on the reported mass basis. Preserve flow and laboratory coverage and flag missing, non-detect or uncertain intervals, using a documented non-detect convention only if applicable. | Matched water volumes, analytical concentration, limits and actual discharge endpoint | Observed or estimated direct constituent load by measured analyte and interval, kg, with uncertainty | ifremer-trout-ras |
+| calc_ras_auxiliaries | ras_sodium_bicarbonate_supply, ras_filter_sand_supply, ras_replaced_filter_sand_waste | Reconcile actual issued material to its grade-specific stock balance: opening plus receipts equals closing plus returns, unit issues, other duties and separately evidenced losses. Assign compatible issues to the actual lot first; use documented lifetime duty shares for eligible durable media where supply spans lots. Use measured terminal waste on its declared wet or dry basis. If closing a dry-sand balance, use only independently verified dry sand mass; moisture and other residues stay separate. Keep in-service or reused stock, retained waste, separately transferred sand and sand mixed into an existing sludge handoff disjoint. | cp_ras_auxiliaries, stock and actual supply records and exceptional fates | Raw attributable masses per product or waste basis before D | ifremer-trout-ras, davidson-trout-ras-2019, epa-ras-solids-2006 |
+| calc_ras_backup | ras_backup_diesel_supply and separate backup exhaust | For an eligible operating generator interval, reconcile fuel supplied against tank stocks, unused returns and transfers, separately evidenced unburned loss and measured actual burned fuel. Attribute burn plus evidenced attributable loss once to upstream supply and keep actual loss fate separate. Use compatible density when changing from volume to mass. For each exhaust species use an actual compatible outlet measurement or sum disjoint actual burned mass or net fuel energy × matching stationary factor, or compatible output work × engine-specific rate when evidenced. Include only actual under-load and other represented source modes. Match verified fossil carbon and keep any other verified origins separate. Distinguish measured generated electricity, bought electricity, and where relevant a linked full-use provider. Generator electricity is an internal activity record when separately modeling its fuel and release. Report unsupported pollutant or source coverage, including any independent biological or degassing release, without estimating it from water losses alone. | cp_ras_backup, cp_supply, actual stationary activity and verified emissions evidence | Raw kg by supplied diesel grade and direct exhaust species for the same lot | ipcc-ras-stationary-2006, srac-ras-backup |
+| calc_outfall | Verified direct freshwater outfall and separately reported analytes | Pair actual measured volume V in m3 with representative concentration C in mg/L by documented endpoint and interval. Direct raw kg = V × C × 0.001 on the stated basis. For a molecular concentration convert to N or P mass only for the verified analyte and stoichiometry; retain exact O2-equivalent methods as indicators. Sum non-overlapping intervals by endpoint and basis. Keep totals and contained species disjoint in the linked inventory for the same parcel; parallel monitor results may remain as evidence. Do not sum BOD5 and COD or overlapping particulate and nutrient measures into a separate mass. Retain sample methods, detection limits, non-detect treatment and unobserved outlet intervals. Separate internal recirculation, retained sludge, wastewater routed off site and any verified direct bypass or outfall. Pass each raw kg total to D normalization. | Actual discharge volumes and fate, representative lab methods and analyte results, allocation and QA | Raw kg and basis by verified direct analyte, and unresolved intervals | ifremer-trout-ras, epa-ras-solids-2006, vfa-ras-effluent, cardenas-trout-ras-effluent |
 | calc_per_reference | Final inventory | Divide each measured or calculated attributable lot quantity by D and express per 1 kg reference flow. Preserve the original numerator's property and unit. Retain separate trace links for product custody and separate providers for waste transfers. | D, site totals, attributable stock and waste exchanges, direct discharges and any allocations | Normalized exchanges per kg of verified live fish served, and coverage flags | unsd-cpc30, ifremer-trout-ras |
 
 ### Data Quality Requirements
@@ -370,7 +584,7 @@ The following are standalone site evidence specifications. Tie each record to th
 | --- | --- | --- | --- |
 | validate_scope | Route selection | Mark an application inapplicable if verified facts show an excluded route, seller-owned fish or work limited to advice or support. Hold the route unresolved if signed title, charged production scope or performance evidence is unavailable. | unsd-cpc30, asc-group, nith-contract, alberta-contract-growing, aca-trout-gate, uae-hatchery-operation |
 | validate_match | Service denominator and matched lot | Require the same unit and lot across accepted intake, operation, disposition and handoff. Decline normalization when D is absent or non-positive. Flag duplicate acceptance, repeat weighing, water left in fish mass, uncertified net basis or unclosed stock for correction. | nith-contract, aca-trout-gate, ifremer-trout-ras |
-| validate_exchange | Utilities, residuals and direct releases | Require positive evidence before recording a zero or inapplicable exchange. Check source identity, measured boundary, actual fate, consistent units and disjoint paths. Hold missing material measurement, flow identity or discharge interval unresolved and report its weight in the review if known. | ifremer-trout-ras |
+| validate_exchange | Utilities, residuals and direct releases | Require positive evidence before recording a zero or inapplicable exchange. Check source identity, measured boundary, actual fate, consistent units and disjoint paths. Hold missing material measurement, flow identity or discharge interval unresolved. Check the verified nutrient and solids/demand analytical definitions, disjoint total and constituent coverage, and actual generator duty and separate bought power. Report known material significance. | ifremer-trout-ras |
 | validate_link | Customer custody and downstream linkage | Match handoff to the receiving study once. Keep the service as the quantitative reference and record custody as non-reference movement. Keep juvenile production, linked supplier and off-site treatment coverage explicit and avoid duplicating any associated upstream inventory. | unsd-cpc30, asc-group |
 | validate_review | Completeness | Report applicable checks performed, unresolved and skipped checks, evidence references and reasons. An incomplete, unsupported or inapplicable case cannot be issued as a fully characterized dataset for this route. | unsd-cpc30, ifremer-trout-ras |
 
@@ -399,3 +613,10 @@ The following are standalone site evidence specifications. Tie each record to th
 | uae-hatchery-operation | official_guidance | [Emirates News Agency, agreement signed to operate Sheikh Khalifa Marine Research Centre's hatchery, 8 April 2021](https://www.wam.ae/en/article/hszrc3rf-agreement-signed-operate-sheikh-khalifa-marine) | Confirms a signed commercial operation agreement and actual production responsibility under its stated terms for a different hatchery route. |
 | asc-group | standard | [Aquaculture Stewardship Council Group Requirements for Farms v1.0, p. 9, Group Option 1, requirement 6](https://programme-centre.asc-aqua.org/app/uploads/2025/04/ASC-CAR-005-ASC-Group-Requirements-For-Farms-V1.0-May-2025.pdf#page=9) | Separates site arrangements from product title. Provides eligibility evidence context without importing programme rules or certification. |
 | ifremer-trout-ras | literature | [Roque d’Orbcastel, Blancheton and Aubin, Aquacultural Engineering 40 (2009) 113–119, §§ 2–3](https://archimer.ifremer.fr/doc/00000/6510/5710.pdf) | Grounds field evidence categories for environmental inventory in research using an actual rainbow trout recirculation pilot at Murgat, France. The expanded production scenario uses extrapolated pilot data. Case quantities and system boundaries differ from this contractual reference. |
+| davidson-trout-ras-2019 | literature | [Davidson et al., Integrating activated sludge membrane biological reactors with freshwater RAS, 2019, §2 Methods](https://doi.org/10.1016/j.aquaeng.2019.102022) | Documents a trout RAS case with a fluidized sand biofilter and actual sodium bicarbonate addition. The configuration and quantities depend on the studied unit. |
+| epa-ras-solids-2006 | official_guidance | [U.S. EPA, Concentrated Aquatic Animal Production Compliance Guide, EPA-821-B-05-001, §9, pp. 9-3–9-7](https://www.epa.gov/sites/default/files/2015-11/documents/caap-aquaculture_compliance-guide_2006.pdf#page=55) | EPA technical examples distinguish captured solids, backwash routed for treatment and actual discharge. Applicability depends on actual equipment, sampling and terminal destination. |
+| vfa-ras-effluent | official_guidance | [Victorian Fisheries Authority, Best Practice Environmental Management Guidelines for Recirculating Aquaculture Systems, tables 4–5](https://vfa.vic.gov.au/aquaculture/publications/best-pratice-environmental-management-guidelines-for-recirculating-aquaculture-systems) | Technical example of RAS effluent indicators and distinct reporting bases for solids, oxygen demand and nitrogen species. Use actual direct outfall data only. |
+| cardenas-trout-ras-effluent | literature | [Cárdenas-Calvachi and Sánchez-Ortiz, Recirculating aquaculture system with three phase fluidized bed reactor, §§2–3 and Table 3](https://revistas.udea.edu.co/public/journals/recursos_html/RFIUA-Html/rfiua-n97/0120-6230-rfiua-97-93.html) | Documents measured BOD and COD in actual distinct streams of a trout case. Data from process water and numeric measurements are not used as recipient loads for the studied service. |
+| trout-ras-orthophosphate | literature | [Influence of dietary phosphorus on orthophosphate accumulation in recirculating aquaculture systems with rainbow trout, Methods](https://doi.org/10.1016/j.aquaeng.2023.102363) | Distinct phosphate-phosphorus analytical basis in trout process water. It does not verify a direct outfall or applicable amount. |
+| srac-ras-backup | extension_guidance | [SRAC, Recirculation Aquaculture Tank Production Systems: Management of Recirculating Systems, Publication 452, backup discussion, p. 2](https://shellfish.ifas.ufl.edu/wp-content/uploads/Handout-2_SRAC_0452_Management-of-Recirculating-Systems_Recirculating-Aquaculture-Systems.pdf#page=2) | Identifies generator backup as a possible RAS resource. Confirm actual engine, operation and delivered unit coverage rather than assuming a fuel or purchase. |
+| ipcc-ras-stationary-2006 | method_factor | [IPCC 2006 Guidelines, Volume 2, Chapter 2, §§2.2.1–2.2.2, stationary combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | Supports matching stationary combustion mass, energy, fuel carbon and separate CH4/N2O factors to actual engine and activity. No default amount is assigned. |

@@ -172,6 +172,20 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_steel_pallet_nail_issue`
 - 来源：`usda-fpl-pallet-lci-2020`
 
+###### 气动托盘钉装用 BOSTITCH 气动工具润滑油（`bostitch_air_tool_lubricant`）
+
+仅在确认该实物产品单独领用于声明装配中相容的油润滑气动工具时采用。核实产品等级和实测供应量。其他实际使用等级单独记录。仅凭有气动工具无法确认存在用油。
+
+- 选定流：气动托盘钉装用 BOSTITCH 气动工具润滑油
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收托盘件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：bostitch-n80cb-manual
+
 ###### 电网电力（`grid_electricity_in`）
 
 保留与本订单相关的产线、厂内电动搬运、检验及任何厂内空压机的可归属电耗。记录供电方、电压及地理范围，汇总前区分上级表与子表。
@@ -251,6 +265,20 @@ sync_with: pcr.en-US.md
 - 证据类型：来源规则（`source_rule`）
 - 来源：`usda-fpl-pallet-lci-2020`
 
+###### 单独收集的废气动托盘钉枪润滑油（`separately_collected_pallet_nailer_oil`）
+
+仅在确认实际废物数量及接收时，对匹配工具或其回路单独收集的废油采用。合并收集的冷凝液、过滤介质或混合残余物保留在同一已表征物流中。
+
+- 选定流：单独收集的废气动托盘钉枪润滑油
+- 流属性/单位：质量 / kg
+- 数量规则：有证据的可归属净质量（kg）除以匹配的正值首次验收托盘件数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：bostitch-n80cb-manual
+
 ###### 废弃完整钉装针叶材纵梁式托盘（`discarded_intact_pallet`）
 
 仅在有废物状态与去向记录时，将整件移交的不合格新托盘作为木材和钢材的完整废物制品记录。若按客户财物返还，另记代管交接。拆解后的木料及钢钉不得重复计量。
@@ -292,6 +320,7 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_steel_pallet_nail_issue` | `pallet_assembly` | `steel_pallet_nail_in` | 可追溯钢钉批次和领用单 | 钢钉规格、期初与期末库存、领用与退回、返工领用量、实测净质量 | 采用校准衡器称量，或采用同批次实测单钉质量及支数。核对库存及退回并纳入返工。 | kg | 每次领用及库存截点 | 同一已结订单批组 | 组装线和钢钉仓库 | 每参考流 | 场址证据台账的钢钉记录、称量凭证及材料核对 |
+| `cp_pallet_nailer_oil` | `pallet_assembly` | 钉枪润滑油供应、设备工况及独立去向 | 供应商、工具及维护记录和库存、移交凭证 | 实际工具型号及工单、润滑配置、经核实配方及批次、实测领用、库存、未用退回、装机或管路储罐量；回收或单独收集废油、接收方及实际排气路径 | 将场址工具及供应规格与同一工单期间匹配。优先核对专用量；依据实测运行或活动及完整匹配负荷归属共用工况。 | 供应或移交 kg，保留原始领用单位 | 每次领用、设备维护和移交并核对库存 | 匹配装配及有证据的设备共用时段 | 范围内气动钉装工具或供应支路和实际废油交接 | 各配方与独立核实的接收去向单列。每项充注与库存只核对一次。 | 实际供应商、湿质量或相容密度证据、维护、库存及接收或排放记录 |
 | `cp_accepted_pallet_transfer` | `pallet_release` | `accepted_pallet_custody_transfer` | 签署交接单和称量凭证 | 订单、图纸版本、放行件数、净质量与皮重、托盘交接含水状态、交接日期及接收方 | 在校准衡器上称量对应验收批组的托盘净质量并扣除运输附件。将净质量与已验收的交接件数核对。 | kg | 每次匹配批组交接 | 同一已验收批组 | 工厂交接点 | 每参考流 | 签署验收、衡器校准和场址证据台账的放行记录 |
 
 ### 计算规则
@@ -301,6 +330,7 @@ sync_with: pcr.en-US.md
 | `normalize_accepted_release` | 服务分母及全部前景交换 | N 为已结批组经放行的唯一验收托盘数。按统一订单编号和一致的期初期末截点，以各可归属交换的批组总量除以 N。计入归属于该批组的准备、空转、不合格和返工。N 必须大于零。 | 已验收放行记录、批组交换总量及库存核对 | 每声明服务件的场址清单 | `eu-pef-method-2021` |
 | `close_wood_component_counts` | 按规格分别处理铺板与纵梁 | 将期初可用库存、期初在制品与收料部件，同期末可用库存、期末在制品、未用退回、已验收托盘所含部件及其他有记录的出项核对。同订单回收件视为内部转移。完整不合格托盘所含的木质部件只在出项计一次。依据已验证的材料清单和实际用料报告带正负号的差额。碎裂部件按可追溯的原件计数，碎片质量另记。替代件须符合批准的图纸并在本路线范围内。各批分别采用匹配的实测水分，统一换算为干质量后核对。 | 部件件数、图纸版本、交接件数、实际替代件、未完工件、返还物及残余物 | 分规格的部件件数差额及已计量时的干质量差额 | `usda-fpl-pallet-lci-2020`；`usda-wood-handbook-2021`；`eu-pef-method-2021` |
 | `close_steel_nail_mass` | 组装方供应的钢钉 | 将期初库存钢钉、期初在制品所含钢钉与钢钉收货量，同期末钢钉和期末在制品所含钢钉、退回、合格成品中钢钉及废钉核对。完整外送不合格托盘中的钢钉只计一次。明确记录未回收损失及采样偏差。 | 按计数或称量获得的钢钉量、批次换算样品、有效钉合布置、库存及残余物数据 | 可归属钢钉净投入及带正负号的差额 | `usda-fpl-pallet-lci-2020` |
+| `close_pallet_nailer_oil` | 实际工具油供应及经核实的外部去向 | 采用实测归属领用量，扣除未用退回和可用库存结转量，或按有据到货及期初、期末存量核对。采用实际供货配方，需要时使用经核实的换算。在用工具或气路的留存油为库存。区分经核实的回收、废物和释放，记录未解决数量。油雾仅在室外接收路径、实际物质身份及相关边界排放质量均有独立证据时作为基本流报告。按原规则归一化一次，空压机用能仍在已核对的用电台账中计量。 | cp_pallet_nailer_oil、record_electricity_air、record_rework_residuals | 归一化前可归属实际用油 kg 和独立证实废油 kg，以及有据去向 | `bostitch-n80cb-manual` |
 | `close_electricity_intervals` | 可归属产线和空压机用电 | 在各区间加总适用的直接计量 kWh 与各上级残余负荷的有证据份额。直接及残余份额与上级读数核对后，再除以验收数量。用气体积仅作为分摊辅助记录。 | 匹配的表计区间、产线份额依据及用气记录 | 批组用电总量、归一化用电量及分摊覆盖范围 | `usda-fpl-pallet-lci-2020`；`eu-pef-method-2021` |
 
 ### 数据质量要求
@@ -318,6 +348,7 @@ sync_with: pcr.en-US.md
 | `validate_single_service_reference` | 适用性、计数和验收 | 检查加工费及权属凭证、来料已备好且委托仅限组装的路线、唯一服务参考流、图纸、验收条件、经去重且为正的验收件数和签署交接单。要求独立的实物交接证据，未完工和不合格托盘不得计入分母。产品等级须有单独证据。 | `unsd-cpc3-wooden-container-services-2025`；`unsd-cpc3-wooden-pallet-goods` |
 | `validate_component_and_reject_closure` | 木质部件和钢钉核对 | 要求匹配的期初及期末截点、返还物、在制品、合格件、不合格件及返工证据。检查件数及任何报告的质量平衡，按有据可查的容差解释带正负号差额。检查所有废物移交的状态和去向，已拆出的木料或钢料不能再计入完整不合格托盘总量。未解决的重大不平衡或损耗须标记为不完整。 | `usda-fpl-pallet-lci-2020`；`eu-pef-method-2021` |
 | `validate_measured_energy` | 表计和空压机边界 | 以相同的上级计量区间核对实测或分摊电量，使用 kWh 至 MJ 换算时予以检查。确认支路和空压机负荷仅计一次，分摊依据与各工况能代表适用订单。重大漏计负荷、表计范围重叠或无依据的份额须标记为不完整。 | `usda-fpl-pallet-lci-2020`；`eu-pef-method-2021` |
+| `validate_pallet_nailer_oil` | 气动钉枪润滑油及空压机范围 | 检查实际型号、润滑配置、已核实配方及实测用量。核对退回、存量、独立或合并废物去向及任何独立证实的环境排放。可能存在的工具排气或缺少计量的情形不视为已量化环境排放。空压机电量核对后只计一次。 | `bostitch-n80cb-manual` |
 | `validate_model_linkage` | 客户模型及残余物处理 | 每件匹配的验收托盘仅链接一次服务，每项客户物料供应仅链接一次上游过程。链接前验证实际废物处理责任、清单流身份、计量属性及原生单位。在完整性报告中明确未解决的身份及重大数据缺口。 | `unsd-cpc3-wooden-container-services-2025`；`eu-pef-method-2021` |
 
 ## 10. 发布数据集画像
@@ -342,3 +373,4 @@ sync_with: pcr.en-US.md
 | usda-fpl-pallet-lci-2020 | literature | [Alanya-Rosenbaum 和 Bergman，美国农业部林产品实验室报告 FPL-RP-707，2020 年，第 1.2–1.4、2.4–2.8 节、表 9–10 及附录 C 和 E](https://www.fpl.fs.usda.gov/documnts/fplrp/fpl_rp707.pdf) | 区分钉合组装、辅助公用工程、铺板备料、附加处理、物流、维修和寿命终止情景。支持确定采集记录，研究中的生命周期结果和投入数量不予套用。 |
 | usda-wood-handbook-2021 | handbook | [美国农业部林产品实验室，2021 年，FPL-GTR-282，第 13 章含水率测定](https://research.fs.usda.gov/treesearch/62261) | 木材含水率、绝干称量方法、测量不确定性和水分计读数适用条件 |
 | eu-pef-method-2021 | official_guidance | [欧盟委员会建议（EU）2021/2279，附件 I 第 3.2.1、4.4.2、4.5–4.6 节](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | 参考基准、电量拆分、物理归属和一手数据质量 |
+| bostitch-n80cb-manual | literature | [BOSTITCH N80CB 系列使用维护手册，第 5 页润滑与第 11 页附件](https://www.toolservicenet.com/i/BOSTITCH/GLOBALBOM/QUCA/N80CB-1/0/Instruction_Manual/EN/102775REVL_N80CB.pdf#page=5) | 记录油品名称及采用油润滑时工具排气的可能性。实际工单确定工具、等级、用量和环境去向。 |

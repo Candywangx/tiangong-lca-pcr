@@ -21,9 +21,9 @@ checkPaths:
   - .docpact/config.yaml
   - builder/**
   - classifications/**
-lastReviewedAt: "2026-12-15"
-lastReviewedCommit: "893210efca56949920d6b427be8c7efc6bdfd454"
-lastReviewedNote: "Reviewed the single accepted 88909 mapping and preservation of the separate historical canopy decision. Reviewed fork PR #66. Existing mapping bytes and decisions are preserved. Seven narrower edges use separate material records and six obsolete locators were removed by regeneration. The 92590 rule requires an external written determination for each supply. Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case."
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: 929c57517df6ce4bee1165a7dccdb8e2f23b0fa7
+lastReviewedNote: "Reviewed the single accepted 88909 mapping and preservation of the separate historical canopy decision. Reviewed fork PR #66. Existing mapping bytes and decisions are preserved. Seven narrower edges use separate material records and six obsolete locators were removed by regeneration. The 92590 rule requires an external written determination for each supply. Reviewed byte-preserving accepted-edge insertion and automatic root dependency attachment for new clean batch worktrees. Existing mapping order, evidence, approval and publication boundaries remain unchanged; package-specific dependency setup remains explicit. Checked the 99000 restoration and accepted narrower 98000 service against the regenerated coverage and retained 92200 known-unmapped case. PCR #209 reviewed the user-directed real Makers Blob raw-file scope, canonical source/release manifest and derived bindings, preserved original URLs/media/bytes/SHA and offline consumers, source-pinned Cloud/HEAD closure and SDK pin. Unpublished v5 transport was withdrawn; shipped v4 navigation and all candidate identities remain unchanged. Full source/Blob/CI/native qualification, production authorization, publication and exact root completion remain separate. Verified the single 99000 restoration, narrower household laundry scope for 98000 and retention of the existing 96113 and 96330 decisions."
 ---
 
 # Classification Policy
@@ -148,7 +148,8 @@ only, and the alias-first redirect contract preserves retired ids. The first phy
 `99000` scaffold. Its [identity restoration decision](adr/2026-12-10-restore-cpc-99000-original-identity.md) restores the original PCR for a narrower accepted method. Canonical manifests under `library/pcrs/` define the current
 physical inventory and lifecycle states. `library/indexes/pcr-index.yaml` enumerates material records; explicit
 `list --scope legacy` browsing inventories surviving scaffolds. Read alias membership from the registry and its
-verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. Bulk physical migration of other legacy directories remains pending.
+verified count from `library/catalog.yaml`. CPC `98000` is a material candidate in its original directory, with an accepted narrower mapping for laundry performed by directly employed domestic workers. A fully mapped classification can coexist with an empty scaffold inventory and retained canonical redirects.
+Check all three inventories separately. Acceptance of a scoped mapping leaves the PCR review status unchanged.
 
 ### Explicit material identity restorations
 

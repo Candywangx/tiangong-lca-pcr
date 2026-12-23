@@ -203,7 +203,7 @@ Attribute measured power use to the order, including relevant receiving, line se
 
 ###### Tin–silver–copper solder paste (`tin_silver_copper_paste_in`)
 
-Measure net consumption of the actual paste formulation and lot after unused usable stock is reconciled. Distinguish the paste input from metal incorporated in the boards and paste sent to waste.
+Reconcile net as-supplied paste by actual formulation and lot, including the formulated flux vehicle. Trace actual application, installed solder and board-retained flux, spent paste and independently captured residue by actual fate.
 
 - Selected flow: Tin–silver–copper solder paste
 - Flow property / unit: Mass / kg
@@ -214,6 +214,20 @@ Measure net consumption of the actual paste formulation and lot after unused usa
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `us-epa-solder-lca-2005`
+
+###### Separately issued surface-mount flux (`separate_reflow_flux_in`)
+
+Include the actual separately issued flux grade and lot only when the covered SMT or authorized same-order rework applies it. The integral vehicle of a purchased paste remains counted with that paste.
+
+- Selected flow: Separately issued surface-mount flux
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured net mass by the matched positive first accepted board count.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `itw-reflow-flux-application`
 
 ###### Industrial tap water (`tap_water_in`)
 
@@ -246,6 +260,34 @@ Record the net weight of this segregated waste where sent to treatment. Trace th
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `us-epa-solder-lca-2005`
+
+###### Captured reflow flux residue sent to treatment (`reflow_flux_condensate_out`)
+
+Use for actual removed and separately transferred condensate or collected solid flux deposits. Select each documented material state and receiving path independently. Distinguish retained deposits, carried carrier media, spent paste and wastewater.
+
+- Selected flow: Captured reflow flux residue sent to treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured net mass by the matched positive first accepted board count.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `reflow-flux-management-epo`
+
+###### Spent reflow capture media sent to treatment (`reflow_spent_capture_media_out`)
+
+Use only for an identifiable used filter or other capture media actually removed and transferred. Weigh the transferred used media net of transfer container tare. If the captured loading remains on that media, keep it in the same managed waste quantity.
+
+- Selected flow: Spent reflow capture media sent to treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide the attributable measured net mass by the matched positive first accepted board count.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Source rule (`source_rule`)
+- Sources: `reflow-flux-management-epo`
 
 ###### Discarded bare circuit-board panel rails (`panel_rail_scrap_out`)
 
@@ -378,6 +420,7 @@ The site maintains the following evidence ledgers for the cohort. The public PCB
 | `cp_consumables` | `surface_mount_assembly` | operator inputs and packaging | material issue, lot stock and tared weighing | actual grade or item specification, batch, issue, unused return, stock, waste dispatch, tare and measured weights or counts | Reconcile physically consumed paste, attributable cleanup items and release packaging using actual order issues and returns. If applicable, separate weighed paste residue and verified retained material from the whole paste issue. | kg or Item(s) by item | each issue or return and at stock cut | setup through release closure | designated line, stores and release bench | Distinguish consumption, physical incorporation, remaining usable inventory and residuals by declared specification. | supplier specification, movement ledger, calibrated scale or count, tare reference |
 | `cp_energy_plant` | `surface_mount_assembly` | consumed electrical energy and actual supporting utilities | timestamped submeter and line event records | meters and parent relation, interval and coverage, energy supply, readings, uptime and checked events, calibration, support utility readings, raw driver and shared pool totals | Pair interval readings with the order timeline. Submeter direct loads where feasible and document remaining shared utility pools and physically causal drivers in the same interval. Reconcile to site readings and document utility changes and any material unmeasured load. | kWh, MJ after conversion, and separately measured utility in its physical unit | each meter interval with batch and period close | order setup through last covered quality and support events | receiving areas, named line, quality station and documented shared systems | Count direct and allocated shared loads without overlap. Partition plant support and in-process inspection using their evidenced driver. | calibrated meter log, meter map and coverage statement, line activity log and reconciled pool shares |
 | `cp_board_release` | `quality_release` | physical release and acceptance closure | signed quality closure, deviation and custody records | exact board or panel-position IDs, drawing revision, criterion revision, inspection and any required physical check results, disposition, parent rework ID, approval and custody dates | Join customer order, inspection and deviation closure, reinspection and first release with physical handoff. Keep inspection summaries auditable through controlled local records. | Item(s) and event count | every attempted board or mapped position, check and disposition | assembly order through first release and custody handoff | named line, quality station and defined factory gate | Count distinct eligible first releases once. Retain nonconforming, held, scrapped, failed and retested positions in the same cohort ledger. | signed release, cohort closure, matched custody and linked record of inspection outcomes |
+| `cp_reflow_flux` | `surface_mount_assembly` | Actual flux application, reflow residue and environmental release | Lot specifications, run and rework records, weights, ventilation, maintenance and monitoring records | line, order and board positions, paste lot and flux system, separate flux, issues or net weighings, application, actual thermal profile and atmosphere, rework event, installed and retained material, condensate or deposits, capture media, cleanup or replacement and destination, recirculation and net exhaust, sampled species or particle fraction, concentration, matched volume, detection and coverage | Match material, application, reflow and authorized repair to the order and actual interval. Verify solder and board-retained residues, equipment deposits, capture transfer and wastewater destinations, and actual final exhaust and fugitive coverage. Reconcile capture service and estimates across all covered jobs. | kg, original issue unit, mg/m3 or m3 | Each material lot, reflow or rework interval and associated removal or release | Matched cohort with attributable setup, permitted rework and capture interval | In-gate assembly and reflow and authorized correction, with actual serving ventilation and capture paths | Reconciled use and removed or discharged amounts by formulation, state, source and fate | Product specification, thermal record, weights and capture logs, waste receiver, sampling and coverage |
 | `cp_residuals` | `quality_release` | scrap, off-site residual transfer and direct emissions | waste records and actual release measurements or reviewed estimates | stream, grade, lot or order, container tare, net amount, custody, actual receiving treatment, named substance, receiving compartment and measurement method | Inventory site pathways from movement, inspection, waste and utility records. Verify transfer by receiver receipt and check material direct releases against independent measurement or a documented site-specific estimate. Record separate streams and preserve the evidence for absences and gaps. | kg, m3, or actual substance mass for release | each residual movement or representative monitoring interval | attributable production and documented disposition through cohort closure | specified factory boundary and first receiving party | Reconcile each stream separately with the affected order and relevant stock or event basis. Assign one final fate per reject or residual portion. | tared measurement, chain of custody, verified waste transfer and receiving documents, source assessment and uncertainty |
 
 ### Calculation Rules
@@ -387,7 +430,9 @@ The site maintains the following evidence ledgers for the cohort. The public PCB
 | `calculate_accepted_count` | `completed_board_assembly_service`; `accepted_populated_pcb_transfer` | Count verified unique board IDs or distinct panel and valid position pairs with completed quality closure and signed handoff. Use actual net accepted positions per panel after removing empty, dummy, rejected, held and duplicate positions. Match released and transferred counts and record first-pass closure separately from eventual accepted count. | cp_consigned_stock; cp_board_release | Positive unique accepted service denominator for the matched cohort and matching physical board count | `hansphere-consigned-pcba`; `ipc-electronic-assembly-acceptance-j` |
 | `calculate_custody_balance` | board and component custody records | On a common board-position basis, opening stock plus accepted receipts equals closing stock plus conforming released boards plus unused returns plus nonconforming property returns plus recorded scrap and other explained losses, with stock including held and unfinished positions. Run a separate component balance per specification between opening stock and receipts versus closing stock, incorporated parts, returns and documented losses. Transfers within the order cancel. | cp_consigned_stock; cp_board_release; cp_residuals | Reconciled stock and product-property transfer counts with explained differences | `aivon-consigned-intake`; `hansphere-consigned-pcba` |
 | `calculate_shared_load` | `grid_electricity_in` and recorded shared pools | Add direct nonoverlapping order readings to each distinct shared pool amount multiplied by the order's measured driver divided by the total covered driver for that pool. Retain every order and other assigned load in the common denominator and reconcile the unassigned part. Preserve source kWh and convert by multiplying by 3.6 for MJ if needed. | cp_energy_plant | Attributable cohort electrical energy and traceable allocation per utility pool | `us-epa-solder-lca-2005`; `eu-pef-method-2021` |
-| `calculate_exchange_per_service` | attributable amounts other than the fixed service output | Divide each documented attributable cohort exchange quantity by the unique accepted service count for the same cohort. Maintain numerator unit and separate exchange identity. Include setup, retries, rejects and residuals. Withhold normalization if the count is zero or the relevant physical quantity has a material unclosed gap. | cp_board_release; cp_consigned_stock; cp_consumables; cp_energy_plant; cp_residuals | Inventory amount per reference service and list of unresolved or excluded quantities | `eu-pef-method-2021`; `hansphere-consigned-pcba` |
+| `calculate_reflow_flux_fates` | Actual paste, separately supplied flux and reflow residues | Reconcile as-supplied usage by lot from opening usable stock plus issues less closing usable stock, unused returns or retransfers. Match application and approved rework to installed solder, solid or other flux residues retained on boards, spent unreflowed paste, deposits held in the oven or ductwork, actually removed condensate and media, cleaning wastewater and evidenced atmospheric discharge. Use compatible material or species bases and retain unclosed amounts. Recirculated exhaust stays internal. Captured residue still held in spent media or mixed waste belongs to the same manifested stream. Reconcile shared capture and support across every actual job in the applicable service or maintenance interval. Use a demonstrated physical driver for that source and retain unresolved shares. | cp_consumables; cp_reflow_flux; cp_residuals | Raw material usage and disjoint documented fates, including unresolved amounts | `reflow-flux-management-epo`; `itw-reflow-flux-application`; `infineon-smt-reflow-residue` |
+| `calculate_reflow_outlet` | Environmental releases from reflow or actual approved rework | Use verified final-outlet species mass or compatible concentration times actual net discharged volume excluding recirculation, for the same outlet and interval. Convert to kg on matched conditions and distinguish ducted and independently evidenced fugitive paths. An estimate needs compatible actual formulation, cycle, equipment, controls, identified species, activity and final scope. Match composition to demonstrated environmental fate. Match each reflow, distinct rework or cleaning method to its own evidence and use post-control measurement without a second capture deduction. Record named species only with confirmed identity, chemical or particle basis and release evidence. Aggregate VOC or alloy composition cannot establish any specific vapour, solder-metal or aerosol release. Preserve detection limits and uncovered periods. | cp_reflow_flux; cp_residuals; calculate_reflow_flux_fates | Attributable mass by actual species, final outlet and interval coverage | `reflow-flux-management-epo`; `itw-reflow-flux-application`; `eu-pef-method-2021` |
+| `calculate_exchange_per_service` | attributable amounts other than the fixed service output | Divide each documented attributable cohort exchange quantity by the unique accepted service count for the same cohort. Maintain numerator unit and separate exchange identity. Include setup, retries, rejects and residuals. Withhold normalization if the count is zero or the relevant physical quantity has a material unclosed gap. | cp_board_release; cp_consigned_stock; cp_consumables; cp_energy_plant; cp_residuals; cp_reflow_flux; calculate_reflow_flux_fates; calculate_reflow_outlet | Inventory amount per reference service and list of unresolved or excluded quantities | `eu-pef-method-2021`; `hansphere-consigned-pcba` |
 
 ### Data Quality Requirements
 
@@ -431,4 +476,7 @@ The site maintains the following evidence ledgers for the cohort. The public PCB
 | `aivon-consigned-intake` | extension_guidance | [AIVON consigned assembly intake](https://www.aivon.com/faq/pcb-assembly/can-i-supply-my-own-components-for-pcb-assembly/) | Primary commercial evidence of order, packing-list, lot and quantity controls and incoming acceptance for consigned components |
 | `ipc-electronic-assembly-acceptance-j` | standard | [IPC-A-610J, public contents and scope context](https://www.electronics.org/TOC/IPC-A-610J_TOC.pdf) | Nature of assembly acceptance evidence. The applicable revision and selected criteria come from the actual order |
 | `us-epa-solder-lca-2005` | literature | [U.S. EPA, Solders in Electronics LCA, EPA-744-R-05-001, §2.4.1](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20017IVC.TXT) | Distinct solder paste, physical assembly electricity and application stage inventory categories |
+| `reflow-flux-management-epo` | literature | [Vitronics Soltec, Flux management system for a solder reflow oven, EP 0999007 A1](https://data.epo.org/publication-server/rest/v1.2/publication-dates/20000510/patents/EP0999007NWA1/document.pdf#page=4), paragraphs [0002]–[0005] and [0034]–[0037] | Potential vapour generation, migration, condensation and capture. The design provides no installed configuration, efficiencies or site rates. |
+| `itw-reflow-flux-application` | extension_guidance | [ITW EAE, Flux application and collection](https://www.itweae.com/applications/electronic-assembly-materials/flux) | Equipment maker documents separately applied or paste-formulated flux and reflow collection and exhaust. Match actual application and formulation to the order. |
+| `infineon-smt-reflow-residue` | extension_guidance | [Infineon, SON Package Soldering Guidelines](https://www.infineon.com/assets/row/public/documents/24/42/infineon-additional-product-information-son-packages-applicationnotes-en.pdf#page=18), §§3.2 and 5 | Distinguishes paste, solder joints and board-retained flux residues in relevant SMT reflow. The example does not set this site's composition or profile. |
 | `eu-pef-method-2021` | official_guidance | [Commission Recommendation (EU) 2021/2279, Annex I](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | General inventory coverage, subdivision, physically supported allocation and waste disclosure |

@@ -286,7 +286,7 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 
 ###### 收集的未涂覆胶合板粉尘废物（`clean_plywood_dust`）
 
-依据扣除皮重的分类收集记录计量。实际收集中粉尘若混有其他材料，按实测混合废物单列并披露未测组分。
+对转出作为捕集废物的粉尘，使用扣除皮重的独立移交记录。实际捕集时若混有其他材料，按实测混合废物记录并披露未测组分。室外实际排放及场内留存与该转出量分别记录。
 
 - 选定流：收集的未涂覆胶合板粉尘废物
 - 流属性/单位：质量 / kg
@@ -326,9 +326,54 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 - 证据类型：方法公式（`method_formula`）
 - 来源：chase-jewell-kit, us-epa-sector-r
 
+###### 单独转出的未混合未固化环氧树脂废物（`uncured_epoxy_resin_waste`）
+
+仅用于独立识别和称量，且有接收记录、作为废物单独转出的实际未固化树脂。核实配方与所领组分相符。留用或退回使用的存料仍属保管量。混配批次、废清洗液和固化残余物按不同去向核算。
+
+- 选定流：弃置的未混合未固化环氧树脂
+- 流属性/单位：质量 / kg
+- 数量规则：单独实测且归属该批组的废物净转出质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_finish_dust_and_waste`
+- 来源：`west-system-epoxy-states`；`system-three-epoxy-disposition`；`us-epa-sector-r`
+
+###### 单独转出的未混合未用胺类固化剂废物（`uncured_epoxy_hardener_waste`）
+
+仅用于弃置且与实际领用物料相核对、并有独立移交凭证的未混合胺类环氧固化剂。实测转出净量。可用物料、混配批次和清洗残余物均按各自实际去向记录。
+
+- 选定流：弃置的未混合胺类环氧固化剂
+- 流属性/单位：质量 / kg
+- 数量规则：单独实测且归属该批组的废物净转出质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_finish_dust_and_waste`
+- 来源：`west-system-epoxy-states`；`system-three-epoxy-disposition`；`us-epa-sector-r`
+
+###### 单独管理的环氧作业废清洗液（`epoxy_cleanup_liquid_waste`）
+
+仅用于实际转给有凭证的处理接收方且经独立称量的清洗废液。核实移交时的实际清洗介质及组分或实际观察到的混合物。丙烯酸清洗废物及留存物料单列。实际混合流若只移交一次，按经核实的整体身份及净质量核算，不重复相加其组分质量。不得由液体处理推定通用溶剂或直接排放。
+
+- 选定流：环氧作业废清洗液
+- 流属性/单位：质量 / kg
+- 数量规则：归属该批组的单独管理转出净实测质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_finish_dust_and_waste`
+- 来源：`west-system-epoxy-states`；`system-three-epoxy-disposition`；`us-epa-sector-r`
+
 ###### 收集的玻纤环氧复合材料打磨粉尘废物（`glass_epoxy_dust`）
 
-仅用于表面处理或返工中单独收集且已确认成分的玻纤环氧复合材料粉尘。保留来料至废物的物料关联和首个废物接收方。
+仅用于表面处理或返工中单独收集且已确认成分的玻纤环氧复合材料粉尘，按实际废物移交记录计量。保留来料至废物的物料关联和首个废物接收方。捕集库存与独立实测排放分别记录。
 
 - 选定流：收集的玻纤环氧复合材料打磨粉尘废物
 - 流属性/单位：质量 / kg
@@ -368,6 +413,40 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 - 证据类型：方法公式（`method_formula`）
 - 来源：us-epa-sector-r
 
+##### 基本流
+
+###### 经核实的未涂覆木材加工排至室外的可过滤颗粒物 PM10（`uncoated_wood_pm10_air`）
+
+用于直接排口监测可归属到实际未涂覆胶合板或云杉实木切削、成形或打磨的可过滤 PM10 组分。保留确切基材和工序来源记录。单列实测捕集量和职业接触数据。共用排口无法独立识别木材组分时保留组成缺口。
+
+- 选定流：未涂覆木材加工排至空气的可过滤颗粒物 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：实际排至室外并可归属于本边界内未涂覆木加工的可过滤 PM10 实测质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_finish_dust_and_waste`
+- 来源：`osha-wood-dust`；`epa-method-201a`
+
+###### 经核实的玻纤环氧打磨排至室外的可过滤颗粒物 PM10（`glass_epoxy_sanding_pm10_air`）
+
+仅用于直接排口监测可归属于本边界内实际打磨固化玻纤环氧表面的可过滤 PM10。核实实际基材和运行时段。打磨同时磨到木材、涂料层或其他层时，仅归属有独立测量依据的贡献。粒子计数及复合材料总体属性不能确定 PM10 或单独玻纤质量。
+
+- 选定流：固化玻纤环氧打磨排至空气的可过滤颗粒物 PM10
+- 流属性/单位：质量 / kg
+- 数量规则：实际排至室外且可归属经核实复合材打磨的可过滤 PM10 实测质量除以 Q。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_finish_dust_and_waste`
+- 来源：`jensen-epoxy-sanding-2015`；`epa-method-201a`
+
+如确有独立观察到的未固化环氧混合残余物或其他清洗残余物，按核实配方及实际移交或排放状态确定流身份。涂装或清洗排放须同时具备物质身份和环境排口实测证据。
+
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -387,6 +466,7 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 | cp_shop_energy | sailboat_workshop | 车间电力与共用负荷 | 电表及设备活动台账 | 电表或回路编号、电源及场址、计量区间起止、读数及原始单位、并行工单、工况、实测功率、运行时长、工位占用 | 读取专用电表或经核验的分表，覆盖作业设备和控制设备。与建筑用电记录核对，记录单独测量或分配的共用抽排、温控及照明 | kWh | 每个电表采集区间及有记录的活动变化 | 涵盖代表工单实际作业的所有区间，包括可归属的返工或监督检查 | 声明车间内服务于工作区的回路及可比工位区域 | 优先直接归属，按物理因果基础分配共用区间余量，核对且避免重叠 | 电表覆盖和校准核查、回路图及实测活动与功率资料 |
 | cp_finish_rework | sailboat_workshop | 表面处理物料及返工作业 | 批次、领用与返工台账 | 工单及作业、返工原因或状态、来料批次及配方、领用及退回量、嵌入或弃置质量、有关计量区间及废物标识 | 将实际供应商标识及材料安全资料与领退料称重、可归属作业以及废止或暂停事项关闭记录核对，分开登记树脂及增强材料 | kg（物料用量） | 每次领用、退回与返工作业 | 收货至首次放行，包括从有追踪记录的在制品延续的作业 | 车间内船体、舾装及表面处理区域 | 按实际作业及匹配群组归属物料，保留原工单及有记录的移交 | 领料单、配方记录、秤核验及关闭或移交记录 |
 | cp_residual_fate | sailboat_workshop | 残余物与环境排放 | 废物、移交与排放台账 | 废物或排放物身份、来源和材料状态、毛重皮重及净重、收集状态或环境介质、接收方、现场库存变动、处理证据、计量或因子及不确定性 | 用已核实的皮重称量单独收集的废物，核对废物运输单和客户退回单，以有代表性的实测或有成分及回收证据的记录确定直接环境排放 | kg（按不同物流或排放物） | 每次产生及移交，各计量或有记录的排放区间 | 服务中产生的时期及各物流首次经核实的去向 | 声明车间与有记录的首个接收方或接收介质 | 按工单或有依据的已结汇集组归属，分别记录收集、实际排放、留存及未确定去向 | 废物标签及签收单、计量依据、有证据的不存在情形或缺口声明 |
+| cp_finish_dust_and_waste | sailboat_workshop | 捕集木材或玻纤环氧颗粒物、实际室外 PM10 及未固化组分或清洗废物 | 工单、饰面、捕集、监测及废物台账 | 船只及工单、工序、实际物料批号和表层、配方、捕集旁路及回流状态、排口及环境介质、采样方法和粒径组分、浓度基准、流量或排气体积、日期时段、检出限及背景或其他来源、残余物状态和组成、衡器及皮重、实际接收单位 | 将本边界内作业与单独捕集、存量对账、经核实的废物移交及实测最终环境排口关联。区分不重叠的材料作业或共用排口中已经独立验证的份额。记录组成、缺测及独立废物质量。 | kg、mg/m3 和相容的 m3 | 每次单独移交及来源监测时段 | 匹配的服务批组、源项运行时段及实测覆盖 | 声明车间、首个废物接收方及有记录的室外排口 | 每参考流 | 相匹配的工单和供料记录、采样与排口基准、来源归属证据、移交及称量记录 |
 
 ### 计算规则
 
@@ -396,7 +476,8 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 | reconcile_materials | 实物保管责任与材料核算 | 按工单和材料核对期初库存及在制品与实际收货量，以及有记录的装入量或转出库存、未用退回、废物、有证据的排放及期末库存或在制品。内部重新领用仅作为移动记录。使用相同状态的材料基准，或依据证据说明含水率变化、固化和其他转化。车间自有库存按扣除实际退库后的净领用量计入工单，弃置物不从净领用量扣除，也不得重复计入。披露未解释差量及不确定性，不能将差量用作排放因子。 | cp_material_custody, cp_finish_rework, cp_residual_fate | 匹配的材料台账、单独的实物移交及未解释差量，单位 kg | chase-jewell-kit, us-epa-sector-r, ghg-protocol-product-2011 |
 | allocate_electricity | workshop_grid_electricity_in | 汇总互不重叠的直接计量电量与有依据的共用电表可分配余量。逐区间以适用余量乘以工单驱动因子占当期各工单及其他适用用电驱动因子总和的比例。依据 a_direct_attribution 采用工况实测功率乘以实际运行时长，或适用的工位占用面积与时长。将总归属量、无关量、空转量及未解决量与表计核对。 | cp_shop_energy, cp_job_release | 群组可归属电量以 kWh 表示，共用负荷余额单列 | ghg-protocol-product-2011 |
 | close_residual_accounts | 按材料区分的受管理残余与排放 | 在一致基准上，将产生量加期初留存量与按实际接收方区分的转移量、有证据的直接排放量及期末留存量核对。推算空气或液体排放量时，应保留物质身份、实测或有记录的成分，以及单独核算的收集或回收量。不明差量、物流及去向均明确列为未解决。 | cp_residual_fate, cp_finish_rework | 按实际单位表示的可归属受管理物流与单独有证据的基本流排放 | us-epa-sector-r, ghg-protocol-product-2011 |
-| normalize_service_exchanges | 所有非参考清单行 | 对每项原子交换汇总选定场址、路线和匹配的验收群组的已核对可归属量 A_i，仅除以 Q 一次。可归属的放行前返工及有记录的汇集损失各纳入一次。未完工工单及对应数量结转至其最终匹配的群组。保留分子的实际单位，区分实物保管量和服务计数。 | count_releases, reconcile_materials, allocate_electricity, close_residual_accounts, cp_finish_rework | 每参考流 A_i / Q，沿用各行申报单位 | unsd-cpc3-2025, ghg-protocol-product-2011 |
+| calculate_finish_outlets | 适用的捕集和未固化废物及 uncoated_wood_pm10_air、glass_epoxy_sanding_pm10_air | 各独立转出量为实际毛重减匹配皮重。各已识别排口贡献采用实测排出的可过滤 PM10 质量，或把相容浓度乘以代表时段的排气量并将 mg 转为 kg。核实净来源归属、背景、旁路及控制覆盖，控制后实测量不再扣减已捕集量。木材及复合材贡献互不重复。混合监测量若流身份和归属有证据但无法拆分，可作为已证实总量记录一次。原始量和推算总量如表示同一清单量仅计一次。不以车间内粉尘、假设配方、纤维计数或未闭合差额推算排放质量。 | cp_finish_dust_and_waste, cp_finish_rework, cp_residual_fate | 归一化前各独立转出与室外排放的归属质量 kg，另列覆盖缺口 | us-epa-sector-r, osha-wood-dust, jensen-epoxy-sanding-2015, epa-method-201a, west-system-epoxy-states |
+| normalize_service_exchanges | 所有非参考清单行 | 对每项原子交换汇总选定场址、路线和匹配的验收群组的已核对可归属量 A_i，仅除以 Q 一次。可归属的放行前返工及有记录的汇集损失各纳入一次。未完工工单及对应数量结转至其最终匹配的群组。保留分子的实际单位，区分实物保管量和服务计数。 | count_releases, reconcile_materials, allocate_electricity, close_residual_accounts, calculate_finish_outlets, cp_finish_rework | 每参考流 A_i / Q，沿用各行申报单位 | unsd-cpc3-2025, ghg-protocol-product-2011 |
 
 ### 数据质量要求
 
@@ -441,4 +522,9 @@ CPC 第 88 大类涵盖利用他方所有的实物投入开展的外包制造，
 | chase-jewell-kit | handbook | [Chase Small Craft，Jewell 套件说明和首艘制造记录](https://www.chase-small-craft.com/jewell) | 同一艘船厂新造船只、分开的套件包，以及胶合板、实木和树脂材料类别证据。 |
 | scruffie-kit-prices-2016 | handbook | [Scruffie Marine，2016 年 12 月套件价目表，首页代建询价](https://www.scruffie.com/pdf/kit-prices-2016.pdf) | 另一项历史商业服务，邀请咨询套件的完整或部分代建。套件价格不能证明加工费或已完成的订单。 |
 | us-epa-sector-r | official_guidance | [美国环保署，船舶建造或维修厂工业雨水资料表，第 1–2 表](https://www.epa.gov/sites/default/files/2015-10/documents/sector_r_shipbuilding.pdf) | 说明场址核算需区分粉尘、涂层、固体及液体废物。未转用许可阈值、操作措施或用量。 |
+| osha-wood-dust | official_guidance | [美国 OSHA 木制品生产粉尘指南](https://www.osha.gov/etools/woodworking/production/wood-dust) | 说明木材切削、打磨、局部排风及捕集之间的区别，不提供本场址室外排放量。 |
+| jensen-epoxy-sanding-2015 | literature | [Jensen 等，含碳纤维与玻纤环氧复合材料打磨颗粒两案例，2015](https://orbit.dtu.dk/en/publications/exposure-assessment-of-particulate-matter-from-abrasive-treatment/) | 实地研究含玻纤环氧打磨、粒径和局部捕集，属于工作区域数据，不能用作本车间室外 PM10 质量。 |
+| epa-method-201a | official_guidance | [美国环保署 Method 201A](https://www.epa.gov/sites/production/files/2019-08/documents/method_201a_0.pdf#page=1) | 第 1–3 节给出固定排放源可过滤 PM10 的空气动力学粒径及排口质量计量示例。 |
+| west-system-epoxy-states | handbook | [WEST SYSTEM 用户手册，第 2.2–2.3 节](https://www.westsystem.com/app/uploads/2025/06/English-WEST-SYSTEM-User-Manual-March-2025-Low-res.pdf#page=4) | 说明未混合组分、未固化混合物、清洗残余及固化残余为不同状态。 |
+| system-three-epoxy-disposition | handbook | [System Three，未混合环氧树脂与固化剂废物](https://support.systemthree.com/hc/en-us/articles/360047571094-How-do-I-properly-dispose-of-unmixed-Resin-Part-A-or-Hardener-Part-B) | 说明实际分开产生的废弃组分可分别由化学废物接收方管理，不预设本车间的处理路线。 |
 | ghg-protocol-product-2011 | standard | [世界资源研究所与世界可持续发展工商理事会，产品生命周期核算与报告标准，第 7–10 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 用于收费车间服务的边界、原始记录质量、细分及物理分配原则。 |

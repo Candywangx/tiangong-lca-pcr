@@ -172,9 +172,9 @@ process_inventory:
           name: "Pipeline natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "When gas-fired hot water serves this job, record attributable fuel using the meter and the supplier's energy basis. Preserve the declared heating value basis and record applicable fuel combustion emissions separately."
+          description: "Record the attributable metered in-boundary gas supply as gas actually fired plus documented attributable unburned supply losses once at the supply interface. Reconcile out-of-cohort use, unused stock or transfer and meter-to-equipment quantities. Retain actual fuel origin, volume conditions and heating-value basis. Use a supply-only background link for separately modeled on-site exhaust and loss. Reconcile any purchased-heat or broader dataset's included stages before modeling additional flows. Attribute only the gas-fired hot-water equipment actually serving the covered cellar work."
           amount:
-            expression: "Attributable measured or documented derived quantity for the matched cohort."
+            expression: "Attributable documented supply energy (MJ) divided by matched first accepted net release volume (m3)."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -184,6 +184,7 @@ process_inventory:
               kind: "source_rule"
               source_ids:
                 - lbnl-best-winery-2005
+                - epa-ap42-natural-gas-2026
             ranges: []
         - row_id: dry_wine_yeast_in
           role: "Active dry wine yeast"
@@ -458,6 +459,152 @@ process_inventory:
               source_ids:
                 - us-epa-wine-ap42-background
             ranges: []
+        - row_id: gas_combustion_fossil_co2_air
+          role: "Fossil carbon dioxide to air"
+          name: "Fossil carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Report the carbon dioxide attributable to independently supported fossil carbon in gas actually fired by the covered equipment. Match the measurement or fuel-carbon basis and oxidation to the actual source. Retain any physically evidenced biogenic share separately."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_biogenic_co2_air
+          role: "Biogenic combustion carbon dioxide to air"
+          name: "Biogenic combustion carbon dioxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only where physical supply evidence identifies biogenic carbon in the actual covered gas. Separate its combustion carbon dioxide from fossil combustion and process emissions. A contractual claim alone supplies no physical fuel share."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+                - ipcc-gas-stationary-carbon
+            ranges: []
+        - row_id: gas_combustion_ch4_air
+          role: "Combustion methane to air"
+          name: "Combustion methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual post-control methane in the operating equipment exhaust or an independently applicable fired-activity factor for the same gas and combustion duty. Separate gas-side leaks and vents using their own evidence."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_n2o_air
+          role: "Combustion nitrous oxide to air"
+          name: "Combustion nitrous oxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use actual exhaust nitrous oxide or a supported emission factor matching the installed burner and its documented controls and duty. Match gas and emission units and retain uncertainty."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_co_air
+          role: "Combustion carbon monoxide to air"
+          name: "Combustion carbon monoxide to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured post-control carbon monoxide or a supported factor for the actual equipment and firing condition. Keep operating states that differ from the measurement or factor coverage explicit."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_combustion_nox_air
+          role: "Combustion nitrogen oxides as NO₂ to air"
+          name: "Combustion nitrogen oxides as NO₂ to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use measured outlet NOx or a factor matched to size, firing, applicable burner controls and reported NO₂-equivalent mass. If the native model uses a compatible NOx aggregate, report the same supported quantity once."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: gas_unburned_ch4_air
+          role: "Unburned gas methane to air"
+          name: "Unburned gas methane to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Include actual methane released from a gas-side leak or vent inside the declared boundary only where source evidence establishes the release and mass. Use measured methane or measured released gas with its verified methane content and compatible conditions. Recovered, transferred or subsequently fired gas is excluded from this released mass."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - epa-ap42-natural-gas-2026
+            ranges: []
+        - row_id: sulfiting_so2_air
+          role: "Sulfur dioxide to air from pre-fermentation addition"
+          name: "Sulfur dioxide to air from pre-fermentation addition"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use for site-evidenced SO₂ emitted to outdoor air when the identified sulfur dioxide product is added to grapes, juice or must before fermentation within the covered job. Quantify escaped SO₂ after capture or treatment, using measured outlet or valid source-specific evidence. Keep retained, captured and transferred fates separate and identify any common physical outlet with other processes."
+          amount:
+            expression: "Attributable outlet species mass (kg) divided by matched first accepted net release volume (m3)."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 m3 reference flow"
+              kind: "process_output"
+            evidence:
+              kind: "method_formula"
+              source_ids:
+                - us-epa-wine-ap42-background
+            ranges: []
 allocation_rules:
   - rule_id: allocation_direct
     applies_to: "lot and site-specific exchanges"
@@ -576,6 +723,30 @@ dataset_production:
       site_scope: "Winery process drainage and relevant treatment or final outlet"
       aggregation_rule: "Sum each actual recipient pathway separately and tally only matched measured constituent loads at real environmental outlets"
       quality_evidence: "Calibration, signed transfers or sewer records, route records and lab evidence"
+    - protocol_id: cp_stationary_gas
+      process_id: "toll_white_winemaking"
+      flow_role: "Stationary gas supply, firing and distinct outlet or loss"
+      record_type: "Meter and burner log, supplier and stack or incident records"
+      raw_fields: "Supply and burner IDs, fuel origin and composition, standard volume and conditions or heating value basis, start/stop, operating state, pilot and restart, controlled outlet and units, measured or estimated factor-compatible duty, gas-side loss and actual fate, external heat coverage"
+      collection_method: "Join readings and incidents to actual covered operation and beneficiary intervals. Identify the supported exhausted or released mass by source and species and retain calibration, sampling and factor applicability evidence."
+      unit: "MJ on declared basis or standard m3, kg emitted"
+      frequency: "Per firing, meter interval, test or incident"
+      temporal_coverage: "Covered lot and all loads sharing the same period"
+      site_scope: "Actual in-boundary gas use and verified air release points"
+      aggregation_rule: "Assign direct measurements first. Reconcile residual physical allocations and quantities represented by external supply."
+      quality_evidence: "Supplier specification, meter conditions, source tests or compatible factor, incident and release evidence"
+    - protocol_id: cp_sulfiting_air
+      process_id: "toll_white_winemaking"
+      flow_role: "Pre-fermentation sulfiting sulfur dioxide air release"
+      record_type: "Product, event, monitoring and control records"
+      raw_fields: "Grape/juice or must lot and job ID, pre-fermentation addition event, actual product and added amount, transfer mode, vent or fugitive point, controls, measured outlet SO₂ mass or concentration and matched gas volume, operating conditions and detection limit, bound/dissolved or held/recovered and treated fates where measured"
+      collection_method: "Match weighed issue to event and plant logs. Trace occupancy and releases to the actual source and outdoor-air interface. Align gas concentration and volume conditions and measurement window. Retain validated evidence for any open handling release and for included controls."
+      unit: "kg SO₂ with actual concentrations, gas volume and original basis retained"
+      frequency: "Each covered addition and actual outlet measurement interval"
+      temporal_coverage: "Same in-scope job, production and source operating window"
+      site_scope: "Pre-fermentation handling points and their actual control/outlet"
+      aggregation_rule: "Sum distinct attributable outlet intervals and disjoint measured fugitive contributions once; assign shared vent fraction by verified source evidence"
+      quality_evidence: "Supplier and issue records, monitoring or validated source method, actual capture and treatment evidence"
     - protocol_id: cp_fermentation_air
       process_id: "toll_white_winemaking"
       flow_role: "Biogenic carbon dioxide and ethanol air releases"
@@ -626,6 +797,17 @@ dataset_production:
       source_ids:
         - lbnl-best-winery-2005
         - oiv-viti-641-2020
+    - id: calc_stationary_gas
+      applies_to: "Metered supply, actual stationary firing and gas-side loss"
+      rule: "Reconcile attributed supply to gas actually fired, documented unburned loss and other recorded fates and stocks. Resolve or disclose the remaining difference. Exclude unburned losses from the combustion activity. For each fired source and operating interval, use supported post-control species mass or multiply matched gas actually fired by an applicable equipment, fuel, firing and control factor. Match standard gas volume and its temperature/pressure or match energy and heating value basis before converting to kg. Attribute directly where possible, then use reconciled measured physical duty across all served loads. Split combustion CO₂ using the evidenced fossil and biogenic fuel carbon. Record supported gas-side air loss by separate source evidence, using its measured methane mass or compatible gas quantity and composition. Reconcile purchased heat or combustion-inclusive background coverage so each represented source is counted once. Record unresolved species quantities or fates as incomplete. Use the existing normalization rule once on the resulting matched totals."
+      inputs:
+        - cp_stationary_gas
+        - "applicable outlet"
+        - "custody and activity evidence"
+      output: "Attributed MJ of supply and kg of independently identified species by source and fate before normalization"
+      source_ids:
+        - epa-ap42-natural-gas-2026
+        - ipcc-gas-stationary-carbon
     - id: calc_outlet_load
       applies_to: "each evidenced environmental discharge constituent"
       rule: "Multiply each matched constituent concentration in mg/L by measured corresponding direct outlet volume in m3 and divide by 1,000 to obtain kg for the interval. Sum matched intervals and preserve gaps and detection limits. Apply no direct load to a transfer to treatment."
@@ -636,6 +818,15 @@ dataset_production:
       source_ids:
         - ca-water-board-winery-order
         - wa-ecology-winery-permit
+    - id: calc_sulfiting_air
+      applies_to: "Outdoor-air SO₂ from documented pre-fermentation addition"
+      rule: "Use measured actual post-control SO₂ mass or integrate its measured concentration and gas volume on the same wet or dry basis and at compatible temperature and pressure. With mg/m3 and matching m3, divide their product by 1,000,000 to obtain kg per interval. For a source without a measured outlet, use only a validated matching fugitive or source-specific estimate that represents actual escaped mass and documented capture. The mass supplied or retained in liquid does not establish air loss. Reconcile actual capture and documented other fates and report missing source coverage. Sum eligible disjoint releases per matched lot before applying the existing first-release intensity rule once."
+      inputs:
+        - cp_sulfiting_air
+        - "cp_materials and cp_release"
+      output: "Actual SO₂ kg released from covered addition before normalization, with source coverage and fates"
+      source_ids:
+        - us-epa-wine-ap42-background
     - id: calc_vent_species
       applies_to: "each evidenced fermentation air emission"
       rule: "Integrate species concentration on the compatible gas-volume basis by interval or quantify using the documented applicable lot model. Report actual emitted species mass at the outlet; use a documented mass balance for any retained or captured share deducted from an upstream measurement. Keep biogenic carbon origin, ethanol and other species distinct."
@@ -688,6 +879,17 @@ validation_rules:
       - lbnl-best-winery-2005
       - oiv-viti-641-2020
       - ca-water-board-winery-order
+  - rule_id: validate_stationary_gas
+    applies_to: "Stationary gas supplies, outlets and results"
+    rule: "Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass."
+    source_ids:
+      - epa-ap42-natural-gas-2026
+      - ipcc-gas-stationary-carbon
+  - rule_id: validate_sulfiting_air
+    applies_to: "Sulfiting release and independent sources"
+    rule: "Verify actual sulfur dioxide addition within the same job and evidence of emitted SO₂ mass, controls, timing and measured or supported source coverage. Reconcile known retained, captured and transferred fates without treating unaccounted amounts as air releases. Document missing discharge or unresolved source attribution. For a shared vent count only verified attributable mass once across process and fuel sources."
+    source_ids:
+      - us-epa-wine-ap42-background
   - rule_id: validate_emissions
     applies_to: "water pathway and fermentation"
     rule: "Require documented collector, treatment and outlet pathway, and attributable mass or volume basis. Require compatible vent evidence or justified models for separately reported air constituents. Reject technosphere transfers as elementary discharges, unsupported zero releases and inferred recovery credits."
@@ -730,8 +932,8 @@ data_sources:
     used_for: "Separately charged bottling and its own wine-readiness gate"
   - id: "us-epa-wine-ap42-background"
     type: "literature"
-    reference: "[U.S. EPA, Emission Factor Documentation for AP-42 Section 9.12.2, Wines and Brandy, 1995](https://www.epa.gov/sites/default/files/2020-10/documents/b9s12-2.pdf), process and emissions chapters"
-    used_for: "Juice fermentation route, pressing, cooling, racking, source tests and ethanol/CO₂ emission determinants"
+    reference: "[U.S. EPA, Emission Factor Documentation for AP-42 Section 9.12.2, Wines and Brandy, 1995](https://www.epa.gov/sites/default/files/2020-10/documents/b9s12-2.pdf), process and emissions chapters; §§2.2.1.5 and 2.3 (PDF pp. 16 and 22)"
+    used_for: "Juice fermentation route, pressing, cooling, racking, source tests and ethanol/CO₂ emission determinants; potential SO₂ release from actual pre-fermentation sulfiting and its separate source from fermentation"
   - id: "lbnl-best-winery-2005"
     type: "handbook"
     reference: "[Galitsky et al., BEST Winery Guidebook, LBNL/PUB-3184, 2005](https://escholarship.org/uc/item/7qb4h9g0)"
@@ -760,9 +962,17 @@ data_sources:
     type: "official_guidance"
     reference: "[OIV-VITI 641-2020, Guide for the implementation of principles of sustainable vitiviniculture](https://www.oiv.int/standards/oiv-guide-for-the-implementation-of-principles-of-sustainable-vitiviniculture-)"
     used_for: "Wine environmental monitoring and separation of resources, by-products, waste and wastewater"
+  - id: "epa-ap42-natural-gas-2026"
+    type: "official_guidance"
+    reference: "[US EPA, AP-42 §1.4, Natural Gas Combustion, §§1.4.1–1.4.4 and Tables 1.4-1/2 (October 2026 correction)](https://gaftp.epa.gov/ap42/ch01/s04/final/c1s4_10_2026.pdf)"
+    used_for: "Nominates stationary equipment, control and fired-volume applicability for CO₂, CH₄, N₂O, CO and NOx as NO₂. Validate each site match and reporting basis."
+  - id: "ipcc-gas-stationary-carbon"
+    type: "official_guidance"
+    reference: "[IPCC 2019 Refinement, Vol. 2, Ch. 2, §2.3.3.4](https://efdb.ipcc-nggip.iges.or.jp/public/2019rf/pdf/2_Volume2/19R_V2_2_Ch02_Stationary_Combustion.pdf#page=4)"
+    used_for: "Separate fossil and biogenic combustion CO₂ on the actual physical fuel carbon basis."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c5fed4a31759513ec58490f7118c7fe77d5a55efc0de9b74f297260c53cca989"
+  source_sha256: "sha256:b67b36f8f4db23da9573a5bf7ba1db53b342e0dc192d24990465f7da2b3540da"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6060"
@@ -813,16 +1023,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24853"
+    - unit_id: "normative_31849"
       family: "allocation"
       span:
         start:
-          offset: 24853
-          line: 356
+          offset: 31849
+          line: 468
           column: 1
         end:
-          offset: 26656
-          line: 364
+          offset: 33652
+          line: 476
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | lot and site-specific exchanges | Assign dedicated electricity, supplies, emissions and wastes to their source lots. For jointly metered duties, subdivide by calibrated measurements where feasible. Otherwise use a measured physical driver for the relevant duty, such as press runtime and measured load, cooling duty, or cleaning-cycle use. Reconcile the allocated shares to the meter or purchase total, with unrelated lots and idle loads accounted for, and disclose residual uncertainty. | `lbnl-best-winery-2005`, `oiv-viti-641-2020` |\n| allocation_custody | customer grapes and released wine | Keep the physical wine transfer and service delivery linked to one acceptance. Include burdens from failed portions, rework and losses attributable to the qualifying jobs. Assign the accepted wine and its service no second independent share for the same delivery. | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush` |\n| allocation_residuals | pressing pomace and fermentation lees | Determine product or waste status from actual condition, transfer, receiver purpose and acceptance, and applicable responsibilities. Split documented fractions by destination. Include treatment for waste flows. For genuine co-products, subdivide dedicated operations first, then disclose a supported causal allocation of joint burdens. If no defensible causal relationship is available, document the selected study rule and a sensitivity analysis; show unresolved shares explicitly. Avoid recovery, substitution or zero-burden claims based only on material labels, mass or haulage. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `oiv-viti-641-2020` |\n\n"
       headings:
@@ -841,12 +1051,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24853
-              line: 356
+              offset: 31849
+              line: 468
               column: 1
             end:
-              offset: 24893
-              line: 356
+              offset: 31889
+              line: 468
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -861,18 +1071,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38699"
+    - unit_id: "normative_50466"
       family: "validation"
       span:
         start:
-          offset: 38699
-          line: 400
+          offset: 50466
+          line: 516
           column: 1
         end:
-          offset: 40603
-          line: 409
+          offset: 53391
+          line: 527
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligibility | title and conversion work | Require verified continuous customer title to grapes and wine, a conversion fee, fresh white grapes at intake, provider-led juice fermentation and first accepted still bulk white wine in tank before separately commissioned downstream stages. Check production responsibilities independently. | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush`, `us-ttb-wine-permits-2025` |\n| validate_reference | service denominator | Require one reference product, strictly positive first net accepted volume, actual measurement temperature and stated volume basis, calibrated readings, unique release linkage, still bulk state and signed specification. Reject assumed yield, chargeable or nominal tank volume, duplicate rereleases, and incompatible temperature aggregation. | `mazza-custom-crush-fees-2025`, `oiv-viti-641-2020` |\n| validate_reconcile | matched lots and stage records | Require receipt and release genealogy, attributable utilities and additives, linked opening/closing stock and transfers, explicit rework and rejected fates, each distinct flow and numerator unit, and traceable shared duty balance. Reject quantified waste or co-product totals assembled from the same material fraction twice. | `lbnl-best-winery-2005`, `oiv-viti-641-2020`, `ca-water-board-winery-order` |\n| validate_emissions | water pathway and fermentation | Require documented collector, treatment and outlet pathway, and attributable mass or volume basis. Require compatible vent evidence or justified models for separately reported air constituents. Reject technosphere transfers as elementary discharges, unsupported zero releases and inferred recovery credits. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `us-epa-wine-ap42-background` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_eligibility | title and conversion work | Require verified continuous customer title to grapes and wine, a conversion fee, fresh white grapes at intake, provider-led juice fermentation and first accepted still bulk white wine in tank before separately commissioned downstream stages. Check production responsibilities independently. | `unsd-cpc-3-0-explanatory-notes-2025`, `sonoma-winegrowers-custom-crush`, `us-ttb-wine-permits-2025` |\n| validate_reference | service denominator | Require one reference product, strictly positive first net accepted volume, actual measurement temperature and stated volume basis, calibrated readings, unique release linkage, still bulk state and signed specification. Reject assumed yield, chargeable or nominal tank volume, duplicate rereleases, and incompatible temperature aggregation. | `mazza-custom-crush-fees-2025`, `oiv-viti-641-2020` |\n| validate_reconcile | matched lots and stage records | Require receipt and release genealogy, attributable utilities and additives, linked opening/closing stock and transfers, explicit rework and rejected fates, each distinct flow and numerator unit, and traceable shared duty balance. Reject quantified waste or co-product totals assembled from the same material fraction twice. | `lbnl-best-winery-2005`, `oiv-viti-641-2020`, `ca-water-board-winery-order` |\n| validate_stationary_gas | Stationary gas supplies, outlets and results | Check that the supplied and fired quantities reconcile, actual equipment and controls are documented, factor basis matches the measured activity, known releases and other fates remain disjoint, and supplier overlap is resolved. Keep any material unsupported source or amount explicitly unresolved. Do not reuse aggregate exhaust measures as known species mass. | `epa-ap42-natural-gas-2026`, `ipcc-gas-stationary-carbon` |\n| validate_sulfiting_air | Sulfiting release and independent sources | Verify actual sulfur dioxide addition within the same job and evidence of emitted SO₂ mass, controls, timing and measured or supported source coverage. Reconcile known retained, captured and transferred fates without treating unaccounted amounts as air releases. Document missing discharge or unresolved source attribution. For a shared vent count only verified attributable mass once across process and fuel sources. | `us-epa-wine-ap42-background` |\n| validate_emissions | water pathway and fermentation | Require documented collector, treatment and outlet pathway, and attributable mass or volume basis. Require compatible vent evidence or justified models for separately reported air constituents. Reject technosphere transfers as elementary discharges, unsupported zero releases and inferred recovery credits. | `ca-water-board-winery-order`, `wa-ecology-winery-permit`, `us-epa-wine-ap42-background` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -889,12 +1099,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38699
-              line: 400
+              offset: 50466
+              line: 516
               column: 1
             end:
-              offset: 38721
-              line: 400
+              offset: 50488
+              line: 516
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -965,93 +1175,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_24853"
+      unit_id: "normative_31849"
       source_span:
         start:
-          offset: 24966
-          line: 360
+          offset: 31962
+          line: 472
           column: 1
         end:
-          offset: 25524
-          line: 360
+          offset: 32520
+          line: 472
           column: 559
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_custody"
       identity_kind: "explicit"
-      unit_id: "normative_24853"
+      unit_id: "normative_31849"
       source_span:
         start:
-          offset: 25525
-          line: 361
+          offset: 32521
+          line: 473
           column: 1
         end:
-          offset: 25924
-          line: 361
+          offset: 32920
+          line: 473
           column: 400
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_24853"
+      unit_id: "normative_31849"
       source_span:
         start:
-          offset: 25925
-          line: 362
+          offset: 32921
+          line: 474
           column: 1
         end:
-          offset: 26654
-          line: 362
+          offset: 33650
+          line: 474
           column: 730
     - pointer: "/validation_rules/0"
       rule_id: "validate_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_38699"
+      unit_id: "normative_50466"
       source_span:
         start:
-          offset: 38794
-          line: 404
+          offset: 50561
+          line: 520
           column: 1
         end:
-          offset: 39242
-          line: 404
+          offset: 51009
+          line: 520
           column: 449
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_38699"
+      unit_id: "normative_50466"
       source_span:
         start:
-          offset: 39243
-          line: 405
+          offset: 51010
+          line: 521
           column: 1
         end:
-          offset: 39684
-          line: 405
+          offset: 51451
+          line: 521
           column: 442
     - pointer: "/validation_rules/2"
       rule_id: "validate_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_38699"
+      unit_id: "normative_50466"
       source_span:
         start:
-          offset: 39685
-          line: 406
+          offset: 51452
+          line: 522
           column: 1
         end:
-          offset: 40145
-          line: 406
+          offset: 51912
+          line: 522
           column: 461
     - pointer: "/validation_rules/3"
-      rule_id: "validate_emissions"
+      rule_id: "validate_stationary_gas"
       identity_kind: "explicit"
-      unit_id: "normative_38699"
+      unit_id: "normative_50466"
       source_span:
         start:
-          offset: 40146
-          line: 407
+          offset: 51913
+          line: 523
           column: 1
         end:
-          offset: 40601
-          line: 407
+          offset: 52410
+          line: 523
+          column: 498
+    - pointer: "/validation_rules/4"
+      rule_id: "validate_sulfiting_air"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 52411
+          line: 524
+          column: 1
+        end:
+          offset: 52933
+          line: 524
+          column: 523
+    - pointer: "/validation_rules/5"
+      rule_id: "validate_emissions"
+      identity_kind: "explicit"
+      unit_id: "normative_50466"
+      source_span:
+        start:
+          offset: 52934
+          line: 525
+          column: 1
+        end:
+          offset: 53389
+          line: 525
           column: 456
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1080,27 +1316,27 @@ normative_context:
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24853"
+      unit_id: "normative_31849"
       source_span:
         start:
-          offset: 24853
-          line: 356
+          offset: 31849
+          line: 468
           column: 1
         end:
-          offset: 24893
-          line: 356
+          offset: 31889
+          line: 468
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38699"
+      unit_id: "normative_50466"
       source_span:
         start:
-          offset: 38699
-          line: 400
+          offset: 50466
+          line: 516
           column: 1
         end:
-          offset: 38721
-          line: 400
+          offset: 50488
+          line: 516
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1109,5 +1345,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c5fed4a31759513ec58490f7118c7fe77d5a55efc0de9b74f297260c53cca989"
-  generated_content_sha256: "sha256:48d7b59ae41aed03764d8cf545de38c92a2e57c870263559c5341faee0f9d525"
+    sha256: "sha256:b67b36f8f4db23da9573a5bf7ba1db53b342e0dc192d24990465f7da2b3540da"
+  generated_content_sha256: "sha256:1f03f9b05d035658a945650f0f5d3bd8e548618350ff75ce939ee2b0fcebb36f"

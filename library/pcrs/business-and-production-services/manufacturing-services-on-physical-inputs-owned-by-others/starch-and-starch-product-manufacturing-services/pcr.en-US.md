@@ -183,6 +183,38 @@ Report a separately transferred liquid waste by net mass and dry-solids fraction
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
 
+###### Captured wheat flour intake dust sent for treatment (`captured_flour_dust_to_treatment`)
+
+Record identified flour dust captured from this intake and actually sent to waste treatment. Track reused, returned and stored material by actual fate.
+
+- Selected flow: Captured wheat flour dust sent for treatment
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_flour_intake_dust`
+- Sources: `jrc-fdm-bref-2019`; `hb-wheat-flour-silo-filtration`
+
+##### Elementary flows
+
+###### Filterable flour-intake particulate to outdoor air (`flour_intake_dust_to_air`)
+
+Include verified outdoor release from pre-milled wheat flour unloading, bin venting or feeding to wet fractionation. Use the actual outlet or evidenced fugitive source after any capture, with the tested particle fraction.
+
+- Selected flow: Filterable particulate matter to outdoor air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_flour_intake_dust`
+- Sources: `jrc-fdm-bref-2019`; `hb-wheat-flour-silo-filtration`
+
 ### Process: Starch dewatering, drying and bulk release (`drying_release`)
 
 #### Outputs
@@ -251,7 +283,7 @@ Account for moisture lost to air at drying only where explicitly represented. Re
 
 ###### Filterable particulate matter to air (`dryer_particulate_to_air`)
 
-Record a source-tested or otherwise justified attributable emission at the dryer or bulk loading outlet, with size definition and compartment. Keep filter capture in the physical residue or rework ledger.
+Record a source-tested or otherwise justified attributable emission at the dryer or bulk loading outlet, with size definition and compartment. Keep filter capture in the physical residue or rework ledger and reconcile shared outlet coverage under flour_intake_dust_fate.
 
 - Selected flow: Filterable particulate matter to air
 - Flow property / unit: Mass / kg
@@ -299,7 +331,7 @@ Attribute the measured grid share across the relevant wet line, drying, handling
 
 ###### Purchased steam (`purchased_steam`)
 
-Record purchased steam where supplied to the declared boundary and adjust for the documented return interface. If heat is generated on site, separate actual fuels, plant inputs and releases and cancel internal steam transfers when consolidating.
+Record purchased steam where supplied to the declared boundary and adjust for the documented return interface. Keep onsite steam internal and reconcile actual gas-fired heat with separately metered purchased steam under onsite_gas_supply_balance.
 
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
@@ -310,6 +342,21 @@ Record purchased steam where supplied to the declared boundary and adjust for th
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
+
+###### Pipeline natural gas for onsite heat (`onsite_natural_gas`)
+
+Include documented pipeline gas used for eligible onsite heat and documented attributable nonburn losses. Identify the actual device, fuel composition and heating basis. Record other evidenced fuels separately.
+
+- Selected flow: Pipeline natural gas
+- Flow property / unit: Energy / MJ
+- Amount rule: Divide attributable supply in MJ by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_onsite_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
 
 #### Outputs
 
@@ -343,6 +390,53 @@ Where on-site treatment generates sludge removed from the facility, record weigh
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `jrc-fdm-bref-2019`
 
+##### Elementary flows
+
+###### Fossil carbon dioxide from onsite gas firing (`onsite_gas_fossil_co2`)
+
+Use actual firing releases and verified fossil fuel carbon. Account separately for any evidenced non-fossil fraction.
+
+- Selected flow: Fossil carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_onsite_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Methane from onsite gas firing (`onsite_gas_methane`)
+
+Use representative measured firing exhaust or a compatible factor. Separately trace documented nonburn gas loss and fate.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_onsite_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
+###### Nitrous oxide from onsite gas firing (`onsite_gas_nitrous_oxide`)
+
+Use measured N2O or a compatible equipment-, duty- and control-specific factor for actual firing. Keep N2O distinct from NOx.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Divide attributable net mass by positive accepted as-released powder mass A of the same cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `record_onsite_gas`
+- Sources: `epa-ap42-natural-gas-combustion`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | applies_to | rule | source_ids |
@@ -366,6 +460,8 @@ Keep these as site evidence ledgers. Make a formal exchange-level collection lin
 | `record_utilities` | `site_utilities_residues` | electricity, heat and actual cleaning inputs | meter, equipment duty, fuel/supply and consumption records | meter hierarchy; site and covered line share; kWh; heat source and invoice; steam supply and return conditions if used; actual fuel and chemical identity and quantity; run, idle, clean and rework intervals | Prefer equipment and branch meter differences. Otherwise use measured load and matched run time or another supported physical driver, and reconcile to supply totals. | kWh; MJ; kg or supplier unit | lot or accounting interval | same lots and their attributable downtime and rework | wet plant, dryer, cleaning and actual treatment | per 1 kg reference flow | baseline reconciliation, load evidence and shared allocation worksheet |
 | `record_residues` | `site_utilities_residues` | distinct residue fates and wastewater | scale records, waste transfers, meter and composite samples | waste stream; net mass or volume; stream solids; sample period; applicable pollutant concentrations; handling and treatment; ultimate outlet or receiver; responsible party | Weigh discrete waste, reconcile effluent volume to outlet records and pair representative samples with throughput. Distinguish internal drains, combined effluent, off-site transfer and any direct environmental outlet. | kg; m3; kg/m3 or native sample units | each shipment or representative paired wastewater interval | production, cleaning and treatment of the same lots or campaign | bins, drains, treatment and documented external interface | per 1 kg reference flow | transfer receipt, sample quality, meter checks and treatment evidence |
 | `record_air` | `drying_release` | atmospheric exhaust and captured powder | source tests, operating logs and filtration records | source and compartment; sample method and size basis; concentration; exhaust flow and duration or applicable factor/activity; solids capture; humidity or drying mass loss | Match test and operating conditions. Use calibrated observations or a justified source-specific calculation; reconcile captured material independently of the emission. | kg; process measurement units | representative conditions and after process changes | same line and comparable operating period | dryer, powder handling and actual release points | per 1 kg reference flow | source test, exhaust record, capture balance and method uncertainty |
+| record_flour_intake_dust | intake_fractionation | Flour intake dust capture and outdoor release | Intake, outlet monitoring and residue records | material and lots, source point, capture controls, outdoor outlet and duty, particle fraction and measured mass or paired concentration and flow, captured mass and fate | Match actual outdoor source, stage, interval and fraction. Weigh captured material and verify fate. | kg release and waste and original concentration and flow | Representative operation and each dispatch | Matched release cohort | Actual intake equipment, capture and outdoor sources | per 1 kg reference flow | Outlet and capture weights, particle basis and destination evidence |
+| record_onsite_gas | site_utilities_residues | Actual gas supply, firing and emissions | Supplier, burner meter and operating log, measured release or factor records | actual gas grade, composition and carbon origin, device, outlet and cohort, reference conditions or heating value, active firing and load, controls, nonburn fate and emissions coverage | Reconcile supply and firing, purge, bypass and return. Match outlet measurement or compatible factor. | MJ or documented standard m³ and kg released | Each operating and monitoring interval | Same release cohort and traceable carryover | Actual heat equipment and outlet | per 1 kg reference flow | Fuel and meter records, duty, emissions coverage and factor fit |
 
 ### Calculation Rules
 
@@ -375,6 +471,9 @@ Keep these as site evidence ledgers. Make a formal exchange-level collection lin
 | `release_normalisation` | all inventory rows | Divide each attributed exchange total for that cohort by A in kg to report the amount per 1 kg reference flow. For multiple lots use a ratio of summed attributable amounts to summed eligible release mass. Keep the physical dispatch amount separate from the service reference and use the single release document for both. | accepted release mass A; attributed cohort exchange totals | exchanges per 1 kg reference flow | `eu-pef-method-2021` |
 | `mass_water_solids_closure` | all matched inputs, transfers and stocks | Reconcile incoming quantities plus opening stocks against external transfers, measured or supported process losses, and closing stocks. Perform total mass, dry-solids and water checks. Separate external water added and internally reused water, exhaust moisture, water in products and wastes, wastewater, and actual condensate return. Keep dry solids in flour, powder, gluten, solubles, waste and any supported loss on the same wet-basis measurements. Never force a solids discrepancy into inferred evaporation. Report signed residuals against site tolerances derived from measurement and sampling uncertainty and investigate those exceeding tolerance. | `record_intake`; `record_fractions`; `record_release`; `record_water`; `record_residues`; `record_air` | wet mass, dry solids and water closure by cohort, with dry powder yield against dry flour consumed | `jrc-fdm-bref-2019`; `vito-starch-pcr-2015` |
 | `actual_driven_shares` | shared loads and staged cuts | Divide the eligible branch or work order driver total by the same period total across all users for each shared load. Apply the fraction only to the unsubdivided balance. For a period-matched wastewater load estimate, multiply measured volume by its representative flow-matched pollutant concentration in compatible units and aggregate. Report separately any time-based or solids-share proxy and the sensitivity of attribution. | `record_fractions`; `record_water`; `record_utilities`; `record_residues` | attributed and remaining energy, water and treatment quantities and calculation evidence | `jrc-fdm-bref-2019`; `eu-pef-method-2021` |
+| flour_intake_dust_fate | flour_intake_dust_to_air; captured_flour_dust_to_treatment | For verified outdoor sources use measured mass or multiply compatible representative concentration, flow and time and convert to kg. Track net capture by reuse, return, storage or dispatch. Count each fraction at a shared outlet once, checking dryer and bulk loading coverage and disclosing unresolved portions. Normalize by positive A. | record_flour_intake_dust; record_air; eligible_release | Attributable outdoor release and captured waste dispatch, in kg | jrc-fdm-bref-2019; hb-wheat-flour-silo-filtration |
+| onsite_gas_supply_balance | onsite_natural_gas | Reconcile opening stock, supply, actual burn, other uses, attributable nonburn losses, returns and ending stock by fuel and device. Use burner readings as burn only with evidenced firing and reconciled downstream purge, bypass and returns. Supply includes attributable burn and documented attributable nonburn losses. Trace loss fate separately. Keep onsite steam internal and meter purchased steam at the external delivery interface. | record_onsite_gas; record_utilities; eligible_release | Attributable supply MJ and actual burn by device and interval | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
+| onsite_gas_release_load | Actual onsite combustion emissions | Prefer representative net measured mass by species, outlet and interval, or integrate concentration and flow across compatible wet or dry, temperature and pressure and applicable oxygen bases. For gaps multiply actual fuel burned by a factor matched to device, fuel, duty and control, converting to its standard volume or heating-value basis. Use a boiler factor for a dryer only when applicability is substantiated. Count measured common-outlet coverage once and use a supply-only background when modelling onsite combustion separately. Report other supported material species and uncertainty separately. Normalize by positive A. | record_onsite_gas; onsite_gas_supply_balance; eligible_release | Attributable release kg by species, device and operating state | epa-ap42-natural-gas-combustion; jrc-fdm-bref-2019 |
 
 ### Data Quality Requirements
 
@@ -410,5 +509,7 @@ Keep these as site evidence ledgers. Make a formal exchange-level collection lin
 | --- | --- | --- | --- |
 | unsd-cpc3-manufacturing-services-2025 | official_guidance | [UNSD, CPC Version 3.0 Explanatory Notes, 30 June 2025, PDF pp. 473–474](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf) | Division 88 title and fee test; 88162 subclass and adjacent 88161 milling |
 | jrc-fdm-bref-2019 | official_guidance | [European Commission JRC, Food, Drink and Milk Industries BREF, JRC118627, 2019, §14.2.2 and Figure 14.6; §14.3](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf) | Wheat flour separation, starch refining, separate gluten and solubles routes and utility and release evidence requirements |
+| hb-wheat-flour-silo-filtration | literature | [HB-Technik, wheat flour silo and air separation filter options](https://www.hb-technik.at/en/products/silo-systems/indoor-silo-angular-fluidized-bed) | Example equipment configuration. Actual installation, releases and disposition require site evidence. |
+| epa-ap42-natural-gas-combustion | official_guidance | [US EPA AP-42 §1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), §1.4.3 and Tables 1.4-1 and 1.4-2 | Actual gas combustion species and factors when equipment, fuel, operation and control are compatible. |
 | vito-starch-pcr-2015 | literature | [Boonen and Vercalsteren for Starch Europe, Product Category Rules for Starch Industry Products, 2015, Annex A pp. 20 and 24 and Annex B §4.5.3](https://starch.eu/wp-content/uploads/2015/05/PCR-for-starch-industry-products-report-2015.pdf) | Distinguishes wet fractionation and native powder finishing from modification and conversion; provides dry-solids and subdivision context for this service's allocation |
 | eu-pef-method-2021 | official_guidance | [European Commission Recommendation (EU) 2021/2279, Annex I §§3.2.1–3.2.2 and 4.5](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | Reference and system boundary principles and treatment of multifunctionality |

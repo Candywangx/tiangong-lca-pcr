@@ -263,6 +263,21 @@ CPC 官方解释性说明的上位范围同时包括电脑及外设硬件安装�
 - 采集协议：
 - 来源：`dell-prodeploy-client-2026`
 
+###### 废弃模塑纸浆衬垫（`closeout_molded_pulp_cushion`）
+
+适用于本工单拆包时从显示器包装中取出、经确认并实际移交废物管理的模塑纸浆衬垫。按实际去向记录由客户保留、退回、复用或暂存的衬垫。随客户设备到场的衬垫属于交管物料。
+
+- 选定流：模塑纸浆包装衬垫废物
+- 流属性/单位：质量 / kg
+- 数量规则：仅汇总本关闭工单组所归属且已证实移交的衬垫净质量，再除以同组验收安装计数 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_molded_pulp_transfer`
+- 来源：`dell-monitor-s2721dgf-unpacking`；`dell-prodeploy-client-2026`
+
 ###### 报废低密度聚乙烯薄膜（`closeout_ldpe_film`）
 
 确有此类薄膜且被丢弃时须核实材质。以各自去向证据追踪待收集、留存和已由接收方接收的分拣物。
@@ -299,6 +314,7 @@ CPC 官方解释性说明的上位范围同时包括电脑及外设硬件安装�
 | cp_metered_activity | onsite_installation | 场内搬运及验收用电 | 计量表或分表记录和带时标的作业日志 | 仪表标识与精度、起止累计值或分段读数、kWh、同期和闲置负荷、供电类型及地点、作业与检测时间窗、尝试编号 | 对可独立划分的时间窗读取经校准的仪表。共用时划分可归属区间，或用证据将活动份额与仪表读数核对并保留剩余量。 | kWh | 每个适用搬运或检测时间窗，包含失败与复访 | 核算批次内检查前、期间和之后属本服务的作业时段 | 声明工位的插座、可归属工作台供电或场内搬运电源 | 核对重复与排除项后，按活动汇总不同可归属时间窗的电量，并折算每参考流的能量。 | 仪表核查、时标对齐、电网及电压记录、区段日志和共用负荷对账 |
 | cp_service_trips | service_mobilization | 可归属出行能源或交通服务 | 行程日志、车辆或充电记录及承运单据 | 路线和路段编号、目的、工单和停靠编号、交通方式、燃油或充电、日期、距离、停驶或空驶路段、供方、数据集边界及分摊证据 | 将里程表或远程监测数据与派工和实耗燃油或电量核对。外购交通采用已核对的承运活动量和范围。 | km、L、kWh | 每段可归属的专用或共用行程 | 批次全部合规的去程、返程及复访路段 | 派工起点、客户地点及已记录中间停靠点 | 直接归属或按有证据的份额分配路段。按方式核对原始路段、已分配及已排除的里程与能源总量。 | 驾驶员或承运商记录、经核实的用油或充电来源、行程对账和有记录的系统边界 |
 | cp_materials | installation_closeout | 耗材、包装保管和废物 | 库存台账、物料称量记录和接收凭证 | 工单编号、安装及实耗物料、包装材质、毛重与皮重、单位、保管方、复用或废物状态、库存变化、接收者及接收日期 | 核对签认的资产与包装移交，逐类称量，并获取凭证核实去向及责任。 | kg、保管事件 | 每次相关领用、退还、入库或移交 | 覆盖全部服务至可归属收尾，期初和期末库存跨期衔接 | 已声明的客户场地暂存点、安装点、废物移交点或保管交接点 | 按同批次、材质及去向汇总净量，分开交还、留存和废物移交。 | 库存记录、秤具核查、材质识别和接收或处理凭证 |
+| cp_molded_pulp_transfer | installation_closeout | 模塑纸浆衬垫的材质与去向 | 工单、包装规格或标签、称量记录与接收凭证 | 工单与显示器或包装标识、衬垫材质、批次、毛重和皮重或直接实测净重、保管状态、复用或退回、期初期末留存、移交日期与接收方 | 将衬垫与实际拆包的显示器对应。分开识别并称量模塑纸浆、外箱和薄膜，以记录核实移交与责任。 | kg | 每次实际移交或库存变化 | 可归属收尾及跨期留存 | 客户场地的拆包点、暂存点及移交点 | 每参考流 | 实际包装材质、可追溯净重及已签认的接收记录 |
 
 ### 计算规则
 
@@ -309,6 +325,7 @@ CPC 官方解释性说明的上位范围同时包括电脑及外设硬件安装�
 | calc_meter_difference | 已计量用电 | 使用去重的 kWh 差值或分段读数，凭记录扣减，或以有依据的分摊处理共用负荷。以 MJ 表示时只将可归属 kWh 乘以 3.6 一次。 | 仪表分段或起止读数; 基线实测值; 分摊记录 | 各场所及阶段的可归属 MJ | `ghgp-product-standard-2011` |
 | calc_travel_share | 行程覆盖 | 直接归属专用路段，按交通方式加总共用路段有依据的份额。每段的纳入、其他及排除需求之和须与该段总量相符。仅在直接燃烧与燃料供给和运输服务分别建模时，采用符合要求的能量基准及经验证的兼容因子。 | 距离; 燃料量; 充电; 承运证据; 有效因子; 分摊记录 | 按方式分列的行程活动及有独立依据的直接排放 | `ghgp-product-standard-2011` |
 | calc_packaging_balance | 物料及保管 | 按材质将期初库存和接收量与复用、交还客户、期末库存及移交量核对。内部移动仅作为作业活动记录一次，不添加为边界移交。废物净重采用毛重减皮重或来源独立可追溯的净重记录。 | 明确材质的包装交接记录; 称量记录; 废物凭证; 期初及期末存储日志 | 按去向核对的包装净量 | `dell-prodeploy-client-2026`, `ghgp-product-standard-2011` |
+| calc_molded_pulp_waste | `closeout_molded_pulp_cushion` | 将已确认材质的衬垫按净质量核对接收量、期初库存、退回、复用、期末库存及经证实的外部废物移交。各衬垫仅归属一次，与瓦楞纸板和薄膜分开。按 calc_reference_inventory 用同批正数 N 归一化实际废物移交净量。 | cp_molded_pulp_transfer, 工单归属, N | 每参考流模塑纸浆衬垫废物 kg | `dell-monitor-s2721dgf-unpacking`, `ghgp-product-standard-2011` |
 
 ### 数据质量要求
 
@@ -347,4 +364,5 @@ CPC 官方解释性说明的上位范围同时包括电脑及外设硬件安装�
 | unsd-cpc3-pc-installation-2025 | official_guidance | [联合国统计司，CPC 3.0 解释性说明，第 472 页](https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_3.0_Exp_Notes_30Jun2025.pdf#page=472) | 上位分类含硬件与外设安装，并区分布线、大型计算机和办公或会计机械的边界。 |
 | dell-prodeploy-client-2026 | literature | [戴尔 ProDeploy Essentials 客户端服务 v1.2，附件 C–F](https://i.dell.com/sites/csdocuments/Legal_Docs/en/us/dell-prodeploy-essentials-for-client-sd-en.pdf#page=20) | 商业服务中拆包、检查、摆放、利用现有电源、接入外设和包装处理的作业拆分及其他单列服务。 |
 | dell-onsite-hardware-2007 | literature | [戴尔现场硬件安装服务 v2.3，服务概述与项目收尾](https://i.dell.com/sites/content/shared-content/services/de/Documents/onsite-hardware-installation_de.pdf) | 支持纯人工服务、就绪及外设功能核验、包装交接、客户清单和验收。 |
+| dell-monitor-s2721dgf-unpacking | literature | [戴尔，S2721DGF 显示器拆解说明，第 1 页步骤 S1–S4](https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/dell-s2721dgfa-monitor_Users-Guide3_en-us.pdf#page=1) | 显示器包装实例，步骤 S3 识别模塑纸浆衬垫，S4 另列 EPE 防护袋。实际材质及去向应取自对应工单。 |
 | ghgp-product-standard-2011 | standard | [GHG Protocol《产品生命周期核算与报告标准》，第 8–10 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 作业数据与场所记录追溯、共用资源先划分后分配，以及一致的清单核算。 |

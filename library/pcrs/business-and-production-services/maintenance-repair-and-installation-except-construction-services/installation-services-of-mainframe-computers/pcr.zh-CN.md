@@ -97,7 +97,7 @@ sync_with: pcr.en-US.md
 
 ###### 小客车外购客运（`trip_car_transport`）
 
-用于承运方以小客车提供范围内行程，且所核实的数据集已覆盖该行程动力消耗和直接排放的情况。证据显示采用其他方式时，另列交换。
+经核实的完整乘用车道路活动数据集仅用于相应交通方式、乘用或归属、实际动力使用及直接排放。已覆盖路段的燃料或充电和直接尾气交换均保留在选定数据集范围内。
 
 - 选定流：道路小客车客运服务
 - 流属性/单位：车辆里程 / vehicle-km
@@ -111,35 +111,35 @@ sync_with: pcr.en-US.md
 
 ###### 承包方自营车辆汽油（`trip_gasoline`）
 
-用于可归属的承包方自营道路行程确实耗用汽油且按实耗燃料核算的情况。保留燃料供应及直接排放的可追溯性。
+可归属承包方道路路段按实际燃料表示时，核实该路段所供应的汽油品级及掺混。单独核算燃料供应时与直接尾气分开。
 
 - 选定流：车用汽油
 - 流属性/单位：体积 / L
-- 数量规则：将适用路段核对后的可归属汽油升数除以 N。
+- 数量规则：实际燃烧的可归属升数与有据可归属未燃损失之和除以 N。实际掺混燃料仅计一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`ghgp-product-standard-2011`
+- 来源：`epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
 
 ###### 承包方自营车辆柴油（`trip_diesel`）
 
-用于承包方自营道路行程实际耗用柴油，且以独立于已覆盖该路段的运输数据集的方式核算。
+可归属承包方道路路段按实际燃料表示时，核实该路段所供应的道路柴油品级及掺混。单独核算燃料供应时与直接尾气分开。
 
 - 选定流：道路车用柴油
 - 流属性/单位：体积 / L
-- 数量规则：将适用路段核对后的可归属道路车用柴油升数除以 N。
+- 数量规则：实际燃烧的可归属升数与有据可归属未燃损失之和除以 N。实际掺混燃料仅计一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`ghgp-product-standard-2011`
+- 来源：`epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
 
 ###### 承包方自营车辆充电用电（`trip_charging`）
 
-用于独立建模且有可归属充电量依据的承包方电动车行程。共用充电时段和损耗按记录的供电边界核算。
+仅在供应端归属充电有据时，对独立建模的电动路段使用。实际共用充电、存储变化、能量换算及充电损耗核对一次。已涵盖在同一车辆作业中的充电不重复计入。
 
 - 选定流：车辆充电点供应电力
 - 流属性/单位：能量 / MJ
@@ -149,7 +149,7 @@ sync_with: pcr.en-US.md
 - 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`ghgp-product-standard-2011`
+- 来源：`doe-epa-ev-charging`, `ghgp-product-standard-2011`
 
 #### 输出
 
@@ -157,7 +157,7 @@ sync_with: pcr.en-US.md
 
 ###### 独立核算燃料燃烧的直接化石二氧化碳（`trip_fossil_co2`）
 
-承包方实际燃烧确有可验证的排放证据及环境介质，且直接排放单独建模时，报告该交换。其他相关且经核实的排放各设一条原子交换。
+单独核算实际道路燃烧时，使用区分来源的相容实测量，或按实际燃烧量经核实的化石碳份额与匹配燃料因子计算化石源二氧化碳。另列有据的生物源碳贡献。来源未核实时保留有据总量及分源缺口。
 
 - 选定流：排放到空气的化石二氧化碳
 - 流属性/单位：质量 / kg
@@ -167,7 +167,105 @@ sync_with: pcr.en-US.md
 - 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
-- 来源：`ghgp-product-standard-2011`
+- 来源：`epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
+
+###### 道路车辆尾气排入空气的甲烷（`trip_methane`）
+
+采用相容的 CH4 尾气实测或计算质量。蒸发释放在可识别且有据时另计。
+
+- 选定流：道路车辆尾气排入空气的甲烷
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的一氧化二氮（`trip_nitrous_oxide`）
+
+采用相容的 N2O 尾气实测或计算质量。与 NOx 分开记录。
+
+- 选定流：道路车辆尾气排入空气的一氧化二氮
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的生物源二氧化碳（`trip_biogenic_co2`）
+
+采用实际燃烧调和燃料中有据的生物源碳含量，例如汽油中的生物乙醇或柴油中的生物柴油，或采用区分来源的相容实测数据。另计化石源份额。
+
+- 选定流：道路车辆尾气排入空气的生物源二氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-mobile-combustion-2023`
+
+###### 道路车辆尾气排入空气的一氧化碳（`trip_carbon_monoxide`）
+
+采用与可归属车辆及运行阶段匹配的 CO 实测或计算质量。
+
+- 选定流：道路车辆尾气排入空气的一氧化碳
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆尾气排入空气的氮氧化物（`trip_nox`）
+
+将有据质量口径（例如以 NO2 当量计的质量）与实际因子、结果及选定流匹配。总量与已有相同覆盖范围的明确组分仅计一次。
+
+- 选定流：道路车辆尾气排入空气的氮氧化物
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆一次尾气细颗粒物（≤ 2.5 µm）排入空气（`trip_exhaust_pm25`）
+
+采用相容的一次尾气 PM2.5 质量及粒径切割口径。另行区分制动器和轮胎磨损及再悬浮粉尘。避免叠加重叠的颗粒物粒级或总量。
+
+- 选定流：道路车辆一次尾气细颗粒物（≤ 2.5 µm）排入空气
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-moves6-road`
+
+###### 道路车辆尾气排入空气的二氧化硫（`trip_sulfur_dioxide`）
+
+采用 SO2 实测质量或与实际排放源相容的估算。采用燃料硫平衡时核实已燃燃料硫含量、气态排放份额和 S 至 SO2 的换算基准。排除已计为颗粒态硫酸盐的硫。
+
+- 选定流：道路车辆尾气排入空气的二氧化硫
+- 流属性/单位：质量 / kg
+- 数量规则：有据的可归属量除以 N
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：方法公式（`method_formula`）
+- 来源：`epa-road-fuel-sulfur`
 
 ### 过程：现场拆包、就位安装及就绪交接（`physical_fit_up`）
 
@@ -191,11 +289,11 @@ sync_with: pcr.en-US.md
 
 ###### 短时且有记录的实体核验用电（`readiness_grid_electricity`）
 
-Deduplicated and attributable net check energy from approved site records and meter evidence in MJ, divided by N.
+实际实施经场址批准且仅限硬件的电气核验时，在有记录的核验时段内采用。可单独计量的测试设备及机柜核验耗电各计一次，并记录实际供电、电压、地理范围及单位。机房空调、软件核验及后续运行排除在核验时段外。
 
 - 选定流：核验计量点供应的电网电力
-- 流属性/单位：Use for actual approved hardware-only electrical verification when it occurs. Include test equipment and frame check draw only where separately measurable within the approved check window and counted once. Exclude space conditioning, software checks and later operation.
-- 数量规则：Verify actual check supply, voltage, geography and energy unit support.
+- 流属性/单位：能量 / MJ
+- 数量规则：经批准现场记录及计量支持的可归属核验净电量仅一次换算为 MJ，再除以 N。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每个参考流
@@ -351,18 +449,19 @@ Deduplicated and attributable net check energy from approved site records and me
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_order_acceptance` | `physical_fit_up` | 适用性、保管及服务输出 | 工单、商业文件、权属及签署交接记录 | 受保护的工单沿革、机柜序列号、场址和机位标识、权属和付费拆分凭证标识、就绪条件、现场核验状态、签署授权及时间、处理结果 | 将订单和商业范围与权属、接收记录相互核对。对照签署交接和尝试登记，核实同一机柜首次验收及结案结果。 | item | 每单及每次授权结案 | 从首次可归属尝试至结案，按申报关闭窗口分组 | 一个客户就绪场址及其指定机位 | 按机柜序列号、场址及原始工单沿革去重，只合计符合条件的首次验收工单。 | 匹配的订单、付费范围、权属和验收记录，以及重复和拒收项核对资料 |
-| `cp_assigned_trips` | `contractor_mobilization` | 行程资源和分配证据 | 派工台账、行程凭证及承运或燃料记录 | 事件和到场键、交通方式、专用或共用路段、载客车辆里程、燃料品级及体积或充电 kWh、行程提供方边界、分配驱动因素及所有受服务工单 | 用派工及再次到场时间核对行程。承包方自营采用燃料或充电计量，外购运输采用经核实承运资料。核对共用路段和行程模型覆盖范围。 | 按实际方式取 vehicle-km、L 或 kWh | 每段及每条充电或加注凭证 | 首次合格调派至相关返程及再次到场 | 服务所选场址的承包方行程及可归属份额 | 物理分配后按交通方式、供应地理和有据边界加总。 | 签署派工单、路线里程或供应商活动资料、一致的份额核对和重叠检查 |
-| `cp_handling_and_checks` | `physical_fit_up` | 搬运及核验用电和工具使用 | 电表读数、工具和现场验收活动台账 | 受保护的事件及工单键、搬运或核验用途、电表边界、供电地理、起止读数和时间、工具设备类别与使用时长、必要时提供获准现场记录标识 | 匹配专用表时段或扣除经验证可比的无关基线。分别记录工具及短时核验区间，共用表仅计一次，记录承包方实际搬运活动及动力或手动工具。 | kWh 和工具小时 | 每次独立搬运或授权核验事件 | 现场暂存至交接，含已计量复核及失败尝试 | 实际机位及关联的本地工具供电 | 按用途与供电汇总无重叠的计量用电，按设备类别加总使用时长以归属设备负荷。 | 经核实的电表读数、适用时的基线对照、工具记录及经批准现场核验记录 |
-| `cp_installation_materials` | `physical_fit_up` | 服务方供应物料及库存平衡 | 工单领料、退料和称量记录 | 服务方或客户权属、具体材质、批次、领退数量或质量、按件计时的实测单件净质量、安装或损坏或废弃去向、库存变化 | 核对发放和退回，按材质及去向分别实测净量。无法直接取得净质量时核实相应批次的单件质量。 | kg 及辅助计数 | 每种物料的每次发放、退回或处置 | 从接收到可归属工作及结案 | 服务方库存归属和现场安装范围 | 在库存平衡后按物料及去向加总实际净耗。 | 领退凭证核对、可追溯称量或相容的批次证据及就位安装台账 |
-| `cp_packing_and_residuals` | `installation_closeout` | 包装保管、转移与库存 | 物料称量、保管台账和接收记录 | 物料代码、入场或作业产生来源、所有权及责任方、毛重及皮重、再使用或留存质量、返还质量、期末库存及转移类型和接收凭证 | 分类称量并扣除皮重。核对再使用、留存、返还和废物数量，把转移匹配至实际接收方及去向。 | kg | 每个物料批次、保管状态变化或废物转移 | 拆包至收尾及记录的转移，或期末库存截止 | 暂存点、机位及有据转移边界 | 按材质和目的地加总实际废物转移。待转移部分列为库存，并分列其他保管去向。 | 物料鉴别、秤及皮重证据、保管台账以及接收方或处理证明 |
+| `cp_assigned_trips` | `contractor_mobilization` | 行程资源和分配证据 | 派工台账、行程凭证及承运或燃料记录 | 事件和到场键、交通方式、专用或共用路段、载客车辆里程、燃料品级及体积或充电 kWh、行程提供方边界、分配驱动因素及所有受服务工单 | 用派工及再次到场时间核对行程。承包方自营采用燃料或充电计量，外购运输采用经核实承运资料。核对共用路段和行程模型覆盖范围。 核对对应燃料的期初库存、交付、调拨和期末余额，分别核实实际燃烧量及有据的可归属未燃损失与去向。排除未用退回量和结转量。披露未解释差额。 实测值或因子应与实际车辆类别及车型年份、动力系统和配备的排放控制、燃料品级及掺混、活动阶段和当地条件匹配。仅按适用因子要求使用时长、里程、启动次数、已燃燃料量或其他单位。需要时依据核实的燃料属性换算体积或能量基准。 | 按实际方式取 vehicle-km、L 或 kWh | 每段及每条充电或加注凭证 | 首次合格调派至相关返程及再次到场 | 服务所选场址的承包方行程及可归属份额 | 物理分配后按交通方式、供应地理和有据边界加总。 | 签署派工单、路线里程或供应商活动资料、一致的份额核对和重叠检查 |
+| `cp_handling_and_checks` | `physical_fit_up` | 搬运及核验用电和工具使用 | 电表读数、工具和现场验收活动台账 | 受保护的事件及工单键、搬运或核验用途、电表边界、供电地理、起止读数和时间、工具设备类别与使用时长、必要时提供获准现场记录标识 | 匹配专用表时段或扣除经验证可比的无关基线。分别记录工具及短时核验区间，共用表仅计一次，记录承包方实际搬运活动及动力或手动工具。 将每项获准的仅限硬件核验与相同工单、机柜及时戳明确的实际净电量匹配。记录工具、搬运和测试设备实际电表层级及供电覆盖范围。信息系统运行、交付后耗电或设备标称估计不归入该核验。 | kWh 和工具小时 | 每次独立搬运或授权核验事件 | 现场暂存至交接，含已计量复核及失败尝试 | 实际机位及关联的本地工具供电 | 按用途与供电汇总无重叠的计量用电，按设备类别加总使用时长以归属设备负荷。 | 经核实的电表读数、适用时的基线对照、工具记录及经批准现场核验记录 |
+| `cp_installation_materials` | `physical_fit_up` | 服务方供应物料及库存平衡 | 工单领料、退料和称量记录 | 服务方或客户权属、具体材质、批次、领退数量或质量、按件计时的实测单件净质量、安装或损坏或废弃去向、库存变化 | 核对发放和退回，按材质及去向分别实测净量。无法直接取得净质量时核实相应批次的单件质量。 按实际品级、来源及实物批次核实服务方新增领用。原机柜包装、保留硬件及随附套件继续在保管记录中追溯。核实供应覆盖，并分别记录退回或实际新增耗用。 | kg 及辅助计数 | 每种物料的每次发放、退回或处置 | 从接收到可归属工作及结案 | 服务方库存归属和现场安装范围 | 在库存平衡后按物料及去向加总实际净耗。 | 领退凭证核对、可追溯称量或相容的批次证据及就位安装台账 |
+| `cp_packing_and_residuals` | `installation_closeout` | 包装保管、转移与库存 | 物料称量、保管台账和接收记录 | 物料代码、入场或作业产生来源、所有权及责任方、毛重及皮重、再使用或留存质量、返还质量、期末库存及转移类型和接收凭证 | 分类称量并扣除皮重。核对再使用、留存、返还和废物数量，把转移匹配至实际接收方及去向。 用实物材质标识、供应记录或已鉴别的实见材料核实包装，并关联原机柜或实际新增供应。每批物料记录一次实物接收去向，原有包装退回或复用与实际废物分开。仅有设备制造商、型号或包装尺寸无法确定完整包装清单或材质。 | kg | 每个物料批次、保管状态变化或废物转移 | 拆包至收尾及记录的转移，或期末库存截止 | 暂存点、机位及有据转移边界 | 按材质和目的地加总实际废物转移。待转移部分列为库存，并分列其他保管去向。 | 物料鉴别、秤及皮重证据、保管台账以及接收方或处理证明 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_accepted_cohort` | `accepted_frame_installation` 和所有交换 | N = 同场址、同路径的已关闭工单组内不同首次签署验收工单的数量。对同组已验收及已关闭但未成功的范围内作业汇总 Q。N > 0 时各项交换采用 q_ref = Q / N。N = 0 或必要证据仍有缺口时，暂不提供归一化结果。 | `cp_order_acceptance`, 工单组及尝试台账, 匹配数量 Q | N 与每参考流交换量 q_ref，或附原因的不完整结果 | `ibm-standard-purchase-terms-2008`, `ghgp-product-standard-2011` |
-| `calc_attributable_common_activity` | 行程路段、共用工具或搬运资源及单独建模的燃烧 | 先直接归属专用资源，再按分配 Q = 实测共用 Q × 适用物理驱动量 / 驱动总量分配，分母须为有据正值。核对全部分配量与实测 Q 一致。独立燃烧采用实际燃料和排放介质匹配的经核实因子与对应数量，并避免与集成运输过程重叠。有证据支持匹配的使用寿命或供应商覆盖范围时才分配可复用工具负荷。 | `cp_assigned_trips`, `cp_handling_and_checks`, 所服务的全部活动和适用物理驱动因素, 适用因子及数据集边界 | 按工单分配的行程与搬运、具备支持的燃烧输出及纳入的工具负荷 | `ghgp-product-standard-2011` |
-| `calc_metered_energy` | 搬运、就绪核验及充电用电 | E_kWh = 实测负荷区间电量减去适用的经核实无关基线。kWh 记录按 E_MJ = 3.6 × E_kWh 仅换算一次。区分搬运、短时就绪核验与车辆充电，并消除重叠计量。缺测或负净量须核对。 | `cp_handling_and_checks`, `cp_assigned_trips`, 原始电表读数, 时间窗口及必要时经核实的基线 | 按工单、用途及有据供电方式划分的 E_MJ | `ibm-machine-installation-bulletin-2024`, `ghgp-product-standard-2011` |
+| `calc_attributable_common_activity` | 行程路段、共用工具或搬运资源及单独建模的燃烧 | 专用资源先直接归属，再以实测共用活动量乘以适用驱动量份额分配，总驱动量须为有据正值。核对全部分配量与实测总量一致。对单独核算的燃烧，按下列源专属道路规则处理对应的可归属活动。仅在匹配使用寿命或供应方覆盖有据时分配可复用工具负荷。 | `cp_assigned_trips`, `cp_handling_and_checks`, 所服务的全部活动和适用物理驱动因素, 适用因子及数据集边界 | 按工单分配的行程与搬运、具备支持的燃烧输出及纳入的工具负荷 | `ghgp-product-standard-2011` |
+| `calc_observed_road_emissions` | trip_fossil_co2, trip_methane, trip_nitrous_oxide, trip_biogenic_co2, trip_carbon_monoxide, trip_nox, trip_exhaust_pm25, trip_sulfur_dioxide | 按实际燃烧路段采用相容实测排放质量，或分别汇总各互不重叠且有据的活动量乘以物质专属因子所得结果。燃料基准因子仅使用实际已燃燃料量。区分启动、行驶及适用怠速的覆盖范围，避免重叠。按物质和接收环境介质记录。纯电动路段无燃料尾气，混合动力按实际动力模式记录。同一已覆盖路段使用一次含燃料和使用的完整车辆运营数据集，或结合仅供应数据与可归属的前景使用。将未能确认的重要物料量及排放作为缺口，零量须有据。 | cp_assigned_trips；经核实路线、排放源、品级与活动量，供应损失及供应方证据，实测质量或适用道路因子 | 除以 N 前按物质及实际空气接收基准分列的可归属质量 kg | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur` |
+| `calc_metered_energy` | 搬运、就绪核验及充电用电 | 对每段合格测量时段，采用电表读数差或将经核实的输入功率按实测时段积分，适用时扣除经证实的无关基线，取得净 kWh。分开归集有据搬运和工具负荷、批准的短时实体核验以及交付的车辆充电。核对母表或供应方电力的覆盖重叠，按 E_MJ = 3.6 × E_kWh 将可归属电量仅换算一次为 MJ。设备铭牌、未来场址标称负荷或批准文件本身都不能提供实测用量。核对缺测或负净量。 | `cp_handling_and_checks`, `cp_assigned_trips`, 原始电表读数, 时间窗口及必要时经核实的基线 | 按工单、用途及有据供电方式划分的 E_MJ | `ibm-machine-installation-bulletin-2024`, `ghgp-product-standard-2011` |
 | `calc_material_balance` | 服务投入物料、包装和废物 | 用毛重减皮重得净质量，或按有据件数 × 相应物料经核实每件净质量换算。按各包装及残余物材质，核对期初加接收或产生量与留存、再使用、归还、转移和期末库存，组内截止时各去向互斥。记录不平衡质量，核对前暂不形成完整废物结果。 | `cp_installation_materials`, `cp_packing_and_residuals`, 称量及接收方记录 | 按物料和去向列出的净耗与有据废物交换，以及单列的保管平衡 | `ibm-z17-physical-planning-2025`, `ghgp-product-standard-2011` |
 
 ### 数据质量要求
@@ -383,6 +482,7 @@ Deduplicated and attributable net check energy from approved site records and me
 | validate_scope_gate | 适用性与签署 | 无法证明付费实体范围或客户权属、机位未预先就绪，或者授权实体就绪验收与同一新装机柜及场址不符时，退回记录。已发货或通电、技术人员关单或一般合同安装日期均不足以通过验收关口。 | `unsd-cpc3-mainframe-installation-2025`, `ibm-machine-installation-bulletin-2024`, `ibm-standard-purchase-terms-2008` |
 | validate_count_and_cohort | 服务输出及所有归一化交换 | 每个不同的首次签署验收仅一单位服务输出，归一化要求 N > 0。拒绝重复计数或来自其他场址、路径或报告工单组的分母。核对所有尝试并披露未关闭工单覆盖情况及资源缺口。 | `ghgp-product-standard-2011` |
 | validate_attribution_and_residuals | 行程、电表、工具和物料去向 | 核实行程及设备分配闭合，确认外购运输与独立燃烧清单无重叠。核实短时核验证据、计量窗口和换算、净质量和保管或废物去向。需有接收去向记录，未核实数量或去向列为不完整。 | `ibm-machine-installation-bulletin-2024`, `ibm-z17-physical-planning-2025`, `ghgp-product-standard-2011` |
+| validate_actual_service_sources | 实际道路、搬运用电及包装证据 | 将覆盖的排放源及时段与实际行程、适用车辆类别和因子条件核对。核实燃料供应、实际燃烧与有据损失、碳来源、相容质量口径及供应方覆盖重叠情况。披露可能发生但缺量的排放。 将短时硬件核验实测量与获准工单时段及同一机柜核对。去除供应方计量、充电路段及单独工具负荷重复。用供应或管护记录核实实际包装及装配物料，以及互斥且有据的接收去向。明确保留包装和电量缺口。 | `epa-mobile-combustion-2023`, `epa-moves6-road`, `epa-road-fuel-sulfur`, `ibm-machine-installation-bulletin-2024`, `ibm-z17-physical-planning-2025` |
 | validate_native_coverage | 参考流及清单身份 | 须核实原生服务流与 Item(s) 的相容性、适用原子交换身份及相容单位，并明示下游使用范围。身份未核实、缺少实际现场证据或平衡未闭合的候选数据不可作为完整原生数据集。 | `ghgp-product-standard-2011` |
 
 ## 10. 发布数据集画像
@@ -406,3 +506,7 @@ Deduplicated and attributable net check energy from approved site records and me
 | ibm-z17-physical-planning-2025 | handbook | [IBM《9175 实体安装规划手册》，GC28-7049-00，第 1 章检查点 13 及第 3 章](https://www.ibm.com/docs/en/module_1721331612225/pdf/GC28-7049-00.pdf) | 区分大型计算机的场址准备、设备交付及实体安装，说明机柜和机位背景及包装处理路径。 |
 | ibm-standard-purchase-terms-2008 | handbook | [IBM《标准条款和条件》，EE-4575-08，第 1.3、1.6.1、3.2 及 3.3 节](https://www.ibm.com/ibm/files/Z642184B88041I99/terms_and_conditions.pdf) | 示例采购条款区分服务收费、合同安装日期、权属和场址责任。实际签署工单档案用于判定本规则适用性。 |
 | ghgp-product-standard-2011 | standard | [温室气体议定书《产品生命周期核算与报告标准》，第 6 至 10 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 边界、可追溯数据及其质量、分配前细分活动及不确定性披露。 |
+| epa-mobile-combustion-2023 | method_factor | [美国 EPA，移动燃烧源直接排放，2023 年 12 月，第 1–4 节](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | 燃料核对，区分化石源与生物源 CO2，并按实际车辆分别估算 CH4 和 N2O。 |
+| epa-moves6-road | method_factor | [美国 EPA，MOVES6 概述，第 1.1 节及第 3.1–3.4 节](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | 将道路排放与实际车辆及工况匹配，区分行驶、启动、怠速和非尾气磨损。 |
+| epa-road-fuel-sulfur | method_factor | [美国 EPA，MOVES3 道路车辆燃油对尾气的影响，第 9 节（MOVES6 沿用）](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | 适用道路车辆的燃油含硫量、气态二氧化硫和颗粒态硫酸盐平衡。 |
+| doe-epa-ev-charging | official_guidance | [美国 DOE 与 EPA，电动汽车能量去向，充电损耗](https://fueleconomy.gov/feg/atv-ev.shtml) | 供应点充电电量包含因车辆、充电设备和观测条件而改变的损耗。采用实际计量。 |

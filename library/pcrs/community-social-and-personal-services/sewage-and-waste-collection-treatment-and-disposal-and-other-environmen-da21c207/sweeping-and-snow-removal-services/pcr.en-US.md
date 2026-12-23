@@ -54,7 +54,7 @@ Measure the accepted lane length along verified lane geometry, using lane, direc
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `accepted_lane_length` | reference_product | Length `838aaa23-0117-11db-92e3-0800200c9a66` | km | Match confirmed plowed lane intervals to signed acceptance by event, lane, direction and endpoints. Merge overlaps only within the same directional lane. Use verified geometry, record its version and positional uncertainty, and convert m to km by dividing by 1,000. Use the actually verified cleared lanes when one vehicle pass serves more than one lane. |
-| `fuel_basis` | diesel fuel and exhaust calculations | Volume | L | Use the calibrated fuel-use counter or a reconciled fuel balance for each assignment. Preserve volume basis and product identity. If a provider or emission calculation requires mass, record the matching measured or supplier-supported density and temperature basis. |
+| `fuel_basis` | diesel fuel and exhaust calculations | Volume | L | Use calibrated counter evidence and a reconciled stock balance for the assignment. Distinguish supply from fuel actually burned and retain fuel grade and volume basis. If a provider or emission calculation needs mass, use matching measured or supplier-supported density at the documented temperature basis. |
 | `edge_wear_basis` | consumed and retired steel cutting edges | Mass | kg | Match edge identity, usable wear, mass and service exposure. Compare repeatable readings from equivalent positions, and use measured mass or a validated geometry and material conversion. Keep the mass of retired pieces distinct from the wear removed during operation. |
 
 ## 5. System Boundary
@@ -77,6 +77,7 @@ Measure the accepted lane length along verified lane geometry, using lane, direc
 | `boundary_event` | route mobilisation and closure | Link the service order and first attributable preparation to the event. Include preparation, movement to site, plowing, repositioning, attributable idling, corrections, inspection and return or onward travel needed to close the assignment. Document the release time and any closure, suspended work or outstanding segments. Separate other event and route work. | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
 | `boundary_acceptance` | lane condition handoff | Preserve the local criterion in force for the service order and match each accepted extent to evidence of plowing and the required post-pass checks. Obtain a dated authority or delegated decision for the interval. Record rejected and pending extents separately. Establish a new event ID only under the declared event definition. | `unsd-cpc3-notes-2025`; `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
 | `boundary_separate_work` | combined activity and roadside disposition | Record roadside snow placement as an operating condition and log any incident, contaminant observation or handoff. Identify separately provided treatment, cleanup or haul at the first actual transfer point and record material quantities only where crossing a defined boundary and supported by measurement. Segregate chemical product, equipment duty and associated releases from plowing on combined passes. | `unsd-cpc3-notes-2025`; `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `boundary_engine_coverage` | powered plowing, equipment and procured coverage | Identify the road vehicle and actual power source of each blade or implement. Where an attachment uses the same engine, include its supported load within that engine's duty once. Use separate independent-engine or electrical supply records only where the power source and included work are evidenced. Exclude separate blowing, loading, treatment or hauling. Use a compatible full-use provider inventory or account directly for the same underlying energy and releases. In a direct model link supply-only fuel, with distinct coverage for contracted work and disclosed exclusions. | `iowa-dot-winter-equipment`; `iowa-winter-avl-2020`; `epa-mobile-ghg` |
 
 ## 6. Process Inventory Structure
 
@@ -96,11 +97,11 @@ Record dispatch, passes and support as activities of this process. Represent ele
 
 ###### Diesel consumed by the plowing equipment (`plow_diesel`)
 
-Use when diesel is consumed. Cover all attributable activities, including failed passes, repositioning and idle or return time. Confirm the fuel grade and actual volume consumed. Reconcile any fuel transferred into or remaining in vehicle tanks.
+Use for grade-matched automotive diesel supplied for the event's directly modelled plow vehicle duty, including failed passes, repositioning, idle and return time where attributable. Reconcile stocks, actual burn and documented attributable unburned losses. Identify nonmatching blends and fuels for independently powered units separately when present.
 
 - Selected flow: Automotive diesel fuel for the snowplow
 - Flow property / unit: Volume / L
-- Amount rule: Attributed diesel consumption in L / Q
+- Amount rule: Attributed grade-matched diesel supply in L / Q
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 km reference flow
@@ -186,6 +187,111 @@ Use a measured mass or an applicable, documented calculation for actual fossil f
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-ilcd-general-lca-2010`
 
+###### Biogenic carbon dioxide from mechanical plowing exhaust to air (`plow_exhaust_biogenic_co2`)
+
+Use for the evidenced biogenic exhaust fraction only. Require the actual fuel blend and documented biogenic carbon basis. Balance fossil and biogenic fractions to the same total CO2 using disjoint carbon amounts.
+
+- Selected flow: Biogenic carbon dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Methane from mechanical plowing exhaust to air (`plow_exhaust_ch4`)
+
+Use source-specific CH4 measurement or an activity and factor matched to the actual engine, fuel and operating mode. Keep exhaust distinct from any noncombustion release.
+
+- Selected flow: Methane to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`
+
+###### Nitrous oxide from mechanical plowing exhaust to air (`plow_exhaust_n2o`)
+
+Use source-specific N2O measurement or a matched factor and activity explicitly covering this engine and duty. MOVES nonroad results do not include N2O. Keep an uncovered amount unresolved.
+
+- Selected flow: Nitrous oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`
+
+###### Carbon monoxide from mechanical plowing exhaust to air (`plow_exhaust_co`)
+
+Use pollutant-specific exhaust evidence covering the actual engine controls, cold or warm state, and load. Keep measurements of other CO sources separate.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Nitrogen oxides expressed as nitrogen dioxide from mechanical plowing exhaust to air (`plow_exhaust_nox`)
+
+Use only for an aggregate exhaust result with a documented compatible NO2-equivalent mass basis. Do not substitute it for released NO2 alone, or sum it with NO or NO2 amounts covering the same exhaust. Where reporting individual species, use measured or validated separate species and disjoint coverage.
+
+- Selected flow: Nitrogen oxides expressed as nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Sulfur dioxide from mechanical plowing exhaust to air (`plow_exhaust_so2`)
+
+Use measured SO2 or a matched method with the actual fuel sulfur and documented sulfur conversion and control coverage. A fuel purchase or limit does not establish SO2 released.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
+###### Exhaust particulate matter no larger than 2.5 micrometres from mechanical plowing exhaust to air (`plow_exhaust_pm25`)
+
+Use only the measured or modeled exhaust PM2.5 fraction on the method's compatible aerodynamic cut and filterable or condensable basis. Record aftertreatment and regeneration where relevant. Exclude abrasion and resuspension. Do not sum overlapping particle size fractions or count separately reported constituents twice.
+
+- Selected flow: Exhaust particulate matter no larger than 2.5 micrometres to air
+- Flow property / unit: Mass / kg
+- Amount rule: Same-event attributable emitted mass divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 km reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_plow_engine_exhaust`
+- Sources: `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -207,15 +313,17 @@ Use the standalone ledgers below to substantiate the local inventory and accepta
 | `cp_energy` | mechanical_plowing | fuel and electricity ledger | calibrated counter, tank reconciliation and electricity meter records | vehicle or meter ID, fuel identity and receipts, tank or counter opening and close, fuel issues and returns, depot readings, supply boundary, correction, shared load and activity driver | Reconcile fuel consumption against independent issue or tank evidence and meter electricity where applicable. Align records to event and duty time and document allocation inputs. | L, kWh and time | each duty interval available and each issue or meter window | same event and any enclosing reconciled meter window | vehicles and attributable depot loads | Total direct and evidenced shared energy amounts by each carrier and retain other-use and unknown amounts | Meter checks, supplier records, logs and reconciled event totals |
 | `cp_edges_fates` | mechanical_plowing | parts, wear and residual ledger | work orders, measurements, stock and transfer records | edge ID, material, mass or geometry, install and removal times, wear positions, incident, blade engagement by duty, stocks, gross and tare, disposition and receiver, snow placement and any actual boundary transfer | Match inspections and weights across the same part life and distinguish removed steel from observed wear. Trace transferred waste to outlet evidence while retaining held stock. | kg, length readings, time and location | at installation, each available inspection and each removal or shipment | event within traceable part life and any later handoff | vehicles, roadside placement and depot storage or outlet | Assign supported part life shares and independently reconcile measured residual stock and outlet. Preserve unquantified losses. | Part specification, traceable measurement, maintenance and transport or waste records |
 | `cp_releases` | mechanical_plowing | exhaust and other environmental release ledger | instrument records or documented site calculation | event, vehicle, duty, fuel basis, pollutant, compartment, measured quantity or factor and version, coverage, separate applications and existing contamination | Use actual measurement or a documented applicable calculation, and verify source attribution. For other material releases identify the substance, receiving compartment and observed quantity or supported calculation. | kg by substance | each measured or modelled episode | same event and attributable activities | exhaust and documented actual release locations | Sum by individual substance and compartment after boundary and overlap checks | Instrument QA or traceable factor and activity evidence; separate observed absence and missing coverage |
+| `cp_plow_engine_exhaust` | mechanical_plowing | Engine modes, fuel supply and direct exhaust | Matched vehicle and engine activity, fuel reconciliation and exhaust evidence | event, lane and vehicle keys, power source and class, engine model year/rating, actual control and regeneration state, fuel grade, sulfur and biofraction, temperature, soak time, starts, idle and travel, loaded blade and wing state, attachment/PTO load, independent unit or electricity, spreader state, engine work/time and trip endpoints, fuel meters and stock/return/loss records, source outlet, pollutant or particle cut, conversion basis and uncertainty | Match source activity to AVL, operator logs, accepted route and actual power. Distinguish relocation, cold or warmed starts, blade-loaded running, idle and corrective work. Link any independently powered unit to a documented included blade operation. Isolate chemical-spreading load from a shared powered interval using measured work or another physically supported split. Verify both controls and actual fuel or compatible test data. Identify missing intervals without using accepted lane-km as an exhaust activity proxy. | L, kg by fuel or pollutant, km, h, starts and compatible work units | each event phase or matched duty and control interval | preparation through attributable assignment return or release and separately identified rework | declared depot, access and plowed lanes; actual equipment outlets | per 1 km reference flow | route and weather records, synchronized devices, source tests or model assignment, fuel documentation and method coverage |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `unique_accepted_length` | reference_product | Q equals the sum in km of lengths of the union of eligible accepted intervals for each lane and direction in the declared event and route. Convert metres to km once. Require a positive Q. Remove repeat coverage, voids, rejected and unverified extent from Q while retaining in-scope effort. | cp_event_lanes, cp_vehicle_duty, verified geometry and matched acceptance | Positive Q in km of distinct accepted lane length | `iowa-dot-snow-operations`; `iowa-winter-avl-2020` |
-| `resource_reconciliation` | plow_diesel, depot_electricity | Reconcile opening vehicle fuel plus receipts less closing fuel and outward transfers to consumption, also checking any counter or idle data. For grid electricity use the net attributed purchased-meter total with no duplicate submeter readings. Add only supported shared shares for the cohort and retain any unresolved difference. | cp_vehicle_duty, cp_energy, matched fuel and electricity supply records | Cohort diesel in L and depot electricity in kWh, separately | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
-| `edge_reconciliation` | steel_cutting_edge, retired_steel_edge | Use evidenced event wear divided by evidenced lifetime wear for a representative portion of the same edge's service life, then apply the share to part supply and measured eventually transferred scrap. A blade-engaged exposure proxy requires observed comparable wear by surface and duty. Assign documented incident loss once and reconcile assigned, other-use and unsupported shares plus in-use and retired stocks. | cp_edges_fates, cp_vehicle_duty, calibrated or verified part measurements and outlet weights | Attributed part supply and transferred scrap in kg, plus missing coverage | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
-| `fossil_exhaust` | exhaust_fossil_co2 | Sum assigned measured fossil carbon dioxide mass or multiply the attributed combusted fuel by the applicable supported fossil carbon dioxide factor on the same fuel basis. For a mixed evidence set apply only one method to an interval and reconcile totals to the operation boundary. | cp_releases, cp_energy and verified factor basis or direct measurements | Fossil carbon dioxide to air in kg | `eu-ilcd-general-lca-2010` |
+| `resource_reconciliation` | plow_diesel, depot_electricity | Reconcile opening usable fuel plus receipts against closing usable fuel, returns and other external transfers, measured burn, evidenced unburned losses and unresolved balance by engine and grade. Internal transfers cancel. Determine event fuel supply as attributable burn plus independently documented attributable unburned loss once, excluding any usable fuel returned or carried. Use burn alone for any fuel-based exhaust factor and verify that the counter measures net burn rather than supply or circulation. Identify the actual fate of noncombustion loss separately. For purchased electricity reconcile and attribute disjoint meter amounts. Keep other events, applications and unsupported shares separate. | cp_vehicle_duty, cp_energy, cp_plow_engine_exhaust, matched fuel and electricity supply records | Cohort supplied and actually burned fuel in L, separately recorded losses and actual fates, and depot electricity in kWh | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `edge_reconciliation` | steel_cutting_edge, retired_steel_edge | Use evidenced event wear divided by evidenced lifetime wear for a representative portion of the same edge's service life, then apply the share to part supply and measured eventually transferred scrap. A blade-engaged exposure proxy requires observed comparable wear by surface and duty. Assign documented incident loss once and reconcile assigned, other-use and unsupported shares plus in-use and retired stocks. Estimate neither release mass nor receiving compartment from blade mass loss alone. Record environmental wear or snow-related release only with separately demonstrated causal mass and compartment, distinct from measured scrap. | cp_edges_fates, cp_vehicle_duty, calibrated or verified part measurements and outlet weights | Attributed part supply and transferred scrap in kg, plus missing coverage | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
+| `calc_event_engine_exhaust` | directly modelled exhaust | For each engine and disjoint event interval use representative measured mass, mass concentration times compatible gas volume, or the actual work, fuel burn, time, distance or starts multiplied by a factor supported for its stated basis. Match vehicle class, technology or separate engine type, model year, fuel, speed/load, start temperature and controls. Use a cold start only for the verified start and compatible soak state. Confirm that running or idle factors represent blade or auxiliary load before assigning plowing emissions. Use disjoint evidence by species, source and period. A nonroad model requires an independently verified nonroad category and activity. Assign eligible activity before event normalization, excluding separately modelled application and provider coverage. | cp_plow_engine_exhaust, cp_vehicle_duty, cp_releases, resource_reconciliation | kg by actual exhaust pollutant and source before Q normalization | `epa-mobile-ghg`; `ipcc-mobile-combustion-2006`; `epa-moves6-overview-2026`; `epa-nonroad-ci-exhaust` |
+| `fossil_exhaust` | exhaust_fossil_co2 | Apply the matched direct engine exhaust method to fossil CO2 using measured mass with documented source attribution or actual burn and fuel carbon origin on the same factor basis. Reconcile fossil and any biogenic fractions once to total CO2, using the actual documented fuel or blend. | calc_event_engine_exhaust, cp_plow_engine_exhaust and measurement or verified fossil carbon basis | Fossil carbon dioxide to air in kg | `eu-ilcd-general-lca-2010` |
 | `normalize_event_inventory` | all foreground inventory rows | Divide each attributed non-reference exchange total by Q once. Include the numerator effort for repeat passes, repositioning, failed work, idle and attributable support. Keep separately modelled operations and any unidentified contributions in the reconciliation ledger. | Positive Q and reconciled exchange and scope evidence | Each exchange per 1 km reference flow | `iowa-winter-avl-2020`; `eu-ilcd-general-lca-2010` |
 
 ### Data Quality Requirements
@@ -256,3 +364,8 @@ Use the standalone ledgers below to substantiate the local inventory and accepta
 | iowa-dot-snow-operations | official_guidance | [Iowa Department of Transportation, Snow Removal Operations](https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/snow-removal-operations) | Operational context for lane length, route assignment, service levels and local conditions |
 | iowa-winter-avl-2020 | literature | [Hawkins et al., Winter Operations Decision Support Tools for the Iowa DOT Maintenance Bureau, InTrans 17-616, 2020, chapters 2–3](https://rosap.ntl.bts.gov/view/dot/55767) | Field evidence on route geometry, automatic vehicle location, plow states, spreader records and limitations of blade-wear and pass data |
 | eu-ilcd-general-lca-2010 | official_guidance | [European Commission Joint Research Centre, ILCD Handbook, Detailed Guidance, 2010, §§7.4 and 7.9](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC48157/ilcd_handbook-general_guide_for_lca-detailed_guidance_12march2010_isbn_fin.pdf) | Inventory boundary and subdivision, physical allocation, attributable flows and separate downstream handling |
+| ipcc-mobile-combustion-2006 | official_guidance | [2006 IPCC Guidelines, Volume 2, Chapter 3, §§3.2.1 and 3.3.1](https://efdb.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf) | Road and nonroad GHG methods, by actual source and activity basis. No default factor is selected by this PCR. |
+| epa-mobile-ghg | official_guidance | [U.S. EPA, Direct Emissions from Mobile Combustion Sources, §§2.1–2.4 and 4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Road and nonroad CO2, CH4 and N2O methods, biogenic carbon and measured activity, and reconciliation of fuel purchases versus combustion. |
+| epa-moves6-overview-2026 | method_factor | [U.S. EPA, Overview of MOVES6, EPA-420-R-26-005, Table 1-1 and §§3.1–3.3, 4.1](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Pollutant coverage by model and source, and separate running, start and idle modes. Nonroad N2O requires other compatible evidence. No local rates are transferred. |
+| epa-nonroad-ci-exhaust | method_factor | [U.S. EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines in MOVES3.0.2, §§2 and 4–6](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | Documents nonroad engine power, model year, control, modeled pollutants and activity basis. Use any factor only when applicability and version are demonstrated. |
+| iowa-dot-winter-equipment | official_guidance | [Iowa DOT, Equipment for Winter Storms, vehicle and attachment descriptions](https://iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/equipment-winter-storms) | Shows actual plow truck blade/wing and spreader configurations and distinct winter machines. Does not show which equipment operated during the modeled event. |

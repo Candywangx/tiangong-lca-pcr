@@ -97,33 +97,33 @@ Declare the qualifiers in dataset metadata, process notes or the auditable evide
 
 ###### Motor gasoline (`trip_gasoline`)
 
-Use for an attributable leg in an installer-operated gasoline vehicle. Reconcile recorded consumption to the vehicle, fuel grade and trip.
+Use separately inventoried gasoline only for an actual attributable contractor trip and verified supplied grade and blend. Preserve the observed phase and visit boundary.
 
 - Selected flow: Motor gasoline
 - Flow property / unit: Volume / L
-- Amount rule: Sum the attributed recorded litres of motor gasoline and divide by the accepted count.
+- Amount rule: Actual attributable litres burned plus documented attributable unburned losses, divided by N. Record the actual blend supply once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol:
-- Sources: `ghgp-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
 
 ###### Road diesel (`trip_diesel`)
 
-Use for an attributable leg in an installer-operated diesel vehicle. Reconcile recorded consumption to the vehicle, fuel grade and trip.
+Use separately inventoried road diesel only for an actual attributable contractor trip and its verified supplied grade and blend. Preserve the observed phase and visit boundary.
 
 - Selected flow: Road diesel
 - Flow property / unit: Volume / L
-- Amount rule: Sum the attributed recorded litres of road diesel and divide by the accepted count.
+- Amount rule: Actual attributable litres burned plus documented attributable unburned losses, divided by N. Record the actual blend supply once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol:
-- Sources: `ghgp-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
 
 ###### Electricity at an electric van charging point (`trip_charging`)
 
@@ -161,7 +161,7 @@ Use where carrier evidence and the selected vehicle-distance transport dataset r
 
 ###### Fossil carbon dioxide to air (`trip_fossil_co2`)
 
-Represent only independently inventoried direct combustion in installer-operated vehicles with a compatible measured value or verified factor. Account separately for other evidenced species. Check that upstream fuel or transport processes do not already cover these releases.
+Report measured or compatibly calculated fossil CO2 from actual attributable combustion. Match fuel grade and verified fossil carbon share for the burned fuel. Report verified biogenic CO2 separately and disclose an unresolved split with any supported total.
 
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
@@ -172,7 +172,105 @@ Represent only independently inventoried direct combustion in installer-operated
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol:
-- Sources: `ghgp-product-standard-2011`
+- Sources: `epa-mobile-combustion-2023`, `ghgp-product-standard-2011`
+
+###### Methane from road tailpipe to air (`trip_methane`)
+
+Use a compatible measured or calculated tailpipe CH4 mass. Account for evaporative releases separately where identified and supported.
+
+- Selected flow: Methane from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Nitrous oxide from road tailpipe to air (`trip_nitrous_oxide`)
+
+Use a compatible measured or calculated tailpipe N2O mass. Track separately from NOx.
+
+- Selected flow: Nitrous oxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Biogenic carbon dioxide from road tailpipe to air (`trip_biogenic_co2`)
+
+Use the documented biogenic carbon content of the actual burned fuel blend, such as bioethanol in gasoline or biodiesel in diesel, or a compatible origin-resolved measurement. Keep the fossil share separate.
+
+- Selected flow: Biogenic carbon dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-mobile-combustion-2023`
+
+###### Carbon monoxide from road tailpipe to air (`trip_carbon_monoxide`)
+
+Use measured or calculated CO mass matched to the attributable vehicle and operating phases.
+
+- Selected flow: Carbon monoxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Nitrogen oxides from road tailpipe to air (`trip_nox`)
+
+Match the supported mass convention, such as mass as NO2, to the actual factor, result and selected flow. Use an aggregate or identified constituents only once for their common coverage.
+
+- Selected flow: Nitrogen oxides from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Primary road tailpipe particulate matter ≤ 2.5 µm to air (`trip_exhaust_pm25`)
+
+Use a compatible primary exhaust PM2.5 mass and size cut. Separate brake and tyre wear and resuspended dust. Do not add overlapping particulate size fractions or totals.
+
+- Selected flow: Primary road tailpipe particulate matter ≤ 2.5 µm to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-moves6-road`
+
+###### Sulfur dioxide from road tailpipe to air (`trip_sulfur_dioxide`)
+
+Use measured SO2 mass or a compatible source-specific estimate. For a fuel sulfur balance verify sulfur content in actual burned fuel, the emitted gaseous share and S-to-SO2 basis. Exclude sulfur counted as particulate sulfate.
+
+- Selected flow: Sulfur dioxide from road tailpipe to air
+- Flow property / unit: Mass / kg
+- Amount rule: Supported attributable quantity divided by N
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Sources: `epa-road-fuel-sulfur`
 
 ### Process: Onsite projector handling, fit-up and optical verification (`projector_installation`)
 
@@ -197,7 +295,7 @@ Include actual low-voltage grid energy from distinct handling and fit-up tool in
 
 ###### Portable material lift rental service (`onsite_rented_lift`)
 
-Use a separately purchased and evidenced rental only for its attributable handling use, matching supplier coverage to onsite energy and operator travel records. Job-owned reusable equipment stays in the use ledger and its service share follows the applicable capital-equipment policy.
+Document actual rented lift and attributable use only if required inside the prepared-booth fit-up. Verify its prime energy, evidence of separately identifiable use and corresponding rental package scope. Retain energy included in a linked full-service boundary once.
 
 - Selected flow: Portable material lift rental service
 - Flow property / unit: Time / h
@@ -212,7 +310,7 @@ Use a separately purchased and evidenced rental only for its attributable handli
 
 ###### Low-voltage grid electricity for local optical checks (`onsite_test_electricity`)
 
-Use isolated metering of the projector and attributable test equipment for the local check, including test warm-up, cool-down and failed repeats where applicable. Retain the actual configuration and test interval.
+Use only measured and attributable electricity for the local in-gate optical check and its actual lit technology or device. Keep routine exhibition and unrelated booth loads separate.
 
 - Selected flow: Low-voltage grid electricity for local optical checks
 - Flow property / unit: Energy / MJ
@@ -227,7 +325,7 @@ Use isolated metering of the projector and attributable test equipment for the l
 
 ###### Low-voltage grid electricity for temporary booth ventilation (`onsite_temporary_ventilation_electricity`)
 
-Include only an evidenced incremental temporary ventilation load due to the covered job. Keep it distinct from the measured test circuit and exclude routine booth conditioning.
+Include actual incremental temporary extraction electricity only when it is part of the defined local check and distinctly measured or supported by a matched attributable observation. Verify actual model, separate equipment and provider and meter coverage.
 
 - Selected flow: Low-voltage grid electricity for temporary booth ventilation
 - Flow property / unit: Energy / MJ
@@ -359,8 +457,8 @@ Use these exchange rows when actual supply, material and route match. Record oth
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_projector_jobs | projector_installation | Eligible job, custody and reference output | Agreed physical scope and charge, job ledger and signed physical acceptance | order and attempt IDs, billed scope or attributable charge, actual performer and title holder, protected projector ID and booth position, stage and intake evidence, ready support and connection points, local checklist reference and result, acceptance time and authorized handoff party, failures and related closeout | Trace the same equipment from staging to final handoff and match the fulfilled work to a separable paid order. Retain passed, failed or cancelled records, including substitutions, reschedules and charge evidence, and link a non-sensitive copy or evidence ID for each record. | item, event | Each authorization, attempt, custody change or signoff | Entire closed cohort including earlier attempts and later attributable closeout, with open work carried over | Declared cinema site, booth and projector position | Count unique first successful handoffs keyed by authorized installation order, projector and booth. Reconcile aliases, revisions and repeated signoffs. | Order and billing evidence, readiness record, intake and handoff trace, named role and signed or electronic acceptance |
-| cp_projector_travel | projector_mobilization | Mobilization energy, transport and direct releases | Trip, fuel, charging and supplier activity records | trip leg and visit IDs, vehicle and mode, distance, purpose and other stops, recorded fuel grade or charging sessions, transport service coverage, fuel data and emission boundary, attribution driver | Match timed trips and revisit logs to orders. Collect odometer or telemetry, relevant fuel or charging measurements and supplier mode data. Verify direct emission factor provenance, fuel basis and compartment only for a separately inventoried direct release. | km, L, kWh, kg | Each relevant trip leg, charging or fuel record and revision | All attributable outbound, return, shared and repeat activity across the closed cohort | Service dispatch point, route, customer site and any separately logged stops | Assign dedicated legs and sum only supported shares of common legs; reconcile all shares to the recorded route and energy by mode. | Dispatch and carrier records, readings or receipts, compatible factor evidence and documented allocation |
-| cp_projector_power_lift | projector_installation | Handling and local optical-check power and equipment use | Meter or submeter record, time log and lift record | meter ID and precision, start and end readings or timed intervals, measured idle or unrelated load, site supply, test stage and attempt, duration, lift asset and utilization, rental scope and resources covered | Isolate metered energy by load and time. If shared, document the independently measured or attributable test share and baseline. Check against tool, lift and test logs. Capture standby attributable to the attempt and incremental service-specific ventilation only if separated from routine demand. | kWh, h | Each relevant power interval and handling asset movement or use | First installation activity, all failed or repeat checks and subsequent applicable closeout | Staging, handling and prepared booth area, including isolated test sockets and relevant temporary utilities | Sum distinct handling, optical and temporary ancillary activity separately. Resolve overlap with rental, test-circuit and booth readings. | Meter identification and calibration or accuracy, validated interval matching, supply and load records, rental terms and use ledger |
+| cp_projector_travel | projector_mobilization | Mobilization energy, transport and direct releases | Trip, fuel, charging and supplier activity records | trip leg and visit IDs, vehicle and mode, distance, purpose and other stops, recorded fuel grade or charging sessions, transport service coverage, fuel data and emission boundary, attribution driver | Match timed trips and revisit logs to orders. Collect odometer or telemetry, relevant fuel or charging measurements and supplier mode data. Verify direct emission factor provenance, fuel basis and compartment only for a separately inventoried direct release. Reconcile the matched fuel stock opening, deliveries, transfers and closing balance, verifying separately actual burned quantity and attributable documented unburned losses and their fates. Exclude unused returned or carried-forward fuel. Disclose unexplained differences. Match measurements or factors to actual vehicle class and model year, powertrain and fitted controls, fuel grade and blend, activity phase and local conditions. Use time, distance, starts, burned fuel or other units only where required by the applicable factor. Convert a volume or energy basis using verified fuel properties as needed. | km, L, kWh, kg | Each relevant trip leg, charging or fuel record and revision | All attributable outbound, return, shared and repeat activity across the closed cohort | Service dispatch point, route, customer site and any separately logged stops | Assign dedicated legs and sum only supported shares of common legs; reconcile all shares to the recorded route and energy by mode. | Dispatch and carrier records, readings or receipts, compatible factor evidence and documented allocation |
+| cp_projector_power_lift | projector_installation | Handling and local optical-check power and equipment use | Meter or submeter record, time log and lift record | meter ID and precision, start and end readings or timed intervals, measured idle or unrelated load, site supply, test stage and attempt, duration, lift asset and utilization, rental scope and resources covered | Isolate metered energy by load and time. If shared, document the independently measured or attributable test share and baseline. Check against tool, lift and test logs. Capture standby attributable to the attempt and incremental service-specific ventilation only if separated from routine demand. Record actual projector model and light technology, approved local check phase, test and temporary extraction meter coverage and unrelated booth baseline. Confirm rented handling asset ID, actual prime energy and consumed amount or verified provider scope, and resolve rented supply, test and handling meter overlaps. Do not infer pollutant release or refrigerant loss from the existence of ventilation. | kWh, h | Each relevant power interval and handling asset movement or use | First installation activity, all failed or repeat checks and subsequent applicable closeout | Staging, handling and prepared booth area, including isolated test sockets and relevant temporary utilities | Sum distinct handling, optical and temporary ancillary activity separately. Resolve overlap with rental, test-circuit and booth readings. | Meter identification and calibration or accuracy, validated interval matching, supply and load records, rental terms and use ledger |
 | cp_projector_materials | projector_closeout | Fit-up supplies, packing movements and residuals | Stock records, material weighing ledger and custody or receiving ticket | job and material identity, amount issued and returned unused, installed quantity, measured gross and tare, starting and ending stock, reuse or transfer status, receiver and destination, receipt date and treatment responsibility | Match installed and used materials to issue records and weigh or use a traceable supplier net mass for each material. Record retained, returned, reused and disposed packing separately and obtain documented receiving routes where service transfers waste. | kg, event | Each issue, installation, return, storage change and handoff | Staging to attributable closeout, with carryover stock tracked | Installation staging, booth, custody transfer and waste receiving points | Reconcile quantities and net masses by material and fate to the same closed-order cohort. | Spot checks of stock and scale, material identification and qualified receiving or treatment evidence |
 
 ### Calculation Rules
@@ -370,7 +468,7 @@ Use these exchange rows when actual supply, material and route match. Record oth
 | calc_projector_acceptance | `accepted_projector_installation` | N is the number of unique eligible first signed physical acceptances in the closed cohort. Each must match the installed projector, booth and covered order. Count zero for an order closed without a successful physical handoff. | Job, billing, staging, local optical result and signed acceptance records | N in item | `carmike-christie-service-2005`, `christie-acceptance-amendment-2007` |
 | calc_projector_cohort | all inventory rows | For each resource, waste or direct release, sum the directly attributed quantities and supported shares for all eligible closed orders and divide by N if N is positive. Preserve numerator units. The reference output is one item. Keep every open order and its associated quantities together until the order closes. | Cohort, accepted count N, exchange quantities and share ledger | Amount of each exchange per reference flow | `ghgp-product-standard-2011` |
 | calc_projector_electricity | meter readings | For each isolated activity sum distinct intervals or use end less start on an unbroken cumulative register, after subtracting only evidenced unrelated consumption. Apply causal shares where substantiated. For MJ multiply attributable kWh by 3.6 once. | Readings, timestamps, baseline, supply and causal share | Attributable energy by activity, in MJ if linked on that basis | `ghgp-product-standard-2011` |
-| calc_projector_trip_activity | trips, fuel and direct combustion | Sum dedicated travel plus evidenced shares by mode. In separate direct combustion modelling, apply only measured or verified factors on the compatible activity basis for each fuel and species, and reconcile to the vehicle ledger. With a purchased transport dataset, link verified supplier activity and account only for separate uncovered burdens. | Trip and mode ledger, attributable distance and fuel or charging, selected supplier or measured/factor evidence | Travel activity by mode and independently supported direct release amounts | `ghgp-product-standard-2011` |
+| calc_projector_trip_activity | trips, fuel and direct combustion | Sum dedicated travel and evidenced shares per observed mode. For each actual combustion segment, use compatible measured released mass or sum each disjoint supported activity × species-specific factor. Use actual burned fuel alone for fuel-based factors. Separate start, running and applicable idle coverage to avoid overlap. Record each amount by species and receiving compartment. A battery-electric leg has no fuel tailpipe, and mixed powertrains use the actual source mode. Use a complete vehicle operation dataset covering fuel and use once per covered segment, or combine supply-only data with attributed foreground use. Track material quantities and unsupported emissions as gaps. Record zero only with supporting evidence. | cp_projector_travel; actual trip and fuel, grade and origin, matched activity, provider boundary and measurement or factor | Travel by actual representation and supported species kg before division by N | `ghgp-product-standard-2011`; epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur |
 | calc_projector_material_balance | handling, consumables and packing | For contractor consumables, reconcile quantities issued to in-place use, used rejects, and unused returns. For packaging, reconcile opening stock and received mass to reuse within boundary, custody returns, retained closing stock and transferred waste, without counting interim moves as transfers. Use net recorded mass or gross less documented tare and link only the verified treatment route. | Material and custody log, scale, tare and receiving records | Measured net amount by material and fate | `ghgp-product-standard-2011` |
 
 ### Data Quality Requirements
@@ -390,6 +488,7 @@ Use these exchange rows when actual supply, material and route match. Record oth
 | validate_projector_route | eligibility and boundary | Review the charge and work breakdown, prepared booth and authority from equipment owner. Reject a combined projector and system-wide activity if the paid physical scope or environmental burden cannot be separated at activity level. Keep building, infrastructure, equipment supply and content-related services outside the declared inventory. | `unsd-cpc3-projector-2025`, `bensenville-r18-2013`, `christie-signed-framework-2005`, `carmike-christie-service-2005` |
 | validate_projector_output | technical acceptance and quantity | Match order, serial or controlled asset ID, location, optical result, authorized signoff and first handoff timestamp. Reject repeat signoffs, failed checks without a later signed pass, and purchases as outputs. Verify that an actual positive accepted count supports the denominator. Verify native service and compatible count support before native data linkage. | `carmike-christie-service-2005`, `christie-acceptance-amendment-2007`, `christie-cinema-setup-2025` |
 | validate_projector_resources | cohort coverage, units and allocation | Recompute and compare the count and numerator data against closed cohort records. Reconcile kWh to MJ if required, fuel and travel scopes, shared and excluded loads, materials net of tare, and waste destinations. Verify that no supplier service duplicates covered power, fuel, direct release or treatment. Report inapplicability, uncertainty and missing evidence explicitly. | `ghgp-product-standard-2011` |
+| validate_projector_observed_sources | Actual road combustion, lift energy and test ventilation | Match the covered source and interval to actual route records, applicable class and factor conditions. Verify fuel supply versus burn and documented loss, origin and compatible mass conventions, as well as checked provider overlap. Disclose missing possible emissions. Match the observed optical check, actual light technology and any separately measured temporary booth ventilation to the approved short handoff window. Verify any hired-lift supply and operating coverage and distinct measurements. Quantify onsite releases only if an identified actual source, receiving path and independently compatible mass evidence exist. | epa-mobile-combustion-2023; epa-moves6-road; epa-road-fuel-sulfur; christie-xe-extraction; christie-cinema-setup-2025 |
 | validate_projector_use | downstream interpretation | Verify declared purpose, scope limits, data quality, native exchange support and site representativeness before downstream use. Do not use an unseparated aggregate contract price, manufacturer rating, exhibition runtime or an unsupported industry average to fill missing inventory. | `ghgp-product-standard-2011`, `bensenville-r18-2013`, `christie-cinema-setup-2025` |
 
 ## 10. Published Dataset Profile
@@ -416,3 +515,7 @@ Use these exchange rows when actual supply, material and route match. Record oth
 | christie-acceptance-amendment-2007 | literature | [Executed amendment with Christie/AIX, SEC exhibit 10.1, effectiveness conditions and signatures](https://www.sec.gov/Archives/edgar/data/1173204/000093244007000606/exh10-1_access1243795.htm) | Documentary requirement for signed exhibitor acceptance of installed projectors in actual named deployments. It supplies neither individual certificates nor the narrow physical-only check records. |
 | christie-cinema-setup-2025 | literature | [Christie Cinema 2K-RBe Installation and Setup Guide, «Installing and setting up» and «Adjusting the image»](https://www.christiedigital.com/globalassets/resources/public/020-103907-05-Christie-LIT-GUID-SET-Cinema-2K-RBe.pdf) | Representative evidence for physical positioning and local optical verification using a test image. Model-specific values and procedures are outside this PCR. |
 | ghgp-product-standard-2011 | standard | [GHG Protocol Product Life Cycle Accounting and Reporting Standard, chapters 8–10](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Boundary and primary activity data, subdivision and causal allocation, and transparent inventory coverage and reporting. |
+| epa-mobile-combustion-2023 | method_factor | [US EPA, Direct Emissions from Mobile Combustion Sources, December 2023, §§1–4](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf) | Fuel reconciliation, separate fossil and biogenic CO2 and separate vehicle-matched CH4 and N2O. |
+| epa-moves6-road | method_factor | [US EPA, Overview of the Motor Vehicle Emission Simulator (MOVES6), §§1.1 and 3.1–3.4](https://www.epa.gov/system/files/documents/2026-10/420r26005.pdf) | Road emissions matched to vehicle and duty. Distinguishes running, starts, idle, and non-exhaust wear. |
+| epa-road-fuel-sulfur | method_factor | [US EPA, Fuel Effects on Exhaust Emissions from Onroad Vehicles in MOVES3, §9, continued in MOVES6](https://www.epa.gov/sites/default/files/2020-11/documents/420r20016.pdf#page=112) | On-road fuel sulfur, sulfur dioxide and particulate sulfate balance for applicable sources. |
+| christie-xe-extraction | handbook | [Christie, Xenon illumination, CineLife+ Xe model-specific exhaust extraction](https://www.christiedigital.com/solutions/cinema/xenon-illumination/) | Manufacturer distinguishes settings with optional or required model-specific external extraction. Use actual equipment and separately measured within-gate demand. |

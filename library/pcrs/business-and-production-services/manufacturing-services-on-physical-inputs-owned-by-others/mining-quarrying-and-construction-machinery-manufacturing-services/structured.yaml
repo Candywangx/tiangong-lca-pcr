@@ -356,8 +356,47 @@ process_inventory:
                 - crchi-sse-outsourcing-2020
                 - eu-pef-2021
             ranges: []
+        - row_id: mist_collector_condensate_waste
+          role: "Separately transferred water-miscible metalworking fluid mist condensate"
+          name: "Discarded water-miscible metalworking fluid mist condensate"
+          flow_type: "waste"
+          property_unit: "Mass / kg"
+          description: "Apply only when the covered collector removes a separately identified condensate from the actual water-miscible cutting fluid and the workshop separately dispatches it as waste. Return to a sump is internal circulation. If the residue leaves mixed in a measured spent-fluid shipment, report that mass once in the actual shipment rather than as this separate transfer."
+          amount:
+            expression: "Measured separate condensate waste mass assigned to the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mist
+              source_ids:
+                - niosh-metalworking-aerosol
+                - eu-pef-2021
+            ranges: []
       elementary:
-        []
+        - row_id: metalworking_mineral_oil_aerosol_air
+          role: "Mineral oil in cutting-fluid aerosol released to ambient air"
+          name: "Mineral oil aerosol to air"
+          flow_type: "elementary"
+          property_unit: "Mass / kg"
+          description: "Use only when the actual cutting fluid contains a documented mineral-oil fraction and independent constituent-specific measurements establish that fraction's aerosol mass at the workshop's actual outdoor outlet. Match the sampled fraction and device state. Keep captured and recirculated mist separate, and do not assign worker breathing-zone samples, gross aerosol mass or fluid loss to this environmental flow."
+          amount:
+            expression: "Verified emitted mineral oil aerosol mass attributed to the closed cohort divided by N."
+            value_mode: "calculated_value"
+            specificity: "site_specific"
+            basis:
+              text: "per reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "calculated_from_collection"
+              collection_protocol_id: cp_mist
+              source_ids:
+                - niosh-metalworking-aerosol
+                - eu-pef-2021
+            ranges: []
 allocation_rules:
   - rule_id: assign_direct
     applies_to: "Order inputs, activities and loss"
@@ -451,6 +490,18 @@ dataset_production:
       site_scope: "Actual workshop release or treatment handover"
       aggregation_rule: "per 1 item reference flow"
       quality_evidence: "Mass and composition evidence, job attribution and receiving documentation"
+    - protocol_id: cp_mist
+      process_id: "beam_order"
+      flow_role: "Collected cutting-fluid condensate and measured outdoor residual aerosol"
+      record_type: "Collector, fluid issue, waste and sampling records"
+      raw_fields: "Order, matched fluid product, sump source, collector and exhaust IDs, active interval, capture and recirculation state, actual separately shipped liquid net mass and receiver, identified mineral-oil aerosol mass or concentration and matching released air volume, size or sampling basis and detection limits"
+      collection_method: "Match cutting operation and verified disposition to the same cohort. Specify actual constituent identity, verified environmental outlet and disjoint waste shipment."
+      unit: "kg or mg/m3 and m3"
+      frequency: "Each eligible shipment or matched sampling interval"
+      temporal_coverage: "Declared eligible closed orders"
+      site_scope: "Machining and documented collector, receiver or outdoor outlet"
+      aggregation_rule: "per reference flow"
+      quality_evidence: "Calibrated mass, material identity, actual treatment and outlet evidence"
     - protocol_id: cp_coverage
       process_id: "beam_order"
       flow_role: "Conditional activities and releases"
@@ -507,6 +558,17 @@ dataset_production:
       output: "Independent kg closure and unresolved discrepancy"
       source_ids:
         - crchi-sse-outsourcing-2020
+        - eu-pef-2021
+    - id: mist_mass
+      applies_to: "mist_collector_condensate_waste and metalworking_mineral_oil_aerosol_air"
+      rule: "Determine the weighed net condensate actually sent separately and the measured emitted mineral-oil aerosol mass, each where applicable. When mass comes from concentration, multiply the verified fraction concentration by discharged air volume on the same measurement basis and interval, and convert mg to kg. Pass the two distinct cohort masses to ordinary normalization. Retain capture, re-use, mixed shipping, unknown composition and non-detects separately. Never infer ambient mass from a fluid balance residual."
+      inputs:
+        - cp_mist
+        - cp_consumables
+        - cp_residues
+      output: "Two possible distinct cohort quantities in kg before normalization"
+      source_ids:
+        - niosh-metalworking-aerosol
         - eu-pef-2021
   data_quality_requirements:
     - id: job_eligibility
@@ -596,9 +658,13 @@ data_sources:
     type: "official_guidance"
     reference: "[European Commission Recommendation (EU) 2021/2279, Environmental Footprint methods](https://eur-lex.europa.eu/eli/reco/2021/2279/oj)"
     used_for: "Physical allocation, foreground data quality and cut-off or treatment boundary discipline."
+  - id: "niosh-metalworking-aerosol"
+    type: "official_guidance"
+    reference: "[NIOSH Criteria for a Recommended Standard, Occupational Exposure to Metalworking Fluids](https://www.cdc.gov/niosh/media/pdfs/2026/06/98-102_1.pdf), §1.2 and ventilation/control discussion."
+    used_for: "Supports liquid aerosol formation, constituent distinction, capture and return or recirculation assessment. Worker-exposure quantities are not emission factors or actual outdoor measurements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:03a44efb4f312ffc37502b2d2d0a1aa6dfcddbc685fd399616c43cddd53ac53f"
+  source_sha256: "sha256:343ae7237bcbdf545ba782fd18ef25daf93c91181284be677744957f5682aedd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7168"
@@ -649,16 +715,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19317"
+    - unit_id: "normative_21448"
       family: "allocation"
       span:
         start:
-          offset: 19317
-          line: 273
+          offset: 21448
+          line: 305
           column: 1
         end:
-          offset: 20826
-          line: 281
+          offset: 22957
+          line: 313
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `assign_direct` | Order inputs, activities and loss | Use measured job-specific resources first. Retain same-order setup, failed work and rework resources in the cohort. Close rejected profiles and stock separately. Never count a retry, rejected beam or stock item as an additional unit. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `allocate_shared` | Resources shared across qualifying and other jobs | Subdivide metered loads first. For a remaining defined pool use a measured physical driver linked to that pool, such as logged occupied equipment time within a verified comparable load stratum for shop standby. Include every served job in the driver denominator. Reconcile all assigned amounts to the pool and retain uncertainty. Leave unsupported portions unresolved. Service fee and full machine price serve no allocation function. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `residual_disposition` | Blanks, returned beams, rejected steel and chips | Treat material held or returned for the owner as custody transfer. Attribute production losses and treatment to the conversion cohort. Track metal value and settlement separately. Where recovery is documented, apply the chosen study method to the stated recycler boundary once. The machining-service result carries no automatic avoided-steel credit or coproduct share. | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |\n\n"
       headings:
@@ -677,12 +743,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19317
-              line: 273
+              offset: 21448
+              line: 305
               column: 1
             end:
-              offset: 19357
-              line: 273
+              offset: 21488
+              line: 305
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -697,16 +763,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29614"
+    - unit_id: "normative_33410"
       family: "validation"
       span:
         start:
-          offset: 29614
-          line: 313
+          offset: 33410
+          line: 347
           column: 1
         end:
-          offset: 31171
-          line: 322
+          offset: 34967
+          line: 356
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_job` | Scope and count | Require the same customer issue, new dedicated beam role, continuous title, processing-only paid fee, inspection acceptance and signed shop handback. Reject a component sale, repair, field assembly or generic structural beam. Report unresolved when the transaction chain is missing. | `unsd-cpc30-2025`, `unsd-isic4-2824`, `crchi-sse-outsourcing-2020` |\n| `validate_basis` | Reference and exchanges | Require one service reference in item and a finite positive matched N. Keep the accepted beam transfer on the separate custody ledger. Verify each normalized value with its original unit and denominator. Reject count, mass or reused burdens counted twice. | `crchi-sse-outsourcing-2020`, `eu-pef-2021` |\n| `validate_closeout` | Losses and shared resources | Verify independently measured material and pool residuals against documented measurement uncertainty. Retain failed and reworked resources, and trace steel, fluid and final rejection destinations. Report unresolved missing records rather than entering zeros. | `nist-machining-inventory-2013`, `eu-pef-2021` |\n| `validate_native` | Dataset binding and review | Require a compatible directly verified native service identity before native binding. Report checks performed and skipped, data gaps and findings. Part classification, opaque identifiers and schema checks do not establish job eligibility on their own. | `unsd-cpc30-2025`, `crchi-sse-outsourcing-2020` |\n\n"
       headings:
@@ -725,12 +791,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29614
-              line: 313
+              offset: 33410
+              line: 347
               column: 1
             end:
-              offset: 29636
-              line: 313
+              offset: 33432
+              line: 347
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -801,93 +867,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "assign_direct"
       identity_kind: "explicit"
-      unit_id: "normative_19317"
+      unit_id: "normative_21448"
       source_span:
         start:
-          offset: 19430
-          line: 277
+          offset: 21561
+          line: 309
           column: 1
         end:
-          offset: 19770
-          line: 277
+          offset: 21901
+          line: 309
           column: 341
     - pointer: "/allocation_rules/1"
       rule_id: "allocate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_19317"
+      unit_id: "normative_21448"
       source_span:
         start:
-          offset: 19771
-          line: 278
+          offset: 21902
+          line: 310
           column: 1
         end:
-          offset: 20329
-          line: 278
+          offset: 22460
+          line: 310
           column: 559
     - pointer: "/allocation_rules/2"
       rule_id: "residual_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_19317"
+      unit_id: "normative_21448"
       source_span:
         start:
-          offset: 20330
-          line: 279
+          offset: 22461
+          line: 311
           column: 1
         end:
-          offset: 20824
-          line: 279
+          offset: 22955
+          line: 311
           column: 495
     - pointer: "/validation_rules/0"
       rule_id: "validate_job"
       identity_kind: "explicit"
-      unit_id: "normative_29614"
+      unit_id: "normative_33410"
       source_span:
         start:
-          offset: 29709
-          line: 317
+          offset: 33505
+          line: 351
           column: 1
         end:
-          offset: 30099
-          line: 317
+          offset: 33895
+          line: 351
           column: 391
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_29614"
+      unit_id: "normative_33410"
       source_span:
         start:
-          offset: 30100
-          line: 318
+          offset: 33896
+          line: 352
           column: 1
         end:
-          offset: 30450
-          line: 318
+          offset: 34246
+          line: 352
           column: 351
     - pointer: "/validation_rules/2"
       rule_id: "validate_closeout"
       identity_kind: "explicit"
-      unit_id: "normative_29614"
+      unit_id: "normative_33410"
       source_span:
         start:
-          offset: 30451
-          line: 319
+          offset: 34247
+          line: 353
           column: 1
         end:
-          offset: 30814
-          line: 319
+          offset: 34610
+          line: 353
           column: 364
     - pointer: "/validation_rules/3"
       rule_id: "validate_native"
       identity_kind: "explicit"
-      unit_id: "normative_29614"
+      unit_id: "normative_33410"
       source_span:
         start:
-          offset: 30815
-          line: 320
+          offset: 34611
+          line: 354
           column: 1
         end:
-          offset: 31169
-          line: 320
+          offset: 34965
+          line: 354
           column: 355
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -916,27 +982,27 @@ normative_context:
           column: 208
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19317"
+      unit_id: "normative_21448"
       source_span:
         start:
-          offset: 19317
-          line: 273
+          offset: 21448
+          line: 305
           column: 1
         end:
-          offset: 19357
-          line: 273
+          offset: 21488
+          line: 305
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29614"
+      unit_id: "normative_33410"
       source_span:
         start:
-          offset: 29614
-          line: 313
+          offset: 33410
+          line: 347
           column: 1
         end:
-          offset: 29636
-          line: 313
+          offset: 33432
+          line: 347
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -945,5 +1011,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:03a44efb4f312ffc37502b2d2d0a1aa6dfcddbc685fd399616c43cddd53ac53f"
-  generated_content_sha256: "sha256:5e155349bc350a0e2e74c61b1182e38f8a034b9ba3e89679d0297b5a62d7837c"
+    sha256: "sha256:343ae7237bcbdf545ba782fd18ef25daf93c91181284be677744957f5682aedd"
+  generated_content_sha256: "sha256:8208eef8a876bfb1d60a30f1787a80c4e8c48225f08da0454b4123d150d4c6d6"

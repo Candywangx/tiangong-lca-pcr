@@ -73,6 +73,7 @@ Exclude supplier-owned principal materials or sales of finished wire, copper pro
 | `boundary_title_and_gate` | eligibility and release | Match written service terms and the separate charge to owner-issued principal materials and retained output title. End the conversion inventory at the first authorized conforming spool release. Keep the physical wire transfer and service output linked by order, lot and release ID. | `unsd-cpc3-notes-2025`; `new-england-wire-toll`; `new-england-wire-custom-orders` |
 | `boundary_conversion` | site operations | Include attributable in-plant handling, preparation and startup, insulation and cooling, ordinary lot inspection and testing, actual in-scope rework, winding, marking and release packaging where used. Separate drawing, compounding, cable assembly or jacketing, and other products on shared equipment. | `unsd-isic4-insulated-wire`; `us-epa-wire-lci-2008` |
 | `boundary_residuals` | residuals and releases | Record waste at actual handoff to treatment or recycling, with ownership and evidence of the receiver. Reconcile held stock and internal reuse separately. Classify piped or hauled process wastewater sent to a treatment provider as a technosphere transfer. Record directly discharged substances by individual substance and receiving compartment from applicable site evidence. Record direct air emissions only through evidence for the declared line and period. | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |
+| `boundary_line_air` | PVC coating and marking | Identify actual process and building outlets used during the order, including separately evidenced fugitive discharge. Separate insulation extrusion from printing, drying and associated cleaning and from out-of-scope drawing, compounding, calendering, jacketing, combustion and other production. Recorded internal air, captured residues and retained materials require their own fates. | `epa-ap42-pvc-wire-faq`; `tceq-encore-wire-emissions` |
 
 ## 6. Process Inventory Structure
 
@@ -159,6 +160,51 @@ Use where this spool type is issued for release. Record actual tare fully. For r
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010`
+
+###### 2-Butanone-based PVC wire marking ink (`mek_wire_marking_ink`)
+
+Use only for an in-scope printer using a documented 2-butanone-based wire ink. Match ink product and lot to the printer and work order. Record separately purchased makeup or cleaning fluid separately. For another ink, use its actual product identity.
+
+- Selected flow: 2-Butanone-based PVC wire marking ink
+- Flow property / unit: Mass / kg
+- Amount rule: Stock-adjusted ink mass attributable to the cohort divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_marking_fluids`
+- Sources: `videojet-v4202-wire-ink`
+
+###### 2-Butanone-based wire marker cleaning fluid (`mek_marking_cleaner`)
+
+Use only for separately issued cleaner with verified 2-butanone-based formulation for the included wire marking activity. Record actual supplied product and concentration. Use the actual identified product for another cleaner. Exclude material already counted as ink or makeup fluid.
+
+- Selected flow: 2-Butanone-based wire marker cleaning fluid
+- Flow property / unit: Mass / kg
+- Amount rule: Stock-adjusted cleaning fluid mass attributable to the cohort divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_marking_fluids`
+- Sources: `videojet-v4202-wire-ink`; `tceq-encore-wire-emissions`
+
+###### 2-Butanone-based wire marking makeup fluid (`mek_marking_makeup`)
+
+Use only for a separately issued 2-butanone-based makeup fluid matched to the actual printer and formulation. Account for the physical supplied product once. Ink circulated inside the printer does not create another input.
+
+- Selected flow: 2-Butanone-based wire marking makeup fluid
+- Flow property / unit: Mass / kg
+- Amount rule: Stock-adjusted makeup fluid mass attributable to the cohort divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_marking_fluids`
+- Sources: `videojet-v4202-wire-ink`
 
 #### Outputs
 
@@ -278,6 +324,68 @@ Use only where the used cooling water crosses the gate to a treatment provider. 
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010`
 
+###### Discarded 2-butanone-based PVC wire marking ink (`spent_mek_marking_ink`)
+
+Use for a separately segregated ink waste actually transferred. Identify each container and receiving treatment. If mixed with cleaning waste at handoff, model one identified mixed waste instead and retain component quantities only in the ledger.
+
+- Selected flow: Discarded 2-butanone-based PVC wire marking ink
+- Flow property / unit: Mass / kg
+- Amount rule: Verified mass of segregated waste ink transferred for the cohort divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_marking_fluids`
+- Sources: `tceq-encore-wire-emissions`
+
+###### Spent 2-butanone cleaning liquid from wire marking (`spent_mek_marking_cleaner`)
+
+Use only for separately managed spent liquid generated by the identified 2-butanone cleaning operation. Weigh actual handoff and document composition. Keep retained or recovered liquid separate and account for any mixed handoff only once.
+
+- Selected flow: Spent 2-butanone cleaning liquid from wire marking
+- Flow property / unit: Mass / kg
+- Amount rule: Verified mass of segregated spent cleaning liquid transferred for the cohort divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_marking_fluids`
+- Sources: `tceq-encore-wire-emissions`
+
+##### Elementary flows
+
+###### Non-methane volatile organic compounds from PVC wire insulation to air (`pvc_extrusion_nmvoc_air`)
+
+Use only for a measured or validated non-methane volatile organic compound mass from the actual wire coating line and processed PVC compound grade, on a basis compatible with this elementary flow. Heated additives can contribute. Record separately evidenced species individually when chosen, with no overlap with the aggregate. PVC identity alone establishes neither vinyl chloride release nor thermal degradation products.
+
+- Selected flow: Non-methane volatile organic compounds to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable released NMVOC mass from PVC insulation extrusion on a compatible basis divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_line_air`
+- Sources: `epa-ap42-pvc-wire-faq`; `tceq-encore-wire-emissions`; `epa-method-18`; `epa-voc-test-bases`
+
+###### 2-Butanone from wire marking to air (`marking_mek_air`)
+
+Use where measured or substantiated emission from in-scope marking, drying or associated cleaning is traceable to the actual 2-butanone-containing product and environmental outlet. Input formulation establishes presence in the material only. For another supported air constituent use its own elementary exchange. Separate or physically apportion a common vent against extrusion and unrelated operations.
+
+- Selected flow: 2-Butanone to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable mass of 2-butanone actually released to air from marking divided by Q.
+- Value mode: Calculated (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 m reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_line_air`
+- Sources: `videojet-v4202-wire-ink`; `tceq-encore-wire-emissions`; `epa-method-18`
+
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -297,6 +405,8 @@ Use only where the used cooling water crosses the gate to a treatment provider. 
 | `cp_utilities` | toll_wire_insulation | electricity, water and actual additional utilities | meter, bill and duty logs | site, line meter ID and intervals, unit, imported electricity, delivered water and blowdown, distinct operating states, duty and competing use, any other metered carrier | Match submeter increments to operation and reconcile against supply. Use evidenced physical drivers for shared load and distinguish recirculation, measured make-up, discharge and evaporation or hold-up. | kWh, m3 or verified unit by carrier | meter interval and operating shift | same cohort and any assigned shared meter period | line, testing, release equipment and attributable site support | sum attributed non-overlapping totals by individual utility and report unsupported amounts | meter coverage and calibration, site reconciliation, water balance and shares |
 | `cp_residual_release` | toll_wire_insulation | material fates and direct releases | segregation log, scale tickets, transfer manifests and release monitoring | residual lot and quantity, separated material and mixed scrap component split, reuse and held stock, receiver and receipt, destination, classification, monitored substance, receiving compartment, time and quantity | Match tagged residuals to reuse or stock, return or actual receiver. Trace treatment volumes to the handoff and separately identify any direct emission from measured records or a documented calculation. | kg by material or substance, m3 by water transfer | each originating batch, disposition and material release observation | origin within cohort; subsequent fate linked to original date and quantity | line, residual storage and actual site boundary points | classify each fate once and preserve uncertainty and missing coverage | destination receipt, traceable held stock, measurement or calculation provenance |
 | `cp_spool_packaging` | toll_wire_insulation | spool and outbound packaging | spool return, purchase, tare and release logs | spool identity and type, material and tare, release and return dates, actual cycles, separate packaging quantities and material | Match the spool to the release, collect actual component tare and packaging consumption, and verify any return or reuse. | kg by material and documented spool cycles | each attributable release and return | same cohort plus evidenced spool life for reusable stock | release station and spool custody record | sum single-use packaging and attributable reusable spool share by material | scales, packaging records, verified reuse or return history |
+| `cp_marking_fluids` | toll_wire_insulation | Marking fluids and waste | Lot use, stock and handoff records | printer and job, supplier product and batch, composition evidence, opening and closing stock and printer hold-up, issues, unused returns, separate ink, makeup and cleaning issues, material retained on wire, recovery and waste IDs and net mass | Match actual formulations and stock measurements to printer activity and jobs. Subtract unused usable returns and closing hold-up from attributable opening stock and issues. Track recirculation internally. Record separately received fluid and actual segregated or mixed waste handoffs with treatment receipts. Reconcile stock-adjusted supplies with retention, recovery, verified air release, waste and unresolved difference. | kg by actual formulation and waste | each issue, run-state change, cleanup, stock close or waste handoff | accepted cohort including attributable setup and corrections, with traced carryovers | marking and cleaning station, stock, recovery and first waste receiver | per 1 m reference flow | lot, composition, tare, calibration and waste transfer evidence |
+| `cp_line_air` | toll_wire_insulation | Wire extrusion and marking releases | Source test, operation log or compatible factor and activity record | grade and lot, exact source, outlet and receiving air compartment, product and formulation, controls and operating state, concentration or factor basis, sampling method, detection limit, gas flow and wet/dry and temperature/pressure basis, run duration or processed mass, coverage across coactivity and fugitive paths | Link grade, source, job and production state to matched site measurements or documented source-matched measurements underlying an applicable factor. For shared streams measure separately or validate a physical partition against the complete outlet. Document sampling recovery and deficiencies for covered constituents and phases. Keep extruder and marking releases, inlet/capture and outdoor emissions, shared and excluded shares separate. | kg by pollutant or compatible aggregate, with source units retained | each measured or factored run state, control-state change and relevant batch | attributable periods within the cohort, including relevant startup, rework and cleanup | actual final air outlet and evidenced fugitive paths, associated source equipment | per 1 m reference flow | source test and applicable factor provenance, controls and allocation coverage, limits and uncertainty |
 
 ### Calculation Rules
 
@@ -305,6 +415,9 @@ Use only where the used cooling water crosses the gate to a treatment provider. 
 | `calc_unique_length` | reference_product | Let Q be the sum in metres of the non-overlapping released segments from the declared cohort, counted once after conversion of recorded units. Require Q greater than zero. Exclude held and rejected segments, cut samples, rewind duplication and releases voided before handoff. | cp_title_release, traceable segment ledger and acceptance status | positive accepted length Q in m | `us-epa-wire-lci-2008` |
 | `calc_wire_and_stock` | copper and compound balance and accepted wire | Net wire mass is gross spool assembly mass less measured spool and separable packaging tare. Derive measured linear mass as net wire mass divided by the matched accepted length. For copper and compound separately, subtract closing stock, unused outward returns, accepted embodied mass and classified outward rejects, samples and losses from opening stock plus receipts. Include and label usable, held and work-in-process quantities in opening or closing stock. Internal reuse cancels in the boundary balance. Count each material movement once and retain unassigned differences as balance gaps. | cp_material_balance, cp_title_release, cp_residual_release and matched composition evidence | net wire mass, linear mass, independent component balances and residual differences in kg | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |
 | `calc_utility_and_fate` | site resources and residuals | Sum attributable purchased electricity and make-up water from reconciled meter intervals plus evidenced shared shares. Reconcile distinct water destinations to supply, stock changes and documented losses. Derive waste by actual transferred quantity and follow a separate ledger for retained, reused or returned material. Classify substance releases at the receiving compartment using applicable inventory evidence. | cp_utilities, cp_residual_release, verified supplies and outlets | electricity in kWh, make-up and treatment water in m3, waste mass and any actual substance releases | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |
+| `calc_marking_fluid_balance` | marking fluids and residues | Reconcile attributable opening material and issues against unused returns, closing stocks, retained amount on wire, recovery, measured transferred waste and supported releases. Count internal recirculation only as a movement. Use compound mass when balancing a volatile constituent. If the material has a supported closed constituent balance, calculate the air amount only for the verified volatile portion and exclude all retained, captured or transferred amounts. Document other losses and leave an unexplained difference unresolved. | cp_marking_fluids, cp_line_air, verified composition and outlet evidence | kg by actual supplied material, transferred waste or released constituent | `tceq-encore-wire-emissions`; `videojet-v4202-wire-ink` |
+| `calc_air_source_mass` | actual extrusion and marking air emissions | For each matched run interval multiply representative post-control mass concentration by gas volume on the same temperature, pressure and moisture basis, using flow rate times matched duration if needed. Alternatively multiply actual source activity by a compatible release factor verified for the grade or formulation, operation, controls and run state. Factor based on processed mass uses actual feed processed, including attributable startup and rework, with all repeated passes reconciled to logged operation. A generation factor requires evidenced capture, recovery or removal and separate uncovered fractions. Sum final outlet and separately documented fugitive release once. Assign actual emitted mass to the accepted cohort before `calc_normalized_inventory`. | cp_line_air, cp_marking_fluids, cp_title_release | attributable kg by air exchange, with source and interval provenance | `epa-ap42-pvc-wire-faq`; `tceq-encore-wire-emissions`; `epa-method-18` |
+| `calc_air_speciation` | aggregate and compound reporting | Report compatible NMVOC mass or its identified constituent coverage for the same source interval, with no overlap. Use an aggregate residual only if constituent and aggregate masses share the same outlet, time, analytical scope and mass basis and their nonnegative difference is supported within uncertainty. A response expressed as carbon or calibration gas requires documented compound coverage and response to convert to actual mass. Uncompounded pipe, PVC compounding or calendering tests and total polymer mass loss do not quantify this line's releases. Keep unmatched composition, source coverage and limits unresolved. | cp_line_air, source test method, formulation and reviewed basis conversions | non-overlapping emissions or evidence gap by source and interval | `epa-ap42-pvc-wire-faq`; `epa-method-18`; `epa-voc-test-bases` |
 | `calc_normalized_inventory` | all foreground inventory rows | Divide each attributed non-reference exchange total by Q once. Use each exchange's own numerator unit and retain utility and residual splits. Include the closed cohort's attributable setup, unsuccessful attempts, testing and rework and its net documented carryover under the allocation rule. | Q greater than zero; reconciled cohort activities, materials, residuals and packaging | each exchange per 1 m reference flow | `us-epa-wire-lci-2008`; `eu-ilcd-general-lca-2010` |
 
 ### Data Quality Requirements
@@ -346,3 +459,8 @@ Use only where the used cooling water crosses the gate to a treatment provider. 
 | new-england-wire-custom-orders | literature | [New England Wire Technologies, FAQs, General Questions](https://newenglandwire.com/faqs/) | Ordinary custom orders and the provider's raw-material inventory, requiring independent lot title evidence. |
 | us-epa-wire-lci-2008 | literature | [US EPA Design for the Environment, Wire and Cable Insulation and Jacketing, EPA 744-R-08-001, 2008, sections 1.3.2 and 2.2](https://www.epa.gov/sites/default/files/2014-01/documents/wire_lca_full.pdf) | Inventory structure for insulation application, utilities, spool inspection and scrap fates. Its integrated cable results and omitted copper upstream stages are not this service boundary or a transferable quantity range. |
 | eu-ilcd-general-lca-2010 | official_guidance | [European Commission JRC, ILCD Handbook, General guide for LCA, JRC48157, 2010](https://publications.jrc.ec.europa.eu/repository/handle/JRC48157) | General foreground collection, boundary and subdivision and allocation principles. |
+| epa-ap42-pvc-wire-faq | official_guidance | [U.S. EPA, AP-42 Chapter 4 evaporation loss FAQ, wire coating by PVC extrusion](https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-chapter-4-evaporation-loss-sources-frequent) | Wire-specific consideration of formulation and testing. Uncompounded PVC pipe testing is inapplicable. Laboratory mass loss alone does not establish emissions by compound or actual ambient release. |
+| tceq-encore-wire-emissions | literature | [Encore Wire, Attachment 5A, F (Extruders) and G (Printing Inks and Solvents), pp. 59–60](https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_GET_FILE&Rendition=Web&dID=1218561#page=59) | First-party site accounting describes heated PVC plasticizer and ink/cleanup source pathways. It covers broader operations and site-specific assumptions. No quantitative parameter is transferred. |
+| videojet-v4202-wire-ink | handbook | [Videojet V4202 technical data sheet, applications and specifications, pp. 1–2](https://global.videojet.com/wp-content/uploads/dam/pdf/NA%20-%20English/Specification-Sheet/ss-ink-v4202-us.pdf#page=2) | Documents a 2-butanone-based PVC wire ink, makeup fluid and one cleaner option among several. Verify actual site products, composition and releases independently. |
+| epa-method-18 | official_guidance | [U.S. EPA Method 18, gaseous organic compounds by gas chromatography, §§1–2](https://www.epa.gov/emc/method-18-volatile-organic-compounds-gas-chromatography) | Compound-specific measurement when the target and sampling conditions fit the method; the site must also establish gas flow and coverage. |
+| epa-voc-test-bases | official_guidance | [U.S. EPA, Response to Questions Regarding VOC, Methods 18, 25 and 25A, pp. 3–4](https://www.epa.gov/sites/default/files/2015-07/documents/20001221.pdf#page=4) | Distinguishes compound mass from as-carbon or calibration gas response. Requires supported composition and method response for any conversion to VOC mass. |

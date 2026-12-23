@@ -94,19 +94,34 @@ The following rows cover named exchanges on eligible jobs. Add other evidenced m
 
 ###### Non-road rigging diesel (`rigging_diesel`)
 
-Include fuel actually burned by on-site diesel rigging equipment for this work, including attributable idle time and repeated placement. Reconcile issues and returns with equipment fuel records.
+Include the net supply used for the identified non-road rigging duty. Reconcile actual grade and blend, burned fuel in covered duty including idle and repeats, and independently documented attributable net non-combustion loss. Exclude unused stock, returns and other jobs or external movement from this quantity. Trace actual losses separately from exhaust.
 
 - Selected flow: Non-road diesel fuel
 - Flow property / unit: Volume / L
-- Amount rule: The site's attributable diesel litres in the matched work cohort divided by accepted items.
-- Value mode: `foreground_record`
+- Amount rule: Attributable litres of covered fuel burned plus independently reconciled net non-combustion losses supplied for that cohort, divided by N.
+- Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
 - Basis kind: `reference_flow`
-- Evidence kind: `source_rule`
-- Collection protocol:
-- Sources: `ams-kvk-tank-placement`
+- Evidence kind: `calculated_from_collection`
+- Collection protocol: `cp_rigging_fuel_balance`
+- Sources: `ams-kvk-tank-placement`; `epa-mobile-combustion-2023`
 
+
+###### Aqueous urea exhaust fluid used by actual non-road rigging equipment (`rigging_scr_urea_solution_in`)
+
+Use only where the identified asset performing covered lifting or placement has an operating selective catalytic reduction system and records substantiate separate exhaust-fluid supply for that duty. Verify actual product composition, condition and measured demand. Keep retained stock, returned liquid, lost fluid and any independently evidenced releases on their observed fates. Reconcile supplier datasets before adding an exchange.
+
+- Selected flow: Aqueous urea solution for non-road exhaust aftertreatment
+- Flow property / unit: Mass / kg
+- Amount rule: Actual separately supplied amount attributable to eligible operation measured as net kg, divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_rigging_fuel_balance`
+- Sources: `manitowoc-carrydeck-def`; `ghgp-product-standard-2011`
 
 ###### Purchased site electricity (`site_electricity`)
 
@@ -225,7 +240,7 @@ Report the site's fossil carbon dioxide to air only for the diesel actually comb
 
 - Selected flow: Carbon dioxide, fossil
 - Flow property / unit: Mass / kg
-- Amount rule: Attributed on-site diesel consumption times the compatible fossil carbon dioxide factor, or independently measured attributable mass, divided by accepted items.
+- Amount rule: Mass from verified fossil components of fuel actually burned on site using compatible component factors or independently measured and supported fossil attribution, divided by N.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -235,13 +250,28 @@ Report the site's fossil carbon dioxide to air only for the diesel actually comb
 - Sources: `epa-ghg-hub-2025`
 
 
+###### Biogenic carbon dioxide from actual rigging fuel combustion (`diesel_biogenic_co2`)
+
+Use only for verified biogenic carbon in fuel actually burned by covered non-road equipment. Resolve fuel blend and provenance with delivery records and a compatible carbon calculation or verified partition of measured CO₂. Preserve distinct fossil and biogenic quantities with a common combustion total.
+
+- Selected flow: Carbon dioxide, biogenic
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable biogenic combustion CO₂ mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-mobile-combustion-2023`; `epa-ghg-hub-2025`
+
 ###### Methane from on-site diesel combustion (`diesel_ch4`)
 
 Report diesel combustion methane to air using a matched non-road engine and fuel factor or attributable measured emissions.
 
 - Selected flow: Methane
 - Flow property / unit: Mass / kg
-- Amount rule: Attributed consumption times an applicable methane factor on the same basis, or measured attributable mass, divided by accepted items.
+- Amount rule: Compatible activity for actual covered combustion times the matched methane factor, or measured attributable mass, divided by N.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -257,7 +287,7 @@ Report diesel combustion nitrous oxide to air separately, using a matched non-ro
 
 - Selected flow: Nitrous oxide
 - Flow property / unit: Mass / kg
-- Amount rule: Attributed consumption times an applicable nitrous oxide factor on the same basis, or measured attributable mass, divided by accepted items.
+- Amount rule: Compatible activity for actual covered combustion times the matched nitrous oxide factor, or measured attributable mass, divided by N.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
 - Normalization basis: per reference flow
@@ -265,6 +295,83 @@ Report diesel combustion nitrous oxide to air separately, using a matched non-ro
 - Evidence kind: `source_rule`
 - Collection protocol:
 - Sources: `epa-ghg-hub-2025`
+
+###### Carbon monoxide from actual rigging combustion (`rigging_exhaust_co`)
+
+Use when actual non-road exhaust CO is evidenced for the measured or matched engine and operating duty. Apply a covering factor only if its fuel, technology and loading basis is compatible with the observed operation.
+
+- Selected flow: Carbon monoxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable exhaust CO mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-moves-nonroad-reports`
+
+###### Nitric oxide from actual rigging combustion (`rigging_exhaust_no`)
+
+Use only for the measured or independently evidenced exhaust NO fraction for the actual non-road engine, control and duty state. An aggregate NOx measurement or factor alone cannot establish NO mass.
+
+- Selected flow: Nitric oxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable exhaust NO mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-moves-nonroad-reports`
+
+###### Nitrogen dioxide from actual rigging combustion (`rigging_exhaust_no2`)
+
+Use only for the measured or independently evidenced exhaust NO₂ fraction for the actual non-road engine, control and duty state. Aggregate NOx expressed as NO₂ equivalent still requires actual species evidence.
+
+- Selected flow: Nitrogen dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable exhaust NO₂ mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-moves-nonroad-reports`
+
+###### Sulfur dioxide from actual rigging combustion (`rigging_exhaust_so2`)
+
+Use for measured attributable exhaust SO₂ or a compatible sulfur calculation or model matching sulfur in the burned fuel and the actual engine and control state. Reconcile separately retained sulfur or sulfur already counted in primary exhaust particles when the factor distinguishes these paths.
+
+- Selected flow: Sulfur dioxide to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable exhaust SO₂ mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-moves-nonroad-reports`
+
+###### Primary PM2.5 from actual rigging exhaust (`rigging_exhaust_pm25`)
+
+Use only for confirmed size-specific primary exhaust PM2.5 under the actual engine and control state. Match the documented aerosol and filterable or condensable coverage. Keep this exhaust fraction distinct from site dust and any overlapping particulate total.
+
+- Selected flow: Primary exhaust particulate matter, PM2.5, to air
+- Flow property / unit: Mass / kg
+- Amount rule: Verified attributable exhaust PM2.5 mass divided by N.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_direct_releases`
+- Sources: `epa-moves-nonroad-reports`
+
+Use these exhaust exchanges only for actual combustion within the accepted installation gate. Identify any independently verified nonfuel carbon or other release from aftertreatment on its own source and reporting basis before adding it to the inventory. Keep purely electric periods and excluded work outside the exhaust quantity.
 
 ## 7. Allocation and Co-product Handling
 
@@ -285,9 +392,10 @@ Report diesel combustion nitrous oxide to air separately, using a matched non-ro
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_order_acceptance | tank_placement | Job eligibility, asset custody and accepted count | Work order, intake check and acceptance register | Provider, customer, scope and fee reference, documented title, tank serial or unique tag, configuration, dimensions, empty mass if known, bay and existing support, staging time and condition, attempt and exception IDs, acceptance date, signatory basis and result | Reconcile the priced order or invoice with the custody record, tag-matched placement checklist and first signed tank-only acceptance. Retain contemporaneous status of every job in the cohort. | item | Each event and attempt | From intake through first acceptance and attributable closeout, with open jobs and carry-over tagged at cut-off | Work order and named existing industrial site, bay and staging point | Count each eligible accepted work-order, tank and bay combination once, and retain counts of attempted, rejected, open and aborted events separately. | Linked fee record, title or custody evidence, site checklist, first signed acceptance and exception log |
 | cp_equipment_energy | tank_placement | On-site equipment deployment, fuel and electricity evidence | Meter, fuel and subcontractor activity records | Asset and duty class, supplier, power source, dated opening and closing readings, fuel issue, return and stock records, attributable idle time, separate loads, location and coverage of any supplier dataset | Reconcile actual metering or traceable fuel logs with equipment and work-order time records. Isolate matching attributable charging and any supplier-covered consumption. | L, kWh, h | Each relevant shift or meter interval | Complete matched operating intervals including in-scope setup, repeats and closeout | Staging and placement areas and associated on-site equipment | For each carrier, allocate shared interval readings by documented drivers, then sum attributable quantities for the exact count cohort before normalization. | Calibration or documented meter accuracy, fuel or charge records, supplier coverage declaration, interval reconciliation |
+| cp_rigging_fuel_balance | tank_placement | Attributable rigging fuel supply, burned fuel, measured losses and exhaust-fluid supply | Asset and duty, observed source and waste records | Work order, tank and asset ID, engine/powertrain, fuel grade, density, sulfur, blend and carbon origin, matched tank stocks and issues, metered burn, returns and recovered usable fuel, nonburn loss by fate, on-site duty and idle or repeat work, control state and DEF issues, supplier boundary | Reconcile net attributable supply, actual burn and loss while excluding outside or other jobs, tank inventory and reusable stock. Allocate shared measured supply only with a verified physical driver and scope; identify electrical duty and shared/supplier coverage. | recorded L or kg, kWh and observed duty | Each source, stock cut and matched duty interval | Scope-matched start, active, idle, repeat and closeout phases | Accepted installation staging and prepared bay, actual equipment and receiving points | per reference flow | Work and asset records, fuel batch and meter evidence, reconciled stocks and observed loss disposition, supplier coverage |
 | cp_material_and_gear | tank_placement | Permanent hardware, temporary protection and reusable gear | Job stock, equipment deployment and return ledger | Item and material, tank or job tag, ownership, source, stock issue and return, gross and tare or unit mass, quantity left attached, gear ID, deployment interval, rental return and capital basis | Check inventory issues and physical state against the placement and closeout records. Separate permanent additions, one-use protection, reusable gear and returned stock before adding material quantities. | kg for solids, item and h for gear evidence | Each issue, return, deployment or attachment | All issues across matched work including pre-acceptance repeats and closeout | Identified job stock and gear serving the placement site | Calculate net service-supplied use by material and reconcile each issue to installed, returned, remaining and discarded quantities. An equipment rental service and the equipment's separate operating or allocated capital inputs must have distinct coverage. | Stock tickets, scale or unit mass record, receiving and rental records, supplier coverage and asset-use logs |
 | cp_residual_fates | tank_placement | Origin and receiving route of each residual | Waste log, weigh ticket and receiver record | Work order, material, origin, ownership, generation and transfer dates, net mass, carry-over, route and receiver, custody transfer evidence | Reconcile site waste and material issue ledgers with receiver tickets. Record generation and transfer separately if material remains on hand. | kg | Each waste lot or transfer | Matched work through closeout, track transfer dates and retained quantities through verified fate | Actual installation waste custody and documented receiving point | Sum distinct verified transfers by material and route. Reconcile opening stock and generation to transfer and closing stock and identify upstream-origin material. | Tare or mass ticket, receiving receipt or manifest, storage reconciliation and unresolved destination flags |
-| cp_direct_releases | tank_placement | On-site combustion and other releases | Measurement record or scoped factor ledger | Engine and duty class, attributable fuel, fuel grade and blend, substance and receiving compartment, observed mass or factor source, version, units, equipment applicability, coverage and calculation path | Prefer representative measured masses, otherwise verify the carrier and duty basis of a compatible local factor or model. Gather separate substance amounts and determine whether the linked provider inventory already includes them. | kg by substance | Each release or matched equipment interval | Matched operating and idle intervals including repeats and closeout | Attributable on-site sources and receiving compartments | Sum each substance and compartment on one covered basis before division by the accepted count. Retain uncharacterized releases as evidence gaps. | Measurement and calibration records or source-specific factor citation, basis conversion and duplicate check |
+| cp_direct_releases | tank_placement | On-site combustion and other releases | Measurement record or scoped factor ledger | Engine type, power, model year and controls, asset activity and attributable burn, fuel grade and blend, pollutant phase and species, observed mass or matching source and factor revision, units, coverage, operating states and actual compartment | Prefer representative measured masses, otherwise verify the carrier and duty basis of a compatible local factor or model. Gather separate substance amounts and determine whether the linked provider inventory already includes them. | kg by substance | Each release or matched equipment interval | Matched operating and idle intervals including repeats and closeout | Attributable on-site sources and receiving compartments | per reference flow | Measurement and calibration records or source-specific factor citation, basis conversion and duplicate check |
 
 ### Calculation Rules
 
@@ -296,8 +404,9 @@ Report diesel combustion nitrous oxide to air separately, using a matched non-ro
 | count_first_accepted | accepted_tank_installation | Set N to the number of distinct eligible work-order, tank and bay combinations with a first tank-only sign-off in the declared completed cohort. Count corrections, duplicate records and unaccepted attempts as zero additional items. | cp_order_acceptance and eligibility and exception records | N as the accepted service count in item | `egle-dow-tank-certification`; `kinsley-aseptic-tank-setting` |
 | attribute_shared_load | Shared attributable resources | For each shared measured load multiply the total by the qualifying physical driver for the cohort divided by the positive sum of that driver over all served jobs. Reconcile allocated shares to the measured total. | cp_equipment_energy, cp_material_and_gear, disaggregated duties and shared-load drivers | Attributed L, kWh or kg by exchange and coverage | `ghgp-product-standard-2011` |
 | reconcile_material_fates | Hardware and protective material | Reconcile issued net mass to installed or consumed mass, usable returns, elapsed-period stocks and recorded waste, separating upstream-origin material from job-issued material. Track waste generation, transfer and stock without summing transfers and generation as separate waste burdens. | cp_material_and_gear and cp_residual_fates stock, attachment and receiver records | Attributable material consumption and waste mass by origin, material and route | `ghgp-product-standard-2011` |
-| derive_direct_releases | Observed or calculated direct emissions | For each substance use attributable measured mass or multiply the matched activity by one compatible factor with its stated units. Record direct emissions separately from upstream fuel supply; match the fossil share for fossil carbon dioxide and keep substances separate. | cp_equipment_energy and cp_direct_releases, actual fuel, engine and duty, measured release or compatible factor and geography | kg of each substance by receiving compartment | `epa-ghg-hub-2025`; `epa-moves-nonroad-reports` |
-| normalize_accepted_service | Entire qualifying cohort | Divide each attributable exchange total, including assigned repeat and failed-work loads, by N for the same matched cohort. Use no result where N is zero. Close resource and output records for the same work-order cohort, carry open work into the future cohort whose acceptance will be counted. Keep definitively failed work in the matched cohort according to `retain_failed_work` and avoid any second attribution. | N, matched direct quantities and shared-load shares, carry-over, repeats, exceptions and disclosures | One exchange quantity in its own numerator unit per 1 item of accepted service | `ghgp-product-standard-2011` |
+| reconcile_rigging_fuel | rigging_diesel and rigging_scr_urea_solution_in | For each identified carrier ledger reconcile opening stock plus actual receipts against closing stock, reusable returns, separate unrelated transfers and measured net non-combustion loss. If separately recorded burns are supported, match them to the ledger. A physically reconciled balance may derive burned fuel after subtracting all documented nonburn branches and uncertain differences remain gaps. Include only actual attributable burned fuel plus attributable documented net non-combustion loss as the fuel supply burden; link the actual spill/recovery/disposal or other fate of those losses separately. Determine DEF net ready-for-use mass on the matching stock/issue basis with actual consumption and documented attributable net loss, excluding unused stock. Account only once across equipment service or separate material inputs. | cp_rigging_fuel_balance, cp_equipment_energy, cp_order_acceptance and cp_residual_fates | Burned litres separated from attributable net supply and losses, actual DEF mass, unresolved amounts | `epa-mobile-combustion-2023`; `manitowoc-carrydeck-def`; `ghgp-product-standard-2011` |
+| derive_direct_releases | Observed or calculated direct emissions | For each actual source, substance and nonoverlapping phase use attributable measured exhaust mass or matching burned fuel, duty time or engine work times a compatible factor. Use duty-specific load, start, idle, placement and repeat coverage and convert matching units once without inferring work from rated power alone. Resolve fossil and biogenic CO₂ by measured carbon partition or actual blend components and compatible separate component factors, with compatible carbon content/density and stated unit checks as applicable. Resolve NO and NO₂ only on observed species bases or by a verified molar split and a matching equivalent-mass basis using appropriate molar masses. Preserve any other independently identified nitrogen oxide fraction without forcing a two-species split. Reconcile sulfur and particulate fractions and keep aggregate NOx and total PM from repeating a constituent mass. Separate direct exhaust from upstream fuel supply and provider inventories already covering that source and phase. Preserve missing speciation or periods as gaps. | reconcile_rigging_fuel, cp_equipment_energy and cp_direct_releases, actual fuel, engine and duty, measured release or compatible factor and geography | kg of each substance by receiving compartment | `epa-ghg-hub-2025`; `epa-mobile-combustion-2023`; `epa-moves-nonroad-reports`; `epa-nonroad-nox-speciation` |
+| normalize_accepted_service | Entire qualifying cohort | Divide each attributable exchange total, including assigned repeat and failed-work loads, by N for the same matched cohort. Use no result where N is zero. Close resource and output records for the same work-order cohort, carry open work into the future cohort whose acceptance will be counted. Keep definitively failed work in the matched cohort according to `retain_failed_work` and avoid any second attribution. | N, reconcile_rigging_fuel, derive_direct_releases, matched direct quantities and shared-load shares, carry-over, repeats, exceptions and disclosures | One exchange quantity in its own numerator unit per 1 item of accepted service | `ghgp-product-standard-2011` |
 
 ### Data Quality Requirements
 
@@ -342,4 +451,7 @@ Report diesel combustion nitrous oxide to air separately, using a matched non-ro
 | bay-county-21-60-award | official_guidance | [Bay County, ITB 21-60 Ferric Sulfate Stainless Steel Tank Re-Bid, award of 21 September 2021](https://www.baycountyfl.gov/bids.aspx?bidID=265) | Owner's award for installation within a larger supplied-tank and system upgrade contract, used to delimit commercial evidence and excluded bundled work. |
 | ghgp-product-standard-2011 | standard | [WRI and WBCSD, Product Life Cycle Accounting and Reporting Standard, 2011, chapters 7–9](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | Boundary, attributable foreground data, completeness, separation of shared processes and physical attribution. |
 | epa-ghg-hub-2025 | method_factor | [US EPA, 2025 Emission Factors for Greenhouse Gas Inventories, tables 2 and 5](https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf) | Example of mobile fuel carbon dioxide and non-road methane and nitrous oxide factor scope and unit bases. Applicability must be demonstrated. |
-| epa-moves-nonroad-reports | method_factor | [US EPA MOVES Nonroad Technical Reports](https://www.epa.gov/moves/moves-nonroad-technical-reports) | Engine, duty and pollutant-specific modelling evidence for non-road equipment. Its existence provides neither a site factor nor a proxy for actual fuel use. |
+| epa-mobile-combustion-2023 | official_guidance | [US EPA, Direct Emissions from Mobile Combustion Sources](https://www.epa.gov/sites/default/files/2020-12/documents/mobileemissions.pdf#page=5) | §§1.3, 2–4 distinguish origin-specific CO₂, non-road fuel activity and differences between actual burn and purchases, including losses. |
+| manitowoc-carrydeck-def | handbook | [Manitowoc Shuttlelift SCD25 carrydeck crane product guide, pp. 14–15](https://www.manitowoc.com/sites/default/files/media/divers/file/2020-09/SCD25_ProductGuide_Imperial.pdf#page=14) | Primary example of a carrydeck configuration with SCR and separate diesel exhaust fluid. No equipment choice, grade, capacity or consumption is inferred. |
+| epa-nonroad-nox-speciation | official_guidance | [US EPA, 2022v2 North American Emissions Modeling Platform Technical Support Document](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101HVNO.txt) | §3.2.3 distinguishes NO₂-equivalent inventory reporting from physical NO, NO₂ and other species. Regional profiles supply no default asset split. |
+| epa-moves-nonroad-reports | method_factor | [US EPA, Exhaust and Crankcase Emission Factors for Nonroad Compression-Ignition Engines, EPA-420-R-21-021](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1013KWQ.TXT) | §§4–9 and 11 describe technology, duty, fuel sulfur and particulate-size bases. The aggregate NOx output supplies no default NO or NO₂ split. |

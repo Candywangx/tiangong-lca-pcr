@@ -165,6 +165,36 @@ S&B 已完成的罐用螺旋总成案例记录了为食品行业单独新制、�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`sb-food-tank-auger-case`
 
+###### 装配工序内焊接用氩气（`joining_argon_in`）
+
+仅在实际预制轴和叶片装配采用焊接，且归属该连接工序的纯氩气供给有计量或对账证据时采用。混合气按实际供给身份记录。螺栓装配或供应商案例本身不能证明用气。
+
+- 选定流：氩气
+- 流属性/单位：质量 / kg
+- 数量规则：实际送入本边界内焊接工序的归属净质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_integral_joining`
+- 来源：`niosh-stainless-joining-measurements`；`ghg-protocol-product-standard-2011`
+
+###### 装配工序内连接所领用的不锈钢焊接填料（`stainless_filler_in`）
+
+用于连接预制轴和叶片段或符合条件的首次放行前纠正作业所实际领用的填料，记录牌号及形态。自熔连接不使用填料。分别追溯熔敷金属、可用退料及有凭证的不可用弃料。
+
+- 选定流：不锈钢焊接填料
+- 流属性/单位：质量 / kg
+- 数量规则：核对库存及可用退料后，归属该作业的填料实际净领用量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_integral_joining`
+- 来源：`epa-welding-ap42`；`ghg-protocol-product-standard-2011`
+
 ##### 废物流
 
 ##### 基本流
@@ -259,7 +289,37 @@ S&B 已完成的罐用螺旋总成案例记录了为食品行业单独新制、�
 - 证据类型：来源规则（`source_rule`）
 - 来源：`rely-assembly-ownership-faq`, `ghg-protocol-product-standard-2011`
 
+###### 单独转出的不锈钢焊烟捕集固体（`captured_weld_fume_waste_out`）
+
+适用于本边界内连接工序抽排设备收集的可识别焊烟固体，经称量并单独移交至有凭证的处理去向。共用捕集装置的固体须有可靠归属依据。残余若随旧滤材或其他混合废物一同转出，按实际转出物料计一次。库存与钢边角料单列。
+
+- 选定流：捕集的不锈钢焊烟固体废物
+- 流属性/单位：质量 / kg
+- 数量规则：归属该批组的单独废物移交净实测质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_integral_joining`
+- 来源：`niosh-stainless-joining-measurements`；`ghg-protocol-product-standard-2011`
+
 ##### 基本流
+
+###### 装配工序内连接排至环境空气的颗粒态镍（`joining_particulate_nickel_air`）
+
+仅用于组分监测证实本边界内不锈钢焊接在实际最终室外排口排放的颗粒态镍，按镍元素质量计。核对实际连接工艺、基材、实际使用的填料、抽排状态及采样颗粒组分。职业接触样品及实测捕集固体不计入该排放量。总镍结果不能识别特定镍化合物。
+
+- 选定流：排至空气的颗粒态镍（以 Ni 计）
+- 流属性/单位：质量 / kg
+- 数量规则：最终排口经核实的归属颗粒态镍排放质量除以 N。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每参考流
+- 基准类型：过程输出（`process_output`）
+- 证据类型：根据采集记录计算（`calculated_from_collection`）
+- 采集协议：`cp_integral_joining`
+- 来源：`niosh-stainless-joining-measurements`；`ghg-protocol-product-standard-2011`
 
 ## 7. 分配与共产品处理
 
@@ -282,6 +342,7 @@ S&B 已完成的罐用螺旋总成案例记录了为食品行业单独新制、�
 | `cp_material` | `auger_workshop` | 总成与保管质量 | 部件与材料出入台账及称重记录 | 部件版本、材质、所有者、批号、期初库存、接收、发料、放行、返还、废弃或其他去向、期末库存、毛重及皮重、秤具及时间 | 核对实际批号、库存和互斥去向。实际交接采用校准净重，或采用毛重扣除匹配的实测皮重。 | kg | 每次交接及批组两端 | 作业周期起止点须有对应期初和期末库存 | 同一车间及保管区域 | 按材料和批次记录接收、验收总成、退回和废弃 | 校准秤具或经验证的称重记录、皮重凭证及签认的材料记录 |
 | `cp_electricity` | `auger_workshop` | 外购电力及共享负荷 | 电表、活动和分配台账 | 电表及上级表标识、时段起讫、读数、单位和倍率、场址及订单、共享使用方的负荷和时长、断点与重置 | 匹配活动和验收批组。追踪直接负荷，并对照上级计量和全部使用方核对共享份额总量。 | kWh, MJ | 足以区分归属活动的计量间隔 | 同一作业周期及有凭证的共享计量时段 | 已识别的车间电表和供电边界 | 汇总纳入订单的直接用电和分配后的共享电量 | 原始读数、已验证的负荷依据、份额和不确定性 |
 | `cp_rework_fates` | `auger_workshop` | 返工、拒收、返还及废物 | 不符合项及接收方台账 | 单件或批号、原事件及纠正或拒收、活动量、放行状态、材料、重量、保管所有者、接收方及实际处理或退回授权 | 将重复活动关联原始标识。核对首次放行前的返工事件，分别将各去向关联到已核实放行、库存、签收的可用物返还或废物收据。 | 记录，kg | 每次事件及受影响批次 | 作业开始至首次交接节点或批组截止，有处理凭证时关联 | 匹配的车间及归属的接收方或处理方 | 仅汇总有证据的合格活动和互斥的实物去向 | 暂扣与复检履历、去向批准、重量及实际接收或处理凭证 |
+| `cp_integral_joining` | `auger_workshop` | 边界内连接投入及控制后去向 | 工单、焊接、供给、捕集及排口记录 | 部件、实际工艺、基材、填料牌号及形态、气体身份和输送量、库存与退料、进入焊缝及弃置量、捕集和排口状态、单独转出废物重量及移交记录、镍质量或浓度和排气体积、颗粒组分、运行时段及检出限 | 将符合条件的连接或放行前纠正作业与实际记录及最终排口匹配。按相容的实物依据核对共用捕集装置或排口的全部使用活动。排除框架作业和上游预制。 | kg、气体原始体积单位或 mg/m3 和 m3 | 每次物料使用、单独转出及监测时段 | 匹配的批组及时间覆盖 | 装配工位、实际废物移交点及室外排口 | 每参考流 | 焊接记录、库存及校准记录、来源划分、化学及排放测量、处理收据 |
 
 ### 计算规则
 
@@ -290,7 +351,8 @@ S&B 已完成的罐用螺旋总成案例记录了为食品行业单独新制、�
 | `calc_service_count` | `auger_assembly_service_out` | 将已核实订单下唯一的完整首次验收并交还的总成计为 N，要求 N 大于零。归属的失败尝试留在清单，其总成仅在此后首次验收交还时计入 N。 | `cp_order_title`、`cp_first_gate`、`cp_rework_fates` | 首次验收服务项数 N | `unsd-cpc3-food-machinery-services-2025`、`sb-food-tank-auger-case` |
 | `calc_mass_balance` | 进场保管、实际并入、库存和残余物 | 记录净重等于毛重减匹配皮重。按已识别材质和来源核对期初库存加外部接收量，与已验收总成中归属于该材料的净质量、未用返还、废弃、期末库存及其他有证据的外部去向之和。抵消内部转移。以独立称取的已验收总成净质量核对匹配的各材质贡献，并依据有凭证的场址计量允差报告差异。 | `cp_material`、`cp_first_gate`、`cp_rework_fates` | 核对后的实物净质量和披露差异 | `rely-assembly-ownership-faq`、`ghg-protocol-product-standard-2011` |
 | `calc_electricity_per_service` | `grid_electricity_in` | 将可归属的直接电量和实测共享电量的已分配余额求和，再除以同一个正 N。保留电表原始计量单位，仅在用 MJ 表示同一结果时将 kWh 结果乘以 3.6。 | `cp_electricity`、`cp_first_gate`、`cp_rework_fates` | 每参考流电量 | `ghg-protocol-product-standard-2011` |
-| `calc_exchange_per_service` | 已归属的材料、实物交接及废物 | 每项独立观察并归属的交换除以同一个正 N，保存其单位、材料身份、方向和去向。纳入放行前纠正负荷，库存、再使用及废弃的去向各自互斥。 | `cp_material`、`cp_first_gate`、`cp_rework_fates` | 每参考流实测或推得的原子交换量 | `ghg-protocol-product-standard-2011`、`rely-assembly-ownership-faq` |
+| `calc_integral_joining` | joining_argon_in、stainless_filler_in、captured_weld_fume_waste_out 与 joining_particulate_nickel_air | 实测净氩气输送质量，或按相容计量条件下核实的密度换算实测体积。填料净领用量为可归属期初库存加领用量，减期末库存和可用退料。区分单独实测的不可用弃料、熔敷金属与焊烟去向。按各自适用情况采用单独移交的捕集物净质量和独立实测的排口镍质量。用浓度时以相容的镍浓度乘以同一时段排气体积，将 mg 换算为 kg。保留镍组分及颗粒态计量依据，不与颗粒物总量或同一折镍质量重复相加。未监测时段和未检出情况单列。 | `cp_integral_joining`、`cp_rework_fates` | 按实际不同交换分列的归一化前归属质量，kg | `epa-welding-ap42`、`niosh-stainless-joining-measurements`、`ghg-protocol-product-standard-2011` |
+| `calc_exchange_per_service` | 已归属的材料、实物交接、废物及直接排放 | 每项独立观察并归属的交换除以同一个正 N，保存其单位、材料身份、方向和去向。纳入放行前纠正负荷，库存、再使用及废弃的去向各自互斥。 | `cp_material`、`cp_first_gate`、`cp_rework_fates`、`cp_integral_joining` | 每参考流实测或推得的原子交换量 | `ghg-protocol-product-standard-2011`、`rely-assembly-ownership-faq` |
 
 ### 数据质量要求
 
@@ -334,4 +396,6 @@ S&B 已完成的罐用螺旋总成案例记录了为食品行业单独新制、�
 | `sb-food-tank-auger-case` | literature | [S&B Metal Products 食品行业不锈钢罐用螺旋总成案例](https://www.sbmetal.com/case-studies/custom-metal-fabrication-of-a-stainless-steel-tank-auger-assembly-for-the-food-industry/) | 已完成的车间装配、检查及发运，及附属五金的独立采购。确切用途、主要投入件所有权和收费未核实。 |
 | `rely-assembly-ownership-faq` | literature | [RELY Contract Manufacturing 常见问题，第 8、13 和 14 问](https://relycm.com/frequently-asked-questions/) | 另一商业来源对装配报价、寄售及库存所有权、食品设备件装配的说明。未证明具体螺旋总成交付或法律所有权链。 |
 | `falcon-auger-assembly` | literature | [Falcon Industries 定制螺旋件制造和装配](https://falconindustries.com/products/screw-auger-flights/) | 另一供应方案提供完整总成、接收客户实际供应的轴或管并报价。通用螺旋件供应方案不能证明本研究的专用适配、所有权或收费。 |
+| `epa-welding-ap42` | official_guidance | [美国环保署 AP-42 第 12.19 节《电弧焊》](https://www.epa.gov/sites/default/files/2020-11/documents/c12s19.pdf) | 第 12.19.1–2 节区分有无单独供给填料的连接及按工艺区分的排放。表中因子不可套用于工艺条件不明的钨极气体保护焊。 |
+| `niosh-stainless-joining-measurements` | literature | [不锈钢制造设施的个体与区域接触监测研究](https://stacks.cdc.gov/view/cdc/249293/cdc_249293_DS1.pdf#page=7) | 实际钨极气体保护焊班组的氩气用例及颗粒态金属监测，包括镍。此处个体和区域监测属于职业接触证据，不能提供室外排放率。 |
 | `ghg-protocol-product-standard-2011` | standard | [温室气体核算体系《产品生命周期核算与报告标准》，第 8 和 9 章](https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard_041613.pdf) | 原始记录、避免重复分配及根据因果物理依据划分负荷 |

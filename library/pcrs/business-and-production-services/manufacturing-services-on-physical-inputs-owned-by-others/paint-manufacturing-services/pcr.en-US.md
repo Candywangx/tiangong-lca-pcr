@@ -119,6 +119,51 @@ Use this exchange only if the actual order identifies titanium dioxide pigment. 
 - Evidence kind: Method formula (`method_formula`)
 - Sources: csiro-apas-toll-2025; epa-paint-formulating
 
+###### Dry ground calcium carbonate paint extender (`ground_calcium_carbonate_extender_in`)
+
+Use where a separately supplied dry ground calcium carbonate grade is actually specified and weighed into the approved water-based acrylic batch. Verify actual dry state, product grade and lot. An aqueous slurry or formulated premix uses its own product identity, with carrier water and mineral recorded as constituents of the same supply.
+
+- Selected flow: Dry ground calcium carbonate paint extender
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_additive_mass`
+- Sources: omya-paint-carbonate, dow-flat-acrylic-formulation
+
+###### Eastman Texanol ester alcohol coalescent (`eastman_texanol_coalescent_in`)
+
+Use when the approved batch actually uses separately supplied Eastman Texanol ester alcohol, verified by supplier product label, SDS, lot and net issue. Use the measured as-supplied product mass. A coalescent already contained in the supplied acrylic dispersion or another premix remains a constituent of that material.
+
+- Selected flow: Eastman Texanol ester alcohol coalescent
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_additive_mass`
+- Sources: eastman-texanol-tds, dow-flat-acrylic-formulation
+
+###### Dow OROTAN 731DP dispersant (`dow_orotan_731dp_dispersant_in`)
+
+Use only for actual separately supplied, measured OROTAN 731DP used in the approved water-based acrylic batch. Preserve the supplier lot and as-supplied formulation basis. Keep a premix constituent on the premix account, and record a different dispersant only on a row for that verified supplier identity.
+
+- Selected flow: Dow OROTAN 731DP dispersant
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_additive_mass`
+- Sources: dow-orotan-731dp, dow-flat-acrylic-formulation
+
 ###### Mains water for batch incorporation (`mains_batch_water`)
 
 Use where mains water is actually incorporated and metered or weighed by batch. Distinguish its source, ownership and mass from water arriving in purchased dispersions and from the cleaning circuit.
@@ -251,6 +296,21 @@ Record the net volume actually transferred through the first external waste or s
 - Evidence kind: Method formula (`method_formula`)
 - Sources: epa-paint-formulating; eu-env-footprint-2021
 
+###### Separately captured calcium carbonate extender waste (`captured_carbonate_extender_waste`)
+
+Use for actual captured dry carbonate extender fines that remain identifiable and are separately weighed and transferred as waste. Keep recovered reusable material in stock and account for mixed captured dust, paint sludge or other combined wastes by their actual identities. Discarded solids do not determine the air release.
+
+- Selected flow: Separately captured calcium carbonate extender waste
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_additive_mass`
+- Sources: epa-paint-manufacturing-eiip, omya-paint-carbonate
+
 ###### Sludge from onsite acrylic paint washwater treatment (`paint_washwater_sludge`)
 
 Use where recorded onsite washwater treatment creates this residual and the sludge is transferred as waste. Record its measured condition and destination. Reconcile treated water and sludge in the corresponding onsite flow records.
@@ -269,7 +329,7 @@ Use where recorded onsite washwater treatment creates this residual and the slud
 
 ###### Titanium dioxide particulate emitted to air (`titanium_dioxide_air`)
 
-Use only with a site measurement or a supported event-specific estimate for this substance actually released to air after controls. Reconcile any separately captured particles and report the basis and coverage. An unclosed mass balance alone provides no emission estimate.
+Use when a suitable site test supports independent identification and quantification of titanium dioxide particulate actually crossing to outside air, after control where present. Keep any captured material and separately measured total particulate traceable. An unclosed balance or titanium content alone does not establish a titanium dioxide release or its size fraction.
 
 - Selected flow: Titanium dioxide particulate emitted to air
 - Flow property / unit: Mass / kg
@@ -279,7 +339,38 @@ Use only with a site measurement or a supported event-specific estimate for this
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_air_release`
 - Sources: epa-paint-formulating; eu-env-footprint-2021
+
+###### Calcium carbonate particulate from paint charging to air (`calcium_carbonate_extender_to_air`)
+
+Use when measured outlet particulate from actual use of dry calcium carbonate is chemically identified and quantified on the relevant post-control exterior-air basis. Keep captured material, measured bulk particulate and actual fractions distinguishable in the ledger. Use a particle-size basis only when established by the outlet test.
+
+- Selected flow: Calcium carbonate particulate from paint charging to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_air_release`
+- Sources: omya-paint-carbonate, us-epa-filterable-pm-method-5
+
+###### Texanol ester alcohol compound to air (`texanol_ester_alcohol_to_air`)
+
+Use only for actual quantified release of the ester alcohol represented by CAS 25265-77-4 from matched in-boundary work. Confirm the analytical identity, covered forms and sampling suitability under actual conditions. An ingredient mass, SDS, formulation fraction or total VOC measurement is insufficient to specify or quantify this release.
+
+- Selected flow: Texanol ester alcohol compound to air
+- Flow property / unit: Mass / kg
+- Amount rule: Attributable measured mass I_i / Q for the matched release cohort.
+- Value mode: Calculated value (`calculated_value`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Process output (`process_output`)
+- Evidence kind: Method formula (`method_formula`)
+- Collection protocol: `cp_paint_air_release`
+- Sources: eastman-texanol-tds, eastman-texanol-cas, epa-paint-manufacturing-eiip
 
 ## 7. Allocation and Co-product Handling
 
@@ -302,6 +393,9 @@ Join the standalone site ledgers on facility, line, order, grade revision, batch
 | cp_material | paint_toll_batch | External inputs, stock, returns and internal rework | Material movement and stock ledger | flow identity, supplier lot, owner, batch, net mass and state, stock location, opening and closing stock, parent and destination, authorization and rejected quantity | Reconcile calibrated intake, issue, return and stock records. Record authorized donor and recipient movements with linked batch keys and actual measured quantities | kg | each movement and stock cut | matched batches with opening and closing inventory and traceable cross-period movements | in-scope storage, line and transfer points | Reconcile per material and lot, cancelling internal movements in external totals and carrying tracked stock between periods | source and receiver trace, scale data, stocktake and stock burden register |
 | cp_power | paint_toll_batch | Conversion and ancillary electricity | Meter and operation register | meter, unit, timestamp, interval energy or load trace, state, order, shared branch and users, meter checks and gaps | Match calibrated submeters or documented load observations to the operating log. Subdivide shared demand using synchronized physical measures | kWh or MJ | per recorded interval and state | matched operations including setup, testing, rework and cleaning | supply meter, line and attributable common plant | Sum direct and shared cohort energy, reconciling to the supply meter including excluded or idle loads | calibration, meter resets, overlap and complete interval checks |
 | cp_water_cleaning | paint_toll_batch | Added water, rinse intake and onsite treatment resources | Water, cleanup and treatment register | supply and meter, batches and cleaning events, use point, timestamps, external intake, internal reuse, held liquid, outflow, treatment loads and supplies | Cross-check intake meters or separately weighed volumes against distinct batch and rinse records. Trace measured recirculation, attributable treatment and actual outlet routing | recorded mass, volume or resource unit | each issue, rinse, meter interval and treatment event | matched production and cleaning, including related after-release residual handling | line, cleanup, internal treatment and first physical outlet | Sum external input by identity and purpose without overlap. Attribute shared utilities and treatment using substantiated loads | meter checks, cleanup logs, water routing and treatment operating evidence |
+| cp_paint_additive_mass | paint_toll_batch | Separate actual additive issues and measured captured carbonate | Approved recipe, supplier and stock records, calibrated mass and actual fate | Batch and approved revision, product state, supplier and lot, title, measured net issue or return, recovered and held mass, captured-only fraction and actual waste receipt | Reconcile separately issued as-supplied mass and usable returns to actual batch use and closing stock. Confirm a captured waste by measurement and first receiver. Keep embedded premix constituents and reused solids in their respective formulation and stock accounts. | kg | Each issue, capture, return, stock check and final material handoff | Matched first accepted batch and associated material fate window | Raw material stock, batch station, collection and documented first recipient | per 1 kg reference flow | Approved exact formulation, calibrated weights and tare, supplier lot and fate evidence |
+| cp_paint_air_release | paint_toll_batch | Actual dry-charge particles and identified process chemicals reaching air | Batch and extraction logs, source-test report and capture measurements | Batch and approved recipe revision, material label and SDS, actual dry charging, vessel state or exposed transfer, source and atmosphere exit, capture and control state, control or bypass interval, measured species, phase or size fraction, concentration, matched gas volume and gas basis, detection limits and recovered mass | Match the actual charging, mixing, tinting or transfer state to its exit. Use a suitable outlet or fugitive method and independently confirm the identified substance and fraction. Retain captured mass, actual transfer and reuse separately. Keep total readings as evidence only where individual compound identity remains unresolved. | kg, mg/m3, gas m3, h | Each applicable source, representative mode, test and matched interval | Accepted paint batch cohort and attributable startup, cleanup or rework within the declared gate | Converter boundary, actual source and air outlet, and captured material stock point | per 1 kg reference flow | Recipe and lot coverage, actual control and flow match, valid species and fraction test, detection limits and custody |
+| cp_paint_direct_water | paint_toll_batch | Actual direct water discharge distinct from transferred washwater | On-site treatment, outlet meter and laboratory records | Treatment boundary, source batches and other co-users, water reuse and stock, actual outlet and receiving compartment, discharge volume and interval, analytical substance, phase or fraction, original unit and assay basis, detection limits, off-site treatment receiver | Use compatible representative sample and actual external discharge volume for each eligible substance. Reconcile mixed flows with evidenced site source allocation and measured treatment, and retain separate sludge, washwater transfer and reusable liquid records. | kg, mg/L, m3 | Each actual discharge and matching sample interval or event | Matched cleaning and treatment contributing to the same accepted production cohort | Actual in-boundary receiving-water outlet and separate technosphere handoff points | per 1 kg reference flow | Verified sample and outlet, compatible measured quantity, analyte support, assignment and fate |
 | cp_fate | paint_toll_batch | Returns, waste and direct releases | Residual, incident and destination ledger | origin, flow, mass or volume, condition, contained and released portions, recipient or compartment, treatment route, measured concentrations where relevant, sampling basis, uncertainties | Trace each event to stock, actual transfer receipt or measured incident and outlet record. Use compatible time and volume when calculating an observed substance load | kg or m3 | each transfer, treatment, discharge or incident | all attributable events, retaining source-batch links for later handoff | process, storage, capture, onsite treatment and first outside destination | Sum by identity and actual fate, avoiding duplication among captured, internally recovered, transferred and emitted material | calibrated weighing or volume, manifests, site measurements and recipient evidence |
 
 ### Calculation Rules
@@ -311,6 +405,8 @@ Join the standalone site ledgers on facility, line, order, grade revision, batch
 | calc_release_q | paint_toll_service; accepted_paint_return | Q = sum of unique first-authorized conforming net wet bulk paint portions, measured directly or by matched gross less tare in kg. Exclude unresolved, held or rejected portions and duplicate releases. Require positive Q for normalization. | cp_order_title; cp_release_mass | Accepted net wet mass Q | unsd-cpc3-2025; csiro-apas-toll-2025 |
 | calc_wet_closure | Physical paint and plant material accounts | Compare external inputs plus opening stock with accepted paint, other outgoing material, managed residuals, evidenced releases and closing stock on compatible wet bases. Close cleaning water and treatment streams with measured storage, reuse and outputs within their declared circuit. Cancel internal movements and count water in the correct measured stream. Document the remaining difference and uncertainty as unresolved where its fate has no evidence. | cp_material; cp_release_mass; cp_water_cleaning; cp_fate | Reconciled physical quantities and disclosed unexplained difference | epa-paint-formulating; eu-env-footprint-2021 |
 | calc_shared_load | grid_electricity; shared cleaning or treatment | Add separately metered batch loads and the attributable shares of each shared interval. Check that the shares including excluded users and idle loads reconcile to the observed total on the same basis. Carry existing stock burdens by traceable movement and assign newly incurred work once. | cp_order_title; cp_material; cp_power; cp_water_cleaning; cp_fate | Attributable quantities by order and release cohort | eu-env-footprint-2021 |
+| calc_paint_air_release | titanium_dioxide_air, calcium_carbonate_extender_to_air, texanol_ester_alcohol_to_air and each other supported identified air release | Use a directly measured mass or sum independently identified concentration in mg/m3 times actual discharged m3 over matched operating periods and compatible gas conditions. Multiply by 10^-6 to obtain kg. Confirm the appropriate specific chemical or particulate method for the actual phase and sensitivity. Use post-control or independently measured diffuse release. Keep recovered or captured mass, bulk measurements and overlapping constituent results traceable without modeling the same mass twice. No input-split assumption or total VOC result can provide a named emitted amount. Divide the matched quantity by positive Q. | cp_paint_air_release, cp_material, cp_fate, calc_release_q | kg of separately identified released substance per reference flow | epa-paint-manufacturing-eiip, us-epa-filterable-pm-method-5 |
+| calc_paint_direct_water | Actual supported direct water constituents | For each actual water crossing use measured substance mass or sum representative outlet concentration times actual discharge volume over compatible intervals. For mg/L and m3 use 10^-3 kg per product of the recorded units. Preserve the analytical and compartment basis. Report external wastewater treatment transfers, treatment sludge and reuse on their own evidence. Assign only the evidenced batch share and divide by positive Q. | cp_paint_direct_water, cp_water_cleaning, cp_fate, calc_release_q | kg of each evidenced discharged substance per reference flow | epa-paint-formulating, eu-env-footprint-2021 |
 | calc_per_kg | all inventory rows | Divide the attributable quantity I_i for each exchange by the same positive release mass Q. The accepted physical return is Q / Q and the corresponding reference service is 1 kg. Exclude the service entry from physical balances. Maintain the native units of each numerator and disclose any measured conversion basis. | cp_release_mass; cp_material; cp_power; cp_water_cleaning; cp_fate | Each exchange per 1 kg reference flow | unsd-cpc3-2025; eu-env-footprint-2021 |
 
 ### Data Quality Requirements
@@ -329,6 +425,7 @@ Join the standalone site ledgers on facility, line, order, grade revision, batch
 | v_toll_scope | order, title and manufacturing boundary | Check the separate conversion fee, identifiable customer-owned physical inputs, and customer title throughout to the approved bulk output. Reject merchant supply, supplier-owned principal feed, blending after the release gate, applied paint or a different coating grade or route. | unsd-cpc3-2025; unsd-isic4-paint; csiro-apas-toll-2025; emco-toll-terms-2025 |
 | v_release_basis | paint_toll_service; accepted_paint_return | Check the unique 1 kg service reference and reconcile the positive denominator to matched first conforming releases on measured net wet basis. Flag repeats, unmatched tare, rejected or held portions, inconsistent scope and missing actual acceptance evidence. | unsd-cpc3-2025; eu-env-footprint-2021 |
 | v_material_and_fate | material, water and residual accounts | Verify closed scope and time for each material and cleaning balance and retain rework links, recorded uncertainty and actual fate. Distinguish direct releases from managed residuals. Report material missing evidence or a quantity or fate with unresolved attribution as a gap. | epa-paint-formulating; eu-env-footprint-2021 |
+| v_paint_formulation_and_release | Actual additive inputs, atmosphere and water fates | Verify actual separately issued formulation inputs, retained constituents and first accepted wet mass. Match any release to the declared stage, real environmental crossing and independently quantified analyte and measured fraction, including control or treatment status. Keep captured and recirculated materials, sludge and wastewater transfers distinct from water or air release. Preserve measurement gaps and unresolved fractions explicitly. | dow-flat-acrylic-formulation, epa-paint-manufacturing-eiip, epa-paint-formulating |
 | v_shared_and_native | utilities and exchange identity | Verify physical allocation, coverage and no duplicated background or treatment linking. Require verified compatible native flow, property and unit identities before claiming usable native input, and check that each applicable exchange uses the matched denominator. | eu-env-footprint-2021 |
 
 ## 10. Published Dataset Profile
@@ -355,5 +452,12 @@ Join the standalone site ledgers on facility, line, order, grade revision, batch
 | acryloc-interior-paint | literature | [Acryloc, House Paints, Interior Wall Paints](https://acryloc.com.au/house-paints/) | Acrylic interior wall paint as a commercial product family. |
 | apv-customer-stock | literature | [APV Engineered Coatings, FAQs, contract manufacturing](https://www.apvcoatings.com/faqs/) | Commercial customer-supplied physical raw material practice for coatings. |
 | emco-toll-terms-2025 | literature | [EMCO and EMCO-Inortech Terms and Conditions, rev. 22 January 2025, clauses 4, 8(a) and 8(f)](https://www.emcochem.com/wp-content/uploads/2024/04/EMCO-and-EMCO-Inortech-TCs-of-Sale-English-and-French-eff.-04.02.2024.pdf) | Public mixed commercial terms for customer-supplied material and return of owned material or work in progress, and a separate delivery title provision. |
+| omya-paint-carbonate | literature | [Omya, Opacity Toolkit, p. 6, mineral solutions](https://www.omya.com/content/dam/omya/global/global/language-masters/en/files/products-and-solutions/building-and-construction/OMYA_Opacity_toolkit_brochure_11_2025_EN_Digital.pdf.coredownload.pdf#page=6) | Supplier technical evidence of dry ground calcium carbonate and distinct slurry products for water-based interior paint. |
+| dow-flat-acrylic-formulation | literature | [Dow, PRIMAL AC-261AN acrylic emulsion, Rev. 2, F-261AN-15 flat white starting formulation, p. 1](https://fr.scribd.com/document/952599784/883-00281-01-Primal-Ac-261an-Dcm-Apr-Fx-Flat-White-Paint-en-1) | Manufacturer-authored example documents ground calcium carbonate, Texanol and OROTAN 731DP in a water-based acrylic paint starting formulation. Use actual job records for material and quantity selection. |
+| dow-orotan-731dp | literature | [Dow, OROTAN 731DP product description](https://www.dow.com/en-us/pdp.orotan-731dp-dispersant.136898z.html) | Manufacturer identifies the actual dispersant product and its chemical class. |
+| eastman-texanol-tds | literature | [Eastman, Texanol Ester Alcohol technical data sheet](https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71000148) | Manufacturer confirms the coalescent product and its use in interior latex paints, with physical properties relevant to test suitability. |
+| eastman-texanol-cas | literature | [Eastman, Texanol ester alcohol identity, Table 3, p. 4](https://www.eastman.com/content/dam/eastman/corporate/en/literature/a/agc18279.pdf#page=4) | Manufacturer maps the product name to CAS 25265-77-4. The other uses and regulatory context are irrelevant to the paint route. |
+| epa-paint-manufacturing-eiip | official_guidance | [US EPA, EIIP, Chapter 8, §§2.2 and 4.4, surface evaporation and coating manufacturing sources](https://19january2021snapshot.epa.gov/sites/static/files/2015-08/documents/ii08_feb2005.pdf#page=50) | Supports separately identified process and actual chemical conditions for mixing and exposed transfer pathways. Solvent examples do not establish this service's releases. |
+| us-epa-filterable-pm-method-5 | official_guidance | [US EPA, Method 5, §§1–2](https://www.epa.gov/sites/default/files/2021-05/documents/method_5_-_2020_12_07_0.pdf) | Example of a measured filterable outlet fraction. The actual chemical species requires separate characterization. |
 | epa-paint-formulating | official_guidance | [US EPA, Paint Formulating Effluent Guidelines, industry description](https://www.epa.gov/eg/paint-formulating-effluent-guidelines) | Water-based batch manufacture, cleaning and distinction between direct and indirect discharge routes. |
 | eu-env-footprint-2021 | method_factor | [European Commission Recommendation (EU) 2021/2279, Annex I, sections 4.5 and 4.6](https://eur-lex.europa.eu/eli/reco/2021/2279/2021-12-30/eng) | General inventory quality, subdivision and physical allocation principles. |
