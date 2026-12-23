@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 验收合格净机器质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：验收合格机架工单对应的分表电量或经分配的总表差额
 - 数值来源模式：计算值（`calculated_value`）
@@ -254,7 +254,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 验收合格净机器质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：验收合格机器工单和试验对应的分表电量或经分配的总表差额
 - 数值来源模式：计算值（`calculated_value`）

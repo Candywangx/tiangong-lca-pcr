@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | `reference_net_mass` | 参考织物 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告恰好 1 kg 净织物，不含纸芯、薄膜、托盘及其他包装。保留毛重、皮重、净重和秤量记录。 |
 | `blend_composition_mass` | 纤维与纱线组成 | Mass | kg 和质量百分比 | 在同一声明含水基准上确定每种具名纤维的比例。人造短纤维占比必须低于 85%，羊毛加具名细动物毛必须是主要或唯一混纺组分。 |
 | `fabric_area_mass` | 织物结构 | Mass 与 area | g/m2、kg、m2 | 保留卷长、可用幅宽、实测质量和单位面积质量测试结果。仅可根据批次代表性实测值将面积换算为质量。 |
-| `utility_separation` | 电力、蒸汽与天然气 | 各载能体特定属性 | kWh、MJ 或 m3 | 在原始计量单位中分别记录各载能体。在完成各自清单前，不得合并电力、外购蒸汽和现场燃料。 |
+| `utility_separation` | 电力、蒸汽与天然气 | 各载能体特定属性 | kWh、MJ 或 m3 | 在原始计量单位中分别记录各载能体。在完成各自清单前，不得合并电力、外购蒸汽和现场燃料。电量保留原始 kWh 读数，仅在需要以 MJ 表示交流用电量时按 1 kWh = 3.6 MJ 换算一次。 |
 | `water_balance` | 工艺用水与废水 | Water content (mass) 或 volume | kg 或 m3 | 分别记录取水、内部回用、排放、蒸发和输出携水。内部回用不得作为新的取水。 |
 | `chemical_recipe_mass` | 每种浆料、染料与助剂 | Mass | kg | 将每种外购化学物质或供应商配方作为独立原子交换记录，并声明浓度和有效成分基准；不得把化学品合计量作为一个交换。 |
 
@@ -168,9 +168,8 @@ sync_with: pcr.en-US.md
 
 本卡记录声明路线适用时跨越该过程边界的具名原子交换；其数量仅由所链接的前景采集协议提供。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — Product flow、Net calorific value / kWh
-- 流属性/单位：Net calorific value / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：计量或分表计量整经、上浆、织机、压缩空气供应、调湿和本地辅助用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -330,9 +329,8 @@ sync_with: pcr.en-US.md
 
 本卡记录声明路线适用时跨越该过程边界的具名原子交换；其数量仅由所链接的前景采集协议提供。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — Product flow、Net calorific value / kWh
-- 流属性/单位：Net calorific value / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：计量或分表计量整理线用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -588,9 +586,8 @@ sync_with: pcr.en-US.md
 
 本卡记录声明路线适用时跨越该过程边界的具名原子交换；其数量仅由所链接的前景采集协议提供。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID 状态：confirmed — Product flow、Net calorific value / kWh
-- 流属性/单位：Net calorific value / kWh
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：计量或可辩护分表分配检验、卷布、裁切和包装用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | `length_to_mass` | 按长度报告的光纤、光纤束或光缆 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用同批产品实测单位长度质量换算实测长度；保留原始长度、取样记录和换算因子。 |
 | `area_to_mass` | 按面积报告的偏振材料片材或板材 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用相同结构和批次的实测面密度换算实测面积；保留面积和面密度证据。 |
 | `count_to_mass` | 按件报告的经加工光学元件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用整批质量或有记录的代表性称量方案；保留件数、样品质量和外推方法。 |
-| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh 原值，并按 1 kWh = 3.6 MJ 换算；不得把上游发电排放作为前景基本流加入。 |
+| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表 kWh 原值，并按 1 kWh = 3.6 MJ 换算；不得把上游发电排放作为前景基本流加入。 |
 
 ## 5. 系统边界
 
@@ -140,7 +140,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格带涂层光纤。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -237,7 +237,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格光纤束或光缆输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -398,7 +398,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格偏振产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -561,7 +561,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 合格经加工光学元件。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

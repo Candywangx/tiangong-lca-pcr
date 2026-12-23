@@ -56,7 +56,7 @@ Product and gate — 1 kg of the declared accepted reference product at the fact
 | --- | --- | --- | --- | --- |
 | `mu_reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure accepted net product mass without packaging; normalize all process exchanges to 1 kg of accepted product. |
 | `mu_material_mass` | material, intermediate, scrap and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use weighed mass on a consistent dry/as-received basis stated for each stream; reconcile stock input, product, scrap, waste and inventory change. |
-| `mu_electricity` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Retain metered electricity in its original energy unit and convert consistently to MJ for the selected TianGong flow; document the conversion and meter boundary. |
+| `mu_electricity` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain metered electricity in its original energy unit and convert consistently to MJ for the selected TianGong flow; document the conversion and meter boundary. |
 | `mu_water_and_solutions` | process water, wastewater and aqueous bath rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement; if volume is measured, record temperature, density source and conversion, and keep added water separate from formulated chemicals. |
 | `mu_packaging_separation` | packaging inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure each packaging component separately and exclude all packaging mass from the 1 kg net-product reference amount. |
 
@@ -115,7 +115,7 @@ Purchased alloy-steel bar or rod crosses the site gate as the principal material
 
 Meter electricity used by cutting, milling, turning, grinding, polishing, pumps and directly attributable auxiliaries within the machining boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submeter-allocated electrical energy attributable to the product lot
 - Value mode: Foreground record (`foreground_record`)
@@ -236,9 +236,9 @@ Include this transfer only when the conditional process occurs in-house. It is a
 
 ###### Electricity for forming and surface treatment (`input_surface_electricity`)
 
-Include electricity for directly attributable forming equipment, bath circulation, rectification, pumps, rinsing and drying when this conditional process is present.
+Include electricity for directly attributable forming equipment, bath circulation, rectification, pumps, rinsing and drying when this conditional process is present. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submeter-allocated electricity attributable to treated product
 - Value mode: Foreground record (`foreground_record`)
@@ -436,7 +436,7 @@ Record corrugated board boxes separately from the polyethylene bag and any addit
 
 Meter electricity for directly attributable assembly tools, inspection, functional testing and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or submeter-allocated electricity attributable to accepted product
 - Value mode: Foreground record (`foreground_record`)

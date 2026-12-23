@@ -51,7 +51,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh complete accepted equipment without sales packaging for net reference-product mass. Normalize each reporting-period exchange by accepted net output mass to 1 kg; disclose whether included accessories are inside the net product mass. |
-| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter data in its original unit and convert kWh to MJ using exactly 1 kWh = 3.6 MJ. Record voltage level, grid geography, onsite generation treatment, and loss boundary. |
+| `energy_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter data in its original unit and convert kWh to MJ using exactly 1 kWh = 3.6 MJ. Record voltage level, grid geography, onsite generation treatment, and loss boundary. |
 | `water_mass_basis` | Process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records. When volume is metered, use a documented measured or supplier density for the reporting temperature; do not silently assume density. |
 | `bom_component_mass` | Materials, components, and packaging | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use supplier mass declarations or verified weighing. Distinguish supplied component mass from primary-material-equivalent mass and do not double-count both representations. |
 
@@ -197,7 +197,7 @@ Record this exchange only for projection-screen products using a polyester-based
 
 Record electricity consumed by site-performed fabrication, assembly, cleaning or conditioning, testing, and packing. Allocate shared meters using the rule in section 7.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or invoice-reconciled electricity attributable to the reporting process
 - Value mode: Foreground record (`foreground_record`)

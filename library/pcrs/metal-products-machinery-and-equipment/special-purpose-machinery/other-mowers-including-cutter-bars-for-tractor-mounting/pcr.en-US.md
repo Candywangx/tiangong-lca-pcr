@@ -53,7 +53,7 @@ Every required qualifier shall be declared in dataset metadata, process notes, t
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and mass-based exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net product mass by calibrated weighing or a controlled model BOM reconciled to weighing. Exclude transport packaging and include first-fill lubricant and attached saleable equipment. |
-| `energy_quantity` | Electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | The state-100 direct read of Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae` reports Net calorific value with this energy-property UUID and the energy unit group. Convert metered electricity using exactly 1 kWh = 3.6 MJ, retain the original kWh reading and conversion worksheet, and do not combine electricity with fuels. |
+| `energy_quantity` | Electricity, alternating current | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | The point-of-use AC flow `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca` uses Net calorific value with MJ as its reference unit. Convert metered electricity using exactly 1 kWh = 3.6 MJ, retain the original kWh reading and conversion worksheet, and do not combine electricity with fuels. |
 | `gas_volume` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State temperature and pressure reference conditions. Do not convert from mass without documented composition, density and reference conditions. |
 | `normalization` | All inventory rows | Row-specific property | Row-specific reference unit | Report each exchange per 1 kg net reference product and retain the absolute numerator and saleable-output denominator. |
 
@@ -292,7 +292,7 @@ For the bounded DM3605/DM3606/DM3607 frame-and-hitch configuration, record purch
 
 Record electricity used by cutting, forming, machining, welding, extraction and directly associated support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Allocated calibrated-meter consumption for the process and period.
 - Value mode: Foreground record (`foreground_record`)
@@ -490,7 +490,7 @@ Record fresh powder coating used on site. Document chemistry and do not relabel 
 
 Record electricity used by applicable cleaning, pretreatment, coating, ventilation and curing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Allocated calibrated-meter consumption for the applicable process and period.
 - Value mode: Foreground record (`foreground_record`)
@@ -568,7 +568,7 @@ Record direct fossil carbon dioxide from natural gas burned in this process; exc
 
 Record electricity used for final assembly, controlled final test and directly associated packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Allocated calibrated-meter consumption for the process and period.
 - Value mode: Foreground record (`foreground_record`)

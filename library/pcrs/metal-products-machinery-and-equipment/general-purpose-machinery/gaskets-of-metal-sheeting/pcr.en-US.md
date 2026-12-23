@@ -126,7 +126,7 @@ Record stainless sheet or strip only for lots whose declared construction uses i
 
 Record electricity metered or defensibly allocated to cutting, blanking, punching, edge finishing, local extraction, and associated controls.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for the sheet-preparation process, converted from kWh when necessary and corrected for the production-period output.
 - Value mode: Foreground record (`foreground_record`)
@@ -279,7 +279,7 @@ Record PTFE sheet or strip only when the declared gasket construction uses it; p
 
 Record electricity metered or defensibly allocated to forming, profiling, winding, welding when present, assembly, cleaning, inspection, extraction, and packing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for assembly and finishing, converted from kWh when necessary and corrected for production-period output.
 - Value mode: Foreground record (`foreground_record`)

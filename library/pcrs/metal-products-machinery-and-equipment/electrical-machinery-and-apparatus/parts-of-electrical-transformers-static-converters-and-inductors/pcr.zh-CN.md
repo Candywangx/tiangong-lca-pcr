@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 参考产品和质量行 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用干基净重；扣除可移除出货包装并单独报告。 |
-| `electricity_energy` | `electricity_input` | 净热值 `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留原始电表记录，按 1 kWh = 3.6 MJ 换算，并声明电网、电压和所含损耗。 |
+| `electricity_energy` | `electricity_input` | 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留原始电表记录，按 1 kWh = 3.6 MJ 换算，并声明电网、电压和所含损耗。 |
 | `gas_volume` | `natural_gas_input` | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明温度、压力、含湿量和标准/实际条件。 |
 | `industrial_gas_volume` | `industrial_oxygen_input` | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明纯度和参考条件。 |
 
@@ -229,7 +229,7 @@ sync_with: pcr.en-US.md
 
 包括适用的加工、装配、测试、通风和包装用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：分表电量换算为 MJ 并按因果关系分配
 - 数值来源模式：前景记录（`foreground_record`）

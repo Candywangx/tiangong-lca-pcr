@@ -53,7 +53,7 @@ Product and gate — The output row `weighing_machine_output`, normalized to 1 k
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product and normalization denominator | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net mass of the complete machine after factory testing and before external transport packaging. Exclude pallets and shipping boxes from the reference-product mass and record them as separate inputs. |
-| `electricity_energy` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and conversion records. Convert kWh to MJ using 1 kWh = 3.6 MJ and do not mix site generation with purchased electricity without separate disclosure. |
+| `electricity_energy` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and conversion records. Convert kWh to MJ using 1 kWh = 3.6 MJ and do not mix site generation with purchased electricity without separate disclosure. |
 | `gas_volume_conditions` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at the supplier or meter reference temperature and pressure and disclose those conditions; do not combine gases into one utility row. |
 | `mass_input_output_consistency` | materials, components, packaging, scrap, and waste alkaline liquor | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use as-received mass for purchased inputs and measured dispatched mass for outputs. Reconcile inventory and stock changes over the same reporting period before normalization. |
 
@@ -110,7 +110,7 @@ Record carbon steel sheet crossing the site boundary for in-house manufacture. K
 
 Record electrical energy consumed by cutting, forming, machining, welding, ventilation, and directly attributable fabrication auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered fabrication electricity allocated to conforming component output
 - Value mode: Calculated value (`calculated_value`)
@@ -226,7 +226,7 @@ Record sodium hydroxide crossing the foreground boundary for bath preparation or
 
 Record electricity used by bath heating, pumps, extraction, and directly attributable cleaning equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented equipment power multiplied by logged operating time
 - Value mode: Calculated value (`calculated_value`)
@@ -286,7 +286,7 @@ Record the populated controller assembly only for electronic weighing machines. 
 
 Record electricity consumed by assembly tools, instrument energisation, calibration benches, functional testing, and directly attributable packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented equipment power multiplied by logged operating time and allocated to conforming output
 - Value mode: Calculated value (`calculated_value`)

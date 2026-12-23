@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | 参考产品及所有质量归一化行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按包装状态申报一致地确定成品净质量。以已放行产品质量归一化批次总量；没有实测型号特定的件数-质量换算时不得直接使用件数。 |
-| `mu_electricity_conversion` | 装配与测试用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始能量记录，并按 1 kWh = 3.6 MJ 换算；不得把电力作为质量流。 |
+| `mu_electricity_conversion` | 装配与测试用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始能量记录，并按 1 kWh = 3.6 MJ 换算；不得把电力作为质量流。 |
 | `mu_scrap_mass` | 生产废物输出 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 必要时记录湿态/污染状态，并分别记录钢、ABS 塑料、装配印制线路板和纸板废物；仅扣除有文件证明且从未成为废物的退货。 |
 
 ## 5. 系统边界
@@ -171,8 +171,8 @@ sync_with: pcr.en-US.md
 
 记录用于装配、配置、功能/安全测试和包装的外购电力；共用电表须采用有依据的分配。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属于申报期的计量电力，换算为 MJ 后按已放行产品质量归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

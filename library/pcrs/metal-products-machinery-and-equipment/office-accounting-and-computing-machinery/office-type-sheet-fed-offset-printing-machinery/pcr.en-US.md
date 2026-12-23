@@ -129,7 +129,7 @@ Record the complete electronic control unit incorporated in the machine; rated v
 
 Record electrical energy used by final assembly, testing, inspection, and packing, including attributable idle and start-up energy during the covered production period.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: sub-metered energy or allocated site-meter energy attributable to one conforming machine
 - Value mode: Foreground record (`foreground_record`)

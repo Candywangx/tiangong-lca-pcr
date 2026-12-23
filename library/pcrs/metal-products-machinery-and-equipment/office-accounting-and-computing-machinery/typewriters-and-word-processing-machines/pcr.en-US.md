@@ -190,7 +190,7 @@ Include only when a separate power supply unit is installed; declare voltage, ra
 
 Measure electricity for receiving, assembly, adjustment, test and packing, including allocated facility overhead.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`

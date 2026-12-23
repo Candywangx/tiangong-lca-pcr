@@ -112,7 +112,7 @@ Received steel wire is the metallic feed assembled into strands and the finished
 
 Electricity drives stranding, closing or braiding, cutting, termination equipment, test equipment, ventilation, and packing within the declared meter boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to the reporting-period production, converted from kWh and normalized to conforming net product mass
 - Value mode: Calculated value (`calculated_value`)

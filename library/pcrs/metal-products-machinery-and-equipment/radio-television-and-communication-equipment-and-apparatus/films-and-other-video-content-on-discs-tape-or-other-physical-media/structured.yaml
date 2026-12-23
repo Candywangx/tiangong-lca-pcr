@@ -155,10 +155,10 @@ process_inventory:
       product:
         - row_id: edition_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "inclusion_condition: Always; attributable physical-edition preparation only Calculation — Metered preparation electricity allocated over documented released copies, converted to MJ and divided by final net carrier mass M."
           amount:
@@ -328,10 +328,10 @@ process_inventory:
             ranges: []
         - row_id: production_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "inclusion_condition: Always; declared replication or recording route Calculation — Metered line, test, standby and attributable cooling/compressed-air electricity converted to MJ / M; avoid overlapping meters."
           amount:
@@ -645,10 +645,10 @@ process_inventory:
             ranges: []
         - row_id: packing_electricity
           role: "Electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "inclusion_condition: Always where electricity is used for packing and wrapping Calculation — Metered packing electricity including attributable standby, converted to MJ / M."
           amount:
@@ -976,7 +976,7 @@ data_sources:
     used_for: "Original Approach, DVD system assumptions and Figure 1 verified; separates production, transport, viewing and devices. Historical US scenarios do not establish transferable empirical ranges."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5915cdb91d3836eb24841317c80ce1d0ec1025bede9f36812a28924035762882"
+  source_sha256: "sha256:74c24a53f9cac8170a35c7d876b4ace87531205dc3796dc284b4d3286a19a88c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5838"
@@ -1027,15 +1027,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35140"
+    - unit_id: "normative_35203"
       family: "allocation"
       span:
         start:
-          offset: 35140
+          offset: 35203
           line: 574
           column: 1
         end:
-          offset: 36525
+          offset: 36588
           line: 586
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nThese PCR bookkeeping rules use measured production records from section 8.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| al_subdivide | shared_operations | Prefer separate lot meters. Allocate residual shared electricity by measured machine time multiplied by representative power and reconcile to the meter; sales revenue is not the default driver. |  |\n| al_edition | edition_preparation | Spread physical-edition preparation over documented released copies in the actual campaign; reconcile repeat runs and revise the denominator. Do not assume unlimited future copies. |  |\n| al_tools | stamper_service | Allocate finished-stamper manufacture and retirement by identified tool and actual service shots, including failed copies. Their burden remains with accepted output. Disclose provisional remaining service for tools still in use. |  |\n| al_rework | internal_transfers | Keep rework energy and losses. Cancel internal DVD and clean-polycarbonate recirculation only in aggregate models, retaining reconciliation records. Only outgoing material is external waste. |  |\n| al_scrap | recovered_material | Record actual waste transfers and treatment without automatic avoided-virgin-material credit. Any separate recycling-credit scenario requires explicit boundaries and no overlap with upstream credits. |  |\n\n"
@@ -1055,11 +1055,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35140
+              offset: 35203
               line: 574
               column: 1
             end:
-              offset: 35180
+              offset: 35243
               line: 574
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1075,15 +1075,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44722"
+    - unit_id: "normative_44785"
       family: "validation"
       span:
         start:
-          offset: 44722
+          offset: 44785
           line: 626
           column: 1
         end:
-          offset: 46278
+          offset: 46341
           line: 638
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| val_identity | reference_flow | Require all qualifiers, positive accepted net mass and a recorded-video good; blank and software media cannot be the final reference. | `un-cpc-3-0-explanatory-notes-2025` |\n| val_route | inventory | Check one route per lot; replication materials and complete blank supply cannot both represent the same carrier manufacture. | `nist-sp-500-252-2003` |\n| val_rows | flow_identity | Each row is one atomic exchange with correct type, physical state, property, unit and compartment. Keep blank UUIDs explicitly unresolved; no silent proxy substitution. |  |\n| val_records | amounts | Require protocol-linked records, drivers, conversions and calculations. Reject unexplained negative quantities, missing conditional evidence and unsourced replacement defaults. |  |\n| val_balances | balances | Reconcile copy counts, carrier and packaging mass, wastes, tool stocks, water/argon balances, transfers and meters against documented uncertainty; no universal percentage tolerance is prescribed. |  |\n| val_quality | final_product | Require traceable content/readability tests and handling-damage records. Rejects and destroyed copies are excluded from saleable output. | `nist-sp-500-252-2003` |\n| val_claims | dataset_use | Disclose upstream coverage and excluded creative-production, distribution, use and end-of-life stages; prohibit viewing-service comparisons without compatible added modules. | `shehabi-video-streaming-2014` |\n\n"
@@ -1103,11 +1103,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44722
+              offset: 44785
               line: 626
               column: 1
             end:
-              offset: 44744
+              offset: 44807
               line: 626
               column: 23
           text: "## 9. Validation Rules"
@@ -1218,170 +1218,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35182
+          offset: 35245
           line: 576
           column: 1
         end:
-          offset: 35257
+          offset: 35320
           line: 576
           column: 76
     - pointer: "/allocation_rules/1"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35330
+          offset: 35393
           line: 580
           column: 1
         end:
-          offset: 35565
+          offset: 35628
           line: 580
           column: 236
     - pointer: "/allocation_rules/2"
       rule_id: "al_edition"
       identity_kind: "explicit"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35566
+          offset: 35629
           line: 581
           column: 1
         end:
-          offset: 35788
+          offset: 35851
           line: 581
           column: 223
     - pointer: "/allocation_rules/3"
       rule_id: "al_tools"
       identity_kind: "explicit"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35789
+          offset: 35852
           line: 582
           column: 1
         end:
-          offset: 36053
+          offset: 36116
           line: 582
           column: 265
     - pointer: "/allocation_rules/4"
       rule_id: "al_rework"
       identity_kind: "explicit"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 36054
+          offset: 36117
           line: 583
           column: 1
         end:
-          offset: 36284
+          offset: 36347
           line: 583
           column: 231
     - pointer: "/allocation_rules/5"
       rule_id: "al_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 36285
+          offset: 36348
           line: 584
           column: 1
         end:
-          offset: 36523
+          offset: 36586
           line: 584
           column: 239
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 44817
+          offset: 44880
           line: 630
           column: 1
         end:
-          offset: 45024
+          offset: 45087
           line: 630
           column: 208
     - pointer: "/validation_rules/1"
       rule_id: "val_route"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 45025
+          offset: 45088
           line: 631
           column: 1
         end:
-          offset: 45202
+          offset: 45265
           line: 631
           column: 178
     - pointer: "/validation_rules/2"
       rule_id: "val_rows"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 45203
+          offset: 45266
           line: 632
           column: 1
         end:
-          offset: 45405
+          offset: 45468
           line: 632
           column: 203
     - pointer: "/validation_rules/3"
       rule_id: "val_records"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 45406
+          offset: 45469
           line: 633
           column: 1
         end:
-          offset: 45613
+          offset: 45676
           line: 633
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "val_balances"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 45614
+          offset: 45677
           line: 634
           column: 1
         end:
-          offset: 45842
+          offset: 45905
           line: 634
           column: 229
     - pointer: "/validation_rules/5"
       rule_id: "val_quality"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 45843
+          offset: 45906
           line: 635
           column: 1
         end:
-          offset: 46038
+          offset: 46101
           line: 635
           column: 196
     - pointer: "/validation_rules/6"
       rule_id: "val_claims"
       identity_kind: "explicit"
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 46039
+          offset: 46102
           line: 636
           column: 1
         end:
-          offset: 46276
+          offset: 46339
           line: 636
           column: 238
   diagnostics:
@@ -1411,98 +1411,98 @@ normative_context:
           column: 348
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35140
+          offset: 35203
           line: 574
           column: 1
         end:
-          offset: 35180
+          offset: 35243
           line: 574
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35182
+          offset: 35245
           line: 576
           column: 1
         end:
-          offset: 35257
+          offset: 35320
           line: 576
           column: 76
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35330
+          offset: 35393
           line: 580
           column: 1
         end:
-          offset: 35565
+          offset: 35628
           line: 580
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35566
+          offset: 35629
           line: 581
           column: 1
         end:
-          offset: 35788
+          offset: 35851
           line: 581
           column: 223
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 35789
+          offset: 35852
           line: 582
           column: 1
         end:
-          offset: 36053
+          offset: 36116
           line: 582
           column: 265
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 36054
+          offset: 36117
           line: 583
           column: 1
         end:
-          offset: 36284
+          offset: 36347
           line: 583
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_35140"
+      unit_id: "normative_35203"
       source_span:
         start:
-          offset: 36285
+          offset: 36348
           line: 584
           column: 1
         end:
-          offset: 36523
+          offset: 36586
           line: 584
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44722"
+      unit_id: "normative_44785"
       source_span:
         start:
-          offset: 44722
+          offset: 44785
           line: 626
           column: 1
         end:
-          offset: 44744
+          offset: 44807
           line: 626
           column: 23
 projection_metadata:
@@ -1512,5 +1512,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5915cdb91d3836eb24841317c80ce1d0ec1025bede9f36812a28924035762882"
-  generated_content_sha256: "sha256:e0316dbba07f462760523a8f5ea48092edee8733c9bde8e41bb94e41b2d5d0d4"
+    sha256: "sha256:74c24a53f9cac8170a35c7d876b4ace87531205dc3796dc284b4d3286a19a88c"
+  generated_content_sha256: "sha256:6f9216218cae71c592b628b3259c08ce35301f12a59b40fd60cff5ce2a138407"

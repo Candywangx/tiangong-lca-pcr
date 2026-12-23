@@ -159,7 +159,7 @@ sync_with: pcr.en-US.md
 
 记录挤出、拉伸、萃取、涂布、干燥、收卷、通风及路线专用辅助设施的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）
@@ -389,7 +389,7 @@ sync_with: pcr.en-US.md
 
 记录混合、涂布、干燥、溶剂回收、辊压、分切、通风、分配给本路线的干燥房服务和检验用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）
@@ -632,7 +632,7 @@ sync_with: pcr.en-US.md
 
 记录混合、涂膏、固化、可选极板化成、切割、通风、控制和检验的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）

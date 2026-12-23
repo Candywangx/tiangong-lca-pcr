@@ -57,7 +57,7 @@ Quantity basis — 1 kg net woven fabric
 | `reference_net_mass` | Reference fabric | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report exactly 1 kg net fabric excluding core, film, pallet, and other packaging. Retain gross mass, tare, net mass, and scale record. |
 | `blend_composition_mass` | Fibre and yarn composition | Mass | kg and percent by mass | Determine each named fibre share on one declared moisture basis. The man-made staple-fibre share shall be below 85%, and wool plus named fine animal hair shall be the principal or sole blend partner. |
 | `fabric_area_mass` | Fabric construction | Mass and area | g/m2, kg, m2 | Retain roll length, usable width, measured mass, and mass-per-area test result. Convert area to mass only from lot-representative measurements. |
-| `utility_separation` | Electricity, steam, and natural gas | Carrier-specific property | kWh, MJ, or m3 | Record each carrier separately in its native metered unit. Do not merge electricity, purchased steam, and on-site fuel before inventory completion. |
+| `utility_separation` | Electricity, steam, and natural gas | Carrier-specific property | kWh, MJ, or m3 | Record each carrier separately in its native metered unit. Do not merge electricity, purchased steam, and on-site fuel before inventory completion. Retain the original electricity reading in kWh. When the AC electricity flow requires MJ, convert once using 1 kWh = 3.6 MJ. |
 | `water_balance` | Process-water use and wastewater | Water content (mass) or volume | kg or m3 | Record withdrawal, internal reuse, discharge, evaporation, and water carried in outputs separately. Internal reuse is not a new withdrawal. |
 | `chemical_recipe_mass` | Each sizing agent, dye, and auxiliary | Mass | kg | Record every purchased chemical substance or supplier formulation as its own atomic exchange with concentration and active-content basis; do not use a combined chemical total as an exchange. |
 
@@ -168,9 +168,8 @@ This card records the named atomic exchange crossing this process boundary when 
 
 This card records the named atomic exchange crossing this process boundary when the declared route applies; the linked foreground protocol supplies its amount.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — Product flow, Net calorific value / kWh
-- Flow property / unit: Net calorific value / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or submetered electricity attributable to warping, sizing, looms, compressed-air supply, humidification, and local support
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -330,9 +329,8 @@ This card records the named atomic exchange crossing this process boundary when 
 
 This card records the named atomic exchange crossing this process boundary when the declared route applies; the linked foreground protocol supplies its amount.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — Product flow, Net calorific value / kWh
-- Flow property / unit: Net calorific value / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or submetered finishing-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -588,9 +586,8 @@ This card records the named atomic exchange crossing this process boundary when 
 
 This card records the named atomic exchange crossing this process boundary when the declared route applies; the linked foreground protocol supplies its amount.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — Product flow, Net calorific value / kWh
-- Flow property / unit: Net calorific value / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or defensibly submeter-allocated electricity for inspection, rolling, cutting, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

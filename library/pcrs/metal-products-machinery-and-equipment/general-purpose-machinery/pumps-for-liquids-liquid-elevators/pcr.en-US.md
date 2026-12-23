@@ -56,7 +56,7 @@ Quantity basis — 1 kg net finished pump
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | finished pump reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net finished-pump mass after production testing and before shipment packaging; normalize all inventory exchanges to 1 kg net pump. |
 | `component_mass_conversion` | components recorded by item count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert item counts to mass only from product-specific BOM or weighing records; retain count, measured or specified unit mass, and conversion evidence. |
-| `electrical_energy_conversion` | purchased electricity used by foreground processes | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; disclose allocation where a meter serves other products. |
+| `electrical_energy_conversion` | purchased electricity used by foreground processes | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; disclose allocation where a meter serves other products. |
 | `test_water_mass_conversion` | production-test water and resulting wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass; when volume is metered, convert using measured density at stated conditions and retain volume, density, temperature, and conversion. Do not assume 1 kg/L without evidence. |
 | `performance_test_basis` | regulated or standards-tested pumps | declared test property | declared test unit | Keep test medium, duty point, head or pressure, flow, speed, impeller or displacement setting, test duration, and applicable standard together. For the subset covered by Commission Regulation (EU) No 547/2012, retain its clean-cold-water and BEP/PL/OL test basis. |
 
@@ -144,7 +144,7 @@ Record the shaft embodied in the delivered pump; do not substitute a wind-turbin
 
 Record metered electricity for machining, cleaning equipment, material handling, and other preparation operations inside this process only.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered component-preparation electricity allocated to released pump output
 - Value mode: Foreground record (`foreground_record`)
@@ -247,7 +247,7 @@ Record only lubricant remaining in the delivered pump or consumed by the assembl
 
 Record metered electricity for assembly tools, joining, handling, and assembly-line auxiliaries allocated to this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered pump-assembly electricity allocated to released pump output
 - Value mode: Foreground record (`foreground_record`)
@@ -294,7 +294,7 @@ Record make-up water crossing the site boundary for hydrostatic, leak, or perfor
 
 Record metered electricity supplied to the test rig, pump driver, instrumentation, and test-loop auxiliaries for production release tests.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered test electricity allocated to accepted tested pumps, net of separately measured recovered electricity if applicable
 - Value mode: Foreground record (`foreground_record`)

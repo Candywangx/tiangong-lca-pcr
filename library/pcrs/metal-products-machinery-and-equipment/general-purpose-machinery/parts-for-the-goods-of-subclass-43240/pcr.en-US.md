@@ -55,7 +55,7 @@ Product and gate — 1 kg of the declared covered part meeting all required qual
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `mr_reference_mass` | reference product and mass-based inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass of conforming covered parts at the declared market state. Exclude detachable transport fixtures and packaging from product mass. |
-| `mr_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record delivered electricity at the process meter; retain the source unit, conversion, and meter boundary. |
+| `mr_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Record delivered electricity at the process meter; retain the source unit, conversion, and meter boundary. |
 | `mr_gas_volume` | natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State metering reference temperature and pressure, gas basis, and whether volume is corrected to standard conditions. |
 | `mr_normalization` | all foreground amounts | row-specific property | row-specific reference unit | Normalize inputs and outputs by net mass of conforming parts from the same scope and period; retain gross production, rejects, rework, and inventory changes. |
 
@@ -116,7 +116,7 @@ Record this input only for the chromium-steel route; other material routes shall
 
 Record metered electricity used by machine tools and directly attributable auxiliary equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated delivered electricity for machining
 - Value mode: Foreground record (`foreground_record`)
@@ -213,7 +213,7 @@ Record furnace and directly attributable auxiliary electricity.
 
 Source basis — per kg of heat-treated covered part.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated delivered electricity for heat treatment
 - Value mode: Foreground record (`foreground_record`)

@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 
 记录切割、机加工、磨削、焊接、平衡和机械装配设备用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的分表电量由 kWh 转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
@@ -302,7 +302,7 @@ sync_with: pcr.en-US.md
 
 记录处理批次的炉、淬火系统和辅助设备用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的分表电量由 kWh 转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
@@ -473,7 +473,7 @@ sync_with: pcr.en-US.md
 
 记录调节器装配设备、液压动力单元、控制柜和验收试验用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的分表电量由 kWh 转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
@@ -536,7 +536,7 @@ sync_with: pcr.en-US.md
 
 记录尚未分配至其他过程的最终尺寸检验、无损检测、压力试验、平衡和放行设备用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的分表电量由 kWh 转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）

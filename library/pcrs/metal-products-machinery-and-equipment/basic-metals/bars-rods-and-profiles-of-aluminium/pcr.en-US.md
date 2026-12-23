@@ -58,7 +58,7 @@ Product and gate — The reference flow is the net solid-metal volume of conform
 | --- | --- | --- | --- | --- |
 | `reference_volume` | reference product | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Use net solid-metal volume, excluding hollow voids, packaging, and non-product attachments. Determine volume from accepted cross-section and length or divide verified net mass by documented alloy density. Normalize inventory quantities to 1 m3. |
 | `metal_mass` | billet input and aluminium scrap output | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use verified net mass. Exclude pallets, wraps, racks, and other packaging, and preserve the mass records used for metal-balance validation. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity and convert kWh to MJ using exactly 3.6 MJ per kWh; disclose voltage level, grid geography, contractual instrument treatment, and whether transformer losses are included. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity and convert kWh to MJ using exactly 3.6 MJ per kWh; disclose voltage level, grid geography, contractual instrument treatment, and whether transformer losses are included. |
 | `gas_volume` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report volume at the supplier or meter reference temperature and pressure and retain those conditions; do not compare volumes with different reference conditions without conversion. |
 | `water_mass` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured delivered mass or convert a measured volume using a documented temperature-appropriate density; exclude recirculation that does not cross the foreground boundary. |
 
@@ -120,7 +120,7 @@ Record electricity imported across the site boundary for billet heating, press d
 
 Source basis — per 1 m3 net solid-volume reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered imported electricity assigned to the production lot and converted according to `electricity_energy`
 - Value mode: Foreground record (`foreground_record`)

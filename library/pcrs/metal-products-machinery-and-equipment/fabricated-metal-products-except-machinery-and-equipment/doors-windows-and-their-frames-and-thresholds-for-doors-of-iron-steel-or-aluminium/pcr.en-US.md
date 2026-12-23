@@ -159,7 +159,7 @@ Record one ethylene-propylene-diene monomer rubber gasket exchange when this sea
 
 Record purchased electricity used by cutting, machining, forming, joining, assembly, inspection, extraction, and allocated supporting equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Sub-metered use or documented allocation from site meter records
 - Value mode: Foreground record (`foreground_record`)
@@ -298,7 +298,7 @@ Record powder coating only for a declared on-site powder-coating route; specify 
 
 Record electricity used by baths, pumps, ventilation, wastewater treatment, coating application, curing, drying, and allocated finishing-line support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Sub-metered finishing-line use or documented allocation from site meter records
 - Value mode: Foreground record (`foreground_record`)

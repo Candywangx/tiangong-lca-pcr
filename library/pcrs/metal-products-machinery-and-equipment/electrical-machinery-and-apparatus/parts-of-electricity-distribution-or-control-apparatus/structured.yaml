@@ -77,7 +77,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve the meter basis and convert kWh to MJ with 1 kWh = 3.6 MJ. Do not include upstream grid emissions as direct elementary flows."
   - id: gas_volume_basis
@@ -148,11 +148,11 @@ process_inventory:
             ranges: []
         - row_id: manufacturing_electricity_input
           role: "Purchased electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record electricity delivered to all included production and allocated site-support equipment. Exclude upstream generation emissions from direct outputs."
           amount:
             expression: "metered or production-accounted purchased electricity attributable to the lot"
@@ -571,7 +571,7 @@ data_sources:
     used_for: "Conditional electrolytic or chemical treatment boundary, water-based operations and associated activities"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3bda10a1d074aded44156c06335ed8c601b0354b2ab74642693a24c2300b3837"
+  source_sha256: "sha256:bae76453c02353ffca9447e32c638ce7f0ddfd22dfeffd7db58659d06b5a19a0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5965"
@@ -622,15 +622,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19541"
+    - unit_id: "normative_19562"
       family: "allocation"
       span:
         start:
-          offset: 19541
+          offset: 19562
           line: 306
           column: 1
         end:
-          offset: 20509
+          offset: 20530
           line: 315
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared lines and services | First avoid allocation through lot-, line- or equipment-level metering and subdivision. | |\n| `allocation_physical` | unavoidable shared exchanges | Allocate using a documented causal physical driver such as machine time, metered energy, processed mass, bath loading or occupied volume; do not default to revenue. | |\n| `allocation_scrap` | recoverable scrap | Report gross inputs and gross scrap outputs without netting. Declare the end-of-waste boundary and recycling method; do not credit avoided production inside this foreground inventory unless explicitly required by goal and scope. | |\n| `allocation_quality` | family datasets | Allow production-weighted family averages only for sufficiently homogeneous functions, specifications, materials and routes; otherwise publish separate datasets. | |\n\n"
@@ -650,11 +650,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19541
+              offset: 19562
               line: 306
               column: 1
             end:
-              offset: 19581
+              offset: 19602
               line: 306
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -670,15 +670,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26265"
+    - unit_id: "normative_26286"
       family: "validation"
       span:
         start:
-          offset: 26265
+          offset: 26286
           line: 350
           column: 1
         end:
-          offset: 27474
+          offset: 27495
           line: 362
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference flow | Confirm one 1 kg CPC 46220 reference output and all required qualifiers. | `un-cpc-3-0-structure-2025` |\n| `validate_atomic_rows` | inventory | Confirm every selected flow is one atomic exchange; reject umbrella material, energy, utility, packaging, waste or emission rows. | |\n| `validate_applicability` | conditional exchanges | Require a collected value or documented not-applicable determination tied to the route. | `eu-jrc-stm-bref-2006` |\n| `validate_mass_balance` | foreground manufacturing | Check accepted output plus wastes against mass inputs on consistent bases; investigate differences. | |\n| `validate_energy_boundary` | electricity and fuels | Keep purchased electricity and on-site fuel separate; report only foreground direct combustion emissions as elementary outputs. | |\n| `validate_uuid_semantics` | UUID rows | Reconfirm state-100 identity, names, flow type, classification, property, unit group, state and general comment. | |\n| `validate_unresolved` | UUID and range gaps | Keep gaps visible; never substitute proxy UUIDs or invented ranges. | |\n\n"
@@ -698,11 +698,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26265
+              offset: 26286
               line: 350
               column: 1
             end:
-              offset: 26287
+              offset: 26308
               line: 350
               column: 23
           text: "## 9. Validation Rules"
@@ -761,144 +761,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_19541"
+      unit_id: "normative_19562"
       source_span:
         start:
-          offset: 19654
+          offset: 19675
           line: 310
           column: 1
         end:
-          offset: 19796
+          offset: 19817
           line: 310
           column: 143
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_19541"
+      unit_id: "normative_19562"
       source_span:
         start:
-          offset: 19797
+          offset: 19818
           line: 311
           column: 1
         end:
-          offset: 20022
+          offset: 20043
           line: 311
           column: 226
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_19541"
+      unit_id: "normative_19562"
       source_span:
         start:
-          offset: 20023
+          offset: 20044
           line: 312
           column: 1
         end:
-          offset: 20298
+          offset: 20319
           line: 312
           column: 276
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_quality"
       identity_kind: "explicit"
-      unit_id: "normative_19541"
+      unit_id: "normative_19562"
       source_span:
         start:
-          offset: 20299
+          offset: 20320
           line: 313
           column: 1
         end:
-          offset: 20507
+          offset: 20528
           line: 313
           column: 209
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 26360
+          offset: 26381
           line: 354
           column: 1
         end:
-          offset: 26506
+          offset: 26527
           line: 354
           column: 147
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 26507
+          offset: 26528
           line: 355
           column: 1
         end:
-          offset: 26679
+          offset: 26700
           line: 355
           column: 173
     - pointer: "/validation_rules/2"
       rule_id: "validate_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 26680
+          offset: 26701
           line: 356
           column: 1
         end:
-          offset: 26847
+          offset: 26868
           line: 356
           column: 168
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 26848
+          offset: 26869
           line: 357
           column: 1
         end:
-          offset: 27006
+          offset: 27027
           line: 357
           column: 159
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 27007
+          offset: 27028
           line: 358
           column: 1
         end:
-          offset: 27193
+          offset: 27214
           line: 358
           column: 187
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 27194
+          offset: 27215
           line: 359
           column: 1
         end:
-          offset: 27352
+          offset: 27373
           line: 359
           column: 159
     - pointer: "/validation_rules/6"
       rule_id: "validate_unresolved"
       identity_kind: "explicit"
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 27353
+          offset: 27374
           line: 360
           column: 1
         end:
-          offset: 27472
+          offset: 27493
           line: 360
           column: 120
   diagnostics:
@@ -928,26 +928,26 @@ normative_context:
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19541"
+      unit_id: "normative_19562"
       source_span:
         start:
-          offset: 19541
+          offset: 19562
           line: 306
           column: 1
         end:
-          offset: 19581
+          offset: 19602
           line: 306
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26265"
+      unit_id: "normative_26286"
       source_span:
         start:
-          offset: 26265
+          offset: 26286
           line: 350
           column: 1
         end:
-          offset: 26287
+          offset: 26308
           line: 350
           column: 23
 projection_metadata:
@@ -957,5 +957,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3bda10a1d074aded44156c06335ed8c601b0354b2ab74642693a24c2300b3837"
-  generated_content_sha256: "sha256:2894508ab5d00b95aa33fdd47c658d2b78eff5f30ceb48c90385192b3cec0191"
+    sha256: "sha256:bae76453c02353ffca9447e32c638ce7f0ddfd22dfeffd7db58659d06b5a19a0"
+  generated_content_sha256: "sha256:b8e01e1a42f196c48653809a40b676162973cabb80c04c7d4a4b294c80410376"

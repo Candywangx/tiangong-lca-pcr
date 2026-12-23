@@ -158,7 +158,7 @@ Record metered electricity used by frame cutting, moulding, machining, joining, 
 
 Source basis — per measured kg of frame output transferred to final assembly.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or an allocation from a reconciled meter using documented machine time and power
 - Value mode: Foreground record (`foreground_record`)
@@ -346,7 +346,7 @@ Record electricity used for moulding, generating, polishing, cleaning, drying, c
 
 Source basis — per measured kg of conforming finished-lens output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or reconciled equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
@@ -494,7 +494,7 @@ Record the measured mass of purchased or internally transferred finished lenses 
 
 Record electricity for edging performed at assembly, mounting, cleaning, inspection, and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or reconciled equipment-level calculation for the final process
 - Value mode: Foreground record (`foreground_record`)

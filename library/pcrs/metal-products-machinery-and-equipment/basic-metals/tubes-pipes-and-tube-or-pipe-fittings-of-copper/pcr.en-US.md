@@ -56,7 +56,7 @@ Product and gate — `ref_copper_tubing`
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and all copper-bearing material balances | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report dry or as-delivered mass consistently, state the basis, and normalize net accepted product to 1,000 kg. Exclude offcuts, rejects, and packaging from reference-product mass. |
 | `gas_volume_conditions` | Natural gas, nitrogen gas, and any later verified hydrogen-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered volume and disclose pressure, temperature, and standard/base conditions; convert all gas records to one declared reference condition before aggregation. |
-| `electricity_energy` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh in raw records and convert to MJ with the disclosed exact conversion; do not add upstream generation emissions as direct foreground emissions. |
+| `electricity_energy` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh in raw records and convert to MJ with the disclosed exact conversion; do not add upstream generation emissions as direct foreground emissions. |
 | `water_mass` | Process-water inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | If water is metered by volume, convert with a documented density and temperature basis; report only fresh makeup crossing the site boundary, not internal recirculation. |
 
 ## 5. System Boundary
@@ -150,7 +150,7 @@ Record purchased electricity delivered to extrusion, piercing, rolling, drawing,
 
 Source basis — per 1,000 kg net accepted product output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: route-attributed metered electricity, with documented allocation where a meter is shared
 - Value mode: Foreground record (`foreground_record`)
@@ -321,7 +321,7 @@ Record electricity for annealing auxiliaries, degreasing, pickling, rinsing, dry
 
 Source basis — per 1,000 kg net product treated.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributed to included finishing operations
 - Value mode: Foreground record (`foreground_record`)

@@ -95,7 +95,7 @@ measurement_rules:
     applies_to: "electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered electrical energy and convert from kWh using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, and allocation method."
   - id: mu_gas_volume
@@ -222,11 +222,11 @@ process_inventory:
             ranges: []
         - row_id: finish_electricity
           role: "Finishing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record electricity supplied to pretreatment pumps, ventilation, powder application, and curing equipment."
           amount:
             expression: "Submetered electricity or documented equipment-runtime allocation"
@@ -612,11 +612,11 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Assembly electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record electricity for assembly tools, soldering, local extraction, and assembly-line support equipment."
           amount:
             expression: "Submetered electricity or documented runtime allocation to the declared product"
@@ -717,11 +717,11 @@ process_inventory:
             ranges: []
         - row_id: testing_electricity
           role: "Testing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
-          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record electricity used for burn-in, electrical safety, photometric, sign illumination, and packing equipment."
           amount:
             expression: "Submetered test and packing electricity or documented test-power × duration allocation"
@@ -1137,7 +1137,7 @@ data_sources:
     used_for: "Functional definition and mechanical, optical, electrical, and electronic luminaire component types."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:235ba0d4733a166775febebaedc5e4dde437ede29fac57ee77094069bdedc01d"
+  source_sha256: "sha256:d69b84de5f5cd78258bf19d273c00bd09b1889bd06c6540db62e02abaf18199c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7360"
@@ -1188,15 +1188,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36077"
+    - unit_id: "normative_36140"
       family: "allocation"
       span:
         start:
-          offset: 36077
+          offset: 36140
           line: 694
           column: 1
         end:
-          offset: 37355
+          offset: 37418
           line: 704
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | shared manufacturing lines | Prefer subdivision, submetering, job records, or equipment-runtime records before allocation. | `pep-ecopassport-psr-0014-2023` |\n| `al_physical` | residual shared inputs and outputs | Allocate unresolved shared foreground quantities by a documented physical driver that causes the burden, such as machine time, coated surface area, test duration, or mass throughput. | `pep-ecopassport-psr-0014-2023` |\n| `al_mass_fallback` | co-products without a better causal driver | Apply output-mass allocation only when subdivision and a more specific physical relationship are not feasible; disclose all allocated products and the factor. | `pep-ecopassport-psr-0014-2023` |\n| `al_scrap` | production scrap and recovered material | Record scrap mass and its actual treatment or recycling input without avoided-burden credit inside the foreground gate; any substitution credit belongs to a separately declared downstream model. | `us-doe-led-lca-part2-2012` |\n| `al_rework` | reworked units | Keep rework materials and energy in the foreground numerator and count only the finally accepted item in the reference output. |  |\n\n"
@@ -1216,11 +1216,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36077
+              offset: 36140
               line: 694
               column: 1
             end:
-              offset: 36117
+              offset: 36180
               line: 694
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1236,15 +1236,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46958"
+    - unit_id: "normative_47021"
       family: "validation"
       span:
         start:
-          offset: 46958
+          offset: 47021
           line: 745
           column: 1
         end:
-          offset: 48904
+          offset: 48967
           line: 758
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference` | reference flow | Verify exactly 1 kg of accepted finished product, matching model/BOM/packaging revision, is the quantitative reference and that item count and packaging mass are declared. | `un-cpc-3-structure-2025` |\n| `vr_scope` | product identity | Confirm the declared product is within the covered product list and is not a vehicle/cycle lamp, public-space/thoroughfare fitting, separate light source, Christmas-tree set, separately classified LED-only luminaire, or part. | `un-cpc-3-structure-2025` |\n| `vr_component_set` | sale configuration | Confirm included light source, control gear, battery, mounting parts, fuel reservoir, wick, sign panel, and packaging match the product actually sold. | `pep-ecopassport-psr-0014-2023`, `us-doe-luminaires-definition` |\n| `vr_atomic_flows` | process inventory | Reject any row that combines materials, utilities, fuels, packaging, wastes, or emissions; every selected flow must denote one atomic exchange. |  |\n| `vr_balance` | foreground processes | Reconcile material inputs, internal transfers, product, rework, inventory change, and segregated wastes; investigate unexplained imbalance before publication. |  |\n| `vr_energy` | electricity and natural gas | Check meter period, production denominator, unit conversion, grid geography, gas reference conditions, and allocation driver. |  |\n| `vr_conditional` | conditional processes and rows | Require an explicit applicability result for finishing, LED module, control gear, battery, fuel reservoir, wick, sign panel, and each packaging component. |  |\n| `vr_comparability` | downstream use | Reject comparative claims based only on mass; require compatible light output or illuminated function, lifetime, operating pattern, product state, and system boundary. | `pep-ecopassport-psr-0014-2023`, `us-doe-led-lca-part2-2012` |\n\n"
@@ -1264,11 +1264,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46958
+              offset: 47021
               line: 745
               column: 1
             end:
-              offset: 46980
+              offset: 47043
               line: 745
               column: 23
           text: "## 9. Validation Rules"
@@ -1340,170 +1340,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 36190
+          offset: 36253
           line: 698
           column: 1
         end:
-          offset: 36367
+          offset: 36430
           line: 698
           column: 178
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical"
       identity_kind: "explicit"
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 36368
+          offset: 36431
           line: 699
           column: 1
         end:
-          offset: 36641
+          offset: 36704
           line: 699
           column: 274
     - pointer: "/allocation_rules/2"
       rule_id: "al_mass_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 36642
+          offset: 36705
           line: 700
           column: 1
         end:
-          offset: 36904
+          offset: 36967
           line: 700
           column: 263
     - pointer: "/allocation_rules/3"
       rule_id: "al_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 36905
+          offset: 36968
           line: 701
           column: 1
         end:
-          offset: 37188
+          offset: 37251
           line: 701
           column: 284
     - pointer: "/allocation_rules/4"
       rule_id: "al_rework"
       identity_kind: "explicit"
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 37189
+          offset: 37252
           line: 702
           column: 1
         end:
-          offset: 37353
+          offset: 37416
           line: 702
           column: 165
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 47053
+          offset: 47116
           line: 749
           column: 1
         end:
-          offset: 47290
+          offset: 47353
           line: 749
           column: 238
     - pointer: "/validation_rules/1"
       rule_id: "vr_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 47291
+          offset: 47354
           line: 750
           column: 1
         end:
-          offset: 47580
+          offset: 47643
           line: 750
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "vr_component_set"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 47581
+          offset: 47644
           line: 751
           column: 1
         end:
-          offset: 47843
+          offset: 47906
           line: 751
           column: 263
     - pointer: "/validation_rules/3"
       rule_id: "vr_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 47844
+          offset: 47907
           line: 752
           column: 1
         end:
-          offset: 48034
+          offset: 48097
           line: 752
           column: 191
     - pointer: "/validation_rules/4"
       rule_id: "vr_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 48035
+          offset: 48098
           line: 753
           column: 1
         end:
-          offset: 48238
+          offset: 48301
           line: 753
           column: 204
     - pointer: "/validation_rules/5"
       rule_id: "vr_energy"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 48239
+          offset: 48302
           line: 754
           column: 1
         end:
-          offset: 48415
+          offset: 48478
           line: 754
           column: 177
     - pointer: "/validation_rules/6"
       rule_id: "vr_conditional"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 48416
+          offset: 48479
           line: 755
           column: 1
         end:
-          offset: 48629
+          offset: 48692
           line: 755
           column: 214
     - pointer: "/validation_rules/7"
       rule_id: "vr_comparability"
       identity_kind: "explicit"
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 48630
+          offset: 48693
           line: 756
           column: 1
         end:
-          offset: 48902
+          offset: 48965
           line: 756
           column: 273
   diagnostics:
@@ -1533,26 +1533,26 @@ normative_context:
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36077"
+      unit_id: "normative_36140"
       source_span:
         start:
-          offset: 36077
+          offset: 36140
           line: 694
           column: 1
         end:
-          offset: 36117
+          offset: 36180
           line: 694
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46958"
+      unit_id: "normative_47021"
       source_span:
         start:
-          offset: 46958
+          offset: 47021
           line: 745
           column: 1
         end:
-          offset: 46980
+          offset: 47043
           line: 745
           column: 23
 projection_metadata:
@@ -1562,5 +1562,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:235ba0d4733a166775febebaedc5e4dde437ede29fac57ee77094069bdedc01d"
-  generated_content_sha256: "sha256:65ee8fe0b846864067f4d5246d05f59392c8a9286b634416de9126a785781f58"
+    sha256: "sha256:d69b84de5f5cd78258bf19d273c00bd09b1889bd06c6540db62e02abaf18199c"
+  generated_content_sha256: "sha256:f31fad6d9aded056d927339df629be783766e1afaf714483a42acace606d509d"

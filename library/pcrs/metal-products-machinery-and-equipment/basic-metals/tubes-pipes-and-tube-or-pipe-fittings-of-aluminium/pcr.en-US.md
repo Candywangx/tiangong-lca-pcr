@@ -54,7 +54,7 @@ Product and gate — Net accepted product mass at the producing factory gate
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | accepted reference product and all aluminium material balance rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass after removal of packaging, transferable racks, process scrap, and rejected product; scale the accepted output to exactly 1,000 kg. |
 | `gas_volume_basis` | natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered gas volume at the supplier or meter reference temperature and pressure; disclose those reference conditions and do not combine gas volume with energy without a documented conversion. |
-| `electricity_energy_basis` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before conversion; when converting kWh to MJ, use 1 kWh = 3.6 MJ and disclose whether transformer and on-site distribution losses are included. |
+| `electricity_energy_basis` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before conversion; when converting kWh to MJ, use 1 kWh = 3.6 MJ and disclose whether transformer and on-site distribution losses are included. |
 | `solution_active_mass` | sodium hydroxide and sulfuric acid solutions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record delivered solution mass and concentration separately; report both as-received solution mass and calculated active-substance mass without substituting one for the other. |
 
 ## 5. System Boundary
@@ -132,7 +132,7 @@ Record metered purchased electricity used by included forming, welding, drawing,
 
 Source basis — per 1,000 kg accepted reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for included operations, allocated to accepted output and converted under `electricity_energy_basis`
 - Value mode: Foreground record (`foreground_record`)

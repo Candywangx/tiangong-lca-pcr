@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 将所有清单归一化为 1 kg 合格成品仪器；参考产品质量不含运输包装。 |
 | `component_mass_consistency` | 产品流和废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用实测质量或有文件依据的供应商质量将组件、化学品和废物记录换算为 kg，并披露件数到质量的换算。 |
-| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按 1 kWh = 3.6 MJ 将电表 kWh 换算为 MJ；保留原始表计单位、电网地域、电压和分配依据。 |
+| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按 1 kWh = 3.6 MJ 将电表 kWh 换算为 MJ；保留原始表计单位、电网地域、电压和分配依据。 |
 | `solvent_mass_balance` | 异丙醇清洗 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在同一期间核对异丙醇投入、回收溶剂、废溶剂、库存留存和量化空气排放，并说明余额及不确定性。 |
 
 ## 5. 系统边界
@@ -184,7 +184,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 装配仪器输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量，或按装配区电表进行有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
@@ -321,7 +321,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 合格已校准仪器输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量，或按测试区电表进行有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）

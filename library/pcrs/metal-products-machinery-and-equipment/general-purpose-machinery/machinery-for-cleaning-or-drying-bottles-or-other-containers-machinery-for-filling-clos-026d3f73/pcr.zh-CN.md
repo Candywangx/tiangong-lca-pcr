@@ -205,7 +205,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每1,000 kg净验收合格机械。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：可归属计量电力由kWh换算
 - 数值来源模式：前景记录（`foreground_record`）
@@ -370,7 +370,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每1,000 kg净验收合格机械。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电力或装配区有记录的物理分配量
 - 数值来源模式：前景记录（`foreground_record`）
@@ -393,7 +393,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每1,000 kg净验收合格机械。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：所声明测试协议的计量能源
 - 数值来源模式：前景记录（`foreground_record`）

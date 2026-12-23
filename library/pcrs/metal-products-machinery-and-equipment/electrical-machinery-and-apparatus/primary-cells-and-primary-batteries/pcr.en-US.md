@@ -56,7 +56,7 @@ Product and gate — One sale-ready item of the declared primary cell or primary
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | Reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count only conforming, sale-ready items. Declare the number of cells in every multi-cell battery and do not treat one cell and one multi-cell battery as equivalent items. |
 | `material_mass` | Material and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report net as-delivered mass crossing the foreground boundary. Record concentration, moisture, coating, alloy, and purity separately; do not silently convert solution mass to dry substance mass. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its source unit and convert to MJ with a documented conversion factor; declare voltage level, grid geography, supplier mix where used, and included distribution losses. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its source unit and convert to MJ with a documented conversion factor; declare voltage level, grid geography, supplier mix where used, and included distribution losses. |
 | `performance_capacity` | Rated capacity qualifier | Declared capacity measure | Ah, mAh, or Wh | Capacity is valid only with the discharge current or load, duty cycle, test temperature, and end-point voltage. Do not compare capacity values with different test conditions without an explicit conversion or test model. |
 
 ## 5. System Boundary
@@ -262,8 +262,8 @@ Record water supplied across the foreground boundary for material preparation or
 
 Record metered electricity delivered to material preparation, forming, assembly, sealing, testing, marking, packaging, and allocated auxiliary systems.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered net purchased electricity assigned to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

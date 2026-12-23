@@ -56,7 +56,7 @@ Quantity basis — Product-specific net mass of one finished appliance, measured
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product and mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net mass of the finished appliance after final testing and before packaging; report accessory and packaging masses separately. |
 | `count_to_mass` | components or cells recorded by item count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to kg with product-specific measured unit mass and retain count, unit-mass sample, and conversion records; do not apply a generic count-to-mass factor. |
-| `electrical_energy` | assembly, sterilization, and use-stage charging electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; preserve meter boundary, voltage level, grid geography, and loss boundary. |
+| `electrical_energy` | assembly, sterilization, and use-stage charging electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Record metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; preserve meter boundary, voltage level, grid geography, and loss boundary. |
 | `service_life_normalization` | conditional use and end-of-life stages | Mass and declared appliance count | kg and item | Scale use-stage exchanges to the declared number of appliance units, duty cycle, replacement schedule, and expected service life; report all four parameters. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
@@ -178,7 +178,7 @@ Record zinc-air primary button cells supplied with the appliance but not include
 
 Record electricity crossing the final-assembly and testing meter boundary. Exclude upstream electricity already embedded in purchased component datasets.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered assembly and test electricity allocated to conforming appliance output using the rule in section 7
 - Value mode: Calculated value (`calculated_value`)
@@ -310,7 +310,7 @@ Record metered electricity for on-site sterilization, aeration, and abatement eq
 
 Source basis — per kg net sterile appliance released.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to released sterile appliance output by cycle load
 - Value mode: Calculated value (`calculated_value`)
@@ -362,7 +362,7 @@ Record delivered electricity only for a rechargeable appliance during the declar
 
 Source basis — per declared appliance use cycle and expected service life.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured or product-specific charging energy per cycle multiplied by documented charging cycles over declared service life
 - Value mode: Calculated value (`calculated_value`)

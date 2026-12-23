@@ -253,8 +253,8 @@ Record the mass of power, signal, and communication cable supplied with the robo
 Record electricity attributable to fabrication, assembly, software loading, functional and safety testing, cleaning,
 and packaging. Upstream grid emissions are represented by the linked electricity dataset, not as direct emissions.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Inclusion condition: Always include measured or allocation-supported purchased electricity.
 - Amount rule: Submetered consumption or justified shared-meter allocation for the reporting period
 - Value mode: Foreground record (`foreground_record`)

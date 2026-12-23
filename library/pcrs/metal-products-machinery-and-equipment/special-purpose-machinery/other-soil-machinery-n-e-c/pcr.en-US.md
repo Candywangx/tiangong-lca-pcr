@@ -143,7 +143,7 @@ Record supplied carbon dioxide product only when used as a welding shielding gas
 
 Record purchased electricity consumed by cutting, forming, machining, welding, ventilation and related fabrication equipment within this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated site-meter electricity using documented machine-hours and rated or measured loads
 - Value mode: Foreground record (`foreground_record`)
@@ -326,7 +326,7 @@ Record process water only when aqueous cleaning, pretreatment or rinsing is actu
 
 Record purchased electricity used by pretreatment pumps, application equipment, ventilation, abatement, flash-off and curing equipment assigned to the included coating route.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-submetered electricity; otherwise an allocation of reconciled coating-area electricity using measured equipment load and operating time, kept separate from fabrication and final assembly
 - Value mode: Foreground record (`foreground_record`)
@@ -693,7 +693,7 @@ Record only the declared 1/8 inch hair cotter pin used to retain the hitch pin.
 
 Record purchased electricity used for assembly tools, material handling assigned to the product, test rigs, ventilation and release inspection.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented allocation of site-meter electricity to assembly and testing
 - Value mode: Foreground record (`foreground_record`)

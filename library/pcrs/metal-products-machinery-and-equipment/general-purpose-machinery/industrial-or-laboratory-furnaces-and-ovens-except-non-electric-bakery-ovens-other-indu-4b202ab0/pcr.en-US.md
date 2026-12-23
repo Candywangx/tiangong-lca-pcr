@@ -234,7 +234,7 @@ Record metered electricity attributable to material preparation, fabrication, as
 
 Source basis — per 1,000 kg net complete equipment output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered product-line or equipment-order electricity, or a documented allocation from site meters using causal machine-hours or measured loads
 - Value mode: Foreground record (`foreground_record`)

@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `mu_reference_net_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量不含包装的验收合格产品净质量；将全部过程交换归一化至 1 kg 验收合格产品。 |
 | `mu_material_mass` | 材料、中间品、废料和废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按每个流所声明的一致干基/接收态称重；核对坯料投入、产品、废料、废物和库存变化。 |
-| `mu_electricity` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始能量单位，并一致换算为所选 TianGong 流的 MJ；记录换算和电表边界。 |
+| `mu_electricity` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始能量单位，并一致换算为所选 TianGong 流的 MJ；记录换算和电表边界。 |
 | `mu_water_and_solutions` | 工艺用水、废水和水性槽液行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先直接测量质量；如测量体积，则记录温度、密度来源和换算，并将补加水与配方化学品分开。 |
 | `mu_packaging_separation` | 包装投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分别测量每个包装组件，并从 1 kg 产品净质量参考量中排除全部包装质量。 |
 
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 
 计量切割、铣削、车削、磨削、抛光、泵和机加工边界内直接归属辅助设备的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于产品批次的电表计量或分表分配电能
 - 数值来源模式：前景记录（`foreground_record`）
@@ -236,9 +236,9 @@ sync_with: pcr.en-US.md
 
 ###### 成形及表面处理用电力（`input_surface_electricity`）
 
-条件过程存在时，纳入可直接归属的成形设备、槽液循环、整流、泵、漂洗和干燥用电。
+条件过程存在时，纳入可直接归属的成形设备、槽液循环、整流、泵、漂洗和干燥用电。整流用电按整流器交流输入端计量，避免重复计入直流输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于处理产品的计量或分表分配电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -436,7 +436,7 @@ sync_with: pcr.en-US.md
 
 计量可直接归属于装配工具、检验、功能测试和包装设备的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于验收合格产品的计量或分表分配电力
 - 数值来源模式：前景记录（`foreground_record`）

@@ -158,7 +158,7 @@ Record only when silicone becomes a retained liner, interface or prosthetic comp
 
 Record energy for cutting, machining, molding, additive fabrication and local extraction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated operating time
 - Value mode: Foreground record (`foreground_record`)
@@ -296,7 +296,7 @@ Record pure sodium-hydroxide mass only when used by the declared cleaning route.
 
 Record energy for finishing, cleaning, drying and assembly equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated operating time
 - Value mode: Foreground record (`foreground_record`)
@@ -359,7 +359,7 @@ Record only when directly combusted in foreground furnaces, ovens or thermal oxi
 
 Record electricity for thermal equipment and dedicated controls.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated time
 - Value mode: Foreground record (`foreground_record`)
@@ -426,7 +426,7 @@ Record energy for chamber, aeration and dedicated abatement equipment.
 
 Source basis — per 1 kg released sterilization-load product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity allocated by released load mass
 - Value mode: Foreground record (`foreground_record`)
@@ -506,7 +506,7 @@ Record the corrugated box in the declared sales or distribution packaging.
 
 Record energy for inspection, packaging, labeling and dedicated controlled environment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated time
 - Value mode: Foreground record (`foreground_record`)

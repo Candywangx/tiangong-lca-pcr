@@ -97,7 +97,7 @@ Product and gate — The normalized output `reference_scrap_output` from `gradin
 
 Electricity crosses the process boundary for weighing, analysis, conveyors, lighting, and powered sorting equipment. Record the metered or defensibly submetered energy attributable to accepted lots.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to receiving, characterization, and sorting
 - Value mode: Foreground record (`foreground_record`)
@@ -175,7 +175,7 @@ This row transfers the measured sorting-stage intermediate only when mechanical 
 
 Electricity crosses the boundary for the actually used cutting, shearing, shredding, screening, conveying, or physical separation equipment. Record zero only when the conditional process is not included, and document that route decision.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or submetered electricity for the included preparation campaign
 - Value mode: Foreground record (`foreground_record`)
@@ -283,7 +283,7 @@ This interstage transfer is the prepared scrap supplied to final grading. When m
 
 Electricity crosses the boundary for final analysis, weighing, consolidation, conveying, and loading equipment. Allocate shared meter data using an auditable operating-time, throughput, or submeter basis.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or allocated electricity attributable to the dispatch lot
 - Value mode: Foreground record (`foreground_record`)

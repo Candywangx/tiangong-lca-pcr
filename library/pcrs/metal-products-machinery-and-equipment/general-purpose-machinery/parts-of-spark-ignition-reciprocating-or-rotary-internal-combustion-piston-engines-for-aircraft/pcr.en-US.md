@@ -56,7 +56,7 @@ Quantity basis — 1 kg net accepted product
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use the net mass of accepted parts after final processing and before excluded transport packaging. Normalize all inventory quantities to 1 kg accepted product. |
 | `accepted_product_mass` | production batches | Mass | kg | Determine accepted product mass from calibrated scales or part-count multiplied by a controlled, current measured mass per part number; exclude rejected parts and samples not released as product. |
-| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its recorded unit and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not mix electricity with fuel energy. |
+| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its recorded unit and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not mix electricity with fuel energy. |
 | `gas_volume_conditions` | natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gas volume and disclose the temperature, pressure, dry/wet basis, and any standard-volume conversion used. |
 | `aqueous_mass_conversion` | process water and aqueous wastewater | Mass | kg | Prefer measured mass. When only volume is available, convert with a measured or documented density applicable to the stream and reporting conditions, and retain both the original volume and density evidence. |
 
@@ -130,7 +130,7 @@ Record the measured mass of the exact alloy-steel forging grade entering machini
 
 Record electrical energy delivered to machine tools, chip and fluid handling, and in-boundary cleaning equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time and allocated under section 7
 - Value mode: Foreground record (`foreground_record`)
@@ -268,7 +268,7 @@ Record gaseous natural gas burned in an in-boundary furnace only when the declar
 
 Record electricity supplied to electric furnaces, furnace auxiliaries, quench circulation, and controls when in boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time and allocated under section 7
 - Value mode: Foreground record (`foreground_record`)
@@ -344,9 +344,9 @@ Record only direct fossil CO2 from in-boundary fuel combustion; upstream electri
 
 ###### Surface-treatment electricity (`surface_treatment_electricity`)
 
-Record electricity supplied to rectifiers, bath heating, ventilation, pumps, and in-boundary emission controls for the declared route.
+Record electricity supplied to rectifiers, bath heating, ventilation, pumps, and in-boundary emission controls for the declared route. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity assigned to the declared parts and treatment batches
 - Value mode: Foreground record (`foreground_record`)
@@ -454,7 +454,7 @@ Record the combined aqueous discharge transferred from the declared chromium-bea
 
 Record electricity supplied to dimensional inspection, nondestructive inspection, final cleaning, marking, and release-document equipment within the declared boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time and assigned to accepted and rejected parts
 - Value mode: Foreground record (`foreground_record`)

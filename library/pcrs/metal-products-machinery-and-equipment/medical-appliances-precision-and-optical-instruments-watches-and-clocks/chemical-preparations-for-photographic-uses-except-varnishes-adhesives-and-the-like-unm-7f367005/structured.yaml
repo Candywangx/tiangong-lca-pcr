@@ -94,7 +94,7 @@ measurement_rules:
     applies_to: "electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ without treating electricity as material mass."
   - id: wastewater_volume_basis
@@ -156,10 +156,10 @@ process_inventory:
             ranges: []
         - row_id: fm_electricity
           role: "Formulation electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for dosing, agitation, pumping, temperature control, filtration and applicable milling attributable to the formulation batch."
           amount:
@@ -407,10 +407,10 @@ process_inventory:
             ranges: []
         - row_id: se_electricity
           role: "Sensitizing-emulsion electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for precipitation, agitation, temperature control, washing, ripening and sensitization when those operations occur onsite. Source basis — per 1 kg released sensitizing emulsion."
           amount:
@@ -555,10 +555,10 @@ process_inventory:
             ranges: []
         - row_id: pk_electricity
           role: "Filling and packaging electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for transfer pumps, filling, closure, labelling, packing and release-line operation attributable to the product."
           amount:
@@ -872,7 +872,7 @@ data_sources:
     used_for: "Photographic-fixer solution identity, liquid physical state and ammonium-thiosulfate composition"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:07f946cfb58b253dd84dc85e9b25dc63099453e87dbf19385161098b84b2e949"
+  source_sha256: "sha256:445579f0c7df9ea2e7383db377bd6ce59b56f3053d2dd2009ecb51ca864e3c09"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6334"
@@ -923,15 +923,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29144"
+    - unit_id: "normative_29207"
       family: "allocation"
       span:
         start:
-          offset: 29144
+          offset: 29207
           line: 541
           column: 1
         end:
-          offset: 30203
+          offset: 30266
           line: 550
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | formulation, filling and cleaning | Prefer batch, line or campaign subdivision and direct metering so burdens are assigned without allocation. |  |\n| `allocation_rework` | off-specification material returned to process | Keep reworked material and its additional processing inside the foreground system; do not credit it as a co-product or count it as waste. |  |\n| `allocation_shared_operations` | shared electricity, cleaning and quality-control services | After subdivision, allocate remaining shared burdens by a documented physical driver such as equipment time, metered throughput or net processed mass; disclose the driver and test material alternatives. |  |\n| `allocation_recovered_material` | material sent for external recovery | Report the outgoing waste or recoverable material at the site boundary without avoided-burden credit unless the study goal applies a separately disclosed consequential method. |  |\n\n"
@@ -951,11 +951,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29144
+              offset: 29207
               line: 541
               column: 1
             end:
-              offset: 29184
+              offset: 29247
               line: 541
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -971,15 +971,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37838"
+    - unit_id: "normative_37901"
       family: "validation"
       span:
         start:
-          offset: 37838
+          offset: 37901
           line: 585
           column: 1
         end:
-          offset: 39614
+          offset: 39677
           line: 597
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | completed foreground data package | Confirm that the reference output is one kg net saleable product, packaging is separate, and all required qualifiers are declared. | un-cpc-3-0-structure-2025 |\n| `validate_atomic_rows` | process inventory | Confirm that every selected flow is one atomic exchange and that each conditional ingredient appears only when supported by the declared recipe. | us-epa-photographic-processing-1981 |\n| `validate_mass_reconciliation` | each production batch | Reconcile as-supplied ingredient inputs with released product, retained inventory, verified rework, off-specification material, samples and measured losses; explain unresolved imbalance. |  |\n| `validate_emulsion_route` | sensitizing-emulsion products | When onsite emulsion preparation applies, confirm precursor identity, released emulsion mass and process records; otherwise document a purchased upstream sensitizing-emulsion dataset. | us-epa-photographic-processing-1981 |\n| `validate_air_pathway` | dry charging, blending or milling | Evaluate fine-particle releases and control-device performance whenever dry operations occur; do not report zero solely because the route is intermittent. | us-epa-chemical-preparations-neshap-2009 |\n| `validate_wastewater` | equipment cleaning | Reconcile fresh and recycled cleaning water with transferred wastewater and retained product, and disclose treatment destination and relevant constituents. |  |\n| `validate_boundary` | dataset scope | Confirm that customer photographic processing, post-use silver recovery and downstream end of life are excluded unless added as separately reported downstream modules. |  |\n\n"
@@ -999,11 +999,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37838
+              offset: 37901
               line: 585
               column: 1
             end:
-              offset: 37860
+              offset: 37923
               line: 585
               column: 23
           text: "## 9. Validation Rules"
@@ -1075,144 +1075,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_29144"
+      unit_id: "normative_29207"
       source_span:
         start:
-          offset: 29257
+          offset: 29320
           line: 545
           column: 1
         end:
-          offset: 29427
+          offset: 29490
           line: 545
           column: 171
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_29144"
+      unit_id: "normative_29207"
       source_span:
         start:
-          offset: 29428
+          offset: 29491
           line: 546
           column: 1
         end:
-          offset: 29643
+          offset: 29706
           line: 546
           column: 216
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_29144"
+      unit_id: "normative_29207"
       source_span:
         start:
-          offset: 29644
+          offset: 29707
           line: 547
           column: 1
         end:
-          offset: 29946
+          offset: 30009
           line: 547
           column: 303
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_29144"
+      unit_id: "normative_29207"
       source_span:
         start:
-          offset: 29947
+          offset: 30010
           line: 548
           column: 1
         end:
-          offset: 30201
+          offset: 30264
           line: 548
           column: 255
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 37933
+          offset: 37996
           line: 589
           column: 1
         end:
-          offset: 38159
+          offset: 38222
           line: 589
           column: 227
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 38160
+          offset: 38223
           line: 590
           column: 1
         end:
-          offset: 38391
+          offset: 38454
           line: 590
           column: 232
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 38392
+          offset: 38455
           line: 591
           column: 1
         end:
-          offset: 38642
+          offset: 38705
           line: 591
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_emulsion_route"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 38643
+          offset: 38706
           line: 592
           column: 1
         end:
-          offset: 38928
+          offset: 38991
           line: 592
           column: 286
     - pointer: "/validation_rules/4"
       rule_id: "validate_air_pathway"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 38929
+          offset: 38992
           line: 593
           column: 1
         end:
-          offset: 39191
+          offset: 39254
           line: 593
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 39192
+          offset: 39255
           line: 594
           column: 1
         end:
-          offset: 39399
+          offset: 39462
           line: 594
           column: 208
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 39400
+          offset: 39463
           line: 595
           column: 1
         end:
-          offset: 39612
+          offset: 39675
           line: 595
           column: 213
   diagnostics:
@@ -1242,26 +1242,26 @@ normative_context:
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29144"
+      unit_id: "normative_29207"
       source_span:
         start:
-          offset: 29144
+          offset: 29207
           line: 541
           column: 1
         end:
-          offset: 29184
+          offset: 29247
           line: 541
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37838"
+      unit_id: "normative_37901"
       source_span:
         start:
-          offset: 37838
+          offset: 37901
           line: 585
           column: 1
         end:
-          offset: 37860
+          offset: 37923
           line: 585
           column: 23
 projection_metadata:
@@ -1271,5 +1271,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:07f946cfb58b253dd84dc85e9b25dc63099453e87dbf19385161098b84b2e949"
-  generated_content_sha256: "sha256:519658ba9bff6c3151d658760cadac2ded2c64e42dc59ca81cbae84c2f2d77a0"
+    sha256: "sha256:445579f0c7df9ea2e7383db377bd6ce59b56f3053d2dd2009ecb51ca864e3c09"
+  generated_content_sha256: "sha256:05a6c905244b8f2ae734a5609a7fdcc6c0b196a5c6f14477e0ec6044b9633c69"

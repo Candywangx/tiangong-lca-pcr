@@ -161,7 +161,7 @@ Record the mass of the one film transport mechanism installed in accepted and re
 
 Record electricity delivered to the camera-production operations, including allocated line support and testing loads but excluding upstream generation emissions from the foreground elementary-flow inventory.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or invoice-reconciled electricity attributable to camera production
 - Value mode: Calculated value (`calculated_value`)

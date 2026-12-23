@@ -118,7 +118,7 @@ sync_with: pcr.en-US.md
 
 记录成形、机械加工、精整、控制系统及所分配辅助系统消耗的外购或现场供应电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入过程可归属的计量电力，必要时由 kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）
@@ -341,7 +341,7 @@ sync_with: pcr.en-US.md
 
 记录实际纳入的研磨、磨蚀、雾化、分级、干燥、通风及所分配辅助系统的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入镁粉过程可归属的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

@@ -131,7 +131,7 @@ Record one specified dry powder feed only when making flakes from purchased or s
 
 Record site-metered electricity for all included operations.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or equipment-rated consumption reconciled to campaign hours and allocated under section 7
 - Value mode: Foreground record (`foreground_record`)

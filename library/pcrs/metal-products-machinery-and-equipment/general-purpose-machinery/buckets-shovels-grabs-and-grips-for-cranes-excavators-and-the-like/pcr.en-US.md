@@ -191,7 +191,7 @@ Source basis — per 1,000 kg coated reference product.
 
 Record electricity consumed by included cutting, forming, welding, machining, coating and inspection operations.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered consumption or production-share allocation from site meters, converted under `energy_conversion`
 - Value mode: Calculated value (`calculated_value`)

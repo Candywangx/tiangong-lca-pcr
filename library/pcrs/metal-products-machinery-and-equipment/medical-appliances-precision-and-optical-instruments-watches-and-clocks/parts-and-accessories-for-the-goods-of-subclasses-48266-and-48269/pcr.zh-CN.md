@@ -149,7 +149,7 @@ sync_with: pcr.en-US.md
 
 纳入成形、机加工、模塑及其直接相关抽排或冷却设备消耗的购入电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：计量或按物理关系分配的购入电力，换算为MJ
 - 数值来源模式：计算值（`calculated_value`）
@@ -295,8 +295,8 @@ sync_with: pcr.en-US.md
 
 纳入槽体、泵、抽排、涂装、固化及直接相关设备的购入电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：计量或按物理关系分配的电力，换算为MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -381,8 +381,8 @@ sync_with: pcr.en-US.md
 
 纳入贴装、焊接、抽排、检验及直接相关生产线设备的购入电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：计量或按物理关系分配的电力，换算为MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -467,7 +467,7 @@ sync_with: pcr.en-US.md
 
 纳入最终装配、检验、试验台和包装设备的购入电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：计量或按物理关系分配的电力，换算为MJ
 - 数值来源模式：计算值（`calculated_value`）

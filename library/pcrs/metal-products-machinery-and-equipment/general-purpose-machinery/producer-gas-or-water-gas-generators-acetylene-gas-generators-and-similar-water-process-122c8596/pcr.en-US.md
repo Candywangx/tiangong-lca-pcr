@@ -54,7 +54,7 @@ Product and gate — One kilogram of the declared completed equipment realizes t
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Completed reference equipment | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the shipped equipment configuration or calculate its mass from a reconciled bill of materials. Include installed auxiliaries and supplied packaging only as separately identified masses. Normalize every inventory exchange to 1 kg of completed equipment. |
 | `material_mass` | Metal, sealing, chemical, packaging and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Preserve measured or purchasing-record mass. Where records use pieces, area or volume, retain the count/dimension/density evidence and the conversion calculation. |
-| `electrical_energy` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before normalization. Convert kWh to MJ with 1 kWh = 3.6 MJ; do not mix purchased electricity with onsite fuel. |
+| `electrical_energy` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before normalization. Convert kWh to MJ with 1 kWh = 3.6 MJ; do not mix purchased electricity with onsite fuel. |
 | `gaseous_fuel_volume` | Natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gaseous natural gas at the supplier or meter reference conditions. State temperature, pressure and whether the volume is normal, standard or actual; do not convert volume without those conditions. |
 | `water_mass` | Process-water and test-water rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record supplied water mass. A volume record may be converted only with a documented density and measurement conditions; reused water is reported separately from gross intake. |
 
@@ -164,7 +164,7 @@ Purchased gaskets and other sealing elements are recorded when installed in the 
 
 Electricity used by onsite cutting, forming, machining, welding, brazing and associated extraction is metered or allocated to the declared equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered fabrication electricity or an allocation from a documented shared meter using machine time and rated or measured load
 - Value mode: Calculated value (`calculated_value`)
@@ -287,7 +287,7 @@ Process water crossing the site boundary for cleaning-bath make-up or rinsing is
 
 Electricity for pumps, agitation, ventilation, heating controls and wastewater-transfer equipment is recorded separately from fabrication electricity.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity or documented shared-meter allocation to the included surface-preparation process
 - Value mode: Calculated value (`calculated_value`)
@@ -335,7 +335,7 @@ The concrete aqueous waste stream leaving the cleaning, rinsing, pickling or pas
 
 Electricity used for assembly tools, handling equipment, control-system configuration, leak testing and factory acceptance is recorded for the declared equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity or documented allocation from equipment test duration and measured or rated load
 - Value mode: Calculated value (`calculated_value`)

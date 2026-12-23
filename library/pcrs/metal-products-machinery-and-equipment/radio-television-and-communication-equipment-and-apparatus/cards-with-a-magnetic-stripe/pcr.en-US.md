@@ -219,7 +219,7 @@ Record natural gas only when it is combusted onsite to supply drying, curing or 
 
 Record metered purchased electricity consumed by printing, curing, stripe application, lamination, cutting, finishing, inspection, and declared pre-gate personalization. Allocate shared meters only according to the allocation rules below.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to the reporting process, converted to MJ when necessary
 - Value mode: Foreground record (`foreground_record`)

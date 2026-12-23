@@ -53,7 +53,7 @@ Product and gate — Output row `reference_product_output`, normalized to 1 kg
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product and mass rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry net mass; exclude removable shipment packaging and report it separately. |
-| `electricity_energy` | `electricity_input` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter records and convert kWh using 1 kWh = 3.6 MJ; disclose grid, voltage, and included losses. |
+| `electricity_energy` | `electricity_input` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter records and convert kWh using 1 kWh = 3.6 MJ; disclose grid, voltage, and included losses. |
 | `gas_volume` | `natural_gas_input` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Declare temperature, pressure, moisture, and standard/actual conditions. |
 | `industrial_gas_volume` | `industrial_oxygen_input` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Declare purity and reference conditions. |
 
@@ -229,7 +229,7 @@ Only for on-site molding; declare polymer grade, fibre fraction, and recycled co
 
 Include applicable fabrication, assembly, testing, ventilation, and packing electricity.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity converted to MJ and causally allocated
 - Value mode: Foreground record (`foreground_record`)

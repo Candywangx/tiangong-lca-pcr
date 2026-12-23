@@ -56,7 +56,7 @@ Quantity basis — 1 kg net finished product
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | Reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net conforming product mass after final acceptance and exclude transport packaging. Normalize all exchanges to exactly 1 kg of this net output. |
 | `measurement_bom_mass` | Material, component, packaging, and solid-waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use product-specific BOM, issue/return, purchase, and weigh records. Declare grade, form, recycled content when known, and whether the amount is gross issued mass or net consumed mass. |
-| `measurement_electricity` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before normalization. Convert kWh to MJ using 1 kWh = 3.6 MJ and disclose any allocation from shared meters. |
+| `measurement_electricity` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before normalization. Convert kWh to MJ using 1 kWh = 3.6 MJ and disclose any allocation from shared meters. |
 | `measurement_water_mass` | Process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use metered or invoiced mass. A volume record may be converted only with a documented measured or supplier-specific density for the applicable state. |
 | `measurement_wastewater_volume` | Cleaning wastewater | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record the volume transferred to treatment or discharge. If derived from mass, retain the density and conversion record. |
 
@@ -159,7 +159,7 @@ Record copper wire rod only when it is drawn or otherwise transformed into an el
 
 Record electricity delivered to site equipment for the declared fabrication, cleaning, assembly, testing, rework, packaging, and attributable supporting operations.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to the declared product and reporting period, converted to MJ before normalization
 - Value mode: Foreground record (`foreground_record`)

@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net dry or as-sold metal-product mass consistently. Exclude corrugated boxes and pallets from the 1 kg product reference mass and record them as separate inputs. |
 | `piece_to_mass_conversion` | Production or sales records available only as piece counts | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert count to mass with a batch-specific verified average mass per conforming piece; retain the count, sample size, weighing method and uncertainty. |
-| `electricity_energy_conversion` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; do not apply a fuel calorific-value factor to electricity. |
+| `electricity_energy_conversion` | Electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; do not apply a fuel calorific-value factor to electricity. |
 | `gas_volume_reference` | Gaseous natural gas input | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at the supplier or meter reference conditions and declare temperature, pressure, correction basis and lower-heating-value data used for any energy conversion. |
 
 ## 5. System Boundary
@@ -143,7 +143,7 @@ Record this input only for a declared aluminium or aluminium-alloy wire route.
 
 Record electricity metered or allocated to wire drawing or sizing, heading, forming, stamping, machining and thread production.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to the included forming and machining operations
 - Value mode: Foreground record (`foreground_record`)
@@ -258,7 +258,7 @@ Record gaseous natural gas combusted in the heat-treatment oven or draw furnace 
 
 Record electricity used by furnaces, controls, circulation, quench handling and stress-relief equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to heat treatment
 - Value mode: Foreground record (`foreground_record`)
@@ -387,7 +387,7 @@ Record Special High Grade zinc metal only when that declared zinc grade is consu
 
 Record electricity used by washers, pumps, bath heating auxiliaries, polishing and on-site coating equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured electricity attributable to cleaning and finishing
 - Value mode: Foreground record (`foreground_record`)
@@ -501,7 +501,7 @@ Record the effective mass of wooden pallets supplied with the product, adjusted 
 
 Record electricity used by inspection, sorting, counting, labelling and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured or submeter-allocated electricity attributable to inspection and packaging
 - Value mode: Foreground record (`foreground_record`)

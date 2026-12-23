@@ -101,7 +101,7 @@ measurement_rules:
     applies_to: "assembly, sterilization, and use-stage charging electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Record metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; preserve meter boundary, voltage level, grid geography, and loss boundary."
   - id: service_life_normalization
@@ -256,10 +256,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_electricity
           role: "Assembly and test electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity crossing the final-assembly and testing meter boundary. Exclude upstream electricity already embedded in purchased component datasets."
           amount:
@@ -411,10 +411,10 @@ process_inventory:
             ranges: []
         - row_id: sterilization_electricity
           role: "Sterilization electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity for on-site sterilization, aeration, and abatement equipment; do not include electricity already represented by an off-site sterilization supplier dataset. Source basis — per kg net sterile appliance released."
           amount:
@@ -468,10 +468,10 @@ process_inventory:
       product:
         - row_id: charging_electricity
           role: "Charging electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record delivered electricity only for a rechargeable appliance during the declared use period. Charger losses are included when inside the meter boundary and the grid geography is declared. Source basis — per declared appliance use cycle and expected service life."
           amount:
@@ -840,7 +840,7 @@ data_sources:
     used_for: "Hearing-aid-specific process decomposition and primary-data methods for BOM, component mass, manufacturing energy, packaging, distribution, use consumables, and end-of-life"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e03da563f3dd2729833973a17cca7ddd6a6ab0e94cd01696e7ad9e9fa1a2d1fc"
+  source_sha256: "sha256:e7cd54b091c275d8a48b94eadc59e24386ef4292a4fda5007e1d61536206a3ef"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6607"
@@ -891,15 +891,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26811"
+    - unit_id: "normative_26874"
       family: "allocation"
       span:
         start:
-          offset: 26811
+          offset: 26874
           line: 455
           column: 1
         end:
-          offset: 28035
+          offset: 28098
           line: 464
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared manufacturing and sterilization operations | Subdivide product lines, meters, work orders, and sterilization loads wherever product-specific records are available before applying allocation. | `ec-pef-2021` |\n| `allocation_physical_driver` | remaining shared energy, utilities, and rejects | Allocate remaining shared exchanges with a documented causal physical driver such as machine time, cycle load, or measured mass throughput; do not use revenue when a causal physical driver is available. | `ec-pef-2021` |\n| `allocation_conforming_output` | assembly and packaging | Normalize foreground exchanges to conforming released appliance output; include rejects in the process that generated them and do not divide burdens by total gross input. | `ec-pef-2021` |\n| `allocation_recycling_credit` | recycled content and end-of-life recovery | Report recycled input, treatment burdens, recovered material, and any substitution or credit method separately; do not claim avoided virgin production without a declared, consistently applied end-of-life method. | `ec-pef-2021` |\n\n"
@@ -919,11 +919,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26811
+              offset: 26874
               line: 455
               column: 1
             end:
-              offset: 26851
+              offset: 26914
               line: 455
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -939,15 +939,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37725"
+    - unit_id: "normative_37788"
       family: "validation"
       span:
         start:
-          offset: 37725
+          offset: 37788
           line: 502
           column: 1
         end:
-          offset: 40072
+          offset: 40135
           line: 515
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | product category and reference flow | Confirm the declared product is a finished worn, carried, or implantable compensatory appliance and that the reference UUID, mass property, and kg unit are unchanged. | `un-cpc-3-0-2025` |\n| `validate_qualifiers` | foreground data package | Fail completeness when appliance subtype, intended purpose, active/passive state, worn/carried/implantable state, unit count, mass, configuration, power chemistry, sterile state, geography, service life, or boundary is missing. | `eu-mdr-2017-745`; `ec-pef-2021` |\n| `validate_bom` | production inventory | Confirm every BOM component and every packaging item is represented by an atomic inventory row or a disclosed, quantified exclusion; verify that included accessories are not hidden in the reference-product mass. | `ec-pef-2021`; `selhorst-et-al-2025-hearing-aid-lca` |\n| `validate_conditions` | conditional rows and processes | Confirm that battery chemistry, silicone earpiece, ABS moulding, sterilization route, use, and end-of-life rows are included only when their explicit conditions apply and that applicable rows are not omitted. | `eu-mdr-2017-745`; `selhorst-et-al-2025-hearing-aid-lca` |\n| `validate_no_double_count` | electricity, purchased components, off-site services, and waste | Confirm foreground exchanges exclude burdens already embedded in linked supplier datasets and that off-site sterilization is not also represented as on-site sterilant and energy. | `ec-pef-2021` |\n| `validate_allocation` | shared operations | Confirm subdivision was attempted first and every remaining allocation uses a recorded causal physical driver with numerator, denominator, and period. | `ec-pef-2021` |\n| `validate_mass_balance` | assembly and end-of-life | Confirm input, conforming output, rework, reject, separately supplied accessory, packaging, and waste masses reconcile within a declared tolerance; explain any imbalance. | `ec-pef-2021` |\n| `validate_range_status` | important inventory flows | Confirm foreground values come from the declared collection protocols. Treat external range evidence as unresolved until at least two independent, boundary-compatible original sources support a synthesized interval. | `ec-pef-2021` |\n\n"
@@ -967,11 +967,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37725
+              offset: 37788
               line: 502
               column: 1
             end:
-              offset: 37747
+              offset: 37810
               line: 502
               column: 23
           text: "## 9. Validation Rules"
@@ -1056,157 +1056,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_26811"
+      unit_id: "normative_26874"
       source_span:
         start:
-          offset: 26924
+          offset: 26987
           line: 459
           column: 1
         end:
-          offset: 27172
+          offset: 27235
           line: 459
           column: 249
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_26811"
+      unit_id: "normative_26874"
       source_span:
         start:
-          offset: 27173
+          offset: 27236
           line: 460
           column: 1
         end:
-          offset: 27476
+          offset: 27539
           line: 460
           column: 304
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_conforming_output"
       identity_kind: "explicit"
-      unit_id: "normative_26811"
+      unit_id: "normative_26874"
       source_span:
         start:
-          offset: 27477
+          offset: 27540
           line: 461
           column: 1
         end:
-          offset: 27725
+          offset: 27788
           line: 461
           column: 249
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_credit"
       identity_kind: "explicit"
-      unit_id: "normative_26811"
+      unit_id: "normative_26874"
       source_span:
         start:
-          offset: 27726
+          offset: 27789
           line: 462
           column: 1
         end:
-          offset: 28033
+          offset: 28096
           line: 462
           column: 308
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 37820
+          offset: 37883
           line: 506
           column: 1
         end:
-          offset: 38070
+          offset: 38133
           line: 506
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 38071
+          offset: 38134
           line: 507
           column: 1
         end:
-          offset: 38387
+          offset: 38450
           line: 507
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_bom"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 38388
+          offset: 38451
           line: 508
           column: 1
         end:
-          offset: 38698
+          offset: 38761
           line: 508
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "validate_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 38699
+          offset: 38762
           line: 509
           column: 1
         end:
-          offset: 39027
+          offset: 39090
           line: 509
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 39028
+          offset: 39091
           line: 510
           column: 1
         end:
-          offset: 39321
+          offset: 39384
           line: 510
           column: 294
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 39322
+          offset: 39385
           line: 511
           column: 1
         end:
-          offset: 39536
+          offset: 39599
           line: 511
           column: 215
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 39537
+          offset: 39600
           line: 512
           column: 1
         end:
-          offset: 39780
+          offset: 39843
           line: 512
           column: 244
     - pointer: "/validation_rules/7"
       rule_id: "validate_range_status"
       identity_kind: "explicit"
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 39781
+          offset: 39844
           line: 513
           column: 1
         end:
-          offset: 40070
+          offset: 40133
           line: 513
           column: 290
   diagnostics:
@@ -1236,26 +1236,26 @@ normative_context:
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26811"
+      unit_id: "normative_26874"
       source_span:
         start:
-          offset: 26811
+          offset: 26874
           line: 455
           column: 1
         end:
-          offset: 26851
+          offset: 26914
           line: 455
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37725"
+      unit_id: "normative_37788"
       source_span:
         start:
-          offset: 37725
+          offset: 37788
           line: 502
           column: 1
         end:
-          offset: 37747
+          offset: 37810
           line: 502
           column: 23
 projection_metadata:
@@ -1265,5 +1265,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e03da563f3dd2729833973a17cca7ddd6a6ab0e94cd01696e7ad9e9fa1a2d1fc"
-  generated_content_sha256: "sha256:92a64fa0b97902296d075dd9a0f60057b4b3cb7e5ab330f97824ce17ae3420c5"
+    sha256: "sha256:e7cd54b091c275d8a48b94eadc59e24386ef4292a4fda5007e1d61536206a3ef"
+  generated_content_sha256: "sha256:7b4388e71df9426fb30b6c7b0ded07d39a8cbc9ee63b9d2a3a05d926328f6c01"

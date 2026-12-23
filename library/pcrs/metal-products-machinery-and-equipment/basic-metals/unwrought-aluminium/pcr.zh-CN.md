@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | `reference_product_mass` | 合格未锻轧铝输出 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告凝固并移除非产品浮渣后的产品净质量；将所有清单交换归一化至 1,000 kg 合格输出。 |
 | `liquid_metal_mass` | 液态铝投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 通过经校准称量或有记录的质量平衡方法计量液态金属投入，并保留其原铝、再生铝和混合路线份额。 |
 | `gas_volume_conditions` | 气态天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明所有气体体积的温度、压力、干湿基和换算方法；不得合并天然气和氧气。 |
-| `electricity_conversion` | 跨越过程边界的外购或自发电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | kWh | 保留计量的 kWh；若原始记录使用其他能量单位，归一化前必须记录换算系数及其来源。 |
+| `electricity_conversion` | 跨越过程边界的外购或自发电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh | 保留计量的 kWh；若原始记录使用其他能量单位，归一化前必须记录换算系数及其来源。电量保留原始 kWh 读数，仅在需要以 MJ 表示交流用电量时按 1 kWh = 3.6 MJ 换算一次。 |
 | `water_net_input` | 工艺用水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告跨越边界的产品水净投入，并说明循环水是被排除还是单独计量。 |
 
 ## 5. 系统边界
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格未锻轧铝输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：已纳入前景操作消耗的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

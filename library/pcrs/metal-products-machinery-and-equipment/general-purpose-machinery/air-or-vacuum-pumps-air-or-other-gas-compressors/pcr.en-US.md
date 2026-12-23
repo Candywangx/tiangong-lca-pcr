@@ -185,7 +185,7 @@ Record insulated winding wire incorporated into an in-house motor or electromagn
 
 Record metered electricity used by machining, coolant circulation, parts washing, and associated in-process equipment when this process is in scope.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to in-scope machining and parts cleaning
 - Value mode: Foreground record (`foreground_record`)
@@ -371,7 +371,7 @@ Record fossil carbon dioxide emitted directly from the in-scope natural-gas comb
 
 Record electricity used for assembly, leak testing, run-in, performance testing, controls programming, and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to assembly, factory testing, and packaging
 - Value mode: Foreground record (`foreground_record`)

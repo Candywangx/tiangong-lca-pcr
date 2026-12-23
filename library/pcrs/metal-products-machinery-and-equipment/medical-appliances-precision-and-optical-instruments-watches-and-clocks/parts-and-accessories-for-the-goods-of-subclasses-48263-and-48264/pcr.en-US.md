@@ -156,7 +156,7 @@ Include only when ABS is moulded at the reporting site; disclose grade, additive
 
 Record purchased electricity consumed by forming, machining, moulding, cleaning and associated directly controlled support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to the production lot, with shared use allocated by documented machine time or submeter data
 - Value mode: Foreground record (`foreground_record`)
@@ -328,7 +328,7 @@ Include only when a printed wire board is physically incorporated into the salea
 
 Include electricity for soldering, programming, calibration benches and functional tests attributable to the part.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
@@ -388,7 +388,7 @@ Include only when purchased carbon dioxide is consumed as a calibration medium; 
 
 Record purchased electricity for assembly tools, inspection equipment and packing operations attributable to the released lot.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)

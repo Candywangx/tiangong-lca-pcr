@@ -135,7 +135,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
@@ -357,7 +357,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：路线电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
@@ -630,7 +630,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 未试验钢制阀门装配件。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
@@ -727,7 +727,7 @@ sync_with: pcr.en-US.md
 
 记录泵、压缩机、控制系统、数据采集、干燥和试验台可直接归因辅助设备的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：试验台电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）

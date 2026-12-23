@@ -127,7 +127,7 @@ Include when steel screws are installed; reconcile issued mass, unused returns a
 
 Meter chassis mechanical completion electricity and its attributable support demand separately. Include idle and fixture demand where present; do not duplicate another process meter.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
@@ -197,7 +197,7 @@ Board route only; supplier completes PCB fabrication and component assembly. Rec
 
 Meter incomplete motherboard acceptance electricity and its attributable support demand separately. Include idle and fixture demand where present; do not duplicate another process meter.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
@@ -279,7 +279,7 @@ Include only when this specific bag is used; record polymer grade, additives and
 
 Meter packing electricity and its attributable support demand separately. Include idle and fixture demand where present; do not duplicate another process meter.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)

@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 验收合格参考产品及全部铝物料平衡行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用扣除包装、可周转料架、工艺废料和不合格品后的净质量；将验收合格产出缩放为恰好 1,000 kg。 |
 | `gas_volume_basis` | 天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按供应商或计量表参考温度和压力报告计量气体体积；披露这些参考条件，不得在缺少有记录换算的情况下将气体体积与能量混合。 |
-| `electricity_energy_basis` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 换算前保留电力表原始读数；将 kWh 换算为 MJ 时采用 1 kWh = 3.6 MJ，并披露是否包括变压器和场内配电损耗。 |
+| `electricity_energy_basis` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 换算前保留电力表原始读数；将 kWh 换算为 MJ 时采用 1 kWh = 3.6 MJ，并披露是否包括变压器和场内配电损耗。 |
 | `solution_active_mass` | 氢氧化钠和硫酸溶液 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分别记录交付溶液质量和浓度；同时报告到货溶液质量与计算的活性物质质量，不得相互替代。 |
 
 ## 5. 系统边界
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 验收合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入作业的计量电力，分配至验收合格产出，并按 `electricity_energy_basis` 换算
 - 数值来源模式：前景记录（`foreground_record`）

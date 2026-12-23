@@ -104,7 +104,7 @@ The prepared blank crosses the factory boundary as the principal material input 
 ###### Purchased electricity (`electricity`)
 
 Purchased electricity supplies the included machines and auxiliaries and is collected for the declared production lot.
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or causally allocated kWh converted to MJ
 - Value mode: Calculated value (`calculated_value`)

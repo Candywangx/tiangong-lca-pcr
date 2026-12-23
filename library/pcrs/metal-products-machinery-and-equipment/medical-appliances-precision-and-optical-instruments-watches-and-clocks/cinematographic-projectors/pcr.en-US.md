@@ -56,7 +56,7 @@ Product and gate — Quantitative reference output of `projector_assembly_test_p
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net finished-projector mass after final testing and before sales packaging; normalize all exchanges to 1 kg of output. |
 | `component_mass` | Purchased components | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass from lot-specific weighing or documented supplier mass; do not use an unsupported nominal conversion. |
-| `electricity_energy` | Assembly and test electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ before normalization; declare meter scope and allocation. |
+| `electricity_energy` | Assembly and test electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ before normalization; declare meter scope and allocation. |
 
 ## 5. System Boundary
 
@@ -141,7 +141,7 @@ Record this purchased lamp only when the declared projector is supplied with a x
 
 Electricity crosses the boundary through assembly equipment, alignment stations, applicable lamp operation, film transport, sound checks, and functional testing under the declared meter scope.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Use submetered electricity or allocate a complete reconciled area meter with a documented causal driver; convert to MJ and normalize to conforming output.
 - Value mode: Calculated value (`calculated_value`)

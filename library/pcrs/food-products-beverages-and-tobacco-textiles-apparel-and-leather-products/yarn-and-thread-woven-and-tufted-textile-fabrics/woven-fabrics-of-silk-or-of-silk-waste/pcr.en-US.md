@@ -128,7 +128,7 @@ Record yarn spun from silk waste separately when used in the batch. Do not combi
 
 Record electricity consumed by warping, sizing equipment when present, looms, inspection, and directly associated material handling within this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or an allocation from a reconciled site meter using recorded machine-hours and rated or measured demand
 - Value mode: Foreground record (`foreground_record`)
@@ -276,7 +276,7 @@ Record electricity used by wet-processing equipment, pumps, controls, mechanical
 
 Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or an allocation from a reconciled site meter using recorded equipment activity
 - Value mode: Foreground record (`foreground_record`)

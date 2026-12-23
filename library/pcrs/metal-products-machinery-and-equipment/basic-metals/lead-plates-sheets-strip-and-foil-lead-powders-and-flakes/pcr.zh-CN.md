@@ -118,7 +118,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：熔化与铸造过程的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -221,7 +221,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 可销售的已声明扁平材。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：扁平材成形与精整的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -362,7 +362,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 可销售铅粉。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：铅粉路线的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -431,7 +431,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1 kg 可销售片状铅粉。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：片状铅粉路线的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）

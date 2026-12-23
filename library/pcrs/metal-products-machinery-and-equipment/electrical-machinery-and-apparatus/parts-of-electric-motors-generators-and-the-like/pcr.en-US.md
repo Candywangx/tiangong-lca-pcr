@@ -60,7 +60,7 @@ Quantity basis — 1 kg net mass
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and mass-based inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to measured net mass of conforming, unpackaged parts. Exclude shipping packaging, reusable carriers, and rejected parts from the denominator. |
 | `count_to_mass` | records available only by item count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert item counts using a product- and reporting-period-specific measured mean net mass; retain the count, sampled masses, sample size, and calculation. |
-| `electricity_energy` | purchased and on-site electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered energy basis. When source records use kWh, apply the exact conversion 1 kWh = 3.6 MJ and do not treat electricity as a mass flow. |
+| `electricity_energy` | purchased and on-site electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered energy basis. When source records use kWh, apply the exact conversion 1 kWh = 3.6 MJ and do not treat electricity as a mass flow. |
 | `gas_volume` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record supplier or meter volume with stated pressure, temperature, and reference conditions; convert only with documented conditions. |
 | `wet_stream_mass` | process water, sodium hydroxide solution, and waste alkaline liquor | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record delivered or discharged wet mass and declare concentration, solids content, or pH where relevant; do not substitute dry-solute mass without a documented conversion. |
 
@@ -208,7 +208,7 @@ Record electrical winding impregnation varnish when the declared route impregnat
 
 Record electricity delivered to manufacturing, finishing, testing, abatement, and allocated auxiliaries. Declare grid or supplier mix, voltage, geography, on-site generation, and treatment of losses.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or invoice-reconciled electricity attributable to the declared product route
 - Value mode: Foreground record (`foreground_record`)

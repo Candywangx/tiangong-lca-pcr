@@ -161,7 +161,7 @@ inclusion_condition：使用有记录的 NaOH 基材清洗槽。分别记录含�
 
 纳入准备、涂布、电干燥及通风；若实际采用非电热源，应另行记录相应交换。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：可归属的实测 kWh 乘以 3.6，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
@@ -310,7 +310,7 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 
 将检验和包装设备电力与涂布分开记录，防止共享计量重复核算。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：可归属的实测 kWh 乘以 3.6，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）

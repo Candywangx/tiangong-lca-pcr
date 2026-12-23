@@ -55,7 +55,7 @@ When constructing a foreground data package, every required qualifier must be de
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count only complete apparatus that passed the declared acceptance criteria. Normalize all inventory amounts to one accepted apparatus; do not count loose parts or rejected units. |
 | `mass_measurement` | material, component, packaging, waste, and particulate rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass crossing the foreground boundary. Reconcile purchase, issue, return, stock-change, product, scrap, and waste records over the reporting period. |
-| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered electricity basis and convert kWh to MJ using exactly 3.6 MJ per kWh when the selected TianGong flow is reported in MJ. Do not add upstream generation emissions as foreground elementary flows. |
+| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered electricity basis and convert kWh to MJ using exactly 3.6 MJ per kWh when the selected TianGong flow is reported in MJ. Do not add upstream generation emissions as foreground elementary flows. |
 | `water_mass_conversion` | process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer a mass meter. When a volume record is converted, retain the measured or supplier-supported density, temperature, and conversion calculation; do not assume a density without documenting it. |
 
 ## 5. System Boundary
@@ -127,7 +127,7 @@ Record the net mass of cold-rolled non-alloy carbon-steel sheet issued to instal
 
 Record electricity metered for included cutting, forming, machining, welding, cleaning, and finishing operations. Allocate shared meters only under section 7.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to included fabrication and finishing
 - Value mode: Foreground record (`foreground_record`)
@@ -308,7 +308,7 @@ Record this component only when the accepted apparatus contains the specified st
 
 Record electricity metered for assembly tools, controls configuration, acceptance testing, drying after testing, and packaging operations within this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to assembly, testing, and packaging
 - Value mode: Foreground record (`foreground_record`)

@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_item_mass` | `finished_equipment` 及所有按台归一化量 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 实测一台验收合格设备的净质量，或根据可审计的型号 BOM 推导；排除单列包装及可重复使用的运输工装，并将件数换算与该质量核对。 |
 | `material_and_component_mass` | 采购材料、装入部件、包装、废料、测试气体、工艺用水、制冷剂充注及厂内制冷剂损失 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按实测、发票、BOM、钢瓶或质量平衡质量分别报告每项原子交换；不得合并不同材料、部件、气体、制冷剂、废物或排放。 |
-| `electricity_energy` | `manufacturing_electricity` | 净热值 `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh 原始记录，仅在投影时按 1 kWh = 3.6 MJ 换算；记录电表边界、分配因子、电压等级、地理范围和供电合同。 |
+| `electricity_energy` | `manufacturing_electricity` | 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表 kWh 原始记录，仅在投影时按 1 kWh = 3.6 MJ 换算；记录电表边界、分配因子、电压等级、地理范围和供电合同。 |
 | `refrigerant_species_balance` | 制冷剂投入及厂内制冷剂排放 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 每种制冷剂或混合物单列，以期初库存、采购、期末库存、产品充注、回收、退回及实测或计算损失闭合报告期质量平衡；不得以其他制冷剂替代。 |
 | `gas_reference_conditions` | `gaseous_nitrogen_test_gas` 及 `helium_test_gas` | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 原始记录为体积时，保留温度和压力，仅可使用供应商证书或相同基准条件下的有据密度换算为质量。 |
 | `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
@@ -241,7 +241,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每台验收合格设备。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：以分表或有据的因果驱动因子将计量电力分配至合格型号产出；按 `electricity_energy` 换算保留的 kWh 记录。
 - 数值来源模式：前景记录（`foreground_record`）

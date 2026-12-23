@@ -136,7 +136,7 @@ Record stainless steel only for declared metal-component routes and disclose all
 
 Record metered electricity for moulding, machining, forming, welding, and directly attributable fabrication auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to accepted components using machine time or validated submetering
 - Value mode: Calculated value (`calculated_value`)
@@ -274,7 +274,7 @@ Record process water supplied to final cleaning and rinsing, netting recirculate
 
 Record metered electricity for assembly equipment, clean-area equipment allocated to the product, leak testing, functional testing, and release inspection.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated by validated equipment time, clean-area occupancy, or submetering
 - Value mode: Calculated value (`calculated_value`)
@@ -341,7 +341,7 @@ Record electricity for preconditioning, chamber operation, abatement, aeration, 
 
 Source basis — per 1 kg accepted sterilized device.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the accepted product mass in the sterilization load
 - Value mode: Calculated value (`calculated_value`)
@@ -410,7 +410,7 @@ Record electricity for the sterilizer, controls, vacuum, drying, cooling, and di
 
 Source basis — per 1 kg accepted sterilized device.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the accepted product mass in the sterilization load
 - Value mode: Calculated value (`calculated_value`)
@@ -508,7 +508,7 @@ Record polyethylene film only when it forms a pouch, wrap, or other declared pac
 
 Record electricity for forming, sealing, labelling, inspection, and release operations attributable to the declared product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated by packaging-line time or output count
 - Value mode: Calculated value (`calculated_value`)

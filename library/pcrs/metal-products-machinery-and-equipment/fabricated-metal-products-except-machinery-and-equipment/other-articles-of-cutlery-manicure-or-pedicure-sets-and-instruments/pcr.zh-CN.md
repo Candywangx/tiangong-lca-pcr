@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 称量不含包装的合格单件/套具内容物，并将全部清单归一到 1 kg 产品净质量。 |
 | `set_mass_conversion` | 单件/套具记录 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用同产品、同期实测平均净质量换算，并保留样本量、校准和变异性。 |
-| `electricity_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留原始 kWh，以 1 kWh = 3.6 MJ 换算；不得合并电力与燃料。 |
+| `electricity_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留原始 kWh，以 1 kWh = 3.6 MJ 换算；不得合并电力与燃料。 |
 | `solution_mass_basis` | 碱和酸 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分别报告购入溶液质量和浓度；除非连接数据集要求，否则活性物质量仅作补充。 |
 | `waste_wet_dry_basis` | 废水/污泥 | Mass | kg | 声明湿基、干基或收到状态，并保留密度、水分或固含量换算证据。 |
 
@@ -119,8 +119,8 @@ sync_with: pcr.en-US.md
 
 计量切割和成形工序消耗的电力，并与燃料分开记录。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属实测 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -182,8 +182,8 @@ sync_with: pcr.en-US.md
 
 计量炉体、控制系统及可归属热处理辅助设备消耗的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属实测 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -232,8 +232,8 @@ sync_with: pcr.en-US.md
 
 计量可归属于磨削、刃磨、去毛刺和抛光操作的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属实测 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -418,8 +418,8 @@ sync_with: pcr.en-US.md
 
 计量可归属于装配、检验和销售包装准备的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属实测 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

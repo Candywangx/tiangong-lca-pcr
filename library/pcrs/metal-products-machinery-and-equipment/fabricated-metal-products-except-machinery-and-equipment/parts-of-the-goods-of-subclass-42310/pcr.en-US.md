@@ -55,7 +55,7 @@ Product and gate — The accepted net product mass reported by `final_reactor_pa
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product and mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use accepted net part mass after final cleaning and inspection. Exclude transport packaging, temporary fixtures, test media and rejected parts from the reference amount. |
-| `electricity_energy_conversion` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and the electricity supply context. Convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose the conversion. |
+| `electricity_energy_conversion` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and the electricity supply context. Convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose the conversion. |
 | `gas_reference_conditions` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Record metered volume and declare pressure, temperature and dry/wet basis. Do not compare or aggregate volumes reported at incompatible reference conditions. |
 | `water_mass_conversion` | process-water rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer measured mass. If only volume is metered, retain the volume record and document the density and reference conditions used to calculate mass. |
 | `material_balance_basis` | forging, accepted product and machining scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use the same calibrated mass basis and reporting period for received forging, accepted product and low-alloy machining chips; document any other retained, recycled internally or disposed solid material. |
@@ -119,7 +119,7 @@ Record the qualified low-alloy steel forging that crosses the factory-gate bound
 
 Record purchased electricity metered or physically allocated to material verification equipment, forming, cutting, machining, grinding and chip handling in this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity or physically allocated electricity for the process
 - Value mode: Foreground record (`foreground_record`)
@@ -197,7 +197,7 @@ Record measured particulate matter released directly to air after installed capt
 
 Record electricity used by thermal cutting, resistance heating, furnace auxiliaries, controls and material handling when this conditional process is included.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity or physically allocated electricity for included thermal operations
 - Value mode: Foreground record (`foreground_record`)
@@ -275,7 +275,7 @@ Record only direct fossil carbon dioxide released by on-site natural-gas combust
 
 Record electricity used by bath heating, circulation, filtration, ventilation and material handling when this conditional cleaning process is included.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity or physically allocated electricity for the alkaline-cleaning process
 - Value mode: Foreground record (`foreground_record`)
@@ -353,7 +353,7 @@ Record the spent sodium-hydroxide cleaning bath when it leaves the process for t
 
 Record electricity used by non-destructive examination, dimensional inspection, hydrostatic-test equipment, controls and final acceptance activities within the foreground boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity or physically allocated electricity for inspection and acceptance
 - Value mode: Foreground record (`foreground_record`)

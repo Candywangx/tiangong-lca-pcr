@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 归一化到 1 kg 采用已声明销售配置的合格完整产品。按每个型号或产量加权型号组记录件数、产品净质量和包装后毛质量。 |
 | `mu_mass_bom` | 材料、部件、中间产品及废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 根据经核验的部件质量把件数换算为供货状态干质量；当水分或涂层固体基准影响质量平衡时予以保留。 |
-| `mu_electricity` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量电能，并按 1 kWh = 3.6 MJ 换算；披露电压等级、电网地域和分配方法。 |
+| `mu_electricity` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量电能，并按 1 kWh = 3.6 MJ 换算；披露电压等级、电网地域和分配方法。 |
 | `mu_gas_volume` | 天然气行 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明计量气体体积的温度、压力、干湿基准及供应商换算；不得与其他燃料合并。 |
 | `mu_water_mass` | 工艺用水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 只有在记录密度且时间汇总与表面处理批次一致时，才可把体积表读数换算为质量。 |
 | `mu_internal_transfer` | 前景中间产品 | Mass | kg | 每项内部中间产品的输出质量必须等于转入下一过程的数量加上分别记录的损失、库存变化或返工。 |
@@ -163,8 +163,8 @@ sync_with: pcr.en-US.md
 
 记录预处理泵、通风、粉末喷涂和固化设备的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表计量电力或记录明确的设备运行时间分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -483,8 +483,8 @@ sync_with: pcr.en-US.md
 
 记录组装工具、焊接、局部抽排及组装线辅助设备的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表计量电力或按有记录的运行时间分配给已声明产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -576,8 +576,8 @@ sync_with: pcr.en-US.md
 
 记录老化、电气安全、光度、标志照明测试及包装设备的用电。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：测试及包装分表电量，或按测试功率乘持续时间进行有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

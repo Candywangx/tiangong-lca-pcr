@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | 参考产品 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 仅计数满足所声明验收准则的完整装置。将全部清单数量归一化至一套合格装置；不得计入散装零件或不合格品。 |
 | `mass_measurement` | 材料、部件、包装、废物和颗粒物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用跨越前景边界的净质量。在报告期内核对采购、领用、退库、库存变化、产品、废料和废物记录。 |
-| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始计量基准；当所选天工流以 MJ 报告时，按 1 kWh 恰好等于 3.6 MJ 换算。不得将上游发电排放重复作为前景基本流。 |
+| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始计量基准；当所选天工流以 MJ 报告时，按 1 kWh 恰好等于 3.6 MJ 换算。不得将上游发电排放重复作为前景基本流。 |
 | `water_mass_conversion` | 工艺用水和废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先使用质量流量计。由体积换算时，应保留实测或供应商支持的密度、温度和换算过程；不得在无记录的情况下假定密度。 |
 
 ## 5. 系统边界
@@ -127,7 +127,7 @@ sync_with: pcr.en-US.md
 
 记录纳入范围的切割、成形、机加工、焊接、清洗和表面处理作业的计量电力。共用电表仅可按第 7 节分配。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于纳入范围加工和表面处理的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -308,7 +308,7 @@ sync_with: pcr.en-US.md
 
 记录本过程中装配工具、控制配置、验收试验、试验后干燥及包装作业的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于装配、试验和包装的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

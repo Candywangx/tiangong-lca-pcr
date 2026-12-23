@@ -183,7 +183,7 @@ A stamped steel filter end cap is recorded as a purchased component when it cros
 
 Purchased electricity crosses the site meter boundary and powers applicable conversion, curing, assembly, finishing and quality-control operations. Keep on-site generated electricity as a separate row when applicable.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Sum allocated metered kWh and convert to MJ, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)

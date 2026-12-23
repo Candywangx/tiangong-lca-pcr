@@ -164,7 +164,7 @@ Record supplied industrial oxygen only when it is metered into an included oxida
 
 Record electrical energy crossing the foreground boundary for preparation, recovery, refining, casting and pollution control. Disclose on-site generation and avoid double counting electricity embedded in purchased supplies.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered purchased plus qualifying on-site electrical energy consumed by the included process
 - Value mode: Foreground record (`foreground_record`)

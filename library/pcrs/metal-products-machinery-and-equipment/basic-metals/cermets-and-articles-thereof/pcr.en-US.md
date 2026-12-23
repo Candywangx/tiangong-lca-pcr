@@ -56,7 +56,7 @@ Quantity basis — 1 kg net dry saleable product
 | --- | --- | --- | --- | --- |
 | `reference_dry_mass` | Reference product and mass-normalized exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh net saleable product after removable process liquid and loose contamination are removed; report moisture or retained processing aid separately and normalize all exchanges to 1 kg net dry saleable product. |
 | `cobalt_content_basis` | Cobalt powder input | Cobalt content `b1192e5a-4a70-4fd7-89a2-6b798c7ed3a7` | kg | Report contained cobalt as gross cobalt-powder mass multiplied by the measured or supplier-certified cobalt mass fraction; retain both gross mass and assay evidence. |
-| `electricity_energy_basis` | Electricity input | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the meter unit and conversion factor; when converting kWh to the Tiangong reference unit, use 1 kWh = 3.6 MJ and disclose voltage level, grid or on-site source, losses, and allocation of shared meters. |
+| `electricity_energy_basis` | Electricity input | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter unit and conversion factor; when converting kWh to the Tiangong reference unit, use 1 kWh = 3.6 MJ and disclose voltage level, grid or on-site source, losses, and allocation of shared meters. |
 | `gas_volume_basis` | Natural gas and unresolved gaseous nitrogen inputs | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the metering pressure, temperature, dry/wet basis, composition or purity, and conversion to reference volume; do not mix normal, standard, and operating cubic metres without conversion. |
 | `batch_to_reference_basis` | All batch records | Mass or applicable metered property | per kg product | Divide the quantity attributable to the declared product by net dry conforming product mass; separately disclose work-in-progress change, internally returned material, and nonconforming product. |
 
@@ -218,8 +218,8 @@ Record gaseous nitrogen supplied to spray drying, inert handling, or controlled-
 
 Record electricity used by handling, milling, granulation, shaping, debinding, sintering, pressure assistance, ventilation, abatement, inspection, and attributable finishing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity attributable to the foreground process, including allocated shared auxiliary loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

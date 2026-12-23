@@ -58,7 +58,7 @@ Product and gate — Exactly 1 kg of accepted packed finished-product output fro
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1 kg of accepted complete product in the declared sale configuration. Record item count, net product mass, and packed gross mass for each model or production-weighted model group. |
 | `mu_mass_bom` | material, component, intermediate, and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert piece counts to dry as-supplied mass from verified component weights; preserve measured moisture or coating-solids basis where it changes mass balance. |
-| `mu_electricity` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert from kWh using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, and allocation method. |
+| `mu_electricity` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert from kWh using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, and allocation method. |
 | `mu_gas_volume` | natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the temperature, pressure, wet/dry basis, and supplier conversion used for metered gas volume; do not combine natural gas with other fuels. |
 | `mu_water_mass` | process-water row | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert a volume meter to mass only with a documented density and the same temporal aggregation as the finishing batch. |
 | `mu_internal_transfer` | foreground intermediates | Mass | kg | The output mass of each internal intermediate must equal the quantity transferred to the next process plus separately recorded loss, inventory change, or rework. |
@@ -163,8 +163,8 @@ Record process water supplied to pretreatment, rinsing, or booth cleaning within
 
 Record electricity supplied to pretreatment pumps, ventilation, powder application, and curing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment-runtime allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -483,8 +483,8 @@ Include only when soldering is performed under foreground control.
 
 Record electricity for assembly tools, soldering, local extraction, and assembly-line support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented runtime allocation to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -576,8 +576,8 @@ Record the unpacked assembled product received from `product_assembly`.
 
 Record electricity used for burn-in, electrical safety, photometric, sign illumination, and packing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered test and packing electricity or documented test-power × duration allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 最终检验后称量完整交付配置；排除可重复使用的厂内工装和另行报告的运输包装，并披露电池、附件、工作液、配重及初装燃料的纳入情况。 |
 | `mu_count_to_mass` | 按件采购记录 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用批次实测净质量或供应商文件将件数换算为质量，并保留件数、质量系数、批次和不确定性。 |
-| `mu_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh，并按 1 kWh = 3.6 MJ 换算；不得把上游发电排放列为工厂直接排放。 |
+| `mu_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表 kWh，并按 1 kWh = 3.6 MJ 换算；不得把上游发电排放列为工厂直接排放。 |
 | `mu_gas_volume` | 气体投入 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录仪表基准温度和压力，并换算到统一且已披露的基准状态。 |
 | `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 
 本卡记录跨越相应前景过程边界的一个原子交换；其数量按所列采集协议取得。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：按 `mu_electricity` 将分表 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
@@ -243,7 +243,7 @@ sync_with: pcr.en-US.md
 
 本卡记录跨越相应前景过程边界的一个原子交换；其数量按所列采集协议取得。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
@@ -308,7 +308,7 @@ sync_with: pcr.en-US.md
 
 本卡记录跨越相应前景过程边界的一个原子交换；其数量按所列采集协议取得。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：总装分表电量由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
@@ -401,7 +401,7 @@ sync_with: pcr.en-US.md
 
 本卡记录跨越相应前景过程边界的一个原子交换；其数量按所列采集协议取得。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：仅对电动检验配置记录充电及试验台电量，并由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）

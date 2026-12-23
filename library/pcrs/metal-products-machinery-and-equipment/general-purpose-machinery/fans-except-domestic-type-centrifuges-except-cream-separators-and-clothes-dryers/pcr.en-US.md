@@ -55,7 +55,7 @@ Product and gate — The reference product output row `reference_product`
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and all mass-normalized exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured net mass of accepted saleable equipment as the denominator. Do not include separately inventoried packaging in net product mass. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose meter boundary, voltage level and allocation method. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose meter boundary, voltage level and allocation method. |
 | `gas_volume` | Gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report volume at declared temperature and pressure reference conditions; do not combine gaseous natural gas with other fuels. |
 | `mass_balance` | Metal inputs, product and segregated metal scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile each metal separately across purchased input, product incorporation, returned material, work in progress and segregated scrap before normalization. |
 
@@ -143,7 +143,7 @@ Record primary aluminium alloy sheet only when it is incorporated into the decla
 
 Record purchased electrical energy consumed by in-house cutting, forming, machining, welding, cleaning and coating, including allocated shared loads.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented allocation from the site meter, normalized to accepted reference product
 - Value mode: Foreground record (`foreground_record`)
@@ -356,7 +356,7 @@ Record purchased complete ball bearings incorporated into the declared product. 
 
 Record purchased electrical energy for assembly tools, balancing, run-in, performance or leak testing, and attributable rework. Test duration and load condition shall be declared.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered test and assembly energy or documented allocation from the site meter, normalized to accepted reference product
 - Value mode: Foreground record (`foreground_record`)

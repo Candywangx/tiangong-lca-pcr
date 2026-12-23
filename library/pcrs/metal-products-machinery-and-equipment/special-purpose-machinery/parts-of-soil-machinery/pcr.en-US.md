@@ -191,7 +191,7 @@ Foundry-grade coal dust crosses the foreground boundary only when it is delibera
 
 Purchased electricity supplies route-applicable manufacturing equipment and shared services within the foreground boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or defensibly allocated purchased electricity for route-applicable preparation, forming, furnaces, machining, ventilation, and controls
 - Value mode: Foreground record (`foreground_record`)
@@ -563,7 +563,7 @@ The accepted uncoated part crosses from manufacturing into the conditional coati
 
 Purchased electricity supplies the conditional coating line and its associated controls.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or defensibly allocated coating-line electricity for pretreatment, application, ventilation, controls, and capture
 - Value mode: Foreground record (`foreground_record`)

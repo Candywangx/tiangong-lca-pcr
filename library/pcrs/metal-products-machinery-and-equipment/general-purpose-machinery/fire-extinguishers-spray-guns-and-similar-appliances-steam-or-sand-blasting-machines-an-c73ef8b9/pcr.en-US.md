@@ -53,7 +53,7 @@ Product and gate — The reference flow is exactly 1 kg of the finished CPC 4392
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Finished reference appliance | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net finished-product mass consistently with the declared supplied configuration. Include charge, accessories, and sales packaging only when declared included; do not mix included and excluded configurations in one denominator. |
-| `energy_conversion` | Electricity inventory | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter units in raw records; convert kWh to MJ with 1 kWh = 3.6 MJ only during calculation and retain the original reading and conversion. |
+| `energy_conversion` | Electricity inventory | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter units in raw records; convert kWh to MJ with 1 kWh = 3.6 MJ only during calculation and retain the original reading and conversion. |
 | `gas_volume_basis` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report the metered reference conditions or supplier billing basis. Do not combine volumes measured at materially different temperature or pressure conditions without conversion and disclosure. |
 | `water_mass_basis` | Process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use measured mass or convert measured volume with a documented density and reference condition; retain the raw volume when conversion is used. |
 
@@ -126,7 +126,7 @@ Record purchased aluminium sheet only for product models in which it is fabricat
 
 Record purchased electrical energy consumed by site-controlled cutting, forming, machining, welding, and joining equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or allocated facility meter consumption for the fabrication production period
 - Value mode: Foreground record (`foreground_record`)
@@ -249,7 +249,7 @@ Record sodium hydroxide product mass only when it is added to an included alkali
 
 Record purchased electrical energy used by included cleaning, pumping, heating, ventilation, and drying equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered or allocated electricity for the included cleaning route
 - Value mode: Foreground record (`foreground_record`)
@@ -297,7 +297,7 @@ Record wastewater transferred from included aqueous cleaning to on-site or off-s
 
 Record purchased electrical energy used for assembly tools, compressors, charging equipment, acceptance-test rigs, and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered or allocated electricity for assembly, charging, testing, and packaging during the production period
 - Value mode: Foreground record (`foreground_record`)

@@ -171,7 +171,7 @@ Record industrial oxygen when it is consumed in cutting, brazing, welding, or an
 
 Record purchased electrical energy crossing the site boundary for fabrication, treatment, testing, inspection, and directly attributable support equipment. Declare grid mix, voltage, geography, loss boundary, and allocation method for shared meters.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered purchased electricity assigned to the production lot and converted to MJ
 - Value mode: Calculated value (`calculated_value`)

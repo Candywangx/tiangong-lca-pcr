@@ -56,7 +56,7 @@ Product and gate — The released `steel_can_output` mass equals the 1 kg refere
 | --- | --- | --- | --- | --- |
 | `measurement_reference_mass` | reference product and mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use the net dry mass of conforming empty containers released at the plant gate. Exclude contents, pallets, stretch wrap, cartons and separately supplied accessories. |
 | `measurement_count_to_mass` | item-count production and reject records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to mass using a contemporaneous average tare from a documented sample of the same material, form, capacity and configuration; retain sample size and dispersion. |
-| `measurement_electricity_energy` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Retain meter readings in kWh and convert to MJ using 3.6 MJ per kWh; do not mix purchased electricity with on-site fuel energy. |
+| `measurement_electricity_energy` | all electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain meter readings in kWh and convert to MJ using 3.6 MJ per kWh; do not mix purchased electricity with on-site fuel energy. |
 | `measurement_gas_volume` | natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the metering reference temperature, pressure and dry/wet basis and use the supplier or meter correction to the reported volume basis. |
 | `measurement_water_mass` | process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement. When volume is measured, convert using measured or documented density at the recorded temperature and retain both the volume record and conversion basis. |
 | `measurement_material_balance` | metal feedstock, released product and metal scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile opening stock plus receipts minus closing stock to released product, segregated scrap, rejects and documented inventory change for each material route. |
@@ -165,8 +165,8 @@ Record this specific thin-sheet input only when the declared route uses 0.1 mm a
 
 Record purchased electricity consumed by cutting, presses, drawing, rolling, conveying and route-specific forming auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for included forming equipment, converted from kWh under `measurement_electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -243,8 +243,8 @@ Record flux-cored wire only when it is physically consumed by the declared welde
 
 Record purchased electricity for welding, seaming and joining equipment included in the declared route.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for included joining equipment, converted from kWh.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -306,8 +306,8 @@ Record sodium hydroxide as pure-equivalent product mass only when used in an alk
 
 Record purchased electricity for pumps, agitation, extraction, filtration, bath controls and drying in the aqueous pretreatment process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for the included pretreatment line, converted from kWh.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -384,8 +384,8 @@ Record gaseous natural gas delivered to coating or curing ovens only when direct
 
 Record purchased electricity for coating application, printing, ventilation, controls, conveying and electrically heated curing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for the included coating, printing and curing line, converted from kWh.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -447,8 +447,8 @@ Record direct fossil carbon dioxide from on-site natural-gas combustion for coat
 
 Record purchased electricity for leak testing, dimensional inspection, vision systems, dry cleaning, conveying and dispatch preparation.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for inspection and release equipment, converted from kWh.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

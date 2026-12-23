@@ -58,7 +58,7 @@ Quantity basis — Measured net mass in kg of one quality-released finished item
 | --- | --- | --- | --- | --- |
 | `reference_item_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure the net mass of one quality-released product after final assembly and testing and before transport packaging; record packaging separately. |
 | `component_count_to_mass` | purchased components and packaging | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert purchase counts to dry supplied mass using batch-specific weighing or documented supplier mass; retain count and conversion evidence. |
-| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert billed electrical energy to MJ with the declared exact unit identity; disclose grid geography, voltage level and loss boundary. |
+| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and convert billed electrical energy to MJ with the declared exact unit identity; disclose grid geography, voltage level and loss boundary. |
 | `gas_volume_basis` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gas volume and the billing or reference temperature and pressure; do not mix uncorrected and standard volumes. |
 | `one_item_normalization` | all inventory rows | row-specific | row-specific | Allocate or calculate each exchange for the same reporting period, then normalize to one conforming finished item and disclose its net mass. |
 | `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
@@ -225,7 +225,7 @@ Record purchased steel screws incorporated during fabrication or subassembly.
 
 Record purchased electricity used by onsite cutting, forming, machining, welding and fabrication support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or reporting-period meter allocation to conforming fabrication output
 - Value mode: Foreground record (`foreground_record`)
@@ -348,7 +348,7 @@ Record gaseous natural gas only when combusted onsite for coating-oven heat.
 
 Record purchased electricity used by cleaning, pumping, ventilation, coating application and curing equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or reporting-period meter allocation to conforming treated parts
 - Value mode: Foreground record (`foreground_record`)
@@ -473,7 +473,7 @@ Record a wooden pallet only when it is dispatched with the product; declare pall
 
 Record purchased electricity used by final assembly tools, adjustment/function tests and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or reporting-period meter allocation to quality-released items
 - Value mode: Foreground record (`foreground_record`)

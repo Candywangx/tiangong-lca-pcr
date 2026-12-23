@@ -202,7 +202,7 @@ Record process water introduced for factory hydrostatic pressure testing. Measur
 
 Record purchased electricity used by cutting, forming, welding, handling, assembly, coating ventilation or curing, inspection and testing within the foreground boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or an auditable allocation of the factory meter to included boiler production
 - Value mode: Foreground record (`foreground_record`)

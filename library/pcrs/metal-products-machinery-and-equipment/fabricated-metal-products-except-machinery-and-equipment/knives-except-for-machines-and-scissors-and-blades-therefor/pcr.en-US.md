@@ -52,7 +52,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and mass-based inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net saleable product mass at factory gate. Measure packaging separately and do not include packaging mass in the 1 kg reference product. |
 | `item_mass_conversion` | Production records available only as item counts | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts using a product-specific mean mass from a documented representative sample; retain count, sample size, measured masses, and sampling period. |
-| `electricity_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered kWh record and convert to MJ using 1 kWh = 3.6 MJ; do not mix purchased electricity with fuel energy. |
+| `electricity_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered kWh record and convert to MJ using 1 kWh = 3.6 MJ; do not mix purchased electricity with fuel energy. |
 | `gas_volume_conditions` | Natural-gas and industrial-oxygen rows | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report the metered volume and the reference temperature and pressure; convert supplier-normalized volumes only with the documented supplier or meter convention. |
 | `solution_active_mass` | Sodium-hydroxide solution | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report delivered solution mass and concentration separately; the selected flow amount is dry sodium-hydroxide mass calculated from those foreground records. |
 
@@ -131,7 +131,7 @@ Record electricity metered or defensibly allocated to stock preparation, stampin
 
 Source basis — per kg accepted blank leaving the process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for the process, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -209,7 +209,7 @@ Record electricity for electric furnaces, controls, circulation, and directly at
 
 Source basis — per kg heat-treated blank.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -270,7 +270,7 @@ Record electricity for grinding, sharpening, polishing, dust collection, wet-pro
 
 Source basis — per kg finished blade component.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered process electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)

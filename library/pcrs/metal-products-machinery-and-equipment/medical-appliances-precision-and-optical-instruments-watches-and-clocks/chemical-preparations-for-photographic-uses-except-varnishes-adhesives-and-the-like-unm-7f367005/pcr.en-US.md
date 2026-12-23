@@ -57,7 +57,7 @@ Quantity basis — 1 kg net saleable preparation
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to net released preparation mass; exclude packaging mass and unreleased off-specification material from the denominator. |
 | `ingredient_as_supplied_mass` | formulation ingredients | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record each purchased ingredient as supplied; disclose purity, solution concentration and water content needed to interpret active-ingredient mass. |
 | `water_mass_basis` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use metered mass or convert volume using batch-specific density and temperature; disclose the conversion. |
-| `electricity_energy_basis` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ without treating electricity as material mass. |
+| `electricity_energy_basis` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ without treating electricity as material mass. |
 | `wastewater_volume_basis` | equipment-cleaning wastewater | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record transferred wastewater volume and disclose whether recycled water, retained product and entrained rinse water are included. |
 
 ## 5. System Boundary
@@ -117,7 +117,7 @@ Record water incorporated into liquid or wet-process preparations; exclude equip
 
 Record electricity for dosing, agitation, pumping, temperature control, filtration and applicable milling attributable to the formulation batch.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the formulation batch
 - Value mode: Foreground record (`foreground_record`)
@@ -319,7 +319,7 @@ Record electricity for precipitation, agitation, temperature control, washing, r
 
 Source basis — per 1 kg released sensitizing emulsion.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the onsite sensitizing-emulsion batch
 - Value mode: Foreground record (`foreground_record`)
@@ -450,7 +450,7 @@ Include only when corrugated board boxes are used for the declared sale unit or 
 
 Record electricity for transfer pumps, filling, closure, labelling, packing and release-line operation attributable to the product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to filling and packaging released product
 - Value mode: Foreground record (`foreground_record`)

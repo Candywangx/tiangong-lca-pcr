@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品及所有按质量归一化的行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按最终检验后 1 kg 合格产品净质量归一化；分母不含包装质量和不合格品，并另报件数。 |
-| `electricity_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表记录的 kWh，并按 1 kWh = 3.6 MJ 换算；不得将上游发电排放计作直接前景排放。 |
+| `electricity_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表记录的 kWh，并按 1 kWh = 3.6 MJ 换算；不得将上游发电排放计作直接前景排放。 |
 | `water_mass` | 工艺用水和废水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用质量测量；仅测量体积时，使用有记录且适合相应温度的密度，并保留原始体积记录。 |
 | `gas_volume` | 天然气行 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明计量参考温度、压力以及干基或湿基，并始终采用一致的体积基准。 |
 
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 
 记录成形、机加工、磨削、抽排以及直接支持制造的设备所使用的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：制造用电表读数，由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
@@ -208,7 +208,7 @@ sync_with: pcr.en-US.md
 
 记录槽液循环、电化学处理、泵、抽排、干燥以及直接支持表面处理设备所使用的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：表面处理用电表读数，由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
@@ -286,7 +286,7 @@ sync_with: pcr.en-US.md
 
 记录最终检验、清洁验证、适用时的装配、标签和包装设备所使用的电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：最终检验与包装的计量用电，或以可辩护方式从分表分配的用电
 - 数值来源模式：前景记录（`foreground_record`）

@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 验收合格参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 验收后用校准秤确定产品净干金属质量。排除可重复使用承载物皮重和一次性包装。所有报告交换均归一化至 1,000 kg 合格产品。 |
 | `metal_mass_balance` | 铜或铝原料、产品、废料、在制品和未解释损失 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 铜和铝分别进行平衡。在报告期内核对期初库存与投入，同合格产品、可回收废料、其他计量输出、期末库存及量化损失之间的关系。 |
-| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留 kWh 电表原始记录，并按 1 kWh = 3.6 MJ 转换至天工参考单位；声明是否包括辅助设施和内部配电损失。 |
+| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留 kWh 电表原始记录，并按 1 kWh = 3.6 MJ 转换至天工参考单位；声明是否包括辅助设施和内部配电损失。 |
 | `water_mass_conversion` | 工艺用水和含水废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用质量计量。若计量体积，则用声明温度下实测或有文件依据的密度换算，并保留原始体积、密度和换算记录。 |
 | `gas_reference_conditions` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按供应商或计量表的参考温度和压力报告体积，并披露高位/低位热值约定；不得把天然气和电力合并成一个能源流。 |
 
@@ -135,8 +135,8 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：预处理区实测电量由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -391,8 +391,8 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 合格参考产品。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：生产线实测电量加上按因果关系分配的直接相关辅助用电，并由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

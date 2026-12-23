@@ -52,7 +52,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 成品参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在所有已声明制造和清洗工序完成后、包装前测量合格零件质量；排除夹具、可重复使用载具、临时保护介质和包装。 |
 | `material_mass_basis` | 固体材料投入和固体废物 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在一致的收货状态基准上使用批次领料、退料、库存变化和废物记录；另行记录合金牌号和物理形态。 |
-| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表读数，并按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ；披露共享电表向零件路线的分配。 |
+| `electricity_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表读数，并按 1 kWh = 3.6 MJ 将 kWh 转换为 MJ；披露共享电表向零件路线的分配。 |
 | `gas_volume_conditions` | 氧气、二氧化碳产品气和天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 各气体分别记录，并声明参考温度、压力、组成或等级及计量或供应商基准；不得合并不同气体。 |
 | `batch_normalization` | 所有清单交换 | 各行规定属性 | 各行规定单位 | 批次总量按合格成品零件质量归一化；保留未归一化批次数量、合格质量、拒收质量和计算轨迹。 |
 
@@ -109,7 +109,7 @@ sync_with: pcr.en-US.md
 
 记录所声明路线的计量电能，包括可归属的机床、泵、抽排、压缩空气制备、清洗和检验设备；共享计量按第 7 节分配。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量或合理分配的电力，由 kWh 转为 MJ
 - 数值来源模式：前景记录（`foreground_record`）

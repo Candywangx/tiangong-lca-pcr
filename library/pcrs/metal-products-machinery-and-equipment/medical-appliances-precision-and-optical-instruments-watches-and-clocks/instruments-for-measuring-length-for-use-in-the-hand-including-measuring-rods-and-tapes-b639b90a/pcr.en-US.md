@@ -57,7 +57,7 @@ Quantity basis — 1 kg net conforming instrument output
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | Reference product and all normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net mass from conforming finished instruments after final verification and before packaging. Exclude packaging, rejected units, fixtures, and calibration artefacts. Normalize batch exchanges by total conforming net instrument mass. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and allocation basis. Convert kWh to MJ using exactly 3.6 MJ per kWh; do not mix site generation, purchased electricity, and exported electricity. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and allocation basis. Convert kWh to MJ using exactly 3.6 MJ per kWh; do not mix site generation, purchased electricity, and exported electricity. |
 | `water_mass_conversion` | Process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement. When volume is measured, retain volume, temperature, and the stated density source used for conversion; do not silently assume density. |
 | `material_and_waste_mass` | Material inputs and segregated wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record as-received input mass and as-dispatched waste mass by declared composition and state. Do not net scrap value, recycling credit, moisture, or attached fluid from the physical mass record. |
 
@@ -159,7 +159,7 @@ Record composite feedstock only for applicable measuring-tape or rod constructio
 
 Record purchased electricity used by forming, machining, moulding, cleaning, and directly supporting fabrication equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: sub-metered electricity, or documented facility electricity allocated to fabrication by equipment runtime and rated or measured demand
 - Value mode: Foreground record (`foreground_record`)
@@ -305,7 +305,7 @@ Record purchased electricity used by printing, engraving, laser marking, curing,
 
 Source basis — per 1 kg net conforming finished instrument output receiving this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: sub-metered electricity, or documented allocation by equipment runtime and rated or measured demand
 - Value mode: Foreground record (`foreground_record`)
@@ -379,7 +379,7 @@ Record polyethylene film only when supplied with the product as protective wrapp
 
 Record purchased electricity used by assembly tools, electronic configuration, verification or calibration equipment, and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: sub-metered electricity, or documented allocation by equipment runtime and rated or measured demand
 - Value mode: Foreground record (`foreground_record`)

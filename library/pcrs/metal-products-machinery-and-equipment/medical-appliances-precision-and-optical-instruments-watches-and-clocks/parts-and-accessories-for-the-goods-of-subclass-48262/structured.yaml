@@ -90,7 +90,7 @@ measurement_rules:
     applies_to: "electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve meter readings and convert kWh to MJ using 1 kWh = 3.6 MJ; allocate only documented shared-meter consumption."
   - id: water_mass_conversion
@@ -206,10 +206,10 @@ process_inventory:
             ranges: []
         - row_id: fabrication_electricity
           role: "Fabrication electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity attributable to machining, forming, finishing, cleaning, extraction, and supporting equipment within the fabrication boundary."
           amount:
@@ -320,10 +320,10 @@ process_inventory:
             ranges: []
         - row_id: assembly_test_electricity
           role: "Assembly and test electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity attributable to assembly equipment, calibration or verification rigs, inspection, and rework."
           amount:
@@ -630,7 +630,7 @@ data_sources:
     used_for: "Extensometer-system identity and static calibration scope for contacting and non-contacting systems"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7f7ef46e324760e11aba42d6a6c2fbd5a53685a9342e41c220b7aee61b60589c"
+  source_sha256: "sha256:5f8e985ae149e4ed43666f1825e841d73efdd803b813367ea02c066fdcf93eb8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6142"
@@ -681,15 +681,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20392"
+    - unit_id: "normative_20434"
       family: "allocation"
       span:
         start:
-          offset: 20392
+          offset: 20434
           line: 345
           column: 1
         end:
-          offset: 21700
+          offset: 21742
           line: 354
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared fabrication, assembly, calibration, inspection, and packaging | Avoid allocation by product-specific metering, batch records, BOM issue records, machine time, or physically separated process steps wherever practicable. |  |\n| `allocation_causal_driver` | remaining shared inputs and wastes | When subdivision is not practicable, allocate using a documented causal physical driver appropriate to the exchange, such as machine time for equipment electricity, measured mass throughput for material handling, or verified batch count for a batch-specific operation. |  |\n| `allocation_scrap_treatment` | mixed metal scrap | Record scrap as a waste output with its actual destination. Do not credit avoided primary metal production inside the foreground inventory unless the selected study method explicitly requires and transparently reports substitution outside the attributional result. |  |\n| `allocation_rework_and_rejects` | rework and rejected parts | Attribute rework inputs and rejected-part wastes to the represented conforming production during the reference period; disclose any exceptional campaign excluded from the representative result. |  |\n\n"
@@ -709,11 +709,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20392
+              offset: 20434
               line: 345
               column: 1
             end:
-              offset: 20432
+              offset: 20474
               line: 345
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -729,15 +729,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29420"
+    - unit_id: "normative_29462"
       family: "validation"
       span:
         start:
-          offset: 29420
+          offset: 29462
           line: 389
           column: 1
         end:
-          offset: 31585
+          offset: 31627
           line: 401
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_scope` | product identity | The output shall be a separately supplied part or accessory specifically or principally for a CPC 48262 mechanical-properties testing machine; a complete machine or unrelated instrument part fails category conformance. | `un-cpc-3-0-structure-2025`; `un-cpc-3-0-explanatory-notes-2025` |\n| `validate_reference_flow` | functional unit and reference flow | Confirm exactly 1 kg net conforming product without packaging and all required qualifiers, including product function, interface, configuration, manufacturing route, and calibration status where applicable. |  |\n| `validate_inventory_atomicity` | process inventory | Every exchange shall be a concrete atomic flow with one direction, one flow type, one property, one unit, and one applicability condition; no utility, material, packaging, waste, or emission umbrella row is allowed. |  |\n| `validate_inventory_reconciliation` | inputs, outputs, rework, and stock | Reconcile purchase, stock, BOM, meter, reject, rework, waste, and release records over the same period; investigate and disclose every unexplained material-balance gap. |  |\n| `validate_uuid_status` | Tiangong references | Use only directly audited public state_code=100 UUIDs with matching semantics, classification, product state, flow type, property, and unit group. Keep the reference-product and polyethylene-film UUID fields unresolved until exact candidates are audited. |  |\n| `validate_calibration_claim` | calibrated or verified accessories | A force-application accessory, force-measuring assembly, or extensometer carrying a calibration or performance claim shall retain applicable inspection, calibration or verification evidence and shall identify the static or dynamic application boundary. | `iso-7500-1-2018`; `iso-9513-2012` |\n| `validate_boundary_and_allocation` | dataset model | Confirm all foreground and outsourced operations, upstream links, waste destinations, exclusions, cut-offs, proxies, and shared-process allocation drivers are disclosed and consistently applied. |  |\n\n"
@@ -757,11 +757,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29420
+              offset: 29462
               line: 389
               column: 1
             end:
-              offset: 29442
+              offset: 29484
               line: 389
               column: 23
           text: "## 9. Validation Rules"
@@ -846,144 +846,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_20392"
+      unit_id: "normative_20434"
       source_span:
         start:
-          offset: 20505
+          offset: 20547
           line: 349
           column: 1
         end:
-          offset: 20770
+          offset: 20812
           line: 349
           column: 266
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_driver"
       identity_kind: "explicit"
-      unit_id: "normative_20392"
+      unit_id: "normative_20434"
       source_span:
         start:
-          offset: 20771
+          offset: 20813
           line: 350
           column: 1
         end:
-          offset: 21112
+          offset: 21154
           line: 350
           column: 342
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_20392"
+      unit_id: "normative_20434"
       source_span:
         start:
-          offset: 21113
+          offset: 21155
           line: 351
           column: 1
         end:
-          offset: 21435
+          offset: 21477
           line: 351
           column: 323
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_20392"
+      unit_id: "normative_20434"
       source_span:
         start:
-          offset: 21436
+          offset: 21478
           line: 352
           column: 1
         end:
-          offset: 21698
+          offset: 21740
           line: 352
           column: 263
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 29515
+          offset: 29557
           line: 393
           column: 1
         end:
-          offset: 29851
+          offset: 29893
           line: 393
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 29852
+          offset: 29894
           line: 394
           column: 1
         end:
-          offset: 30130
+          offset: 30172
           line: 394
           column: 279
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 30131
+          offset: 30173
           line: 395
           column: 1
         end:
-          offset: 30406
+          offset: 30448
           line: 395
           column: 276
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 30407
+          offset: 30449
           line: 396
           column: 1
         end:
-          offset: 30657
+          offset: 30699
           line: 396
           column: 251
     - pointer: "/validation_rules/4"
       rule_id: "validate_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 30658
+          offset: 30700
           line: 397
           column: 1
         end:
-          offset: 30966
+          offset: 31008
           line: 397
           column: 309
     - pointer: "/validation_rules/5"
       rule_id: "validate_calibration_claim"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 30967
+          offset: 31009
           line: 398
           column: 1
         end:
-          offset: 31328
+          offset: 31370
           line: 398
           column: 362
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 31329
+          offset: 31371
           line: 399
           column: 1
         end:
-          offset: 31583
+          offset: 31625
           line: 399
           column: 255
   diagnostics:
@@ -1013,26 +1013,26 @@ normative_context:
           column: 230
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20392"
+      unit_id: "normative_20434"
       source_span:
         start:
-          offset: 20392
+          offset: 20434
           line: 345
           column: 1
         end:
-          offset: 20432
+          offset: 20474
           line: 345
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29420"
+      unit_id: "normative_29462"
       source_span:
         start:
-          offset: 29420
+          offset: 29462
           line: 389
           column: 1
         end:
-          offset: 29442
+          offset: 29484
           line: 389
           column: 23
 projection_metadata:
@@ -1042,5 +1042,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7f7ef46e324760e11aba42d6a6c2fbd5a53685a9342e41c220b7aee61b60589c"
-  generated_content_sha256: "sha256:6a9c4ed83c45dc92ae9364f358cc5d57017bd8b3100f8adaf1d06fbec37455df"
+    sha256: "sha256:5f8e985ae149e4ed43666f1825e841d73efdd803b813367ea02c066fdcf93eb8"
+  generated_content_sha256: "sha256:0412255d47fabd99a890dd634698bf4723ef72469c29a83a36cdf2192707e5a3"

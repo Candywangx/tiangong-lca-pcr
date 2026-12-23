@@ -235,7 +235,7 @@ Record the specific ink formulation consumed for sheath or tube identification a
 
 Record purchased electricity consumed by the included cable line and allocated support operations. Grid mix, voltage, geography, and loss boundary are required foreground qualifiers.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ and allocated according to Section 7
 - Value mode: Calculated value (`calculated_value`)

@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品和按质量归一化的清单 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用最终清洗和检验后的验收合格零件净质量。参考数量不得包含运输包装、临时工装、试验介质和不合格零件。 |
-| `electricity_energy_conversion` | 全部电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始读数和供电背景。按精确恒等式 1 kWh = 3.6 MJ 转换，并披露转换过程。 |
+| `electricity_energy_conversion` | 全部电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始读数和供电背景。按精确恒等式 1 kWh = 3.6 MJ 转换，并披露转换过程。 |
 | `gas_reference_conditions` | 气态天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | 记录计量体积，并声明压力、温度和干湿基准。不得比较或合并参考条件不一致的体积。 |
 | `water_mass_conversion` | 工艺用水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先测量质量。若仅计量体积，应保留体积记录，并记录用于计算质量的密度和参考条件。 |
 | `material_balance_basis` | 锻件、验收合格产品和机加工废料 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 接收锻件、验收合格产品和低合金钢机加工切屑采用同一经校准的质量基准和报告期；记录其他留存、厂内回用或处置的固体材料。 |
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 
 记录本过程中材料核验设备、成形、切削、机加工、磨削和切屑处理所计量或按物理关系分配的外购电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：本过程实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -197,7 +197,7 @@ sync_with: pcr.en-US.md
 
 纳入本条件过程时，记录热切割、电阻加热、炉体辅助设备、控制系统和物料搬运所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入热加工工序的实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 
 纳入本条件清洗过程时，记录清洗槽加热、循环、过滤、通风和物料搬运所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：碱洗过程实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -353,7 +353,7 @@ sync_with: pcr.en-US.md
 
 记录前景边界内无损检测、尺寸检验、水压试验设备、控制系统和最终验收活动所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：检验与验收实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）

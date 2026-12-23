@@ -102,9 +102,9 @@ measurement_rules:
     applies_to: "purchased or generated electricity crossing the process boundary"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "kWh"
-    rule: "Retain metered kWh; if another energy unit is recorded, document the conversion factor and source before normalization."
+    rule: "Retain metered kWh; if another energy unit is recorded, document the conversion factor and source before normalization. Retain the original electricity reading in kWh. When the AC electricity flow requires MJ, convert once using 1 kWh = 3.6 MJ."
   - id: water_net_input
     applies_to: "process water"
     required_property_ref:
@@ -146,10 +146,10 @@ process_inventory:
             ranges: []
         - row_id: cast_electricity
           role: "Electricity supplied to holding and casting"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
           description: "Electricity crossing the foreground boundary is recorded independently from fuels and oxygen. Metered electricity covers the included holding, casting, cooling, and internal handling equipment. Source basis — per 1,000 kg conforming unwrought aluminium output."
           amount:
@@ -502,18 +502,18 @@ data_sources:
     used_for: "Upstream cradle-to-gate linkage from bauxite mining through ingot manufacture and inventory completeness context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ed90ad4ebd99b3bd113fcea9af609972dea042a512cb5d77d4b1e9dc0dbc0dea"
+  source_sha256: "sha256:518ed5ed82a2d598aa0038ba40174368ecffad8adb25a1cfba7ac800db85a895"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4804"
+    - unit_id: "normative_4929"
       family: "system_boundary"
       span:
         start:
-          offset: 4804
+          offset: 4929
           line: 59
           column: 1
         end:
-          offset: 7755
+          offset: 7880
           line: 81
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground system includes liquid-metal receipt, holding, optional alloy adjustment or furnace treatment, casting or continuous casting into an unwrought primary form, cooling, dross removal, and internal handling through the product gate. Facility utilities and directly generated emissions and wastes are included when they cross the boundary. The verified source material describes transfer of primary aluminium to holding furnaces and casting, and secondary aluminium melting, refining, skimming, and pouring.\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_liquid_metal_start` | foreground_start | Begin the foreground inventory at route-specific liquid aluminium entering the holding or casting operation; do not represent liquid aluminium as burden-free. | `us-epa-ap42-primary-aluminium-1998`; `us-epa-ap42-secondary-aluminium-1986` |\n| `boundary_actual_operations` | included_operations | Include each on-site holding, treatment, casting, cooling, dross-handling, and utility operation actually used; disclose omitted listed operations as not applicable. | `us-epa-ap42-primary-aluminium-1998`; `us-epa-ap42-secondary-aluminium-1986`; `eu-jrc-nfm-bref-2016` |\n| `boundary_upstream_linkage` | upstream_inputs | Link the liquid-metal input and all purchased energy and materials to upstream datasets that match product state, production route, geography, technology, and reference year. | `iai-lifecycle` |\n| `boundary_direct_emissions` | direct_emissions | Record only direct emissions from foreground operations; keep upstream electricity and material emissions in their linked upstream datasets. | `us-epa-ap42-primary-aluminium-1998`; `us-epa-ap42-secondary-aluminium-1986` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Route-specific liquid aluminium at the holding or casting operation, with composition, temperature, source facility, and primary, secondary, or mixed share declared |\n| starting_condition_role | Upstream product input whose production burden is represented by a linked dataset |\n| product_classification_scope | Solid unwrought cast aluminium and aluminium alloys; downstream semi-finished and fabricated products are outside scope |\n| recursive_input_rule | Record any same-category solid unwrought aluminium remelted on site as a separate product input and link it to its upstream dataset; do not recursively reproduce this PCR for the same input |\n| upstream_dataset_requirement | Require route-, state-, geography-, technology-, and time-representative datasets for liquid aluminium, electricity, fuels, oxygen, water, and any additional material inputs |\n| disclosure | Declare liquid-metal route shares, scrap attribution embedded in upstream datasets, alloy or purity grade, cast form, furnace and casting technology, geographic and temporal coverage, internal returns, dross treatment, and cut-offs |\n\n"
@@ -533,11 +533,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4804
+              offset: 4929
               line: 59
               column: 1
             end:
-              offset: 4825
+              offset: 4950
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -553,15 +553,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16146"
+    - unit_id: "normative_16292"
       family: "allocation"
       span:
         start:
-          offset: 16146
+          offset: 16292
           line: 245
           column: 1
         end:
-          offset: 17330
+          offset: 17476
           line: 254
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared_casting_operations | Subdivide or meter operations by product grade, cast form, production line, or campaign before applying allocation. |  |\n| `allocation_internal_returns` | internal_metal_returns | Treat internally returned liquid metal and recovered in-process metal as internal loops; do not assign them an external co-product credit or count them again as new liquid-metal input. |  |\n| `allocation_shared_mass` | inseparable_shared_operations | When subdivision is not feasible, allocate shared foreground inputs, direct emissions, and wastes among conforming unwrought products by measured net product mass; disclose the products, period, quantities, and allocation result. |  |\n| `allocation_exported_recovery` | exported_dross_or_residues | Keep exported dross or residues as waste outputs and document the selected downstream recovery or disposal model; do not apply an avoided-burden credit inside this foreground process unless the study goal explicitly requires and discloses a separate consequential scenario. |  |\n\n"
@@ -581,11 +581,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16146
+              offset: 16292
               line: 245
               column: 1
             end:
-              offset: 16186
+              offset: 16332
               line: 245
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -601,15 +601,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23563"
+    - unit_id: "normative_23709"
       family: "validation"
       span:
         start:
-          offset: 23563
+          offset: 23709
           line: 287
           column: 1
         end:
-          offset: 25346
+          offset: 25492
           line: 300
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Confirm that the output is a solid unwrought cast primary form and that its alloy or purity, form, specification, and net mass are declared. | `un-cpc-3-0-structure-2025` |\n| `validate_reference_amount` | reference_flow | Confirm that all exchanges are normalized to exactly 1,000 kg net conforming output and that rejected or dross mass is excluded from the reference amount. |  |\n| `validate_route_linkage` | liquid_metal_input | Reject a dataset that leaves liquid aluminium burden-free or omits primary, secondary, and mixed shares and their upstream dataset links. | `iai-lifecycle` |\n| `validate_atomic_inventory` | process_inventory | Confirm that electricity, each fuel gas, oxygen, water, each waste, and each direct elementary emission are represented as separate atomic exchanges when applicable. |  |\n| `validate_mass_balance` | aluminium_balance | Require a reconciled accounting-period aluminium mass balance and disclosure of the unexplained difference. |  |\n| `validate_gas_conditions` | gas_inputs | Confirm that natural-gas and oxygen volumes use separately declared reference conditions and are not combined. |  |\n| `validate_direct_emissions` | direct_emissions | Confirm that `cast_fossil_carbon_dioxide` contains only direct foreground fossil CO2 and excludes upstream electricity and supply-chain emissions. | `us-epa-ap42-primary-aluminium-1998`; `us-epa-ap42-secondary-aluminium-1986` |\n| `validate_unresolved_identities` | uuid_references | Before review or publication, resolve or explicitly review every UUID-empty inventory row and confirm the exact product state, flow type, property, and unit group. |  |\n\n"
@@ -629,11 +629,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23563
+              offset: 23709
               line: 287
               column: 1
             end:
-              offset: 23585
+              offset: 23731
               line: 287
               column: 23
           text: "## 9. Validation Rules"
@@ -653,331 +653,331 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 4827
+          offset: 4952
           line: 61
           column: 1
         end:
-          offset: 5344
+          offset: 5469
           line: 61
           column: 518
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_liquid_metal_start"
       identity_kind: "explicit"
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 5417
+          offset: 5542
           line: 65
           column: 1
         end:
-          offset: 5709
+          offset: 5834
           line: 65
           column: 293
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_actual_operations"
       identity_kind: "explicit"
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 5710
+          offset: 5835
           line: 66
           column: 1
         end:
-          offset: 6035
+          offset: 6160
           line: 66
           column: 326
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 6036
+          offset: 6161
           line: 67
           column: 1
         end:
-          offset: 6280
+          offset: 6405
           line: 67
           column: 245
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 6281
+          offset: 6406
           line: 68
           column: 1
         end:
-          offset: 6553
+          offset: 6678
           line: 68
           column: 273
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_16146"
+      unit_id: "normative_16292"
       source_span:
         start:
-          offset: 16259
+          offset: 16405
           line: 249
           column: 1
         end:
-          offset: 16440
+          offset: 16586
           line: 249
           column: 182
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_16146"
+      unit_id: "normative_16292"
       source_span:
         start:
-          offset: 16441
+          offset: 16587
           line: 250
           column: 1
         end:
-          offset: 16689
+          offset: 16835
           line: 250
           column: 249
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_mass"
       identity_kind: "explicit"
-      unit_id: "normative_16146"
+      unit_id: "normative_16292"
       source_span:
         start:
-          offset: 16690
+          offset: 16836
           line: 251
           column: 1
         end:
-          offset: 16985
+          offset: 17131
           line: 251
           column: 296
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_exported_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_16146"
+      unit_id: "normative_16292"
       source_span:
         start:
-          offset: 16986
+          offset: 17132
           line: 252
           column: 1
         end:
-          offset: 17328
+          offset: 17474
           line: 252
           column: 343
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 23658
+          offset: 23804
           line: 291
           column: 1
         end:
-          offset: 23881
+          offset: 24027
           line: 291
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 23882
+          offset: 24028
           line: 292
           column: 1
         end:
-          offset: 24090
+          offset: 24236
           line: 292
           column: 209
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 24091
+          offset: 24237
           line: 293
           column: 1
         end:
-          offset: 24298
+          offset: 24444
           line: 293
           column: 208
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 24299
+          offset: 24445
           line: 294
           column: 1
         end:
-          offset: 24521
+          offset: 24667
           line: 294
           column: 223
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 24522
+          offset: 24668
           line: 295
           column: 1
         end:
-          offset: 24682
+          offset: 24828
           line: 295
           column: 161
     - pointer: "/validation_rules/5"
       rule_id: "validate_gas_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 24683
+          offset: 24829
           line: 296
           column: 1
         end:
-          offset: 24841
+          offset: 24987
           line: 296
           column: 159
     - pointer: "/validation_rules/6"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 24842
+          offset: 24988
           line: 297
           column: 1
         end:
-          offset: 25120
+          offset: 25266
           line: 297
           column: 279
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_identities"
       identity_kind: "explicit"
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 25121
+          offset: 25267
           line: 298
           column: 1
         end:
-          offset: 25344
+          offset: 25490
           line: 298
           column: 224
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 4804
+          offset: 4929
           line: 59
           column: 1
         end:
-          offset: 4825
+          offset: 4950
           line: 59
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 4827
+          offset: 4952
           line: 61
           column: 1
         end:
-          offset: 5344
+          offset: 5469
           line: 61
           column: 518
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 5417
+          offset: 5542
           line: 65
           column: 1
         end:
-          offset: 5709
+          offset: 5834
           line: 65
           column: 293
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 5710
+          offset: 5835
           line: 66
           column: 1
         end:
-          offset: 6035
+          offset: 6160
           line: 66
           column: 326
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 6036
+          offset: 6161
           line: 67
           column: 1
         end:
-          offset: 6280
+          offset: 6405
           line: 67
           column: 245
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 6281
+          offset: 6406
           line: 68
           column: 1
         end:
-          offset: 6553
+          offset: 6678
           line: 68
           column: 273
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4804"
+      unit_id: "normative_4929"
       source_span:
         start:
-          offset: 6581
+          offset: 6706
           line: 72
           column: 1
         end:
-          offset: 7753
+          offset: 7878
           line: 79
           column: 249
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16146"
+      unit_id: "normative_16292"
       source_span:
         start:
-          offset: 16146
+          offset: 16292
           line: 245
           column: 1
         end:
-          offset: 16186
+          offset: 16332
           line: 245
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23563"
+      unit_id: "normative_23709"
       source_span:
         start:
-          offset: 23563
+          offset: 23709
           line: 287
           column: 1
         end:
-          offset: 23585
+          offset: 23731
           line: 287
           column: 23
 projection_metadata:
@@ -987,5 +987,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ed90ad4ebd99b3bd113fcea9af609972dea042a512cb5d77d4b1e9dc0dbc0dea"
-  generated_content_sha256: "sha256:dcd7baf367da37023de527a880f00034c778e4b00607cc89acb1911a4dca5668"
+    sha256: "sha256:518ed5ed82a2d598aa0038ba40174368ecffad8adb25a1cfba7ac800db85a895"
+  generated_content_sha256: "sha256:eee6a0edccadee595794cb8dfee5c79aa624a835ceb156d7dd44a1ecddd5eeb4"

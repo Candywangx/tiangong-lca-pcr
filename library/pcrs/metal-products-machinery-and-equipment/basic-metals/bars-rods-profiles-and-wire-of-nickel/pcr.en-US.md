@@ -53,7 +53,7 @@ When constructing a foreground data package, all required qualifiers shall be de
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product, nickel feed, precursor, and nickel scrap | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net dry mass on calibrated scales; exclude pallets, reels, and transport packaging unless they are part of the sold product mass. |
-| `electricity_energy` | electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert kWh to MJ using 3.6 MJ per kWh; disclose whether auxiliary and shared line loads are included. |
+| `electricity_energy` | electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and convert kWh to MJ using 3.6 MJ per kWh; disclose whether auxiliary and shared line loads are included. |
 | `gas_volume` | gaseous natural gas inputs | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gas volume and the reference temperature and pressure; do not compare or aggregate volumes before conversion to common reference conditions. |
 | `water_and_chemical_mass` | process water and sodium hydroxide inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record delivered mass; for solutions disclose concentration and calculate dry chemical mass separately without treating solution mass as pure reagent mass. |
 | `wastewater_volume` | nickel-containing surface-treatment wastewater | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Meter the segregated wastewater volume and report nickel concentration, treatment destination, recycled fraction, and reference conditions where material. |
@@ -171,7 +171,7 @@ Record metered electricity for rolling, forging, extrusion, drawing, straighteni
 
 Source basis — per 1,000 kg conforming reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: campaign-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -257,7 +257,7 @@ Record electricity when resistance, induction, vacuum, or auxiliary equipment su
 
 Source basis — per 1,000 kg conforming reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: cycle- or campaign-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -360,7 +360,7 @@ Record electricity for pumps, polishing, grinding, bath control, extraction, and
 
 Source basis — per 1,000 kg conforming reference product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: operation-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)

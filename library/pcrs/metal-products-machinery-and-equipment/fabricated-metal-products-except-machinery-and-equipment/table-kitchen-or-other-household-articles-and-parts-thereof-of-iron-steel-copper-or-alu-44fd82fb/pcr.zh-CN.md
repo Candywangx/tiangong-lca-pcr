@@ -125,7 +125,7 @@ sync_with: pcr.en-US.md
 
 计量接收、检验和坯料切割所用电力，并分配给合格生产。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于原料接收和坯料准备的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -213,7 +213,7 @@ sync_with: pcr.en-US.md
 
 压机、修边机及直接相关抽排设备使用分表计量，或按有文件依据的机器时间从稳定表组分配。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于成形和修边的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -419,7 +419,7 @@ sync_with: pcr.en-US.md
 
 记录抛光、抽排、水性清洗、泵送和干燥所用电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于表面精整和清洗的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -578,7 +578,7 @@ sync_with: pcr.en-US.md
 
 最终检验、贴标、封装和包装用电与上游生产电力分开记录。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于最终检验和包装的实测电力
 - 数值来源模式：前景记录（`foreground_record`）

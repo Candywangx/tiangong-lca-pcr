@@ -53,7 +53,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `reference_product_mass` | conforming unwrought aluminium output | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report net dry product mass after solidification and removal of non-product dross; normalize all inventory exchanges to 1,000 kg conforming output. |
 | `liquid_metal_mass` | liquid aluminium input | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure liquid-metal input by calibrated weighing or a documented mass-balance method and preserve its primary, secondary, and mixed route shares. |
 | `gas_volume_conditions` | gaseous natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the temperature, pressure, moisture basis, and conversion used for all gas volumes; do not combine natural gas and oxygen. |
-| `electricity_conversion` | purchased or generated electricity crossing the process boundary | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | kWh | Retain metered kWh; if another energy unit is recorded, document the conversion factor and source before normalization. |
+| `electricity_conversion` | purchased or generated electricity crossing the process boundary | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | kWh | Retain metered kWh; if another energy unit is recorded, document the conversion factor and source before normalization. Retain the original electricity reading in kWh. When the AC electricity flow requires MJ, convert once using 1 kWh = 3.6 MJ. |
 | `water_net_input` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report net product-water input crossing the boundary and state whether recirculated water is excluded or measured separately. |
 
 ## 5. System Boundary
@@ -115,7 +115,7 @@ Electricity crossing the foreground boundary is recorded independently from fuel
 
 Source basis — per 1,000 kg conforming unwrought aluminium output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity consumed by included foreground operations
 - Value mode: Foreground record (`foreground_record`)

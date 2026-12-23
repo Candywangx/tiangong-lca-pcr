@@ -53,7 +53,7 @@ Product and gate — The reference flow is the measured net mass of accepted fin
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and mass-balance rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry, clean net mass at the declared factory-gate state. Exclude transport packaging and separately supplied accessories. Retain weighing records and the allocation from lot output to accepted output. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Retain the metered or invoiced unit, conversion factor, and converted MJ. Do not combine electricity with fuel or purchased heat. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain the metered or invoiced unit, conversion factor, and converted MJ. Do not combine electricity with fuel or purchased heat. |
 | `gas_volume` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered volume at declared reference conditions. If invoices use energy, retain the supplier conversion and reference conditions before expressing the Tiangong flow in m3. |
 
 ## 5. System Boundary
@@ -112,7 +112,7 @@ This is the mass of alloy-steel bar stock received for the representative machin
 
 Electricity used by covered cutting, machining, finishing, inspection, and allocated auxiliary equipment is recorded separately from fuels.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or invoiced electricity allocated to the reported lot and converted to MJ with a documented factor
 - Value mode: Foreground record (`foreground_record`)

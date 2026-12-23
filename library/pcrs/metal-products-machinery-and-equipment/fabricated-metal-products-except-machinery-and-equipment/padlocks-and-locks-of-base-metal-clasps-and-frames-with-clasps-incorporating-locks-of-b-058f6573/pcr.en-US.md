@@ -179,7 +179,7 @@ Record fresh make-up of the public state-code-100 Cutting Fluid flow, classified
 
 Record electricity metered or allocated to forming, casting, machining, deburring and in-process material handling.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, converted from kWh when needed
 - Value mode: Foreground record (`foreground_record`)
@@ -249,7 +249,7 @@ Record this flow only when an on-site furnace burns natural gas for the declared
 
 Record electricity for furnaces, controls, quenching equipment and heat-treatment auxiliaries when the route is included.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, converted from kWh when needed
 - Value mode: Foreground record (`foreground_record`)
@@ -301,9 +301,9 @@ Record direct stack carbon dioxide calculated from measured fossil natural gas a
 
 ###### Electricity for surface finishing (`electricity_finish`)
 
-Record electricity for cleaning, buffing, plating rectifiers, pumps, ventilation, powder coating, curing or lacquer application that occurs in the declared route.
+Record electricity for cleaning, buffing, plating rectifiers, pumps, ventilation, powder coating, curing or lacquer application that occurs in the declared route. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, converted from kWh when needed
 - Value mode: Foreground record (`foreground_record`)
@@ -432,7 +432,7 @@ Add each measured direct emission to air or water as a separate chemical-species
 
 Record electricity for assembly equipment, inspection, testing and packaging attributable to the declared product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, converted from kWh when needed
 - Value mode: Foreground record (`foreground_record`)

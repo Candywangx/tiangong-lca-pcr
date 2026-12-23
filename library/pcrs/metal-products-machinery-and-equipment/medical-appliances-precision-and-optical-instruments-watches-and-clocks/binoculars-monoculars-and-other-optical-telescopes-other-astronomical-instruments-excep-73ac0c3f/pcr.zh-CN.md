@@ -52,7 +52,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | `r24_reference_product` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在质量放行后、加入可拆卸运输包装前计量净质量，并将全部交换归一化为恰好 1 kg。 |
 | `material_mass` | 材料、组件、胶粘剂、包装和废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的质量记录；将供应商单位换算为 kg，并在重要时记录含水率、浓度和毛重转净重修正。 |
-| `electricity_energy` | 电力流 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按 1 kWh = 3.6 MJ 将计量电力换算为 MJ；不得与燃料、热力或压缩空气合并。 |
+| `electricity_energy` | 电力流 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按 1 kWh = 3.6 MJ 将计量电力换算为 MJ；不得与燃料、热力或压缩空气合并。 |
 | `water_mass` | `r03_process_water` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先直接计量质量；如按体积计量，须记录温度、密度、参考条件和换算。 |
 | `internal_transfer_balance` | 内部中间产品输入/输出对 | Mass | kg | 内部转移两端使用同一前景流标识和相同归一化数量；外购替代品必须作为单独识别的投入。 |
 
@@ -112,7 +112,7 @@ sync_with: pcr.en-US.md
 
 仅记录本过程边界内厂内研磨、抛光、清洗、镀膜及辅助设备消耗的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的设备用电
 - 数值来源模式：前景记录（`foreground_record`）
@@ -235,7 +235,7 @@ sync_with: pcr.en-US.md
 
 记录厂内机械加工及其配套过程设备消耗的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的设备用电
 - 数值来源模式：前景记录（`foreground_record`）
@@ -313,7 +313,7 @@ sync_with: pcr.en-US.md
 
 记录本条件性过程内厂内电子组件集成和功能测试消耗的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的工作站用电
 - 数值来源模式：前景记录（`foreground_record`）
@@ -421,7 +421,7 @@ sync_with: pcr.en-US.md
 
 记录装配工具、校准工作站、验收测试和可直接归属辅助设备消耗的电能。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电力，或设备功率乘以记录的运行时间；共享用电依据 `allocation_shared_resources` 分配
 - 数值来源模式：前景记录（`foreground_record`）

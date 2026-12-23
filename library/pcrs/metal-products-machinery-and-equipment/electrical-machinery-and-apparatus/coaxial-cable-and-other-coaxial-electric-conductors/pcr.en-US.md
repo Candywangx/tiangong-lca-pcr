@@ -174,7 +174,7 @@ PVC resin or compound is recorded for the extruded outer jacket. Formulation, pl
 
 Electricity covers the directly metered or allocated energy for conductor preparation, extrusion, shielding, jacketing, marking, testing, take-up, and directly supporting equipment within the declared boundary.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered line electricity, or documented facility electricity allocated to this product construction, converted to MJ
 - Value mode: Foreground record (`foreground_record`)

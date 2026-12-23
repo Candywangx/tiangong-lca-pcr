@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | 规则编号 | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 参考产品及含镍物料流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的衡器确定净干质量；排除托盘、包裹物、捆带及其他包装。将验收合格的可售产出归一化至恰好 1,000 kg。 |
-| `electricity_energy` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按 1 kWh = 3.6 MJ 将计量电力转换为 MJ，保留原始电表单位，并披露电网、 电压等级、地理范围及所含损耗。 |
+| `electricity_energy` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按 1 kWh = 3.6 MJ 将计量电力转换为 MJ，保留原始电表单位，并披露电网、 电压等级、地理范围及所含损耗。 |
 | `gas_volume` | 气态天然气投入 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按已声明的温度和压力基准条件报告计量体积；无记录的换算不得混用标准立方米和实际立方米。 |
 | `solution_product_mass` | 硫酸与氢氧化钠投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告购入产品溶液质量并披露浓度；除非保留换算与浓度证据，不得用有效溶质质量替代。 |
 | `mass_balance_consistency` | 各过程物料平衡 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 归一化前，按同一报告期核对含镍投入、可售或中间产出、金属废料、在制品和实测损失。 |
@@ -121,7 +121,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 可售参考产品净质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入轧制批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 可售参考产品净质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入处理批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -446,7 +446,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 1,000 kg 可售参考产品净质量。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：纳入精整批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）

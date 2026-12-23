@@ -139,10 +139,10 @@ process_inventory:
       product:
         - row_id: development_electricity
           role: "Development and release-build electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "Purchased electricity crosses the foreground boundary for development workstations, build servers, test equipment and supporting infrastructure attributable to the declared software release. **Development hardware materiality and dataset-added atomic exchanges.** Complete protocol cp_development_hardware_materiality for every site, cloud allocation and test environment within the declared release boundary. For each material server, desktop workstation, portable computer, storage device, network device, test console or other test device, add a separate product-input exchange using the actual Tiangong device identity, its own flow property and supplier-dataset reference unit. Allocate each device exchange by its documented time share and reserved-resource share. Do not combine different devices under a selected flow such as “development hardware.” If a device is excluded, retain its identity, screening result, declared cut-off, quantitative basis and approval."
           amount:
@@ -175,10 +175,10 @@ process_inventory:
       product:
         - row_id: replication_packaging_electricity
           role: "Replication and packaging electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ 93a60a57-a3c8-11da-a746-0800200c9a66"
           description: "Electricity used by recording, replication, inspection and unit-packaging equipment crosses the foreground boundary."
           amount:
@@ -658,7 +658,7 @@ data_sources:
     used_for: "CPC 2.1 classification-table row 47822, used only to verify the professional Chinese product-title terminology; CPC 3.0 sources govern product identity and boundary"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4a8cd8c9b1564d9eefbd3f42e9b83ec07ad74afc6f6eb3271337ebeaad41b576"
+  source_sha256: "sha256:0014bca757a84ac19000317288c0486170ffbb6a200ab3690b69aa186881fb2d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5136"
@@ -709,15 +709,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21094"
+    - unit_id: "normative_21136"
       family: "allocation"
       span:
         start:
-          offset: 21094
+          offset: 21136
           line: 336
           column: 1
         end:
-          offset: 22717
+          offset: 22759
           line: 346
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Prefer subdivision and direct metering by software release, production line and batch before applying allocation. |  |\n| `allocation_development` | shared development/build electricity | Allocate measured supporting-resource electricity by documented CPU time, workstation hours or another causal activity measure attributable to the declared release; if no causal measure exists, use a disclosed time-based share and justify it. | `green-software-foundation-sci-1-1-0` |\n| `allocation_development_hardware` | material development/build hardware | For each separately identified device, allocate the linked hardware inventory by both the fraction of expected device life reserved for the release and the fraction of device resources reserved for the release. Preserve actual device identity and do not allocate downstream gameplay hardware unless it was also used to produce or test the release. | `green-software-foundation-sci-1-1-0` |\n| `allocation_replication` | shared replication and packaging operations | Allocate shared batch electricity and materials by accepted packaged-product mass when products use the same equipment; use a documented causal machine-time basis when routes materially differ. |  |\n| `allocation_recycling` | waste and recycling outputs | Apply cut-off at the point the waste leaves the foreground boundary unless an avoided-burden expansion is explicitly declared; do not credit potential recycling in the default dataset. |  |\n\n"
@@ -737,11 +737,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21094
+              offset: 21136
               line: 336
               column: 1
             end:
-              offset: 21134
+              offset: 21176
               line: 336
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -757,15 +757,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32368"
+    - unit_id: "normative_32410"
       family: "validation"
       span:
         start:
-          offset: 32368
+          offset: 32410
           line: 384
           column: 1
         end:
-          offset: 34527
+          offset: 34569
           line: 398
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_boundary` | product and boundary | Confirm CPC 47822 packaged game software on magnetic or optical media and reject cartridges, downloads, online games and non-game software. | `un-cpc-3-0-structure-2025`; `un-cpc-3-0-explanatory-notes-2025` |\n| `validate_reference_mass` | reference flow | Confirm the accepted output is exactly 1 kg and contains the recorded medium plus all declared unit packaging, with shipping packaging excluded. |  |\n| `validate_route_exclusivity` | media inputs and rejects | Confirm exactly one optical or magnetic media route is declared and only route-applicable media rows are included. |  |\n| `validate_atomic_flows` | inventory | Confirm every included exchange is one atomic flow and conditional components are marked not applicable when absent. |  |\n| `validate_energy_allocation` | electricity | Reconcile raw energy records, the 3.6 MJ/kWh conversion, excluded loads and the documented development and batch allocation drivers. | `green-software-foundation-sci-1-1-0` |\n| `validate_development_hardware` | development/build hardware | Confirm the materiality assessment covers every development, build, storage, network and test device in the declared release boundary. Each material device shall appear as a separate atomic product exchange with actual identity, upstream LCA link, expected life, time share and resource share; each excluded device shall have a quantitative cut-off basis and approval. | `green-software-foundation-sci-1-1-0` |\n| `validate_mass_balance` | media and packaging | Reconcile input, return, accepted-product component and reject masses for the selected route; investigate and disclose residuals. |  |\n| `validate_unresolved_uuid` | UUID-empty rows | Confirm unresolved UUID rows remain specifically named and review metadata records the no-exact-candidate findings; do not substitute a proxy UUID. |  |\n| `validate_source_traceability` | source-backed rules | Confirm every source id resolves to section 11 and that original-text location and applicability were reviewed. |  |\n\n"
@@ -785,11 +785,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32368
+              offset: 32410
               line: 384
               column: 1
             end:
-              offset: 32390
+              offset: 32432
               line: 384
               column: 23
           text: "## 9. Validation Rules"
@@ -887,183 +887,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 21207
+          offset: 21249
           line: 340
           column: 1
         end:
-          offset: 21375
+          offset: 21417
           line: 340
           column: 169
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_development"
       identity_kind: "explicit"
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 21376
+          offset: 21418
           line: 341
           column: 1
         end:
-          offset: 21728
+          offset: 21770
           line: 341
           column: 353
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_development_hardware"
       identity_kind: "explicit"
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 21729
+          offset: 21771
           line: 342
           column: 1
         end:
-          offset: 22194
+          offset: 22236
           line: 342
           column: 466
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_replication"
       identity_kind: "explicit"
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 22195
+          offset: 22237
           line: 343
           column: 1
         end:
-          offset: 22468
+          offset: 22510
           line: 343
           column: 274
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 22469
+          offset: 22511
           line: 344
           column: 1
         end:
-          offset: 22715
+          offset: 22757
           line: 344
           column: 247
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 32463
+          offset: 32505
           line: 388
           column: 1
         end:
-          offset: 32727
+          offset: 32769
           line: 388
           column: 265
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 32728
+          offset: 32770
           line: 389
           column: 1
         end:
-          offset: 32924
+          offset: 32966
           line: 389
           column: 197
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 32925
+          offset: 32967
           line: 390
           column: 1
         end:
-          offset: 33104
+          offset: 33146
           line: 390
           column: 180
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 33105
+          offset: 33147
           line: 391
           column: 1
         end:
-          offset: 33266
+          offset: 33308
           line: 391
           column: 162
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 33267
+          offset: 33309
           line: 392
           column: 1
         end:
-          offset: 33488
+          offset: 33530
           line: 392
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "validate_development_hardware"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 33489
+          offset: 33531
           line: 393
           column: 1
         end:
-          offset: 33964
+          offset: 34006
           line: 393
           column: 476
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 33965
+          offset: 34007
           line: 394
           column: 1
         end:
-          offset: 34149
+          offset: 34191
           line: 394
           column: 185
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 34150
+          offset: 34192
           line: 395
           column: 1
         end:
-          offset: 34351
+          offset: 34393
           line: 395
           column: 202
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 34352
+          offset: 34394
           line: 396
           column: 1
         end:
-          offset: 34525
+          offset: 34567
           line: 396
           column: 174
   diagnostics:
@@ -1093,26 +1093,26 @@ normative_context:
           column: 239
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21094"
+      unit_id: "normative_21136"
       source_span:
         start:
-          offset: 21094
+          offset: 21136
           line: 336
           column: 1
         end:
-          offset: 21134
+          offset: 21176
           line: 336
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32368"
+      unit_id: "normative_32410"
       source_span:
         start:
-          offset: 32368
+          offset: 32410
           line: 384
           column: 1
         end:
-          offset: 32390
+          offset: 32432
           line: 384
           column: 23
 projection_metadata:
@@ -1122,5 +1122,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4a8cd8c9b1564d9eefbd3f42e9b83ec07ad74afc6f6eb3271337ebeaad41b576"
-  generated_content_sha256: "sha256:41f845d85904f62e0718faf26b8aba9217ea68e9d69a47b9d941cdbb825d6553"
+    sha256: "sha256:0014bca757a84ac19000317288c0486170ffbb6a200ab3690b69aa186881fb2d"
+  generated_content_sha256: "sha256:0a2f949f1b7b23bc3a1d93dcee75c11059b93d33f4da4b7ce98427b38f868979"

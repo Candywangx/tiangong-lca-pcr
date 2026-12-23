@@ -54,7 +54,7 @@ Missing required qualifiers make the reference flow definition incomplete.
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product and mass-normalized exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1 kg accepted finished instruments. Exclude packaging mass from the denominator and report packaging separately unless another market state is explicitly declared. |
 | `batch_to_reference_mass` | batch and annual records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg reference product | Divide each exchange by conforming finished-product mass from the same boundary and period; do not include rejects in the denominator. |
-| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered basis and convert kWh to MJ using exactly 3.6 MJ/kWh. Do not combine electricity with fuel, steam, or heat. |
+| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered basis and convert kWh to MJ using exactly 3.6 MJ/kWh. Do not combine electricity with fuel, steam, or heat. |
 | `component_mass_consistency` | purchased components/materials | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass entering the process. For piece records, multiply verified count by measured or supplier-declared unit mass and retain evidence. |
 
 ## 5. System Boundary
@@ -140,7 +140,7 @@ Record only for products containing an LCD module; add another display technolog
 
 Record electricity attributable to onsite forming, assembly, programming, calibration/testing, rework, production environmental control, and packaging.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity converted to MJ and allocated to the foreground process
 - Value mode: Calculated value (`calculated_value`)

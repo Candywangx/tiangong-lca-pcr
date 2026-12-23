@@ -58,7 +58,7 @@ Quantity basis — 1 kg net saleable product
 | `length_to_mass` | optical fibre, bundle, or cable reported by length | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert measured length using product-specific measured mass per length from the same lot; retain the original length, sampling record, and conversion factor. |
 | `area_to_mass` | polarizing sheet or plate reported by area | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert measured area using product-specific measured areal mass from the same construction and lot; retain area and areal-mass evidence. |
 | `count_to_mass` | worked optical elements reported by item | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use full-lot mass or a documented representative weighing plan; retain item count, sampled mass, and extrapolation. |
-| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as foreground elementary flows. |
+| `electricity_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as foreground elementary flows. |
 
 ## 5. System Boundary
 
@@ -140,7 +140,7 @@ Record metered electricity for furnace, cooling, coating cure, winding, and in-l
 
 Source basis — per 1 kg accepted coated optical fibre.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -237,7 +237,7 @@ Record metered electricity for buffering, grouping, extrusion, take-up, and test
 
 Source basis — per 1 kg accepted bundle or cable output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -398,7 +398,7 @@ Record metered electricity for film transport, stretching, drying, lamination, a
 
 Source basis — per 1 kg accepted polarizing product.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -561,7 +561,7 @@ Record metered electricity for shaping, grinding, polishing, cleaning, coating, 
 
 Source basis — per 1 kg accepted worked optical element.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)

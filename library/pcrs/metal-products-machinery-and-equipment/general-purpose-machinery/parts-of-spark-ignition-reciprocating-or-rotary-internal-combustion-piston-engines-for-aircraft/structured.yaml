@@ -89,7 +89,7 @@ measurement_rules:
     applies_to: "electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered electricity in its recorded unit and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not mix electricity with fuel energy."
   - id: gas_volume_conditions
@@ -176,10 +176,10 @@ process_inventory:
             ranges: []
         - row_id: machining_electricity
           role: "Machining electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electrical energy delivered to machine tools, chip and fluid handling, and in-boundary cleaning equipment."
           amount:
@@ -346,10 +346,10 @@ process_inventory:
             ranges: []
         - row_id: heat_treatment_electricity
           role: "Heat-treatment electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity supplied to electric furnaces, furnace auxiliaries, quench circulation, and controls when in boundary."
           amount:
@@ -439,12 +439,12 @@ process_inventory:
       product:
         - row_id: surface_treatment_electricity
           role: "Surface-treatment electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity supplied to rectifiers, bath heating, ventilation, pumps, and in-boundary emission controls for the declared route."
+          description: "Record electricity supplied to rectifiers, bath heating, ventilation, pumps, and in-boundary emission controls for the declared route. Measure rectifier consumption at the AC input and exclude the corresponding DC output from this total."
           amount:
             expression: "Submetered electricity assigned to the declared parts and treatment batches"
             value_mode: "foreground_record"
@@ -575,10 +575,10 @@ process_inventory:
       product:
         - row_id: inspection_electricity
           role: "Inspection electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity supplied to dimensional inspection, nondestructive inspection, final cleaning, marking, and release-document equipment within the declared boundary."
           amount:
@@ -837,7 +837,7 @@ data_sources:
     used_for: "Conditional aircraft-part chromium-plating and chromic-acid-anodizing process decomposition, including pretreatment, alkaline cleaning, acid dipping, rinsing, electricity, water, bath chemicals, and chromium-bearing emissions/wastes."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:30c0dc8b24d1c145e0a07b75b9a9ee3ffb99a6681bafbc3694bf96608468ce30"
+  source_sha256: "sha256:32f9199e263557b8b8889c37ebd583a6e0de0a83f032c29ad2cfeeaa39bc53d2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6928"
@@ -888,15 +888,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29726"
+    - unit_id: "normative_29913"
       family: "allocation"
       span:
         start:
-          offset: 29726
+          offset: 29913
           line: 511
           column: 1
         end:
-          offset: 30753
+          offset: 30940
           line: 519
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | shared machines, furnaces, baths, ventilation, and inspection equipment | Prefer submetering, batch records, machine time, bath loading, or another measured causal driver. Document the driver and reconcile allocated totals to facility records. |  |\n| `allocation_recycling` | aluminium chips, steel chips, rejected parts, waste oils, and other recovered residues | Report gross waste output and its destination. Do not subtract recycling credit or avoided virgin production from the foreground inventory; any recycling benefit must be modelled and disclosed in a separate downstream scenario. |  |\n| `allocation_multi_output` | production campaigns with more than one saleable part | Subdivide by part number when feasible. If subdivision is not feasible, use a documented physical causal relation; economic allocation requires explicit justification and sensitivity disclosure. |  |\n\n"
@@ -916,11 +916,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29726
+              offset: 29913
               line: 511
               column: 1
             end:
-              offset: 29766
+              offset: 29953
               line: 511
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -936,15 +936,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39558"
+    - unit_id: "normative_39745"
       family: "validation"
       span:
         start:
-          offset: 39558
+          offset: 39745
           line: 553
           column: 1
         end:
-          offset: 41284
+          offset: 41471
           line: 564
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_product_identity` | reference product | Fail validation if part number, revision/configuration, aircraft spark-ignition piston-engine application, material grade, approved-design or controlling-specification basis, acceptance status, or net accepted mass is missing. | `un-cpc-3-0-structure-2025`; `faa-ac-21-43a-2015`; `faa-ac-43-18-chg-2-2011` |\n| `val_boundary` | foreground and supplier-controlled operations | Fail validation if an applicable machining, heat-treatment, surface-treatment, inspection, or supplier-controlled special process is omitted without an explicit exclusion and data-gap disclosure. | `faa-ac-21-43a-2015`; `faa-ac-43-18-chg-2-2011` |\n| `val_inventory_atomicity` | all exchanges | Fail validation if an inventory row combines materials, utilities, fuels, chemicals, wastes, wastewater types, or emissions, or if route applicability is not declared. |  |\n| `val_mass_and_energy_reconciliation` | production period | Require accepted mass, rejected mass, material inputs, recovered chips, waste oils, chemical/water outputs, electricity, and fuel totals to reconcile with source records and documented allocation keys. |  |\n| `val_quality_release` | accepted and nonconforming parts | Fail validation if inspection/test status, authorized release basis, nonconforming-part segregation, or final disposition evidence is absent. | `faa-ac-21-43a-2015` |\n| `val_uuid_and_units` | UUID-bearing and unresolved rows | Require UUID-bearing rows to retain the audited flow property and unit group; require unresolved rows to remain explicitly unresolved with the same row id and semantic qualifiers. |  |\n\n"
@@ -964,11 +964,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39558
+              offset: 39745
               line: 553
               column: 1
             end:
-              offset: 39580
+              offset: 39767
               line: 553
               column: 23
           text: "## 9. Validation Rules"
@@ -1027,118 +1027,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_29726"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 29839
+          offset: 30026
           line: 515
           column: 1
         end:
-          offset: 30116
+          offset: 30303
           line: 515
           column: 278
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_29726"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30117
+          offset: 30304
           line: 516
           column: 1
         end:
-          offset: 30465
+          offset: 30652
           line: 516
           column: 349
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multi_output"
       identity_kind: "explicit"
-      unit_id: "normative_29726"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30466
+          offset: 30653
           line: 517
           column: 1
         end:
-          offset: 30751
+          offset: 30938
           line: 517
           column: 286
     - pointer: "/validation_rules/0"
       rule_id: "val_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 39653
+          offset: 39840
           line: 557
           column: 1
         end:
-          offset: 40007
+          offset: 40194
           line: 557
           column: 355
     - pointer: "/validation_rules/1"
       rule_id: "val_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 40008
+          offset: 40195
           line: 558
           column: 1
         end:
-          offset: 40322
+          offset: 40509
           line: 558
           column: 315
     - pointer: "/validation_rules/2"
       rule_id: "val_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 40323
+          offset: 40510
           line: 559
           column: 1
         end:
-          offset: 40541
+          offset: 40728
           line: 559
           column: 219
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_and_energy_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 40542
+          offset: 40729
           line: 560
           column: 1
         end:
-          offset: 40809
+          offset: 40996
           line: 560
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "val_quality_release"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 40810
+          offset: 40997
           line: 561
           column: 1
         end:
-          offset: 41037
+          offset: 41224
           line: 561
           column: 228
     - pointer: "/validation_rules/5"
       rule_id: "val_uuid_and_units"
       identity_kind: "explicit"
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 41038
+          offset: 41225
           line: 562
           column: 1
         end:
-          offset: 41282
+          offset: 41469
           line: 562
           column: 245
   diagnostics:
@@ -1168,26 +1168,26 @@ normative_context:
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29726"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 29726
+          offset: 29913
           line: 511
           column: 1
         end:
-          offset: 29766
+          offset: 29953
           line: 511
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39558"
+      unit_id: "normative_39745"
       source_span:
         start:
-          offset: 39558
+          offset: 39745
           line: 553
           column: 1
         end:
-          offset: 39580
+          offset: 39767
           line: 553
           column: 23
 projection_metadata:
@@ -1197,5 +1197,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:30c0dc8b24d1c145e0a07b75b9a9ee3ffb99a6681bafbc3694bf96608468ce30"
-  generated_content_sha256: "sha256:44790d9aa9430d9d2f3c9424675f71c8f44e9a268fec7207d0d2126de683c4b6"
+    sha256: "sha256:32f9199e263557b8b8889c37ebd583a6e0de0a83f032c29ad2cfeeaa39bc53d2"
+  generated_content_sha256: "sha256:9bfa5c2a991c036182c415480c318295c92af503c89e825e5e78b9991e474d44"

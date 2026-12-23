@@ -120,7 +120,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 
 This exchange is measured at the coating-and-finishing boundary using its dedicated batch protocol.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter coating, electric curing when used, machining, extraction and inspection electricity including attributable idle cycles; exclude electricity already included in purchased steam production.
 - Value mode: Foreground record (`foreground_record`)

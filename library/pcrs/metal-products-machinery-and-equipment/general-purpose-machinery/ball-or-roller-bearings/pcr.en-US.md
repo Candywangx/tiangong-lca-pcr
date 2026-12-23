@@ -118,10 +118,10 @@ Record the mass of bearing-grade steel bar, tube, wire, forging, or other declar
 
 ###### Electricity for forming and turning (`forming_electricity`)
 
-Record purchased or self-generated electricity delivered to forging, cold forming, turning, material handling, and directly attributable support equipment for this stage.
+Record purchased or self-generated electricity delivered to forging, cold forming, turning, material handling, and directly attributable support equipment for this stage. Track purchased and self-generated AC quantities and sources separately and count on-site generation burdens once.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: measured stage electricity converted to MJ and attributed to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -176,8 +176,8 @@ Record any measured direct dust or other elementary emission as a separate speci
 
 Record electricity supplied to furnaces, quench circulation, washing, controls, and directly attributable heat-treatment support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: measured heat-treatment electricity converted to MJ and attributed to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -249,8 +249,8 @@ Calculation — measured stack mass or calculated fossil CO2 from metered fuel a
 
 Record electricity for grinding, honing or superfinishing, coolant circulation, aqueous cleaning, filtration, and directly attributable support equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: measured stage electricity converted to MJ and attributed to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)

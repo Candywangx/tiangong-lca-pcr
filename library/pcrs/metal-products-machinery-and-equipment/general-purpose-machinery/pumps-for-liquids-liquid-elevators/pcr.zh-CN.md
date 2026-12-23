@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 成品泵参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在完成生产测试后、加装运输包装前测量成品泵净质量；所有清单交换均归一化到 1 kg 泵净质量。 |
 | `component_mass_conversion` | 按件数记录的组件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 仅依据产品特定的 BOM 或称量记录将件数换算为质量；保留件数、实测或规定的单件质量及换算证据。 |
-| `electrical_energy_conversion` | 前景过程使用的外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表记录的 kWh，并按 1 kWh = 3.6 MJ 换算；电表同时服务其他产品时披露分配方法。 |
+| `electrical_energy_conversion` | 前景过程使用的外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表记录的 kWh，并按 1 kWh = 3.6 MJ 换算；电表同时服务其他产品时披露分配方法。 |
 | `test_water_mass_conversion` | 生产测试用水及产生的废水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先测量质量；按体积计量时，使用声明条件下的实测密度换算，并保留体积、密度、温度及换算过程。无证据时不得假设 1 kg/L。 |
 | `performance_test_basis` | 受法规或标准测试约束的泵 | 声明的测试属性 | 声明的测试单位 | 测试介质、工况点、扬程或压力、流量、转速、叶轮或排量设置、测试时长及适用标准须成组保留。对欧盟委员会第 547/2012 号法规覆盖的子类，保留清洁冷水及 BEP/PL/OL 测试依据。 |
 
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 
 仅记录本过程边界内机加工、清洗设备、物料搬运及其他准备作业的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给已放行泵产品的组件准备计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -247,7 +247,7 @@ sync_with: pcr.en-US.md
 
 记录分配至本过程的装配工具、连接作业、搬运及装配线辅助设备计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给已放行泵产品的泵装配计量电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -294,7 +294,7 @@ sync_with: pcr.en-US.md
 
 记录生产放行测试期间向试验台、泵驱动装置、仪器及测试回路辅助设备供应的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给通过测试泵的计量测试电力；如存在单独计量的回收电力，则予以扣除
 - 数值来源模式：前景记录（`foreground_record`）

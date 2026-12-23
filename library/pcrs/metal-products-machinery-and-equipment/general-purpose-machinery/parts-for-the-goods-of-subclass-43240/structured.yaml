@@ -81,7 +81,7 @@ measurement_rules:
     applies_to: "electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Record delivered electricity at the process meter; retain the source unit, conversion, and meter boundary."
   - id: mr_gas_volume
@@ -151,10 +151,10 @@ process_inventory:
             ranges: []
         - row_id: machining_electricity
           role: "Electricity delivered to machining"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record metered electricity used by machine tools and directly attributable auxiliary equipment."
           amount:
@@ -270,10 +270,10 @@ process_inventory:
             ranges: []
         - row_id: heat_treatment_electricity
           role: "Electricity delivered to heat treatment"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record furnace and directly attributable auxiliary electricity. Source basis — per kg of heat-treated covered part."
           amount:
@@ -624,7 +624,7 @@ data_sources:
     used_for: "Functional unit/reference flow, boundary disclosure, company-specific data, allocation, validation, and quality rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:00babdaec0fc8c9ac7d940de56954f6adf0dad1de17c4b81b3eaae729a5fc79a"
+  source_sha256: "sha256:76d2f780eb8ad979bca4b84ed41b40dce7ef7946725eec31861da263e00156d6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4939"
@@ -675,15 +675,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18911"
+    - unit_id: "normative_18953"
       family: "allocation"
       span:
         start:
-          offset: 18911
+          offset: 18953
           line: 373
           column: 1
         end:
-          offset: 19976
+          offset: 20018
           line: 382
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivision_first` | shared machines, lines, and utilities | Avoid allocation by separately metering batches, machines, or stages attributable to covered parts. | eu-pef-method-2021 |\n| `al_physical_relationship` | inseparable shared foreground processes | If subdivision is impracticable, use a documented causal physical driver such as machine time, load-adjusted furnace occupancy, metered energy, or treated surface area. | eu-pef-method-2021 |\n| `al_other_relationship` | remaining multifunctional processes | Use another relationship, including economic allocation, only when no defensible physical relationship exists; disclose values, period, sensitivity, and affected flows. | eu-pef-method-2021 |\n| `al_scrap_disclosure` | steel scrap and recycling | Record scrap as waste without netting it against metal input or energy. Model recycling burdens and credits consistently downstream and disclose the convention. | eu-pef-method-2021 |\n\n"
@@ -703,11 +703,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18911
+              offset: 18953
               line: 373
               column: 1
             end:
-              offset: 18951
+              offset: 18993
               line: 373
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -723,15 +723,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25520"
+    - unit_id: "normative_25562"
       family: "validation"
       span:
         start:
-          offset: 25520
+          offset: 25562
           line: 413
           column: 1
         end:
-          offset: 26704
+          offset: 26746
           line: 423
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_identity_complete` | reference flow | Fail when a required qualifier, reference mass, market state, or drawing/specification identity is missing. | un-cpc-3-0-structure-2025; eu-pef-method-2021 |\n| `vr_inventory_atomic` | process inventory | Fail when a row combines multiple materials, utilities, packaging components, wastes, or emissions, or uses an umbrella route selector. | us-epa-fabricated-metal-products-1995 |\n| `vr_period_reconciliation` | variable amounts | Fail when quantities lack a common site, process scope, and period or omit inventory changes and rework. | eu-pef-method-2021 |\n| `vr_uuid_semantics` | UUID-bearing flows | Confirm public state, bilingual names, flow type, classification, property, unit group, and qualifiers; never replace the unresolved reference product with a proxy. |  |\n| `vr_boundary_disclosure` | system boundary | Fail when an applicable machining, heat-treatment, cleaning, reject, wastewater, scrap, packaging, or direct-emission process is omitted without justification. | eu-pef-method-2021; us-epa-fabricated-metal-products-1995 |\n\n"
@@ -751,11 +751,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25520
+              offset: 25562
               line: 413
               column: 1
             end:
-              offset: 25542
+              offset: 25584
               line: 413
               column: 23
           text: "## 9. Validation Rules"
@@ -827,118 +827,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_18911"
+      unit_id: "normative_18953"
       source_span:
         start:
-          offset: 19024
+          offset: 19066
           line: 377
           column: 1
         end:
-          offset: 19213
+          offset: 19255
           line: 377
           column: 190
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_18911"
+      unit_id: "normative_18953"
       source_span:
         start:
-          offset: 19214
+          offset: 19256
           line: 378
           column: 1
         end:
-          offset: 19478
+          offset: 19520
           line: 378
           column: 265
     - pointer: "/allocation_rules/2"
       rule_id: "al_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_18911"
+      unit_id: "normative_18953"
       source_span:
         start:
-          offset: 19479
+          offset: 19521
           line: 379
           column: 1
         end:
-          offset: 19736
+          offset: 19778
           line: 379
           column: 258
     - pointer: "/allocation_rules/3"
       rule_id: "al_scrap_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_18911"
+      unit_id: "normative_18953"
       source_span:
         start:
-          offset: 19737
+          offset: 19779
           line: 380
           column: 1
         end:
-          offset: 19974
+          offset: 20016
           line: 380
           column: 238
     - pointer: "/validation_rules/0"
       rule_id: "vr_identity_complete"
       identity_kind: "explicit"
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 25615
+          offset: 25657
           line: 417
           column: 1
         end:
-          offset: 25816
+          offset: 25858
           line: 417
           column: 202
     - pointer: "/validation_rules/1"
       rule_id: "vr_inventory_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 25817
+          offset: 25859
           line: 418
           column: 1
         end:
-          offset: 26040
+          offset: 26082
           line: 418
           column: 224
     - pointer: "/validation_rules/2"
       rule_id: "vr_period_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 26041
+          offset: 26083
           line: 419
           column: 1
         end:
-          offset: 26218
+          offset: 26260
           line: 419
           column: 178
     - pointer: "/validation_rules/3"
       rule_id: "vr_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 26219
+          offset: 26261
           line: 420
           column: 1
         end:
-          offset: 26433
+          offset: 26475
           line: 420
           column: 215
     - pointer: "/validation_rules/4"
       rule_id: "vr_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 26434
+          offset: 26476
           line: 421
           column: 1
         end:
-          offset: 26702
+          offset: 26744
           line: 421
           column: 269
   diagnostics:
@@ -968,26 +968,26 @@ normative_context:
           column: 207
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18911"
+      unit_id: "normative_18953"
       source_span:
         start:
-          offset: 18911
+          offset: 18953
           line: 373
           column: 1
         end:
-          offset: 18951
+          offset: 18993
           line: 373
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25520"
+      unit_id: "normative_25562"
       source_span:
         start:
-          offset: 25520
+          offset: 25562
           line: 413
           column: 1
         end:
-          offset: 25542
+          offset: 25584
           line: 413
           column: 23
 projection_metadata:
@@ -997,5 +997,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:00babdaec0fc8c9ac7d940de56954f6adf0dad1de17c4b81b3eaae729a5fc79a"
-  generated_content_sha256: "sha256:239e369ec06f92c858be33a7300f6426c6ad619aac927325ab74696615ebc329"
+    sha256: "sha256:76d2f780eb8ad979bca4b84ed41b40dce7ef7946725eec31861da263e00156d6"
+  generated_content_sha256: "sha256:5678db46f96877f5218e106ed6a39b51abd623952bf45e328703d52d543c2072"

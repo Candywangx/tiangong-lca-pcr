@@ -56,7 +56,7 @@ Product and gate — One complete machine equals its measured net factory-gate p
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and all mass-normalized results | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the complete conforming machine in its declared factory-gate state. Exclude external transport packaging only when that exclusion is consistently applied to the product mass and packaging inventory. |
 | `material_mass` | Purchased materials, components, chemicals, refrigerant, packaging, scrap, and wastewater recorded by mass | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use calibrated scales, purchase receipts reconciled to stock change, or engineering BOM masses verified against batch totals; report wet/dry state and concentration where material identity depends on them. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter records; convert kWh to MJ by multiplying by 3.6 and disclose voltage level, grid geography, renewable contract treatment, and allocation of shared loads. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter records; convert kWh to MJ by multiplying by 3.6 and disclose voltage level, grid geography, renewable contract treatment, and allocation of shared loads. |
 | `gas_volume` | Industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State the gas reference temperature and pressure, purity, delivery form, and whether invoice volume or corrected meter volume is used. |
 | `water_mass` | Process water and wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records. If volume is converted to mass, record the measured or supplier-declared density and reference conditions; do not silently assume a density. |
 
@@ -134,7 +134,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered fabrication electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -234,7 +234,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered cleaning-line electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -349,7 +349,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered assembly electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -385,7 +385,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered charging-station electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
@@ -421,7 +421,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity consumed by the tested machine and attributable test equipment
 - Value mode: Foreground record (`foreground_record`)
@@ -506,7 +506,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered packaging-line electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)

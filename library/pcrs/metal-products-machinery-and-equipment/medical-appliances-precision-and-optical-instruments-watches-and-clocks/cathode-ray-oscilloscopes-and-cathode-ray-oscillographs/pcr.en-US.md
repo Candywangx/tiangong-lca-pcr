@@ -48,7 +48,7 @@ This PCR covers factory-gate production of complete electrical test-and-measurem
 | --- | --- | --- | --- | --- |
 | `reference_mass` | packaged reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net packaged-product mass on calibrated scales; include sale packaging and exclude pallets and reusable transport fixtures. |
 | `component_mass` | material and component inputs and waste outputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert receipt, issue, return, and waste records to a consistent mass basis and disclose it. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Convert metered kWh using 1 kWh = 3.6 MJ; disclose voltage, grid geography, losses, and meter allocation. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered kWh using 1 kWh = 3.6 MJ; disclose voltage, grid geography, losses, and meter allocation. |
 
 ## 5. System Boundary
 
@@ -164,7 +164,7 @@ Record wire incorporated outside purchased boards and CRT subassemblies to preve
 
 Record metered electricity attributable to mechanical and electrical assembly.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered assembly electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -241,7 +241,7 @@ Record housing scrap separately from packaging waste.
 
 Record electricity used by powered instruments and test equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity for powered units and test equipment
 - Value mode: Calculated value (`calculated_value`)

@@ -170,7 +170,7 @@ Record fresh cutting-fluid make-up for machining; state formulation, dilution ba
 
 Record purchased electricity for cutting, forming, machining, extraction, and directly attributable auxiliaries.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented causal allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
@@ -272,7 +272,7 @@ Record spent cutting oil removed for off-site recovery, treatment, or disposal.
 
 Record purchased electricity for welding, brazing auxiliaries, cleaning, drying, and finishing.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented causal allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
@@ -388,7 +388,7 @@ Record direct fossil carbon dioxide emitted to air from on-site natural-gas comb
 
 Record purchased electricity for assembly tools, pressure or leak-test equipment, evacuation, charging, and inspection.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented causal allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)

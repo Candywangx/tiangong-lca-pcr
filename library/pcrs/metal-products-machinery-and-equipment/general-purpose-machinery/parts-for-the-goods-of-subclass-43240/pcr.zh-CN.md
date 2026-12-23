@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `mr_reference_mass` | 参考产品和质量型清单 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用所声明市场状态下合格零件的净质量；产品质量不含可拆运输工装和包装。 |
-| `mr_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 记录过程电表处的交付电力，并保留原始单位、换算关系和计量边界。 |
+| `mr_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 记录过程电表处的交付电力，并保留原始单位、换算关系和计量边界。 |
 | `mr_gas_volume` | 天然气行 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明计量参考温度和压力、气体计费或组成基准，以及体积是否换算至标准状态。 |
 | `mr_normalization` | 所有前景数量 | 各行规定属性 | 各行参考单位 | 以相同范围和期间内合格零件净质量归一化投入与产出，并保留总产量、废品、返工和库存变化。 |
 
@@ -116,7 +116,7 @@ sync_with: pcr.en-US.md
 
 记录机床和可直接归属辅助设备的计量电力。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：机加工的计量或分配交付电力
 - 数值来源模式：前景记录（`foreground_record`）
@@ -213,7 +213,7 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每 kg 热处理涵盖零件。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：热处理的计量或分配交付电力
 - 数值来源模式：前景记录（`foreground_record`）

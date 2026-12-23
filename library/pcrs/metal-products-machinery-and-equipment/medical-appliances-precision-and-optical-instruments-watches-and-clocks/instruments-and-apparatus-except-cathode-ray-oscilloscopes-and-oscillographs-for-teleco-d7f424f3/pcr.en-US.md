@@ -54,7 +54,7 @@ Product and gate — Net mass of accepted finished-product output in `finished_t
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize all inventory to 1 kg of accepted finished instrument, excluding transport packaging from reference-product mass. |
 | `component_mass_consistency` | product and waste flows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert component, chemical and waste records to kg using measured mass or documented supplier mass; disclose any count-to-mass conversion. |
-| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Convert metered kWh to MJ using 1 kWh = 3.6 MJ; retain the original meter unit, grid geography, voltage and allocation basis. |
+| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Convert metered kWh to MJ using 1 kWh = 3.6 MJ; retain the original meter unit, grid geography, voltage and allocation basis. |
 | `solvent_mass_balance` | isopropanol cleaning | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile isopropanol input with recovered solvent, spent solvent, retained inventory and quantified air release over the same period; document any residual and uncertainty. |
 
 ## 5. System Boundary
@@ -184,7 +184,7 @@ Record electricity attributable to final assembly, soldering, cleaning, local ex
 
 Source basis — per kg assembled instrument output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented allocation from the assembly-area meter
 - Value mode: Foreground record (`foreground_record`)
@@ -321,7 +321,7 @@ Record test-bench, firmware-loading, calibration and environmental-conditioning 
 
 Source basis — per kg accepted calibrated instrument output.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented allocation from the test-area meter
 - Value mode: Foreground record (`foreground_record`)

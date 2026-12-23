@@ -53,7 +53,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `reference_product_mass` | finished reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure dry mass of conforming closures leaving the gate. Exclude pallets, cartons and transport wrapping from the reference product mass and report them separately if they cross the boundary. |
 | `piece_to_mass_conversion` | production records stated as pieces | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts with a product- and campaign-specific mean closure mass from a documented sample; retain sample size, weighing method and variability. |
 | `material_mass_basis` | metal, coating, ink, liner, chemical, scrap and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report as-received mass and separately disclose solids, moisture, solvent or active concentration when it changes material or emission balances. |
-| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy; when source records use kWh, convert with 1 kWh = 3.6 MJ and disclose voltage, grid mix, losses and delivery boundary. |
+| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy; when source records use kWh, convert with 1 kWh = 3.6 MJ and disclose voltage, grid mix, losses and delivery boundary. |
 | `natural_gas_volume_basis` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State pressure, temperature, wet/dry basis and net calorific value used; do not combine gas volume with other fuels. |
 | `mass_balance_check` | closure manufacturing | Mass | kg | Reconcile metal and liner inputs with conforming product, separately measured scrap, retained work-in-progress and other outputs for the declared period. |
 
@@ -133,7 +133,7 @@ Record electricity delivered to presses, conveyors, preparation, coating, printi
 
 Source basis — per 1,000 kg conforming finished closures.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to the declared closure production campaign
 - Value mode: Foreground record (`foreground_record`)

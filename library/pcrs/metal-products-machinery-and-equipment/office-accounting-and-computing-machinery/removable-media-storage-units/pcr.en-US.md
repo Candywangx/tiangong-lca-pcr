@@ -241,7 +241,7 @@ Purchased electricity for assembly, testing and packing, including attributable 
 
 Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Inclusion condition: Purchased electricity for assembly, testing and packing, including attributable shared services; retain operation submeter records.
 - Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.

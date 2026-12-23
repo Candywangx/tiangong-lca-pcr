@@ -61,7 +61,7 @@ Quantity basis — 1 kg conditioned net raw silk (not thrown)
 | `reference_conditioned_mass` | Reference raw silk | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report 1 kg net raw silk at the declared commercial moisture regain. Retain gross mass, tare, oven-dry mass or measured moisture, conditioning conditions, and calculation. An 11% regain may be used only when the applicable contract or test specification explicitly adopts the FAO handbook basis; it is not an unconditional default. |
 | `cocoon_condition_mass` | Fresh and dried/stifled cocoon inputs | Mass | kg | Keep fresh-cocoon and dried-cocoon masses in separate fields. Record measured moisture or the supplier-declared state and never combine the two without a documented dry-matter conversion. |
 | `linear_density_declaration` | Reference raw silk quality | Linear density | dtex or denier | Declare the method and result. ISO 21046:2018 may be used for silk yarn size; if denier is converted, use `1 denier = 1.111... dtex` and retain the original reported unit. |
-| `utility_energy_preservation` | Electricity, steam, heat, and fuels | Energy or fuel-specific property | kWh, MJ, kg, or m3 as measured | Preserve measured energy carrier and unit. Convert only with a documented factor and do not merge electricity, purchased steam, and on-site fuel before their separate inventories are complete. |
+| `utility_energy_preservation` | Electricity, steam, heat, and fuels | Energy or fuel-specific property | kWh, MJ, kg, or m3 as measured | Preserve measured energy carrier and unit. Convert only with a documented factor and do not merge electricity, purchased steam, and on-site fuel before their separate inventories are complete. Retain the original electricity reading in kWh. When the AC electricity flow requires MJ, convert once using 1 kWh = 3.6 MJ. |
 | `water_balance_basis` | Cooking, reeling, re-reeling, and treatment water | Mass or volume with density | kg or m3 | Record withdrawal, internally recirculated water, discharge, evaporation, water in outputs, and other losses separately. Do not count recirculated water as a new withdrawal. |
 | `net_packaging_exclusion` | Reference product and packaging | Mass | kg | The reference amount excludes packaging. Record packaging by material and measured mass as a separate product input. |
 
@@ -220,9 +220,8 @@ Applicability: Metered sorting equipment is used.
 - Flow name: Grid electricity for receipt and sorting
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -508,9 +507,8 @@ Applicability: Named carrier is actually consumed.
 - Flow name: Grid electricity for cocoon dryer
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -995,9 +993,8 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Flow name: Grid electricity for cocoon cooking and reeling
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -1787,9 +1784,8 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Flow name: Grid electricity for re-reeling
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -1971,9 +1967,8 @@ Applicability: Only when this named material or operation applies.
 - Flow name: Grid electricity for conditioning and testing
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
@@ -2222,9 +2217,8 @@ Applicability: The named input is actually used.
 - Flow name: Grid electricity for wastewater treatment
 - Direction: inputs (`inputs`)
 - Flow type: Product (`product`)
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
-- UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Net calorific value / kWh, version 22.00.000
-- Flow property / unit: Energy / kWh
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)

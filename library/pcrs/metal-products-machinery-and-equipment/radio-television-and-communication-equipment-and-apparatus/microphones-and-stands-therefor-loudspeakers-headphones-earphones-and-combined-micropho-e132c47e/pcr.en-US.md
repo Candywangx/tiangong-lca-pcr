@@ -229,7 +229,7 @@ Meter assembly tools, soldering and fume extraction plus the causally assigned s
 
 Calculation — Meter assembly tools, soldering and fume extraction plus the causally assigned share of facility electricity; exclude test_pack meters. Divide by M_good under calc_normalize.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
@@ -326,7 +326,7 @@ Meter test amplifier wall input, analyser, burn-in and packing equipment over th
 
 Calculation — Meter test amplifier wall input, analyser, burn-in and packing equipment over the actual test schedule; include retests. Divide by M_good under calc_normalize.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`

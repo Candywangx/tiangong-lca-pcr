@@ -58,7 +58,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | `finished_frame_part` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在所有已纳入精饰步骤完成后、包装前测定已接收成品零件的净质量；不含纸箱、隔片、托盘、工装及不合格零件。 |
 | `count_to_mass` | 以件数报告的产品和包装记录 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用同期、同一零件或包装规格的代表性称重样本平均质量换算件数；保留件数、样本量、称重结果和换算过程。 |
-| `electricity_energy` | `electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh 原始值，并按每 kWh 恰好 3.6 MJ 换算；披露电表边界及共用电表的任何分配。 |
+| `electricity_energy` | `electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表 kWh 原始值，并按每 kWh 恰好 3.6 MJ 换算；披露电表边界及共用电表的任何分配。 |
 | `water_mass` | `process_water` 和 `finishing_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先使用直接质量记录；若计量体积，则使用记录条件下的实测密度或有文件依据的水密度假设换算，并保留原始体积。 |
 | `mass_normalization` | 每个质量型清单行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg 参考流 | 将批次数量归一化到 1 kg 合格 `finished_frame_part`；分母不含不合格品或包装质量。 |
 
@@ -130,7 +130,7 @@ sync_with: pcr.en-US.md
 
 记录为成形、机械加工、连接、清洗、抛光、精饰、通风及可归属辅助设备跨越制造电表边界交付的电力。上游发电排放不是本过程的直接基本流输出。
 
-- 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：归属于生产批次并按 `electricity_energy` 换算的计量电力
 - 数值来源模式：计算值（`calculated_value`）

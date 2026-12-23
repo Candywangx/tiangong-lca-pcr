@@ -193,7 +193,7 @@ Record the installed safety and stability enclosure as one fabricated steel prod
 
 Record electrical energy consumed by component integration and final mechanical/electrical assembly before acceptance testing. Exclude acceptance-test electricity recorded separately.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: work-order electricity meter reading converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
@@ -274,7 +274,7 @@ Record non-hazardous wastewater discharged from in-scope aqueous cleaning. If te
 
 Record electrical energy used to evacuate, energize, stabilize, calibrate, and perform factory acceptance tests. Exclude electricity already assigned to integration.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: acceptance-test meter reading converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)

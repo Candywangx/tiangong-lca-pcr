@@ -57,7 +57,7 @@ Quantity basis — 1 kg net finished product
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | Reference product and all mass-normalized rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to 1 kg of accepted net product mass after final inspection; exclude packaging mass and rejected units from the denominator and report item count separately. |
-| `electricity_energy` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered kWh record and convert to MJ using 1 kWh = 3.6 MJ; do not include upstream electricity-generation emissions as direct foreground emissions. |
+| `electricity_energy` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered kWh record and convert to MJ using 1 kWh = 3.6 MJ; do not include upstream electricity-generation emissions as direct foreground emissions. |
 | `water_mass` | Process-water and wastewater rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement; when only volume is measured, use a documented, temperature-appropriate density and retain the original volume record. |
 | `gas_volume` | Natural-gas row | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | State the metering reference temperature, pressure and dry or wet basis and use one consistent volume basis. |
 
@@ -115,7 +115,7 @@ Record stainless steel that crosses the site boundary into products manufactured
 
 Record electrical energy used by forming, machining, grinding, extraction and directly supporting fabrication equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered fabrication electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -208,7 +208,7 @@ Record process water used for bath make-up and rinsing in the on-site cleaning o
 
 Record electricity used by bath circulation, electrochemical treatment, pumps, extraction, drying and directly supporting surface-treatment equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered surface-treatment electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -286,7 +286,7 @@ Record only fossil carbon dioxide released directly by on-site combustion of the
 
 Record electricity used by final inspection, cleaning verification, assembly where present, labelling and packaging equipment.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or defensibly submeter-allocated electricity for final inspection and packaging
 - Value mode: Foreground record (`foreground_record`)

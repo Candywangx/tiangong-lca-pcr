@@ -151,7 +151,7 @@ Purchased electricity used by digestion, pumping, separation and purification eq
 
 Source basis — per kg dry tungsten trioxide transferred to reduction.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electrical energy converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -265,7 +265,7 @@ Elemental hydrogen supplied to reduce tungsten trioxide is recorded at the decla
 
 Purchased electricity used by reduction furnaces, gas circulation, cooling auxiliaries, milling, sieving and packing equipment is separately recorded.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electrical energy converted to MJ
 - Value mode: Foreground record (`foreground_record`)

@@ -222,7 +222,7 @@ inclusion_condition: Electricity supplies assembly, firmware loading, optical te
 
 Source basis — per 1 kg accepted unpackaged net camera configuration.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered and justified allocated MJ divided by accepted assembly net mass; include failed test attempts.
 - Value mode: Calculated value (`calculated_value`)
@@ -416,7 +416,7 @@ inclusion_condition: Packing equipment consumes electricity; shared meters are a
 
 Source basis — per 1 kg released net camera configuration.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered and allocated packing MJ divided by released net camera mass; manual-only packing records demonstrated absence.
 - Value mode: Calculated value (`calculated_value`)

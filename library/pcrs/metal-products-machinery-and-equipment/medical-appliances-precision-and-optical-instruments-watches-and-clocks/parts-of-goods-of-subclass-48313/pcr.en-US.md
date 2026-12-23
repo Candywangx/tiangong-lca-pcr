@@ -58,7 +58,7 @@ Quantity basis — 1 kg net mass
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | `finished_frame_part` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine the net mass of accepted finished parts after all included finishing steps and before packaging; exclude boxes, separators, pallets, fixtures, and rejected parts. |
 | `count_to_mass` | Product and packaging records reported by item count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts using a contemporaneous, documented average mass from a representative weighed sample for the same part or packaging specification; retain counts, sample size, weighing result, and conversion. |
-| `electricity_energy` | `electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh and convert to MJ using exactly 3.6 MJ per kWh; disclose the meter boundary and any allocation from a shared meter. |
+| `electricity_energy` | `electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh and convert to MJ using exactly 3.6 MJ per kWh; disclose the meter boundary and any allocation from a shared meter. |
 | `water_mass` | `process_water` and `finishing_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records; when volume is measured, convert with measured density at the recorded condition or a documented water-density assumption and retain the original volume. |
 | `mass_normalization` | Every mass-based inventory row | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg per kg reference flow | Normalize the lot quantity to 1 kg of accepted `finished_frame_part`; do not include the mass of rejects or packaging in the denominator. |
 
@@ -130,7 +130,7 @@ Record this exchange only when the declared part is formed or machined from stai
 
 Record electricity delivered across the manufacturing meter boundary for forming, machining, joining, cleaning, polishing, finishing, ventilation, and attributable support equipment. Upstream electricity emissions are not direct elementary outputs of this process.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to the production lot, converted according to `electricity_energy`
 - Value mode: Calculated value (`calculated_value`)

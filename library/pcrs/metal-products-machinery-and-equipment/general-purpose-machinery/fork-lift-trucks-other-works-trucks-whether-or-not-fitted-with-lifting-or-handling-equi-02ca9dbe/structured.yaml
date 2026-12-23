@@ -94,7 +94,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered kWh and convert to MJ using 1 kWh = 3.6 MJ; do not add upstream generation emissions as direct factory emissions."
   - id: mu_gas_volume
@@ -203,10 +203,10 @@ process_inventory:
             ranges: []
         - row_id: mf_electricity
           role: "Fabrication electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol."
           amount:
@@ -318,10 +318,10 @@ process_inventory:
             ranges: []
         - row_id: sf_electricity
           role: "Finishing electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol."
           amount:
@@ -392,10 +392,10 @@ process_inventory:
       product:
         - row_id: fa_electricity
           role: "Assembly electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol."
           amount:
@@ -501,10 +501,10 @@ process_inventory:
       product:
         - row_id: ft_electricity
           role: "Test electricity"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "This card records one atomic exchange crossing the named foreground process boundary; its amount is obtained under the cited collection protocol."
           amount:
@@ -818,7 +818,7 @@ data_sources:
     used_for: "Attributable-process boundary disclosure and allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4855e256cb253afe195a6bd9562ab4fb6cd3a39bd986e9e6d026344dc26624d2"
+  source_sha256: "sha256:a1ab062a5a04e39aedf409d9309882a50816e2a08f8f16a707a897251149147c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5057"
@@ -869,15 +869,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24093"
+    - unit_id: "normative_24177"
       family: "allocation"
       span:
         start:
-          offset: 24093
+          offset: 24177
           line: 474
           column: 1
         end:
-          offset: 25141
+          offset: 25225
           line: 483
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | shared lines, utilities and rework | Avoid allocation by submetering, batch tracking, process subdivision, or configuration-specific production records. | `ghg-protocol-product-standard-2011` |\n| `al_physical` | unavoidable shared burdens | Allocate by the causal physical relationship, such as machine time, metered energy, coating area, weld length, or tested units; mass alone is permitted only when it represents causality. | `ghg-protocol-product-standard-2011` |\n| `al_fallback` | no defensible physical relationship | Use economic or another justified relationship only after documenting why physical allocation is infeasible and test sensitivity. | `ghg-protocol-product-standard-2011` |\n| `al_waste` | scrap and wastes | Do not allocate manufacturing burdens to outputs without economic value; disclose treatment and any credit method for sold recyclable material. | `ghg-protocol-product-standard-2011` |\n\n"
@@ -897,11 +897,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24093
+              offset: 24177
               line: 474
               column: 1
             end:
-              offset: 24133
+              offset: 24217
               line: 474
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -917,15 +917,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31946"
+    - unit_id: "normative_32030"
       family: "validation"
       span:
         start:
-          offset: 31946
+          offset: 32030
           line: 520
           column: 1
         end:
-          offset: 33265
+          offset: 33349
           line: 531
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference` | reference flow | Confirm one accepted truck, its measured net mass, Tiangong product UUID and all required qualifiers refer to the same delivered configuration. | `un-cpc-3-0-structure-2025` |\n| `vr_boundary` | system boundary | Confirm every controlled required process is present and every excluded attributable process is disclosed and justified. | `ghg-protocol-product-standard-2011` |\n| `vr_inventory` | foreground inventory | Confirm every reported row is one atomic exchange and BOM, energy, fuel, water, chemical, waste, emission, reject and rework reconciliations are complete. |  |\n| `vr_route` | configuration applicability | Reject averaging across incompatible powertrains or test routes unless production weights and all route-specific inclusions are disclosed. | `toyota-industries-materials-handling-equipment` |\n| `vr_allocation` | shared burdens | Confirm subdivision was attempted, the selected driver is causal, and fallback allocation is justified and sensitivity-tested. | `ghg-protocol-product-standard-2011` |\n| `vr_uuid` | Tiangong references | Confirm every UUID resolves to the stated public identity, flow type, property and unit group; unresolved rows remain explicit. |  |\n\n"
@@ -945,11 +945,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31946
+              offset: 32030
               line: 520
               column: 1
             end:
-              offset: 31968
+              offset: 32052
               line: 520
               column: 23
           text: "## 9. Validation Rules"
@@ -1021,131 +1021,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_24093"
+      unit_id: "normative_24177"
       source_span:
         start:
-          offset: 24206
+          offset: 24290
           line: 478
           column: 1
         end:
-          offset: 24418
+          offset: 24502
           line: 478
           column: 213
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical"
       identity_kind: "explicit"
-      unit_id: "normative_24093"
+      unit_id: "normative_24177"
       source_span:
         start:
-          offset: 24419
+          offset: 24503
           line: 479
           column: 1
         end:
-          offset: 24693
+          offset: 24777
           line: 479
           column: 275
     - pointer: "/allocation_rules/2"
       rule_id: "al_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_24093"
+      unit_id: "normative_24177"
       source_span:
         start:
-          offset: 24694
+          offset: 24778
           line: 480
           column: 1
         end:
-          offset: 24920
+          offset: 25004
           line: 480
           column: 227
     - pointer: "/allocation_rules/3"
       rule_id: "al_waste"
       identity_kind: "explicit"
-      unit_id: "normative_24093"
+      unit_id: "normative_24177"
       source_span:
         start:
-          offset: 24921
+          offset: 25005
           line: 481
           column: 1
         end:
-          offset: 25139
+          offset: 25223
           line: 481
           column: 219
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 32041
+          offset: 32125
           line: 524
           column: 1
         end:
-          offset: 32252
+          offset: 32336
           line: 524
           column: 212
     - pointer: "/validation_rules/1"
       rule_id: "vr_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 32253
+          offset: 32337
           line: 525
           column: 1
         end:
-          offset: 32450
+          offset: 32534
           line: 525
           column: 198
     - pointer: "/validation_rules/2"
       rule_id: "vr_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 32451
+          offset: 32535
           line: 526
           column: 1
         end:
-          offset: 32652
+          offset: 32736
           line: 526
           column: 202
     - pointer: "/validation_rules/3"
       rule_id: "vr_route"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 32653
+          offset: 32737
           line: 527
           column: 1
         end:
-          offset: 32889
+          offset: 32973
           line: 527
           column: 237
     - pointer: "/validation_rules/4"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 32890
+          offset: 32974
           line: 528
           column: 1
         end:
-          offset: 33094
+          offset: 33178
           line: 528
           column: 205
     - pointer: "/validation_rules/5"
       rule_id: "vr_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 33095
+          offset: 33179
           line: 529
           column: 1
         end:
-          offset: 33263
+          offset: 33347
           line: 529
           column: 169
   diagnostics:
@@ -1175,26 +1175,26 @@ normative_context:
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24093"
+      unit_id: "normative_24177"
       source_span:
         start:
-          offset: 24093
+          offset: 24177
           line: 474
           column: 1
         end:
-          offset: 24133
+          offset: 24217
           line: 474
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31946"
+      unit_id: "normative_32030"
       source_span:
         start:
-          offset: 31946
+          offset: 32030
           line: 520
           column: 1
         end:
-          offset: 31968
+          offset: 32052
           line: 520
           column: 23
 projection_metadata:
@@ -1204,5 +1204,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4855e256cb253afe195a6bd9562ab4fb6cd3a39bd986e9e6d026344dc26624d2"
-  generated_content_sha256: "sha256:fe71e12417b923dbcd2885f98a6ff5431b775eae3a06bfd5f4890b0b2ca96de1"
+    sha256: "sha256:a1ab062a5a04e39aedf409d9309882a50816e2a08f8f16a707a897251149147c"
+  generated_content_sha256: "sha256:d34de575f9fe960c0f73d380b5c37b5b71ea05fdf111beaafc2a1c14d5d0b9d9"

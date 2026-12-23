@@ -221,10 +221,10 @@ process_inventory:
             ranges: []
         - row_id: material_transformation_electricity
           role: "Electricity for material transformation"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record energy for cutting, machining, molding, additive fabrication and local extraction."
           amount:
@@ -387,10 +387,10 @@ process_inventory:
             ranges: []
         - row_id: cleaning_assembly_electricity
           role: "Electricity for cleaning and assembly"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record energy for finishing, cleaning, drying and assembly equipment."
           amount:
@@ -461,10 +461,10 @@ process_inventory:
             ranges: []
         - row_id: thermal_processing_electricity
           role: "Electricity for thermal processing"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record electricity for thermal equipment and dedicated controls."
           amount:
@@ -536,10 +536,10 @@ process_inventory:
             ranges: []
         - row_id: sterilization_electricity
           role: "Electricity for sterilization"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record energy for chamber, aeration and dedicated abatement equipment. Source basis — per 1 kg released sterilization-load product."
           amount:
@@ -634,10 +634,10 @@ process_inventory:
             ranges: []
         - row_id: packaging_release_electricity
           role: "Electricity for packaging and release"
-          name: "Electricity"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
+            uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
           description: "Record energy for inspection, packaging, labeling and dedicated controlled environment."
           amount:
@@ -929,7 +929,7 @@ data_sources:
     used_for: "Current finished-device QMS, records and traceability context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:09e79474611a7b2c32e1e03add80196810fedcf0d168ad3d0e4fdb1562439b9a"
+  source_sha256: "sha256:83344f6b3aa39bb01828ee663c7ca9eee57b08f993523470c3ccc8f166189913"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6054"
@@ -980,15 +980,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27206"
+    - unit_id: "normative_27311"
       family: "allocation"
       span:
         start:
-          offset: 27206
+          offset: 27311
           line: 549
           column: 1
         end:
-          offset: 28113
+          offset: 28218
           line: 558
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | shared equipment and lines | Prefer subdivision, batch records and submetering so burdens are assigned to the device family causing them. |  |\n| `allocation_batch_driver` | shared batch processes | Allocate first by a causal driver such as occupied chamber capacity or validated machine time; use released mass only when no better measured driver exists. |  |\n| `allocation_recycling` | segregated scrap | Report each scrap flow and destination without an avoided-virgin credit inside the foreground process unless a consistently declared background recycling model supplies it. |  |\n| `allocation_disclosure` | residual allocation | Disclose process, products, driver, numerator, denominator, factor and sensitivity; factors sharing a burden shall sum to one. |  |\n\n"
@@ -1008,11 +1008,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27206
+              offset: 27311
               line: 549
               column: 1
             end:
-              offset: 27246
+              offset: 27351
               line: 549
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1028,15 +1028,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34763"
+    - unit_id: "normative_34868"
       family: "validation"
       span:
         start:
-          offset: 34763
+          offset: 34868
           line: 596
           column: 1
         end:
-          offset: 36261
+          offset: 36366
           line: 609
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | identity and reference flow | Fail if family, function, model or patient match, net mass, sterile state, life or cycles, route, site or year is missing. | `un-cpc-3-0-2025`; `fda-am-medical-devices-2017` |\n| `validate_reference_mass` | reference product | Confirm `finished_appliance` is exactly 1 kg net accepted product and packaging is excluded from net mass. |  |\n| `validate_route_inventory` | process map and inventory | Confirm each declared module has atomic material, energy, waste and direct-emission exchanges; reject combined labels. | `fda-am-medical-devices-2017` |\n| `validate_mass_balance` | transformation and packaging | Reconcile major inputs, accepted product, rejects, wastes and stocks; investigate residuals. | `fda-qmsr-2026` |\n| `validate_no_double_count` | energy and emissions | Confirm direct combustion and sterilization emissions are not counted again upstream. |  |\n| `validate_sterility` | sterile products | Confirm validated sterilization, controlled packaging and release evidence cover product and period. | `eu-mdr-2017-745`; `fda-qmsr-2026` |\n| `validate_allocation` | shared processes | Confirm driver and worksheet are disclosed and factors sharing a burden sum to one. |  |\n| `validate_unresolved` | UUID and range evidence | Keep unresolved identities and unsupported ranges explicit; do not substitute proxies or invented ranges. |  |\n\n"
@@ -1056,11 +1056,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34763
+              offset: 34868
               line: 596
               column: 1
             end:
-              offset: 34785
+              offset: 34890
               line: 596
               column: 23
           text: "## 9. Validation Rules"
@@ -1132,157 +1132,157 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_27206"
+      unit_id: "normative_27311"
       source_span:
         start:
-          offset: 27319
+          offset: 27424
           line: 553
           column: 1
         end:
-          offset: 27488
+          offset: 27593
           line: 553
           column: 170
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_batch_driver"
       identity_kind: "explicit"
-      unit_id: "normative_27206"
+      unit_id: "normative_27311"
       source_span:
         start:
-          offset: 27489
+          offset: 27594
           line: 554
           column: 1
         end:
-          offset: 27705
+          offset: 27810
           line: 554
           column: 217
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_27206"
+      unit_id: "normative_27311"
       source_span:
         start:
-          offset: 27706
+          offset: 27811
           line: 555
           column: 1
         end:
-          offset: 27929
+          offset: 28034
           line: 555
           column: 224
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_27206"
+      unit_id: "normative_27311"
       source_span:
         start:
-          offset: 27930
+          offset: 28035
           line: 556
           column: 1
         end:
-          offset: 28111
+          offset: 28216
           line: 556
           column: 182
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 34858
+          offset: 34963
           line: 600
           column: 1
         end:
-          offset: 35087
+          offset: 35192
           line: 600
           column: 230
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35088
+          offset: 35193
           line: 601
           column: 1
         end:
-          offset: 35249
+          offset: 35354
           line: 601
           column: 162
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35250
+          offset: 35355
           line: 602
           column: 1
         end:
-          offset: 35461
+          offset: 35566
           line: 602
           column: 212
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35462
+          offset: 35567
           line: 603
           column: 1
         end:
-          offset: 35633
+          offset: 35738
           line: 603
           column: 172
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35634
+          offset: 35739
           line: 604
           column: 1
         end:
-          offset: 35778
+          offset: 35883
           line: 604
           column: 145
     - pointer: "/validation_rules/5"
       rule_id: "validate_sterility"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35779
+          offset: 35884
           line: 605
           column: 1
         end:
-          offset: 35962
+          offset: 36067
           line: 605
           column: 184
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 35963
+          offset: 36068
           line: 606
           column: 1
         end:
-          offset: 36096
+          offset: 36201
           line: 606
           column: 134
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved"
       identity_kind: "explicit"
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 36097
+          offset: 36202
           line: 607
           column: 1
         end:
-          offset: 36259
+          offset: 36364
           line: 607
           column: 163
   diagnostics:
@@ -1312,26 +1312,26 @@ normative_context:
           column: 243
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27206"
+      unit_id: "normative_27311"
       source_span:
         start:
-          offset: 27206
+          offset: 27311
           line: 549
           column: 1
         end:
-          offset: 27246
+          offset: 27351
           line: 549
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34763"
+      unit_id: "normative_34868"
       source_span:
         start:
-          offset: 34763
+          offset: 34868
           line: 596
           column: 1
         end:
-          offset: 34785
+          offset: 34890
           line: 596
           column: 23
 projection_metadata:
@@ -1341,5 +1341,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:09e79474611a7b2c32e1e03add80196810fedcf0d168ad3d0e4fdb1562439b9a"
-  generated_content_sha256: "sha256:0db64a5e3cc5043a90aa254a44a85fbc42aa229c29827218c23df420c37f4ba9"
+    sha256: "sha256:83344f6b3aa39bb01828ee663c7ca9eee57b08f993523470c3ccc8f166189913"
+  generated_content_sha256: "sha256:0a7fdba57b59ac39767d1419712cdd009a1d8923bdefe852265435603c6bb067"

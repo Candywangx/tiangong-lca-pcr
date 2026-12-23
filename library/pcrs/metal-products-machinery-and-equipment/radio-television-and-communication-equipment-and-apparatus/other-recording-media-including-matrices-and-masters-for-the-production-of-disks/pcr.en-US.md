@@ -161,7 +161,7 @@ inclusion_condition: a documented NaOH substrate-cleaning bath is used. Record a
 
 Include preparation, application, electrical drying and ventilation; retain actual non-electric heat as separate exchanges if present.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Attributable measured kWh times 3.6, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
@@ -310,7 +310,7 @@ inclusion_condition: corrugated board boxes protect the dispatched blanks. Recor
 
 Record inspection and packing equipment electricity separately from coating to prevent shared-meter double counting.
 
-- Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Attributable measured kWh times 3.6, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
