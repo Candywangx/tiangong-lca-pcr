@@ -376,20 +376,18 @@ sync_with: pcr.en-US.md
 
 ###### 粗无水氨（`crude_ammonia`）
 
-报告送往最终调质和储存的冷凝氨，并记录纯度和水分。
+在合成工序向调质工序的内部交接点记录冷凝物流。仅在批次记录确认物料为无水氨时使用此流。记录物态、纯度和水分，排除氨水，另行核算可销售成品。
 
-原始记录基准　每单位送往产品调质的过程输出。
-
-- 选定流：粗无水氨
-- 流属性/单位：Mass / kg
-- 数量规则：冷凝产品实测质量乘以实测 NH3 质量分数
+- 选定流：无水氨 `7f676db1-f3b1-4237-b836-91cccb31fea5`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`（质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：汇总本期实测交出的粗无水氨实物质量（kg），仅除以同一期间为正的可销售净产出 NH3 当量（kg）一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_product_quality`
-- 来源：`iso-7103-1982`; `iso-7105-1985`
+- 来源：`us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985`
 
 ###### 回收吹扫气或输出能源（`purge_recovery`）
 
@@ -433,18 +431,18 @@ sync_with: pcr.en-US.md
 
 ###### 粗无水氨输入（`conditioning_ammonia_input`）
 
-接收合成回路产品，并将质量、纯度与库存转移相核对。
+按交接编号、批次和期间将接收量与合成产出配对。合成工序负荷只结转一次。外购无水氨另列并关联实际供方。
 
-- 选定流：粗无水氨
-- 流属性/单位：Mass / kg
-- 数量规则：与合成回路输出核对的实测转移量
-- 数值来源模式：前景记录（`foreground_record`）
+- 选定流：无水氨 `7f676db1-f3b1-4237-b836-91cccb31fea5`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`（质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：汇总从合成工序实测接收的粗无水氨实物质量（kg），仅除以与交出端相同且为正的可销售净产出 NH3 当量（kg）一次。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_product_output`
-- 来源：`iso-7103-1982`; `iso-7105-1985`
+- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 采集协议：`cp_product_quality`
+- 来源：`us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985`
 
 ###### 制冷、压缩与装载能源（`storage_energy`）
 
@@ -488,16 +486,16 @@ sync_with: pcr.en-US.md
 
 这是唯一默认参考产品输出；按 NH3 当量质量报告，并附全部必需限定信息。
 
-产出计量　厂门可销售毛质量乘以实测 NH3 质量分数。
+产出计量　按厂门可销售净质量乘以实测 NH3 质量分数计算实际产出当量，参考量固定为 1 kg NH3 当量。
 
 - 选定流：无水氨 `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：1 kg
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
+- 数值来源模式：固定值（`fixed_value`）
+- 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：由采集数据计算（`calculated_from_collection`）
+- 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_product_output`
 - 来源：`unsd-cpc-v3-2025`; `iso-7103-1982`; `iso-7105-1985`
 
@@ -636,7 +634,7 @@ sync_with: pcr.en-US.md
 | `cp_upstream_methane` | `hydrogen_syngas_supply` | 烃类上游甲烷 | 供应商清单或路线模型 | 原料来源；地域；期间；数量；甲烷阶段；排放因子或实测损失；不确定性 | 优先供应商特定数据，否则采用可追溯路线模型。数量加权；混用实测与模型结果时必须披露 | kg CH4 及 kg 原料或 MJ | 供应商期间，至少年度 | 期间一致或经时间调整 | 全部烃类供应商 | 每 1 kg 参考流 | 供应商保证、模型版本、来源和不确定性 |
 | `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | 氢、粗合成气、氮气和调质合成气 | 流量计与组成分析 | 干湿流量；H2；N2；CO；CO2；CH4；水；压力；温度 | 校准流量与气体分析。转为共同干气基准并核对 H、N、C 平衡 | kg 或 Nm3，附参考条件 | 连续或班次 | 代表性运行周期并年度核对 | 路线步骤之间全部转移点 | 每 1 kg 参考流 | 分析仪校准、参考条件和平衡闭合 |
 | `cp_synthesis_operations` | `ammonia_synthesis` | 补充气、循环、吹扫和氨产量 | 控制系统和生产日志 | 补充、循环、吹扫流量；组成；压力；温度；催化剂期间；冷凝 NH3 | 连续过程仪表。外部输入排除内部循环，按产量加权汇总运行期 | kg、Nm3、deg C 及注明基准的压力 | 连续 | 完整报告期并披露停机 | 合成回路及相关制冷 | 每 1 kg 参考流 | 仪表校准、停机日志和回路平衡 |
-| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 纯度和水分 | 代表性产品样与实验室结果 | 样品；批次或储罐；时间；方法；NH3 分数；水分；等级参数 | 已声明安全采样程序和有效分析方法。质量加权，单列不合格品处置 | 质量分数、mg/kg 或等级单位 | 每批、每罐或有统计依据的周期 | 与所报产品同批次和期间 | 数据集代表的全部可销售产品 | 每 1 kg 参考流 | 保管链、方法、实验室 QA 和重复性 |
+| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | 粗无水氨交接质量与品质、成品检测 | 交接双方凭证、校准仪表及实验室结果 | 交接编号、批次或储罐、时间、交出及接收千克数、样品编号、采样方法、NH3 质量分数、水分、等级及去向 | 按同一交接点配对计量记录。按已声明的安全采样程序采集代表性样品，采用经验证的分析方法。单列不合格批次，按质量加权汇总检测结果。 | kg、质量分数、mg/kg 或声明的等级单位 | 每次交接及每批、每罐或有统计依据的周期 | 与最终产出相同的报告期 | 合成出口、调质入口及可销售产品储罐 | 每 1 kg 参考流 | 仪表校准、保管链、方法标识、实验室质量保证、重复性及交接核对 |
 | `cp_product_output` | `product_conditioning_storage` | 可销售净产品与库存 | 交接仪表、地磅、液位计、销售记录 | 毛质量；交付；退货；期初期末库存；纯度；温度；压力 | 校准质量计量及库存核对。可销售净质量乘实测 NH3 质量分数 | kg | 批次和月度 | 完整报告期 | 全部产品储罐和装载点 | 每 1 kg 参考流 | 校准、销售核对和库存闭合 |
 | `cp_direct_emissions` | all processes | 烟道、放空、火炬、逸散和废水排放 | 连续监测、烟道测试、泄漏检测、事件日志或计算 | 源；污染物；浓度；流量；时长；事件；回收；火炬效率；方法 | 与源相适用的监测或质量平衡。按污染物和源计算后汇总，不重复计算转移流 | kg 污染物 | 连续、事件或测试周期 | 包括启停的完整报告期 | 每个纳入排放点 | 每 1 kg 参考流 | 监测 QA、测试、泄漏调查、事件和计算表 |
 | `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | CO2 产生、分离、捕集、利用、运输、封存和排放 | 仪表、碳平衡、交接、运输与注入记录 | 流量；碳含量；捕集点；去向；运输损失；注入；泄漏；永久性证据 | 计量与保管链核对。产生量等于排放、利用外售、封存、库存变化和有记录损失之和 | kg CO2 | 连续和批运 | 完整报告期及适用的封存监测期 | 与氨生产相连的全部 CO2 流 | 每 1 kg 参考流 | 仪表校准、接收方、注入验证和平衡闭合 |
@@ -649,6 +647,7 @@ sync_with: pcr.en-US.md
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_nh3_equivalent` | 参考产品 | NH3 当量质量 = 可销售毛质量净额 x 实测 NH3 质量分数。不得用此式把氨水纳入本 PCR。 | 可销售毛质量；NH3 分数；退货；库存变化 | kg NH3 当量 | `iso-7103-1982`; `iso-7105-1985` |
+| `calc_crude_transfer` | crude_ammonia; conditioning_ammonia_input | 归一化前按实物千克数配对。逐批用交接千克数乘以该批实测 NH3 质量分数，单独核对 NH3 含量。交接双方的实物千克数各自仅除以 calc_nh3_equivalent 得到的同一正值期间产出一次。含量核对结果不再加到清单总量中。 | cp_product_quality; cp_product_output | 每 1 kg 厂门 NH3 当量对应的交接物料千克数 | `us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985` |
 | `calc_route_material_balance` | 氢和合成路线 | 在一致干湿基准下核对路线步骤的原料、氢、氮、碳和氨；外部输入不含内部循环。 | 路线材料；合成气组成；合成记录；产品输出 | 路线特定物料平衡及闭合 | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |
 | `calc_energy_by_role` | 原料与能源 | 用所声明因子换算各载能体，并分列非能源原料、燃料、电力、进口热和输出能源。 | 能源仪表；原料记录；换算因子；输出 | 按载能体和用途的能源清单 | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_upstream_methane` | 烃类供应 | 上游甲烷为各供应商原料活动量乘其特定实测损失或可追溯模型因子之和；保留供应商、地域、期间和不确定性。 | 原料量；供应商甲烷结果或模型因子 | 每参考流 kg CH4 | `iea-ammonia-roadmap-2021` |
@@ -679,6 +678,7 @@ sync_with: pcr.en-US.md
 | `validate_required_qualifiers` | foreground_dataset_conformance | 缺失纯度、路线、氢来源、能源、上游甲烷、捕集、分配或储存条件任一限定信息时，拒绝不完整参考流。 | `iea-ammonia-roadmap-2021`; `cdc-niosh-ammonia` |
 | `validate_route_consistency` | foreground_dataset_conformance | 所有纳入过程、输入、排放和上游数据集须与所声明路线一致，不得把未采用替代路线混成通用结果。 | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |
 | `validate_mass_energy_balance` | foreground_dataset_conformance | 要求材料、氮、氢、碳、产品储存及各载能体能源闭合；内部循环与能源输出不得重复计算。 | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |
+| `validate_crude_transfer` | foreground_dataset_conformance | 交接双方须使用同一中间流身份及实物千克基准。按实测滞留量变化和有记录的损失核对差额，调查未解释差额。内部交接不计为外购，进入储存的数量只计一次。 | `us-epa-ap42-ammonia` |
 | `validate_upstream_methane` | foreground_dataset_conformance | 烃类路线必须纳入或链接具有原料来源、地域、期间、方法和不确定性的上游甲烷结果。 | `iea-ammonia-roadmap-2021` |
 | `validate_capture_disposition` | foreground_dataset_conformance | CO2 的产生、分离、捕集、排放、利用、运输、注入、封存、泄漏及库存变化字段必须闭合；仅分离或销售不得认作永久封存。 | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `validate_allocation_closure` | foreground_dataset_conformance | 要求分配前总量、联产品量、分配键、接收方、重要时的敏感性及零未解释分配差额。 | `eu-cbam-2023-1773` |
