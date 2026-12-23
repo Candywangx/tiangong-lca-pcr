@@ -49,8 +49,8 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Crude coal tar"
-    uuid: ""
+    name: "Coal tar"
+    uuid: "176de006-c7be-47ad-be03-2ce15e99c6ff"
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -271,10 +271,12 @@ process_inventory:
       product:
         - row_id: reference_tar
           role: "Coal tar"
-          name: "Crude coal tar"
+          name: "Coal tar"
           flow_type: "product"
+          flow_ref:
+            uuid: "176de006-c7be-47ad-be03-2ce15e99c6ff"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "One accepted crude coal-tar delivery after separation, any actual dewatering and gate sampling. Exclude a separate free aqueous phase and transport packaging; residual dispersed water is measured and declared."
+          description: "One accepted crude coal-tar delivery after separation, any actual dewatering and gate sampling. Exclude a separate free aqueous phase and transport packaging; residual dispersed water is measured and declared. Before binding this plant-gate flow, verify the 33.453 MJ/kg net calorific value against the delivery test record on the same moisture and test basis. The secondary property is neither a default assay nor a conversion of the mass reference."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -615,7 +617,7 @@ dataset_production:
       flow_role: "reference_tar"
       record_type: "measurement and traceable primary records"
       raw_fields: "net mass of each accepted delivery; moisture; free water; coal fines/solids; C/H/O/N/S; temperature; sample representativeness; acceptance rule; tank opening/closing stocks"
-      collection_method: "Measure net accepted deliveries with calibrated weighbridge or mass flowmeter, excluding containers/packaging and separate water phase; keep independent separator/tank/loading records; verify delivery state by declared representative sampling and validated analytical methods without assuming a universal moisture specification"
+      collection_method: "Measure net accepted deliveries with calibrated weighbridge or mass flowmeter, excluding containers/packaging and separate water phase; keep independent separator/tank/loading records; verify delivery state by declared representative sampling and validated analytical methods without assuming a universal moisture specification. For the listed UUID, retain the net calorific value test report and document how its moisture basis and test method match the source record"
       unit: "kg"
       frequency: "each transfer/acceptance; continuous meters; representative operating samples; period stock reconciliation"
       temporal_coverage: "same complete reporting period"
@@ -779,18 +781,18 @@ data_sources:
     used_for: "2025-06-30; original CSV LF lines1351,1353,1458, codes33210/33220/34540; category identity only, not manufacturing evidence or mapping acceptance."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:41a9e99f650fedd695565a6380152771ebcb59d9040599abfb2d95e8742da5f7"
+  source_sha256: "sha256:375c22eff0af9f5c1a2b46638312f7e472fb085074e20deb0527127a96f0ba51"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7342"
+    - unit_id: "normative_7522"
       family: "system_boundary"
       span:
         start:
-          offset: 7342
+          offset: 7522
           line: 62
           column: 1
         end:
-          offset: 10351
+          offset: 10531
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of actual combined tar-water condensate; preserve source branches, water/tar/solids/gas composition, mass, temperature and upstream inventory |\n| starting_condition_role | Real burden-bearing mixed intermediate, not a burden-free waste or invented purchase of already separated crude tar |\n| product_classification_scope | Coal-carbonisation crude-tar subset of CPC 33210; excludes independent distillation products under 34540 |\n| recursive_input_rule | Preserve internal tar circulation in the physical diagram and stocks without inventing purchased tar remanufacture. Match mass, composition and allocation stage at both ends of condensate/residue interfaces; close returns to coking without recursively repeating upstream burdens. |\n| upstream_dataset_requirement | Obtain an unallocated joint coking/gas-cooling inventory with complete physical coproducts for attribution once under this method, or a condensate supply with complete, explicit stage allocation; retain coal, coke, gas, tar, water and all other actual products and wastes |\n| disclosure | Start/end, meters, unit overlaps, actual dewatering/warming, all recycle/purge/residue destinations, C/H/O/N/S/water balances, fractionation exclusion and data gaps |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_recovery | tar-recovery-delivery | Include separation, actual dewatering/residue removal, tar tanks, sampling/loading and operated controls; meter actual cleaning, warming and utilities separately. Link condensate generation, coal coking and main gas processing upstream rather than duplicating their inventories. | `jrc-iron-steel-bref-2013` |\n| boundary_outputs | all inventory rows | Retain water, thick tar, sludge, gas losses and all actual physical coproducts for every destination; internal reuse is not an environmental release. Add an audited atomic row for each additional emitted species rather than dropping it or replacing species by total VOC/PAH. | `jrc-iron-steel-bref-2013` |\n| boundary_distillation | reference_tar | Actual independent distillate oils or distillation pitch/pitch coke require an applicable fractionation method retaining all fractions and residues; this PCR cannot represent that delivery scope. Removal of free water/sediment without fraction grading is supported with measured delivery-state disclosure. | `wco-hs-2022-ch27`; `un-cpc-3-2025` |\n| boundary_interfaces | condensate; coal_water_recycle; tar_sediment_recycle | Retain the upstream physical network for coal, coke, gas, tar, benzol recovery, sulfur/ammonia products and all actual gas/liquid/solid streams. Inventory only this foreground exchanges without pretending upstream coproducts leave this unit. Match quantity/state at both interface ends and provide physical and environmental-burden ledgers separately. | `jrc-iron-steel-bref-2013`; `eu-environmental-footprint-2021` |\n\n"
@@ -810,11 +812,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7342
+              offset: 7522
               line: 62
               column: 1
             end:
-              offset: 7363
+              offset: 7543
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -830,15 +832,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30360"
+    - unit_id: "normative_30814"
       family: "allocation"
       span:
         start:
-          offset: 30360
+          offset: 30814
           line: 436
           column: 1
         end:
-          offset: 32475
+          offset: 32929
           line: 445
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | shared upstream and foreground burdens | First subdivide directly attributable measured units; use system expansion only with explicit study purpose and verified additional functions. If allocation cannot be avoided, justify a relevant physical causal relationship, otherwise justify economic allocation from measured same-stage quantities and contemporaneous prices, retaining reasons and sensitivity. Tar is not burden-free because it is a coproduct and fuel-energy allocation is not automatic. | `eu-environmental-footprint-2021` |\n| allocation_stages | condensate | The unallocated joint-inventory route requires the complete staged coking, gas-cooling and recovery attribution tree and all physical outputs, proving that shared burdens are assigned once and fractions sum to one at each stage. The already allocated condensate route retains exact boundary, method, fractions and included units; do not allocate its upstream burdens again and remove overlapping units. | `eu-environmental-footprint-2021` |\n| allocation_physical | all inventory rows | Preserve unallocated physical quantities for mass/water/C/H/O/N/S balances and internal interfaces. Physical outputs per kg tar are divided only by accepted tar output, never mechanically multiplied by the tar burden fraction. Attribute relevant inputs/emissions in a separate environmental-burden ledger and label its nature. Real coal-water/sediment returns are not substitution credits and do not automatically enter the economic coproduct set. | `eu-environmental-footprint-2021` |\n| allocation_waste | coal_water_purge; tar_sludge_waste | Retain waste composition, quantities, receiver and treatment burdens; only substantiated actual marketable coproducts enter the applicable allocation set. Close internal returns without recording the same material as both disposed and reused, and never hide physical products through environmental allocation. | `jrc-iron-steel-bref-2013`; `eu-environmental-footprint-2021` |\n\n"
@@ -858,11 +860,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30360
+              offset: 30814
               line: 436
               column: 1
             end:
-              offset: 30400
+              offset: 30854
               line: 436
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -878,15 +880,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44678"
+    - unit_id: "normative_45273"
       family: "validation"
       span:
         start:
-          offset: 44678
+          offset: 45273
           line: 480
           column: 1
         end:
-          offset: 46527
+          offset: 47122
           line: 490
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_tar | Require exactly one foreground finished-tar output at 1 kg delivery state, consistent with the reference link, bilingual denominator and protocols; reject independent distillate or pitch applicability. | `wco-hs-2022-ch27`; `un-cpc-3-2025` |\n| validate_material | all inventory rows | Verify unallocated mass/water/C/H/O/N/S networks, stocks, every real upstream coproduct and equal-quantity interfaces. Allocation-scaled recycle, condensate, water or sediment cannot serve as physical balances; retain discrepancies, unknown components and missing measurements as unresolved. | `jrc-iron-steel-bref-2013` |\n| validate_allocation | condensate; shared burdens | Verify the unallocated/already allocated upstream route, stages, fraction sums and direct-attribution evidence, avoiding duplicate allocation; absence of allocation evidence prevents a complete tar-supply burden claim. | `eu-environmental-footprint-2021` |\n| validate_species | all inventory rows | Verify atomicity, UUID, native Chinese name, flow type, reference property/unit and air compartment per row; cover emitted species, coal-water contaminants and upstream gas/liquid/solid boundaries. A passing static methodology check does not resolve missing measurements, identities or provider conditions. | `jrc-iron-steel-bref-2013` |\n| validate_heat | steam; recovered_heat; condensate_return; electricity_low; electricity_medium; electricity_high | Verify actual steam pressure/enthalpy basis, condensate routing, useful delivered heat and voltage/provider scope; prevent duplicate heat-carrier/service and voltage-level/internal-meter counting. Unknown quantity or background bases make the package links incomplete. | `jrc-iron-steel-bref-2013` |\n\n"
@@ -906,11 +908,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44678
+              offset: 45273
               line: 480
               column: 1
             end:
-              offset: 44700
+              offset: 45295
               line: 480
               column: 23
           text: "## 9. Validation Rules"
@@ -930,219 +932,219 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 8761
+          offset: 8941
           line: 77
           column: 1
         end:
-          offset: 9116
+          offset: 9296
           line: 77
           column: 356
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 9117
+          offset: 9297
           line: 78
           column: 1
         end:
-          offset: 9464
+          offset: 9644
           line: 78
           column: 348
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_distillation"
       identity_kind: "explicit"
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 9465
+          offset: 9645
           line: 79
           column: 1
         end:
-          offset: 9852
+          offset: 10032
           line: 79
           column: 388
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_interfaces"
       identity_kind: "explicit"
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 9853
+          offset: 10033
           line: 80
           column: 1
         end:
-          offset: 10349
+          offset: 10529
           line: 80
           column: 497
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_30360"
+      unit_id: "normative_30814"
       source_span:
         start:
-          offset: 30473
+          offset: 30927
           line: 440
           column: 1
         end:
-          offset: 31032
+          offset: 31486
           line: 440
           column: 560
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_stages"
       identity_kind: "explicit"
-      unit_id: "normative_30360"
+      unit_id: "normative_30814"
       source_span:
         start:
-          offset: 31033
+          offset: 31487
           line: 441
           column: 1
         end:
-          offset: 31508
+          offset: 31962
           line: 441
           column: 476
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_30360"
+      unit_id: "normative_30814"
       source_span:
         start:
-          offset: 31509
+          offset: 31963
           line: 442
           column: 1
         end:
-          offset: 32039
+          offset: 32493
           line: 442
           column: 531
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_30360"
+      unit_id: "normative_30814"
       source_span:
         start:
-          offset: 32040
+          offset: 32494
           line: 443
           column: 1
         end:
-          offset: 32473
+          offset: 32927
           line: 443
           column: 434
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 44773
+          offset: 45368
           line: 484
           column: 1
         end:
-          offset: 45053
+          offset: 45648
           line: 484
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validate_material"
       identity_kind: "explicit"
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 45054
+          offset: 45649
           line: 485
           column: 1
         end:
-          offset: 45419
+          offset: 46014
           line: 485
           column: 366
     - pointer: "/validation_rules/2"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 45420
+          offset: 46015
           line: 486
           column: 1
         end:
-          offset: 45729
+          offset: 46324
           line: 486
           column: 310
     - pointer: "/validation_rules/3"
       rule_id: "validate_species"
       identity_kind: "explicit"
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 45730
+          offset: 46325
           line: 487
           column: 1
         end:
-          offset: 46109
+          offset: 46704
           line: 487
           column: 380
     - pointer: "/validation_rules/4"
       rule_id: "validate_heat"
       identity_kind: "explicit"
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 46110
+          offset: 46705
           line: 488
           column: 1
         end:
-          offset: 46525
+          offset: 47120
           line: 488
           column: 416
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 7342
+          offset: 7522
           line: 62
           column: 1
         end:
-          offset: 7363
+          offset: 7543
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7342"
+      unit_id: "normative_7522"
       source_span:
         start:
-          offset: 7391
+          offset: 7571
           line: 66
           column: 1
         end:
-          offset: 8688
+          offset: 8868
           line: 73
           column: 182
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30360"
+      unit_id: "normative_30814"
       source_span:
         start:
-          offset: 30360
+          offset: 30814
           line: 436
           column: 1
         end:
-          offset: 30400
+          offset: 30854
           line: 436
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44678"
+      unit_id: "normative_45273"
       source_span:
         start:
-          offset: 44678
+          offset: 45273
           line: 480
           column: 1
         end:
-          offset: 44700
+          offset: 45295
           line: 480
           column: 23
 projection_metadata:
@@ -1152,5 +1154,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:41a9e99f650fedd695565a6380152771ebcb59d9040599abfb2d95e8742da5f7"
-  generated_content_sha256: "sha256:a953312c5dc6786b87e06df551c4686c6db275dc45c27f3e93ded04f3f8a1783"
+    sha256: "sha256:375c22eff0af9f5c1a2b46638312f7e472fb085074e20deb0527127a96f0ba51"
+  generated_content_sha256: "sha256:8dc1493be4bd4dd10b847f1290421ebc2514c72a2fc5b5b8ffa0a4323532d891"
