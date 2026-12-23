@@ -92,8 +92,8 @@ measurement_rules:
   - id: transport_quantity
     applies_to: "inbound_transport"
     required_property_ref:
-      name: "mass*distance"
-      uuid: "118f2a40-50ec-457c-aa60-9bc6b6af9931"
+      name: "Goods transport (mass*distance)"
+      uuid: "838aaa20-0117-11db-92e3-0800200c9a66"
     required_unit: "kg*km"
     rule: "Sum shipment kg × leg km. A background unit of t*km requires conversion by 1000; neither a mass-only transport flow nor truck mass represents freight work."
   - id: count_conversion
@@ -202,8 +202,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Conditional for each inbound road leg not already included in delivered feedstock or auxiliary datasets. The confirmed mass*distance reference is kg*km, not mass alone; background t*km needs explicit division by 1000."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Conditional for each inbound road leg not already included in delivered feedstock or auxiliary datasets. The confirmed mass*distance row unit is kg*km, not mass alone; background t*km needs explicit division by 1000."
           amount:
             expression: "Sum transported shipment mass in kg times actual leg distance in km, divided by Q."
             value_mode: "foreground_record"
@@ -623,18 +623,18 @@ data_sources:
     used_for: "Scope limitation and nested particle-indicator caution only. Regional sawmill PTE coefficients and softwood drying shares are not adopted for actual hickory handle machining."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c765ee3744e6c7e43fb507c7e232ef6323415d1bad3e872cf337a667b44d4957"
+  source_sha256: "sha256:2dd2729290ad79e725e49d1b575fed0a1a0369bf84c711c586fbc9b742c087d0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7096"
+    - unit_id: "normative_7114"
       family: "system_boundary"
       span:
         start:
-          offset: 7096
+          offset: 7114
           line: 62
           column: 1
         end:
-          offset: 9920
+          offset: 9938
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased kiln-dried untreated true-hickory sawn stock >6 mm at supplier sawmill gate; receipt moisture and delivery transport documented |\n| starting_condition_role | Foreground collection gate, not exclusion of upstream forestry/sawing/drying burdens |\n| product_classification_scope | Finished machined solid tool-handle component subset; external classification does not define the complete route |\n| recursive_input_rule | Purchased already-shaped handles require a separately disclosed finishing-only route with their upstream dataset; do not model them as raw wood or duplicate their manufacture |\n| upstream_dataset_requirement | Compatible forestry/sawing/kiln-drying stock, electrical supply, abrasive, packaging, freight and receiving waste-treatment datasets; identity UUID alone does not provide their inventory |\n| disclosure | Species/model/cohort, receipt and output moisture, supplied gate, transport/loss coverage, controls, waste recipients, all gaps and separately evidenced auxiliary extensions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_route | handle_unit | Include receipt, sorting/rejects, sawing, turning/shaping, fitting features, sanding, extraction, inspection, packing and attributable shared electricity. Purchased kiln drying remains upstream. No onsite kiln, boiler, coating, adhesive application, thermal densification or metal-head assembly belongs to this route. | usda-wood-handbook-2021; arnold-hickory-handles |\n| boundary_completeness | all inventory rows | Inspect the actual equipment/material bill and maintenance log. Add every consumed lubricant, cutting tool, packaging component and resulting waste as a separately named atomic row if present; no collective placeholder, silent cut-off or unmeasured zero. Onsite internally generated compressed air is covered by its compressor electricity; purchased air would need a separate flow. | |\n| boundary_carbon | upstream and foreground ledgers | Retain biogenic CO2 in any actual upstream or separately modelled waste-treatment combustion LCI even if an LCIA convention excludes it from a headline total. No default onsite combustion is created by this dry mechanical route. Product carbon stock is disclosed separately; avoid a duplicate atmosphere uptake already represented upstream. | |\n| boundary_emissions | pm25; pmcoarse; pmover10 | Measure actual post-control environmental releases and segregate captured wastes. EPA PTE sawmill factors exclude boilers and do not establish actual hickory turning/sanding releases or universal particle shares. Newly found species or moisture exchange require explicit atomic extensions and identity checks. | epa-sawmill-pte-2014 |\n\n"
@@ -654,11 +654,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7096
+              offset: 7114
               line: 62
               column: 1
             end:
-              offset: 7117
+              offset: 7135
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -674,15 +674,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23216"
+    - unit_id: "normative_23251"
       family: "allocation"
       span:
         start:
-          offset: 23216
+          offset: 23251
           line: 307
           column: 1
         end:
-          offset: 24615
+          offset: 24650
           line: 315
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_single_product | handle_unit | This baseline has one accepted product and separately segregated wastes sent to disclosed receiving treatment/recovery facilities. Assign its attributable manufacturing burdens to accepted handles; record actual waste-treatment burdens and any separately declared recycling convention without automatic substitution credits. A saleable coproduct is not silently labelled waste: identify its physical state, recipient and economic function and establish a separately justified allocation rule before using a coproduct route. | |\n| allocation_shared_services | electricity; inbound_transport | First meter/separate shared operations. Where separation is infeasible, use documented causal machine-time/power or actual transport service shares, retain totals and sensitivity. Equal-share, value-share and dry-wood share are not interchangeable or universal defaults. | |\n| allocation_physical_ledgers | all inventory rows | Keep unallocated wood, water, carbon and packaging physical ledgers distinct from the environmental burden account. Never multiply real residue/product output quantities or either end of an internal link by burden-allocation shares. Rejected/reworked wood is reconciled once and not counted as accepted output twice. | |\n\n"
@@ -702,11 +702,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23216
+              offset: 23251
               line: 307
               column: 1
             end:
-              offset: 23256
+              offset: 23291
               line: 307
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -722,15 +722,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35764"
+    - unit_id: "normative_35799"
       family: "validation"
       span:
         start:
-          offset: 35764
+          offset: 35799
           line: 351
           column: 1
         end:
-          offset: 38172
+          offset: 38207
           line: 363
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | finished_handle | Exactly one accepted finished product output uses the declared reference object and net 1 kg basis. Confirm its physical identity and quantity support; the broad locator must always carry the declared actual wood species, finished handle form, treatment/route, moisture and net mass qualifiers. Identity confirmation does not establish supplier/background quantity compatibility. | |\n| validate_basis | all inventory rows | English and Chinese use the same cohort Q, 1 kg net wood denominator, source IDs, row IDs, protocols and conversions. Counts, gross packed mass, dry mass and delivered wet mass cannot silently replace that denominator. | usda-wood-handbook-2021 |\n| validate_route | handle_unit | Verify solid true-hickory finished tool-handle status, final grip/fit, no densification/resin/coating/impregnation or installed metal. Neither 31330 rough sticks nor 31520 densified blanks satisfy it. | usda-wood-handbook-2021; arnold-hickory-handles |\n| validate_atomic | all inventory rows | Each selected flow is one exchange with verified reference property and unit. Missing identities stay concrete and unresolved; do not replace elementary emissions with correction/aggregate flows, or waste sandpaper with unused sandpaper. | |\n| validate_mass_carbon | all inventory rows | Review unallocated stock/wood/water/carbon balances and residuals with measured uncertainty. Captured wood, wood on paper, contaminated dust and environmental emissions are disjoint. Do not drop real biogenic CO2 from upstream/waste-treatment LCI or assign a universal wood-carbon fraction. | usda-wood-handbook-2021 |\n| validate_particles | pm25; pmcoarse; pmover10 | Confirm outdoor-air unspecified compartment and matching exclusive size definitions; exclude indoor exposures, nested double counting, negative interval differences and unsupported PTE-to-actual conversion. | epa-sawmill-pte-2014 |\n| validate_readiness | all inventory rows | Confirm qualified reference applicability. Resolve waste identity gaps, real site coverage and supplier/background compatibility before declaring complete LCI; independently review methodology before reviewed status. Authored candidate guidance remains review-required. A passed mechanical check does not establish scientific approval. | |\n\n"
@@ -750,11 +750,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35764
+              offset: 35799
               line: 351
               column: 1
             end:
-              offset: 35786
+              offset: 35821
               line: 351
               column: 23
           text: "## 9. Validation Rules"
@@ -774,232 +774,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route"
       identity_kind: "explicit"
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 8299
+          offset: 8317
           line: 77
           column: 1
         end:
-          offset: 8701
+          offset: 8719
           line: 77
           column: 403
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 8702
+          offset: 8720
           line: 78
           column: 1
         end:
-          offset: 9134
+          offset: 9152
           line: 78
           column: 433
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 9135
+          offset: 9153
           line: 79
           column: 1
         end:
-          offset: 9533
+          offset: 9551
           line: 79
           column: 399
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 9534
+          offset: 9552
           line: 80
           column: 1
         end:
-          offset: 9918
+          offset: 9936
           line: 80
           column: 385
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_single_product"
       identity_kind: "explicit"
-      unit_id: "normative_23216"
+      unit_id: "normative_23251"
       source_span:
         start:
-          offset: 23329
+          offset: 23364
           line: 311
           column: 1
         end:
-          offset: 23900
+          offset: 23935
           line: 311
           column: 572
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_23216"
+      unit_id: "normative_23251"
       source_span:
         start:
-          offset: 23901
+          offset: 23936
           line: 312
           column: 1
         end:
-          offset: 24239
+          offset: 24274
           line: 312
           column: 339
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_23216"
+      unit_id: "normative_23251"
       source_span:
         start:
-          offset: 24240
+          offset: 24275
           line: 313
           column: 1
         end:
-          offset: 24613
+          offset: 24648
           line: 313
           column: 374
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 35859
+          offset: 35894
           line: 355
           column: 1
         end:
-          offset: 36283
+          offset: 36318
           line: 355
           column: 425
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 36284
+          offset: 36319
           line: 356
           column: 1
         end:
-          offset: 36570
+          offset: 36605
           line: 356
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 36571
+          offset: 36606
           line: 357
           column: 1
         end:
-          offset: 36856
+          offset: 36891
           line: 357
           column: 286
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 36857
+          offset: 36892
           line: 358
           column: 1
         end:
-          offset: 37139
+          offset: 37174
           line: 358
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_carbon"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 37140
+          offset: 37175
           line: 359
           column: 1
         end:
-          offset: 37504
+          offset: 37539
           line: 359
           column: 365
     - pointer: "/validation_rules/5"
       rule_id: "validate_particles"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 37505
+          offset: 37540
           line: 360
           column: 1
         end:
-          offset: 37786
+          offset: 37821
           line: 360
           column: 282
     - pointer: "/validation_rules/6"
       rule_id: "validate_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 37787
+          offset: 37822
           line: 361
           column: 1
         end:
-          offset: 38170
+          offset: 38205
           line: 361
           column: 384
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 7096
+          offset: 7114
           line: 62
           column: 1
         end:
-          offset: 7117
+          offset: 7135
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7096"
+      unit_id: "normative_7114"
       source_span:
         start:
-          offset: 7145
+          offset: 7163
           line: 66
           column: 1
         end:
-          offset: 8226
+          offset: 8244
           line: 73
           column: 191
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23216"
+      unit_id: "normative_23251"
       source_span:
         start:
-          offset: 23216
+          offset: 23251
           line: 307
           column: 1
         end:
-          offset: 23256
+          offset: 23291
           line: 307
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35764"
+      unit_id: "normative_35799"
       source_span:
         start:
-          offset: 35764
+          offset: 35799
           line: 351
           column: 1
         end:
-          offset: 35786
+          offset: 35821
           line: 351
           column: 23
 projection_metadata:
@@ -1009,5 +1009,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c765ee3744e6c7e43fb507c7e232ef6323415d1bad3e872cf337a667b44d4957"
-  generated_content_sha256: "sha256:359209f88d117f548ca8aa9dac783379112473be0e132ce1ab6ccef4b2f3eec1"
+    sha256: "sha256:2dd2729290ad79e725e49d1b575fed0a1a0369bf84c711c586fbc9b742c087d0"
+  generated_content_sha256: "sha256:9d48196937d9ba3be3562c4a604f5d7680c05a8299fb1379c66d59416b33523f"

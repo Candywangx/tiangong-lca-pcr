@@ -958,7 +958,7 @@ Actual road/water transport legs outside already embodied supplier boundaries.
 Actual non-refrigerated construction material/equipment/waste shipments only; measured cargo mass and driven distance by leg, vehicle/load/empty-return configuration. Not a cost or design-capacity proxy.
 
 - Selected flow: Non-refrigerated lorry freight transport service
-- Flow property / unit: Mass times distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Measure the actual attributable exchange for this entity using cp_transport; retain task/lot, physical state and original units. Apply only when the stated condition occurs.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
@@ -973,7 +973,7 @@ Actual non-refrigerated construction material/equipment/waste shipments only; me
 Actual material or sediment cargo movement by barge with voyage distance/load and return leg. Do not duplicate workboat/dredger diesel already directly inventoried for the same trip.
 
 - Selected flow: Construction barge freight transport service
-- Flow property / unit: Mass times distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Measure the actual attributable exchange for this entity using cp_transport; retain task/lot, physical state and original units. Apply only when the stated condition occurs.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

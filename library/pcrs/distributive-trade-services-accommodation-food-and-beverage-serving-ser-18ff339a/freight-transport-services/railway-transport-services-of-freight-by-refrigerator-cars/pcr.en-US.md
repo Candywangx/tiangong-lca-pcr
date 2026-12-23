@@ -39,8 +39,8 @@ Exclude other transport modes, ordinary non-refrigerated rail freight, separatel
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified refrigerated rail freight transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | frozen_refrigerated_cargo; net_cargo_mass_per_loaded_segment; actual_segment_rail_distance; accepted_delivered_portions; pickup_drop_transfer_ids; temperature_time_quality; railcar_locomotive_consist; actual_traction_supply_AC_DC; reefer_energy_cold_medium; shunt_yard_empty_failed_cold_duties; cargo_loss_receiver; all_users_allocation; native_provider_gates; same_asset_all_user_life; species_medium; period_T; uncertainty |
 
@@ -50,7 +50,7 @@ Exclude other transport modes, ordinary non-refrigerated rail freight, separatel
 | --- | --- | --- | --- | --- |
 | reference_work | reference product | mass*distance | t*km | Qualified cargo mass-distance is not gross train mass-distance, railcar Count/TEU, locomotive distance, stationary cooling time or planned capacity. Require positive T and actual cargo portion/loaded segment/temperature-time-quality evidence. |
 | native_basis | all inventory rows | Actual native compatible property | Actual native unit | Preserve net cargo versus locomotive/car/container tare, actual each-segment masses/distances and native provider unit/gates. Use documented mass/distance unit conversions, never generic density. AC/DC and supply/stock/burn/charge/leak are distinct; verified kWh to MJ uses 3.6 MJ/kWh. |
-| tkm_spelling_alias | reference product; qualified_refrigerated_rail_work | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | Declared tkm is a spelling alias of the verified native unit t*km, exactly 1 tkm = 1 t*km = 1000 kg*km. The native group name remains Unit of kg*km and its UUID remains 3620148f-c5db-48ce-9065-a10092089aca. This notation does not change reference function, dimension, amount or scale. Final TIDAS exchanges use the actual native unit name t*km with its verified factor and support chain. |
+| tkm_spelling_alias | reference product; qualified_refrigerated_rail_work | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | Declared tkm is a spelling alias of the verified native unit t*km, exactly 1 tkm = 1 t*km = 1000 kg*km. The unit group is Units of mass*length with UUID 838aaa21-0117-11db-92e3-0800200c9a66. This notation does not change reference function, dimension, amount or scale. Final TIDAS exchanges use the actual native unit name t*km with its verified factor and support chain. |
 
 
 ## 5. System Boundary

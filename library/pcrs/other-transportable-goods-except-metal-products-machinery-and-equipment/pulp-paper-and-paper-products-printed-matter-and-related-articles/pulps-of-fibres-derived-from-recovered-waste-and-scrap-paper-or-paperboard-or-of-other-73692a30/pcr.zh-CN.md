@@ -238,11 +238,11 @@ P1聚合备浆、浆干燥包装、可归属的天然气公用工程及厂内好
 
 ###### 柴油货车运输分类回收纸（`inbound_freight`）
 
-仅在上游供纸运输边界之外，条件纳入一项实际分类回收纸柴油货车公路货运服务。官方货物运输明确公路货运路线，原生质量*距离/kg*km，未硬限货物或特定案例。逐程记录真实载荷、距离、柴油车辆等级/排放标准、装载率、装载/空返归属、供方地区/年份及服务参考约定；不默认车型、距离或空返比例。F = sum(载荷kg × 实际km)，1 t*km = 1000 kg*km，兼容服务总量仅除以Q一次。不得在已含燃料的供方背景上叠加前景柴油。
+仅在上游供纸运输边界之外，条件纳入一项实际分类回收纸柴油货车公路货运服务。官方货物运输明确公路货运路线，按 kg*km 记录货运量，未硬限货物或特定案例。逐程记录真实载荷、距离、柴油车辆等级/排放标准、装载率、装载/空返归属、供方地区/年份及服务参考约定；不默认车型、距离或空返比例。F = sum(载荷kg × 实际km)，1 t*km = 1000 kg*km，兼容服务总量仅除以Q一次。不得在已含燃料的供方背景上叠加前景柴油。
 
 - 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
-- 数量规则：按cp_transport实测F = sum(载荷kg × 实际km)；吨公里先乘1000转原生kg*km再F/Q，仅归一一次，保留上游/空返兼容性。
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
+- 数量规则：按cp_transport实测F = sum(载荷kg × 实际km)；吨公里先乘1000转清单单位 kg*km再F/Q，仅归一一次，保留上游/空返兼容性。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -652,7 +652,7 @@ P1聚合备浆、浆干燥包装、可归属的天然气公用工程及厂内好
 | water_load | cod_water; suspended_solids; nitrogen_water; phosphorus_water | L = sum(C_i × V_i × 0.001)，C_i为以mg/L计的兼容浓度，V_i为匹配时段m3体积；L为声明分析物种或指标的kg。只归一化一次L / Q，不能在缺少匹配流量时直接相加平均浓度。 | C_i; V_i; cp_discharge; Q | 每参考流最终直接排放负荷 | eu-pulp-paper-bat-2014 |
 | physical_balances | P1 | 对守恒元素碳：实测输入 = 全部实物碳输出 + 库存变化；反应改变物种/相态，不产生元素碳抵消项。干固体和水账分别纳入独立实测或证据支持的转化及真实氧/反应水项；内部回用抵消。碳输出包括纤维、残渣、废水和各气体物种各自的元素碳比例。披露平衡残差及测量不确定性，不能编造CO2或得率强制闭合；分配负担账单独保留。 | cp_feed; cp_product; cp_water; cp_residues; cp_air | 未分配实物平衡及有解释的残差 | eu-pulp-paper-bref-2015 |
 | liquid_waste_mass | untreated_effluent | 原生外送液质量m = sum(V_i m3 × 实测rho_i kg/m3)，或校准直接称量质量；m/Q仅归一一次。水质量 = m × 实测水比例；体积留作处理/指标负荷，不假定密度1000或全部废水都是水。 | cp_water; actualT/composition/density; Q | 原生kg/每1kg参考流 | eu-pulp-paper-bref-2015 |
-| road_freight_quantity | inbound_freight | F = sum(载荷kg × 实际km)；1t*km =1000kg*km。原生服务量F/Q仅归一一次，保留真实装载/空返/供方边界约定，不重复燃料/运输。 | cp_transport; Q | 原生kg*km/每1kg参考流 | eu-pulp-paper-bref-2015 |
+| road_freight_quantity | inbound_freight | F = sum(载荷kg × 实际km)；1t*km =1000kg*km。原生服务量F/Q仅归一一次，保留真实装载/空返/供方边界约定，不重复燃料/运输。 | cp_transport; Q | 清单单位 kg*km/每1kg参考流 | eu-pulp-paper-bref-2015 |
 | purchased_net_heat | purchased_heat | 净MJ = (sum(交付蒸汽kg × 一致参考焓kJ/kg) - sum(返回冷凝液kg × 返回焓kJ/kg) - 交付计量尚未包含的损耗kJ)/1000；再按Q仅归一一次。显式核验供方净热与源NCV参考量对应；不默认热值/效率。 | cp_utilities; state/enthalpy/reference agreement; Q | 核验净MJ/每1kg参考流 | eu-pulp-paper-bref-2015 |
 | final_water_component | final_liquid_water | M_liquid = sum(V_liquid_i × 实测rho_liquid_i)，或实测最终液质量；M_water = sum(M_liquid_i × 实测水比例_i)；V_water = sum(M_water_i / 兼容rho_water_i)。密度状态及水含量方法独立验证；原生V_water/Q仅一次。混合液V_liquid留作COD/TSS/N/P负荷；不假定全部废水都是水或默认密度1000。核对真实处理分支和受纳介质。 | cp_water; cp_discharge; water fraction; compatible density; Q | 实际水组分m3/每1kg参考流 | eu-pulp-paper-bref-2015 |
 | complete_period_normalization | 所有清单行 | 每项既有工期、批次或批量数量规则及关联采集协议均采用同声明产品、等级、路线、配置、场址和参考状态的单一有记录完整统计期汇总组。验收批次措辞仅限定分母；原生单位原始分子记录保留全部可归属启动、停机、整批失败或零产出批次、废品、在制品和返工。返工参考产品仅在最终验收时计一次。各可归属交换在匹配汇总组内求和，仅除一次同组严格正值、采用声明分母单位的验收参考产品数量，再按声明参考数量缩放。不得平均批次比率、丢弃失败批次、混合无关产品/时期或改变分子原生单位。整个匹配汇总组无验收产出时保留未归一化绝对清单并要求审查，不生成归一化结果或虚构产量。库存/退回及实物交接账与负荷分配独立保留；分配不得删去已经发生的失败/返工活动。 | 全部关联原始采集协议；验收参考产品汇总组；库存及返工链接 | 各原生交换单位每声明参考数量；零产出汇总组保持未归一化 |  |

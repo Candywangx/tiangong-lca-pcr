@@ -101,10 +101,10 @@ measurement_rules:
   - id: transport_units
     applies_to: "road_freight"
     required_property_ref:
-      name: "mass*distance"
-      uuid: "118f2a40-50ec-457c-aa60-9bc6b6af9931"
+      name: "Goods transport (mass*distance)"
+      uuid: "838aaa20-0117-11db-92e3-0800200c9a66"
     required_unit: "t*km"
-    rule: "Preserve public mass*distance with group reference kg*km; 1 t*km = 1000 kg*km. Use actual consignment mass and distance without assumed distance or load."
+    rule: "Preserve public mass*distance with group reference t*km; 1 t*km = 1000 kg*km. Use actual consignment mass and distance without assumed distance or load."
 process_map:
   - id: site
     name: "Site survey, clearance and earthworks"
@@ -1017,7 +1017,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / t*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / t*km"
           description: "Actual road delivery and waste export legs; record consignment mass, distance, vehicle/load and empty return allocation. This service excludes site plant operation; use separate measured fuel if the service is not linked, never both for the same leg."
           amount:
             expression: "Use cp_transport to collect the actual exchange amount, normalized by measured accepted area of the same scope; retain t*km and original work totals."
@@ -1451,18 +1451,18 @@ data_sources:
     used_for: "Scoped product classification boundary; no scientific, study or publication approval"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:08f0b67073fa7369b2cd6af5b8a44c8250d1c8fe73e8b57f68b5a0883d4970cd"
+  source_sha256: "sha256:fb53157375bed685cbbd8609f040bf7c16f31e31cd2eca2493f241d814915681"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7710"
+    - unit_id: "normative_7727"
       family: "system_boundary"
       span:
         start:
-          offset: 7710
+          offset: 7727
           line: 72
           column: 1
         end:
-          offset: 11262
+          offset: 11279
           line: 92
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual pre-construction site, retained assets and external supply product gates |\n| starting_condition_role | foreground_start |\n| product_classification_scope | Airfield pavement and related non-building entity; use and delivery scope explicitly declared |\n| recursive_input_rule | Retained same-category pavement is an existing asset input with condition/burden records; do not recursively duplicate its whole construction history |\n| upstream_dataset_requirement | Link each actual supplied product to compatible state, technology, geography and unit manufacture data; onsite mixing separately expands actual ingredients, heating, fuel and releases without duplicating finished-product manufacture |\n| disclosure | Upstream coverage, actual transport/site work, initial removal, retained assets, associated facilities, subcontracting, tests, gaps and post-handover stages |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_delivery | dataset | Record actual earthworks, layers, drainage, marking/grooving, lighting and tests/handover by process. Listed materials are not a universal complete recipe; individually add every additional actual material, packaging, lubricant, planting input, ancillary and temporary work exchange, documenting absent processes. | faa-airport-construction-2018 |\n| boundary_consumed_inputs | purchased consumable/permanently supplied product inputs in all selected or actually attempted construction routes; reusable-asset manufacture excluded | Input amounts include all actual attributable consumption, including pre-installation damage, rejected loads, cutting/application losses and replacements before handover. This is an explicit exception to local installed/applied/used wording: that wording identifies the intended route and configuration, not a successful-installation-only numerator. Reconcile native-unit input = gross attributable receipts + opening stock - verified returns/transfers - closing reusable stock; retain installed accepted quantities and actual waste separately. Keep supplied identity/state and assembly boundaries exact; do not duplicate internal constituents or reusable-asset manufacture.  This stock-consumption equation does not apply to reusable equipment or plywood-panel manufacturing shares under cp_assets/cp_formwork_assets. Those rows retain their supported cumulative-use manufacture attribution under allocation_assets/asset_share even if the physical asset is returned, transferred or held in reusable closing stock; physical stock movements remain separate and cannot cancel the current use share. | |\n| boundary_stages | dataset | Link manufacture and transport separately; paving does not represent material production. Operating electricity, aircraft, post-handover maintenance/replacement, final demolition and destinations are excluded; separately model those stages only with real scenarios and redeclared scope. | fhwa-pavement-lca-2016 |\n| boundary_environment | utilities; waste | Include actual utilities and evidenced direct releases, distinguishing fuel supply/combustion, purchased water/resource abstraction, dewatering transfer/discharge, liquid waste/settled solids. Retain actual equipment, duration, location and measurements for noise without inventing default sound-energy exchanges; any evidenced emissions are separate exact substances and media. | epa-construction-dust-1995; epa-concrete-washout-2012 |\n\n"
@@ -1482,11 +1482,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7710
+              offset: 7727
               line: 72
               column: 1
             end:
-              offset: 7731
+              offset: 7748
               line: 72
               column: 22
           text: "## 5. System Boundary"
@@ -1502,15 +1502,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55566"
+    - unit_id: "normative_55601"
       family: "allocation"
       span:
         start:
-          offset: 55566
+          offset: 55601
           line: 955
           column: 1
         end:
-          offset: 56913
+          offset: 56948
           line: 963
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_project | all inventory rows | First partition airport work using submeters, weights, equipment time, actual zones and lots; direct attribution precedes allocation. Shared activities use measured causal physical drivers, preserving all beneficiary projects and denominator with shares summing to one. Area normalizes the reference within a consistent use/structure package; it is not a default allocation among heterogeneous works. |  |\n| allocation_assets | plywood_form; utilities | Use cp_assets / cp_formwork_assets to record each asset/component manufacture burden, project/period activity and supported cumulative service. Across projects, periods and repeated uses, total manufacture shares of the same asset cannot exceed one. Unknown life/cumulative activity remains a review and completeness gap, never reset per project. |  |\n| allocation_recovery | waste | Construction waste, reused pavement and exported millings do not automatically earn credits. Document actual treatment/recovery gates, quality and receiver. Any substitution benefit or recycling allocation needs a declared sourced method and sensitivity, without simultaneously claiming avoided manufacture and zero burden. | fhwa-pavement-lca-2016 |\n\n"
@@ -1530,11 +1530,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55566
+              offset: 55601
               line: 955
               column: 1
             end:
-              offset: 55606
+              offset: 55641
               line: 955
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1550,15 +1550,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_69669"
+    - unit_id: "normative_69704"
       family: "validation"
       span:
         start:
-          offset: 69669
+          offset: 69704
           line: 1001
           column: 1
         end:
-          offset: 71320
+          offset: 71355
           line: 1011
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_construction_output_identity` | reference product | Verify own-account physical-output ownership, production account and acceptance; reject a division 54 construction service as the division 53 reference output. | `unsd-cpc3-white-2026` |\n| validate_reference | reference_airfield | Check 1 m2 output, Area property, surveyed area, delivery completeness and qualifiers; all rows/protocols share the same package denominator. Missing survey/attribution evidence or overlapping area makes data incomplete. | un-cpc3-2025 |\n| validate_route | dataset | Reconcile earthworks, subgrade, aggregate, asphalt/concrete/turf layers and specified associated works with actual design, documenting applicability/absence and corrections. An empty UUID does not imply absence; collection labels cannot complete the inventory. | faa-airport-construction-2018 |\n| validate_identities | all inventory rows | Verify each public identity substance, state, route, geography/voltage, environmental medium and reference property; unsupported mass/area/volume relationships remain unresolved. Align bilingual row_id, rule_id, UUID and official Chinese names. |  |\n| validate_coverage | dataset | Check no overlap between site combustion, transport, upstream manufacture and treatment. Reconcile water/waste destinations, exact emission species and cumulative asset shares. Gaps prevent complete environmental-inventory claims; site delivery confers neither whole-life coverage nor scientific/regulatory approval. | fhwa-pavement-lca-2016; epa-concrete-washout-2012 |\n\n"
@@ -1578,11 +1578,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 69669
+              offset: 69704
               line: 1001
               column: 1
             end:
-              offset: 69691
+              offset: 69726
               line: 1001
               column: 23
           text: "## 9. Validation Rules"
@@ -1602,206 +1602,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 8772
+          offset: 8789
           line: 87
           column: 1
         end:
-          offset: 9151
+          offset: 9168
           line: 87
           column: 380
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_consumed_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 9152
+          offset: 9169
           line: 88
           column: 1
         end:
-          offset: 10435
+          offset: 10452
           line: 88
           column: 1284
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_stages"
       identity_kind: "explicit"
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 10436
+          offset: 10453
           line: 89
           column: 1
         end:
-          offset: 10779
+          offset: 10796
           line: 89
           column: 344
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_environment"
       identity_kind: "explicit"
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 10780
+          offset: 10797
           line: 90
           column: 1
         end:
-          offset: 11260
+          offset: 11277
           line: 90
           column: 481
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_project"
       identity_kind: "explicit"
-      unit_id: "normative_55566"
+      unit_id: "normative_55601"
       source_span:
         start:
-          offset: 55679
+          offset: 55714
           line: 959
           column: 1
         end:
-          offset: 56128
+          offset: 56163
           line: 959
           column: 450
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_assets"
       identity_kind: "explicit"
-      unit_id: "normative_55566"
+      unit_id: "normative_55601"
       source_span:
         start:
-          offset: 56129
+          offset: 56164
           line: 960
           column: 1
         end:
-          offset: 56528
+          offset: 56563
           line: 960
           column: 400
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_55566"
+      unit_id: "normative_55601"
       source_span:
         start:
-          offset: 56529
+          offset: 56564
           line: 961
           column: 1
         end:
-          offset: 56911
+          offset: 56946
           line: 961
           column: 383
     - pointer: "/validation_rules/0"
       rule_id: "validate_construction_output_identity"
       identity_kind: "explicit"
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 69764
+          offset: 69799
           line: 1005
           column: 1
         end:
-          offset: 70014
+          offset: 70049
           line: 1005
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 70015
+          offset: 70050
           line: 1006
           column: 1
         end:
-          offset: 70296
+          offset: 70331
           line: 1006
           column: 282
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 70297
+          offset: 70332
           line: 1007
           column: 1
         end:
-          offset: 70620
+          offset: 70655
           line: 1007
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "validate_identities"
       identity_kind: "explicit"
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 70621
+          offset: 70656
           line: 1008
           column: 1
         end:
-          offset: 70915
+          offset: 70950
           line: 1008
           column: 295
     - pointer: "/validation_rules/4"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 70916
+          offset: 70951
           line: 1009
           column: 1
         end:
-          offset: 71318
+          offset: 71353
           line: 1009
           column: 403
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 7710
+          offset: 7727
           line: 72
           column: 1
         end:
-          offset: 7731
+          offset: 7748
           line: 72
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7710"
+      unit_id: "normative_7727"
       source_span:
         start:
-          offset: 7759
+          offset: 7776
           line: 76
           column: 1
         end:
-          offset: 8699
+          offset: 8716
           line: 83
           column: 174
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55566"
+      unit_id: "normative_55601"
       source_span:
         start:
-          offset: 55566
+          offset: 55601
           line: 955
           column: 1
         end:
-          offset: 55606
+          offset: 55641
           line: 955
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_69669"
+      unit_id: "normative_69704"
       source_span:
         start:
-          offset: 69669
+          offset: 69704
           line: 1001
           column: 1
         end:
-          offset: 69691
+          offset: 69726
           line: 1001
           column: 23
 projection_metadata:
@@ -1811,5 +1811,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:08f0b67073fa7369b2cd6af5b8a44c8250d1c8fe73e8b57f68b5a0883d4970cd"
-  generated_content_sha256: "sha256:5e148915d8b66be39085b8968a8fdbdd452781149daf3d3912d26e553684694a"
+    sha256: "sha256:fb53157375bed685cbbd8609f040bf7c16f31e31cd2eca2493f241d814915681"
+  generated_content_sha256: "sha256:1e69412317e16d7e79169e9cecdeca63a8204fe25c3fdb71e8ee261272dfb7b8"

@@ -78,7 +78,7 @@ item 为公开 Item(s) 的显示简写；件表示同一数量单位。全部行
 | pm_coarse | elementary | 颗粒物 (PM2.5 - PM10) `08a91e70-3ddc-11dd-9501-0050c2490048` | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | `93a60a57-a4c8-11da-a746-0800200c9a66` | kg |
 | freshwater_discharge | elementary | 水 `5e50fc01-19c6-4377-a1cc-bc65a12498ea` | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | `93a60a57-a3c8-12da-a746-0800200c9a66` | m3 |
 | sea_return | elementary | 水 `631ecf13-0e51-4e35-8235-c6f80c60d72c` | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | `93a60a57-a3c8-12da-a746-0800200c9a66` | m3 |
-| road_freight | product | 货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66` | 质量×距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | `3620148f-c5db-48ce-9065-a10092089aca` | t*km |
+| road_freight | product | 货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66` | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | `838aaa21-0117-11db-92e3-0800200c9a66` | t*km |
 
 ## 4. 计量与单位规则
 
@@ -91,7 +91,7 @@ item 为公开 Item(s) 的显示简写；件表示同一数量单位。全部行
 | water_volume | supplied_water; river_intake; groundwater_intake; freshwater_discharge; sea_return; washout_liquid | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 测量实际体积，保留源／去向、物态、内转移及污染采样。资源、供应产品、废液及排放不可互换。 |
 | module_area | poly_module; mono_module | 面积 `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | 保留组件面积／m2，需真实总面积定义、尺寸／数量及额定值。所链接上游数据集须采用同一组件面积口径或独立有据换算；总面积／孔径面积／电池面积关系未知须审查。次属性 meanValue=1 不表示一件组件等于 1 m2。组件面积不表示电站面积，也不允许将公开属性改为质量。 |
 | cable_length | lv_cable | 长度 `838aaa23-0117-11db-92e3-0800200c9a66` | m | 保留实测电缆长度／m 及真实供应规格，不使用通用铜质量换算。 |
-| freight_quantity | road_freight | 质量×距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | 使用 cp_transport 的实际货物吨数乘实际路线 km；保留公开质量×距离单位组的参考 kg*km 及其明示 t*km 单位，1 t*km = 1000 kg*km。公路货运不是参考产品质量。 |
+| freight_quantity | road_freight | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | 使用 cp_transport 的实际货物吨数乘实际路线 km；保留公开质量×距离单位组的参考单位 t*km 及其支持的 kg*km 单位，1 t*km = 1000 kg*km。公路货运不是参考产品质量。 |
 
 ## 5. 系统边界
 
@@ -933,7 +933,7 @@ item 为公开 Item(s) 的显示简写；件表示同一数量单位。全部行
 仅为实际非冷藏交货／外运路段，采用公开厂端生产的公路货运身份，并另配相符服务数据集；保留车型、载荷、路线、空返方法及真实起运／交货接口。该流身份不提供承运燃料／排放因子。重件海运／铁路需各自原子服务及证据；上游已内含货运不重复计量。
 
 - 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量×距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - 数量规则：依据货运单及路线记录汇总实际货物吨数乘真实路段 km；核对共享载荷、载重口径及起讫点。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

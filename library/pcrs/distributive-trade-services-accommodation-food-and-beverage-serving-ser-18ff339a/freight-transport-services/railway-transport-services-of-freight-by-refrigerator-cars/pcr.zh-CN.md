@@ -39,8 +39,8 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | 参考数量 | 1 |
 | 参考产品流 | 合格冷藏铁路货物运输周转服务 |
-| 参考流属性 | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| 参考单位组 | 质量*距离 `3620148f-c5db-48ce-9065-a10092089aca` |
+| 参考流属性 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` |
+| 参考单位组 | 质量×长度单位 `838aaa21-0117-11db-92e3-0800200c9a66` |
 | 参考单位 | tkm |
 | 必需限定信息 | frozen_refrigerated_cargo; net_cargo_mass_per_loaded_segment; actual_segment_rail_distance; accepted_delivered_portions; pickup_drop_transfer_ids; temperature_time_quality; railcar_locomotive_consist; actual_traction_supply_AC_DC; reefer_energy_cold_medium; shunt_yard_empty_failed_cold_duties; cargo_loss_receiver; all_users_allocation; native_provider_gates; same_asset_all_user_life; species_medium; period_T; uncertainty |
 
@@ -50,7 +50,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | reference_work | reference product | 质量*距离 | t*km | 合格货物质量距离不同于列车总重质量距离车厢数量TEU机车距离静止制冷时间或计划容量。须有正T及真实货物份额载货区段温度时间质量证据。 |
 | native_basis | 全部清单行 | 真实原生兼容属性 | 真实原生单位 | 保留货物净质量与机车车厢集装箱皮重区分、真实逐段质量距离及原生供应方单位端口。采用有据质量距离单位换算，不使用通用密度。交流直流及供应库存燃烧充注泄漏分开，核实kWh至MJ采用3.6 MJ/kWh。 |
-| tkm_spelling_alias | reference product; qualified_refrigerated_rail_work | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | 声明tkm是已核实原生单位t*km的拼写别名，严格1 tkm = 1 t*km = 1000 kg*km。原生单位组名称仍为质量*距离，UUID仍为3620148f-c5db-48ce-9065-a10092089aca。该记法不改变参考功能、量纲、数量或尺度。最终TIDAS交换使用真实原生单位名t*km及其已核实系数和支撑链。 |
+| tkm_spelling_alias | reference product; qualified_refrigerated_rail_work | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | 声明tkm是已核实原生单位t*km的拼写别名，严格1 tkm = 1 t*km = 1000 kg*km。单位组为质量×长度单位，UUID 为 838aaa21-0117-11db-92e3-0800200c9a66。该记法不改变参考功能、量纲、数量或尺度。最终TIDAS交换使用真实原生单位名t*km及其已核实系数和支撑链。 |
 
 
 ## 5. 系统边界

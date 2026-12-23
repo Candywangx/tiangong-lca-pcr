@@ -314,10 +314,10 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Conditional one actual diesel-lorry road-freight service for sorted recovered paper, only outside the upstream supplied-paper transport gate. Official freight transport has the road-freight route and native mass*distance/kg*km, without a hard cargo or specific-case restriction. Record each actual payload, distance, diesel vehicle class/emissions standard, load factor, loading/empty-return attribution, supplier region/year and service reference convention; no default truck, distance or return ratio. F = sum(payload kg × actual km), and 1 t*km = 1000 kg*km, then divide the compatible service total by Q once. Do not count separate foreground diesel on top of a provider including it."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Conditional one actual diesel-lorry road-freight service for sorted recovered paper, only outside the upstream supplied-paper transport gate. Official freight transport has the road-freight route and transport work in kg*km, without a hard cargo or specific-case restriction. Record each actual payload, distance, diesel vehicle class/emissions standard, load factor, loading/empty-return attribution, supplier region/year and service reference convention; no default truck, distance or return ratio. F = sum(payload kg × actual km), and 1 t*km = 1000 kg*km, then divide the compatible service total by Q once. Do not count separate foreground diesel on top of a provider including it."
           amount:
-            expression: "Use cp_transport measured F = sum(payload kg × actual km); convert tonne-km by 1000 to native kg*km before F/Q, normalize once and retain upstream/empty-return compatibility."
+            expression: "Use cp_transport measured F = sum(payload kg × actual km); convert tonne-km by 1000 to reported kg*km before F/Q, normalize once and retain upstream/empty-return compatibility."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
@@ -1030,7 +1030,7 @@ dataset_production:
       inputs:
         - cp_transport
         - Q
-      output: "Nativekg*km per 1kg reference flow"
+      output: "Reported kg*km per 1kg reference flow"
       source_ids:
         - eu-pulp-paper-bref-2015
     - id: purchased_net_heat
@@ -1125,7 +1125,7 @@ data_sources:
     used_for: "Site-specific evidence that wet-lap and dried delivery states require different drying boundaries; no moisture or capacity default adopted."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8832e998789af09b56cde35f6ae790b241ff873ffcffc72b1bd1c3f54ad4ae85"
+  source_sha256: "sha256:67aea99de8942d843163852ab75829f1b47533ea6fc7e73e01b2e052b7c6b00d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6260"
@@ -1176,15 +1176,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48026"
+    - unit_id: "normative_48043"
       family: "allocation"
       span:
         start:
-          offset: 48026
+          offset: 48043
           line: 624
           column: 1
         end:
-          offset: 49531
+          offset: 49548
           line: 630
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply the hierarchy in eu-pef-annex-2021 section 4.5 as an explicit methodological choice: first attribute separable operations by subdivision; examine feasible system expansion with stated additional functions; otherwise justify a relevant causal physical relationship, or an economic relationship when physical causality cannot be substantiated. Do not automatically use wet-mass shares for water-rich sludge. Record allocation factors, prices/period, outputs, shared processes and sensitivity; distinguish waste treatment from a saleable co-product with demonstrated function and receiving market.\n\nMaintain two linked ledgers: (1) unallocated physical quantities and dry-fibre/dry-solid/water/carbon balances, including full co-product outputs and identical internal transfers; (2) attributed environmental burdens and credits. Allocation shares do not physically reduce co-product output or internal-link quantities. Foreground treatment burdens follow the actual receiver. A recovered-paper input is not automatically burden-free: document collection, sorting, transport, previous-life burden and credit sharing, quality at substitution and upstream dataset convention. PEF CFF is an available programme-specific convention with stated parameters, not a default imposed here. Do not combine an avoided-production credit with a background dataset already including that credit; no blanket virgin-fibre substitution or fertilizer/energy credit is permitted.\n\n"
@@ -1204,11 +1204,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48026
+              offset: 48043
               line: 624
               column: 1
             end:
-              offset: 48066
+              offset: 48083
               line: 624
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1224,15 +1224,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63608"
+    - unit_id: "normative_63628"
       family: "validation"
       span:
         start:
-          offset: 63608
+          offset: 63628
           line: 669
           column: 1
         end:
-          offset: 64888
+          offset: 64908
           line: 675
           column: 1
       markdown: "## 9. Validation Rules\n\nReject a data package that lacks reference qualifiers, measured accepted output Q, actual input composition or dry-fibre/dry-solids yield basis. Check every exchange denominator against 1 kg qualified delivered pulp and every internal transfer at both ends. Verify utilities by stage, gas/steam supplier quantity definitions and electricity voltage; unresolved steam basis or NOx-equivalence stays pending.\n\nCheck that coarse reject, deinking sludge, treatment sludge and wastewater have independent quantities and receivers; final direct-water emissions apply only to the on-site treatment route. Elementary identities require the actual medium/submedium and species or analytical indicator. The listed unspecified outdoor-air/water compartment is not a substitute for a known specific receptor: select and direct-read the matching subcompartment for that dataset. No correction flow is accepted. PM2.5, PM2.5–PM10 and >PM10 are disjoint; do not add a cumulative PM10 or total dust row on top. Retain biogenic CO2 in LCI. Source-specific toxic substances require separate rows even when COD/TN/TP are reported. Missing measurement, identity, speciation or applicable flow coverage remains incomplete, with checks performed/skipped and reasons disclosed.\n\n"
@@ -1252,11 +1252,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63608
+              offset: 63628
               line: 669
               column: 1
             end:
-              offset: 63630
+              offset: 63650
               line: 669
               column: 23
           text: "## 9. Validation Rules"
@@ -1289,53 +1289,53 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48026"
+      unit_id: "normative_48043"
       source_span:
         start:
-          offset: 48068
+          offset: 48085
           line: 626
           column: 1
         end:
-          offset: 48668
+          offset: 48685
           line: 626
           column: 601
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48026"
+      unit_id: "normative_48043"
       source_span:
         start:
-          offset: 48670
+          offset: 48687
           line: 628
           column: 1
         end:
-          offset: 49529
+          offset: 49546
           line: 628
           column: 860
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_63608"
+      unit_id: "normative_63628"
       source_span:
         start:
-          offset: 63632
+          offset: 63652
           line: 671
           column: 1
         end:
-          offset: 64038
+          offset: 64058
           line: 671
           column: 407
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_63608"
+      unit_id: "normative_63628"
       source_span:
         start:
-          offset: 64040
+          offset: 64060
           line: 673
           column: 1
         end:
-          offset: 64886
+          offset: 64906
           line: 673
           column: 847
   diagnostics:
@@ -1365,26 +1365,26 @@ normative_context:
           column: 173
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48026"
+      unit_id: "normative_48043"
       source_span:
         start:
-          offset: 48026
+          offset: 48043
           line: 624
           column: 1
         end:
-          offset: 48066
+          offset: 48083
           line: 624
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63608"
+      unit_id: "normative_63628"
       source_span:
         start:
-          offset: 63608
+          offset: 63628
           line: 669
           column: 1
         end:
-          offset: 63630
+          offset: 63650
           line: 669
           column: 23
 projection_metadata:
@@ -1394,5 +1394,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8832e998789af09b56cde35f6ae790b241ff873ffcffc72b1bd1c3f54ad4ae85"
-  generated_content_sha256: "sha256:f798dfe4406014b4284de924b24ed8d27796365974532ef093b0d7c74a367410"
+    sha256: "sha256:67aea99de8942d843163852ab75829f1b47533ea6fc7e73e01b2e052b7c6b00d"
+  generated_content_sha256: "sha256:6ce52cc427a849a1ecac5218592a75518a073f8e853a56bc2e8f1477e0c3a3ac"

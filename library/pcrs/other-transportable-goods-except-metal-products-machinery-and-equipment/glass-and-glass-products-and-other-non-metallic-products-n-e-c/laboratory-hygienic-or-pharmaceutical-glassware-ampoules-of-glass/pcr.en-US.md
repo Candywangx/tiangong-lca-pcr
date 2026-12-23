@@ -59,7 +59,7 @@ Declare every qualifier in metadata/process/reference-flow notes or equivalent. 
 | electricity_units | make_power; utility_power; service_power | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Native MJ, actual kWh times3.6 once; no fuel/mass inference. |
 | oxygen_volume | oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Native normal-condition volume; collect actual state/purity independently; secondary1.429 factor is not operating density. Carrier mass measured independently. |
 | asset_count | converter_asset; annealer_asset | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Item(s) and item same physical count, factor1, not kg. Separate physical stock and period service, no fixed kg/item/life. |
-| freight_units | inbound_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | Actual kg times actual km once; convert raw tonnes to kg before workload calculation. |
+| freight_units | inbound_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | Actual kg times actual km once; convert raw tonnes to kg before workload calculation. |
 | state_conversion | gas; tap_water; test_water; humidity_in; water_vapour; steam_in; heatwater_in; condensate_return; heatwater_return | Row-specific mass or volume or thermal energy | row-native kg; m3; MJ | Cumulative gas/liquid volume is not multiplied by time again; only true rates integrate. Density independently measured for same substance/composition/phase/temperature/pressure, not water or a secondary coefficient. Actual enthalpy/LHV/HHV convention retained. |
 
 ## 5. System Boundary
@@ -317,10 +317,10 @@ Conditional real whole cartridge with medium/frame/seal, contamination and insta
 
 ###### Inbound road freight (`inbound_freight`)
 
-Actual matching road legs, gross transported tube/material/package mass, distance and included supplier transport; other modes/vehicles need exact separate flows. Product mixed road freight, fixed native30-ton diesel truck, reference mass*distance/kg*km. Not tonne-km, vehicle mass or passenger service despite broad comments/synonyms. Match real vehicle/loaded route/provider/empty-leg convention. Actual transported kg including packages/assets times actual km once; complete service provider excludes duplicate fuel/emissions.
+Actual matching road legs, gross transported tube/material/package mass, distance and included supplier transport; other modes/vehicles need exact separate flows. Product mixed road freight, fixed native30-ton diesel truck, reported in kg*km (0.001 t*km). Measure goods transport separately from vehicle mass or passenger service. Match real vehicle/loaded route/provider/empty-leg convention. Actual transported kg including packages/assets times actual km once; complete service provider excludes duplicate fuel/emissions.
 
 - Selected flow: Road freight transport service `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Read the stored result_i_c for this exchange/cohort from section8; raw quantities/rates/stocks/loads remain undivided.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

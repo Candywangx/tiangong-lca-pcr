@@ -39,8 +39,8 @@ Exclude mains distribution of natural gas under69120/86320 and LNG liquefaction/
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified delivered petroleum or natural gas pipeline transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | petroleum_or_natural_gas_identity; actual_phase_composition; receipt_delivery_gates; pressure_temperature_density_state; accepted_delivered_mass; supported_physical_path_distance; network_cohort_period_routing; linepack_open_close; own_use_fuel_withdrawal; flare_vent_leak_liquid_spill_destinations; pump_compressor_regulation_treatment_responsibility; continuous_batch_changeover; all_users_allocation; native_provider_coverage; all_user_asset_life; period_T; uncertainty |
 
@@ -49,7 +49,7 @@ Exclude mains distribution of natural gas under69120/86320 and LNG liquefaction/
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | reference_pipeline_work | reference product | mass*distance | tkm | Delivered accepted commodity mass is paired with its supported actual pipeline path. In a network, use meter/topology/flow-balance or validated hydraulic-routing evidence to allocate delivered cohorts to physical paths; do not invent molecule tracking or use a straight-line distance. Per path portions sum to delivered accepted mass once. Receipt, linepack retained, rejected/lost mass and reserved capacity are not delivered output; disclose actual pressure/composition/phase and delivery qualification. |
-| tkm_alias | reference product | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. Native unit group remains Unit of kg*km, UUID3620148f-c5db-48ce-9065-a10092089aca; final TIDAS exchanges use native t*km and its actual factor. No dimensional, functional or scale change. |
+| tkm_alias | reference product | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. The unit group is Units of mass*length, UUID 838aaa21-0117-11db-92e3-0800200c9a66; final TIDAS exchanges use native t*km and its actual factor. No dimensional, functional or scale change. |
 | state_mass_conversion | all quantity rows | Actual native compatible property | Actual native unit | Retain each observation measured volume and reference/actual pressure, temperature, composition, phase, density and gas compressibility as relevant; convert to one conserved mass basis using supported observation-specific relations. Standard-volume conventions are declared, never assumed equal. Gas energy conversion uses actual composition/NCV and compatible native basis, not a default methane density. Verified kWh conversion is3.6 MJ/kWh. |
 
 ## 5. System Boundary

@@ -384,7 +384,7 @@ Range evidence need: Establish independent, matching-identity quantity evidence 
 Conditional freight crossing the project boundary includes actual delivery, return and waste legs where not included in supplier/provider coverage; identify vehicle, load share, distance, empty returns and coverage.
 
 - Selected flow: Actual attributed freight work for materials temporary assets and wastes
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Use the corresponding section calculation rule in kg*km from actual mass and distance units, divided by N once; include attributable empty return through compatible full-route dataset or explicit vehicle resources, without inventing freight mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

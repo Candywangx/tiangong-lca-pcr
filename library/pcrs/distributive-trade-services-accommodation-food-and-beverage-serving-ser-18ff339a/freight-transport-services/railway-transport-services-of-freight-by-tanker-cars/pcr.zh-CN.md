@@ -39,8 +39,8 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | 参考数量 | 1 |
 | 参考产品流 | 限定铁路罐车散装液体或气体货物运输工作量 |
-| 参考流属性 | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| 参考单位组 | 质量*距离单位组 `3620148f-c5db-48ce-9065-a10092089aca` |
+| 参考流属性 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` |
+| 参考单位组 | 质量×长度单位 `838aaa21-0117-11db-92e3-0800200c9a66` |
 | 参考单位 | tkm |
 | 必需限定信息 | cargo_compound_composition_phase_hazard_state; tank_car_type_compartments_pressure_temperature; locomotive_consist_and_actual_traction; rail_origin_destination_eligible_segmentdistance_and_actualgrossdistance; actual_eligible_net_cargo_mass_each_segment_and_W_tkm; acceptance_completion_partial_loss_and_heel_rules; actual_thermal_pressure_inerting_vaporreturn_conditions; linehaul_yard_shunting_empty_reposition_failed_duties; tank_terminal_cleaning_previous_next_campaigns; provider_native_cells_cargo_custody_fates; asset_cohort_all_user_useful_life; tkm_native_t_star_km_alias_and_factor1000; actual_species_receiver_uncertainty |
 

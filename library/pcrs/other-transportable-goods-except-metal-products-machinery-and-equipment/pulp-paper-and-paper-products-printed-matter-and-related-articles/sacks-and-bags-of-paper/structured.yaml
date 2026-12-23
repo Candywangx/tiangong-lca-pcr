@@ -96,8 +96,8 @@ measurement_rules:
   - id: freight_basis
     applies_to: "inbound_road"
     required_property_ref:
-      name: "mass*distance"
-      uuid: "118f2a40-50ec-457c-aa60-9bc6b6af9931"
+      name: "Goods transport (mass*distance)"
+      uuid: "838aaa20-0117-11db-92e3-0800200c9a66"
     required_unit: "kg*km"
     rule: "Sum measured consignment kg × actual route km; 1 t*km = 1000 kg*km from the unit group. Match supplier load/empty-return definition; no default distance."
 process_map:
@@ -239,7 +239,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
           description: "Conditional separately modelled contracted inbound road freight. Record shipped mass in kg and route distance in km by consignment; supplier-delivered datasets may already include it. Exclude duplicated legs and disclose truck class, load and empty return. Use the native mass-distance reference and the actual carrier service definition; database secondary properties do not replace a measured consignment or route."
           amount:
             expression: "Measured attributable exchange from cp_transport per 1 kg reference flow."
@@ -774,18 +774,18 @@ data_sources:
     used_for: "Allocation hierarchy; document causal relationship and discarded alternatives. Not a PEF compliance claim."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1f6449a7b655cbddc7722ab9710514d4fb0f7238595cb38f74d74c1eabce239c"
+  source_sha256: "sha256:1a8a74c353897acb882dc96c693c104e7dd539b281a50127b16968631e3114fd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5742"
+    - unit_id: "normative_5760"
       family: "system_boundary"
       span:
         start:
-          offset: 5742
+          offset: 5760
           line: 62
           column: 1
         end:
-          offset: 7935
+          offset: 7953
           line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased uncoated unbleached sack-paper reels and ready-to-use aqueous starch adhesive received at converter; electricity/tap water supplied at user. |\n| starting_condition_role | foreground production entry |\n| product_classification_scope | Narrow physical subset of CPC3.0 32152; a paper reel remains upstream material, not a bag. |\n| recursive_input_rule | Purchased finished sacks are not raw paper. Record any purchased same-category intermediate distinctly with supplier gate coverage; do not recursively regenerate its burdens or reuse the finished output UUID as a second quantitative reference. |\n| upstream_dataset_requirement | Providers for sack-paper manufacture (pulping/papermaking/finishing), glue, electricity, water, packaging and treatment; add actual inbound transport only if absent from delivered providers. No sawmill/plywood dataset as papermaking evidence. |\n| disclosure | Declare material state, gate, site/time, provider boundary, transport, packaging, curing, waste receivers, exclusions and unresolved links; conversion-only inventory is not cradle-to-gate without upstream completion. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_route | paper-sack-converting | Include actual reel handling, tubing/cutting, seam/bottom pasting and pressing, ambient curing, quality rejects, extraction/cleaning and gate preparation. Printing, valve insertion and lining are not default stages. | billerud-sack-handbook |\n| boundary_upstream | paper_input | Keep pulp/paper manufacture in the verified paper provider or explicit upstream processes. BREF7.1.10 cutting-dust evidence is qualitative; do not transfer mill emissions or broke recycling ratios into conversion. | eu-pp-bref-2015 |\n| boundary_accounts | all inventory rows | Retain physical material, water and carbon balances before burden allocation. Measure the same quantity at both ends of every internal transfer; internal scrap return cannot also be external waste or emission. Keep unknown atmospheric moisture uptake explicit. | billerud-sack-handbook |\n\n"
@@ -805,11 +805,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5742
+              offset: 5760
               line: 62
               column: 1
             end:
-              offset: 5763
+              offset: 5781
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -825,15 +825,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27332"
+    - unit_id: "normative_27368"
       family: "allocation"
       span:
         start:
-          offset: 27332
+          offset: 27368
           line: 400
           column: 1
         end:
-          offset: 28670
+          offset: 28706
           line: 408
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | paper-sack-converting | Prefer process subdivision and direct campaign/stage attribution. Investigate system expansion where justified by the study; otherwise use a demonstrated causal physical relationship, and only then a justified other relationship. Do not preset mass or revenue shares. | ec-pef-2021 |\n| allocation_physical | recovered_trim; finished_bag | Keep full actual sack/trim/waste masses in the physical ledger. Delivered wrapping/pallet outputs are accompanying packaging, not co-products; their physical transfers do not cancel upstream packaging burdens. Any burden share acts on attributable environmental burdens, not on the physical kilograms of co-products or on equality of internal transfer quantities. Document marketability before declaring trim a co-product; no automatic avoided-paper credit. | ec-pef-2021 |\n| allocation_shared | electricity; inbound_road; wood_pallet | Record directly metered stage use where possible; shared utilities require actual driver records and reconciliation. Separate returnable pallet physical movements from amortised production/service burdens, with measured trips/losses. Do not infer an industry allocation coefficient. | ec-pef-2021 |\n\n"
@@ -853,11 +853,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27332
+              offset: 27368
               line: 400
               column: 1
             end:
-              offset: 27372
+              offset: 27408
               line: 400
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -873,15 +873,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41448"
+    - unit_id: "normative_41484"
       family: "validation"
       span:
         start:
-          offset: 41448
+          offset: 41484
           line: 446
           column: 1
         end:
-          offset: 43016
+          offset: 43052
           line: 456
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | finished_bag | Exactly one finished sack reference product output must declare 1 kg accepted net mass and required qualifiers. No intermediate sack output may reuse its reference UUID. | billerud-sack-handbook |\n| validate_denominator | all inventory rows | Inventory bases, campaign aggregation and both language renderings use per 1 kg reference flow with cp_output net mass; every amount has a traceable protocol and no fabricated quantity. |  |\n| validate_route | paper-sack-converting | Reject claims of complete applicability when printing, film/liner, valve, handles, heat supply, combustion or papermaking occurs without separately reviewed coverage. Classification mapping acceptance does not itself establish methodology approval or complete dataset coverage. | billerud-sack-handbook |\n| validate_balance | all inventory rows | Require reconciled physical material/water/carbon records, compatible upstream/treatment providers and a separately justified burden allocation. Unresolved identity, provider basis, atmosphere uptake or particle fractions makes affected dataset coverage incomplete. | ec-pef-2021 |\n| validate_particles | pm25; pm_coarse; pm_large; collected_dust | Keep external exclusive air fractions distinct from captured waste, internal reuse and workplace measurements. EPA201A is not applicable to water-droplet emissions or fugitive ambient sampling; no unsupported size-fraction subtraction. | epa-method-201a-2020 |\n\n"
@@ -901,11 +901,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41448
+              offset: 41484
               line: 446
               column: 1
             end:
-              offset: 41470
+              offset: 41506
               line: 446
               column: 23
           text: "## 9. Validation Rules"
@@ -925,193 +925,193 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route"
       identity_kind: "explicit"
-      unit_id: "normative_5742"
+      unit_id: "normative_5760"
       source_span:
         start:
-          offset: 7047
+          offset: 7065
           line: 77
           column: 1
         end:
-          offset: 7332
+          offset: 7350
           line: 77
           column: 286
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_5742"
+      unit_id: "normative_5760"
       source_span:
         start:
-          offset: 7333
+          offset: 7351
           line: 78
           column: 1
         end:
-          offset: 7602
+          offset: 7620
           line: 78
           column: 270
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_accounts"
       identity_kind: "explicit"
-      unit_id: "normative_5742"
+      unit_id: "normative_5760"
       source_span:
         start:
-          offset: 7603
+          offset: 7621
           line: 79
           column: 1
         end:
-          offset: 7933
+          offset: 7951
           line: 79
           column: 331
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_27332"
+      unit_id: "normative_27368"
       source_span:
         start:
-          offset: 27445
+          offset: 27481
           line: 404
           column: 1
         end:
-          offset: 27777
+          offset: 27813
           line: 404
           column: 333
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_27332"
+      unit_id: "normative_27368"
       source_span:
         start:
-          offset: 27778
+          offset: 27814
           line: 405
           column: 1
         end:
-          offset: 28306
+          offset: 28342
           line: 405
           column: 529
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_27332"
+      unit_id: "normative_27368"
       source_span:
         start:
-          offset: 28307
+          offset: 28343
           line: 406
           column: 1
         end:
-          offset: 28668
+          offset: 28704
           line: 406
           column: 362
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 41543
+          offset: 41579
           line: 450
           column: 1
         end:
-          offset: 41777
+          offset: 41813
           line: 450
           column: 235
     - pointer: "/validation_rules/1"
       rule_id: "validate_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 41778
+          offset: 41814
           line: 451
           column: 1
         end:
-          offset: 42014
+          offset: 42050
           line: 451
           column: 237
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 42015
+          offset: 42051
           line: 452
           column: 1
         end:
-          offset: 42362
+          offset: 42398
           line: 452
           column: 348
     - pointer: "/validation_rules/3"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 42363
+          offset: 42399
           line: 453
           column: 1
         end:
-          offset: 42686
+          offset: 42722
           line: 453
           column: 324
     - pointer: "/validation_rules/4"
       rule_id: "validate_particles"
       identity_kind: "explicit"
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 42687
+          offset: 42723
           line: 454
           column: 1
         end:
-          offset: 43014
+          offset: 43050
           line: 454
           column: 328
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5742"
+      unit_id: "normative_5760"
       source_span:
         start:
-          offset: 5742
+          offset: 5760
           line: 62
           column: 1
         end:
-          offset: 5763
+          offset: 5781
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5742"
+      unit_id: "normative_5760"
       source_span:
         start:
-          offset: 5791
+          offset: 5809
           line: 66
           column: 1
         end:
-          offset: 6974
+          offset: 6992
           line: 73
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27332"
+      unit_id: "normative_27368"
       source_span:
         start:
-          offset: 27332
+          offset: 27368
           line: 400
           column: 1
         end:
-          offset: 27372
+          offset: 27408
           line: 400
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41448"
+      unit_id: "normative_41484"
       source_span:
         start:
-          offset: 41448
+          offset: 41484
           line: 446
           column: 1
         end:
-          offset: 41470
+          offset: 41506
           line: 446
           column: 23
 projection_metadata:
@@ -1121,5 +1121,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1f6449a7b655cbddc7722ab9710514d4fb0f7238595cb38f74d74c1eabce239c"
-  generated_content_sha256: "sha256:cd409c10f66fc29d4e091f75c56e03e51afcbe88954070750765812659936bde"
+    sha256: "sha256:1a8a74c353897acb882dc96c693c104e7dd539b281a50127b16968631e3114fd"
+  generated_content_sha256: "sha256:022001e622d0c5c6cf0d23492866d67c11c6006ae6040cd8fecf804310346484"

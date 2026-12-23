@@ -290,7 +290,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "fba6a49d-22e7-4ce6-81d1-3aa2bfd41ba4"
-          property_unit: "Mass times distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / t*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / t*km"
           description: "Only actual non-articulated diesel cargo HDV total weight >31.0 t matching this transport identity and provider load/empty-return convention. Record wet transported mass and actual leg distance. Chip production and separately purchased transport must not overlap. Other vehicles/modes require separate atomic service cards."
           amount:
             expression: "Use cp_transport and cp_stock to retain this atomic exchange gross quantity, unit, stage and origin. Reconcile with cohort and opening/closing raw, WIP and accepted-board stock; assign causally to the same newly accepted cohort and divide by Q from cp_reference (per 1 kg reference flow). Previously accepted returns never create Q; their services use the matched original accepted subset mass and inherited vector under allocation_stock, never this new-production denominator. Missing records are unknown, not zero; use not_applicable only with evidence of absence."
@@ -958,7 +958,7 @@ data_sources:
     used_for: "Attributional-context subdivision/virtual subdivision, exchange-specific determining physical causality and residual market-value hierarchy; no blanket compliance, recycling credit or consequential-substitution claim"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:72433a0edd1af199d077f6d0bb48292a0b94b1f88c77f116f1114055d821dfd3"
+  source_sha256: "sha256:3ec54b97a531c9247d572baca07e039d318811e3e7d6801c47b34bba1fb6db5e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7431"
@@ -1009,15 +1009,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46481"
+    - unit_id: "normative_46493"
       family: "allocation"
       span:
         start:
-          offset: 46481
+          offset: 46493
           line: 498
           column: 1
         end:
-          offset: 49730
+          offset: 49742
           line: 509
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_direct | wet_board | Retain gross physical vector V separately from attributed burden A. First subdivide actual operations, or virtually assign exchanges exclusive to one function using stage/cohort evidence. For a remaining inseparable multifunctional operation, identify the determining physical causal relationship separately for each exchange. Only residual exchanges lacking such a relationship use evidenced market values of the co-functions in their actual condition at the split point. Missing causality, compatible prices or study-context justification remains unresolved; no blanket mass/time/equal share. | `ilcd-attributional-allocation-2010` |\n| allocation_recovery | rejected_sized_board; captured_unsized_fibre; sludge | Internal recovered fibre and white water are loops with actual recovery energy and losses; they are not co-product credits. For externally transferred residue establish legal/material status, receiver use, composition, price where relevant and actual treatment. Keep shared generation burdens separate from post-split recovery/treatment burdens. Unknown status or allocation remains unresolved. This limited hierarchy does not establish recycling allocation or substitution benefits; those require an explicit compatible study method. | `ilcd-attributional-allocation-2010` |\n| allocation_sources | wood_chips | Carry source forestry/residue generation and chipping burdens from the compatible upstream provider once. A residue label does not prove zero upstream burden. Do not allocate incoming wood, contained water and sizing partitions as separate purchases when one whole supply is received. | `ilcd-attributional-allocation-2010` |\n| allocation_stock | board | For identified original cohort c, Qc is its original first-accepted net kg at this same drying/conditioning handoff; Ec is its inherited production exchange vector and xc = Ec/Qc. Preserve original acceptance evidence and opening/closing stocks. A returned/reinspected/reconditioned subset retains its original accepted net mass q_c within Qc and the matched xc; actual later service exchanges are assigned only to that traced subset, normalized by q_c (Qc only when the whole cohort is serviced), and recorded separately from new production. Never divide old-board services by unrelated new Q or recreate production. Unknown Qc, original accepted subset mass or inherited vector remains unresolved, even if a new output weight is available. | `ilcd-attributional-allocation-2010` |\n\nThis is an attributional intermediate-inventory method. ILCD sections 7.9.2–3 support the limited subdivision and exchange-specific allocation hierarchy only where allocation is appropriate for the declared study context; they do not authorize substitution, recycling credits or a general ILCD-compliance claim. The explicit cohort/stock and handoff requirements are additional author prescriptions. Retain each causal relationship and residual market-value calculation with evidence, limitations and sensitivity; unavailable allocation evidence remains unresolved. Exported residues never receive an automatic avoided-product credit.\n\n"
@@ -1037,11 +1037,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46481
+              offset: 46493
               line: 498
               column: 1
             end:
-              offset: 46521
+              offset: 46533
               line: 498
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1057,15 +1057,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60865"
+    - unit_id: "normative_60877"
       family: "validation"
       span:
         start:
-          offset: 60865
+          offset: 60877
           line: 545
           column: 1
         end:
-          offset: 62517
+          offset: 62529
           line: 555
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | board | Confirm actual wet wood softboard and drying/conditioning receiver handoff. Reject substitution by MDF, hardboard, wet mat, particleboard, faced/resinated board or finished trimmed output. Check all reference qualifiers and producer/receiver quantity/state agreement. | `un-cpc3-2025`; `epa-wet-fibreboard-2002`; `usda-wood-handbook-2021` |\n| validate_basis | all rows | Same positive Q and cohort must support every normalized exchange. Check first acceptance, opening/closing raw/WIP/accepted stocks, returns and inherited vectors; reconcile dry solids, sizing, water and carbon. Missing causal split or unknown residual is inconclusive. | |\n| validate_flows | all rows | Each card is one actual atomic exchange. Check UUID full-record identity/property/unit and actual background/provider scope; missing heat/effluent identity or any necessary additional exchange remains an explicit gap. A valid UUID does not validate quantity, occurrence or treatment. | |\n| validate_emissions | releases and wastes | Distinguish captured material, external treatment transfers and actual elementary releases; retain species, phase, compartment, controls and detection bounds. Avoid particle/VOC or wastewater double counting; unmeasured release is not zero. | `epa-wet-fibreboard-2002` |\n| validate_completion | study | Report performed/skipped checks, findings and unresolved coverage. Do not claim a complete linked study, finished-product comparison, independent scientific approval or publication from a method/check result alone. | |\n\n"
@@ -1085,11 +1085,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60865
+              offset: 60877
               line: 545
               column: 1
             end:
-              offset: 60887
+              offset: 60899
               line: 545
               column: 23
           text: "## 9. Validation Rules"
@@ -1174,131 +1174,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct"
       identity_kind: "explicit"
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 46594
+          offset: 46606
           line: 502
           column: 1
         end:
-          offset: 47263
+          offset: 47275
           line: 502
           column: 670
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 47264
+          offset: 47276
           line: 503
           column: 1
         end:
-          offset: 47918
+          offset: 47930
           line: 503
           column: 655
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_sources"
       identity_kind: "explicit"
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 47919
+          offset: 47931
           line: 504
           column: 1
         end:
-          offset: 48280
+          offset: 48292
           line: 504
           column: 362
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_stock"
       identity_kind: "explicit"
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 48281
+          offset: 48293
           line: 505
           column: 1
         end:
-          offset: 49092
+          offset: 49104
           line: 505
           column: 812
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 49094
+          offset: 49106
           line: 507
           column: 1
         end:
-          offset: 49728
+          offset: 49740
           line: 507
           column: 635
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 60960
+          offset: 60972
           line: 549
           column: 1
         end:
-          offset: 61327
+          offset: 61339
           line: 549
           column: 368
     - pointer: "/validation_rules/1"
       rule_id: "validate_basis"
       identity_kind: "explicit"
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 61328
+          offset: 61340
           line: 550
           column: 1
         end:
-          offset: 61630
+          offset: 61642
           line: 550
           column: 303
     - pointer: "/validation_rules/2"
       rule_id: "validate_flows"
       identity_kind: "explicit"
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 61631
+          offset: 61643
           line: 551
           column: 1
         end:
-          offset: 61948
+          offset: 61960
           line: 551
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 61949
+          offset: 61961
           line: 552
           column: 1
         end:
-          offset: 62264
+          offset: 62276
           line: 552
           column: 316
     - pointer: "/validation_rules/4"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 62265
+          offset: 62277
           line: 553
           column: 1
         end:
-          offset: 62515
+          offset: 62527
           line: 553
           column: 251
   diagnostics:
@@ -1328,26 +1328,26 @@ normative_context:
           column: 201
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46481"
+      unit_id: "normative_46493"
       source_span:
         start:
-          offset: 46481
+          offset: 46493
           line: 498
           column: 1
         end:
-          offset: 46521
+          offset: 46533
           line: 498
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60865"
+      unit_id: "normative_60877"
       source_span:
         start:
-          offset: 60865
+          offset: 60877
           line: 545
           column: 1
         end:
-          offset: 60887
+          offset: 60899
           line: 545
           column: 23
 projection_metadata:
@@ -1357,5 +1357,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:72433a0edd1af199d077f6d0bb48292a0b94b1f88c77f116f1114055d821dfd3"
-  generated_content_sha256: "sha256:db994522a8c44b32658e519693414a95edbbcaa12640f07dc5f10ee271e4452f"
+    sha256: "sha256:3ec54b97a531c9247d572baca07e039d318811e3e7d6801c47b34bba1fb6db5e"
+  generated_content_sha256: "sha256:94dca0945a658b3e86657d9929e8c18bebb89f612a4d32c40980d0f5e38df818"

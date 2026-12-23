@@ -150,10 +150,10 @@ measurement_rules:
   - id: freight_unit
     applies_to: "inbound_freight; service_freight"
     required_property_ref:
-      name: "mass*distance"
-      uuid: "118f2a40-50ec-457c-aa60-9bc6b6af9931"
+      name: "Goods transport (mass*distance)"
+      uuid: "838aaa20-0117-11db-92e3-0800200c9a66"
     required_unit: "kg*km"
-    rule: "Native kg*km uses actual gross transported kg and route km, including article packages. A truly recorded tonne-km converts by1000 once; no load or distance default."
+    rule: "The row unit kg*km uses actual gross transported kg and route km, including article packages. A truly recorded tonne-km converts by1000 once; no load or distance default."
 process_map:
   - id: manufacture
     name: "Integrated raw batch day-tank melting plunger pressing fire finishing annealing and first release"
@@ -582,8 +582,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "9425f2bf-e734-4884-be1b-645473a3e82d"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Real purchased-input delivery legs only; use measured gross transported load including packages and actual distance. Manufacturing boundary retains other real modes as separately named service rows before completion. Conditional native road-freight Product flow is a mixed-production road service using a30-ton diesel truck. The exact native reference is mass*distance with kg*km, not tkm. Confirm actual vehicle/load/route and included transport boundary; convert tonne-km by1000 only when truly collected in tonne-km. Do not double-count fuel/empty return already included in a provider. The amount field references the single normalize_exchange result in section 8; raw units and attribution are handled once by convert_raw and attribute_exchange."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Real purchased-input delivery legs only; use measured gross transported load including packages and actual distance. Manufacturing boundary retains other real modes as separately named service rows before completion. Conditional native road-freight Product flow is a mixed-production road service using a30-ton diesel truck. The exact row unit for goods transport is kg*km (0.001 t*km). Confirm actual vehicle/load/route and included transport boundary; convert tonne-km by1000 only when truly collected in tonne-km. Do not double-count fuel/empty return already included in a provider. The amount field references the single normalize_exchange result in section 8; raw units and attribution are handled once by convert_raw and attribute_exchange."
           amount:
             expression: "Single unit result q_j for this exchange; raw records and the sole calculation are defined in section 8; no further division."
             value_mode: "calculated_value"
@@ -1364,8 +1364,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "9425f2bf-e734-4884-be1b-645473a3e82d"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Keep distinct dispatch/return legs and original cohorts, with actual gross loads and routes. The row consolidates only the same verified service identity; retain leg-resolved raw records and actual provider inclusion, never assume a fixed return distance or current-Q attribution. Conditional native road-freight Product flow is a mixed-production road service using a30-ton diesel truck. The exact native reference is mass*distance with kg*km, not tkm. Confirm actual vehicle/load/route and included transport boundary; convert tonne-km by1000 only when truly collected in tonne-km. Do not double-count fuel/empty return already included in a provider. The amount field references the single normalize_exchange result in section 8; raw units and attribution are handled once by convert_raw and attribute_exchange."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Keep distinct dispatch/return legs and original cohorts, with actual gross loads and routes. The row consolidates only the same verified service identity; retain leg-resolved raw records and actual provider inclusion, never assume a fixed return distance or current-Q attribution. Conditional native road-freight Product flow is a mixed-production road service using a30-ton diesel truck. The exact row unit for goods transport is kg*km (0.001 t*km). Confirm actual vehicle/load/route and included transport boundary; convert tonne-km by1000 only when truly collected in tonne-km. Do not double-count fuel/empty return already included in a provider. The amount field references the single normalize_exchange result in section 8; raw units and attribution are handled once by convert_raw and attribute_exchange."
           amount:
             expression: "Single unit result q_j for this exchange; raw records and the sole calculation are defined in section 8; no further division."
             value_mode: "calculated_value"
@@ -2420,7 +2420,7 @@ dataset_production:
   calculation_rules:
     - id: convert_raw
       applies_to: "all inventory rows"
-      rule: "Convert original readings to each row native unit/state before attribution. Electricity MJ = kWh * 3.6. Native freight kg*km = actual transported kg * km; tonne-km multiplies by1000 only if actually used as source unit. Integrate only genuine rates over time; meter differences/already integrated m3 are amounts. Substance-specific independent density and actual gas normal/operating state bridge volume/mass; no water-density substitution or native secondary-factor density inference. Actual fuel carrier mass and LHV heat are parallel accounts of one purchase."
+      rule: "Convert original readings to each row native unit/state before attribution. Electricity MJ = kWh * 3.6. Freight in kg*km = actual transported kg * km; tonne-km multiplies by1000 only if actually used as source unit. Integrate only genuine rates over time; meter differences/already integrated m3 are amounts. Substance-specific independent density and actual gas normal/operating state bridge volume/mass; no water-density substitution or native secondary-factor density inference. Actual fuel carrier mass and LHV heat are parallel accounts of one purchase."
       inputs:
         - "raw readings"
         - "original units"
@@ -2608,18 +2608,18 @@ data_sources:
     used_for: "Attributional multifunctionality where allocation is justified: dedicated/virtual subdivision, then exchange-specific determining physical causality, and only true residual common-process actual-state contemporaneous gate market value. Supports explicit function/cohort service assignment and separation of material embodiment and shared service; not an industrial process/recipe factor, fixed ratio or automatic substitution credit. Adjacent multifunctional-product QFD examples are not this process rule."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85d42943c8d38fe42d1fa2277de4c33ed84f6cf8a837ca321c36e72aea25b21a"
+  source_sha256: "sha256:c8f65131b848e60182a40c5e1e4a8b0203a7586f3e8c40377b1924d9cc738378"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7910"
+    - unit_id: "normative_7934"
       family: "system_boundary"
       span:
         start:
-          offset: 7910
+          offset: 7934
           line: 60
           column: 1
         end:
-          offset: 16554
+          offset: 16578
           line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_scope | all datasets | Only clear monolithic open bowls in soda-lime glass made by natural-gas day-tank batch melting, mould/plunger pressing, actual fire finishing, annealing/cooling, inspection and unique first quality release are covered. Mouth width is at least the base width and the declared drawing supports plunger removal. Exclude press-and-blow food jars/bottles; blowing/spinning; Danner tube; rolled/float/edge-polished/thermally toughened sheets; insulating units; foam blocks; fibres/mats/fabrics; borosilicate/opal/lead-crystal/ceramic glass; applied coatings/decoration; bonded parts; cookware or a generic oven/microwave claim. A real departure requires renewed applicability, never omitted exchanges. | `jrc-glass-bref-2013`; `mosser-pressed-glass-process`; `larochere-perigord-bowl`; `larochere-mineral-glass`; `larochere-pressed-glass-faq` |\n| boundary_route | manufacture | Start with individual whole raw ingredients and compatible external cullet carrying upstream burdens. Include receiving/storage/weighing/mixing, complete day-tank heating/melting/fining/working hold, gathering and gob loss, mould/plunger preheat/press/ejection, actual cooling and fire finishing, lehr anneal/cool, quality tests and reject/internal-cullet routing to first release. Preserve stage meters and physical subgates. Do not replace this route with purchased finished-bowl packing. | `jrc-glass-bref-2013`; `mosser-pressed-glass-process`; `larochere-pressed-glass-faq` |\n| boundary_q | manufacture; service | Q is measured net bare bowl kg uniquely first released after the actual required manufacturing quality tests. Exclude detachable labels/packages and contamination; identify real retained material/moisture state. Destructive pre-release samples and rejects add no Q. Newly first-released closing FG is already in Q: do not deduct its manufacturing burden, add it again as production, or change the denominator to shipment/net delivery. Delivery, return, repair and retesting add no first-release quantity. | `mosser-pressed-glass-process`; `larochere-perigord-bowl`; `ilcd-attributional-2010` |\n| boundary_period_stock | all stocks | Retain whole representative day/night campaigns including failed, zero-output, start/stop, idle/hot hold, cleanup and rework. Measure opening/closing raw supply, prepared batch, molten glass, forming/anneal WIP and internal cullet by physical quantity and per-exchange inherited vector. Every retained quantity carries actual history; internal transfers and returns cancel, with no new purchase or release. Already consumption-corrected readings are not stock-corrected again. | `jrc-glass-bref-2013`; `mosser-pressed-glass-process`; `ilcd-attributional-2010` |\n| boundary_assets | manufacture; service | Keep furnace/press/mould and every actual lining/filter/repair-part/fluid physical stock separate from current service burden. Non-WIP charges retain physical quantities and each historical exchange vector; distinguish new, installed, removed, reused and disposed states. Assign actual service and real replacements using collected campaign/use evidence; no invented life, per-kg whole machine, missing old part or moisture. Add each genuinely used new part or coolant as an atomic exchange before completion. | `jrc-glass-bref-2013`; `mosser-pressed-glass-process`; `ilcd-attributional-2010` |\n| boundary_whole_supply | all supplied materials | A bought complete salt/preparation/article is one whole-supply purchase. Assay, carrier/free/structural water, active substance and included components are constituent subaccounts, never additional purchases. Real onsite formulation lists each actual bought ingredient, mixing energy, added water and loss and cancels internal mixture transfer. Match every native identity restriction and provider boundary; ordinary unresolved auxiliary UUIDs do not remove physically real flows. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n| boundary_species | all physical gates | Each actual inlet/outlet species and receiving medium remains atomic. Total mass and relevant Si/Na/Ca/Mg/Al/C/H/O/N/S and other actual elemental balances are independent from molecular/phase/reaction evidence. NOx-as-NO2, SOx-as-SO2, total B/C, VOC, COD, total metals and PM are indicators, not arbitrary named chemical masses. One residual cannot fit two unknowns. Measure actual wet inlet air and gross exhaust O2/N2/Ar/CO2/H2O; distinguish fuel, carbonate and atmospheric carbon and real captured/retained species without a guessed air composition or reaction yield. | `jrc-glass-bref-2013` |\n| boundary_water_heat | all water and energy | Separate atmospheric humidity, free raw moisture, supplied carrier water, actual evaporation, genuine fuel/reaction water, structural water and condensation sources. Already integrated liquid/gas volumes receive no second time multiplier; integrate only a true rate. Density is independently established for that substance and state. Carrier mass and thermal MJ are distinct accounts of the same supplied fuel/steam, never two purchases. Actual external cooling-water/condensate return is a Product return at measured state/enthalpy under supplier water-energy convention; no absent boiler/steam system or automatic heat credit is invented. | `jrc-glass-bref-2013` |\n| boundary_fg | service | Observe packaging/storage/handling/dispatch over a declared actual horizon for each original first-release cohort and its original Q. Keep opening/closing FG, first-release receipts, gross dispatch G, returns received R, original delivery and its reversal D_rev, stand-alone external returns, breakage and actual incremental rework/material/moisture changes. R is not blindly equated to original delivery mass: measure returned state and additions/losses. Old FG and return histories never burden unrelated current Q. Internal first-Q transfer cancels in consolidation; disclose unobserved later services. | `mosser-pressed-glass-process`; `ilcd-attributional-2010` |\n| boundary_packaging | each packaging article | For each actual incoming/outgoing packaging form separately reconcile mutually exclusive opening empty/WIP-attached/FG-attached/reusable stocks plus new purchase plus supplier-included physical arrival plus external return received against corresponding closing stocks plus packaging with gross physical dispatch plus stand-alone external return sent plus waste. Count each receipt once. Internal reuse cancels. Keep true wood/paper moisture and real new/old repair components atomic without buying whole articles and their same constituents twice. Gross physical quantities are never scaled by economic shares, put in Q, or treated as automatic coproduct/credit. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n| boundary_complete | dataset completion | The listed cards are a specific candidate route inventory, not permission to omit a real input/outlet. Add actual further fining/decolouring salt, fuel, process gas, treatment reagent, coolant/refrigerant, repair part, packaging component or emitted species as its own specific card with source/provider/state and protocol before completion. Unknown, absent, measured zero and below detection remain different states. A changed core composition/forming/terminal is an applicability hold; ordinary future site quantities/providers and auxiliary identity gaps are explicit production requirements. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual individual whole mineral/salt/preparation supplies and compatible external cullet with documented recovery state and upstream burden |\n| starting_condition_role | Full raw-to-first-release foreground manufacture plus separately observed original-cohort services |\n| product_classification_scope | CPC3.0:37193 narrower clear monolithic day-tank plunger-pressed annealed bowl |\n| recursive_input_rule | Same-category genuine returns/recovered glass retain source history and real recovery increments; internal cullet cancels with no free purchase/repeated release |\n| upstream_dataset_requirement | Match each whole supplied article/material/utility to actual state grade route geography transport included packaging and burden handover; preserve every native condition |\n| disclosure | Complete manufacturing stages and failed/idle periods; first-release Q; independent gross physical/element/species/water gates; per-exchange stock vectors; original-cohort services and unobserved horizon; actual gaps |\n\n"
@@ -2639,11 +2639,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7910
+              offset: 7934
               line: 60
               column: 1
             end:
-              offset: 7931
+              offset: 7955
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -2659,15 +2659,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_160269"
+    - unit_id: "normative_160323"
       family: "allocation"
       span:
         start:
-          offset: 160269
+          offset: 160323
           line: 1657
           column: 1
         end:
-          offset: 166299
+          offset: 166353
           line: 1669
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_framework | all datasets | Apply this method only within an explicitly justified attributional study where allocation is required. Establish the study decision context and functional outputs; it is not a free choice between physical/economic shares or substitution. Industrial glass descriptions do not supply LCA allocation authority. | `ilcd-attributional-2010` |\n| allocation_subdivide | each exchange | First collect dedicated unit/campaign/service records and subdivide physically distinguishable operations. Use virtual subdivision to assign every exclusive ingredient, part, meter or service to its actual function/cohort. Rejects, failed/idle/cleanup and internal cullet retain their actual burdens; internal recycling is not a new co-function or free input. | `ilcd-attributional-2010` |\n| allocation_causality | remaining shared exchanges | For each remaining exchange identify and substantiate the determining physical causal relationship: how a change in each actual co-function changes that exchange. Embodied material, day-tank heat/hold, press-cycle service, glazer/lehr exposure, storage area/volume-time and transport load/distance need their own measured causal evidence, not one universal mass fraction or fixed dwell time. Preserve full gross mass/stock movements independently of burden partition. | `ilcd-attributional-2010` |\n| allocation_residual | genuinely residual common process | Only after documenting why dedicated/virtual subdivision and determining physical causality cannot resolve a genuinely remaining common-process burden, use contemporaneous market values for actual co-functions in their real purity, bulk/quantity, packaging and thermal state at the same common-process exit gate. Adjust downstream conditioning/packing/transport out of an observed later price; retain period, currency, price derivation, uncertainty and sensitivity. Never copy a catalogue retail price, fixed fraction or industrial source mass-allocation statement. | `ilcd-attributional-2010` |\n| allocation_services_returns | service; packaging | Original-cohort service increments use that original Q and observed horizon, separately from already assigned manufacturing burden. Carried FG vectors are continuity records, not a new manufacturing purchase or burden to unrelated current output. Packaging physical purchase/included/return/dispatch/waste legs remain complete and mutually exclusive; only real service burdens are attributed. Internal reuse, waste sales and water/heat return never automatically earn substitution credit or make a new coproduct. | `ilcd-attributional-2010` |\n| allocation_no_repair_credit | failed and reworked production | First-release failures and destructive samples carry actual burdens into the served manufacturing cohort. Later return/reinspection creates no new Q. Remelting a genuinely returned bowl must transfer its original attributable history once into the actual receiving cohort with real incremental processing; it cannot simultaneously be an unchanged repair, zero-burden cullet and new first-release output. Any true additional saleable function needs explicit boundary and allocation review. | `ilcd-attributional-2010` |\n| asset_manufacture_conservation | existing capital/reusable manufacture attribution | Within the applicable allocation decision context, original manufacture burden attributed across uses of actual capital equipment or reusable articles already included in foreground production, packaging or observed services uses one persistent same-asset ledger across all crops, products, cohorts, manufacturing/postrelease services, owners and observation periods. D is its supported whole installed service: all realized historical service plus supported remaining service in the same units as actual beneficiary use u; D must be finite and positive. Period capacity, remaining-only capacity, the physical asset/article mass alone, or current-period product Q alone is not D; supported whole-service throughput in mass units may be used when it demonstrates the causal service and matches u. This does not amortize the manufactured reference product over downstream life or change its declared reference gate/Q. The fractions u/D and all previously assigned manufacture shares together must never exceed 1. Changes of window, custody, provider or repair never restart the original manufacture balance. Replacements have distinct identities and only their real new manufacture vectors; actual repair and treatment increments remain separately accounted. Revised capacity evidence requires transparent reconciliation of prior shares and sensitivity, not a fresh ledger. Keep full physical mass and stock movements independent of burden shares. Unknown D, prior shares or beneficiary coverage requires review and no final manufacture-attributed amount; no assumed lifetime, utilization, zero or arbitrary division is permitted. For each existing collection protocol that attributes manufacture of included production, packaging or observed-service assets across uses in this route (excluding amortization of the manufactured reference product itself), additionally retain a durable asset identity, its measured full physical mass and acquisition/installation/retirement stock history, original manufacture burden vector, all historical and current beneficiaries, matched-unit service readings, the evidenced whole installed-service denominator D, supported remaining-service basis and uncertainty, prior assigned shares and remaining original manufacture balance. Carry the ledger across reporting windows and custody/provider changes. Collect actual repair, replacement, recovery and treatment separately; these records do not normalize physical movements or create an additional asset purchase. These are added fields and conservation obligations for the existing applicable protocols, not a new assumed capital inventory. |  |\n\n"
@@ -2687,11 +2687,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 160269
+              offset: 160323
               line: 1657
               column: 1
             end:
-              offset: 160309
+              offset: 160363
               line: 1657
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2707,15 +2707,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_184642"
+    - unit_id: "normative_184692"
       family: "validation"
       span:
         start:
-          offset: 184642
+          offset: 184692
           line: 1707
           column: 1
         end:
-          offset: 188984
+          offset: 189034
           line: 1719
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_terminal | reference product | Verify the entire declared natural-gas day-tank/plunger/fire-finish/anneal route and real bare-bowl drawing, composition, residual stress, dimensions, surface defects and relevant intended-use/food-contact acceptance before completing a dataset. The generic finished-glassware UUID and primary catalogue do not establish one factory recipe, heat resistance, certification, lifetime or material equivalence by kg. | `jrc-glass-bref-2013`; `mosser-pressed-glass-process`; `larochere-perigord-bowl`; `larochere-mineral-glass`; `larochere-pressed-glass-faq` |\n| validate_identity | all inventory rows | For every bound exchange assess all native basenames, synonyms/comments, CAS, grade, route, form/particle structure, geography, receiving medium, type and every property; resolve the exact referenced property/group/unit chain. Preserve all actual adoption conditions inside that row description. Distinguish isolated taxonomy defects from material contradiction; incompatible CAS, route, particle form or emission compartment cannot be waived by name/classification alone. | `jrc-glass-bref-2013` |\n| validate_quantity | all inventory rows | Keep raw records undivided; convert original units/state and genuine rates, reconcile per-exchange histories and actual causal attribution, then execute the single normalize_exchange calculation once. Cards and aggregation reference its result, not another division. Use each row native extensive property/unit: electricity MJ, oxygen m3, freight kg*km and mass rows kg; never apply Mass/kg to all inventory rows. Q=0 retains real burdens and has no unit result. | `ilcd-attributional-2010`; `jrc-glass-bref-2013` |\n| validate_physical | all physical gates | Close manufacturing subgates, the FG service gate and their consolidation on the same physical wet/phase basis, with independent element/species/phase observations and uncertainty. Manufacturing first-Q and service receipt cancel internally; first-released closing FG does not create a second manufacturing quantity or burden deduction. Keep actual gross air species, carrier/reaction water, captured dust, stored charges and product/packaging moisture changes. One conservation residual cannot prove two unknowns or a reaction-water/species identity. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n| validate_packaging_history | each article and cohort | Verify every empty/WIP-attached/FG-attached/reusable opening and closing inventory, new purchase, supplier-included arrival, external return received, gross dispatch, separate return sent and waste by actual article. Do not reduce gross quantities by allocation shares or count internal reuse as purchase. Return mass/state, original delivery reversal, true repair parts and water changes require their own evidence; no nominal equal-weight or life assumption. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n| validate_completeness | dataset completion | Keep unknown/absent/zero/below-detection and source applicability gaps explicit. Missing real core terminal, route or necessary unresolved causal relationship prevents a completed data package. Ordinary auxiliary/provider/future activity-data gaps are not fabricated defaults. Technical schema/projection/measurement checks establish neither scientific/translation approval nor classification mapping or publication. Add all genuinely used unlisted atomic exchanges before claiming physical coverage. | `jrc-glass-bref-2013`; `ilcd-attributional-2010` |\n| validate_asset_manufacture_conservation | existing capital/reusable manufacture attribution | For every included capital/reusable manufacture attribution verify same-asset continuity, whole installed service in matched units, all historical/current beneficiaries, prior assigned manufacture shares and cumulative share <= 1. Reject a reset by period, cohort, provider, owner or repair. Check distinct real replacement and incremental repair/treatment vectors separately and preserve gross physical mass. A missing denominator, unexplained previous allocation or incomplete beneficiary ledger requires explicit review and an unavailable final attributed amount; structural inspection cannot claim empirical completeness. |  |\n\n"
@@ -2735,11 +2735,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 184642
+              offset: 184692
               line: 1707
               column: 1
             end:
-              offset: 184664
+              offset: 184714
               line: 1707
               column: 23
           text: "## 9. Validation Rules"
@@ -2759,375 +2759,375 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_scope"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 8004
+          offset: 8028
           line: 64
           column: 1
         end:
-          offset: 8876
+          offset: 8900
           line: 64
           column: 873
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 8877
+          offset: 8901
           line: 65
           column: 1
         end:
-          offset: 9489
+          offset: 9513
           line: 65
           column: 613
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_q"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 9490
+          offset: 9514
           line: 66
           column: 1
         end:
-          offset: 10121
+          offset: 10145
           line: 66
           column: 632
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_period_stock"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 10122
+          offset: 10146
           line: 67
           column: 1
         end:
-          offset: 10722
+          offset: 10746
           line: 67
           column: 601
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_assets"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 10723
+          offset: 10747
           line: 68
           column: 1
         end:
-          offset: 11360
+          offset: 11384
           line: 68
           column: 638
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_whole_supply"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 11361
+          offset: 11385
           line: 69
           column: 1
         end:
-          offset: 11945
+          offset: 11969
           line: 69
           column: 585
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_species"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 11946
+          offset: 11970
           line: 70
           column: 1
         end:
-          offset: 12584
+          offset: 12608
           line: 70
           column: 639
     - pointer: "/system_boundary/rules/7"
       rule_id: "boundary_water_heat"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 12585
+          offset: 12609
           line: 71
           column: 1
         end:
-          offset: 13298
+          offset: 13322
           line: 71
           column: 714
     - pointer: "/system_boundary/rules/8"
       rule_id: "boundary_fg"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 13299
+          offset: 13323
           line: 72
           column: 1
         end:
-          offset: 13992
+          offset: 14016
           line: 72
           column: 694
     - pointer: "/system_boundary/rules/9"
       rule_id: "boundary_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 13993
+          offset: 14017
           line: 73
           column: 1
         end:
-          offset: 14757
+          offset: 14781
           line: 73
           column: 765
     - pointer: "/system_boundary/rules/10"
       rule_id: "boundary_complete"
       identity_kind: "explicit"
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 14758
+          offset: 14782
           line: 74
           column: 1
         end:
-          offset: 15449
+          offset: 15473
           line: 74
           column: 692
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_framework"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 160382
+          offset: 160436
           line: 1661
           column: 1
         end:
-          offset: 160760
+          offset: 160814
           line: 1661
           column: 379
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 160761
+          offset: 160815
           line: 1662
           column: 1
         end:
-          offset: 161191
+          offset: 161245
           line: 1662
           column: 431
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_causality"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 161192
+          offset: 161246
           line: 1663
           column: 1
         end:
-          offset: 161743
+          offset: 161797
           line: 1663
           column: 552
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 161744
+          offset: 161798
           line: 1664
           column: 1
         end:
-          offset: 162399
+          offset: 162453
           line: 1664
           column: 656
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_services_returns"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 162400
+          offset: 162454
           line: 1665
           column: 1
         end:
-          offset: 162995
+          offset: 163049
           line: 1665
           column: 596
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_no_repair_credit"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 162996
+          offset: 163050
           line: 1666
           column: 1
         end:
-          offset: 163579
+          offset: 163633
           line: 1666
           column: 584
     - pointer: "/allocation_rules/6"
       rule_id: "asset_manufacture_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 163580
+          offset: 163634
           line: 1667
           column: 1
         end:
-          offset: 166297
+          offset: 166351
           line: 1667
           column: 2718
     - pointer: "/validation_rules/0"
       rule_id: "validate_terminal"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 184737
+          offset: 184787
           line: 1711
           column: 1
         end:
-          offset: 185334
+          offset: 185384
           line: 1711
           column: 598
     - pointer: "/validation_rules/1"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 185335
+          offset: 185385
           line: 1712
           column: 1
         end:
-          offset: 185876
+          offset: 185926
           line: 1712
           column: 542
     - pointer: "/validation_rules/2"
       rule_id: "validate_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 185877
+          offset: 185927
           line: 1713
           column: 1
         end:
-          offset: 186435
+          offset: 186485
           line: 1713
           column: 559
     - pointer: "/validation_rules/3"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 186436
+          offset: 186486
           line: 1714
           column: 1
         end:
-          offset: 187083
+          offset: 187133
           line: 1714
           column: 648
     - pointer: "/validation_rules/4"
       rule_id: "validate_packaging_history"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 187084
+          offset: 187134
           line: 1715
           column: 1
         end:
-          offset: 187654
+          offset: 187704
           line: 1715
           column: 571
     - pointer: "/validation_rules/5"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 187655
+          offset: 187705
           line: 1716
           column: 1
         end:
-          offset: 188255
+          offset: 188305
           line: 1716
           column: 601
     - pointer: "/validation_rules/6"
       rule_id: "validate_asset_manufacture_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 188256
+          offset: 188306
           line: 1717
           column: 1
         end:
-          offset: 188982
+          offset: 189032
           line: 1717
           column: 727
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 7910
+          offset: 7934
           line: 60
           column: 1
         end:
-          offset: 7931
+          offset: 7955
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7910"
+      unit_id: "normative_7934"
       source_span:
         start:
-          offset: 15477
+          offset: 15501
           line: 78
           column: 1
         end:
-          offset: 16552
+          offset: 16576
           line: 85
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_160269"
+      unit_id: "normative_160323"
       source_span:
         start:
-          offset: 160269
+          offset: 160323
           line: 1657
           column: 1
         end:
-          offset: 160309
+          offset: 160363
           line: 1657
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_184642"
+      unit_id: "normative_184692"
       source_span:
         start:
-          offset: 184642
+          offset: 184692
           line: 1707
           column: 1
         end:
-          offset: 184664
+          offset: 184714
           line: 1707
           column: 23
 projection_metadata:
@@ -3137,5 +3137,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85d42943c8d38fe42d1fa2277de4c33ed84f6cf8a837ca321c36e72aea25b21a"
-  generated_content_sha256: "sha256:c3fd8d349b1e482abb2d12db522566fb90d78fded12bb663d0155ed8f1b9c0a3"
+    sha256: "sha256:c8f65131b848e60182a40c5e1e4a8b0203a7586f3e8c40377b1924d9cc738378"
+  generated_content_sha256: "sha256:72bb0042db3c11e37eb579d9620f1750bcd6fbde906722dac595dbdc1eeb461d"

@@ -57,7 +57,7 @@ Required qualifiers must be present in dataset metadata, product description or 
 | same_denominator | all inventory rows | Declared row property | Declared row unit | Every row and collection aggregation is per 1 kg reference flow from the same accepted campaign; total exchanges are divided by total accepted net sack mass in kg. Bag-count records require a measured same-configuration net bag mass, never a guessed weight. |
 | wet_dry_basis | paper_input; starch_glue; residues | Mass | kg | Keep actual wet and dry quantities separate, with measured moisture/solids and supplier reference basis; a generic flow identity does not establish wet/dry provider compatibility. |
 | electrical_energy | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Retain the original property label for electrical work; convert metered kWh by 1 kWh = 3.6 MJ from the verified unit group. Match below-1-kV user supply and do not interpret this as a fuel calorific value or heat delivery. |
-| freight_basis | inbound_road | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | Sum measured consignment kg × actual route km; 1 t*km = 1000 kg*km from the unit group. Match supplier load/empty-return definition; no default distance. |
+| freight_basis | inbound_road | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | Sum measured consignment kg × actual route km; 1 t*km = 1000 kg*km from the unit group. Match supplier load/empty-return definition; no default distance. |
 
 ## 5. System Boundary
 
@@ -190,8 +190,8 @@ Conditional new one-way wooden pallet supplied with the shipment, without import
 Conditional separately modelled contracted inbound road freight. Record shipped mass in kg and route distance in km by consignment; supplier-delivered datasets may already include it. Exclude duplicated legs and disclose truck class, load and empty return. Use the native mass-distance reference and the actual carrier service definition; database secondary properties do not replace a measured consignment or route.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
-- Unit group: `3620148f-c5db-48ce-9065-a10092089aca`
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
+- Unit group: `838aaa21-0117-11db-92e3-0800200c9a66`
 - Amount rule: Measured attributable exchange from cp_transport per 1 kg reference flow.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

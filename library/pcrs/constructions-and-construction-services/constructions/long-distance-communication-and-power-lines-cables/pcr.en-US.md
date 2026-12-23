@@ -69,7 +69,7 @@ Public property and unit-group bindings used in these rows:
 | Length | `838aaa23-0117-11db-92e3-0800200c9a66` | `838aaa22-0117-11db-92e3-0800200c9a66` | m = 1.0 m; km = 1000.0 m |
 | Number of items | `01846770-4cfe-4a25-8ad9-919d8d378345` | `5beb6eed-33a9-47b8-9ede-1dfe8f679159` | Item(s) = 1.0 Item(s); Dozen(s) = 12.0 Item(s) |
 | Area*time | `93a60a56-a3c8-21da-a746-0800200c9a66` | `93a60a57-a3c8-20da-a746-0800200c9a66` | m2*a = 1.0 m2*a; m2*d = 0.002739726 m2*a |
-| mass*distance | `118f2a40-50ec-457c-aa60-9bc6b6af9931` | `3620148f-c5db-48ce-9065-a10092089aca` | kg*km = 1 kg*km; t*km = 1000 kg*km |
+| mass*distance | `838aaa20-0117-11db-92e3-0800200c9a66` | `838aaa21-0117-11db-92e3-0800200c9a66` | t*km = 1 t*km; kg*km = 0.001 t*km |
 
 ## 5. System Boundary
 
@@ -123,7 +123,7 @@ Check delivery tickets, supplier gates, actual transport legs and unloading. Roa
 When this actual vehicle mode delivers components or removes construction waste, collect each actual load, route distance and vehicle specification; record background service separately from site machinery fuel. Other modes need distinct actual rows. Adopt only the public diesel HDV cargo service with total vehicle weight 35.0–40.0 t, consumption mix to consumer. Payload, not gross vehicle weight, determines transport work; t*km is 1000 kg*km in its public unit group.
 
 - Selected flow: Articulated Truck `e3fa17aa-88cc-49cf-97ae-a56794acd47a`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Actual measured quantity attributable to the declared accepted object, in the stated unit, reconciled by the linked collection protocol; include only when the row condition is evidenced
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

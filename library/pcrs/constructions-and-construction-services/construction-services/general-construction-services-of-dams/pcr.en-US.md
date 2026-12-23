@@ -563,7 +563,7 @@ Range evidence need: Need actual welding, pumping, access, lighting and test met
 Actual job freight service. Record actual material state and attributed physical quantity.
 
 - Selected flow: Actual job freight service
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Attributable actual mass-distance transport work / A
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

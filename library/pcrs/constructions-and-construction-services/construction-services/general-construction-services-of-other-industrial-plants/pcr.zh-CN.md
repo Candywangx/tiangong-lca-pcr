@@ -676,7 +676,7 @@ sync_with: pcr.en-US.md
 展开上游尚未覆盖的实际设备/材料/炉料/残余物运输。采用实际载荷、分段、路线及共载分担；空返通过服务商范围或单独实际车辆服务记录，不虚构载货吨公里。
 
 - 选定流：实际归属货运服务
-- 流属性/单位：质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - 数量规则：实际货运工作 = sum(load_kg*distance_km*attribution_share)/N，单位kg*km；保留空返及服务商覆盖。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`

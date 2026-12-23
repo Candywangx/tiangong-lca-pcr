@@ -39,8 +39,8 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | 参考数量 | 1 |
 | 参考产品流 | 合格铁路承运邮政快递邮件周转服务 |
-| 参考流属性 | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| 参考单位组 | 质量*距离 `3620148f-c5db-48ce-9065-a10092089aca` |
+| 参考流属性 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` |
+| 参考单位组 | 质量×长度单位 `838aaa21-0117-11db-92e3-0800200c9a66` |
 | 参考单位 | tkm |
 | 必需限定信息 | on_behalf_postal_courier_operator; actual_carrier_custody_gates; letters_parcels_article_mass_including_intrinsic_packaging; reusable_receptacle_tare_excluded; actual_loaded_rail_segments_distance; pickup_drop_portion_ids; handover_acceptance_condition; contractual_timeliness_security_seal_state; car_locomotive_consist; actual_traction_supply; handling_receptacle_ownership; shunt_yard_empty_failed_return_duties; all_users_allocation; native_provider_coverage; all_user_asset_receptacle_life; period_T; uncertainty |
 
@@ -49,7 +49,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用于 | required_property | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_mail_work | reference product | 质量*距离 | tkm | 采用真实邮件物件质量，包括自身信封包裹包装，排除可复用承运容器、托盘运输设备及车辆皮重。逐段真实取送验收交接定义货物周转。邮件物件盛装容器邮袋列车数量、计费运力或终端邮政交付不是本参考。 |
-| tkm_alias | reference product | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | 声明tkm严格为已核实原生t*km拼写别名：1 tkm = 1 t*km = 1000 kg*km。原生单位组仍为质量*距离，UUID3620148f-c5db-48ce-9065-a10092089aca；最终TIDAS交换使用原生t*km及真实系数，不改变功能量纲尺度。 |
+| tkm_alias | reference product | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | 声明tkm严格为已核实原生t*km拼写别名：1 tkm = 1 t*km = 1000 kg*km。单位组为质量×长度单位，UUID 为 838aaa21-0117-11db-92e3-0800200c9a66；最终TIDAS交换使用原生t*km及真实系数，不改变功能量纲尺度。 |
 | native_quantities | 全部清单行 | 真实原生兼容属性 | 真实原生单位 | 保留原生供应方属性单位状态端口；可复用设备数量质量不同于所运邮件质量。体积质量换算须真实实测密度状态，不设邮件密度默认，核实kWh换算为3.6 MJ/kWh。 |
 
 ## 5. 系统边界

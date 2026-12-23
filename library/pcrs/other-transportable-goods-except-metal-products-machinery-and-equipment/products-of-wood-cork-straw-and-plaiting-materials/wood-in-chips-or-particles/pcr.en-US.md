@@ -222,7 +222,7 @@ Supplied tap water for actual cleaning or dust suppression; record source/provid
 Inbound road freight only when the actual vehicle/provider matches the 30-ton diesel-truck identity. Use carried wet payload times loaded distance; document load and empty return in the provider. Other vehicles need separate flow verification.
 
 - Selected flow: Road Transport `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Actual attributable exchange from cp_transport divided by accepted dispatch solid volume V_s; retain the unallocated physical ledger.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

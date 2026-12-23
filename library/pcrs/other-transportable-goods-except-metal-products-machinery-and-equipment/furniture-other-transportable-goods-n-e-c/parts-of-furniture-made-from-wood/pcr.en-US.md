@@ -286,10 +286,10 @@ Represent actual occupied capacity hours with independent embodied manufacture/m
 
 ###### Purchased inbound road freight (`inbound_freight`)
 
-Conditional actual road movement of sawn stock, connectors and supplies; separate any materially different real leg/provider. No second freight where incoming provider already includes it. Native Product is road freight service, production mix at plant, native mass*distance in kg*km; no fixed truck, fuel, load, route or geography. Keep each actual leg, gross transported wet cargo including packaging, distance, load/empty return and provider boundary; supplier-included freight is not procured twice. Convert t*km to kg*km by 1000 only when truly recorded on that basis; no default distance or load.
+Conditional actual road movement of sawn stock, connectors and supplies; separate any materially different real leg/provider. No second freight where incoming provider already includes it. Native Product is road freight service, production mix at plant, transport work in kg*km; no fixed truck, fuel, load, route or geography. Keep each actual leg, gross transported wet cargo including packaging, distance, load/empty return and provider boundary; supplier-included freight is not procured twice. Convert t*km to kg*km by 1000 only when truly recorded on that basis; no default distance or load.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: A / Q; determine attributed A after original-unit conversion; use the sole quotient in section 8.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

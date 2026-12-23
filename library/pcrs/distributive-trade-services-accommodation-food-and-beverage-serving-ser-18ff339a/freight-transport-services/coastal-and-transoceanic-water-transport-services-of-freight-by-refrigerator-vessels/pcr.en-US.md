@@ -39,8 +39,8 @@ The official leaf excludes coastal/transoceanic liquid-gas cargo transport under
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified coastal and transoceanic refrigerated cargo transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | coastal_transoceanic_water_mode; frozen_refrigerated_compartment_state; carrier_custody_gates; actual_net_cargo_mass_tare; accepted_cold_quality_temperature_time; loaded_segment_distance_and_port_pickup_drop; actual_vessel_compartment_unit; main_aux_boiler_shore_energy_ownership; preconditioning_wait_empty_ballast_failed_duties; actual_refrigerant_phase_compartment; cold_provider_interfaces; all_user_vessel_cold_port_life; native_provider_coverage; period_T; uncertainty |
 
@@ -49,7 +49,7 @@ The official leaf excludes coastal/transoceanic liquid-gas cargo transport under
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | reference_cold_sea_work | reference product | mass*distance | tkm | Use actual accepted delivered net goods mass for each real loaded maritime segment; update pickup/drop/lost/rejected portions by custody lineage, without repeating segment or completion. Exclude vessel/equipment/reusable packaging tare and added service coolant from net goods. If ice or another substance is itself the declared cargo, identify it as cargo separately rather than automatically excluding it. Actual track/log distance uses a supported navigation-unit conversion to km; no straight-line route, billed TEU/capacity or vessel gross/deadweight proxy. |
-| tkm_alias | reference product | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. Native group remains Unit of kg*km, UUID3620148f-c5db-48ce-9065-a10092089aca; final TIDAS exchanges use native t*km and actual factor. No functional, dimensional or scale change. |
+| tkm_alias | reference product | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. The unit group is Units of mass*length, UUID 838aaa21-0117-11db-92e3-0800200c9a66; final TIDAS exchanges use native t*km and actual factor. No functional, dimensional or scale change. |
 | native_state_units | all inventory rows | Actual native compatible property | Actual native unit | Keep true fuel/refrigerant/coolant/asset/provider identity/state/gate and native property/unit. Fuel volume-to-mass/energy uses actual observation density/temperature/composition/NCV and gas pressure/compressibility when relevant, not a universal bunker factor. Verified kWh conversion is3.6 MJ/kWh; generic diesel is not automatically MGO/MDO/residual/LNG. |
 
 ## 5. System Boundary

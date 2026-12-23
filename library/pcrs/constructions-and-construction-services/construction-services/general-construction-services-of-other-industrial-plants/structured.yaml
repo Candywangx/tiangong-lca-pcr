@@ -697,7 +697,7 @@ process_inventory:
           role: "Actual attributable freight service"
           name: "Actual attributable freight service"
           flow_type: "product"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
           description: "Expand actual equipment/material/charge/residue movements not already covered upstream. Use real load, legs, routing and load sharing; record empty returns through the provider scope or separate actual vehicle service without inventing loaded tonne-km. Range evidence need: Collect actual net loads, distance units and route legs, shared-load attribution and empty-return/provider coverage; an independent comparable route sample is needed for any freight-work guardrail."
           amount:
             expression: "actual freight work = sum(load_kg*distance_km*attribution_share)/N in kg*km; retain empty-return and provider coverage."
@@ -1883,7 +1883,7 @@ data_sources:
     used_for: "UK guidance identifies task/charge-specific fume control, capture indicators, testing and cleaning evidence. Jurisdiction and applicability are declared; hazards, limits and protective equipment are not emitted quantities or global thresholds."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:82aa818804f12437dca840418a15d166f99277ebdf16f30c8b71c9fe3b85bd27"
+  source_sha256: "sha256:55e65cd2d2c49005ad0e61aadd4a26d0c1dadcc9ec41528c5bc38449352e7485"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6477"
@@ -1934,15 +1934,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_226585"
+    - unit_id: "normative_226603"
       family: "allocation"
       span:
         start:
-          offset: 226585
+          offset: 226603
           line: 1406
           column: 1
         end:
-          offset: 229460
+          offset: 229478
           line: 1415
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `hot_attribution` | service and useful metal | The sole intended product here is the reconstruction service; useful historical assets and necessary trial metal are physical outlets. Deliberately commercial metal production is excluded until a separate boundary and attribution is justified. All necessary noncommercial commissioning, first-lining, failed trials, idle support, correction and retest burdens belong to the accepted reconstruction service. Physical historical-asset and useful metal outlets remain transparent without automatic allocation away or avoided-product credit. If any trial is deliberately commercial co-production, separate its production boundary, enumerate intended outputs and handoffs, then approve a project-specific causally justified subdivision/attribution with raw drivers, shares and sensitivity before final data; no default free commercial metal or invented zero share. |  |\n| `stock_view` | new supplies and returns | Declare one consistent gross-with-outlets or consumed-only view per SKU and scope. S=attributed_opening+external_net_receipts-carried_closing; closing includes recovered closing. S/N is gross-with-outlets and (S-usable_return)/N is consumed-only. Opening and closing are stock observations, not disjoint fates. Internal installation/issue/recharge is not another receipt; unused outward returns reduce supply only once. Waste/loss retain supply burdens; historic assets/heel are separate inherited stocks with no negative purchase. |  |\n| `shared_and_period` | shared assets and periods | Use complete manufacture+maintenance+replacement+EOL burden and compatible job_driver/life_driver across all consuming jobs/nodes/periods. Life_driver requires observed life or observed history plus evidenced remainder, replacements, termination and EOL, with sources, uncertainty, sensitivity and update. Choose asset_equivalent=(job_driver/life_driver)/N or lifecycle-complete native service=job_driver/N with matching unit burden; never combine views or normalize twice. Link phases, stock carryovers and replacements; unresolved lifetime/remainder/termination or consumer coverage blocks finalization. |  |\n| `secondary_and_reject` | secondary and rejected states | For external secondary charge or recovered inputs, document origin and recovery handoff, current transport/treatment and inherited burden or justified prior-system cut-off. Retained heel/internal remelt carry their recorded existing burdens without new purchase. Failed lining, off-spec heats, components and samples must link to actual rework, reuse/downgrade, recovery or discard; retain repeated resource burdens and count no unresolved reject as accepted service or useful metal. No universal recycled-content or substitution default. |  |\n\n"
@@ -1962,11 +1962,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 226585
+              offset: 226603
               line: 1406
               column: 1
             end:
-              offset: 226625
+              offset: 226643
               line: 1406
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1982,15 +1982,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_323849"
+    - unit_id: "normative_323867"
       family: "validation"
       span:
         start:
-          offset: 323849
+          offset: 323867
           line: 1476
           column: 1
         end:
-          offset: 333400
+          offset: 333418
           line: 1502
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `scope_gate` | accepted_service | N>0 unique accepted IDs, complete actual civil/lining/hot-trial gate, exact qualifiers and 1 Item(s); no furnace/heat/capacity counting or cold-only shortcut. |  |\n| `stock_heat_fates` | stocks and outputs | Check SKU-native gross/consumed-only view, closing including recovered closing, one matched outward return, historical/new distinction, heel/internal loops, heat mass closure, receiver/state of useful exports and separate slag/captured dust/contained waste. Investigate unknowns; no residual burn/emission or automatic credit. |  |\n| `burden_completeness` | provider, assets and periods | One owner and complete unit/boundary for direct/provider/offsite/rental/freight/test/spares/temporary utilities; all shared consumers, full asset lifecycle and source-backed remainder; period/replacement/termination links and no double normalization. Missing coverage is incomplete. |  |\n| `actual_environment` | actual environmental exchanges | MUST expand actual purchased and direct environmental water/gas roles separately. Check measured intakes/outfalls and substance/medium/species basis, actual burn or complete fate proof, factor/composition/fate compatibility and nonadditive whole-fluid views; hazard/exposure lists are not emission quantities. |  |\n| `output_attribution` | service, metal, historical assets and rejects | Necessary noncommercial trials retain all burdens on service; any deliberately commercial co-production needs separate boundary, complete intended outputs and justified raw-driver shares before final data. Verify secondary origin/prior burden and actual rework/exit paths. Rejects cannot enter accepted count or be silently free products. |  |\n| `identity_projection` | actual expanded data package | Concrete UUID/type/direction/state/native unit and support verification is mandatory for every final exchange. Projection and bilingual ordered IDs/semantics must agree. Missing actual SKU/provider/species or authority evidence blocks final data regardless of an automated check. |  |\n| close_atomic_installed_supplies | integrated_reconstruction; cp_stock | Block final foreground completion until every actual object in atomic_installed_supplies is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_trial_charge | integrated_reconstruction; cp_hot | Block final foreground completion until every actual object in atomic_trial_charge is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_fuel_supply | integrated_reconstruction; cp_fuel | Block final foreground completion until every actual object in atomic_fuel_supply is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_process_water | integrated_reconstruction; cp_stock | Block final foreground completion until every actual object in atomic_process_water is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_process_gases | integrated_reconstruction; cp_stock | Block final foreground completion until every actual object in atomic_process_gases is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_provider_services | integrated_reconstruction; cp_provider | Block final foreground completion until every actual object in atomic_provider_services is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_shared_assets | integrated_reconstruction; cp_asset | Block final foreground completion until every actual object in atomic_shared_assets is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_environmental_intakes | integrated_reconstruction; cp_environment | Block final foreground completion until every actual object in atomic_environmental_intakes is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_usable_supply_returns | integrated_reconstruction; cp_stock | Block final foreground completion until every actual object in atomic_usable_supply_returns is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_historic_asset_exports | integrated_reconstruction; cp_residue | Block final foreground completion until every actual object in atomic_historic_asset_exports is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_trial_metal_exports | integrated_reconstruction; cp_hot | Block final foreground completion until every actual object in atomic_trial_metal_exports is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_contained_wastes | integrated_reconstruction; cp_residue | Block final foreground completion until every actual object in atomic_contained_wastes is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_water_outfalls | integrated_reconstruction; cp_environment | Block final foreground completion until every actual object in atomic_water_outfalls is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| close_atomic_species_releases | integrated_reconstruction; cp_environment | Block final foreground completion until every actual object in atomic_species_releases is reconciled to independent actual child exchanges or evidenced nonactivation. Check one property/unit, independent physical quantity normalized by the original reference denominator, source/fate/period, one burden owner and the original stock/WIP/rework closure. Candidate structural success cannot close this method gate. |  |\n| atomic_pair_provenance_complete | actual internal child source and recipient transfers | Verify actual source/receipt evidence, original physical quantities/units and ownership for the same material/state/event/gate. Traceable reuse of the same signed measurement is allowed; copied parent totals, overwritten receipts and forced unknown equality are prohibited. Unexplained differences without uncertainty, actual loss or state-transition responsibility evidence block completion; verify exactly one normalization per card. |  |\n\n"
@@ -2010,11 +2010,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 323849
+              offset: 323867
               line: 1476
               column: 1
             end:
-              offset: 323871
+              offset: 323889
               line: 1476
               column: 23
           text: "## 9. Validation Rules"
@@ -2112,326 +2112,326 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "hot_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_226585"
+      unit_id: "normative_226603"
       source_span:
         start:
-          offset: 226698
+          offset: 226716
           line: 1410
           column: 1
         end:
-          offset: 227611
+          offset: 227629
           line: 1410
           column: 914
     - pointer: "/allocation_rules/1"
       rule_id: "stock_view"
       identity_kind: "explicit"
-      unit_id: "normative_226585"
+      unit_id: "normative_226603"
       source_span:
         start:
-          offset: 227612
+          offset: 227630
           line: 1411
           column: 1
         end:
-          offset: 228192
+          offset: 228210
           line: 1411
           column: 581
     - pointer: "/allocation_rules/2"
       rule_id: "shared_and_period"
       identity_kind: "explicit"
-      unit_id: "normative_226585"
+      unit_id: "normative_226603"
       source_span:
         start:
-          offset: 228193
+          offset: 228211
           line: 1412
           column: 1
         end:
-          offset: 228855
+          offset: 228873
           line: 1412
           column: 663
     - pointer: "/allocation_rules/3"
       rule_id: "secondary_and_reject"
       identity_kind: "explicit"
-      unit_id: "normative_226585"
+      unit_id: "normative_226603"
       source_span:
         start:
-          offset: 228856
+          offset: 228874
           line: 1413
           column: 1
         end:
-          offset: 229458
+          offset: 229476
           line: 1413
           column: 603
     - pointer: "/validation_rules/0"
       rule_id: "scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 323944
+          offset: 323962
           line: 1480
           column: 1
         end:
-          offset: 324143
+          offset: 324161
           line: 1480
           column: 200
     - pointer: "/validation_rules/1"
       rule_id: "stock_heat_fates"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 324144
+          offset: 324162
           line: 1481
           column: 1
         end:
-          offset: 324519
+          offset: 324537
           line: 1481
           column: 376
     - pointer: "/validation_rules/2"
       rule_id: "burden_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 324520
+          offset: 324538
           line: 1482
           column: 1
         end:
-          offset: 324864
+          offset: 324882
           line: 1482
           column: 345
     - pointer: "/validation_rules/3"
       rule_id: "actual_environment"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 324865
+          offset: 324883
           line: 1483
           column: 1
         end:
-          offset: 325237
+          offset: 325255
           line: 1483
           column: 373
     - pointer: "/validation_rules/4"
       rule_id: "output_attribution"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 325238
+          offset: 325256
           line: 1484
           column: 1
         end:
-          offset: 325654
+          offset: 325672
           line: 1484
           column: 417
     - pointer: "/validation_rules/5"
       rule_id: "identity_projection"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 325655
+          offset: 325673
           line: 1485
           column: 1
         end:
-          offset: 325996
+          offset: 326014
           line: 1485
           column: 342
     - pointer: "/validation_rules/6"
       rule_id: "close_atomic_installed_supplies"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 325997
+          offset: 326015
           line: 1486
           column: 1
         end:
-          offset: 326489
+          offset: 326507
           line: 1486
           column: 493
     - pointer: "/validation_rules/7"
       rule_id: "close_atomic_trial_charge"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 326490
+          offset: 326508
           line: 1487
           column: 1
         end:
-          offset: 326968
+          offset: 326986
           line: 1487
           column: 479
     - pointer: "/validation_rules/8"
       rule_id: "close_atomic_fuel_supply"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 326969
+          offset: 326987
           line: 1488
           column: 1
         end:
-          offset: 327446
+          offset: 327464
           line: 1488
           column: 478
     - pointer: "/validation_rules/9"
       rule_id: "close_atomic_process_water"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 327447
+          offset: 327465
           line: 1489
           column: 1
         end:
-          offset: 327929
+          offset: 327947
           line: 1489
           column: 483
     - pointer: "/validation_rules/10"
       rule_id: "close_atomic_process_gases"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 327930
+          offset: 327948
           line: 1490
           column: 1
         end:
-          offset: 328412
+          offset: 328430
           line: 1490
           column: 483
     - pointer: "/validation_rules/11"
       rule_id: "close_atomic_provider_services"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 328413
+          offset: 328431
           line: 1491
           column: 1
         end:
-          offset: 328906
+          offset: 328924
           line: 1491
           column: 494
     - pointer: "/validation_rules/12"
       rule_id: "close_atomic_shared_assets"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 328907
+          offset: 328925
           line: 1492
           column: 1
         end:
-          offset: 329389
+          offset: 329407
           line: 1492
           column: 483
     - pointer: "/validation_rules/13"
       rule_id: "close_atomic_environmental_intakes"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 329390
+          offset: 329408
           line: 1493
           column: 1
         end:
-          offset: 329894
+          offset: 329912
           line: 1493
           column: 505
     - pointer: "/validation_rules/14"
       rule_id: "close_atomic_usable_supply_returns"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 329895
+          offset: 329913
           line: 1494
           column: 1
         end:
-          offset: 330393
+          offset: 330411
           line: 1494
           column: 499
     - pointer: "/validation_rules/15"
       rule_id: "close_atomic_historic_asset_exports"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 330394
+          offset: 330412
           line: 1495
           column: 1
         end:
-          offset: 330896
+          offset: 330914
           line: 1495
           column: 503
     - pointer: "/validation_rules/16"
       rule_id: "close_atomic_trial_metal_exports"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 330897
+          offset: 330915
           line: 1496
           column: 1
         end:
-          offset: 331389
+          offset: 331407
           line: 1496
           column: 493
     - pointer: "/validation_rules/17"
       rule_id: "close_atomic_contained_wastes"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 331390
+          offset: 331408
           line: 1497
           column: 1
         end:
-          offset: 331880
+          offset: 331898
           line: 1497
           column: 491
     - pointer: "/validation_rules/18"
       rule_id: "close_atomic_water_outfalls"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 331881
+          offset: 331899
           line: 1498
           column: 1
         end:
-          offset: 332371
+          offset: 332389
           line: 1498
           column: 491
     - pointer: "/validation_rules/19"
       rule_id: "close_atomic_species_releases"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 332372
+          offset: 332390
           line: 1499
           column: 1
         end:
-          offset: 332866
+          offset: 332884
           line: 1499
           column: 495
     - pointer: "/validation_rules/20"
       rule_id: "atomic_pair_provenance_complete"
       identity_kind: "explicit"
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 332867
+          offset: 332885
           line: 1500
           column: 1
         end:
-          offset: 333398
+          offset: 333416
           line: 1500
           column: 532
   diagnostics:
@@ -2461,26 +2461,26 @@ normative_context:
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_226585"
+      unit_id: "normative_226603"
       source_span:
         start:
-          offset: 226585
+          offset: 226603
           line: 1406
           column: 1
         end:
-          offset: 226625
+          offset: 226643
           line: 1406
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_323849"
+      unit_id: "normative_323867"
       source_span:
         start:
-          offset: 323849
+          offset: 323867
           line: 1476
           column: 1
         end:
-          offset: 323871
+          offset: 323889
           line: 1476
           column: 23
 projection_metadata:
@@ -2490,5 +2490,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:82aa818804f12437dca840418a15d166f99277ebdf16f30c8b71c9fe3b85bd27"
-  generated_content_sha256: "sha256:80cd38008b0f2610971ff46edb62934afb914b3be491cfc45dc819dcef8878a8"
+    sha256: "sha256:55e65cd2d2c49005ad0e61aadd4a26d0c1dadcc9ec41528c5bc38449352e7485"
+  generated_content_sha256: "sha256:f2cf08eb0a213be2b676daea79d15348e76c542b6139ae1d388bec01d38d7a55"

@@ -215,7 +215,7 @@ Petroleum-derived liquid lubricating oil added to machining/handling equipment d
 Actual road-freight service for incoming coated board and auxiliaries, and external waste legs only where not included in the chosen treatment provider. Record each shipment leg, wet transported mass, distance, carrier/vehicle/load/backhaul and provider inclusions. No default distance, payload, return fraction or fuel. Do not repeat delivered-material or waste-provider transport; outbound delivery to a construction site is excluded from factory-gate reference. Other transport modes require distinct verified service rows.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / unit group `3620148f-c5db-48ce-9065-a10092089aca` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / unit group `838aaa21-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Collect amount per 1 kg reference flow using cp_transport; retain raw leg totals and the same accepted net-mass denominator.
 - Value mode: `foreground_record`
 - Specificity: `route_specific`

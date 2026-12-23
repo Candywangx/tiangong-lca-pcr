@@ -39,8 +39,8 @@ The functional product is qualified cargo carriage work with declared actual pha
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified completed marine bulk-tanker cargo transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | actual_coastal_ocean_specialtanker_bulkliquidgas_function; cargo_species_composition_phase_temperature_pressure_quality; vessel_tank_voyage_leg_port_STS_shipshore_responsibility; qualified_net_completed_cargo_mass_searoute_distance_W_tkm; original_acceptance_or_contemporaneous_amendedservice_no_failedscope_retrofit; ballast_empty_reposition_waiting_auxiliary_cargo_care_duty; cargo_BOG_fuelwithdrawal_native_upstream_once_no_cargo_manufacture_duplicate; vapour_return_retention_reliquefaction_fuel_abatement_vent_exclusivefates; cleaning_slop_bilge_ballast_chemical_water_species_receivers; native_asset_cohort_full_life_allusers_provider_coveredcells; tkm_equals_native_t_star_km_1000kgkm; actual_sources_models_uncertainty_substance_medium |
 

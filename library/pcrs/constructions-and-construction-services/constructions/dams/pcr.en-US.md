@@ -58,7 +58,7 @@ item/件 is the single-item display alias for public Item(s). All inventory/coll
 | physical_states | mass-based material, liquid and waste exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Retain each row state/property; volume-to-kg requires same-lot/state measured density and wet/dry conversion needs actual moisture basis; entity geometry does not imply material mass. Volume-based exchanges, including fresh ready-mixed concrete, dewatering effluent and concrete washout liquid, retain Volume/m3. Any auxiliary kg closure is a separate linked record supported by measured same-lot/state density; it does not replace their native volume exchange. |
 | water_volume | resource intake and volume rows | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Use measured liquid volume, not normal gas volume or product mass; separate water resource, technical water and effluent. |
 | electricity_property | lv_power; mv_power | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve public property and energy unit group; convert meter kWh by exactly 3.6 MJ/kWh, declaring actual CN location and corresponding voltage. |
-| freight_property | road_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | Actual cargo tonnes times actual leg kilometres; not a dam mass reference quantity. |
+| freight_property | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | Actual cargo tonnes times actual leg kilometres; not a dam mass reference quantity. |
 
 | Flow property | Unit group | Permitted displayed unit |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ item/件 is the single-item display alias for public Item(s). All inventory/coll
 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` | kg |
 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` | m3, liquid state as declared |
 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` | MJ; 1 kWh = 3.6 MJ |
-| mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` | t*km = 1000 kg*km |
+| Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` | t*km = 1000 kg*km |
 
 Unit groups define property/unit conversion only; they do not supply a physical density, mixture, function or lifetime.
 
@@ -774,7 +774,7 @@ Only actual compaction equipment serving earth/rockfill or RCC; configuration an
 Conditional real external supplier-to-site and exported-waste legs not already included in another dataset. Retain payload, road route, empty-return treatment and provider boundary; onsite machine movement is in fuel records.
 
 - Selected flow: Diesel-truck road freight transport
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Sum actual cargo tonnes times actual leg kilometres; include only attributed legs, not an assumed haul distance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

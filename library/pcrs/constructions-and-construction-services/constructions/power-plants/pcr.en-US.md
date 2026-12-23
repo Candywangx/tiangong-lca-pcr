@@ -78,7 +78,7 @@ item is the display alias for public Item(s); 件 denotes the same count. All ro
 | pm_coarse | elementary | particles (PM2.5 - PM10) `08a91e70-3ddc-11dd-9501-0050c2490048` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | `93a60a57-a4c8-11da-a746-0800200c9a66` | kg |
 | freshwater_discharge | elementary | Water `5e50fc01-19c6-4377-a1cc-bc65a12498ea` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | `93a60a57-a3c8-12da-a746-0800200c9a66` | m3 |
 | sea_return | elementary | Water `631ecf13-0e51-4e35-8235-c6f80c60d72c` | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | `93a60a57-a3c8-12da-a746-0800200c9a66` | m3 |
-| road_freight | product | freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66` | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | `3620148f-c5db-48ce-9065-a10092089aca` | t*km |
+| road_freight | product | freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66` | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | `838aaa21-0117-11db-92e3-0800200c9a66` | t*km |
 
 ## 4. Measurement and Unit Rules
 
@@ -91,7 +91,7 @@ item is the display alias for public Item(s); 件 denotes the same count. All ro
 | water_volume | supplied_water; river_intake; groundwater_intake; freshwater_discharge; sea_return; washout_liquid | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Measure actual volume and preserve source/destination, physical state, internal transfers and pollution sampling. Resource, supplied product, liquid waste and discharge are not interchangeable. |
 | module_area | poly_module; mono_module | Area `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | Preserve module Area/m2, with actual gross-area definition, dimensions/count and rating. The linked upstream dataset must use the same module-area convention or an independently evidenced conversion; unknown gross/aperture/cell-area relationship requires review. Secondary property meanValue=1 does not imply one module equals 1 m2. Area does not identify station area or permit rewriting the public property to Mass. |
 | cable_length | lv_cable | Length `838aaa23-0117-11db-92e3-0800200c9a66` | m | Preserve measured cable Length/m and actual supplied specification; do not use a generic copper mass conversion. |
-| freight_quantity | road_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | Actual cargo tonnes times actual route kilometres using cp_transport; preserve the public mass*distance group reference kg*km and its documented t*km unit, 1 t*km = 1000 kg*km. Road freight is not the reference product mass. |
+| freight_quantity | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | Actual cargo tonnes times actual route kilometres using cp_transport; preserve the public mass*distance group reference t*km and its documented kg*km unit, 1 t*km = 1000 kg*km. Road freight is not the reference product mass. |
 
 ## 5. System Boundary
 
@@ -933,7 +933,7 @@ Only captured concrete chute/pump washout liquid exported for treatment, separat
 Only actual non-refrigerated delivery/export legs using the public road-freight production-at-plant identity and a separately compatible service dataset; retain vehicle class, load, route, empty-return method and real origin/delivery gates. The flow identity supplies no carrier fuel/emission factors. Heavy-lift sea/rail transport requires its own atomic service and evidence; upstream included freight is not counted twice.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Sum actual cargo tonnes times actual leg km using manifests and route records; reconcile shared loads, payload convention and origin/destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
