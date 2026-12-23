@@ -54,7 +54,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | reference product and accepted output | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Normalize inventory to one accepted, complete balance. Record rejected units separately and do not count them in the denominator. |
 | `component_mass_basis` | material, component, packaging and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry or as-delivered mass consistently as appropriate to the purchased product; disclose coatings, moisture, inserts and excluded accessories that materially affect mass balance. |
-| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its source unit, convert kWh to MJ using 1 kWh = 3.6 MJ, and disclose voltage level, grid geography and whether on-site losses are included. |
+| `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its source unit, convert kWh to MJ using 1 kWh = 3.6 MJ, and disclose voltage level, grid geography and whether on-site losses are included. |
 | `sensitivity_threshold` | product identity | Mass increment | cg and mg | Verify that the declared sensitivity is no worse than 5 cg; use the exact identity 5 cg = 50 mg = 0.05 g and do not substitute readability, verification scale interval or discrimination threshold without explaining the relationship. |
 
 ## 5. System Boundary
@@ -203,7 +203,7 @@ Record the populated PCB assembly controlling measurement, display and interface
 Record metered purchased electricity for fabrication, assembly, adjustment, warm-up and acceptance testing at the foreground site. Allocate shared building loads according to the documented allocation rule.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity attributable to the reporting product during the representative manufacturing period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

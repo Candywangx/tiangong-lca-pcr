@@ -51,7 +51,7 @@ Product and gate — `rf_finished_engine_part`
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | accepted reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net mass after final cleaning and acceptance; exclude removable protective caps, fixtures, transport packaging, and rejected parts. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record metered delivered electricity in MJ; when records are in kWh, multiply by exactly 3.6 MJ/kWh and retain the original reading. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Record metered delivered electricity in MJ; when records are in kWh, multiply by exactly 3.6 MJ/kWh and retain the original reading. |
 | `gas_volume` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State temperature, pressure, and whether the meter reports actual or standardized volume; do not combine gas with electricity. |
 | `material_mass` | preform, chemicals, scrap, wastewater, and direct CO2 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass crossing the process boundary; state solution concentration for sodium hydroxide and whether wastewater is wet mass. |
 
@@ -119,7 +119,7 @@ Record the actual delivered preform mass and retain its alloy grade, forming rou
 Record delivered electricity consumed by the machining cell for the production order.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered machining-cell electricity allocated from machine time when direct submetering is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -249,7 +249,7 @@ Record gaseous natural gas delivered to included fuel-fired heat-treatment equip
 Record delivered electricity consumed by included furnaces and their auxiliaries.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity for included furnace cycles and auxiliaries
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -319,7 +319,7 @@ Record sodium hydroxide consumed in an included surface-treatment bath as pure-c
 Record electricity consumed by included baths, ventilation, coating, and cleaning equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity attributable to included baths, ventilation, coating, and cleaning equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -359,7 +359,7 @@ Record the specific aqueous waste stream leaving included metal-finishing operat
 Record electricity consumed by final dimensional, non-destructive, and acceptance inspection equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity for dimensional and non-destructive inspection and acceptance equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

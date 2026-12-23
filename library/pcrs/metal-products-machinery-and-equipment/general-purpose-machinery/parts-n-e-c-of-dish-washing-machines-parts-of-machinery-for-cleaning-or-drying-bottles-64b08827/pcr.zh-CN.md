@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | 验收合格的参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用验收合格成品的净质量。参考产品输出质量不包括分销包装、不合格零件和生产废料。 |
 | `mu_material_mass` | 材料输入和废物输出 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 将采购、领料和废物记录一致转换为干基或收到时质量；若水分、涂层或污染物具有重要性，应予披露。 |
-| `mu_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量电能，并按 1 kWh = 3.6 MJ 换算；不得把上游发电损失并入前景计量用电。 |
+| `mu_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量电能，并按 1 kWh = 3.6 MJ 换算；不得把上游发电损失并入前景计量用电。 |
 | `mu_gas_volume_to_mass` | 二氧化碳保护气 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先使用供应商质量记录。体积转质量时必须记录气体组成、压力、温度和参考条件。 |
 
 ## 5. 系统边界
@@ -142,7 +142,7 @@ PA6 粒料跨越边界用于模塑零件时单独记录；声明原生/再生含
 记录所纳入生产操作消耗的计量电力及分配的厂区共用负荷。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量过程用电加按一致方法分配的场址共用电力，并按 `mu_electricity` 换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

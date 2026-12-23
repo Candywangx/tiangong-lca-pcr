@@ -57,7 +57,7 @@ Product and gate — The functional unit is realized by 1,000 kg of the referenc
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine finished equipment mass for the declared saleable configuration, including factory-supplied guards, controls, accessories, lubricants, and packing only where the packing remains with the delivered product; normalize all rows to 1,000 kg of unpacked equipment and report packing separately. |
-| `mu_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its source unit and convert kWh to MJ using 1 kWh = 3.6 MJ; do not combine electricity with fuel or compressed-air consumption. |
+| `mu_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its source unit and convert kWh to MJ using 1 kWh = 3.6 MJ; do not combine electricity with fuel or compressed-air consumption. |
 | `mu_gas_reference_conditions` | Natural gas, industrial oxygen, and compressed air rows | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report volume at the supplier or meter reference temperature and pressure, disclose those conditions, and convert only with documented composition, density, temperature, and pressure data. |
 | `mu_bom_mass` | Purchased materials and components | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use received mass assigned to the declared model or a documented bill-of-materials mass; reconcile reusable or returned items separately and avoid assigning a catalogue mass without configuration evidence. |
 
@@ -124,7 +124,7 @@ Electricity powers cutting, forming, welding, machining, extraction, and support
 Source basis — per 1,000 kg finished equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity attributable to fabrication, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -227,7 +227,7 @@ Electricity powers pretreatment, extraction, coating application, curing auxilia
 Source basis — per 1,000 kg finished equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity attributable to included surface-finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -349,7 +349,7 @@ Electricity powers mechanical assembly, electrical integration, fastening, local
 Source basis — per 1,000 kg finished equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered or allocated assembly electricity supported by equipment hours or production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -401,7 +401,7 @@ Electricity powers unloaded and loaded functional tests, control verification, s
 Source basis — per 1,000 kg finished equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity for factory acceptance tests and attributable re-tests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)

@@ -53,7 +53,7 @@ Quantity basis — 1,000 kg net product
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | reference product and mass-normalized material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure dry saleable barbed wire net of pallets and strapping; normalize all inventory rows to 1,000 kg net product. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity by source and voltage; convert kWh to MJ using 1 kWh = 3.6 MJ and do not include upstream electricity emissions as direct foreground emissions. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity by source and voltage; convert kWh to MJ using 1 kWh = 3.6 MJ and do not include upstream electricity emissions as direct foreground emissions. |
 | `gas_reference_conditions` | natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State billing or standard temperature and pressure and convert measured volume to the declared reference conditions before normalization. |
 | `water_mass_conversion` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass measurement; when water is metered by volume, retain the volume record and use a documented density at the metering conditions to calculate mass. |
 | `chemical_solution_basis` | hydrochloric acid and flux chemicals | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report delivered solution or product mass and separately declare concentration and recycled content; do not mix active-substance mass with solution mass. |
@@ -115,7 +115,7 @@ Record electricity metered or defensibly allocated to forming, twisting, winding
 Source basis — per 1,000 kg net barbed-wire product.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered purchased electricity converted to MJ and allocated to the declared product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

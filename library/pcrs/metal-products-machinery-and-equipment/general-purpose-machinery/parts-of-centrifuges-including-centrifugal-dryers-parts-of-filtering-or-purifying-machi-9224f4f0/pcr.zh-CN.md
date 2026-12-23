@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 成品参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按最终加工后的净干质量计量，扣除出货包装，并将交换归一化至 1 kg 合格输出。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按过程记录交付电力；kWh 乘以 3.6 换算为 MJ，并披露共用电表分配。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按过程记录交付电力；kWh 乘以 3.6 换算为 MJ，并披露共用电表分配。 |
 | `water_mass` | 工艺用水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用质量；按体积计量时，使用测量条件下有文件依据的密度，并保留原始体积。 |
 | `gas_volume` | 天然气或氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 对交付气体体积声明压力、温度及标准/参考状态换算。 |
 | `material_and_waste_mass` | 材料、包装及废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 采用过程边界处的净质量；水分或溶液浓度具有实质影响时须声明。 |
@@ -177,7 +177,7 @@ sync_with: pcr.en-US.md
 仅在该原子交换跨越声明的前景过程边界时记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：按分表计量或因果驱动分配，并依 `electricity_energy` 换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -347,7 +347,7 @@ sync_with: pcr.en-US.md
 仅在该原子交换跨越声明的前景过程边界时记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：按分表计量或因果驱动分配，并依 `electricity_energy` 换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -425,7 +425,7 @@ sync_with: pcr.en-US.md
 仅在该原子交换跨越声明的前景过程边界时记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：按分表计量或因果驱动分配，并依 `electricity_energy` 换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -518,7 +518,7 @@ sync_with: pcr.en-US.md
 仅在该原子交换跨越声明的前景过程边界时记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：按分表计量或因果驱动分配，并依 `electricity_energy` 换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

@@ -87,7 +87,7 @@ measurement_rules:
     applies_to: "purchased electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve the metered electricity record and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not add upstream grid emissions as foreground elementary flows."
   - id: water_mass_conversion
@@ -214,7 +214,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record metered electricity for panel/device processing, clean-room support allocated to the route, assembly, testing, and rework."
           amount:
             expression: "route-attributed metered electricity converted to MJ"
@@ -431,7 +431,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record metered electricity for assembly, optical alignment, power-conversion tests, cooling tests, acceptance testing, and rework."
           amount:
             expression: "route-attributed metered electricity converted to MJ"
@@ -587,7 +587,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record metered electricity for optical-component preparation, clean-room or controlled-space support allocated to the route, electronics integration, alignment, acceptance testing, and rework."
           amount:
             expression: "route-attributed metered electricity converted to MJ"
@@ -899,7 +899,7 @@ data_sources:
     used_for: "Other optical-instrument subsystem and material boundary; electronics, prototyping, testing, manufacturing loss, transport, and uncertainty disclosure; not used as a numeric range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:73c06d942fc9cf0541d361d2a46154309e8ec6d683dffeff603c198f9dc723ce"
+  source_sha256: "sha256:05f0b8e8a18c398f6a04db4223775de77d22f67c521861409efbf391a3bfc4d8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6624"
@@ -950,15 +950,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31951"
+    - unit_id: "normative_32068"
       family: "allocation"
       span:
         start:
-          offset: 31951
+          offset: 32068
           line: 558
           column: 1
         end:
-          offset: 33062
+          offset: 33179
           line: 567
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivision_first` | shared lines, clean rooms, utilities, and test facilities | Subdivide or meter route-specific processes wherever technically feasible before applying allocation. |  |\n| `al_physical_driver` | unavoidable shared burdens | Allocate by a documented causal physical driver such as machine time, metered energy, occupied controlled-space time, or processed mass when that driver represents resource use. |  |\n| `al_economic_fallback` | shared burdens without defensible physical relation | Use economic allocation only as a disclosed fallback; report the revenue basis, price period, currency, and sensitivity to material price changes. |  |\n| `al_recycling_boundary` | recovered glass, metal, boards, or process chemicals | Report waste quantity and recovery destination at the factory gate. Do not claim avoided burden or recycled-content credit inside the foreground inventory unless the downstream modelling method and allocation convention are explicitly declared. |  |\n\n"
@@ -978,11 +978,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31951
+              offset: 32068
               line: 558
               column: 1
             end:
-              offset: 31991
+              offset: 32108
               line: 558
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -998,15 +998,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41007"
+    - unit_id: "normative_41124"
       family: "validation"
       span:
         start:
-          offset: 41007
+          offset: 41124
           line: 602
           column: 1
         end:
-          offset: 42742
+          offset: 42859
           line: 614
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_identity_and_route` | dataset identity | Confirm the reference product is within CPC 48315, is not a laser diode, and selects exactly one process route with all Required qualifiers. | `un-cpc-3-0-structure-2025` |\n| `vr_reference_mass` | reference flow and inventory | Confirm accepted net product equals 1 kg after normalization and every included row uses the same accepted-product denominator. |  |\n| `vr_uuid_semantics` | UUID-bearing rows | Confirm selected Tiangong UUID, flow type, property, unit group, product state, and official Chinese baseName remain consistent with the direct-read identity; do not accept a proxy UUID. |  |\n| `vr_unresolved_atomic_rows` | UUID-empty rows | Confirm each UUID-empty row remains chemically or physically specific, appears in manifest unresolved metadata, and is not replaced by a broad candidate. |  |\n| `vr_inventory_completeness` | selected route | Confirm all actual bill-of-materials inputs, utilities, chemicals, gases, wastes, wastewater, direct emissions, testing, rework, and rejects are represented by atomic rows or disclosed as absent. | `us-epa-2001-computer-display-lca`; `nasa-cr-95573-1968`; `janssen-et-al-2024-mosaic-instrument-lca` |\n| `vr_balance_and_allocation` | selected route | Confirm mass-balance differences are investigated and all shared burdens use disclosed subdivision or allocation drivers. |  |\n| `vr_range_status` | quantitative QA | Confirm no external empirical range is claimed unless at least two independent, original-text-verified, boundary-compatible sources support it; otherwise retain foreground collection and the manifest evidence need. |  |\n\n"
@@ -1026,11 +1026,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41007
+              offset: 41124
               line: 602
               column: 1
             end:
-              offset: 41029
+              offset: 41146
               line: 602
               column: 23
           text: "## 9. Validation Rules"
@@ -1115,144 +1115,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_31951"
+      unit_id: "normative_32068"
       source_span:
         start:
-          offset: 32064
+          offset: 32181
           line: 562
           column: 1
         end:
-          offset: 32257
+          offset: 32374
           line: 562
           column: 194
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_31951"
+      unit_id: "normative_32068"
       source_span:
         start:
-          offset: 32258
+          offset: 32375
           line: 563
           column: 1
         end:
-          offset: 32494
+          offset: 32611
           line: 563
           column: 237
     - pointer: "/allocation_rules/2"
       rule_id: "al_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_31951"
+      unit_id: "normative_32068"
       source_span:
         start:
-          offset: 32495
+          offset: 32612
           line: 564
           column: 1
         end:
-          offset: 32727
+          offset: 32844
           line: 564
           column: 233
     - pointer: "/allocation_rules/3"
       rule_id: "al_recycling_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_31951"
+      unit_id: "normative_32068"
       source_span:
         start:
-          offset: 32728
+          offset: 32845
           line: 565
           column: 1
         end:
-          offset: 33060
+          offset: 33177
           line: 565
           column: 333
     - pointer: "/validation_rules/0"
       rule_id: "vr_identity_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41102
+          offset: 41219
           line: 606
           column: 1
         end:
-          offset: 41321
+          offset: 41438
           line: 606
           column: 220
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41322
+          offset: 41439
           line: 607
           column: 1
         end:
-          offset: 41509
+          offset: 41626
           line: 607
           column: 188
     - pointer: "/validation_rules/2"
       rule_id: "vr_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41510
+          offset: 41627
           line: 608
           column: 1
         end:
-          offset: 41745
+          offset: 41862
           line: 608
           column: 236
     - pointer: "/validation_rules/3"
       rule_id: "vr_unresolved_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41746
+          offset: 41863
           line: 609
           column: 1
         end:
-          offset: 41954
+          offset: 42071
           line: 609
           column: 209
     - pointer: "/validation_rules/4"
       rule_id: "vr_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41955
+          offset: 42072
           line: 610
           column: 1
         end:
-          offset: 42304
+          offset: 42421
           line: 610
           column: 350
     - pointer: "/validation_rules/5"
       rule_id: "vr_balance_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 42305
+          offset: 42422
           line: 611
           column: 1
         end:
-          offset: 42480
+          offset: 42597
           line: 611
           column: 176
     - pointer: "/validation_rules/6"
       rule_id: "vr_range_status"
       identity_kind: "explicit"
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 42481
+          offset: 42598
           line: 612
           column: 1
         end:
-          offset: 42740
+          offset: 42857
           line: 612
           column: 260
   diagnostics:
@@ -1282,26 +1282,26 @@ normative_context:
           column: 285
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31951"
+      unit_id: "normative_32068"
       source_span:
         start:
-          offset: 31951
+          offset: 32068
           line: 558
           column: 1
         end:
-          offset: 31991
+          offset: 32108
           line: 558
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41007"
+      unit_id: "normative_41124"
       source_span:
         start:
-          offset: 41007
+          offset: 41124
           line: 602
           column: 1
         end:
-          offset: 41029
+          offset: 41146
           line: 602
           column: 23
 projection_metadata:
@@ -1311,5 +1311,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:73c06d942fc9cf0541d361d2a46154309e8ec6d683dffeff603c198f9dc723ce"
-  generated_content_sha256: "sha256:b2f9c9808205f9da3e684b81617d01303395496d5bc8efa9e227e62a03edf17f"
+    sha256: "sha256:05f0b8e8a18c398f6a04db4223775de77d22f67c521861409efbf391a3bfc4d8"
+  generated_content_sha256: "sha256:32d3db22aaec7ea2633f1c6ab2d944348081c70db47ac2fc6424efb525dd930c"

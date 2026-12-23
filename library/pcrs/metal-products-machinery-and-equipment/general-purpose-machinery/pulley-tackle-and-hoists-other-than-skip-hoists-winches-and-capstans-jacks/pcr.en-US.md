@@ -57,7 +57,7 @@ Quantity basis — Measured mass of one complete factory-tested product in its d
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh or derive from traceable component and packaging mass records the complete unit in the declared factory-gate state; do not substitute rated lifting capacity for product mass. |
-| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ; disclose voltage, grid geography, supplier mix, and whether losses to the site meter are included. |
+| `electricity_energy_conversion` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ; disclose voltage, grid geography, supplier mix, and whether losses to the site meter are included. |
 | `gas_volume_conditions` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record the metered or invoiced volume and its reference temperature, pressure, and dry/wet basis; do not combine different gases. |
 | `liquid_mass_conversion` | process water, cleaning wastewater, lubricating oil, hydraulic fluid and diesel fuel | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records; if volume is converted to mass, retain measured or supplier-specific density and its reference conditions. |
 | `allocation_meter_basis` | shared foreground meters and batch records | Quantity appropriate to the atomic flow | declared row unit | Allocate only after documented subdivision is impracticable and retain the physical driver, denominator, production period, and reconciliation to the site total. |
@@ -152,7 +152,7 @@ Record primary aluminium-alloy sheet only for variants that consume this receive
 Record electricity used by cutting, forming, machining, grinding, local extraction, and directly attributable auxiliaries.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -275,7 +275,7 @@ Record uncaptured particulate matter released to air from cutting, grinding, mac
 Record electricity used by welding equipment, positioners, fume extraction, and directly attributable joining auxiliaries.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -353,7 +353,7 @@ Record uncaptured welding and thermal-cutting particulate matter released to air
 Record electricity used by cleaning, pumping, ventilation, paint application, curing, and directly attributable treatment equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -523,7 +523,7 @@ Require a motor matching the actual equipment, supplier, rated power and drive t
 Record electricity used by assembly tools, fluid-fill systems, controls commissioning, test benches, static/dynamic tests, and directly attributable auxiliaries.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

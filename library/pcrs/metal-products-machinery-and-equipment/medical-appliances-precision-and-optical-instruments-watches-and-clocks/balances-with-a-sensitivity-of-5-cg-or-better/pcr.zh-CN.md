@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_item_count` | 参考产品与合格输出 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 将清单归一化为一台检验合格的完整天平。不合格品单独记录，不计入分母。 |
 | `component_mass_basis` | 材料、部件、包装及废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按采购产品状态一致采用干基或交付状态质量；披露会实质影响质量平衡的涂层、水分、内衬和未纳入附件。 |
-| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始单位，按 1 kWh = 3.6 MJ 换算，并披露电压等级、电网地域及是否包括场内损耗。 |
+| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始单位，按 1 kWh = 3.6 MJ 换算，并披露电压等级、电网地域及是否包括场内损耗。 |
 | `sensitivity_threshold` | 产品识别 | 质量增量 | cg 和 mg | 核实申明感量不劣于 5 cg；使用 5 cg = 50 mg = 0.05 g 的精确恒等式，除非解释其关系，不得用分度值、检定分度值或鉴别阈替代感量。 |
 
 ## 5. 系统边界
@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 记录前景场址用于制造、装配、调整、预热和验收测试的计量外购电力；共享建筑负荷按已申明规则分配。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：代表性制造期内可归属于报告产品的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

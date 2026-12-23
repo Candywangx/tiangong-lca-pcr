@@ -60,7 +60,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品和归一化分母 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 称量或计算声明轮机范围的验收净质量。运输包装和工装不计入分母，但在发运时转移或耗用的应保留为清单投入。 |
 | `material_mass_basis` | 外购金属、耗材、产品和废物 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 一致记录干基或供货态质量，披露留存流体和涂层质量，并将每项数量归一化至 1,000 kg 参考产品净质量。 |
-| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 分配前保留原始计量电量；按恒等关系 1 kWh = 3.6 MJ 换算，并披露电压、电网组合、地域和输配损耗。 |
+| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 分配前保留原始计量电量；按恒等关系 1 kWh = 3.6 MJ 换算，并披露电压、电网组合、地域和输配损耗。 |
 | `gas_volume_basis` | 天然气、工业氧气和 UUID 尚未解决的工业氩气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 在声明的温度、压力和湿度参考条件下报告气体计量体积；不得合并不同气体，也不得在没有成分和密度依据时换算为质量。 |
 | `mass_balance_check` | 材料制造和最终装配 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在同一产品订单基准上核对验收产品质量、留存耗材、退料、实测工艺废钢及其他单独记录的输出。 |
 
@@ -141,7 +141,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 验收轮机净质量。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：产品订单的独立计量用电，或按因果驱动分配的车间实测用电
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -346,7 +346,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 验收轮机净质量。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：产品订单的独立计量装配试验用电，或按因果驱动分配的实测用电
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

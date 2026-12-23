@@ -53,7 +53,7 @@ Product and gate — The mass of conforming `finished_tank_output` released by `
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | `finished_tank_output` and all normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net mass of one conforming finished product after draining test water and excluding temporary transport fixtures; normalize all rows to 1 kg of this mass. |
-| `electricity_energy` | `forming_electricity`, `joining_electricity`, `finishing_electricity`, `inspection_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 3.6 MJ/kWh; disclose voltage level, grid/on-site supply split, and allocation of shared meters. |
+| `electricity_energy` | `forming_electricity`, `joining_electricity`, `finishing_electricity`, `inspection_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 3.6 MJ/kWh; disclose voltage level, grid/on-site supply split, and allocation of shared meters. |
 | `gas_reference_conditions` | `welding_argon` | Volume | m3 | Record delivered argon at the supplier or meter reference temperature and pressure; do not combine argon with carbon dioxide or another shielding gas, and disclose any conversion from cylinder mass. |
 | `water_mass_basis` | `surface_treatment_water`, `hydrotest_water`, and related wastewater rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record makeup water crossing the foreground boundary; if measured as volume, apply a documented density and reference condition, and distinguish reused internal water from new input. |
 | `coating_as_supplied_mass` | `epoxy_coating` | Mass | kg | Record the as-supplied formulated coating mass and separately disclose solids fraction, mixed components, solvent/water content, and cured coating retained on the product; do not report only dry film mass as purchased coating. |
@@ -130,7 +130,7 @@ Record purchased aluminium plate crossing the factory boundary when the declared
 Record electrical energy used for cutting, rolling, bending, pressing, machining, grinding, and associated local extraction in this process.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured process-meter electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -238,7 +238,7 @@ Record gaseous argon only when it crosses the boundary as a separately supplied 
 Record electricity for welding power sources, positioning, local extraction, and joining-related equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured joining-area electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -286,7 +286,7 @@ Record total PM10 released after the documented capture and control system. Sele
 Record electricity used by surface-preparation, bath circulation, ventilation, coating application, and curing equipment when this process is included.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured finishing-line electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -394,7 +394,7 @@ Record new process water supplied for a hydrostatic leak or integrity test only 
 Record electricity used by inspection, non-destructive testing, test pumps, draining, and product-release equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured inspection-area electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

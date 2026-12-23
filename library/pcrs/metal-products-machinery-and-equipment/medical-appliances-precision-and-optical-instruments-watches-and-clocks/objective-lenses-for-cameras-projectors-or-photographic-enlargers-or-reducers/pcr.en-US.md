@@ -55,7 +55,7 @@ Product and gate — Accepted output `assembly_objective_lens` from `objective_l
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and all mass-normalized rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize every foreground amount to 1 kg of accepted, finished objective-lens assemblies; exclude shipping pallets and tertiary transport packaging from the denominator. |
-| `electricity_energy` | Purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter values and conversion records; convert kWh to MJ using 1 kWh = 3.6 MJ and report delivered electricity at the facility boundary. |
+| `electricity_energy` | Purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter values and conversion records; convert kWh to MJ using 1 kWh = 3.6 MJ and report delivered electricity at the facility boundary. |
 | `water_mass` | Process-water rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement; when volume is metered, retain volume, temperature, density source, and the conversion to kg. |
 | `batch_mass_balance` | Material, intermediate, product, reject, and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use dry mass for solid materials unless the purchased or waste flow is explicitly a solution or slurry; record moisture or solids content for wet wastes. |
 
@@ -276,7 +276,7 @@ Record optical-grade cyclic olefin copolymer resin only when that polymer route 
 Record metered delivered electricity for drying, molding, mold-temperature control, inspection, and allocated process support.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -386,7 +386,7 @@ Record magnesium fluoride only when the declared coating recipe uses it; other t
 Record metered delivered electricity for cleaning, drying, vacuum generation, deposition, environmental control, and inspection allocated to this process.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -466,7 +466,7 @@ Record aluminium-magnesium alloy only for product families whose in-house machin
 Record metered delivered electricity for machining, molding, cleaning, inspection, extraction, and allocated process support.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -576,7 +576,7 @@ Record formulated epoxy adhesive only when used to secure optical or mechanical 
 Record metered delivered electricity for cleaning, assembly, alignment, focus or aperture checks, optical testing, environmental control, and packaging allocated to this process.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

@@ -54,7 +54,7 @@ Product and gate — Net accepted output mass from `part_manufacturing` normaliz
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | accepted reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass of accepted finished parts. Exclude distribution packaging, rejected parts and production scrap from reference output mass. |
 | `mu_material_mass` | material inputs and waste outputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert purchasing, issue and waste records to dry or as-received mass consistently; disclose moisture, coatings or contamination when material. |
-| `mu_electricity` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; do not mix upstream generation losses into foreground metered use. |
+| `mu_electricity` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; do not mix upstream generation losses into foreground metered use. |
 | `mu_gas_volume_to_mass` | carbon dioxide shielding gas | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer supplier mass records. A volume-to-mass conversion requires documented gas composition, pressure, temperature and reference conditions. |
 
 ## 5. System Boundary
@@ -142,7 +142,7 @@ Record separately when PA6 granulate crosses the boundary for moulded parts; dec
 Record metered electricity consumed by the included production operations and allocated facility loads.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered process electricity plus consistently allocated shared-site electricity, converted under `mu_electricity`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

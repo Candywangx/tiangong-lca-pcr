@@ -157,7 +157,7 @@ sync_with: pcr.en-US.md
 外购电力供应场内内容母版制作、注塑、溅射、固化、印刷、检验以及已分配的辅助设备。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分配至批次的外购电力计量值，扣除单独计量的排除作业
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

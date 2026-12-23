@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | `finished_tank_output` 及所有归一化清单行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 排尽试验水并排除临时运输工装后，确定一台合格成品的净质量；所有清单行归一化至该质量的 1 kg。 |
-| `electricity_energy` | `forming_electricity`、`joining_electricity`、`finishing_electricity`、`inspection_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表记录的电能，并按 3.6 MJ/kWh 将 kWh 换算为 MJ；披露电压等级、电网/现场供电拆分以及共用电表的分配。 |
+| `electricity_energy` | `forming_electricity`、`joining_electricity`、`finishing_electricity`、`inspection_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表记录的电能，并按 3.6 MJ/kWh 将 kWh 换算为 MJ；披露电压等级、电网/现场供电拆分以及共用电表的分配。 |
 | `gas_reference_conditions` | `welding_argon` | Volume | m3 | 按供应商或仪表规定的参考温度和压力记录氩气；不得把氩气与二氧化碳或其他保护气合并，并披露从气瓶质量进行的任何换算。 |
 | `water_mass_basis` | `surface_treatment_water`、`hydrotest_water` 及相关废水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录跨越前景边界的补充水；若按体积计量，应采用有文件依据的密度和参考条件，并区分内部回用水与新增投入水。 |
 | `coating_as_supplied_mass` | `epoxy_coating` | Mass | kg | 记录按供货状态计量的配方涂料质量，并分别披露固体分、混合组分、溶剂/水含量和留在产品上的固化涂层；不得仅以干膜质量代表外购涂料。 |
@@ -130,7 +130,7 @@ sync_with: pcr.en-US.md
 记录本过程中切割、卷制、弯曲、冲压、机加工、打磨及其局部抽风所用电能。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程电表实测电量，或采用有文件依据的方法从共用电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -238,7 +238,7 @@ sync_with: pcr.en-US.md
 记录焊接电源、定位、局部抽风和连接相关设备用电。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：连接工位实测电量，或采用有文件依据的方法从共用电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -286,7 +286,7 @@ sync_with: pcr.en-US.md
 纳入本过程时，记录表面预处理、槽液循环、通风、涂料施工和固化设备用电。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：精整生产线实测电量，或采用有文件依据的方法从共用电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -394,7 +394,7 @@ sync_with: pcr.en-US.md
 记录检验、无损检测、试验泵、排水和产品放行设备所用电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：检验区域实测电量，或采用有文件依据的方法从共用电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

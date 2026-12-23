@@ -55,7 +55,7 @@ Product and gate — The reference flow is the accepted complete reactor output 
 | `mu_reference_item` | Reference product and accepted output | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count only complete unloaded reactors accepted under the declared product configuration. Report gross accepted product mass separately as a required qualifier; do not convert a power plant, reactor part or fuel element into an item of reference product. |
 | `mu_mass` | Solid materials, liquid water, liquid wastes, scrap and direct carbon dioxide | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use calibrated mass records or a documented density conversion. State the density, temperature and composition when converting process water or wastewater volume to mass, and prevent double counting of internal intermediate transfers. |
 | `mu_gas_volume` | Natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered volume and declare pressure, temperature and reference conditions. Convert supplier or meter units to the declared m3 basis without combining the two gases. |
-| `mu_electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy by process. Convert kWh to MJ using 3.6 MJ per kWh; do not add upstream grid emissions as foreground elementary exchanges. |
+| `mu_electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy by process. Convert kWh to MJ using 3.6 MJ per kWh; do not add upstream grid emissions as foreground elementary exchanges. |
 | `mu_component_count` | Control-rod drive mechanisms | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count accepted installed mechanisms and identify the design-specific mechanism type. If mass is also available, retain it as supporting foreground data rather than replacing the item count. |
 
 ## 5. System Boundary
@@ -131,7 +131,7 @@ Record qualified flux-cored welding wire only when this consumable is used on pr
 Record metered electricity consumed by cutting, forming, machining, welding, heat-treatment auxiliaries, inspection and supporting equipment in this process.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -293,7 +293,7 @@ Record qualified flux-cored welding wire only when used for the declared interna
 Record metered electricity consumed by internals forming, machining, welding, heat treatment, cleaning, inspection and supporting equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -444,7 +444,7 @@ Record accepted control-rod drive mechanisms installed in the reference reactor.
 Record metered electricity used for final assembly, cleanliness control, pressure/seal/electrical/functional tests and supporting equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

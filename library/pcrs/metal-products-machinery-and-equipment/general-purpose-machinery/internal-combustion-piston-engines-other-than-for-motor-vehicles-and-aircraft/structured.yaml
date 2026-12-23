@@ -90,7 +90,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Retain meter readings in kWh and convert to MJ using 1 kWh = 3.6 MJ; disclose voltage level, grid geography, on-site generation, imported electricity, and separately measured exported or recovered test power."
   - id: gas_volume_basis
@@ -236,7 +236,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record imported electricity for machine tools, pumps, mist collection, washing, and process-local auxiliaries assigned to machining. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered machining electricity, or documented machine-time allocation of site electricity"
@@ -426,7 +426,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record imported electricity for cleaning, assembly tools, filling, ventilation, and process-local auxiliaries assigned to this process. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered assembly electricity, or documented production-time allocation of site electricity"
@@ -579,7 +579,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record imported electricity for dynamometers, pumps, controls, ventilation, and test-cell auxiliaries. Record exported or recovered dynamometer power separately and do not net it without disclosure. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered imported test-cell electricity; exported or recovered electricity is not deducted from this input"
@@ -988,7 +988,7 @@ data_sources:
     used_for: "Factory-test fuel/work records and exhaust-constituent mass measurement or calculation method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:735d11173c606d792e7ca7faa4352c6335e3b427dc94ee8a6e8ccfc3cc55ff13"
+  source_sha256: "sha256:5f2413f8b34be75a412462bbad13f273dc99bc4b4859e89d601333a580509bfd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6540"
@@ -1039,15 +1039,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36455"
+    - unit_id: "normative_36572"
       family: "allocation"
       span:
         start:
-          offset: 36455
+          offset: 36572
           line: 639
           column: 1
         end:
-          offset: 37657
+          offset: 37774
           line: 648
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Prefer subdivision, submetering, engine-family production records, and direct mass tracking so that allocation is avoided. |  |\n| `allocation_shared_operations` | shared machining, assembly, and utilities | If direct measurement is unavailable, allocate shared machine electricity by recorded machine time and rated or metered load, cleaning by bath throughput or treated mass, and assembly utilities by production time; disclose the selected driver and sensitivity. |  |\n| `allocation_scrap` | metal chips and other wastes | Report waste output at the point it leaves the foreground system. Do not subtract scrap sale revenue or avoided primary-material burdens from the foreground inventory; any recycling credit belongs to a separately declared downstream modelling convention. |  |\n| `allocation_test_power` | dynamometer energy | Keep imported electricity, recovered shaft energy, and exported electricity as separate exchanges. Do not silently net recovered or exported energy against test-cell imports. | `us-epa-40-cfr-1065-15` |\n\n"
@@ -1067,11 +1067,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36455
+              offset: 36572
               line: 639
               column: 1
             end:
-              offset: 36495
+              offset: 36612
               line: 639
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1087,15 +1087,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47893"
+    - unit_id: "normative_48010"
       family: "validation"
       span:
         start:
-          offset: 47893
+          offset: 48010
           line: 686
           column: 1
         end:
-          offset: 49807
+          offset: 49924
           line: 698
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_product_identity` | reference flow | Fail the data package if the product is a motor-vehicle engine, aircraft engine, gas turbine, complete generating set, or parts-only output, or if required engine qualifiers are absent. | `un-cpc-3-0-structure-2025` |\n| `validation_reference_amount` | reference product | Confirm that accepted complete-engine net mass equals exactly 1,000 kg after normalization and excludes transport packaging. |  |\n| `validation_internal_transfers` | internal intermediates | Require paired internal output and input amounts to agree for each transfer identity after documented rejection, rework, and stock adjustments. |  |\n| `validation_material_reconciliation` | material and waste rows | Reconcile major metal inputs with product, chips, rejected parts, and stock changes; investigate and disclose residual imbalance rather than forcing closure. |  |\n| `validation_test_applicability` | test fuels and emissions | For every hot-tested engine family, require its concrete fuel row, duty-cycle/test identifier, test burden, and each constituent required or measured by the declared method; for no-hot-test routes, require documented not-applicable evidence. | `eu-regulation-2016-1628`; `us-epa-40-cfr-1065-15` |\n| `validation_uuid_semantics` | UUID-bearing rows | Confirm public state-100 flow identity, flow type, classification, property, unit group, product state, geography, technology, and general comment before publication; unresolved generic and internal flows remain explicit blockers to publication, not permission to use a proxy. |  |\n| `validation_ranges` | important flows | Treat missing external ranges as declared evidence needs and use collected foreground values; do not create a numeric range from one case, snippets, or incompatible source boundaries. |  |\n\n"
@@ -1115,11 +1115,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47893
+              offset: 48010
               line: 686
               column: 1
             end:
-              offset: 47915
+              offset: 48032
               line: 686
               column: 23
           text: "## 9. Validation Rules"
@@ -1191,144 +1191,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_36455"
+      unit_id: "normative_36572"
       source_span:
         start:
-          offset: 36568
+          offset: 36685
           line: 643
           column: 1
         end:
-          offset: 36745
+          offset: 36862
           line: 643
           column: 178
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_36455"
+      unit_id: "normative_36572"
       source_span:
         start:
-          offset: 36746
+          offset: 36863
           line: 644
           column: 1
         end:
-          offset: 37089
+          offset: 37206
           line: 644
           column: 344
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_36455"
+      unit_id: "normative_36572"
       source_span:
         start:
-          offset: 37090
+          offset: 37207
           line: 645
           column: 1
         end:
-          offset: 37403
+          offset: 37520
           line: 645
           column: 314
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_test_power"
       identity_kind: "explicit"
-      unit_id: "normative_36455"
+      unit_id: "normative_36572"
       source_span:
         start:
-          offset: 37404
+          offset: 37521
           line: 646
           column: 1
         end:
-          offset: 37655
+          offset: 37772
           line: 646
           column: 252
     - pointer: "/validation_rules/0"
       rule_id: "validation_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 47988
+          offset: 48105
           line: 690
           column: 1
         end:
-          offset: 48256
+          offset: 48373
           line: 690
           column: 269
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 48257
+          offset: 48374
           line: 691
           column: 1
         end:
-          offset: 48440
+          offset: 48557
           line: 691
           column: 184
     - pointer: "/validation_rules/2"
       rule_id: "validation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 48441
+          offset: 48558
           line: 692
           column: 1
         end:
-          offset: 48650
+          offset: 48767
           line: 692
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validation_material_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 48651
+          offset: 48768
           line: 693
           column: 1
         end:
-          offset: 48880
+          offset: 48997
           line: 693
           column: 230
     - pointer: "/validation_rules/4"
       rule_id: "validation_test_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 48881
+          offset: 48998
           line: 694
           column: 1
         end:
-          offset: 49240
+          offset: 49357
           line: 694
           column: 360
     - pointer: "/validation_rules/5"
       rule_id: "validation_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 49241
+          offset: 49358
           line: 695
           column: 1
         end:
-          offset: 49574
+          offset: 49691
           line: 695
           column: 334
     - pointer: "/validation_rules/6"
       rule_id: "validation_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 49575
+          offset: 49692
           line: 696
           column: 1
         end:
-          offset: 49805
+          offset: 49922
           line: 696
           column: 231
   diagnostics:
@@ -1358,26 +1358,26 @@ normative_context:
           column: 274
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36455"
+      unit_id: "normative_36572"
       source_span:
         start:
-          offset: 36455
+          offset: 36572
           line: 639
           column: 1
         end:
-          offset: 36495
+          offset: 36612
           line: 639
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47893"
+      unit_id: "normative_48010"
       source_span:
         start:
-          offset: 47893
+          offset: 48010
           line: 686
           column: 1
         end:
-          offset: 47915
+          offset: 48032
           line: 686
           column: 23
 projection_metadata:
@@ -1387,5 +1387,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:735d11173c606d792e7ca7faa4352c6335e3b427dc94ee8a6e8ccfc3cc55ff13"
-  generated_content_sha256: "sha256:cd23fd1551a67a3b053b5dac1fc3ba22369cf35a81eb478afb005fe33aa961c6"
+    sha256: "sha256:5f2413f8b34be75a412462bbad13f273dc99bc4b4859e89d601333a580509bfd"
+  generated_content_sha256: "sha256:0c1a3b9d018796e6b7a7bc03d810af04ed4b00f66df4bd1bce7e54e37eefeaeb"

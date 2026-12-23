@@ -53,7 +53,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品及按质量归一化的材料行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量干燥的可销售带刺丝净重，不含托盘和捆扎带；所有清单行按 1,000 kg 净产品归一化。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按来源和电压保留电表记录；按 1 kWh = 3.6 MJ 转换为 MJ，且不得把上游发电排放计作前景直接排放。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按来源和电压保留电表记录；按 1 kWh = 3.6 MJ 转换为 MJ，且不得把上游发电排放计作前景直接排放。 |
 | `gas_reference_conditions` | 天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明结算或标准温度和压力，并在归一化前把实测体积换算至声明的参考条件。 |
 | `water_mass_conversion` | 工艺用水 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先进行质量计量；按体积计量时，保留体积记录，并用有文件证明的计量条件下密度计算质量。 |
 | `chemical_solution_basis` | 盐酸和助镀化学品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告交付溶液或产品质量，并单独声明浓度和再生成分；不得混用活性物质质量与溶液质量。 |
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 带刺丝净产品。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：换算为 MJ 并分配给声明产品路线的外购计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

@@ -53,7 +53,7 @@ Product and gate — The functional unit is realized by 1 kg of the finished ref
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | finished reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net dry mass after final processing, exclude shipment packaging, and normalize exchanges to 1 kg conforming output. |
-| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record delivered electricity by process; multiply kWh by 3.6 to obtain MJ and disclose shared-meter allocation. |
+| `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Record delivered electricity by process; multiply kWh by 3.6 to obtain MJ and disclose shared-meter allocation. |
 | `water_mass` | process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer mass; if volume is metered, use documented density for measured conditions and retain raw volume. |
 | `gas_volume` | natural gas or oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Declare pressure, temperature and standard/reference-condition conversion for delivered gas volume. |
 | `material_and_waste_mass` | material, packaging and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use net mass at the process boundary; state moisture or solution concentration when material. |
@@ -177,7 +177,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 Record this atomic exchange only when it crosses the declared foreground process boundary.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -347,7 +347,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 Record this atomic exchange only when it crosses the declared foreground process boundary.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -425,7 +425,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 Record this atomic exchange only when it crosses the declared foreground process boundary.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -518,7 +518,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 Record this atomic exchange only when it crosses the declared foreground process boundary.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

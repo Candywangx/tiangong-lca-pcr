@@ -55,7 +55,7 @@ Product and gate — The functional unit is realized by the single reference pro
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product mass after inspection and before sale packaging. Normalize the accepted lot and every inventory amount to exactly 1 kg of conforming reference product. |
-| `energy_unit_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity in its source unit and convert kWh to MJ using 1 kWh = 3.6 MJ; do not apply a fuel heating-value conversion. |
+| `energy_unit_conversion` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity in its source unit and convert kWh to MJ using 1 kWh = 3.6 MJ; do not apply a fuel heating-value conversion. |
 | `water_mass_conversion` | Process water | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records. If water is metered by volume, record measured volume, temperature or adopted density, and the conversion calculation; do not silently assume a density. |
 
 ## 5. System Boundary
@@ -157,7 +157,7 @@ Printing ink crosses the process boundary when the product label is printed on t
 Purchased electricity supplies content mastering performed on site, moulding, sputtering, curing, printing, inspection, and allocated auxiliary equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered purchased electricity assigned to the lot after subtracting separately metered excluded operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

@@ -57,7 +57,7 @@ Product and gate — The reference product flow below is the accepted net produc
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | accepted finished reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net accepted product mass on a calibrated balance. Exclude packaging unless the reference-flow qualifiers explicitly include it. Normalize all route inventory quantities to 1 kg net accepted product. |
-| `electricity_energy_conversion` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered electricity record and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not add upstream grid emissions as foreground elementary flows. |
+| `electricity_energy_conversion` | purchased electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered electricity record and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not add upstream grid emissions as foreground elementary flows. |
 | `water_mass_conversion` | product-water rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records. When water is metered by volume, convert using a documented density applicable to the measured temperature and water quality; retain the source volume and density evidence. |
 | `gas_reference_conditions` | gaseous natural gas and carbon-dioxide product rows | Volume or Mass as specified by the selected Tiangong flow | m3 or kg | For volume records disclose temperature, pressure, and whether the reading is actual or normalized volume. Do not substitute volume and mass without a composition- and condition-specific conversion. |
 
@@ -166,7 +166,7 @@ Record sodium hydroxide crossing the site boundary for route-controlled cleaning
 Record metered electricity for panel/device processing, clean-room support allocated to the route, assembly, testing, and rework.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -342,7 +342,7 @@ Record optical glass incorporated into the laser resonator or beam-conditioning 
 Record metered electricity for assembly, optical alignment, power-conversion tests, cooling tests, acceptance testing, and rework.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -469,7 +469,7 @@ Record printed wiring boards incorporated into instrument control, sensing, or r
 Record metered electricity for optical-component preparation, clean-room or controlled-space support allocated to the route, electronics integration, alignment, acceptance testing, and rework.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: route-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

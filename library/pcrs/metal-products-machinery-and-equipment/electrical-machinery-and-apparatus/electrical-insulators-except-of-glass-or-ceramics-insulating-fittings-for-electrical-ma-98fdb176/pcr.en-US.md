@@ -56,7 +56,7 @@ When constructing a foreground data package, every `Required qualifiers` item sh
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | Reference product and all mass-normalized inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Determine net saleable product mass after final testing and before separable packaging; normalize all process totals to 1 kg of accepted output. |
 | `separable_packaging_mass` | Corrugated boxes and wooden pallets | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report packaging separately from product mass and allocate reusable pallet mass by documented trips or another disclosed reuse rule. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered energy before normalization; if the source meter records kWh, convert using 1 kWh = 3.6 MJ and disclose the conversion. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered energy before normalization; if the source meter records kWh, convert using 1 kWh = 3.6 MJ and disclose the conversion. |
 | `gas_reference_conditions` | Gaseous natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record pressure and temperature reference conditions; do not combine volumes measured under different reference conditions without conversion. |
 | `wet_dry_mass_consistency` | Chemicals, wastewater, coatings, and compound inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | State whether mass is as supplied, dry solids, or active substance; use measured concentration and density for conversions and retain the laboratory or supplier evidence. |
 
@@ -170,7 +170,7 @@ Record silane coupling agent consumed for bonding the polymer housing to the cor
 Record purchased electricity metered or allocated to grinding, mixing, moulding, liner application, ventilation, and cure equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity or documented equipment-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -328,7 +328,7 @@ Record industrial oxygen used in on-site oxy-fuel cutting of metal stock. Apply 
 Record purchased electricity used by cutting, machining, forming, extraction, cleaning, and surface-treatment equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity or documented equipment-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -402,7 +402,7 @@ Record direct particles in the PM0.2-PM2.5 size fraction released to unspecified
 Record purchased electricity used for assembly, crimping, routine electrical/mechanical tests, marking, and packaging equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity or documented equipment-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

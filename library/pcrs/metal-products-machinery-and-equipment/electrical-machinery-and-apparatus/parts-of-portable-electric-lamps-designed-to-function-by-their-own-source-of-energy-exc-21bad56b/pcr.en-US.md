@@ -58,7 +58,7 @@ Product and gate — One kilogram of finished lighting-equipment part output `fi
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | Reference product and all mass-normalized exchanges | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize to the measured net mass of accepted saleable parts at factory-gate release. Exclude pallets, cartons, protective film, and other transport packaging from the reference mass. |
 | `batch_to_reference_mass` | Batch records | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg reference flow | Divide each batch exchange by accepted net product mass from the same batch or a documented representative aggregation period. Keep reject and rework mass separate from accepted output. |
-| `electricity_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not convert electricity to a mass basis. |
+| `electricity_energy_conversion` | Electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ. Do not convert electricity to a mass basis. |
 | `water_mass_conversion` | Process-water and cleaning-wastewater rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass measurement. If volume is metered, record temperature and density source and document the volume-to-mass conversion. |
 
 ## 5. System Boundary
@@ -119,7 +119,7 @@ Purchased aluminium sheet crosses the site boundary as the representative metal 
 Metered electricity for cutting, stamping, forming, machining and local extraction crosses the process boundary as electrical energy.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record submetered electricity or allocate a reconciled production-area meter by documented machine time for the declared batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -272,7 +272,7 @@ Fresh powder coating crossing into the booth is recorded separately from recover
 Electricity for pumps, ventilation, drying, powder application, recovery equipment and electric curing is recorded for the conditional process.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record submetered electricity or allocate a reconciled line meter by documented operating time and throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -365,7 +365,7 @@ The last applicable fabrication or finishing step supplies the product-specific 
 Electricity for dimensional, optical, coating, continuity or other declared release equipment is recorded separately from fabrication electricity.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Record submetered inspection electricity or allocate a reconciled test-area meter by documented inspection time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
