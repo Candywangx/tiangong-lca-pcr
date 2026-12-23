@@ -220,7 +220,9 @@ One actually delivered task of the declared banking function and extent, with sp
 
 Actual matching end-use AC for storage, processing, monitoring and assigned support, including readiness and unused capacity responsibility. Do not substitute this supply for DC, a different voltage or on-site generation; expand actual generator fuel/emissions separately when present.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately.
+
+- Selected flow: Electricity, alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Actual attributable native cohort quantity / Q; Actual matching end-use AC for storage, processing, monitoring and assigned support, including readiness and unused capacity responsibility. Do not substitute this supply for DC, a different voltage or on-site generation; expand actual generator fuel/emissions separately when present.
 - Value mode: Calculated value (`calculated_value`)

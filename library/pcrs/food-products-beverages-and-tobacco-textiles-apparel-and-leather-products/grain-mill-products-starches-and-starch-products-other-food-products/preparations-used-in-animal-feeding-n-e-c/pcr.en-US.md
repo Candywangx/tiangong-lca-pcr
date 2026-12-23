@@ -310,8 +310,10 @@ Electricity powers unloaders, conveyors, elevators, and silo auxiliaries; it is 
 
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity assigned to reception and conveying duty
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -453,8 +455,10 @@ Grinding is one of the dominant electrical duties of the mill and is metered or 
 
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or assigned grinding electricity per tonne ground
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -522,8 +526,10 @@ Batching scales, dosing augers, and mixers consume electricity metered or assign
 
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or assigned batching and mixing electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -615,8 +621,10 @@ The pellet press or extruder drive is the single largest electrical load of a pe
 
 Source basis — per 1,000 kg pelleted or extruded feed.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or assigned press electricity per tonne pelleted
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -684,8 +692,10 @@ Cooler fans, crumblers, and screens consume electricity; fines are returned to t
 
 Source basis — per 1,000 kg cooled feed.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or assigned cooling and screening electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -777,8 +787,10 @@ Bagging lines, palletisers, and bulk out-loading consume metered or assigned ele
 
 Source basis — per 1,000 kg compound feed output.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
-- Flow property / unit: Net calorific value / kWh
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered or assigned packaging and loading electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

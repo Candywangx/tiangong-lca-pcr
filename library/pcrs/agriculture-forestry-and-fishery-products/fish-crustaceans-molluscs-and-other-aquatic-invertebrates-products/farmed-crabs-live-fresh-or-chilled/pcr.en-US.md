@@ -195,8 +195,10 @@ This row covers electricity for pumps, aeration, oxygenation, filtration, lighti
 
 Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization.
 
-- Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`
-- Flow property / unit: Energy / kWh
+Use the AC input at the point of use. Record the actual supply, voltage and loss boundary separately. Exclude electricity already counted in a purchased service. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ.
+
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity or allocated electricity records for hatchery and nursery operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -362,30 +364,35 @@ Source basis — per 1,000 kg harvest-size crab output.
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### Grow-out electricity and fuel (`growout_electricity_and_fuel`)
+###### Grow-out — metered AC electricity (`growout_electricity`)
 
-This row records directly controlled electricity and fuel for pumps, aeration, oxygenation, water exchange, boats, lighting, site operations, and backup generation.
+Allocate pump, aeration, oxygenation, temperature control, filtration, lighting and equipment loads to the batch. Reconcile vessel and backup generator fuel separately. Source basis — per 1,000 kg harvest-size crab output. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg.
 
-Source basis — per 1,000 kg harvest-size crab output.
-
-- Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- Flow property / unit: Energy or fuel quantity / kWh, MJ, L, or kg
-- Amount rule: measured electricity, fuel, or allocated energy records for grow-out and fattening operations
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- Amount rule: Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
-- Basis kind: Fuel inventory (`fuel_inventory`)
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources: `asc-farm-standard-2025`
-- Range: Provisional grow-out energy screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 20000
-  - Unit: kWh-equivalent/1,000 kg harvest-size crab output
-  - Basis: broad first-pass directly controlled grow-out energy relative to harvest-size output
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Grow-out — diesel consumed (`growout_diesel`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_energy_and_fuel_records`
+- Sources: `asc-farm-standard-2025`
 
 ###### Health treatments, water-treatment chemicals, salt, lime, and oxygen (`health_treatments_chemicals_salt_lime_and_oxygen`)
 
@@ -551,15 +558,13 @@ Source basis — per 1,000 kg marketable reference product.
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### Pack-out electricity, fuel, ice, oxygen, and packaging (`packout_energy_ice_oxygen_and_packaging`)
+###### Final handling — metered AC electricity (`packout_electricity`)
 
-This row records electricity, fuel, ice, oxygen, baskets, boxes, bags, liners, labels, insulated containers, gel packs, pallets, and reusable container services used to prepare marketable crabs.
+Cover cooling, sorting and packing loads. Record any fuel by type and each basket, box, bag, liner, label, insulated container, gel pack and pallet separately when used. Source basis — per 1,000 kg marketable reference product. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg.
 
-Source basis — per 1,000 kg marketable reference product.
-
-- Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`; ice selected from site records
-- Flow property / unit: Energy, mass, or item count / kWh, kg, or item
-- Amount rule: measured pack-out energy, packaging, oxygen, and ice use; convert count to mass only with tare or supplier specifications
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- Amount rule: Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -567,14 +572,111 @@ Source basis — per 1,000 kg marketable reference product.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
 - Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
-- Range: Provisional pack-out material screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 2
-  - Unit: kg packaging, ice, oxygen, or equivalent material/kg reference product
-  - Basis: broad first-pass pack-out material mass relative to marketable crab product
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Final handling — shipping box (`packout_box`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Shipping box
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use the number of boxes by construction multiplied by the verified empty box mass. Exclude separately weighed liners and boxes supplied under a reusable container contract. Allocate owned reusable boxes over documented trips.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — shipping pallet (`packout_pallet`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Shipping pallet
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Allocate pallet tare by documented trips and lot share of each load. Exclude rented pallets already covered by service records.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — box liner (`packout_liner`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Box liner
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh liners by material or multiply the count by the documented tare per liner. Exclude liners already counted in box tare.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — cooling gel pack (`packout_gel_pack`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Cooling gel pack
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh sealed gel packs separately from water ice. Allocate reusable packs by recorded uses and exclude packs included in a cooling service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — purchased cooling ice (`packout_ice`)
+
+Applies only to purchased ice.
+
+- Selected flow: Purchased cooling ice
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Weigh purchased water ice issued to the lot, excluding meltwater counted elsewhere. For ice made on site, inventory the water and energy once instead.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — supplied gaseous oxygen (`packout_oxygen`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Use metered gas volume at declared conditions. Convert from mass only with documented gas density on the same pressure and temperature basis. Exclude electricity for on-site aeration.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
+
+###### Final handling — reusable container service (`packout_reuse`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Reusable container service
+- Flow property / unit: Use count / use
+- Amount rule: Record the number of contracted container uses and the return and cleaning boundary. Exclude container manufacture already covered by that service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_packaging_ice_oxygen_and_energy_records`
+- Sources: `codex-cxc-52-2003`, `asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -806,11 +908,11 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cp_biological_stocking_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | broodstock, larvae, megalopae, juveniles, seed crabs, soft-shell crabs, stocked crabs, and accepted transfer output | hatchery transfer, supplier invoice, fisher or collector declaration where legally allowed, stocking log, health certificate, batch sheet | species; batch id; life stage; supplier, hatchery, collector, or farm; count; mean size; mean mass where measurable; total mass; sex or maturity class where relevant; health status; biosecurity status; transfer date | supplier records, hatchery logs, transfer documents, stocking count, sampling and weighing. sum accepted counts and masses by batch; calculate mean size, survival, and transfer losses before harvest normalization | item, stage count, carapace width, and kg | each receipt, hatchery batch, nursery transfer, or stocking event | complete production batch or reporting year | supplier, hatchery, nursery, grow-out unit, pond, pen, cage, box, tank, or RAS module | per 1 kg reference flow | signed transfer records, sampling sheet, weighing record, health certificate, permit, or certification evidence |
 | `cp_feed_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry | live feed, formulated feed, trash fish, mollusc meat, broodstock feed, starter feed, and supplementary feed | feed issue log, supplier invoice, feed formulation, farm recipe, leftover record | feed product; feed type; wet/dry/as-fed basis; quantity issued; leftovers; feed source; marine ingredient fraction where relevant; batch id | feed inventory, supplier declarations, farm recipe, feeding logs. normalize net feed supplied to accepted stock, harvest-size output, and reference product; retain wet/dry/live-feed conversion basis | kg, g, L, item, or cyst count | each feed issue or batch summary | hatchery, nursery, grow-out, or fattening period | hatchery, nursery, pond, pen, cage, box, tank, or RAS module | per 1 kg reference flow | feed purchase records, supplier formulation, farm recipe, stock movement logs |
 | `cp_water_salinity_and_discharge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | controlled water intake, salinity, exchange, recirculation, live holding water, wastewater, and discharge | meter readings, pump logs, sensor records, water-quality tests, discharge permits | intake volume; make-up water; exchanged volume; recirculated volume; discharge volume; salinity; dissolved oxygen; water source; discharge route; treatment | meter, pump runtime calculation, sensor log, permit report, water management log. reconcile intake, exchange, recirculation, discharge, and retained water; normalize controlled water to process output and reference flow | m3, kg, ppt, kg O2, or test result unit | daily, batch, harvest lot, or reporting period | process-specific operation period | hatchery, nursery, grow-out, fattening unit, live holding, packhouse, and discharge point | per 1 kg reference flow | meter calibration, sensor records, permit report, water-quality monitoring record |
-| `cp_energy_and_fuel_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | electricity, fuel, aeration, pumping, oxygen generation, filtration, chilling, and non-fuel energy | meter reading, utility bill, fuel invoice, tank drawdown, submeter, equipment log | electricity use; fuel type; meter id; process allocation; operating hours; temperature-control service; vessel or pump use | utility bill, submeter, runtime allocation, equipment log, fuel invoice. allocate by metered subprocess first, then operating hours, water volume, biomass-time, or product mass | kWh, MJ, L, or kg | monthly, batch, or reporting period | reporting period and production batch overlap | farm, hatchery, nursery, grow-out unit, live holding area, packhouse, or directly controlled route | per 1 kg reference flow | utility bill, submeter records, fuel invoice, equipment log, allocation worksheet |
+| `cp_energy_and_fuel_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | electricity, fuel, aeration, pumping, oxygen generation, filtration, chilling, and non-fuel energy | meter reading, utility bill, fuel invoice, tank drawdown, submeter, equipment log | electricity use; fuel type; meter id; process allocation; operating hours; temperature-control service; vessel or pump use, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | utility bill, submeter, runtime allocation, equipment log, fuel invoice. allocate by metered subprocess first, then operating hours, water volume, biomass-time, or product mass | kWh, MJ, L, or kg | monthly, batch, or reporting period | reporting period and production batch overlap | farm, hatchery, nursery, grow-out unit, live holding area, packhouse, or directly controlled route | per 1 kg reference flow | utility bill, submeter records, fuel invoice, equipment log, allocation worksheet |
 | `cp_health_treatment_and_chemical_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | disinfectants, medicines, probiotics, salt, lime, oxygen, water-treatment chemicals, and health treatments | treatment log, veterinary or health plan, diagnosis record, purchase invoice, safety data sheet, permit record | product; active ingredient; quantity; concentration; target; diagnosis or purpose; treatment area; date; withdrawal or eligibility status | farm application log, health plan, supplier invoice, chemical inventory, permit report. normalize applied product or active ingredient to process output and reference product; retain non-eligible product segregation | kg, L, g active ingredient, or m3 gas | each application or treatment period | hatchery, nursery, grow-out, fattening, live holding, or pack-out period | treatment unit, pond, pen, cage, box, tank, RAS, storage area, or packhouse | per 1 kg reference flow | application record, diagnosis record, health plan, invoice, permit or certification evidence |
 | `cp_mortality_molt_residue_and_sludge_records` | broodstock_hatchery_nursery_and_stocking; growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout; delivery_to_declared_gate | mortalities, molts, shells, feed residue, sludge, rejects, wastewater, and delivery losses | mortality log, molting log, sludge record, reject sheet, waste manifest, recovery record | count; mass; reason; fate; date; culture unit; shell, molt, sludge, feed residue, wastewater, or reject category | farm log, hatchery log, packhouse reject record, weighing, waste contractor record. sum by fate and normalize to process output and reference product | item, kg, and m3 | event, batch, harvest lot, delivery route, or reporting period | full production batch, pack-out period, or delivery period | hatchery, nursery, grow-out unit, packhouse, waste handling route, or delivery route | per 1 kg reference flow | signed waste record, mortality log, molting log, sludge record, reject sheet, mass balance |
 | `cp_harvest_and_product_records` | growout_and_fattening_husbandry; harvest_live_holding_chilling_and_packout | harvest-size product, marketable reference product, off-grade product, and product state | harvest log, grading sheet, sales invoice, dispatch record, pack-out record | harvest date; culture unit; species; product state; whole or declared basis; grade; count; sex or maturity class; mass; destination | harvest weighing, grader records, live holding records, packhouse records, invoice. reconcile harvested input, marketable output, off-grade product, rejects, holding losses, and reference product | kg and item | each harvest, holding, or pack-out batch | declared production batch, harvest lot, or reporting period | harvest unit, live holding area, packhouse, and declared gate | per 1 kg reference flow | calibrated scale record, sales invoice, dispatch record, batch reconciliation |
-| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use | warehouse issue record, bill of materials, supplier invoice, weighing, submeter. convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | per 1 kg reference flow | supplier specification, packaging issue sheet, ice record, scale record |
+| `cp_packaging_ice_oxygen_and_energy_records` | harvest_live_holding_chilling_and_packout | boxes, baskets, bags, liners, labels, ice, gel packs, oxygenated packs, pallets, reusable containers, and pack-out energy | packaging issue log, ice production or purchase record, oxygen pack record, purchase invoice, bill of materials, energy meter | packaging item; material; item count; tare mass; capacity; reuse rate; ice or gel pack mass; oxygen pack; destination; energy use, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | warehouse issue record, bill of materials, supplier invoice, weighing, submeter. convert count to mass using tare or supplier data; allocate reusable packaging; normalize to reference product | kg, item, and kWh, m3, use | each pack-out batch or reporting period | pack-out and delivery preparation period | packhouse and dispatch area | per 1 kg reference flow | supplier specification, packaging issue sheet, ice record, scale record |
 | `cp_delivery_records` | delivery_to_declared_gate | diesel, vessel fuel, vehicle fuel, generator fuel, delivery service, delivered product, and delivery losses | fuel purchase, tank drawdown, vessel log, vehicle log, delivery log, dispatch note, receiving note | fuel type; quantity; route; vehicle or vessel; distance; load; live-holding or refrigeration service; delivery date; rejects; receiving gate | fuel invoice, tank gauge, vehicle or vessel log, GPS or route log, receiving record. normalize fuel or tonne-km to product mass; calculate delivery losses; avoid double counting supplier-delivered inputs | L, kg, MJ, tonne-km, and kg product | each trip, work event, delivery route, or reporting period | delivery period | directly controlled routes, vessels, vehicles, equipment, and declared gate | per 1 kg reference flow | fuel invoice, odometer, vessel log, delivery manifest, receiving note |
 
 ### Calculation Rules

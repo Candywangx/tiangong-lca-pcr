@@ -102,12 +102,12 @@ process_inventory:
       product:
         - row_id: grid_electricity_lv
           role: "Low-voltage grid electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current, low voltage"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
-          property_unit: "Net calorific value / MJ"
-          description: "Use this exchange only when site and provider records verify alternating current delivered by the grid at 220 V or 380 V to the final user, with medium-to-low voltage transformer losses and terminal distribution losses included in the supply boundary. Reconcile attributable readings with the supply meter. For another tier or unverified losses, retain the actual observations and leave the binding unresolved until a compatible identity is verified."
+            uuid: "61076dd1-4ccb-5298-89df-6a5d318f1eeb"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
+          description: "Use this exchange only when site and provider records verify alternating current delivered by the grid at 220 V or 380 V to the final user, with medium-to-low voltage transformer losses and terminal distribution losses included in the supply boundary. Reconcile attributable readings with the supply meter. For another tier or unverified losses, retain the actual observations and leave the binding unresolved until a compatible identity is verified. Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply."
           amount:
             expression: "Attributable metered electricity for the cohort divided by Q"
             value_mode: "calculated_value"
@@ -417,7 +417,7 @@ data_sources:
     used_for: "Multifunctionality, physical attribution, inventory evidence and data quality principles."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c823d561e4d4329e7dc02451f55d06cb9fe14f5a640452d2f75e9e6f81807d24"
+  source_sha256: "sha256:c3372dd2775904fca87425d4e0b0e4b5984f3045019b7de97753479472e7c4d6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6389"
@@ -468,16 +468,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16429"
+    - unit_id: "normative_16676"
       family: "allocation"
       span:
         start:
-          offset: 16429
-          line: 185
+          offset: 16676
+          line: 187
           column: 1
         end:
-          offset: 18013
-          line: 193
+          offset: 18260
+          line: 195
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_shared_site_loads | Site utilities and environmental management | Assign directly observed loads to their responsible order. For a shared load, subdivide by recorded meter or custody boundary first. Allocate the remaining common burden by a substantiated causal measure, reconcile all shares including idle or ineligible users to the recorded total and disclose uncertainty. Withhold a comparable result when a significant common burden lacks attribution evidence. | eu-env-footprint-2021 |\n| a_stock_and_rework | Held portions, rework and unsuccessful orders | Retain stock and its burdens with the originating or receiving order as documented. Internal movements cancel in the external balance. Count each incurred burden once and each first accepted portion once. Keep unsuccessful order burdens with their documented cause. A cohort with zero accepted mass has no per-kg result. | eu-env-footprint-2021 |\n| a_service_and_article | Conversion service, physical article and residuals | Assign order-attributable conversion burdens to the service. Keep the accepted article and other returns as physical custody transfers, with no second allocation to the same output or credit for transferring existing customer stock. Document separate beneficial outputs if present and resolve their boundary before comparing datasets. Enter waste treatment by actual destination and count its burden once. | unsd-cpc3-2025; scotts-formulation-agreement; eu-env-footprint-2021 |\n\n"
       headings:
@@ -496,12 +496,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16429
-              line: 185
+              offset: 16676
+              line: 187
               column: 1
             end:
-              offset: 16469
-              line: 185
+              offset: 16716
+              line: 187
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -516,16 +516,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26406"
+    - unit_id: "normative_26653"
       family: "validation"
       span:
         start:
-          offset: 26406
-          line: 222
+          offset: 26653
+          line: 224
           column: 1
         end:
-          offset: 28491
-          line: 231
+          offset: 28738
+          line: 233
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_order_eligibility | Order, fee and title | Require matched proof of distinct paid conversion, continual customer ownership and a complete lawfully marketed nonbiological finished article in the historical order. Reject merchant sale, title exceptions, packing-only records and ineligible article classes or services. | unsd-cpc3-2025; unsd-isic4-agrochemical; scotts-formulation-agreement; grotech-agrochemical-toll |\n| v_measured_reference | lawn_herbicide_toll_service; accepted_article_return | Require exactly one reference service of 1 kg, based on first authorized unique portions with observed net wet mass. Flag gross or packaged weights, duplicate acceptances, absent authorization and incomplete cohort matching. Withhold normalization for a nonpositive denominator. | scotts-formulation-agreement; eu-env-footprint-2021 |\n| v_boundary_reconcile | Custody, utilities, waste and direct release | Verify reconciliation of opening and closing stock, documented interperiod burdens and attributable shared loads. Check that each accepted portion entering the after-gate account has paired ledger entries and is absent from service closing stock. Require separate custody evidence for any physical movement. Keep external treatment, direct release and unresolved difference distinct. Prevent double counting of the service, physical custody and offsite treatment. | unsd-cpc3-2025; eu-env-footprint-2021 |\n| v_native_and_coverage | Exchange identities and published profile | Verify the documented electricity delivery voltage and loss boundary and the municipal tap water provider, location and delivery boundary before applying the two native utility bindings. Flag incompatible or missing native bindings, missing transfer or release evidence and incomplete observation coverage. Report the coverage separately from verified absence. Withhold a usable native foreground dataset claim until identities, amounts and required documentation are verified. | eu-env-footprint-2021 |\n\n"
       headings:
@@ -544,12 +544,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26406
-              line: 222
+              offset: 26653
+              line: 224
               column: 1
             end:
-              offset: 26428
-              line: 222
+              offset: 26675
+              line: 224
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -607,93 +607,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "a_shared_site_loads"
       identity_kind: "explicit"
-      unit_id: "normative_16429"
+      unit_id: "normative_16676"
       source_span:
         start:
-          offset: 16542
-          line: 189
+          offset: 16789
+          line: 191
           column: 1
         end:
-          offset: 17036
-          line: 189
+          offset: 17283
+          line: 191
           column: 495
     - pointer: "/allocation_rules/1"
       rule_id: "a_stock_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_16429"
+      unit_id: "normative_16676"
       source_span:
         start:
-          offset: 17037
-          line: 190
+          offset: 17284
+          line: 192
           column: 1
         end:
-          offset: 17454
-          line: 190
+          offset: 17701
+          line: 192
           column: 418
     - pointer: "/allocation_rules/2"
       rule_id: "a_service_and_article"
       identity_kind: "explicit"
-      unit_id: "normative_16429"
+      unit_id: "normative_16676"
       source_span:
         start:
-          offset: 17455
-          line: 191
+          offset: 17702
+          line: 193
           column: 1
         end:
-          offset: 18011
-          line: 191
+          offset: 18258
+          line: 193
           column: 557
     - pointer: "/validation_rules/0"
       rule_id: "v_order_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_26406"
+      unit_id: "normative_26653"
       source_span:
         start:
-          offset: 26501
-          line: 226
+          offset: 26748
+          line: 228
           column: 1
         end:
-          offset: 26922
-          line: 226
+          offset: 27169
+          line: 228
           column: 422
     - pointer: "/validation_rules/1"
       rule_id: "v_measured_reference"
       identity_kind: "explicit"
-      unit_id: "normative_26406"
+      unit_id: "normative_26653"
       source_span:
         start:
-          offset: 26923
-          line: 227
+          offset: 27170
+          line: 229
           column: 1
         end:
-          offset: 27337
-          line: 227
+          offset: 27584
+          line: 229
           column: 415
     - pointer: "/validation_rules/2"
       rule_id: "v_boundary_reconcile"
       identity_kind: "explicit"
-      unit_id: "normative_26406"
+      unit_id: "normative_26653"
       source_span:
         start:
-          offset: 27338
-          line: 228
+          offset: 27585
+          line: 230
           column: 1
         end:
-          offset: 27915
-          line: 228
+          offset: 28162
+          line: 230
           column: 578
     - pointer: "/validation_rules/3"
       rule_id: "v_native_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_26406"
+      unit_id: "normative_26653"
       source_span:
         start:
-          offset: 27916
-          line: 229
+          offset: 28163
+          line: 231
           column: 1
         end:
-          offset: 28489
-          line: 229
+          offset: 28736
+          line: 231
           column: 574
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -722,27 +722,27 @@ normative_context:
           column: 245
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16429"
+      unit_id: "normative_16676"
       source_span:
         start:
-          offset: 16429
-          line: 185
+          offset: 16676
+          line: 187
           column: 1
         end:
-          offset: 16469
-          line: 185
+          offset: 16716
+          line: 187
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26406"
+      unit_id: "normative_26653"
       source_span:
         start:
-          offset: 26406
-          line: 222
+          offset: 26653
+          line: 224
           column: 1
         end:
-          offset: 26428
-          line: 222
+          offset: 26675
+          line: 224
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -751,5 +751,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c823d561e4d4329e7dc02451f55d06cb9fe14f5a640452d2f75e9e6f81807d24"
-  generated_content_sha256: "sha256:7cf48d9bc8dd82a69ffd56aa40ffc01a069a618cb6c65d78bbdda6a6da4260f0"
+    sha256: "sha256:c3372dd2775904fca87425d4e0b0e4b5984f3045019b7de97753479472e7c4d6"
+  generated_content_sha256: "sha256:69ff503f301d588445f9f570b1c901ea0058a10029d7e92d1c674f64813dd192"

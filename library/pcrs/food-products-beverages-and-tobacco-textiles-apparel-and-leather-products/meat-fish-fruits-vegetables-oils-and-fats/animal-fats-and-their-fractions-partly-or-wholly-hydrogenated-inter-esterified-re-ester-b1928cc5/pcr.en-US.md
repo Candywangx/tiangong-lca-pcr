@@ -131,7 +131,9 @@ Record electricity used for unloading, heated storage, pumping, clarification, d
 
 Source basis — per 1,000 kg conforming final product.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered electricity or justified allocation from facility meters; retain original kWh and convert to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -338,7 +340,9 @@ Record electricity for agitation, compression, vacuum, pumping, cooling, control
 
 Source basis — per 1,000 kg hydrogenated intermediate.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -528,7 +532,9 @@ Record electricity for reaction, agitation, pumping, temperature control, vacuum
 
 Source basis — per 1,000 kg route-modified intermediate.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
@@ -745,7 +751,9 @@ Record electricity for pumps, filters, vacuum, cooling, deodorisation auxiliarie
 
 Source basis — per 1,000 kg conforming final product.
 
-- Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
+Retain the actual medium-voltage delivery point. This UUID applies only to verified 1–35 kV AC delivered to the user under a Chinese grid-average consumption mix. For other regions or suppliers, select a matching medium-voltage flow. Include distribution losses once.
+
+- Selected flow: Electricity, alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)

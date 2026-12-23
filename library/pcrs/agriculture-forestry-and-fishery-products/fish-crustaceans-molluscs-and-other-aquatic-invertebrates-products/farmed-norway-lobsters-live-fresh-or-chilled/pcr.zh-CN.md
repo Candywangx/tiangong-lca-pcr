@@ -188,8 +188,10 @@ sync_with: pcr.en-US.md
 
 原始记录基准　每个育苗或中间培育批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
 
-- 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`
-- 流属性/单位：Energy / kWh
+按用电点交流输入计量，另行记录实际供电方式、电压及损耗边界。排除已计入外购服务的电量。保留原始读数。以 MJ 表示时，仅对 kWh 读数按 1 kWh = 3.6 MJ 换算一次。
+
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：育苗和中间培育操作的计量或分配电力记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -347,15 +349,13 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 养成电力和燃料（`growout_electricity_and_fuel`）
+###### 养成 · 交流用电（`growout_electricity`）
 
-本行覆盖泵、曝气、供氧、过滤、冷却或加热、照明、监测、船舶、维护和场址巡检用电与燃料。
+按批次分摊泵送、曝气、增氧、温控、过滤、照明和设备用电。船舶和备用发电机燃料另行核对。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　按养成批次，并在归一化后折算到每 1,000 kg 市场化参考产品。
-
-- 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- 流属性/单位：Energy or fuel quantity / kWh, MJ, L, or kg
-- 数量规则：养成和管理的计量电力、燃料采购、船舶日志或分配能源记录
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -363,14 +363,21 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：`asc-farm-standard-2025`, `nephrops-hatchery-handbook-2019`
-- 数量范围：暂定养成能源筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：50000
-  - 单位：kWh or MJ-equivalent/1,000 kg marketable product
-  - 基准：相对市场化输出的宽泛首轮养成能源和燃料使用
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 养成 · 柴油消耗（`growout_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_energy_and_fuel_records`
+- 来源：`asc-farm-standard-2025`, `nephrops-hatchery-handbook-2019`
 
 ###### 健康、生物安全和水处理投入（`health_biosecurity_and_water_treatment_inputs`）
 
@@ -511,15 +518,13 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 活体暂养、冷藏和包装出货能源（`live_holding_chilling_and_packout_energy`）
+###### 出货处理 · 交流用电（`packout_electricity`）
 
-本行覆盖活体槽、泵、曝气、供氧、制冷、制冰、分级、包装和冷库用电与燃料。
+分摊暂养池泵、曝气、制冷、分级和包装用电。排除外购冰和外包冷却已含能源。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每 1,000 kg 市场化参考产品。
-
-- 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- 流属性/单位：Energy or fuel quantity / kWh, MJ, L, or kg
-- 数量规则：活体暂养、冷藏和包装出货的计量电力、燃料采购或分配能源记录
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -527,14 +532,21 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：`asc-farm-standard-2025`
-- 数量范围：暂定活体暂养和包装出货能源筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：20000
-  - 单位：kWh or MJ-equivalent/1,000 kg marketable product
-  - 基准：宽泛首轮活体暂养、冷藏和包装出货能源使用
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 出货处理 · 柴油消耗（`packout_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_energy_and_fuel_records`
+- 来源：`asc-farm-standard-2025`
 
 ##### 废物流
 
@@ -705,7 +717,7 @@ sync_with: pcr.en-US.md
 | `cp_feed_records` | `broodstock_hatchery_nursery_and_stocking`; `growout_and_burrow_husbandry` | feed, bait, live feed, natural-foraging claim | feed invoices, recipes, feeding logs, compartment records | feed type, supplier, batch, wet/dry/as-fed basis, live-feed counts, quantity, feeding date, target life stage, zero-added-feed evidence where claimed | collect from invoices, hatchery recipes, feed logs, and grow-out records。aggregate by feed type and basis, convert only with measured moisture or supplier data | kg, g, L, item, cyst count, compartment-month | each feeding event or batch summary | full production batch or reporting period | all feed and natural-foraging evidence for included production units | 每 1 kg 参考流 | invoice, recipe, feed log, natural-foraging system record, mass or count measurement |
 | `cp_substrate_shelter_and_culture_unit_records` | `growout_and_burrow_husbandry` | sediment, shelters, artificial burrows, compartments, tanks, density | culture-unit log, substrate issue record, cleaning log, maintenance record | substrate type, shelter type, item count, mass, area, volume, animal count, density, deployment date, cleaning or replacement date, fate | collect from culture-unit records, inventory logs, weighing, and cleaning records。allocate substrate and shelter service by culture unit, batch duration, or product mass | kg, item, m2, m3, animal count | each deployment, replacement, cleaning, or batch | full grow-out period | all grow-out culture units | 每 1 kg 参考流 | inventory record, culture-unit map, cleaning record, disposal record |
 | `cp_water_temperature_salinity_and_discharge_records` | all foreground processes | water, temperature, salinity, discharge, direct releases, escapes | water meter, pump log, salinity and temperature records, water-quality tests, discharge records, escape logs | intake volume, exchange volume, recirculation, temperature, salinity, dissolved oxygen where measured, effluent volume, nutrient or solids concentration, escape count | collect from meters, monitoring logs, laboratory tests, and incident records。normalize intake, discharge, and calculated loads to reference product; retain salinity and temperature basis | m3, kg, deg C, ppt, mg/L, kg load, item | at least per batch and when discharge or escape events occur | full production batch or reporting period | all controlled water systems and direct releases | 每 1 kg 参考流 | meter records, monitoring sheets, lab reports, incident reports |
-| `cp_energy_and_fuel_records` | all foreground processes | electricity, fuel, temperature control, vessel work, equipment | meter readings, invoices, vessel logs, fuel receipts, allocation records | energy carrier, quantity, meter id, equipment or process, date, allocation key, vessel trip, refrigeration or oxygenation link | collect from meters, invoices, fuel logs, and allocation worksheets。allocate by direct meter first, then equipment hours, biomass, compartment service, or batch duration | kWh, MJ, L, kg | monthly, per batch, or per trip | full production batch or reporting period | all energy and fuel used by included processes | 每 1 kg 参考流 | meter record, invoice, fuel receipt, vessel or equipment log |
+| `cp_energy_and_fuel_records` | all foreground processes | electricity, fuel, temperature control, vessel work, equipment | meter readings, invoices, vessel logs, fuel receipts, allocation records | energy carrier, quantity, meter id, equipment or process, date, allocation key, vessel trip, refrigeration or oxygenation link、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | collect from meters, invoices, fuel logs, and allocation worksheets。allocate by direct meter first, then equipment hours, biomass, compartment service, or batch duration | kWh, MJ, L, kg | monthly, per batch, or per trip | full production batch or reporting period | all energy and fuel used by included processes | 每 1 kg 参考流 | meter record, invoice, fuel receipt, vessel or equipment log |
 | `cp_treatment_biosecurity_and_health_records` | `growout_and_burrow_husbandry` | health, disinfectant, treatment, biosecurity | treatment logs, veterinary records, chemical invoices, health plans | product name, active ingredient, dose, quantity, target unit, diagnosis or reason, legal status, date, withdrawal or harvest eligibility | collect from treatment records, prescriptions, health plans, and invoices。aggregate by product and active ingredient, retain event purpose and legal status | kg, L, g active ingredient, m3 gas | each treatment event | full production batch or reporting period | all included culture units and holding systems | 每 1 kg 参考流 | treatment log, health plan, veterinary record, invoice |
 | `cp_mortality_molt_residue_and_sludge_records` | all foreground processes | mortality, molts, shells, sludge, culls, residues, rejects | mortality logs, grading records, cleaning logs, waste transfer notes | count, mass, life stage, process, reason, disposal route, recovery route, date | collect from mortality, cleaning, grading, and waste records。sum by residue type and route; calculate loss fraction against accepted or marketable mass | kg, item, m3 | each event or batch summary | full production batch or reporting period | all included production and handling units | 每 1 kg 参考流 | mortality log, waste note, weighing record, disposal certificate |
 | `cp_harvest_and_product_mass_records` | `growout_and_burrow_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest-size output, reference product, product grade | harvest records, grading logs, sales records, packing records | harvest date, species, count, net mass, size grade, product state, mortality, culls, packed mass, gate | collect from harvest weighing, grading, packing, and sales records。reconcile harvested, packed, rejected, and delivered mass before normalization | kg, item, count per kg | each harvest or packing lot | full production batch or reporting period | all product lots included in the reference flow | 每 1 kg 参考流 | scale ticket, packing record, sales note, batch reconciliation |

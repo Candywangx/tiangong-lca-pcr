@@ -244,12 +244,12 @@ process_inventory:
             ranges: []
         - row_id: workshop_electricity
           role: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current, low voltage"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
+            uuid: "61076dd1-4ccb-5298-89df-6a5d318f1eeb"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries."
+          description: "Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries. Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply."
           amount:
             expression: "Multiply attributable cohort kWh by 3.6, then divide by N for MJ per reference flow."
             value_mode: "calculated_value"
@@ -576,7 +576,7 @@ data_sources:
     used_for: "Foreground boundaries, cut-off, unit process accounting, allocation and documented representativeness."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c153874994336cf57fb8cee5afe1d01b3ecd22214596f9a0686892bdb0872f48"
+  source_sha256: "sha256:63251d1be97d9849e69f756ef86fb65cf75f878d4fcd7cf9121ee436d228653f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7665"
@@ -627,16 +627,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24145"
+    - unit_id: "normative_24353"
       family: "allocation"
       span:
         start:
-          offset: 24145
-          line: 313
+          offset: 24353
+          line: 315
           column: 1
         end:
-          offset: 25716
-          line: 321
+          offset: 25924
+          line: 323
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_cohort | assembly burdens and losses | Trace attributable activities to their original eligible unit or lot, including rejects, replacements, retesting and cancelled starts with incurred work. Group closed jobs only for compatible same-site and same-model assembly routes. Carry actual records from open jobs into their eventual cohort once. A closed cohort with zero acceptances is disclosed separately and has no per-item result. | eu-ilcd-general-lca |\n| allocation_shared | workshop electricity and common support | Subdivide with measured equipment intervals where practicable. For shared variable loads use observed equipment energy or logged time with measured load by operating state. Assign shared base loads with an evidenced physical driver over the same interval and reconcile the eligible share plus other work and unallocated amounts to the source meter. Use sensitivity analysis for a material driver assumption. | eu-ilcd-general-lca |\n| allocation_transfer | consigned inputs, returned articles and waste | Keep customer custody receipts and returns traceable to the declared service and its owner. They add no second service or co-product allocation. Attribute authorized waste and actual treatment without automatic recycling credit. Separately document an evidenced marketable co-product and apply the consuming study's disclosed multifunctionality method only where it exists. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -655,12 +655,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24145
-              line: 313
+              offset: 24353
+              line: 315
               column: 1
             end:
-              offset: 24185
-              line: 313
+              offset: 24393
+              line: 315
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -675,16 +675,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32354"
+    - unit_id: "normative_32562"
       family: "validation"
       span:
         start:
-          offset: 32354
-          line: 348
+          offset: 32562
+          line: 350
           column: 1
         end:
-          offset: 34149
-          line: 357
+          offset: 34357
+          line: 359
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_identity | service and declared unit | Reject an order without evidence of an identifiable fee, owner consignment of the principal board, required electronic parts and enclosure, and continuous owner title through the returned goods. Verify that the accepted article is a complete external regulated AC/DC adapter. An inspection record alone cannot establish eligibility. | unsd-cpc3-notes-2025; unsd-isic4-other-electrical; honor-prospectus-2020 |\n| validation_gate | accepted_adapter_assembly; completed_adapter_return | Join actual physical return and first positive owner acceptance to the same identified complete unit. Validate unique eligible keys and positive N. Reject any held, failed or duplicate unit counted as output. Report acceptance and physical return separately when they occur on different dates. | honor-prospectus-2020; eu-ilcd-general-lca |\n| validation_balance | electricity and physical outputs | Reconcile normalized exchanges to source units, activity intervals and the same denominator. Verify returns and waste as mutually exclusive terminal dispositions, and balance the case, board and complete article ledger within a disclosed measurement uncertainty. Record gaps and skip claims of completeness when evidence is missing. | eu-ilcd-general-lca |\n| validation_scope | consumption of dataset | Check that component upstream chains, separate transport, owner verification and waste treatment are each represented only once in the combined product model. Mark unresolved native identity or quantity evidence before consumption. Report site and time representativeness and any excluded environment compartments. | unsd-cpc3-notes-2025; eu-ilcd-general-lca |\n\n"
       headings:
@@ -703,12 +703,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32354
-              line: 348
+              offset: 32562
+              line: 350
               column: 1
             end:
-              offset: 32376
-              line: 348
+              offset: 32584
+              line: 350
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -766,93 +766,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_24353"
       source_span:
         start:
-          offset: 24258
-          line: 317
+          offset: 24466
+          line: 319
           column: 1
         end:
-          offset: 24726
-          line: 317
+          offset: 24934
+          line: 319
           column: 469
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_24353"
       source_span:
         start:
-          offset: 24727
-          line: 318
+          offset: 24935
+          line: 320
           column: 1
         end:
-          offset: 25222
-          line: 318
+          offset: 25430
+          line: 320
           column: 496
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_24145"
+      unit_id: "normative_24353"
       source_span:
         start:
-          offset: 25223
-          line: 319
+          offset: 25431
+          line: 321
           column: 1
         end:
-          offset: 25714
-          line: 319
+          offset: 25922
+          line: 321
           column: 492
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_32562"
       source_span:
         start:
-          offset: 32449
-          line: 352
+          offset: 32657
+          line: 354
           column: 1
         end:
-          offset: 32910
-          line: 352
+          offset: 33118
+          line: 354
           column: 462
     - pointer: "/validation_rules/1"
       rule_id: "validation_gate"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_32562"
       source_span:
         start:
-          offset: 32911
-          line: 353
+          offset: 33119
+          line: 355
           column: 1
         end:
-          offset: 33325
-          line: 353
+          offset: 33533
+          line: 355
           column: 415
     - pointer: "/validation_rules/2"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_32562"
       source_span:
         start:
-          offset: 33326
-          line: 354
+          offset: 33534
+          line: 356
           column: 1
         end:
-          offset: 33740
-          line: 354
+          offset: 33948
+          line: 356
           column: 415
     - pointer: "/validation_rules/3"
       rule_id: "validation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_32354"
+      unit_id: "normative_32562"
       source_span:
         start:
-          offset: 33741
-          line: 355
+          offset: 33949
+          line: 357
           column: 1
         end:
-          offset: 34147
-          line: 355
+          offset: 34355
+          line: 357
           column: 407
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -881,27 +881,27 @@ normative_context:
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24145"
+      unit_id: "normative_24353"
       source_span:
         start:
-          offset: 24145
-          line: 313
+          offset: 24353
+          line: 315
           column: 1
         end:
-          offset: 24185
-          line: 313
+          offset: 24393
+          line: 315
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32354"
+      unit_id: "normative_32562"
       source_span:
         start:
-          offset: 32354
-          line: 348
+          offset: 32562
+          line: 350
           column: 1
         end:
-          offset: 32376
-          line: 348
+          offset: 32584
+          line: 350
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -910,5 +910,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c153874994336cf57fb8cee5afe1d01b3ecd22214596f9a0686892bdb0872f48"
-  generated_content_sha256: "sha256:cdf65b4c70ce9a9e97b6af3adb46cb325fe33f89e946d5208ee612e7d9925656"
+    sha256: "sha256:63251d1be97d9849e69f756ef86fb65cf75f878d4fcd7cf9121ee436d228653f"
+  generated_content_sha256: "sha256:1666017bfe9a76d3aaab09f1a8bd9b4dc4f15342bd905b771068e5a4bf3776bf"

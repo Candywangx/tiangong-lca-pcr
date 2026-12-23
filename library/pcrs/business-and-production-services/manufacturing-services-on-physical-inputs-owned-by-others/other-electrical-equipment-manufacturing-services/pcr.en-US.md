@@ -195,7 +195,9 @@ Use for a single-use corrugated carton consumed by the workshop for this handbac
 
 Use where the verified delivered grid flow matches this low-voltage 220/380 V AC site supply. Meter real energy attributable to assembly, provider release checks and corrections. Verify the process provider's serving mix and location. Select a distinct verified flow for other site supply boundaries.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
+Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply.
+
+- Selected flow: Electricity, alternating current, low voltage `61076dd1-4ccb-5298-89df-6a5d318f1eeb`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Multiply attributable cohort kWh by 3.6, then divide by N for MJ per reference flow.
 - Value mode: Calculated value (`calculated_value`)

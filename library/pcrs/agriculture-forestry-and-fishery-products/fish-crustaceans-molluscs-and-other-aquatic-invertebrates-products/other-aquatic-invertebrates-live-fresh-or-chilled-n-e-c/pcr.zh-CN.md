@@ -99,15 +99,13 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 生产、捕捞、采集或接收投入 (`production_harvest_collection_or_receipt_inputs`)
+###### 生产或采集 · 交流用电（`production_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+仅计适用的生产、采集、上岸或接收路线。苗种、饲料、装备、养殖材料及其他供应商投入逐项单列，扣除来料已含负荷。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每个生产、捕捞、采集或接收批次，并在归一化后每 1,000 kg 可销售参考产品。
-
-- 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定种群、饲料、渔具、船舶服务、养殖材料、采集投入、水、冰、氧气或供应方投入按前景记录选择
-- 流属性/单位：燃料、能量、质量、体积、件数、时间或服务量 / L、kWh、MJ、kg、m3、item、h 或 service unit
-- 数量规则：按路线和批次计量或分配捕捞、采集、养殖、接收、渔具、水、燃料、电力、种群、饲料和上岸支持投入
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -115,14 +113,81 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_harvest_collection_and_receipt_records`
 - 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
-- 数量范围：路线投入暂定筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：10000
-  - 单位：L, kWh, MJ, kg, m3, item, h, or service unit/1,000 kg marketable product
-  - 基准：跨未另列明水生无脊椎动物产品的路线投入宽泛首轮检查
-  - 基准类型：过程输出（`process_output`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 生产或采集 · 柴油消耗（`production_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_production_harvest_collection_and_receipt_records`
+- 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
+
+###### 生产或采集 · 外购冷却冰（`production_ice`）
+
+仅在外购冷却冰时适用。
+
+- 选定流：外购冷却冰
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_production_harvest_collection_and_receipt_records`
+- 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
+
+###### 生产或采集 · 外供气态氧（`production_oxygen`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_production_harvest_collection_and_receipt_records`
+- 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
+
+###### 生产或采集 · 处理后工艺用水（`production_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_production_harvest_collection_and_receipt_records`
+- 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
+
+###### 生产或采集 · 外购船舶作业服务（`production_vessel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：外购船舶作业服务
+- 流属性/单位：时间 / h
+- 数量规则：按航次台账分摊船舶作业小时，扣除服务内含的燃料和人工。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_production_harvest_collection_and_receipt_records`
+- 来源：`fao-code-responsible-fisheries-1995`, `codex-cxc-52-2003`
 
 ##### Waste flows
 
@@ -209,15 +274,13 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
-###### 水、冰、电力、包装和活体暂养投入 (`water_ice_electricity_packaging_and_live_holding_inputs`)
+###### 出货处理 · 交流用电（`packout_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+分摊清洗、暂养、冷却和发运准备用电。以批次日志核对冷却和暂养时长。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每 1,000 kg 可销售参考产品。
-
-- 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`；路线特定冰、海水、氧气、容器、内衬、制冷剂服务或托盘按场址记录选择
-- 流属性/单位：质量、体积、能量或件数 / kg、m3、kWh 或 item
-- 数量规则：计量清洗或活体暂养水、冰、电力、氧气、包装、冷藏、容器和发运准备数量
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -225,14 +288,126 @@ sync_with: pcr.en-US.md
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
 - 来源：`codex-cxc-52-2003`
-- 数量范围：最终处理投入暂定筛选估计
-  - 范围角色：默认估计（`default_estimate`）
-  - 下限：0
-  - 上限：5000
-  - 单位：kg, m3, kWh, or item/1,000 kg marketable product
-  - 基准：水、冰、包装、活体暂养和冷藏投入的宽泛首轮检查
-  - 基准类型：参考流（`reference_flow`）
-  - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 出货处理 · 处理后工艺用水（`packout_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 运输包装箱（`packout_box`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：运输包装箱
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按箱体材质和结构分列箱数，乘以核实的空箱质量。扣除单独称重的内衬及周转服务已含的箱体。自有周转箱按有记录的使用次数分摊。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 运输托盘（`packout_pallet`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：运输托盘
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按有记录的周转次数及每次装载中本批货物的占比分摊托盘自重。排除服务记录已含的租赁托盘。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 箱内衬（`packout_liner`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：箱内衬
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按材质称量内衬，或以件数乘以有记录的单件皮重。扣除已计入箱体皮重的内衬。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 外购冷却冰（`packout_ice`）
+
+仅在外购冷却冰时适用。
+
+- 选定流：外购冷却冰
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 外供气态氧（`packout_oxygen`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 活体暂养海水（`packout_seawater`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：海水，用于保持（海洋水） `ba91a2e3-7142-4ca5-bcbb-88697b5999c0`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量暂养池新增海水，扣除循环量。体积按记录的盐度、温度与密度换算。同一水量不得再计为工艺用水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
+
+###### 出货处理 · 制冷剂维护服务（`packout_cold`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：制冷剂维护服务
+- 流属性/单位：服务次数 / service
+- 数量规则：按工单分摊本批维护服务次数。排除货运已含的作业，另购制冷剂按实际物质和质量单列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
+- 来源：`codex-cxc-52-2003`
 
 ##### Waste flows
 
@@ -293,15 +468,83 @@ sync_with: pcr.en-US.md
 
 ##### Product flows
 
-###### 交付燃料、电力、冰和温控支持 (`delivery_fuel_electricity_ice_and_temperature_control_support`)
+###### 交付运输 · 交流用电（`delivery_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+仅在声明的交付边界包含该运输段且实际使用本项时计入。按运单分摊制冷、活体维持及装载用电。记录距离、方式、载重率、返程、温度以及适用的暂养或储存条件。实际使用的防护材料及托盘服务逐项另列。按运输批次记录总量及运距。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　每 1,000 kg 已交付参考产品或 tonne-km。
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
 
-- 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定运输服务、冰、活体暂养水、氧气、制冷剂服务或可重复使用包装支持按场址记录选择
-- 流属性/单位：燃料、能量、质量、体积或运输服务 / L、MJ、kWh、kg、m3 或 tonne-km
-- 数量规则：仅当声明参考流交付超过上岸、接收、发运或包装场边界时纳入；记录距离、方式、装载率、活体或冷藏条件和相关返程物流
+###### 交付运输 · 柴油消耗（`delivery_diesel`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外购冷却冰（`delivery_ice`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：外购冷却冰
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按该批实际领用的外购水冰质量计，扣除已另计的融水。现场制冰时仅计一次制冰用水和能源。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外供气态氧（`delivery_oxygen`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：氧气 `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按声明状态下的计量气体体积核算。仅在同温压下有气体密度依据时由质量换算。排除现场曝气用电。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 活体暂养海水（`delivery_seawater`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：海水，用于保持（海洋水） `ba91a2e3-7142-4ca5-bcbb-88697b5999c0`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：计量暂养池新增海水，扣除循环量。体积按记录的盐度、温度与密度换算。同一水量不得再计为工艺用水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 外购货运服务（`delivery_freight`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：外购货运服务
+- 流属性/单位：货运周转量 / tonne-km
+- 数量规则：按外包运输分段，以货物吨数乘实际载货里程。记录运输方式、载重率、返程和温控。承运商已含的燃料和用电不得另计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -316,6 +559,34 @@ sync_with: pcr.en-US.md
   - 基准：交付纳入范围时的宽泛首轮交付活动检查
   - 基准类型：运输服务（`transport_service`）
   - 证据类型：推理估算（`reasoned_estimate`）
+
+###### 交付运输 · 制冷剂维护服务（`delivery_cold`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：制冷剂维护服务
+- 流属性/单位：服务次数 / service
+- 数量规则：按工单分摊本批维护服务次数。排除货运已含的作业，另购制冷剂按实际物质和质量单列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
+
+###### 交付运输 · 周转容器使用服务（`delivery_reuse`）
+
+仅在声明的交付边界包含该运输段且实际使用本项时计入。
+
+- 选定流：周转容器使用服务
+- 流属性/单位：周转次数 / use
+- 数量规则：记录合同约定的周转容器使用次数、返还及清洗边界。服务内含的容器制造不得另计。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：路线特定（`route_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_delivery_records`
 
 #### Outputs
 
@@ -360,11 +631,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_production_harvest_collection_and_receipt_records` | `production_harvest_collection_and_receipt` | route, species, harvest, collection, aquaculture, receipt, accepted lot | vessel log, collector log, farm log, landing note, receipt note, supplier invoice, permit, feed or stock record | species, route, area or site, gear or culture system, supplier, trip or batch, date, fuel, electricity, water, stock, feed, gross mass, rejected mass, accepted mass, landing or receipt site, n.e.c. justification | 航次、养殖场、接收、上岸、供应方、许可和称重记录。生产、采集、上岸或接收质量减剔除和损失，与已接受批次核对；归一化到可销售产出 | kg, L, kWh, MJ, item, date, area | 每个航次、生产批次、接收或上岸批次 | 完整报告期或声明季节/周期 | vessel, collector, farm, harvest area, landing site, supplier, or packhouse | 每 1 kg 参考流 | 上岸票据、称重记录、养殖日志、供应方记录、许可、发票和操作员签字 |
+| `cp_production_harvest_collection_and_receipt_records` | `production_harvest_collection_and_receipt` | route, species, harvest, collection, aquaculture, receipt, accepted lot、交流用电 | vessel log, collector log, farm log, landing note, receipt note, supplier invoice, permit, feed or stock record、电表记录 | species, route, area or site, gear or culture system, supplier, trip or batch, date, fuel, electricity, water, stock, feed, gross mass, rejected mass, accepted mass, landing or receipt site, n.e.c. justification、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 航次、养殖场、接收、上岸、供应方、许可和称重记录。生产、采集、上岸或接收质量减剔除和损失，与已接受批次核对；归一化到可销售产出 | kg, L, kWh, MJ, item, date, area, h, m3 | 每个航次、生产批次、接收或上岸批次 | 完整报告期或声明季节/周期 | vessel, collector, farm, harvest area, landing site, supplier, or packhouse | 每 1 kg 参考流 | 上岸票据、称重记录、养殖日志、供应方记录、许可、发票和操作员签字 |
 | `cp_packout_product_state_and_mass_records` | `sorting_holding_chilling_and_packout` | sorting, drainage, product state, marketable output | sorting sheet, wash log, drainage record, temperature log, live-holding log, packout record, sales note | accepted mass, product state, wet or drained basis, washing, drainage time, temperature, holding duration, rejected mass, marketable mass, package count, destination | 校准秤、处理日志、温度记录、包装记录和销售核对。已接受批次质量减剔除、死亡、沥水和处理损失，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, deg C, h, date | 每个处理或包装批次 | 完整处理和发运期间 | landing site, farm, holding unit, packhouse, dispatch gate | 每 1 kg 参考流 | 秤校准、温度日志、包装单、销售记录和主管复核 |
-| `cp_packaging_ice_chilling_and_dispatch_records` | `sorting_holding_chilling_and_packout` | water, ice, electricity, packaging, live holding, chilling | packaging invoice, ice log, water meter, electricity meter, temperature log, oxygen log, dispatch sheet | packaging material, item count, tare, ice mass, water, electricity, oxygen, temperature, holding time, lot, destination | 发票、计量表、温度记录和发运记录。按实测 lot、包装件数、产品质量、暂养时长或温控区域分配到产品批次 | kg, item, m3, kWh, deg C, h | 每个包装批次和每月核对 | 处理和发运期间 | packhouse, live-holding unit, cold room, dispatch gate | 每 1 kg 参考流 | 发票、计量读数、温度日志、发运单和操作员复核 |
+| `cp_packaging_ice_chilling_and_dispatch_records` | `sorting_holding_chilling_and_packout` | water, ice, electricity, packaging, live holding, chilling | packaging invoice, ice log, water meter, electricity meter, temperature log, oxygen log, dispatch sheet | packaging material, item count, tare, ice mass, water, electricity, oxygen, temperature, holding time, lot, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 发票、计量表、温度记录和发运记录。按实测 lot、包装件数、产品质量、暂养时长或温控区域分配到产品批次 | kg, item, m3, kWh, deg C, h, service | 每个包装批次和每月核对 | 处理和发运期间 | packhouse, live-holding unit, cold room, dispatch gate | 每 1 kg 参考流 | 发票、计量读数、温度日志、发运单和操作员复核 |
 | `cp_reject_residue_bycatch_mortality_and_discharge_records` | `production_harvest_collection_and_receipt`; `sorting_holding_chilling_and_packout` | bycatch, mortalities, rejected biomass, drainage, wastewater, residues, packaging waste | reject log, bycatch record, mortality log, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | 生产、上岸、处理、废物和排放记录。按物料和去向汇总；与总批次、接受质量、可销售输出和处置路线核对 | kg, m3, item, date | 每次事件和每月核对 | 完整报告期或季节/周期 | vessel, farm, landing site, packhouse, discharge route, or waste route | 每 1 kg 参考流 | 剔除日志、死亡日志、废物转运单、排放记录和主管复核 |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, water, oxygen, temperature, live-holding duration, return logistics | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, ice, water, oxygen, temperature, live-holding duration, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C, m3, service, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
 
 ### Calculation Rules
 

@@ -137,12 +137,12 @@ process_inventory:
             ranges: []
         - row_id: blend_electricity
           role: "Low-voltage electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
-          property_unit: "Energy / kWh"
-          description: "Capture actual line and bulk handoff electricity, including assigned startup and downtime. Use this row only for verified low-voltage alternating current delivered to the site. Represent another verified voltage as its own supply exchange."
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Capture actual line and bulk handoff electricity, including assigned startup and downtime. Use this row only for verified low-voltage alternating current delivered to the site. Represent another verified voltage as its own supply exchange. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ."
           amount:
             expression: "Metered attributable electricity per reference flow"
             value_mode: "foreground_record"
@@ -266,12 +266,12 @@ process_inventory:
             ranges: []
         - row_id: cleaning_electricity
           role: "Low-voltage electricity"
-          name: "Electricity, alternating current (low voltage, <1 kV end-use supply)"
+          name: "Electricity, alternating current"
           flow_type: "product"
           flow_ref:
-            uuid: "0e7a3092-5262-5f04-9ed7-a97cb9806b75"
-          property_unit: "Energy / kWh"
-          description: "Account for the low-voltage draw serving scoped cleaning cycles. Reconcile its meter share with the blending electricity, and record any separately supplied cleaning heat and each actual cleaning agent in its own exchange."
+            uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
+          description: "Account for the low-voltage draw serving scoped cleaning cycles. Reconcile its meter share with the blending electricity, and record any separately supplied cleaning heat and each actual cleaning agent in its own exchange. This row covers end-use AC below 1 kV. Bind this UUID only for a verified Chinese grid-average consumption mix delivered to the user. For other supplies, match the actual region, meter boundary and losses separately. Keep the meter reading. When reporting in MJ, convert only kWh readings, once, using 1 kWh = 3.6 MJ."
           amount:
             expression: "Metered attributable cleaning electricity per reference flow"
             value_mode: "foreground_record"
@@ -529,7 +529,7 @@ data_sources:
     used_for: "Food, Drink and Milk Industries BREF, section 2.2, contextual water, energy and wastewater inventory and treatment evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9c3f6a55ecfc9f380f8fe97d0a7bfb0a77da5e9bdb30fce2791cc051f913b1ed"
+  source_sha256: "sha256:10bf7e47979c425a265139f98d80fc73572be4fc1fd2ae8c275c18283f31b7b5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5672"
@@ -580,16 +580,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17466"
+    - unit_id: "normative_18136"
       family: "allocation"
       span:
         start:
-          offset: 17466
-          line: 270
+          offset: 18136
+          line: 274
           column: 1
         end:
-          offset: 18960
-          line: 278
+          offset: 19630
+          line: 282
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_direct_first` | shared blending and cleaning loads | Subdivide utility and cleaning records by line or cycle first. Allocate remaining shared electricity by measured draw and recorded operating time at comparable load, and cleaning water by metered cycle volume or another demonstrated physical driver. Reconcile all shares to site totals and document unresolved material loads. | `jrc-fdm-bref-2019` |\n| `allocation_owner_transfer` | one service and its corresponding dressing | Assign all attributable conversion loads, including start, failure, rework and treatment within the matched cohort, to the one service reference. The finished dressing is an owner's custody return with the same release mass. Give neither transfer nor asset return a second product allocation or credit. Use the fee to identify the service, without using its value as a facility allocation driver. | `unsd-cpc3-notes`, `viscofill-toll-blending` |\n| `allocation_residual_fates` | residual or separate marketed output | Assign handling and actual treatment for each attributable residual. Record any owner-directed return separately and name its responsible party. If the processor intentionally produces another marketed output and cannot subdivide its loads, review scope and allocation before applying this PCR. | `unsd-cpc3-notes`, `epa-specialty-food-effluent`, `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -608,12 +608,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17466
-              line: 270
+              offset: 18136
+              line: 274
               column: 1
             end:
-              offset: 17506
-              line: 270
+              offset: 18176
+              line: 274
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -628,16 +628,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26744"
+    - unit_id: "normative_27414"
       family: "validation"
       span:
         start:
-          offset: 26744
-          line: 306
+          offset: 27414
+          line: 310
           column: 1
         end:
-          offset: 27907
-          line: 314
+          offset: 28577
+          line: 318
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | service attribution | Require identifiable owner-supplied lots, completed manufacturing, actual fee and continuous output title. Reject own-account production, substitutable credits, and mass or fees from a second service that cannot be isolated. | `unsd-cpc3-notes`, `viscofill-toll-blending`, `palmetto-toll-sauce` |\n| `validate_reference` | release denominator | Require one service output, signed lot-linked first bulk acceptance, positive measured net mass, matching tare and no double counting of returned product or rework. Investigate material mass differences against documented measurement uncertainty. | `unsd-cpc3-notes`, `viscofill-toll-blending`, `epa-specialty-food-effluent` |\n| `validate_inventory` | site exchanges and treatment | Verify covered meter shares, distinct ingredients, attributable line cleaning, documented fates and unit compatibility. Preserve unresolved flow identities and material data gaps. Require additional site evidence before a completeness claim. | `jrc-fdm-bref-2019`, `epa-specialty-food-effluent` |\n\n"
       headings:
@@ -656,12 +656,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26744
-              line: 306
+              offset: 27414
+              line: 310
               column: 1
             end:
-              offset: 26766
-              line: 306
+              offset: 27436
+              line: 310
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -719,80 +719,80 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_direct_first"
       identity_kind: "explicit"
-      unit_id: "normative_17466"
+      unit_id: "normative_18136"
       source_span:
         start:
-          offset: 17579
-          line: 274
+          offset: 18249
+          line: 278
           column: 1
         end:
-          offset: 17995
-          line: 274
+          offset: 18665
+          line: 278
           column: 417
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_owner_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_17466"
+      unit_id: "normative_18136"
       source_span:
         start:
-          offset: 17996
-          line: 275
+          offset: 18666
+          line: 279
           column: 1
         end:
-          offset: 18518
-          line: 275
+          offset: 19188
+          line: 279
           column: 523
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual_fates"
       identity_kind: "explicit"
-      unit_id: "normative_17466"
+      unit_id: "normative_18136"
       source_span:
         start:
-          offset: 18519
-          line: 276
+          offset: 19189
+          line: 280
           column: 1
         end:
-          offset: 18958
-          line: 276
+          offset: 19628
+          line: 280
           column: 440
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_26744"
+      unit_id: "normative_27414"
       source_span:
         start:
-          offset: 26839
-          line: 310
+          offset: 27509
+          line: 314
           column: 1
         end:
-          offset: 27178
-          line: 310
+          offset: 27848
+          line: 314
           column: 340
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_26744"
+      unit_id: "normative_27414"
       source_span:
         start:
-          offset: 27179
-          line: 311
+          offset: 27849
+          line: 315
           column: 1
         end:
-          offset: 27552
-          line: 311
+          offset: 28222
+          line: 315
           column: 374
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_26744"
+      unit_id: "normative_27414"
       source_span:
         start:
-          offset: 27553
-          line: 312
+          offset: 28223
+          line: 316
           column: 1
         end:
-          offset: 27905
-          line: 312
+          offset: 28575
+          line: 316
           column: 353
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -821,27 +821,27 @@ normative_context:
           column: 187
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17466"
+      unit_id: "normative_18136"
       source_span:
         start:
-          offset: 17466
-          line: 270
+          offset: 18136
+          line: 274
           column: 1
         end:
-          offset: 17506
-          line: 270
+          offset: 18176
+          line: 274
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26744"
+      unit_id: "normative_27414"
       source_span:
         start:
-          offset: 26744
-          line: 306
+          offset: 27414
+          line: 310
           column: 1
         end:
-          offset: 26766
-          line: 306
+          offset: 27436
+          line: 310
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -850,5 +850,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9c3f6a55ecfc9f380f8fe97d0a7bfb0a77da5e9bdb30fce2791cc051f913b1ed"
-  generated_content_sha256: "sha256:f67bede616cb5d7e600c2d665e9a56de4648c4ff20d375a4aada740baf7b4469"
+    sha256: "sha256:10bf7e47979c425a265139f98d80fc73572be4fc1fd2ae8c275c18283f31b7b5"
+  generated_content_sha256: "sha256:e8ebdd996f97c49bf10dedab05c53ad8b1b33527818ae32d2f3ea24edca6d80d"

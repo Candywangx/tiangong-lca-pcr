@@ -97,15 +97,13 @@ Capital goods and long-lived vessels, diving equipment, air compressors, gear, t
 
 ##### Product flows
 
-###### Harvest fuel, diving, gear, and collection inputs (`harvest_fuel_diving_gear_and_collection_inputs`)
+###### Harvest — metered AC electricity (`harvest_electricity`)
 
-This row records the selected exchange within the declared process and system boundary.
+Use trip or landing records for compression and collection equipment. Record each actual gear item, basket and other collection input separately, excluding contracted supplies. Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg.
 
-Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization.
-
-- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific diving service, compressed air, gear, basket, vessel service, seawater, or collection input selected from foreground records
-- Flow property / unit: Fuel, energy, mass, volume, item, time, or service quantity / L, kWh, MJ, kg, m3, item, h, or service unit
-- Amount rule: measured or allocated vessel fuel, air compression, diving service, gear use, collection inputs, and landing support by trip or lot
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- Amount rule: Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -113,14 +111,81 @@ Source basis — per harvest trip or landing lot and per 1,000 kg marketable ref
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_collection_and_landing_records`
 - Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
-- Range: Provisional harvest input screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 10000
-  - Unit: L, kWh, MJ, kg, m3, item, h, or service unit/1,000 kg marketable product
-  - Basis: broad first-pass vessel, diver, gear, air compression, and landing support input check
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Harvest — diesel consumed (`harvest_diesel`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_harvest_collection_and_landing_records`
+- Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
+
+###### Harvest — untreated seawater intake (`harvest_seawater_intake`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Seawater `30b66d0f-c9ca-4773-ad0d-793190866293`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_harvest_collection_and_landing_records`
+- Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
+
+###### Harvest — contract diving service (`harvest_diving`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Contract diving service
+- Flow property / unit: Time / h
+- Amount rule: Allocate documented diver-hours to the lot. Exclude air supply and vessel operation included in the contract.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_harvest_collection_and_landing_records`
+- Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
+
+###### Harvest — contracted vessel service (`harvest_vessel`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Contracted vessel service
+- Flow property / unit: Time / h
+- Amount rule: Allocate logged vessel-hours to the lot. Exclude fuel or labour already included in the service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_harvest_collection_and_landing_records`
+- Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
+
+###### Harvest — purchased compressed breathing air (`harvest_air`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Purchased compressed breathing air
+- Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- Amount rule: Record supplied air volume at documented pressure and temperature. Exclude on-site compression already accounted through electricity.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_harvest_collection_and_landing_records`
+- Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
 
 ##### Waste flows
 
@@ -207,15 +272,13 @@ Source basis — per 1,000 kg marketable reference product.
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### Water, chemicals, energy, drying, and packaging inputs (`water_chemicals_energy_drying_and_packaging_inputs`)
+###### Preparation and drying — metered AC electricity (`preparation_electricity`)
 
-This row records the selected exchange within the declared process and system boundary.
+Measure cleaning, drying and storage loads. Enter each disinfectant, bleach, preservative and drying fuel separately by grade and quantity. Distinguish sacks, bales, cartons and pallets. Source basis — per 1,000 kg marketable reference product. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg.
 
-Source basis — per 1,000 kg marketable reference product.
-
-- Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; route-specific seawater, disinfectant, bleaching agent, preservation input, drying fuel, sack, bale, carton, or pallet selected from site records
-- Flow property / unit: Mass, volume, energy, concentration, or item count / kg, L, m3, kWh, MJ, %, or item
-- Amount rule: measured washing water, cleaning or preservation chemicals, drying energy, electricity, packaging, storage, and dispatch preparation quantities
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- Amount rule: Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -223,14 +286,81 @@ Source basis — per 1,000 kg marketable reference product.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_packaging_and_storage_records`
 - Sources: `fao-sponge-production`
-- Range: Provisional preparation input screening estimate
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 5000
-  - Unit: kg, L, m3, kWh, MJ, %, or item/1,000 kg marketable product
-  - Basis: broad first-pass cleaning, drying, packaging, and storage input check
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Preparation and drying — treated process water (`preparation_water`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Count metered treated water added, excluding recirculation and seawater. Convert volume with density at the recorded temperature. Record any untreated intake separately by source.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_preparation_packaging_and_storage_records`
+- Sources: `fao-sponge-production`
+
+###### Preparation and drying — shipping box (`preparation_box`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Shipping box
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use the number of boxes by construction multiplied by the verified empty box mass. Exclude separately weighed liners and boxes supplied under a reusable container contract. Allocate owned reusable boxes over documented trips.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_preparation_packaging_and_storage_records`
+- Sources: `fao-sponge-production`
+
+###### Preparation and drying — shipping pallet (`preparation_pallet`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Shipping pallet
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Allocate pallet tare by documented trips and lot share of each load. Exclude rented pallets already covered by service records.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_preparation_packaging_and_storage_records`
+- Sources: `fao-sponge-production`
+
+###### Preparation and drying — packing sack (`preparation_sack`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Packing sack
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use the documented tare of a sack of the same material and size multiplied by the number issued to this lot. Exclude the packed sponge mass.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_preparation_packaging_and_storage_records`
+- Sources: `fao-sponge-production`
+
+###### Preparation and drying — untreated seawater intake (`preparation_seawater_intake`)
+
+Verify use on the actual route and retain the lot record.
+
+- Selected flow: Seawater `30b66d0f-c9ca-4773-ad0d-793190866293`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Count controlled additions of untreated seawater. Retain volume, salinity, temperature and density for conversion. Exclude ambient currents and recirculation.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Site-specific (`site_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_preparation_packaging_and_storage_records`
+- Sources: `fao-sponge-production`
 
 ##### Waste flows
 
@@ -291,15 +421,41 @@ Output measurement — fixed reference output after declared cleaning, trimming,
 
 ##### Product flows
 
-###### Delivery fuel, electricity, and packaging support (`delivery_fuel_electricity_and_packaging_support`)
+###### Delivery — metered AC electricity (`delivery_electricity`)
 
-This row records the selected exchange within the declared process and system boundary.
+Include only for an actual input on a delivery leg inside the declared gate. Allocate refrigeration, live support and loading from shipment records. Document distance, mode, load factor, return logistics, temperature, and any holding or storage conditions. Record protective materials and pallet services separately where used. Source basis — per 1,000 kg delivered reference product or tonne-km. Normalize each input once against the corresponding actual reference output mass. Do not rescale a quantity already expressed per kg.
 
-Source basis — per 1,000 kg delivered reference product or tonne-km.
+- Selected flow: Electricity, alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- Amount rule: Use attributable AC meter readings at the point of use. Document voltage, supplier, loss boundary and shared-meter allocation. Convert once at 1 kWh = 3.6 MJ when required. Exclude energy embedded in services and avoid counting self-generation twice.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_delivery_records`
 
-- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific transport service, storage, drying protection, reusable packaging, or pallet support selected from site records
-- Flow property / unit: Fuel, energy, mass, or transport service / L, MJ, kWh, kg, or tonne-km
-- Amount rule: include only when the declared reference flow is delivered beyond landing, drying yard, dispatch, or packhouse gate; record distance, mode, load factor, moisture-protection condition, and return logistics where relevant
+###### Delivery — diesel consumed (`delivery_diesel`)
+
+Include only for an actual input on a delivery leg inside the declared gate.
+
+- Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- Amount rule: Use fuel logs and stock changes for directly operated equipment only. Convert litres with documented batch density at the metering temperature. Verify diesel grade and the named 42.652 MJ/kg basis before binding. Exclude fuel included in a purchased service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_delivery_records`
+
+###### Delivery — purchased freight transport (`delivery_freight`)
+
+Include only for an actual input on a delivery leg inside the declared gate.
+
+- Selected flow: Purchased freight transport
+- Flow property / unit: Freight transport / tonne-km
+- Amount rule: Use consignment tonnes multiplied by actual loaded distance for each contracted leg. Record mode, load factor, return trips and temperature control. Exclude direct fuel and electricity already covered by the carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -314,6 +470,20 @@ Source basis — per 1,000 kg delivered reference product or tonne-km.
   - Basis: broad first-pass delivery activity check when delivery is in scope
   - Basis kind: Transport service (`transport_service`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+
+###### Delivery — reusable container service (`delivery_reuse`)
+
+Include only for an actual input on a delivery leg inside the declared gate.
+
+- Selected flow: Reusable container service
+- Flow property / unit: Use count / use
+- Amount rule: Record the number of contracted container uses and the return and cleaning boundary. Exclude container manufacture already covered by that service.
+- Value mode: Foreground record (`foreground_record`)
+- Specificity: Route-specific (`route_specific`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Collected record (`collected_record`)
+- Collection protocol: `cp_delivery_records`
 
 #### Outputs
 
@@ -357,11 +527,11 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit | trip records, landing records, weigh tickets, diver logs, and permit or traceability documents. reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output | kg, L, kWh, MJ, item, h, date, area | each trip or landing lot | full reporting period or declared season | diver, vessel, collector, harvest area, landing site, or supplier | per 1 kg reference flow | landing tickets, scale records, trip logs, diver logs, permits, invoices, and operator sign-off |
+| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs, AC electricity | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit, meter log | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | trip records, landing records, weigh tickets, diver logs, and permit or traceability documents. reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output | kg, L, kWh, MJ, item, h, date, area, m3 | each trip or landing lot | full reporting period or declared season | diver, vessel, collector, harvest area, landing site, or supplier | per 1 kg reference flow | landing tickets, scale records, trip logs, diver logs, permits, invoices, and operator sign-off |
 | `cp_preparation_product_state_and_mass_records` | `primary_preparation_drying_and_packout` | cleaning, drying, trimming, product state, marketable output | wash log, drying log, trimming record, grade sheet, packout record, sales note | accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination | calibrated scales, handling logs, drying records, packout records, and sales reconciliation. reconcile accepted landed mass minus rejects, trimming, moisture loss, and handling losses to marketable output; normalize all flows to 1 kg reference product | kg, %, item, h, date | each preparation or packing lot | full handling and dispatch period | landing site, drying yard, packhouse, dispatch gate | per 1 kg reference flow | scale calibration, drying logs, packout sheets, sales records, and supervisor review |
-| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination | invoices, meters, drying logs, and dispatch records. allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count | kg, L, m3, kWh, MJ, %, item, h | each preparation lot and monthly reconciliation | handling, storage, and dispatch period | preparation site, drying yard, storage room, dispatch gate | per 1 kg reference flow | invoices, meter readings, drying logs, dispatch sheets, and operator review |
+| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | invoices, meters, drying logs, and dispatch records. allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count | kg, L, m3, kWh, MJ, %, item, h | each preparation lot and monthly reconciliation | handling, storage, and dispatch period | preparation site, drying yard, storage room, dispatch gate | per 1 kg reference flow | invoices, meter readings, drying logs, dispatch sheets, and operator review |
 | `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | landing records, handling records, waste tickets, and discharge records. sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route | kg, L, m3, item, date | each event and monthly reconciliation | full reporting period or season | vessel, landing site, preparation site, discharge route, or waste route | per 1 kg reference flow | reject logs, waste transfer notes, discharge records, and supervisor review |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant | kg, km, tonne-km, L, kWh, h | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, storage log, and dispatch sign-off |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log, meter log | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics, input ID, native amount and unit, opening and closing meter readings, allocation basis, items included in contracts | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant | kg, km, tonne-km, L, kWh, h, use | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, storage log, and dispatch sign-off |
 
 ### Calculation Rules
 

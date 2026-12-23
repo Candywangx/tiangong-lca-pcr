@@ -94,8 +94,10 @@ Record the factory as one foreground process. Keep incoming customer custody, un
 
 Use this exchange only when site and provider records verify alternating current delivered by the grid at 220 V or 380 V to the final user, with medium-to-low voltage transformer losses and terminal distribution losses included in the supply boundary. Reconcile attributable readings with the supply meter. For another tier or unverified losses, retain the actual observations and leave the binding unresolved until a compatible identity is verified.
 
-- Selected flow: Electricity, alternating current (low voltage, <1 kV end-use supply) `0e7a3092-5262-5f04-9ed7-a97cb9806b75`
-- Flow property / unit: Net calorific value / MJ
+Use this UUID only for documented 220 V or 380 V end-use grid AC below 1 kV when the supply includes transmission, distribution and transformer losses. Count those losses once. Select a compatible local flow for any other supply.
+
+- Selected flow: Electricity, alternating current, low voltage `61076dd1-4ccb-5298-89df-6a5d318f1eeb`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Attributable metered electricity for the cohort divided by Q
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

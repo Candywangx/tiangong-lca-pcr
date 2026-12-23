@@ -168,30 +168,65 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### 孵化和育苗用水与能源（`hatchery_nursery_water_and_energy`）
+###### 孵化育苗 · 交流用电（`nursery_electricity`）
 
-本行覆盖现场孵化和育苗中的受控海水、半咸水、过程水、循环补水、电力、燃料、曝气、充氧、过滤和温控。
+覆盖泵送、过滤、曝气、加热和冷却用电。记录水源、水温和盐度。半咸水取水、外购氧气和外包处理按实际情况逐项单列。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization。
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
-- Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- Flow property / unit: Mass, volume, energy, or fuel quantity / kg, m3, kWh, MJ, L, or kg
-- Amount rule: 实测取水、补水、电力、燃料、充氧、冷却、加热或分摊设备服务，并保留水温和盐度基准
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_energy_and_fuel_records`
-- Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
-- Range: 暂定孵化用水与能源筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 50000
-  - Unit: m3 water or kWh/MJ-equivalent/1,000 kg marketable product
-  - Basis: 受控孵化和育苗服务相对于可销售输出的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+###### 孵化育苗 · 柴油消耗（`nursery_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 处理后工艺用水（`nursery_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 孵化育苗 · 未处理海水取用（`nursery_culture_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：海水 `30b66d0f-c9ca-4773-ad0d-793190866293`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅计受控补入的未处理海水，保留体积、盐度、温度和密度用于换算。排除环境水流与循环水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -283,30 +318,80 @@ sync_with: pcr.en-US.md
   - Basis kind: Process output (`process_output`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### 养成用水、笼具服务、电力和燃料（`growout_water_cage_service_electricity_and_fuel`）
+###### 养成 · 交流用电（`growout_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+按养殖单元分摊泵送、曝气、过滤和增氧用电。换水、盐度、水温、船舶作业及各项外包设备服务分别记录。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　per grow-out batch and per 1,000 kg marketable reference product after normalization。
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
-- Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- Flow property / unit: Mass, volume, energy, fuel quantity, or service basis / kg, m3, kWh, MJ, L, cage-day, pond-day, or tank-day
-- Amount rule: 实测取水、换水、笼具服务、船只作业、泵送、曝气、充氧、过滤、燃料和分摊设备服务，并保留水温、盐度和养殖单元
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: 参考流（`reference_flow`）
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_energy_and_fuel_records`
-- Sources: `qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
-- Range: 暂定养成服务筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 50000
-  - Unit: m3 water or kWh/MJ-equivalent/1,000 kg marketable product
-  - Basis: 用水、笼具、能源和燃料使用相对于可销售输出的宽泛首轮估算
-  - Basis kind: Process output (`process_output`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+###### 养成 · 柴油消耗（`growout_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 养成 · 处理后工艺用水（`growout_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：按实测处理水补入量计，排除循环水及海水。体积按记录温度下的密度换算。未处理的取水按来源另列。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 养成 · 未处理海水取用（`growout_culture_water`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：海水 `30b66d0f-c9ca-4773-ad0d-793190866293`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：仅计受控补入的未处理海水，保留体积、盐度、温度和密度用于换算。排除环境水流与循环水。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
+
+###### 养成 · 养殖网箱租用服务（`growout_cage`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：养殖网箱租用服务
+- 流属性/单位：网箱占用 / cage-day
+- 数量规则：按批次分摊占用的网箱日，排除另行核算的自有设备及租赁服务内含的投入。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`qld-spiny-lobster-aquaculture-2009`, `asc-farm-standard-2025`
 
 ###### 健康、生物安全和水处理投入（`health_biosecurity_and_water_treatment_inputs`）
 
@@ -447,30 +532,35 @@ sync_with: pcr.en-US.md
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
-###### 活养、冷藏和包装能源（`live_holding_chilling_and_packout_energy`）
+###### 出货处理 · 交流用电（`packout_electricity`）
 
-此行记录在声明的过程和系统边界内选定的交换。
+分摊暂养池泵、曝气、制冷、分级和包装用电。排除外购冰和外包冷却已含能源。按原始作业批次归集，保留每 1,000 kg 可销售产品的核对基准。各投入分别按对应批次的实际参考产品质量归一化，已经归一化的数据不再折算。
 
-原始记录基准　per 1,000 kg marketable reference product。
+- 选定流：电力，交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
+- 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
+- 数量规则：按用电点交流表计分摊电量，记录电压、供电来源、损耗边界及共用电表分摊依据。需要时按 1 kWh = 3.6 MJ 换算一次。扣除服务内含电量，避免重复计入自发电负荷。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`asc-farm-standard-2025`
 
-- Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
-- Flow property / unit: Energy or fuel quantity / kWh, MJ, L, or kg
-- Amount rule: 用于活养、冷藏和包装的实测电力、燃料采购或分摊能源记录
-- Value mode: Foreground record (`foreground_record`)
-- Specificity: Site-specific (`site_specific`)
-- Normalization basis: 每 1 kg 参考流
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_water_energy_and_fuel_records`
-- Sources: `asc-farm-standard-2025`
-- Range: 暂定活养和包装能源筛查估算
-  - Range role: Default estimate (`default_estimate`)
-  - Lower: 0
-  - Upper: 20000
-  - Unit: kWh or MJ-equivalent/1,000 kg marketable product
-  - Basis: 活养、冷藏和包装能源使用的宽泛首轮估算
-  - Basis kind: Reference flow (`reference_flow`)
-  - Evidence kind: Reasoned estimate (`reasoned_estimate`)
+###### 出货处理 · 柴油消耗（`packout_diesel`）
+
+按实际路线核实本项是否发生，保留批次记录。
+
+- 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
+- 数量规则：依据直接运营设备的用油台账与库存变化核算，升数按计量温度下有据可查的批次密度换算。绑定前核实柴油牌号及所列 42.652 MJ/kg 热值基准。排除外购服务已含燃料。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_water_energy_and_fuel_records`
+- 来源：`asc-farm-standard-2025`
 
 ##### Waste flows
 
@@ -639,7 +729,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_biological_stocking_records` | `biological_stock_hatchery_nursery_and_stocking` | biological starting stock, accepted stock, stocking, transfers | hatchery logs, supplier invoices, collection records, movement permits, batch records | species, life stage, source, batch id, count, mass where available, mean size, health status, movement date, accepted count, rejected count | 从孵化、育苗、供应方、采集者、投放和转移记录采集。按物种、生命阶段和批次汇总验收存量和损失后归一化到参考产品 | kg, item, puerulus count, postlarval count, juvenile count | 每批次或每次转移 | 完整生产批次或报告期 | 进入声明生产路线的所有生物存量 | 每 1 kg 参考流 | supplier document, hatchery log, collector record, health certificate, movement permit, count or weighing record |
 | `cp_feed_records` | `biological_stock_hatchery_nursery_and_stocking`; `growout_and_husbandry` | feed, bait, live feed, natural-feed claim | feed invoices, recipes, feeding logs, cage or pond records | feed type, supplier, batch, wet/dry/as-fed basis, live-feed counts, quantity, feeding date, target life stage, zero-added-feed evidence where claimed | 从发票、孵化配方、投喂日志和养成记录采集。按饲料类型和基准汇总；仅用实测水分或供应商数据转换 | kg, g, L, item, cage-day, pond-day, tank-day | 每次投喂或批次汇总 | 完整生产批次或报告期 | 纳入生产单元的所有饲料和天然饵料证据 | 每 1 kg 参考流 | invoice, recipe, feed log, natural-feed system record, mass or count measurement |
-| `cp_water_energy_and_fuel_records` | all foreground processes | water, temperature, salinity, discharge, electricity, fuel, oxygenation, direct releases, escapes | water meter, pump log, salinity and temperature records, water-quality tests, energy invoices, fuel receipts, discharge records, escape logs | intake volume, exchange volume, recirculation, temperature, salinity, dissolved oxygen where measured, energy carrier, quantity, equipment or process, effluent volume, nutrient or solids concentration, escape count | 从仪表、监测日志、实验室测试、发票、设备日志和事件记录采集。将取水、排放、能源、燃料和计算负荷归一化到参考产品；保留盐度和温度基准 | m3, kg, deg C, ppt, mg/L, kg load, kWh, MJ, L, item | 至少每批次，以及排放或逃逸事件发生时 | 完整生产批次或报告期 | 所有受控水、能源、燃料和直接释放系统 | 每 1 kg 参考流 | meter records, monitoring sheets, lab reports, invoice, fuel receipt, incident report |
+| `cp_water_energy_and_fuel_records` | all foreground processes | water, temperature, salinity, discharge, electricity, fuel, oxygenation, direct releases, escapes | water meter, pump log, salinity and temperature records, water-quality tests, energy invoices, fuel receipts, discharge records, escape logs | intake volume, exchange volume, recirculation, temperature, salinity, dissolved oxygen where measured, energy carrier, quantity, equipment or process, effluent volume, nutrient or solids concentration, escape count、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项 | 从仪表、监测日志、实验室测试、发票、设备日志和事件记录采集。将取水、排放、能源、燃料和计算负荷归一化到参考产品；保留盐度和温度基准 | m3, kg, deg C, ppt, mg/L, kg load, kWh, MJ, L, item, cage-day | 至少每批次，以及排放或逃逸事件发生时 | 完整生产批次或报告期 | 所有受控水、能源、燃料和直接释放系统 | 每 1 kg 参考流 | meter records, monitoring sheets, lab reports, invoice, fuel receipt, incident report |
 | `cp_treatment_biosecurity_and_health_records` | `growout_and_husbandry` | health, disinfectant, treatment, biosecurity | treatment logs, veterinary records, chemical invoices, health plans | product name, active ingredient, dose, quantity, target unit, diagnosis or reason, legal status, date, withdrawal or harvest eligibility | 从处理记录、处方、健康计划和发票采集。按产品和有效成分汇总，并保留事件目的和法律状态 | kg, L, g active ingredient, m3 gas | 每次处理事件 | 完整生产批次或报告期 | 所有纳入养殖单元和活养系统 | 每 1 kg 参考流 | treatment log, health plan, veterinary record, invoice |
 | `cp_mortality_molt_residue_and_sludge_records` | all foreground processes | mortality, molts, shells, sludge, culls, residues, rejects | mortality logs, grading records, cleaning logs, waste transfer notes | count, mass, life stage, process, reason, disposal route, recovery route, date | 从死亡、清洗、分级和废物记录采集。按残渣类型和去向汇总；计算相对验收或可销售质量的损失比例 | kg, item, m3 | 每次事件或批次汇总 | 完整生产批次或报告期 | 所有纳入生产和处理单元 | 每 1 kg 参考流 | mortality log, waste note, weighing record, disposal certificate |
 | `cp_harvest_and_product_mass_records` | `growout_and_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest-size output, reference product, product grade | harvest records, grading logs, sales records, packing records | harvest date, species, count, net mass, size grade, product state, mortality, culls, packed mass, gate | 从采收称重、分级、包装和销售记录采集。归一化前核对采收、包装、剔除和交付质量 | kg, item, count per kg | 每次采收或包装批次 | 完整生产批次或报告期 | 参考流包括的所有产品批次 | 每 1 kg 参考流 | scale ticket, packing record, sales note, batch reconciliation |
