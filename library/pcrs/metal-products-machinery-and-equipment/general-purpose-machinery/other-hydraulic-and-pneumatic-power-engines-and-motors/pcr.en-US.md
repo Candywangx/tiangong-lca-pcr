@@ -190,7 +190,7 @@ Calculation — allocate site-metered electricity and normalize using `calc_norm
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Use the calculation above for this exchange. Express the result per 1 Item(s) of qualifying output, applying the reporting factor only once.
+- Amount rule: Convert the allocated metered electricity for assembly and testing to MJ and divide once by the number of accepted motors represented by the meter records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per reference flow
