@@ -327,7 +327,7 @@ Calculation — calculate from collected gas, composition/carbon content, and ox
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Use the calculation above for this exchange. Express the result per 1 Item(s) of qualifying output, applying the reporting factor only once.
+- Amount rule: Determine the natural gas mass from the measured test quantity, gas composition and metering conditions. Multiply by the fossil carbon mass fraction, oxidation fraction and 44/12. Divide the attributable direct CO2 mass once by the number of accepted products represented by the test records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per reference flow
@@ -344,7 +344,7 @@ Calculation — calculate from diesel mass, carbon content, and oxidation under 
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Use the calculation above for this exchange. Express the result per 1 Item(s) of qualifying output, applying the reporting factor only once.
+- Amount rule: Multiply the measured mass of diesel burned during testing by the fossil carbon mass fraction, oxidation fraction and 44/12. Divide the attributable direct CO2 mass once by the number of accepted products represented by the test records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
 - Normalization basis: per reference flow
