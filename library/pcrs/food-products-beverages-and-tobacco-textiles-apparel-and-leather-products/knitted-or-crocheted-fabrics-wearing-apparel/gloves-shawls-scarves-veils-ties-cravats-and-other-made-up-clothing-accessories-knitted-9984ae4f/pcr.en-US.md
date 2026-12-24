@@ -107,7 +107,7 @@ Record the actual exchange crossing this process boundary only under the stated 
 Record the actual exchange crossing this process boundary only under the stated condition; substantiate not applicable on other routes.
 
 - Selected flow: Purchased alternating-current electricity for knitting
-- Flow property / unit: Mass / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: conditional: on-site knitting; meter and convert kWh to MJ at 3.6 MJ/kWh; measure actual records per 1 kg reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -200,7 +200,7 @@ Record the actual exchange crossing this process boundary only under the stated 
 Record the actual exchange crossing this process boundary only under the stated condition; substantiate not applicable on other routes.
 
 - Selected flow: Purchased alternating-current electricity for assembly
-- Flow property / unit: Mass / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: meter and convert kWh to MJ at 3.6 MJ/kWh; measure actual records per 1 kg reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

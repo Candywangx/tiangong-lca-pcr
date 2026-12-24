@@ -95,7 +95,7 @@ sync_with: pcr.en-US.md
 | `final_assembly_and_packaging` | 部件供应、总装、测试和包装 | required | Always | 具有可追溯上游部件生产的前景制造 | 1 kg 验收未包装套装 |
 | `distribution` | 已包装套装配送 | required | Always; actual route or a disclosed scenario | 产品配送 | 归一化至 1 kg 产品的 tonne-km 和包装损失 |
 | `use_and_charging` | 待机、通话、充电和替换部件 | required | Always over the declared service life | 使用阶段用电和维护 | 每 1 kg 产品的 kWh 和替换部件质量 |
-| `end_of_life` | 收集、拆解与处理 | required | Always using the declared geographic scenario | 生命末期处理 | 1 kg 废弃产品加替换废物 |
+| `end_of_life` | 收集、拆解与处理 | required | Always using the declared geographic scenario | 生命末期处理 | 每 1 kg 参考产品对应的废弃套装质量，使用阶段拆下的废件单独记录 |
 
 ### 过程：部件供应、总装、测试和包装（`final_assembly_and_packaging`）
 
@@ -377,11 +377,11 @@ sync_with: pcr.en-US.md
 - 选定流：手柄的供应商特定替换充电电池
 - 流属性/单位：Mass / kg
 - 数量规则：替换电池实测质量乘以有记录的更换次数
-- 数值来源模式：前景记录（`foreground_record`）
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
+- 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair_and_replacement_records`
 - 来源：`eu-2023-1670-cordless-phones`; `eu-2023-1542-batteries`; `pep-pcr-ed4-electrical-electronic`
 
@@ -401,12 +401,12 @@ sync_with: pcr.en-US.md
 
 - 选定流：使用阶段分离的废电池和替换部件
 - 流属性/单位：Mass / kg
-- 数量规则：按材料和处理路线记录实测替换部件质量
-- 数值来源模式：前景记录（`foreground_record`）
+- 数量规则：按处理路线汇总声明寿命内拆下并废弃的部件实测质量。每件只计一次，与废弃套装分开核算。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
+- 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_repair_and_replacement_records`
 - 来源：`eu-2023-1542-batteries`; `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic`
 
@@ -439,16 +439,16 @@ sync_with: pcr.en-US.md
 
 ###### 废弃无绳电话机套装（`discarded_telephone_set`）
 
-将基座、手柄、电池、电源、充电座、电缆和仍随产品存在的附件作为进入生命末期处理的完整废物输入。
+计入报废时仍装在套装上的部件。使用阶段拆下的废件即使与套装一同收集，也单独记入 `use_stage_replaced_waste`。
 
 - 选定流：声明市场中收集的废弃无绳有线电话机套装
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 参考产品加上使用阶段产生且未另行处理的替换部件废物
-- 数值来源模式：固定值（`fixed_value`）
+- 数量规则：1 kg 参考产品减去有记录的处理前转作复用的部件质量。排除使用阶段拆下的废件。
+- 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：情景假设（`scenario_assumption`）
+- 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic`
 
@@ -460,18 +460,18 @@ sync_with: pcr.en-US.md
 
 ###### 回收材料馏分（`recovered_material_fractions`）
 
-按材料、质量、质量等级、去向和边界点记录有可核查证据的可复用部件及金属、塑料和玻璃回收馏分。
+记录拆解和处理后回收的金属、塑料、玻璃及其他材料产出。系统边界外的收益单独报告。
 
 原始记录基准　每 1 kg 废弃产品。
 
-- 选定流：处理方特定的可复用部件和回收材料输出
+- 选定流：处理情景对应的回收材料馏分
 - 流属性/单位：Mass / kg
-- 数量规则：按回收输出实测质量；系统边界外的替代收益单独报告
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：场址特定（`site_specific`）
+- 数量规则：将相应的处理投入质量乘以实测或有记录的材料回收率，分别计算各类回收材料质量。排除转作复用的部件。
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：情景特定（`scenario_specific`）
 - 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
-- 证据类型：采集记录（`collected_record`）
+- 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic`
 
@@ -518,7 +518,7 @@ sync_with: pcr.en-US.md
 | `cp_distribution_records` | `distribution` | 路线与包装去向 | 发运与物流记录 | 包装质量；起点；终点；方式；距离；装载率；退回或复用包装；包装处理 | 使用实际发运记录，识别每段运输和包装交接。各段分别计算，归一化至未包装产品 kg 后求和 | kg、km、tonne-km | 代表性发运及路线变化时 | 声明销售和配送期 | 覆盖目标市场路线 | 每 1 kg 参考流 | 货运单据、路线来源、质量记录和包装回收证据 |
 | `cp_power_mode_records` | `use_and_charging` | 待机、通话与充电用电 | 实验室功率试验和使用情景记录 | 基座/充电座数量；固件与出厂设置；固定线路接口；无线制式与频段；供电电压和频率；手柄位置；电池、显示和音频状态；待机/通话/充电功率；稳定和平均区间；模式时数；寿命；电力地域 | 用校准仪器测量可销售配置，分别保留手柄置于/离开时的基座待机、各独立充电座、通话和充电结果。分别计算各模式用电，寿命内求和并除以未包装产品质量 | W、h、kWh | 每次硬件、固件、电源或配置修订 | 试验日期及声明寿命情景 | 各目标市场电气和无线配置 | 每 1 kg 参考流 | 试验报告、仪器校准、配置照片、固件记录和使用情景来源 |
 | `cp_repair_and_replacement_records` | `use_and_charging` | 电池与替换部件 | 服务、保修、供应商及情景记录 | 部件类型；电池化学体系、尺寸、容量和质量；替换原因、次数与时点；替换部件去向 | 可用时采用观察到的服务记录，否则声明经审查的替换情景且不得冒充观察率。部件质量乘以有记录的替换次数，电池与其他部件分开 | kg、count | 每个型号和寿命情景更新 | 声明寿命 | 目标市场和维修渠道 | 每 1 kg 参考流 | 服务日志、保修摘要、备件规格和情景批准 |
-| `cp_end_of_life_scenario` | `end_of_life` | 收集、拆解与处理 | 处理方质量平衡和路线记录 | 收集率；运输；复用；电池、PCB、显示器、电缆和塑料分离；回收馏分；残余处理；地域 | 优先采用处理方特定数据，否则使用有记录的地域代表性处理情景并披露替代。核对进料废弃质量与复用、回收输出、受监管馏分、排放和最终残余 | kg、km、tonne-km | 每次情景或处理方更新 | 声明情景参考期 | 市场特定收集和处理系统 | 每 1 kg 参考流 | 处理方报告、称量记录、许可、监管链文件和质量平衡 |
+| `cp_end_of_life_scenario` | `end_of_life` | 收集、拆解与处理 | 处理方质量平衡和路线记录 | 收集率；运输；处理前复用；接收后复用；使用阶段拆下废件的单独处理路线；电池、PCB、显示器、电缆和塑料分离；回收馏分；残余处理；地域 | 优先采用处理方特定数据，否则使用有记录的地域代表性处理情景并披露替代。分别核对各股废物流。处理前复用的部件仅从套装质量中扣除，接收后转作复用的部件仅计入处理产出。 | kg、km、tonne-km | 每次情景或处理方更新 | 声明情景参考期 | 市场特定收集和处理系统 | 每 1 kg 参考流 | 处理方报告、称量记录、许可、监管链文件和质量平衡 |
 
 ### 计算规则
 
@@ -528,7 +528,7 @@ sync_with: pcr.en-US.md
 | `calc_assembly_energy` | 装配用电 | 归一化电力等于分配后的装配、测试和包装电力除以验收未包装产品质量 | 计量 kWh、分配因子、验收产品质量 | kWh/kg 参考产品 | `pep-pcr-ed4-electrical-electronic` |
 | `calc_distribution_service` | 配送运输 | 运输服务等于各段包装货物吨数乘以路线 km 之和，再除以未包装产品质量 kg | 包装质量、路线距离和方式、未包装产品质量 | tonne-km/kg 参考产品 | `pep-pcr-ed4-electrical-electronic` |
 | `calc_use_electricity` | 待机、通话与充电用电 | 寿命 kWh 等于各模式和设备实测功率 W 乘模式小时后除以 1,000 并求和；求和前报告各项 | 各模式实测功率、设备数、模式时数、寿命、未包装产品质量 | 声明寿命内 kWh/kg 参考产品 | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |
-| `calc_eol_mass_balance` | 生命末期处理 | 进入的废弃质量等于复用加回收产品加单独处理的受监管馏分加最终残余；仅按有记录的工艺添加或排放调整 | 处理方或情景质量记录 | 每 kg 废弃产品的核对质量 | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
+| `calc_eol_mass_balance` | 生命末期处理 | 逐股核对废物流，进入处理的废物质量 + 有记录的工艺添加量 = 接收后转作复用的部件质量 + 回收材料质量 + 单独处理的受监管馏分质量 + 最终残余质量 + 有记录的排放质量。每项产出只计一次。 | 处理方或情景质量记录 | 每 1 kg 参考产品对应的各股废物流核对质量 | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
 
 ### 数据质量要求
 
@@ -553,7 +553,7 @@ sync_with: pcr.en-US.md
 | `validate_power_modes` | use_stage | 要求实测基座待机、存在时的独立充电座待机、通话和充电功率，并声明模式时数及寿命；若以待机限值或宣传册值代替实测寿命用电且未披露，则判为不合格。 | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |
 | `validate_eu_standby_limits` | eu_market_claim | 对声明符合 Regulation (EU) 2023/1670 的产品，要求基座联网待机不高于 1 W、独立充电座在已充满手柄置于座上时不高于 0.6 W，并保留规定试验设置。 | `eu-2023-1670-cordless-phones` |
 | `validate_battery_replaceability` | battery_inventory | 要求充电电池化学体系、容量、标准化物理尺寸、数量、质量和更换方法；对适用欧盟市场声明，核查用户更换和备件要求，不得假定合规。 | `eu-2023-1670-cordless-phones`; `eu-2023-1542-batteries` |
-| `validate_eol_separation` | end_of_life | 要求生命末期质量平衡，并为电池、相关 PCB、显示器、外部电缆及存在的含溴阻燃剂塑料或其他受监管馏分提供单独处理记录。 | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
+| `validate_eol_separation` | end_of_life | 核实处理前复用的部件仅扣除一次，使用阶段拆下的废件未计入废弃套装且可追溯至处理去向。要求生命末期质量平衡，并为电池、相关 PCB、显示器、外部电缆及存在的含溴阻燃剂塑料或其他受监管馏分提供单独处理记录。 | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
 
 ## 10. 发布数据集画像
 
