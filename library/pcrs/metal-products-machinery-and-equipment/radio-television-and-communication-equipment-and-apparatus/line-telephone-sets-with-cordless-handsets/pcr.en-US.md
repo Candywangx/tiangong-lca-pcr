@@ -95,7 +95,7 @@ The required boundary is cradle-to-grave for the declared complete set. It inclu
 | `final_assembly_and_packaging` | Component supply, final assembly, testing and packaging | required | Always | Foreground manufacturing with traceable upstream component production | 1 kg accepted unpackaged set |
 | `distribution` | Distribution of the packaged set | required | Always; actual route or a disclosed scenario | Product distribution | tonne-km and packaging losses normalized to 1 kg product |
 | `use_and_charging` | Standby, call operation, charging and replacement parts | required | Always over the declared service life | Use-stage electricity and maintenance | kWh and replacement-part mass per 1 kg product |
-| `end_of_life` | Collection, dismantling and treatment | required | Always using the declared geographic scenario | End-of-life treatment | 1 kg discarded product plus replacement wastes |
+| `end_of_life` | Collection, dismantling and treatment | required | Always using the declared geographic scenario | End-of-life treatment | Discarded set mass per 1 kg reference product, with use-stage replacement waste tracked separately |
 
 ### Process: Component supply, final assembly, testing and packaging (`final_assembly_and_packaging`)
 
@@ -401,7 +401,7 @@ Record spent batteries and other replaced parts by type, mass, collection route 
 
 - Selected flow: Spent batteries and replaced electronic parts by declared waste type
 - Flow property / unit: Mass / kg
-- Amount rule: measured replacement waste mass corresponding to the declared replacement inventory
+- Amount rule: Sum the measured masses of parts removed as waste over the declared service life by treatment route. Count each part once, separately from the discarded set.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -439,11 +439,11 @@ Source basis — per 1 kg discarded reference product.
 
 ###### Discarded cordless telephone set (`discarded_telephone_set`)
 
-Record the complete discarded set entering treatment, net of parts documented as reused before waste treatment.
+Include the parts still installed in the discarded set. Track parts removed as waste during use under `use_stage_replaced_waste`, even when collected with the set.
 
 - Selected flow: Discarded line telephone set with cordless handsets
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg reference product less documented reuse, with replacement wastes linked separately
+- Amount rule: 1 kg reference product minus the documented mass of parts diverted to reuse before treatment. Exclude use-stage replacement waste.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -464,7 +464,7 @@ Record recovered metal, plastic, glass and other material outputs after dismantl
 
 - Selected flow: Scenario-specific recovered material fractions
 - Flow property / unit: Mass / kg
-- Amount rule: measured or documented treatment yield by material fraction
+- Amount rule: Calculate each recovered material mass from the corresponding treatment input and its measured or documented recovery yield. Exclude parts set aside for reuse.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -514,7 +514,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cp_distribution_records` | `distribution` | routes and packaging fate | shipment and logistics records | packaged mass; origin; destination; mode; distance; load factor; returned or reusable packaging; packaging treatment | Use actual shipment records; identify every leg and packaging handoff. calculate each leg separately and sum after normalization to unpackaged product kg | kg, km, tonne-km | representative shipments and whenever routes change | declared sales and distribution period | target-market routes represented | per 1 kg reference flow | freight documents, route source, mass record and packaging return evidence |
 | `cp_power_mode_records` | `use_and_charging` | standby, call and charging electricity | laboratory power test and use-profile record | base and cradle count; firmware and factory settings; landline interface; radio standard and frequency band; supply voltage and frequency; handset position; battery state; display/audio mode; standby, call and charging power; stabilization and averaging interval; hours by mode; service life; electricity geography | Measure the saleable configuration with calibrated instruments and retain separate results for base standby with handset on and off, each separate cradle, active call and charging. calculate mode electricity separately, sum over the service life, and divide by unpackaged product mass | W, h, kWh | each hardware, firmware, power-supply or configuration revision | test date plus declared service-life use scenario | each target-market electrical and radio configuration represented | per 1 kg reference flow | test report, instrument calibration, configuration photographs, firmware record and use-scenario source |
 | `cp_repair_and_replacement_records` | `use_and_charging` | batteries and replacement parts | service, warranty, supplier and scenario records | part type; battery chemistry, size, capacity and mass; replacement cause; replacement count; service-life timing; replaced-part destination | Use observed service records when available; otherwise declare the reviewed replacement scenario without presenting it as an observed rate. multiply part mass by documented replacements and keep batteries separate from other parts | kg, count | each model and service-life scenario update | declared service life | target market and repair channel represented | per 1 kg reference flow | service logs, warranty summary, spare-part specification and scenario approval |
-| `cp_end_of_life_scenario` | `end_of_life` | collection, dismantling and treatment | operator mass balance and route record | collection rate; transport; reuse; battery, PCB, display, cable and plastic separation; recovered fractions; residual treatment; geography | Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions. reconcile incoming discarded mass with reuse, recovered outputs, regulated fractions, emissions and final residues | kg, km, tonne-km | each treatment scenario or operator update | declared scenario reference period | market-specific collection and treatment system | per 1 kg reference flow | operator report, weighing records, permits, chain-of-custody documents and mass balance |
+| `cp_end_of_life_scenario` | `end_of_life` | collection, dismantling and treatment | operator mass balance and route record | collection rate; transport; reuse before treatment; reuse after intake; separate replacement waste routes; battery, PCB, display, cable and plastic separation; recovered fractions; residual treatment; geography | Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions. Reconcile each waste stream separately. Record reuse before treatment only as a deduction from the set mass and reuse after intake only as a treatment output. | kg, km, tonne-km | each treatment scenario or operator update | declared scenario reference period | market-specific collection and treatment system | per 1 kg reference flow | operator report, weighing records, permits, chain-of-custody documents and mass balance |
 
 ### Calculation Rules
 
@@ -524,7 +524,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_assembly_energy` | assembly electricity | normalized electricity = allocated assembly, test and packaging electricity divided by accepted unpackaged product mass | metered kWh, allocation driver, accepted product mass | kWh per kg reference product | `pep-pcr-ed4-electrical-electronic` |
 | `calc_distribution_service` | distribution transport | transport service = sum of packaged shipment mass in tonnes multiplied by route distance in km, divided by unpackaged product mass in kg | packaged mass, route distances and modes, unpackaged product mass | tonne-km per kg reference product | `pep-pcr-ed4-electrical-electronic` |
 | `calc_use_electricity` | standby, call and charging electricity | lifetime kWh = sum over modes and devices of measured power in W multiplied by mode hours and divided by 1,000; report each term before summing | measured power by mode, device count, mode hours, service life, unpackaged product mass | kWh per kg reference product over the declared service life | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |
-| `calc_eol_mass_balance` | end-of-life treatment | incoming discarded mass = reuse plus recovered products plus separately treated regulated fractions plus final residues, adjusted only for documented process additions or emissions | operator or scenario mass records | reconciled kg per kg discarded product | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
+| `calc_eol_mass_balance` | end-of-life treatment | For each stream, incoming waste mass + documented process additions = parts diverted to reuse after intake + recovered materials + separately treated regulated fractions + final residues + documented emissions. Count each output once. | operator or scenario mass records | reconciled mass by stream per 1 kg reference product | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
 
 ### Data Quality Requirements
 
@@ -549,7 +549,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `validate_power_modes` | use_stage | Require measured base standby, separate-cradle standby where present, active call and charging power, plus mode hours and service life; fail if standby limits or brochure values are substituted for measured lifetime electricity without disclosure. | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |
 | `validate_eu_standby_limits` | eu_market_claim | For products declared compliant with Regulation (EU) 2023/1670, require base-station networked standby at or below 1 W and separate-cradle standby with a charged handset at or below 0.6 W; also retain the required test settings. | `eu-2023-1670-cordless-phones` |
 | `validate_battery_replaceability` | battery_inventory | Require rechargeable battery chemistry, capacity, standardized physical size, count, mass and replacement method. For applicable EU market claims, verify the relevant end-user replacement and spare-part requirements rather than assuming compliance. | `eu-2023-1670-cordless-phones`; `eu-2023-1542-batteries` |
-| `validate_eol_separation` | end_of_life | Require an end-of-life mass balance and separate treatment records for batteries, relevant PCBs, displays, external cables and any brominated-flame-retardant plastics or other regulated fractions present. | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
+| `validate_eol_separation` | end_of_life | Verify that reuse before treatment is deducted only once and that use-stage replacement waste is excluded from the discarded set and tracked to treatment. Require an end-of-life mass balance and separate treatment records for batteries, relevant PCBs, displays, external cables and any brominated-flame-retardant plastics or other regulated fractions present. | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |
 
 ## 10. Published Dataset Profile
 
