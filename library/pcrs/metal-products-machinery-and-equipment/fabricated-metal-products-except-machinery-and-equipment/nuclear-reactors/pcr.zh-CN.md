@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | `mu_reference_item` | 参考产品和验收输出 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 仅计数符合声明产品配置并通过验收的完整未装料反应堆。须将验收产品总质量作为必需限定信息另行报告；不得把核电站、反应堆零部件或燃料元件换算为参考产品。 |
 | `mu_mass` | 固体材料、液态水、液态废物、废钢及直接二氧化碳 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的质量记录或有记录的密度换算。将工艺用水或废水的体积换算为质量时，须说明密度、温度和组成，并避免重复计算内部中间产品转移。 |
 | `mu_gas_volume` | 天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量体积，并声明压力、温度和参照条件。将供应商或仪表单位换算到所声明的 m3 基准，且不得合并两种气体。 |
-| `mu_electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按过程保留电能计量。采用 3.6 MJ/kWh 将 kWh 换算为 MJ；不得将上游电网排放作为前景基本流重复加入。 |
+| `mu_electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按过程保留电能计量。采用 3.6 MJ/kWh 将 kWh 换算为 MJ；不得将上游电网排放作为前景基本流重复加入。 |
 | `mu_component_count` | 控制棒驱动机构 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 计数通过验收并已安装的机构，并识别设计特定的机构类型。如有质量数据，应作为辅助前景数据保留，不得替代件数。 |
 
 ## 5. 系统边界
@@ -131,7 +131,7 @@ sync_with: pcr.en-US.md
 记录本过程切割、成形、机加工、焊接、热处理辅助设备、检验及配套设备的计量电力消耗。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -293,7 +293,7 @@ sync_with: pcr.en-US.md
 记录堆内构件成形、机加工、焊接、热处理、清洁、检验和配套设备的计量电力消耗。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -444,7 +444,7 @@ sync_with: pcr.en-US.md
 记录最终装配、清洁度控制、压力/密封/电气/功能试验及配套设备的计量电力消耗。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

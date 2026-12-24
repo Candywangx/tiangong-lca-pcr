@@ -59,7 +59,7 @@ Declare every required qualifier in the dataset metadata, product description or
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Net whole finished-product mass excludes bag, carton and pallet. The label's 70% identifies a grade, not a conversion of product kg into active kg. |
 | matched_basis | all inventory rows | Mass | kg | Use the same positive newly qualified finished-product mass B for attribution; convert each raw numerator to its stated unit before dividing once by B. A packaging count needs measured article mass, not a default pack weight. |
-| electricity_meter | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | Electrical meter deltas retain their electrical-energy meaning. Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 has MJ reference and 1 kWh = 3.6 MJ. This support chain does not determine an unselected supplier flow's native property and never implies net calorific value. |
+| electricity_meter | electricity | Energy | kWh | Electrical meter deltas retain their electrical-energy meaning. Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 has MJ reference and 1 kWh = 3.6 MJ. This support chain does not determine an unselected supplier flow's native property and never implies net calorific value. |
 
 ## 5. System Boundary
 
@@ -131,7 +131,7 @@ Conditional actual customer return of the same previously released whole product
 Metered electricity attributable to this receipt/packaging/release boundary; retain failed-release burdens. Supplier flow and native property are unbound.
 
 - Selected flow: Purchased electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Actual attributable converted raw-period physical amount divided once by positive newly first-qualified whole-product net kg, as specified in section 8. Keep packaging physical movements separate from environmental burden assignment.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

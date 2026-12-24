@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 对处于声明工厂门状态的完整产品进行称量，或依据可追溯的部件和包装质量记录求得其质量；不得以额定起重量替代产品质量。 |
-| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 原始记录保留电表 kWh，并采用 1 kWh = 3.6 MJ 转换；披露电压、电网地理范围、供应组合及场址电表以前的损耗是否计入。 |
+| `electricity_energy_conversion` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 原始记录保留电表 kWh，并采用 1 kWh = 3.6 MJ 转换；披露电压、电网地理范围、供应组合及场址电表以前的损耗是否计入。 |
 | `gas_volume_conditions` | 天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量或发票体积及其基准温度、压力和干/湿基；不得合并不同气体。 |
 | `liquid_mass_conversion` | 工艺用水、清洗废水、润滑油、液压油和柴油 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先使用直接质量记录；由体积换算质量时，保留实测或供应商特定密度及其基准条件。 |
 | `allocation_meter_basis` | 共用前景仪表和批次记录 | 与原子流相适应的量 | 声明的行单位 | 仅在有文件证明无法细分后才分配，并保留物理驱动量、分母、生产期和与场址总量的核对。 |
@@ -152,7 +152,7 @@ sync_with: pcr.en-US.md
 记录切割、成形、机加工、磨削、局部抽风及可直接归属辅助设备所用电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量或按物理量分配的 kWh 电力乘以 3.6 MJ/kWh
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 记录焊机、变位机、焊烟抽排和可直接归属连接辅助设备所用电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量或按物理量分配的 kWh 电力乘以 3.6 MJ/kWh
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -353,7 +353,7 @@ sync_with: pcr.en-US.md
 记录清洗、泵送、通风、涂料施工、固化及可直接归属处理设备所用电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量或按物理量分配的 kWh 电力乘以 3.6 MJ/kWh
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -523,7 +523,7 @@ sync_with: pcr.en-US.md
 记录装配工具、注液系统、控制器调试、试验台、静态/动态测试及可直接归属辅助设备所用电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量或按物理量分配的 kWh 电力乘以 3.6 MJ/kWh
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

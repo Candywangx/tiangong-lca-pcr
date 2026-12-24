@@ -123,7 +123,7 @@ Record the same-lot expired tablets leaving own stock, with original procurement
 Conditional actual meter/submeter consumption for segregation, weighing, attributable lighting/HVAC, standby and cleanup. Record voltage, country, provider and supply boundary. Meter Energy is not the still-unverified native property of a supplier flow; rated power alone is not a consumption measurement.
 
 - Selected flow: Grid electricity at the actual pharmacy
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured attributable quantity per 1 kg reference flow.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

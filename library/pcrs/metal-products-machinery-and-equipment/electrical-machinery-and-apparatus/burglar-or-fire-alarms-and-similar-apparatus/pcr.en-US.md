@@ -184,7 +184,7 @@ Record each lithium primary battery shipped with the product or prescribed as an
 Record purchased electricity consumed by on-site forming, assembly, firmware loading, calibration, functional testing, labelling, packaging, and directly attributable support equipment.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered or invoice-reconciled manufacturing electricity allocated to the reference product and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

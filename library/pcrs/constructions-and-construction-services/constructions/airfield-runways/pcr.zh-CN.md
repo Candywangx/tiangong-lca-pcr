@@ -59,7 +59,7 @@ content_maturity: authored_methodology
 | energy_units | cn_lv; cn_mv | 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留公开净热值属性及能量单位组。现场计量 kWh 按单位组 3.6 MJ/kWh 换算；不得把该属性改成质量。 |
 | material_state | fresh_concrete; topsoil; supplied_water; washout_liquid | 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录实际物理状态与测量体积。体积转质量须有相同材料状态与批次实测密度；挖方、松散与压实土方不可无依据等量。 |
 | asset_area | 关联plywood_form、pp_geotextile及grass_sod的辅助安装或部署几何 | 面积 `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | 安装或部署几何、厚度、组成及单位面积质量为辅助实测记录，不替代原生清单分子。外购物织物和草皮按实际可归属消耗面积计入，包括损耗，并核对收货、退回及库存。可复用模板制造按cp_formwork_assets采用模板存量面积乘守恒制造份额，不把重复部署面积作为新制造。不得仅因名称相似把公开质量属性改为面积。 |
-| transport_units | road_freight | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | 保留公开质量*距离属性，其组参考 kg*km，1 t*km = 1000 kg*km；按实际货量和路程计算，不假定距离或载荷。 |
+| transport_units | road_freight | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | 保留公开质量*距离属性，单位组参考单位为 t*km，1 t*km = 1000 kg*km；按实际货量和路程计算，不假定距离或载荷。 |
 
 | 字段 | 值 |
 | --- | --- |
@@ -67,7 +67,7 @@ content_maturity: authored_methodology
 | volume_unit_group | `93a60a57-a3c8-12da-a746-0800200c9a66` |
 | energy_unit_group | `93a60a57-a3c8-11da-a746-0800200c9a66` |
 | item_unit_group | `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| transport_unit_group | `3620148f-c5db-48ce-9065-a10092089aca` |
+| transport_unit_group | `838aaa21-0117-11db-92e3-0800200c9a66` |
 
 ## 5. 系统边界
 
@@ -818,7 +818,7 @@ content_maturity: authored_methodology
 实际公路交付和废物外运各段，记录货物质量、距离、车辆／载荷与空返分配。本服务不含现场机械作业；未链接服务时使用独立实测燃料，不得同一路段重复计入。
 
 - 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - 数量规则：使用 cp_transport 采集该行实际交换数量，按同范围实测验收面积归一化；保留 t*km 与原始工程总量。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`

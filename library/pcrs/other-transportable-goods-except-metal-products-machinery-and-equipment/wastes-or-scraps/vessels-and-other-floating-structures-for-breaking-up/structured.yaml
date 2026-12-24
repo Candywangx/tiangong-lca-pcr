@@ -616,7 +616,7 @@ process_inventory:
           role: "Actual low-voltage shore electricity"
           name: "Low-voltage alternating current at the declared site"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Conditional actual shore supply for ventilation, pumps, monitoring and care, recorded as meter differences. Record actual voltage, geography, period and provider; a CN-only grid record cannot be silently bound to an Indian case. Own-generated electricity is an internal conversion of separately measured fuel, not a second grid purchase. The metered quantity uses technical Energy and Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66, with MJ as reference and kWh factor 3.6. This measurement support does not bind a supplier flow or establish its native property: verify that separately, and never infer net calorific value merely from a shared energy unit group."
           amount:
             expression: "Apply normalize_mass to q_item; reference_mass; cp_utilities."
@@ -1337,7 +1337,7 @@ data_sources:
     used_for: "Delivery condition/location and model-contract timing only; does not establish any actual owner contract or light-displacement quantity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9ab2a803d2885d1b9cd03eb0bfc5e825b914824cdde9a07283b6f81980f1391d"
+  source_sha256: "sha256:c88906bdbf552c4f5ae1a55e9e239981e9b6f31be28c6c01bd08919436582a0f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_12623"
@@ -1388,15 +1388,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65515"
+    - unit_id: "normative_65476"
       family: "allocation"
       span:
         start:
-          offset: 65515
+          offset: 65476
           line: 776
           column: 1
         end:
-          offset: 67898
+          offset: 67859
           line: 787
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_exclusive | all_processes | Use measured dedicated operations and actual or virtual subdivision first, including the retirement vessel, each removed physical stream and each service cohort. Assign an embodied input only to its actual destination. Do not allocate all flows using a single blanket mass or revenue share. | ilcd-allocation-2010 |\n| allocation_causal | remaining_shared_exchanges | For each remaining shared exchange demonstrate the determining physical causal relationship and measure its driver for all served outputs/services. Mooring occupation, pump work and delivery support can have different drivers; duration alone, mass alone or hull value alone is not automatically causal. Reconcile assigned quantities to each raw parent total. | ilcd-allocation-2010 |\n| allocation_residual | irreducible_common_process | Only the genuinely irreducible remainder uses actual contemporaneous market values of actual functions in their actual condition at one common process gate, after all dedicated/causal assignments. Retain amounts, values, currency/time, receiver conditions and signs; missing or ill-defined values require method review. This is not arbitrary physical-versus-economic choice and provides no fixed ratio. | ilcd-allocation-2010 |\n| allocation_history | withdrawal; handover | The general allocation hierarchy is not an end-of-life cutoff rule. Declare the governing original construction/service-to-retirement transfer method and inherited exchange vector once, separately from incremental preparation burdens. A removed fuel, used oil or equipment output does not automatically earn avoided-primary production credit. Unresolved historical scope is explicit and cannot be called a complete life cycle result. | ilcd-allocation-2010 |\n| allocation_components | drum_p; drum_next; drum_er | Apply the complete component physical-receipt ledger and separate ownership/cohort/burden/service accounts in boundary_receipts. First entrusted/borrowed/rented receipt is N_ext, never fabricated purchase or ER. Preserve original component burden once and charge only real incremental preparation/rental/return work under the same allocation hierarchy; no automatic free component, coproduct, new Q or credit. | ilcd-allocation-2010 |\n\n\n"
@@ -1416,11 +1416,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65515
+              offset: 65476
               line: 776
               column: 1
             end:
-              offset: 65555
+              offset: 65516
               line: 776
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1436,15 +1436,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91221"
+    - unit_id: "normative_91182"
       family: "validation"
       span:
         start:
-          offset: 91221
+          offset: 91182
           line: 837
           column: 1
         end:
-          offset: 97073
+          offset: 97034
           line: 853
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | whole_vessel | Require the original whole retired steel container hull and first qualified pre-cut reception. Verify functional-unit link, net mass, actual configuration and complete compatible Product flow/property/unit identity before a native data package is considered complete; new-vessel/Waste/CTUe/plate/scrap/service substitutions fail. | un-cpc3-2025; imo-srp-2011 |\n| validate_receiver | handover | Missing ship-specific acceptance, actual residual inventory, receiver identity/capability or actually applicable permission evidence is unresolved, not an automatic pass from IHM/certification or a historic case. Preserve actual refusal and corrective work. | imo-srp-2011; maersk-container-recycling-2016 |\n| validate_once | all_processes | Audit raw units and genuine rate integration, raw attribution and inherited vectors before normalize_mass. Each raw numerator is divided once only; protocol collection and aggregation remain undivided. Retain all failures, startup/stop/idle/cleanup/rework and Q=0 burdens. No new Q from redelivery, service H or closing FG. |  |\n| validate_physical | all_processes | Close physical mass independently of burden attribution: opening vessel/WIP/FG and tank stocks plus real incoming matter equal closing stocks plus whole outward vessel, separately removed streams and measured releases within declared uncertainty. Gross whole-vessel movement and its source partitions are nonadditive views; the partition sum equals the whole and one provider boundary supplies each exchange. Keep each relevant elemental balance (especially carbon, sulfur, refrigerant and water) independent of total mass. Measure free water, actual combustion/evaporation water and retained system liquids separately. COD, TOC and VOC metrics are not masses of an invented chemical. Dry-air/stack and carrier-gas ledgers reconcile measured gas exchange without inventing oxygen or nitrogen from a residual; one residual cannot fit two unknowns. | basel-ships-2002 |\n| validate_components | cp_components | For each actual packaging type, container and attached auxiliary component, record opening empty stock, attached WIP/FG and reusable stock separately. P means genuine purchased first external physical receipts; N_ext means all nonpurchase first external physical receipts, including supplier accompanying items and first entrusted, borrowed or rented items. ER is only a true return of a prior outward dispatch proved by its event history. P, N_ext and ER are mutually exclusive. Record every first physical receipt whether or not the supplier inventory covers its embodied burden; absent supplier data remains a disclosed collection gap, never zero. At the same component and physical gate close opening+P+N_ext+ER=closing+grossS+EO+W. grossS is every actual outward shipment with its attached component, EO is a distinct external return-out and W is actual waste. Internal warehouse/WIP/FG issues, internal reuse and transfers cancel; opening stock cannot replace current receipts. Ownership, original cohort, each inherited exchange vector, supplier-included scope and genuine incremental rental/return services are independent ledgers. A component receives its embodied burden once; custody and reuse do not imply zero burden, new Q or credit. |  |\n| validate_interfaces | all_processes | Each actual event requires an atomic receipt row or explicit interface with specific material/form/type/direction and measured quantity. The HDPE drum interfaces below retain purchase and true-return meanings and add the distinct nonpurchase interface. They are conditional examples, not an assertion that the vessel needs drums. For a real additional mooring rope, steel cylinder, seal, pallet or other component, add that actual concrete component and its relevant P/N_ext/ER and outward/waste interfaces. Missing real interfaces make that particular data package incomplete; symbols alone, a purchase UUID reused for nonpurchase identity, fabricated purchases/returns or copied batch quantities cannot fill it. Historical hull and outfit are within the original vessel, not repurchased components. |  |\n| validate_supplier | support; handover | Verify each actual provider boundary and exact whole formulation; remove only proven duplicate contained scope. Keep nonpurchase first physical receipts, original ownership/cohort/burden and incremental rental/return services separate. No orphan service total or missing real material can be covered by a generic family binding. | ilcd-allocation-2010 |\n| validate_allocation | all_processes | Require exclusive/virtual subdivision then exchange-specific determining physical causality before any true residual common-process market-value allocation. Reconcile all actual functions to each parent; no fixed shares, automatic historical cutoff or avoided-production credit. Missing history or allocation evidence stays explicit and limits the result. | ilcd-allocation-2010 |\n| validate_stocks | all_processes | Reconcile opening/closing WIP and FG by original hull/cohort and per-exchange inherited vector. Internal stage and warehouse issues cancel. A genuine external return requires its prior outward record; first borrowed/entrusted/rented physical entry is never a return. Keep gross physical vessel movement separate from net Q and attributed burden A. |  |\n| validate_species | support; prepare | Do not invent gas species from NOx/VOC/COD/TOC indicators, assume full fuel-to-CO2/SO2 conversion, infer a leak from missing recovery, or force two unknowns from one mass residual. Compare measured stream totals and nonadditive assays, actual heat/water states, retained fluids and all actual external destinations. Unmeasured is not zero. | basel-ships-2002 |\n\n\n"
@@ -1464,11 +1464,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91221
+              offset: 91182
               line: 837
               column: 1
             end:
-              offset: 91243
+              offset: 91204
               line: 837
               column: 23
           text: "## 9. Validation Rules"
@@ -1605,196 +1605,196 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_exclusive"
       identity_kind: "explicit"
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 65628
+          offset: 65589
           line: 780
           column: 1
         end:
-          offset: 65984
+          offset: 65945
           line: 780
           column: 357
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 65985
+          offset: 65946
           line: 781
           column: 1
         end:
-          offset: 66419
+          offset: 66380
           line: 781
           column: 435
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 66420
+          offset: 66381
           line: 782
           column: 1
         end:
-          offset: 66900
+          offset: 66861
           line: 782
           column: 481
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_history"
       identity_kind: "explicit"
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 66901
+          offset: 66862
           line: 783
           column: 1
         end:
-          offset: 67405
+          offset: 67366
           line: 783
           column: 505
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_components"
       identity_kind: "explicit"
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 67406
+          offset: 67367
           line: 784
           column: 1
         end:
-          offset: 67895
+          offset: 67856
           line: 784
           column: 490
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 91316
+          offset: 91277
           line: 841
           column: 1
         end:
-          offset: 91714
+          offset: 91675
           line: 841
           column: 399
     - pointer: "/validation_rules/1"
       rule_id: "validate_receiver"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 91715
+          offset: 91676
           line: 842
           column: 1
         end:
-          offset: 92055
+          offset: 92016
           line: 842
           column: 341
     - pointer: "/validation_rules/2"
       rule_id: "validate_once"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 92056
+          offset: 92017
           line: 843
           column: 1
         end:
-          offset: 92418
+          offset: 92379
           line: 843
           column: 363
     - pointer: "/validation_rules/3"
       rule_id: "validate_physical"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 92419
+          offset: 92380
           line: 844
           column: 1
         end:
-          offset: 93324
+          offset: 93285
           line: 844
           column: 906
     - pointer: "/validation_rules/4"
       rule_id: "validate_components"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 93325
+          offset: 93286
           line: 845
           column: 1
         end:
-          offset: 94617
+          offset: 94578
           line: 845
           column: 1293
     - pointer: "/validation_rules/5"
       rule_id: "validate_interfaces"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 94618
+          offset: 94579
           line: 846
           column: 1
         end:
-          offset: 95463
+          offset: 95424
           line: 846
           column: 846
     - pointer: "/validation_rules/6"
       rule_id: "validate_supplier"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 95464
+          offset: 95425
           line: 847
           column: 1
         end:
-          offset: 95859
+          offset: 95820
           line: 847
           column: 396
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 95860
+          offset: 95821
           line: 848
           column: 1
         end:
-          offset: 96280
+          offset: 96241
           line: 848
           column: 421
     - pointer: "/validation_rules/8"
       rule_id: "validate_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 96281
+          offset: 96242
           line: 849
           column: 1
         end:
-          offset: 96669
+          offset: 96630
           line: 849
           column: 389
     - pointer: "/validation_rules/9"
       rule_id: "validate_species"
       identity_kind: "explicit"
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 96670
+          offset: 96631
           line: 850
           column: 1
         end:
-          offset: 97070
+          offset: 97031
           line: 850
           column: 401
   diagnostics:
@@ -1824,26 +1824,26 @@ normative_context:
           column: 1068
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65515"
+      unit_id: "normative_65476"
       source_span:
         start:
-          offset: 65515
+          offset: 65476
           line: 776
           column: 1
         end:
-          offset: 65555
+          offset: 65516
           line: 776
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91221"
+      unit_id: "normative_91182"
       source_span:
         start:
-          offset: 91221
+          offset: 91182
           line: 837
           column: 1
         end:
-          offset: 91243
+          offset: 91204
           line: 837
           column: 23
 projection_metadata:
@@ -1853,5 +1853,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9ab2a803d2885d1b9cd03eb0bfc5e825b914824cdde9a07283b6f81980f1391d"
-  generated_content_sha256: "sha256:b3962862f54b77e8347cef3a8dece4688be7a5a901376dd29b1db186d7e6b34c"
+    sha256: "sha256:c88906bdbf552c4f5ae1a55e9e239981e9b6f31be28c6c01bd08919436582a0f"
+  generated_content_sha256: "sha256:2e5fa328c11bc6db55e0b7249ac0cd66563c97983ea9801d210b29e6cadb398a"

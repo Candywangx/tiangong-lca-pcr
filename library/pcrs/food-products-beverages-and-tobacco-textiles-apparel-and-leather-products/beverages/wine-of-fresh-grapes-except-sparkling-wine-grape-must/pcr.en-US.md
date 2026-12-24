@@ -40,7 +40,7 @@ Sparkling and carbonated wine, vermouth and other aromatised wine, fruit wine, g
 | Reference amount | 1000 |
 | Reference product flow | Wine of fresh grapes, except sparkling wine, grape must `267f0e7f-b77b-4baf-8e0a-a4e4f180e3ec` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a3c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | product_form=grape_must or non_sparkling_wine; bulk_or_packaged; grape variety or blend; vintage or production campaign; actual alcohol content for wine; residual sugar class where relevant; still-wine confirmation; preservation or stabilisation route; packaging configuration and fill quantity where packaged; geography; technology route |
 

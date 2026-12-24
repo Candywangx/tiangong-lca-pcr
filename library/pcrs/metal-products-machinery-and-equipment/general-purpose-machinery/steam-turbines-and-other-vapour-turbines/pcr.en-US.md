@@ -60,7 +60,7 @@ Quantity basis — 1,000 kg net shipment-ready turbine mass
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | Reference product and normalization denominator | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh or calculate the accepted net mass of the declared turbine scope. Exclude transport packaging and fixtures from the denominator, but retain them as inventory inputs when transferred or consumed for dispatch. |
 | `material_mass_basis` | Purchased metals, consumables, product, and wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record dry or as-supplied mass consistently, disclose retained fluid and coating mass, and normalize each amount to 1,000 kg net reference product. |
-| `electricity_energy_basis` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity before allocation; convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose voltage, grid mix, geography, and delivery losses. |
+| `electricity_energy_basis` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity before allocation; convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ and disclose voltage, grid mix, geography, and delivery losses. |
 | `gas_volume_basis` | Natural gas, industrial oxygen, and unresolved industrial argon | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report metered gas volume at declared temperature, pressure, and moisture reference conditions; do not combine different gases or convert to mass without a documented composition and density basis. |
 | `mass_balance_check` | Material fabrication and final assembly | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile accepted product mass, retained consumables, returned material, measured process scrap, and other separately recorded outputs on one consistent product-order basis. |
 
@@ -141,7 +141,7 @@ Record purchased electricity for manufacturer-controlled machining, heat treatme
 Source basis — per 1,000 kg accepted net turbine mass.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: separately metered use or allocated measured shop electricity for the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -346,7 +346,7 @@ Record purchased electricity for assembly, rotor handling, balancing, pumps, tes
 Source basis — per 1,000 kg accepted net turbine mass.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: separately metered use or allocated measured assembly-and-test electricity for the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

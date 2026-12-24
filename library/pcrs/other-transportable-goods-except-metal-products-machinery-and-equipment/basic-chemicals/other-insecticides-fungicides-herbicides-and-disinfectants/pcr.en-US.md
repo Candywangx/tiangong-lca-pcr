@@ -56,7 +56,7 @@ Every required qualifier must be declared in dataset metadata, process notes or 
 | --- | --- | --- | --- | --- |
 | net_contents | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q0 is the sum of whole-product net mass first signed released in the same cohort; use calibrated gross weighing less measured component tare, excluding unreleased, duplicate returned and resale quantities. Neither package nor active-content mass replaces this denominator. |
 | same_basis | all inventory rows | Mass / Energy / transport service | kg; kWh; t·km | Preserve each numerator unit, per 1 kg reference flow; divide actual cohort-attributable quantities by Q0. Counts require measured tare of the same article specification; volume requires measured density for the same lot. Do not infer density from label volume or composition statements. |
-| meter_energy | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | Technical Energy references Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; kWh has factor 3.6 to MJ. This is meter conversion, not a native-property claim for an unselected provider flow; provider net calorific value or another property needs independent verification. |
+| meter_energy | electricity | Energy | kWh | Technical Energy references Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; kWh has factor 3.6 to MJ. This is meter conversion, not a native-property claim for an unselected provider flow; provider net calorific value or another property needs independent verification. |
 
 ## 5. System Boundary
 

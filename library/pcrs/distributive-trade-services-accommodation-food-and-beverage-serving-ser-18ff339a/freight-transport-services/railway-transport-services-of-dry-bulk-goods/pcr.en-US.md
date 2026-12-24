@@ -39,8 +39,8 @@ The functional output is real qualified completed cargo transport work, not mini
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified completed rail dry-bulk freight transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | cargo_identity_particle_state_and_drybulk_function; actual_wagon_open_covered_hopper_gondola_config; actual_loading_unloading_gravity_mechanical_pneumatic_route; net_ascarried_mass_state_moisture_drysolid_basis_eachsegment; originalcompletion_acceptance_and_eligible_distance_W_tkm; actual_loco_consist_shunt_yard_empty_failed_duty; silo_receiver_compressor_filter_coverage; drysolid_water_stock_dust_capture_return_waste_environmentfates; alluser_causal_provider_native_cells; equipment_asset_cohort_life_phases; tkm_native_t_star_km_alias1000; actual_pollutant_size_composition_medium_uncertainty |
 

@@ -119,10 +119,10 @@ Weigh the complete wet supplied bone with residual meat/fat/marrow and record so
 
 ###### Actual refrigerated inbound road service (`inbound_transport`)
 
-Conditional: use only when this service crosses the selected upstream handover and is not already in the bone provider. A same-site separation has no invented truck leg. Native refrigerated lorry service describes collection/slaughterhouse-to-plant-gate transport and a global industry-average interface. Its illustrative200km/0.2t-km is an expert estimate, never a site default. Exact reference is mass*distance in kg*km; t-km converts by1000. Record actual payload, route, distance, temperature service and provider, including empty-trip responsibility; do not duplicate provider fuel/refrigerant burdens in foreground.
+Conditional: use only when this service crosses the selected upstream handover and is not already in the bone provider. A same-site separation has no invented truck leg. Native refrigerated lorry service describes collection/slaughterhouse-to-plant-gate transport and a global industry-average interface. Its illustrative200km/0.2t-km is an expert estimate, never a site default. Report goods transport in kg*km; t-km converts by1000. Record actual payload, route, distance, temperature service and provider, including empty-trip responsibility; do not duplicate provider fuel/refrigerant burdens in foreground.
 
 - Selected flow: Refrigerated freight transport by lorry `23859e16-623e-4ece-8994-d9af546ba56c`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: N / Qc; take the calculated result once.
 - Value mode: Calculated (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

@@ -41,8 +41,8 @@ Exclude concert promotion, artist procurement and their performance, separately 
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Accepted occupied indoor concert hall operation service |
-| Reference flow property | Duration `c0447923-0e60-4b3c-97c2-a86dddd9eea5` |
-| Reference unit group | Units of time `af638906-3ec7-4314-8de7-f76039f2dd01` |
+| Reference flow property | Time / Duration (h) `8f403f24-ce42-5081-a667-f8af0b830254` |
+| Reference unit group | Units of time `6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e` |
 | Reference unit | h |
 | Required qualifiers | Site and auditorium identity, contracted concert and supplied roles, occupied start and end and any empty intervals, actual admissions and usable seats, room and equipment readiness and close-out, scheduled preparation/standby and reset windows, zone and metering boundaries, HVAC and utility carriers, shared user and client loads, asset and residual scope |
 

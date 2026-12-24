@@ -140,7 +140,7 @@ Only actual diesel yard equipment; exclude road freight already represented by t
 Actual 30-ton diesel lorry road service only, matching this flow; only if not already included in supplier delivery. Other truck configurations require separate exact rows.
 
 - Selected flow: Road Transport `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931`; unit group `3620148f-c5db-48ce-9065-a10092089aca` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66`; unit group `838aaa21-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Actual unallocated campaign exchange in its stated unit divided by accepted B kg; use cp_transport.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

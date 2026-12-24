@@ -57,7 +57,7 @@ translation_status: aligned
 | reference_mass | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q 为按 cp_release 校准计量的本队列新制首次放行端盖裸品净质量之和。排除包装、期初已放行库存、退回及重复发运。所有适用卡片统一采用每 1 kg 参考流基准。 |
 | mass_conversion | 所有质量清单行 | Mass | kg | 采用实际批次称量并扣皮；g 乘 0.001 转为 kg。件数仅支持追溯，按件取得的数量须有实际配置特定裸品实测质量，并与批次总量核对，不采用通用端盖重量。 |
 | customs_count | 参考产品 | Mass | kg | USITC 2023 HTS Revision 10 的 9613.90.80.00 统计单位为 No.（件），不是 kg，且该行不限于本端盖。海关数量既不是端盖净 kg，也不是厂家首次放行量。同期单据须匹配同一批合格端盖；无法直接总量称重时，按配置、材料及批次分层，结合件数与代表性校准裸品质量抽样，记录抽样选择、不确定性及批次核对。N334329 描述拟进口商品，不是已观测报关票或厂内计量。`usitc-hts-2023-rev10` `cbp-n334329` |
-| meter_energy | release_electricity; post_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | 电表电能是计量能量，不是供方流原生属性声明。已核实 Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` 以 MJ 为参考，kWh 系数为 3.6；仅当实际供方要求 MJ 时转换。另核供方流及原生属性，不得因单位组相同便推定为净热值。 |
+| meter_energy | release_electricity; post_electricity | Energy | kWh | 电表电能是计量能量，不是供方流原生属性声明。已核实 Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` 以 MJ 为参考，kWh 系数为 3.6；仅当实际供方要求 MJ 时转换。另核供方流及原生属性，不得因单位组相同便推定为净热值。 |
 | transport_units | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | 已核实货物运输（质量×距离）单位组 `838aaa21-0117-11db-92e3-0800200c9a66` 以 t*km 为参考，kg*km 系数为 0.001。这仅支持数量转换；实际承运人、车型、服务流身份、装载及已含空返约定仍须独立核实。 |
 | zero_output | 所有清单行 | 原始广延数量 | 原单位 | Q=0 时，以原单位保留失败、待机使用、库存及返工和队列负担。不生成归一化数据集，不删除这些记录，也不改以发运质量为分母。 |
 | service_denominator | post_gate; packaging | Mass | kg | 后续期间可在当期新放行 Q=0 时仍发生真实服务。以原单位保留其广延数量。仅当原队列具有可追溯且为正的原始放行质量 Q_original 时，才可单列后续服务强度。不得以 Q_original 替换当期实物账 Q、将旧商品归于新生产队列或创造另一个制造参考。 |

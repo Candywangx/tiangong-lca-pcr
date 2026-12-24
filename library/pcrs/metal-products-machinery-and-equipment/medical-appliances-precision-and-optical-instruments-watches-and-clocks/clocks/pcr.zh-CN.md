@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_clock_mass` | 参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在校准和测试之后、销售包装之前计量合格完整钟的净质量；参考产品质量不包括托盘、可重复使用运输物品及销售包装。 |
 | `component_mass_normalization` | 钟表机芯、钟壳、指针式钟面及随产品提供的电池 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg | 各接收组件须按质量分别记录，并用同一批次的合格完整钟质量除以该批次组件验收用量。 |
-| `electricity_energy_conversion` | 组装用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 原始记录保留电表 kWh，归一化前按 1 kWh = 3.6 MJ 换算为 MJ；不得把电网的上游排放作为前景基本流加入。 |
+| `electricity_energy_conversion` | 组装用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 原始记录保留电表 kWh，归一化前按 1 kWh = 3.6 MJ 换算为 MJ；不得把电网的上游排放作为前景基本流加入。 |
 | `defect_mass_consistency` | 缺陷完整钟废物流 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg | 在拆解或返工前称量不合格完整钟；本行不得与组件废料、包装废物或混合制造废物合并。 |
 
 ## 5. 系统边界
@@ -160,7 +160,7 @@ sync_with: pcr.en-US.md
 电力通过组装线、校准台、测试设备以及可直接归属的辅助负荷跨越前景边界。须声明电网组合、电压、地理范围、损耗及电表分摊。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属于组装批次的计量电力，由 kWh 换算为 MJ 并按合格输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

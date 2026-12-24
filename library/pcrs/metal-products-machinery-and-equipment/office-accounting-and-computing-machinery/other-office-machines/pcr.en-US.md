@@ -54,7 +54,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | finished reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure finished machine mass after acceptance testing and before transport packaging; exclude manuals, loose consumables, and packaging unless they are integral to the saleable machine configuration, and disclose every inclusion. |
 | `lot_normalization` | all inventory exchanges | row-specific property | row-specific unit | Sum exchanges for the same production lot and divide by conforming finished-product net mass in kg; exclude rejected units from the denominator and record their materials and treatment separately. |
-| `electricity_conversion` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the meter's energy basis and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose whether auxiliary loads and line losses are included. |
+| `electricity_conversion` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter's energy basis and convert kWh to MJ using 1 kWh = 3.6 MJ; disclose whether auxiliary loads and line losses are included. |
 | `component_mass_accounting` | purchased and fabricated components | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use receipt, issue, return, and measured scrap records to reconcile material incorporated into conforming output; do not substitute item counts without a documented model-specific mass conversion. |
 
 ## 5. System Boundary
@@ -130,7 +130,7 @@ Record ABS granulate issued to molding only when ABS component molding occurs in
 Record purchased electricity consumed by in-boundary metal forming and ABS molding equipment, including assigned auxiliary loads.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -225,7 +225,7 @@ Require a motor matching the actual equipment, supplier, rated power and drive t
 Record purchased electricity used for board population or connection, motor integration, firmware loading when applicable, and electrical testing within the declared foreground.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
@@ -273,7 +273,7 @@ Record populated boards rejected from integration or testing and transferred as 
 Record purchased electricity consumed by final assembly tools, functional acceptance tests, and allocated line auxiliaries. Use-stage testing beyond release criteria is not included.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

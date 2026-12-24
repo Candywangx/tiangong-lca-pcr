@@ -106,7 +106,7 @@ measurement_rules:
     applies_to: "electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "MJ"
     rule: "Use the dimensional conversion 1 kWh = 3.6 MJ. Convert actual electricity meter readings only; this does not establish thermal efficiency or delivered steam heat."
   - id: water_volume
@@ -234,7 +234,7 @@ process_inventory:
           role: "Customer-side low-voltage electricity"
           name: "Low-voltage alternating-current electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          property_unit: "Energy; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record actual low-voltage electricity supplied at the converter meter. Meter drives, press, ventilation, cutting, packing and electrical drying without overlapping meters; retain region/year/voltage/loss and background basis. The heat source must be collected, not inferred from a product example. Quantity-method context: normalize_exchange; electricity_mj together with the complete sections 4, 7 and 8 and the linked collection protocol."
           amount:
             expression: "Collect nonoverlapping meter kWh differences or integrate actual power over time under cp_energy, including drying, starts/stops, idle and cleaning. Convert kWh to MJ with the metered kWh-to-MJ conversion (3.6 MJ/kWh); subdivide actual drive/operation scope, transfer stock vectors and assign only genuine shared residuals before one final normalization once per reference flow. Direct same-reference amount is q_i = A_i / Q; A_i is this row attributed quantity after those steps, Q is new accepted net board kg."
@@ -253,7 +253,7 @@ process_inventory:
           role: "Actual indirect process heat delivered by purchased steam"
           name: "Purchased steam process heat"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
+          property_unit: "Energy; Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record actual purchased steam for indirect heating only. Collect supplier technology, pressure, temperature, steam quality, enthalpy datum, delivered heat and condensate paths. Energy in MJ, steam kg and useful heat are distinct ledgers; provider compatibility and conversion remain required. Other heat routes need their own atomic identity and complete units. Quantity-method context: normalize_exchange; steam_delivery together with the complete sections 4, 7 and 8 and the linked collection protocol."
           amount:
             expression: "Integrate actual steam mass-rate and matched enthalpy difference, or verify heat-meter MJ, under cp_steam; reconcile the same gate/interval/condensate basis through the same-gate steam/condensate heat ledger to the provider native heat quantity. Retain separate carrier-water kg; subdivide drying duty, stock and coupled heat/electricity/water burdens before one final normalization once per reference flow. Direct same-reference amount is q_i = A_i / Q; A_i is this row attributed quantity after those steps, Q is new accepted net board kg."
@@ -823,18 +823,18 @@ data_sources:
     used_for: "PDF pp.63–64: subdivision/expansion, physical and other relationship hierarchy; allocation method only, no fixed shares or complete PEF-conformance claim."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:62fdb2442571dabf6d9a3f05723ec5dfb6980625503f91101120827c4cd1599f"
+  source_sha256: "sha256:602a90372f3202c682850cf3dcdb6672f34ddffab49f82a885932b9de15d427c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8846"
+    - unit_id: "normative_8807"
       family: "system_boundary"
       span:
         start:
-          offset: 8846
+          offset: 8807
           line: 70
           column: 1
         end:
-          offset: 13617
+          offset: 13578
           line: 100
           column: 1
       markdown: "## 5. System Boundary\n\n### Complete quantity and stock context\n\nAll inventory cards inherit this complete context. Keep gross physical exchange vector V, in each flow's original unit, separate from the attributed burden vector A. Establish raw record identity, actual time/scope, rate integration and dimensional conversion first; then isolate dedicated operations and justify each remaining shared exchange by its own physical cause. Only a genuinely inseparable residual may use another relationship. Perform one final division by positive new accepted net board mass Q. Allocation never alters gross mass, water, carbon, inventory stock or physical co-output quantities. [eu-pef-multifunctionality-2021]\n\nQ is new board first accepted after bonding, required pressing, drying/conditioning, flattening and final slitting to the declared flat-sheet supply gate. Record rejects and every acceptance ID. New accepted closing finished goods are already included in Q; do not add them again to measured accepted production. Reconcile dispatch with opening/closing finished goods, external returns and transfers. Reinspection or return of previously accepted board creates no new Q. Opening finished goods dispatched now retain their original burdens. Raw/unused material, work in progress and finished-goods cohorts carry a vector b_i of inherited quantities for every flow i, including earlier material, electricity, heat, water and emissions; bring in their actual opening vectors, carry actual closing vectors, and transfer vectors at actual completion stages without deleting them or applying allocation twice. Unknown history is unknown, never a zero vector.\n\nQ=0, failed batches, starts/stops, idle periods, cleanup and trial runs retain their real loads. Attribute them to the causally served production period/cohort with a documented rule; do not drop them, divide by zero, or substitute an invented output. A measured service quantity Qc or actual operating hours H may describe a separately declared service or attribution driver, never new board production Q. No machine mass, recipe, yield, moisture, price or loss share is prescribed.\n\nA composition ledger partitions a whole supplied material; it does not create additional exchanges. Purchased paper includes its actual fibre/filler/sizing upstream once; purchased whole adhesive includes starch, carrier water and other supplied ingredients once. Wastewater wet mass, H2O, solids and COD are different quantities; only the whole shipment links to one actual compatible treatment provider. Do not sum its constituent ledger into whole-stream mass, add duplicate upstream manufacture, or claim recycling, substitution or energy credits.\n\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased dried uncoated/unimpregnated flat paper or paperboard plies and whole starch adhesive in supplied state arrive at converter |\n| starting_condition_role | Foreground receiving boundary; upstream burden is not zero |\n| product_classification_scope | The stated restricted subset of 32141; classification is not physical applicability |\n| recursive_input_rule | Record any same-category purchased board once as a supplier input, without recursively duplicating current manufacture; an already-composite board core needs a separately verified flow and boundary. |\n| upstream_dataset_requirement | Link compatible pulp/papermaking background per ply grade/origin; purchased adhesive includes formulation manufacture. Verify transport endpoints and existing transport coverage; add actual transport-service rows for uncovered routes. |\n| disclosure | Declare supplier cut points, background quantity definitions, transport/packing coverage and actual foreground facilities; wood-processing studies do not establish papermaking recipes. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_layers | converter | Foreground starts at paper receipt; supplier pulping, sizing, fillers, drying and emissions belong once to the ply background and are not repeated at converter. | wco-hs-2022-ch48; ec-paper-bref-2015 |\n| boundary_operations | converter | Include bonding, pressing, actual drying/conditioning and necessary flattening, cutting, dust capture, cleaning and actual gate packing; a converter without a pulper cannot call exported trim an internal broke loop. | ec-paper-bref-2015; klug-es-adhesive |\n| boundary_variant | product | Reinforcement, surface treatment, synthetic binder, on-site combustion heat or on-site water treatment exceeds this route and requires complete corresponding methods and atomic rows; producer emission-free marketing does not replace site screening. | paramelt-paper-board; solidus-board; klug-es-adhesive |\n\n"
@@ -854,11 +854,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8846
+              offset: 8807
               line: 70
               column: 1
             end:
-              offset: 8867
+              offset: 8828
               line: 70
               column: 22
           text: "## 5. System Boundary"
@@ -874,15 +874,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40754"
+    - unit_id: "normative_40637"
       family: "allocation"
       span:
         start:
-          offset: 40754
+          offset: 40637
           line: 462
           column: 1
         end:
-          offset: 42975
+          offset: 42858
           line: 471
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | converter | First investigate subdivision or explicit system expansion; expansion requires real co-functions, representative boundaries and whole-expanded-system reporting. Isolate dedicated paper grades, glue batches, meters and production campaigns before any allocation. For each remaining exchange document the causal physical relation: paper by actual grade/ply issues, glue by actual formulation dosing, heat by measured drying duty, electricity by measured drives/run state and water by actual cleaning/dilution operations. Neither board mass nor one factory-wide percentage automatically allocates every exchange. | eu-pef-multifunctionality-2021 |\n| allocation_physical | physical ledger | Preserve gross V and all physical outputs/internal links/stocks independently of attributed A. Transfer inherited per-flow cohort vectors through raw material, WIP and finished goods once. The chosen target Q contains only new accepted board; unrelated output, returned board, opening-stock dispatch and reusable packaging do not enlarge it. | eu-pef-multifunctionality-2021 |\n| allocation_residual | genuinely inseparable residual | Only after documenting why subdivision/expansion and a relevant physical relation fail, justify an economic relationship for the actual residual. Use actual same-gate, same-state, same-period quantities and realized values of all real co-functions, with cost/negative-value cases and sensitivity disclosed; no invented prices or universal share. | eu-pef-multifunctionality-2021 |\n| allocation_trim | clean_trim; bonded_trim; captured_dust | Verify waste versus saleable coproduct from actual specification, recipient use, waste status and market evidence; a payment alone is insufficient. A genuine coproduct needs its own qualified Product output and physical quantity, with dedicated and shared burdens assigned before normalization. Keep waste as waste with one actual receiver; internal returns cancel and carry history. No automatic avoided-paper, energy-recovery or substitution credit. | ec-paper-bref-2015; eu-pef-multifunctionality-2021 |\n\n"
@@ -902,11 +902,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40754
+              offset: 40637
               line: 462
               column: 1
             end:
-              offset: 40794
+              offset: 40677
               line: 462
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -922,15 +922,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57619"
+    - unit_id: "normative_57502"
       family: "validation"
       span:
         start:
-          offset: 57619
+          offset: 57502
           line: 513
           column: 1
         end:
-          offset: 59403
+          offset: 59286
           line: 523
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_scope | product | Check flat plies, adhesive, surface/gate state and actual route; any unknown requires review, with no inference from classification or the name solid board. | wco-hs-2022-ch48; klug-es-adhesive; solidus-board |\n| validate_final_sheet_dimensions | product | Require a rectangular sheet, including a square, with measured unfolded long side > 36 cm and short side > 15 cm at first supply after final cutting. Equality fails either limit. Missing form or dimensions require review before use. Keep any out-of-scope output out of the eligible reference mass. Retain the final shape and dimension measurements under collection protocol `cp_mass`. | wco-hs-2022-ch48 |\n| validate_reference | reference | Exactly one board_output is the 1 kg reference product output; identity must have verifiable physical limitations and cannot borrow a neighbouring product UUID. |  |\n| validate_balances | collection | Verify every Amount original unit, real rate integration, conversion scope, each-flow subdivision/shared attribution, raw/WIP/FG inherited vectors and final single A/Q. Independently review gross V dry matter/water/carbon, stocks, physical co-outputs, Q=0 loads and first external packaging receipts. New closing FG is already in Q; return/reinspection creates no Q. A finite measurement check does not establish actual dataset completeness. | eu-pef-multifunctionality-2021 |\n| validate_air | emissions | Do not sum the three exclusive particle bins with cumulative PM10 or total particulate; captured dust is separate from air releases. Zero requires screening evidence; unknown emissions/background bases prevent complete acceptance. | ec-paper-bref-2015 |\n\n"
@@ -950,11 +950,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57619
+              offset: 57502
               line: 513
               column: 1
             end:
-              offset: 57641
+              offset: 57524
               line: 513
               column: 23
           text: "## 9. Validation Rules"
@@ -974,258 +974,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 8910
+          offset: 8871
           line: 74
           column: 1
         end:
-          offset: 9552
+          offset: 9513
           line: 74
           column: 643
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 9554
+          offset: 9515
           line: 76
           column: 1
         end:
-          offset: 10506
+          offset: 10467
           line: 76
           column: 953
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 10508
+          offset: 10469
           line: 78
           column: 1
         end:
-          offset: 10991
+          offset: 10952
           line: 78
           column: 484
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 10993
+          offset: 10954
           line: 80
           column: 1
         end:
-          offset: 11544
+          offset: 11505
           line: 80
           column: 552
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_layers"
       identity_kind: "explicit"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 12751
+          offset: 12712
           line: 96
           column: 1
         end:
-          offset: 12984
+          offset: 12945
           line: 96
           column: 234
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_operations"
       identity_kind: "explicit"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 12985
+          offset: 12946
           line: 97
           column: 1
         end:
-          offset: 13277
+          offset: 13238
           line: 97
           column: 293
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_variant"
       identity_kind: "explicit"
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 13278
+          offset: 13239
           line: 98
           column: 1
         end:
-          offset: 13615
+          offset: 13576
           line: 98
           column: 338
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_40754"
+      unit_id: "normative_40637"
       source_span:
         start:
-          offset: 40867
+          offset: 40750
           line: 466
           column: 1
         end:
-          offset: 41548
+          offset: 41431
           line: 466
           column: 682
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_40754"
+      unit_id: "normative_40637"
       source_span:
         start:
-          offset: 41549
+          offset: 41432
           line: 467
           column: 1
         end:
-          offset: 41967
+          offset: 41850
           line: 467
           column: 419
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_40754"
+      unit_id: "normative_40637"
       source_span:
         start:
-          offset: 41968
+          offset: 41851
           line: 468
           column: 1
         end:
-          offset: 42405
+          offset: 42288
           line: 468
           column: 438
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_trim"
       identity_kind: "explicit"
-      unit_id: "normative_40754"
+      unit_id: "normative_40637"
       source_span:
         start:
-          offset: 42406
+          offset: 42289
           line: 469
           column: 1
         end:
-          offset: 42973
+          offset: 42856
           line: 469
           column: 568
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 57714
+          offset: 57597
           line: 517
           column: 1
         end:
-          offset: 57953
+          offset: 57836
           line: 517
           column: 240
     - pointer: "/validation_rules/1"
       rule_id: "validate_final_sheet_dimensions"
       identity_kind: "explicit"
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 57954
+          offset: 57837
           line: 518
           column: 1
         end:
-          offset: 58405
+          offset: 58288
           line: 518
           column: 452
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 58406
+          offset: 58289
           line: 519
           column: 1
         end:
-          offset: 58606
+          offset: 58489
           line: 519
           column: 201
     - pointer: "/validation_rules/3"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 58607
+          offset: 58490
           line: 520
           column: 1
         end:
-          offset: 59118
+          offset: 59001
           line: 520
           column: 512
     - pointer: "/validation_rules/4"
       rule_id: "validate_air"
       identity_kind: "explicit"
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 59119
+          offset: 59002
           line: 521
           column: 1
         end:
-          offset: 59401
+          offset: 59284
           line: 521
           column: 283
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 8846
+          offset: 8807
           line: 70
           column: 1
         end:
-          offset: 8867
+          offset: 8828
           line: 70
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8846"
+      unit_id: "normative_8807"
       source_span:
         start:
-          offset: 11573
+          offset: 11534
           line: 85
           column: 1
         end:
-          offset: 12678
+          offset: 12639
           line: 92
           column: 202
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40754"
+      unit_id: "normative_40637"
       source_span:
         start:
-          offset: 40754
+          offset: 40637
           line: 462
           column: 1
         end:
-          offset: 40794
+          offset: 40677
           line: 462
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57619"
+      unit_id: "normative_57502"
       source_span:
         start:
-          offset: 57619
+          offset: 57502
           line: 513
           column: 1
         end:
-          offset: 57641
+          offset: 57524
           line: 513
           column: 23
 projection_metadata:
@@ -1235,5 +1235,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:62fdb2442571dabf6d9a3f05723ec5dfb6980625503f91101120827c4cd1599f"
-  generated_content_sha256: "sha256:dcce187b10cea2052f2199a602d84398c09205c3a31f4a4fde2b39838dc21aae"
+    sha256: "sha256:602a90372f3202c682850cf3dcdb6672f34ddffab49f82a885932b9de15d427c"
+  generated_content_sha256: "sha256:ffdf261d04119e28c724d4701507685bfe1c855cf938df83445a6a2eddbd4f90"

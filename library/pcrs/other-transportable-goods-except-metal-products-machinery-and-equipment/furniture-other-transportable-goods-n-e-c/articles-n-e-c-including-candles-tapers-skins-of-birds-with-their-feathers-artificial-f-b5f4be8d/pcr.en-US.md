@@ -63,7 +63,7 @@ Declare every qualifier. The native Product flow describes an ignitable wick emb
 | --- | --- | --- | --- | --- |
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q = sum of calibrated net masses of whole candles first passing the declared quality gate in cohort c. Include their wax, wick and necessary installed parts; exclude removable logistics packaging. Destructive prerelease trial specimens are not Q. Counts, catalogue dimensions or nominal wax fill do not establish net mass. cp_release records every whole-unit mass and configuration. |
 | single_normalization | all inventory rows | Actual numerator property | kg; MJ; m3; h | Collect un-divided raw quantities; convert original units and integrate only rates before attribution. normalize_once is the only A/Qc calculation. Card amounts and aggregation reference that same result. H is an observation period, never a second divisor. Qc=0 retains all raw loads and produces no unit result. |
-| electricity_units | make_electricity; service_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Convert metered electrical kWh to MJ by 3.6 before normalization. Energy is the metered technical quantity; its verified unit group has MJ=1 and kWh=3.6. Supplier flow and native property remain unbound. A common energy unit group does not establish a net-calorific-value property or a particular grid geography. |
+| electricity_units | make_electricity; service_electricity | Energy | MJ | Convert metered electrical kWh to MJ by 3.6 before normalization. Energy is the metered technical quantity; its verified unit group has MJ=1 and kWh=3.6. Supplier flow and native property remain unbound. A common energy unit group does not establish a net-calorific-value property or a particular grid geography. |
 | fluids_heat | make_water; make_air; heat_carrier_in; heat_carrier_return; supplied_heat; service_water | Measured fluid property | kg; m3; MJ | Record actual pressure, temperature, humidity and meter reference state. An integrated volume is not multiplied by time again. Determine density independently for the actual substance/state; native secondary properties are not measured density. Heat energy and carrier mass/enthalpy/return form one provider energy account with a non-additive physical bridge; no assumed steam or boiler. |
 | whole_species | all inventory rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep whole supplied wax, wick and dye formulation separate from their non-additive assays/carriers. Melting/solidification is physical phase change, not combustion/polymerisation or reaction-water generation. Actual burn trials require independent C/H/O, species and water evidence; one residual cannot determine two unknowns. COD/VOC and particulate totals are not masses of a guessed molecule. |
 
@@ -158,7 +158,7 @@ One identified supplied colour formulation for the chosen colour, with the entir
 Collect actual alternating-current supply with site, voltage, generation mix and provider evidence. Its flow UUID and native supplier property are unresolved; the measurement Energy property is not a supplier binding. Include actual melting, heating control, cooling pumps, trimming, ventilation, lighting, idle and cleanup for the served operation. Other real supplies require their own compatible binding. Meter energy; do not add upstream generator fuel or emissions to this foreground input. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Reuse the single section 8 physical result for this row and original cohort; no further division.
 - Value mode: calculated_value
 - Specificity: site_specific
@@ -203,7 +203,7 @@ Actual purchased compressed air above atmospheric pressure; native reference Vol
 Conditional external hot-water heating only when installed and metered. Record delivered and returned carrier state/enthalpy and the provider energy/water agreement. This is the single thermal energy purchase; carrier physical cards are a non-additive bridge. Direct electrical heating remains in electricity; do not invent a steam boiler, fuel or heat transfer technology. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result.
 
 - Selected flow: Purchased hot-water thermal energy
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Reuse the single section 8 physical result for this row and original cohort; no further division.
 - Value mode: calculated_value
 - Specificity: site_specific
@@ -714,7 +714,7 @@ Conditional measured CAS 67-63-0 vapour from actual IPA cleaning, not whole aque
 Collect actual alternating-current supply with site, voltage, generation mix and provider evidence. Its flow UUID and native supplier property are unresolved; the measurement Energy property is not a supplier binding. Include actual melting, heating control, cooling pumps, trimming, ventilation, lighting, idle and cleanup for the served operation. Other real supplies require their own compatible binding. Meter energy; do not add upstream generator fuel or emissions to this foreground input. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Reuse the single section 8 physical result for this row and original cohort; no further division.
 - Value mode: calculated_value
 - Specificity: site_specific

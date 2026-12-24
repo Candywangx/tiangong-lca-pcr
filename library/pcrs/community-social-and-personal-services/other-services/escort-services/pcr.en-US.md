@@ -41,8 +41,8 @@ Exclude sexual services, free social contact, mere matching or introductions, sa
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Fulfilled nonsexual adult social-event accompaniment service |
-| Reference flow property | Duration `c0447923-0e60-4b3c-97c2-a86dddd9eea5` |
-| Reference unit group | Units of time `af638906-3ec7-4314-8de7-f76039f2dd01` |
+| Reference flow property | Time / Duration (h) `8f403f24-ce42-5081-a667-f8af0b830254` |
+| Reference unit group | Units of time `6a7100d5-6bfe-5fc4-90ca-ff048fe9cf4e` |
 | Reference unit | h |
 | Required qualifiers | Companion and client service-role confirmation, contracted companionship remuneration, actual event type and authorized location, eligible attendance intervals and excluded breaks/waiting, actual acceptance and closure, rescheduling and cancellation, booking channel and supplied activities, actual travel modes and leg attribution, separately supplied venue access and dress requirements, inventory uncertainty and comparability limits |
 

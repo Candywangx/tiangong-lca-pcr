@@ -630,10 +630,10 @@ Actual gross dispatch G of complete released rings over the observed horizon; fu
 
 ###### freight transport (`freight`)
 
-Actual inbound/outbound included freight duties, one owner where supplier-included. Keep legs and physical wet masses full; road service amounts are not mass of a transport asset. Manufacturing burden dimension. Road freight Product service with production mix at plant; not a truck asset, sea freight or parcel count. Native mass*distance reference property resolves to kg*km; record full actual wet consignment kg and km before justified burden attribution. Convert actual t*km by 1000 only once. No native vehicle class, geography, fuel, load factor or distance is supplied. Property support resolves to unit group Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca`; reference unit is kg*km.
+Actual inbound/outbound included freight duties, one owner where supplier-included. Keep legs and physical wet masses full; road service amounts are not mass of a transport asset. Manufacturing burden dimension. Road freight Product service with production mix at plant; not a truck asset, sea freight or parcel count. Native freight quantity is recorded in kg*km; record full actual wet consignment kg and km before justified burden attribution. Convert actual t*km by 1000 only once. No native vehicle class, geography, fuel, load factor or distance is supplied. Property support resolves to unit group Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66`; reference unit is t*km (1 kg*km = 0.001 t*km).
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Use already-calculated x_i once; raw records remain undivided.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

@@ -57,7 +57,7 @@ Declare every qualifier in dataset metadata, process notes or equivalent evidenc
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the same-lot whole chemical net mass by calibrated mass records or supported gross-minus-component-tare records using cp_mass. Define Q as positive net mass first released in this cohort/period; a shipping weight or container count does not replace Q. |
 | isotope_basis | reference product | Mass | kg | Keep isotope atom fraction, chemical assay and whole product mass separate. Never multiply net product mass by 99 atom percent, a delta value or an assumed chemical purity. Do not convert this denominator to mass of carbon-13. |
 | small_mass | reference product | Mass | kg | Retain traceable balances, precision and uncertainty. Convert g to kg by 0.001; sales pack size is not a measured lot mass or a manufacturing batch size. Samples removed before release are not part of Q. |
-| electricity_basis | release_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | kWh | Preserve meter readings in kWh; 1 kWh = 3.6 MJ in Units of energy. This technical property describes measurement only. Verify each chosen supplier flow's own property chain before linking; common energy units do not prove net calorific value or supplier compatibility. This measurement support points to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`. |
+| electricity_basis | release_electricity | Energy | kWh | Preserve meter readings in kWh; 1 kWh = 3.6 MJ in Units of energy. This technical property describes measurement only. Verify each chosen supplier flow's own property chain before linking; common energy units do not prove net calorific value or supplier compatibility. This measurement support points to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`. |
 
 ## 5. System Boundary
 
@@ -134,7 +134,7 @@ Only a documented unchanged never-released sample returning from its actual exte
 Apply only where actual electricity is attributable to receiving, quality assessment and pre-release storage. Record the actual meter and supplier scope, including shared allocation evidence; supplier-inclusive external quality services must not be counted again locally.
 
 - Selected flow: Electricity supplied to the quality-release site
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Collected attributable metered electricity for this released cohort; preserve opening/closing readings, dates, meter scope and cp_burdens allocation before division by Q. Unknown consumption is not zero.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
@@ -261,7 +261,7 @@ Apply to J, including purchased or non-purchased released powder not proven to b
 Only actual post-release storage, return assessment or re-dispatch electricity not already included in another supplier/service/meter allocation. It is incremental service, not new manufacture.
 
 - Selected flow: Electricity supplied to the quality-release site
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Collected attributable post-release electricity using cp_released_activity; retain actual amount at zero current Q and assign only to its original cohort or a separately disclosed service result.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

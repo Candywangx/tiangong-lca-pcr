@@ -57,7 +57,7 @@ Product and gate — One market-ready apparatus, with lifecycle exchanges normal
 | `reference_item_count` | reference product | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | Count only complete released apparatus conforming to the declared configuration. Report net apparatus mass and packaged mass separately in kg per item; do not substitute lamp count for apparatus count. |
 | `component_mass_basis` | component and packaging product inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record the mass crossing the foreground boundary after incoming inspection, excluding returnable supplier transport packaging unless it is consumed by the product system. |
 | `energy_conversion` | electricity inputs | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered kWh record and convert to MJ using the exact identity 1 kWh = 3.6 MJ. Do not combine electricity with heat or fuel. |
-| `transport_mass_distance` | freight service inputs | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | Calculate each mode separately as shipped mass multiplied by route distance; disclose vehicle or vessel class, load factor convention, and whether empty returns are included. |
+| `transport_mass_distance` | freight service inputs | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | Calculate each mode separately as shipped mass multiplied by route distance; disclose vehicle or vessel class, load factor convention, and whether empty returns are included. |
 | `optical_performance_disclosure` | reference apparatus and use scenario | declared wavelength and radiant-performance metric | manufacturer-declared unit | Preserve the manufacturer's wavelength band and the applicable radiant output, irradiance, radiant exposure, or treatment-control metric. Do not convert unlike optical performance metrics into one generic energy value. |
 
 ## 5. System Boundary
@@ -380,7 +380,7 @@ Record each road leg for the packaged apparatus using actual shipped mass and ro
 Source basis — per delivered reference apparatus.
 
 - Selected flow: Road freight transport service `482c5e1a-bd9d-53d0-afeb-f2d3b56e8179`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km; unit group Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca`
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km; unit group Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66`
 - Amount rule: Shipped mass multiplied by road-route distance for each leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
@@ -397,7 +397,7 @@ Record container-ship sea transport only when it occurs in the declared distribu
 Source basis — per delivered reference apparatus.
 
 - Selected flow: Freight transport by sea, container ship `eb46993a-20d8-400e-81eb-66732ff4900b`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km; unit group Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca`
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km; unit group Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66`
 - Amount rule: Shipped mass multiplied by sea-route distance for each container-ship leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)

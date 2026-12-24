@@ -59,7 +59,7 @@ translation_status: aligned
 | electricity_units | make_power; utility_power; service_power | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 原生MJ，真实kWh仅一次乘3.6，不推燃料/质量。 |
 | oxygen_volume | oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 原生标准状态体积，独立采集真实状态/纯度，次级1.429不是工况密度，载体质量独立实测。 |
 | asset_count | converter_asset; annealer_asset | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | item | Item(s)与item同物理计数、因子1，不是kg；实物存量与本期服务分开，无固定kg/item/寿命。 |
-| freight_units | inbound_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | 真实kg乘真实km一次，原始吨先换kg再计算运输功。 |
+| freight_units | inbound_freight | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | 真实kg乘真实km一次，原始吨先换kg再计算运输功。 |
 | state_conversion | gas; tap_water; test_water; humidity_in; water_vapour; steam_in; heatwater_in; condensate_return; heatwater_return | Row-specific mass or volume or thermal energy | row-native kg; m3; MJ | 累计气液体积不再乘时间，仅真实速率积分。密度须独立实测同物质/组成/相态/温压，不套水或次级系数。保留真实焓/低高位热值约定。 |
 
 ## 5. 系统边界
@@ -317,10 +317,10 @@ translation_status: aligned
 
 ###### 进厂道路货运 (`inbound_freight`)
 
-真实匹配道路路段，管材/材料/包材实运总质量、距离及供方已含运输；其他方式/车辆须准确独立流。 道路货运混合产品，原生固定30吨柴油货车、参考质量*距离/kg*km。虽说明/同义词更宽，也不是吨公里、车辆质量或旅客服务。匹配真实车辆/载货线路/供方/空返约定。包含实际包材/资产的实运kg仅乘真实km一次；完整服务供方不再重复燃料/排放。
+真实匹配道路路段，管材/材料/包材实运总质量、距离及供方已含运输；其他方式/车辆须准确独立流。 道路货运混合产品，原生固定30吨柴油货车、按 kg*km 记录（1 kg*km = 0.001 t*km）。仅计货运量，不计车辆质量或客运服务。匹配真实车辆/载货线路/供方/空返约定。包含实际包材/资产的实运kg仅乘真实km一次；完整服务供方不再重复燃料/排放。
 
 - 选定流：公路货物运输服务 `9425f2bf-e734-4884-be1b-645473a3e82d`
-- 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - 数量规则：引用§8对本交换/批次存储的result_i_c，原量/速率/存量/负荷不预除。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：场址特定 (`site_specific`)

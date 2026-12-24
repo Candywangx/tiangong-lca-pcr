@@ -554,10 +554,10 @@ Conditional actual cationic PAM water/sludge-treatment Product, factory producti
 
 ###### Inbound road freight (`inbound_freight`)
 
-Only native 30-ton diesel road freight service when the actual shipment matches; keep actual route/load/empty return and tonne-km. Native reference kg*km and selected t*km obey 1 t*km = 1000 kg*km; t km is the same spelling without the multiplication sign. Other vehicle/mode needs its own flow. Avoid a second transport burden if already included by the supplied provider.
+Only native 30-ton diesel road freight service when the actual shipment matches; keep actual route/load/empty return and tonne-km. The kg*km and t*km units obey 1 t*km = 1000 kg*km; t km is the same spelling without the multiplication sign. Other vehicle/mode needs its own flow. Avoid a second transport burden if already included by the supplied provider.
 
 - Selected flow: Road freight transport service `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t km
 - Amount rule: Use the single final quotient for this row in Section 8; retain raw numerator through cp_utility. Do not divide the result again.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -1305,10 +1305,10 @@ Only actual external treated industrial Process Water make-up for post-release c
 
 ###### Cohort dispatch and return road freight (`service_freight`)
 
-Actual separately declared logistics service over H for Qc; adopt only native 30-ton diesel road freight, actual loaded/empty legs and tonne-km (1 t*km=1000 native kg*km; t km is an equivalent spelling), no double-counted provider freight. Other transport needs its own row. Gross shipments and returns are not net production.
+Actual separately declared logistics service over H for Qc; adopt only native 30-ton diesel road freight, actual loaded/empty legs and tonne-km (1 t*km=1000 reported kg*km; t km is an equivalent spelling), no double-counted provider freight. Other transport needs its own row. Gross shipments and returns are not net production.
 
 - Selected flow: Road freight transport service `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t km
 - Amount rule: Use the single final quotient for this row in Section 8; retain raw numerator through cp_service. Do not divide the result again.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

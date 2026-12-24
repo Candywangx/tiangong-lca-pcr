@@ -428,7 +428,7 @@ process_inventory:
           role: "Actual attributed freight work for materials temporary assets and wastes"
           name: "Actual attributed freight work for materials temporary assets and wastes"
           flow_type: "product"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
           description: "Conditional freight crossing the project boundary includes actual delivery, return and waste legs where not included in supplier/provider coverage; identify vehicle, load share, distance, empty returns and coverage. Range evidence need: Require actual load mass and native unit, attributable share, route distance/unit, empty-return records and supplier/provider coverage with uncertainty; no generic trip length or full-load assumption is evidenced."
           amount:
             expression: "Use the corresponding section calculation rule in kg*km from actual mass and distance units, divided by N once; include attributable empty return through compatible full-route dataset or explicit vehicle resources, without inventing freight mass."
@@ -934,7 +934,7 @@ data_sources:
     used_for: "Historical 2012 industrial-building guidance, preface and sections 3.3–3.5: local/global phases, connection interaction, foundations/columns and actual assessment; not current global regulation or universal numerical defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f1ef5a9c6248f3222bf0ce19afffd0cc8548d08e2005546bf75ffeffe666b316"
+  source_sha256: "sha256:e9fdd82d525125e1408f0574c04e6c5df0bd96639d0a315fa4510d3f10e4cad8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5773"
@@ -985,15 +985,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43533"
+    - unit_id: "normative_43551"
       family: "allocation"
       span:
         start:
-          offset: 43533
+          offset: 43551
           line: 444
           column: 1
         end:
-          offset: 45611
+          offset: 45629
           line: 453
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_stock | supplies and returns | Choose by SKU/unit either gross-with-outlets: S=opening_attributed+net_receipts-closing_carried, with usable_return as matched product output; or consumed-only: input S-usable_return and return as a nonadditive audit view. Declare one convention and deduct the return exactly once. Internal issue is not new purchase, closing stock is not outward return, and nonreturned waste/loss retains upstream burdens. |  |\n| allocation_assets | `shared_assets_platform`; `shared_assets_temporary_support`; `shared_assets_drill`; `shared_assets_test_rig` | Use cp_assets ALL-consumer/full-life driver records: whole-asset equivalents=(job_driver/life_driver)/N with complete manufacture, maintenance, replacement and EOL dataset. Alternatively, if actual dataset production explicitly adopts a lifecycle-complete per-driver service, service quantity=job_driver/N with matching per-unit burden; never combine views or normalize twice. Do not invent life; retain observed history, evidenced remainder, termination, replacements, sources, uncertainty, sensitivity and updates. |  |\n| allocation_failures | integration | No default coproduct credit. Failed work, retests and losses burden completed interventions; rejected/incomplete work does not enter N. Separate actual usable recovered products from waste; any further functional product requires explicit review rather than default avoided burden. |  |\n| allocation_phases | integration | Enumerate actual start/end periods for assessment/preparation, connection installation, correction/retest and final signed acceptance; link inputs, assets, outputs and events by event_id to phase_id/period_id and record period-specific attribution decisions. Retain full-life links to asset manufacture, maintenance, replacement, termination and EOL; interphase issue/carry is neither another purchase nor another completed output. Unresolved replacement/termination blocks final data. |  |\n\n"
@@ -1013,11 +1013,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43533
+              offset: 43551
               line: 444
               column: 1
             end:
-              offset: 43573
+              offset: 43591
               line: 444
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1033,15 +1033,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_99482"
+    - unit_id: "normative_99500"
       family: "validation"
       span:
         start:
-          offset: 99482
+          offset: 99500
           line: 508
           column: 1
         end:
-          offset: 116086
+          offset: 116104
           line: 538
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_gate | accepted_connection_retrofit | Verify N>0 unique complete interventions, reference name/output row, actual foundations/columns and load-path assessment, approved connection scheme, inspections/tests and signed defect closure; panels/bolts/retests cannot enlarge N. | reluis-industrial-retrofit-2024 |\n| validate_stock | all supply and return rows | Match native units/states; check stock, gross/net convention, usable returns exactly once, no negative historic-asset purchase and retained loss burdens. |  |\n| validate_shared | `shared_assets_platform`; `shared_assets_temporary_support`; `shared_assets_drill`; `shared_assets_test_rig`; `provider_test_services_test_campaign`; `provider_test_services_engineering_verification`; freight | Require complete shared-asset consumers/nodes/periods and life evidence; choose one whole-asset or service view. Actual service results/units, rental/test/spares/temporary utilities/travel/freight/empty-return coverage must neither duplicate nor omit burdens; gaps block. |  |\n| validate_rework | integration | Rejected connections remain in this node for correction/retest with actual waste and usable-return routes. Unresolved rejects never enter accepted output, and failure does not erase burdens. |  |\n| validate_environment | all elementary rows | Expand actual species/medium and native water/gas withdrawal/releases with complete raw operands. Separate product/waste/elementary states, keep whole-fluid/species views nonadditive and avoid repeat composition/fate multiplication. |  |\n| validate_phases | integration | Check period boundaries, links of events/inputs/assets/outputs, attribution decisions and replacement/termination records; avoid duplicate interphase/shared-lifecycle attribution, and block final data on unresolved replacement or termination. |  |\n| `atomization_roof_connection_assemblies_complete` | `roof_connection_assemblies_connector`; `roof_connection_assemblies_plate`; `roof_connection_assemblies_restraint`; `roof_connection_assemblies_dissipative_assembly` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_roof_connection_assemblies` with actual records; unresolved required expansion blocks the dataset. | `reluis-industrial-retrofit-2024` |\n| `atomization_cladding_connection_assemblies_complete` | `cladding_connection_assemblies_panel_column`; `cladding_connection_assemblies_panel_beam` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_cladding_connection_assemblies` with actual records; unresolved required expansion blocks the dataset. | `reluis-industrial-retrofit-2024` |\n| `atomization_repair_consumables_complete` | `repair_consumables_repair_formulation`; `repair_consumables_anchoring_formulation`; `repair_consumables_protective_formulation` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_repair_consumables` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_temporary_sheet_supplies_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_temporary_sheet_supplies` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_temporary_linear_supplies_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_temporary_linear_supplies` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_site_fuel_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_site_fuel` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_provider_test_services_complete` | `provider_test_services_test_campaign`; `provider_test_services_engineering_verification` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_provider_test_services` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_shared_assets_complete` | `shared_assets_platform`; `shared_assets_temporary_support`; `shared_assets_drill`; `shared_assets_test_rig` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_shared_assets` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_direct_environmental_water_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_direct_environmental_water` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_usable_count_returns_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_usable_count_returns` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_usable_mass_returns_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_usable_mass_returns` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_usable_area_returns_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_usable_area_returns` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_usable_length_returns_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_usable_length_returns` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_usable_volume_returns_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_usable_volume_returns` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_removed_and_site_wastes_complete` | `removed_and_site_wastes_contained_wastewater` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_removed_and_site_wastes` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_actual_air_species_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_actual_air_species` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_direct_liquid_release_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_direct_liquid_release` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_actual_water_soil_species_complete` | actual independently refined exchanges | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_actual_water_soil_species` with actual records; unresolved required expansion blocks the dataset. |  |\n| `validate_atomic_exchange_unit_and_normalization` | all inventory rows | Each concrete flow card identifies exactly one actual independently supplied product/SKU/formulation, complete assembly, complete single-function or genuine complete bounded provider service, actual waste composite/state/receiver, or substance/size/receiving medium, with exactly one property and unit. Different actual identities require independent quantities and records, not a summed family exchange. A complete product/carrier includes its contents once. Same unchanged SKU/state usable supply/return pairs and matched physical internal send/receive pairs use the same selected property/unit; kg and count or MJ and kWh auxiliaries are nonadditive measurements, never duplicate exchanges. Missing identity/occurrence/quantity/native reference is a gap, not zero. An asset-equivalent formula already ending in division by N, D or A is the final quantity per reference flow. Its complete-life fraction and accepted-output normalization constitute the same normalization operation as the general normalization rule; never divide it by that denominator again. Apply the complete-life upstream burden exactly once. Actual complete provider event counts remain event quantities, not owned-asset fractions. |  |\n\n"
@@ -1061,11 +1061,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 99482
+              offset: 99500
               line: 508
               column: 1
             end:
-              offset: 99504
+              offset: 99522
               line: 508
               column: 23
           text: "## 9. Validation Rules"
@@ -1150,378 +1150,378 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_stock"
       identity_kind: "explicit"
-      unit_id: "normative_43533"
+      unit_id: "normative_43551"
       source_span:
         start:
-          offset: 43646
+          offset: 43664
           line: 448
           column: 1
         end:
-          offset: 44102
+          offset: 44120
           line: 448
           column: 457
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_assets"
       identity_kind: "explicit"
-      unit_id: "normative_43533"
+      unit_id: "normative_43551"
       source_span:
         start:
-          offset: 44103
+          offset: 44121
           line: 449
           column: 1
         end:
-          offset: 44757
+          offset: 44775
           line: 449
           column: 655
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_failures"
       identity_kind: "explicit"
-      unit_id: "normative_43533"
+      unit_id: "normative_43551"
       source_span:
         start:
-          offset: 44758
+          offset: 44776
           line: 450
           column: 1
         end:
-          offset: 45082
+          offset: 45100
           line: 450
           column: 325
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_phases"
       identity_kind: "explicit"
-      unit_id: "normative_43533"
+      unit_id: "normative_43551"
       source_span:
         start:
-          offset: 45083
+          offset: 45101
           line: 451
           column: 1
         end:
-          offset: 45609
+          offset: 45627
           line: 451
           column: 527
     - pointer: "/validation_rules/0"
       rule_id: "validate_gate"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 99577
+          offset: 99595
           line: 512
           column: 1
         end:
-          offset: 99895
+          offset: 99913
           line: 512
           column: 319
     - pointer: "/validation_rules/1"
       rule_id: "validate_stock"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 99896
+          offset: 99914
           line: 513
           column: 1
         end:
-          offset: 100102
+          offset: 100120
           line: 513
           column: 207
     - pointer: "/validation_rules/2"
       rule_id: "validate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 100103
+          offset: 100121
           line: 514
           column: 1
         end:
-          offset: 100610
+          offset: 100628
           line: 514
           column: 508
     - pointer: "/validation_rules/3"
       rule_id: "validate_rework"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 100611
+          offset: 100629
           line: 515
           column: 1
         end:
-          offset: 100840
+          offset: 100858
           line: 515
           column: 230
     - pointer: "/validation_rules/4"
       rule_id: "validate_environment"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 100841
+          offset: 100859
           line: 516
           column: 1
         end:
-          offset: 101125
+          offset: 101143
           line: 516
           column: 285
     - pointer: "/validation_rules/5"
       rule_id: "validate_phases"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 101126
+          offset: 101144
           line: 517
           column: 1
         end:
-          offset: 101407
+          offset: 101425
           line: 517
           column: 282
     - pointer: "/validation_rules/6"
       rule_id: "atomization_roof_connection_assemblies_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 101408
+          offset: 101426
           line: 518
           column: 1
         end:
-          offset: 102295
+          offset: 102313
           line: 518
           column: 888
     - pointer: "/validation_rules/7"
       rule_id: "atomization_cladding_connection_assemblies_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 102296
+          offset: 102314
           line: 519
           column: 1
         end:
-          offset: 103116
+          offset: 103134
           line: 519
           column: 821
     - pointer: "/validation_rules/8"
       rule_id: "atomization_repair_consumables_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 103117
+          offset: 103135
           line: 520
           column: 1
         end:
-          offset: 103918
+          offset: 103936
           line: 520
           column: 802
     - pointer: "/validation_rules/9"
       rule_id: "atomization_temporary_sheet_supplies_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 103919
+          offset: 103937
           line: 521
           column: 1
         end:
-          offset: 104642
+          offset: 104660
           line: 521
           column: 724
     - pointer: "/validation_rules/10"
       rule_id: "atomization_temporary_linear_supplies_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 104643
+          offset: 104661
           line: 522
           column: 1
         end:
-          offset: 105368
+          offset: 105386
           line: 522
           column: 726
     - pointer: "/validation_rules/11"
       rule_id: "atomization_site_fuel_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 105369
+          offset: 105387
           line: 523
           column: 1
         end:
-          offset: 106062
+          offset: 106080
           line: 523
           column: 694
     - pointer: "/validation_rules/12"
       rule_id: "atomization_provider_test_services_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 106063
+          offset: 106081
           line: 524
           column: 1
         end:
-          offset: 106833
+          offset: 106851
           line: 524
           column: 771
     - pointer: "/validation_rules/13"
       rule_id: "atomization_shared_assets_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 106834
+          offset: 106852
           line: 525
           column: 1
         end:
-          offset: 107605
+          offset: 107623
           line: 525
           column: 772
     - pointer: "/validation_rules/14"
       rule_id: "atomization_direct_environmental_water_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 107606
+          offset: 107624
           line: 526
           column: 1
         end:
-          offset: 108333
+          offset: 108351
           line: 526
           column: 728
     - pointer: "/validation_rules/15"
       rule_id: "atomization_usable_count_returns_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 108334
+          offset: 108352
           line: 527
           column: 1
         end:
-          offset: 109049
+          offset: 109067
           line: 527
           column: 716
     - pointer: "/validation_rules/16"
       rule_id: "atomization_usable_mass_returns_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 109050
+          offset: 109068
           line: 528
           column: 1
         end:
-          offset: 109763
+          offset: 109781
           line: 528
           column: 714
     - pointer: "/validation_rules/17"
       rule_id: "atomization_usable_area_returns_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 109764
+          offset: 109782
           line: 529
           column: 1
         end:
-          offset: 110477
+          offset: 110495
           line: 529
           column: 714
     - pointer: "/validation_rules/18"
       rule_id: "atomization_usable_length_returns_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 110478
+          offset: 110496
           line: 530
           column: 1
         end:
-          offset: 111195
+          offset: 111213
           line: 530
           column: 718
     - pointer: "/validation_rules/19"
       rule_id: "atomization_usable_volume_returns_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 111196
+          offset: 111214
           line: 531
           column: 1
         end:
-          offset: 111913
+          offset: 111931
           line: 531
           column: 718
     - pointer: "/validation_rules/20"
       rule_id: "atomization_removed_and_site_wastes_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 111914
+          offset: 111932
           line: 532
           column: 1
         end:
-          offset: 112643
+          offset: 112661
           line: 532
           column: 730
     - pointer: "/validation_rules/21"
       rule_id: "atomization_actual_air_species_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 112644
+          offset: 112662
           line: 533
           column: 1
         end:
-          offset: 113355
+          offset: 113373
           line: 533
           column: 712
     - pointer: "/validation_rules/22"
       rule_id: "atomization_direct_liquid_release_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 113356
+          offset: 113374
           line: 534
           column: 1
         end:
-          offset: 114073
+          offset: 114091
           line: 534
           column: 718
     - pointer: "/validation_rules/23"
       rule_id: "atomization_actual_water_soil_species_complete"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 114074
+          offset: 114092
           line: 535
           column: 1
         end:
-          offset: 114799
+          offset: 114817
           line: 535
           column: 726
     - pointer: "/validation_rules/24"
       rule_id: "validate_atomic_exchange_unit_and_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 114800
+          offset: 114818
           line: 536
           column: 1
         end:
-          offset: 116084
+          offset: 116102
           line: 536
           column: 1285
   diagnostics:
@@ -1551,26 +1551,26 @@ normative_context:
           column: 170
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43533"
+      unit_id: "normative_43551"
       source_span:
         start:
-          offset: 43533
+          offset: 43551
           line: 444
           column: 1
         end:
-          offset: 43573
+          offset: 43591
           line: 444
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_99482"
+      unit_id: "normative_99500"
       source_span:
         start:
-          offset: 99482
+          offset: 99500
           line: 508
           column: 1
         end:
-          offset: 99504
+          offset: 99522
           line: 508
           column: 23
 projection_metadata:
@@ -1580,5 +1580,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f1ef5a9c6248f3222bf0ce19afffd0cc8548d08e2005546bf75ffeffe666b316"
-  generated_content_sha256: "sha256:a9ca2c35e7fcb85fd68b48ebefaa1e902260a6547c7ab82646c093bc9a4aeeb2"
+    sha256: "sha256:e9fdd82d525125e1408f0574c04e6c5df0bd96639d0a315fa4510d3f10e4cad8"
+  generated_content_sha256: "sha256:3c6272805ec05a33b0a57440e58dfcb700fc4eaa29a5e53b4a7bee9fea5223e4"

@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_product_mass` | 验收合格参考成品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准衡器测量验收合格产品净质量。除非参考流限定信息明确包含包装，否则排除包装。将所有路线清单数量归一化为 1 kg 验收合格产品净质量。 |
-| `electricity_energy_conversion` | 外购电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始记录，并按 1 kWh = 3.6 MJ 将 kWh 转为 MJ。不得将上游电网排放作为前景基本流重复加入。 |
+| `electricity_energy_conversion` | 外购电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始记录，并按 1 kWh = 3.6 MJ 将 kWh 转为 MJ。不得将上游电网排放作为前景基本流重复加入。 |
 | `water_mass_conversion` | 产品水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用直接质量记录。按体积计量时，使用适用于测量温度和水质的有记录密度换算，并保留原始体积及密度证据。 |
 | `gas_reference_conditions` | 气态天然气和二氧化碳产品行 | 与所选 Tiangong 流相符的 Volume 或 Mass | m3 或 kg | 体积记录必须声明温度、压力以及读数为实际体积还是标准化体积。没有成分和状态特定换算时不得在体积与质量间替代。 |
 
@@ -166,7 +166,7 @@ sync_with: pcr.en-US.md
 记录面板/装置加工、分配给该路线的洁净室支持、装配、测试和返工用电。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -342,7 +342,7 @@ sync_with: pcr.en-US.md
 记录装配、光学对准、功率转换测试、冷却测试、验收测试和返工的电表用电。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -469,7 +469,7 @@ sync_with: pcr.en-US.md
 记录光学部件制备、分配给该路线的洁净室或受控空间支持、电子集成、对准、验收测试和返工用电。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属该路线的电表读数换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

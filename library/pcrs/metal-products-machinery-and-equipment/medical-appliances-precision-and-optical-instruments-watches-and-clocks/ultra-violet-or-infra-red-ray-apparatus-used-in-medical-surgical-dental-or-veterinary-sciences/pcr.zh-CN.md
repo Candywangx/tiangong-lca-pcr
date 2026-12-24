@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | `reference_item_count` | 参考产品 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` | Item(s) | 只计数符合声明配置并已放行的完整装置。另行报告每台装置的净质量和包装质量（kg）；不得以灯数量代替装置数量。 |
 | `component_mass_basis` | 部件及包装产品投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录来料检验后跨越前景边界的质量；除非供应商运输包装在产品系统内消耗，否则不计可返还运输包装。 |
 | `energy_conversion` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量的 kWh 原始记录，并按精确恒等式 1 kWh = 3.6 MJ 换算。不得把电力与热或燃料合并。 |
-| `transport_mass_distance` | 货运服务投入 | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | 各运输方式分别按运输质量乘路线距离计算；披露车辆或船舶类别、装载率约定以及是否计入空返。 |
+| `transport_mass_distance` | 货运服务投入 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | 各运输方式分别按运输质量乘路线距离计算；披露车辆或船舶类别、装载率约定以及是否计入空返。 |
 | `optical_performance_disclosure` | 参考装置及使用情景 | 声明的波长和辐射性能指标 | 制造商声明单位 | 保留制造商的波长范围以及适用的辐射输出、辐照度、辐射暴露量或治疗控制指标。不得将不同的光学性能指标换算成一个通用能量值。 |
 
 ## 5. 系统边界
@@ -380,7 +380,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每台交付参考装置。
 
 - 选定流：公路货运服务 `482c5e1a-bd9d-53d0-afeb-f2d3b56e8179`
-- 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km；单位组 质量*距离（Unit of kg*km）`3620148f-c5db-48ce-9065-a10092089aca`
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km；单位组 质量*距离（Units of mass*length）`838aaa21-0117-11db-92e3-0800200c9a66`
 - 数量规则：每段公路路线的运输质量乘路线距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
@@ -397,7 +397,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每台交付参考装置。
 
 - 选定流：海运货物运输，集装箱船 `eb46993a-20d8-400e-81eb-66732ff4900b`
-- 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km；单位组 质量*距离（Unit of kg*km）`3620148f-c5db-48ce-9065-a10092089aca`
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km；单位组 质量*距离（Units of mass*length）`838aaa21-0117-11db-92e3-0800200c9a66`
 - 数量规则：每段集装箱船海运的运输质量乘海运路线距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）

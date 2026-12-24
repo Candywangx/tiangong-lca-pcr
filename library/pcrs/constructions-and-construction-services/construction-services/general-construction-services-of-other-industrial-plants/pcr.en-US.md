@@ -676,7 +676,7 @@ Range evidence need: independent actual child quantities, identity/state, conver
 Expand actual equipment/material/charge/residue movements not already covered upstream. Use real load, legs, routing and load sharing; record empty returns through the provider scope or separate actual vehicle service without inventing loaded tonne-km.
 
 - Selected flow: Actual attributable freight service
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: actual freight work = sum(load_kg*distance_km*attribution_share)/N in kg*km; retain empty-return and provider coverage.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

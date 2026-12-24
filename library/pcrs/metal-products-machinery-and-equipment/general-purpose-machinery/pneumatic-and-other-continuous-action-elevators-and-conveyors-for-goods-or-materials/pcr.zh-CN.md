@@ -57,7 +57,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `mu_reference_mass` | 参考产品及所有按质量归一化的清单行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 确定声明可销售配置的设备成品质量，包括工厂配套的防护装置、控制系统、附件和润滑剂；仅当包装随交付产品保留时才计入边界，但全部清单行应按 1,000 kg 未包装设备归一化，包装另行报告。 |
-| `mu_energy_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留计量电力的原始单位，并按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ；不得将电力与燃料或压缩空气消耗合并。 |
+| `mu_energy_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量电力的原始单位，并按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ；不得将电力与燃料或压缩空气消耗合并。 |
 | `mu_gas_reference_conditions` | 天然气、工业氧气和压缩空气行 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 按供应商或仪表的参考温度和压力报告体积并披露这些条件；仅在组成、密度、温度和压力数据有记录时进行换算。 |
 | `mu_bom_mass` | 外购材料和部件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用分配给声明型号的收货质量或有文件支持的物料清单质量；单独核算可重复使用或退回的物品，不得在缺少配置证据时采用目录质量。 |
 
@@ -124,7 +124,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 成品设备。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属于制造的计量电力，必要时由 kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -227,7 +227,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 成品设备。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属于所纳入表面处理作业的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -349,7 +349,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 成品设备。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：由设备工时或生产记录支持的计量或分配装配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -401,7 +401,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 成品设备。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：工厂验收测试及可归属重复测试的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）

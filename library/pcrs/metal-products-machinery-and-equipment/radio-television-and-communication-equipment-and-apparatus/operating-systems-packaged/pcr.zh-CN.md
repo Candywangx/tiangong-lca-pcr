@@ -55,7 +55,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品及实体载体/包装组件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在出版商交付边界测量干态净质量。参考产品不包括二级运输和配送包装；应披露标签、说明书或激活卡是否计入。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 按生产期间保留计量电量，并在归一化前按 1 kWh = 3.6 MJ 换算。不得把上游电网排放重复列为前景基本流。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 按生产期间保留计量电量，并在归一化前按 1 kWh = 3.6 MJ 换算。不得把上游电网排放重复列为前景基本流。 |
 | `component_mass_balance` | 合格载体和零售包装组件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 汇总所有计入可销售产品的合格载体和包装组件干质量，与成品净质量核对，并解释标签、涂层、油墨、黏合剂或其他差异。 |
 
 ## 5. 系统边界
@@ -97,7 +97,7 @@ sync_with: pcr.en-US.md
 记录用于发布质量确认、母版制作、载体复制和包装组装的外购电能；不得把上游电网排放重复列为前景直接排放。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：经计量或发票核对、可归属于可销售套装输出的外购电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

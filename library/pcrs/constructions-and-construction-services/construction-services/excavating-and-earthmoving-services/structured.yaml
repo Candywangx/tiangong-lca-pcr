@@ -215,7 +215,7 @@ process_inventory:
           role: "Transport of excavation plant to and from site"
           name: "Transport of excavation plant to and from site"
           flow_type: "product"
-          property_unit: "Mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931; Unit of kg*km 3620148f-c5db-48ce-9065-a10092089aca / t*km"
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66; Units of mass*length 838aaa21-0117-11db-92e3-0800200c9a66 / t*km"
           description: "Transport service for the machinery itself, including declared return/empty-leg responsibility. Off-site haulage of excavated soil is a different service and is excluded after the handover gate."
           amount:
             expression: "Collect moved plant mass and loaded distance; assign supplier-accounted empty travel once."
@@ -890,7 +890,7 @@ data_sources:
     used_for: "Earthwork states, geotechnical evidence, movement and survey interfaces; no fixed swell value adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3b11718ee20bf51d933ea094b9be73f1513fb0c261ed1f7de072b2caa86b0074"
+  source_sha256: "sha256:171b1ebca3176a1bb09112fa156662c2d68525b8afbb096c2583bbf24f96191a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4097"
@@ -941,15 +941,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36075"
+    - unit_id: "normative_36100"
       family: "allocation"
       span:
         start:
-          offset: 36075
+          offset: 36100
           line: 544
           column: 1
         end:
-          offset: 37718
+          offset: 37743
           line: 553
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | excavate | Subdivide by work package and measured activity first. When metering cannot separate shared fuel, water or plant periods, allocate the event using documented physical machine-hours/load or delivered water; list every consumer and ensure shares sum to one. Monetary contract value is not a default physical driver. |  |\n| `allocation_mobilization` | plant_mobilization; `plant_use_excavator`; `plant_use_loader`; `plant_use_onsite_haul_plant` | Assign each plant journey and shared plant-support period once across its actual consuming nodes and jobs using the documented service-period plant-hours. A supplier plant dataset that includes fuel, transport or maintenance must be reconciled with the separate cards before linking. |  |\n| `allocation_rework` | excavate | Keep failed-geometry correction, repeated handling and idle burdens with the accepted work lot; never count a rejected pass as another accepted service. Record any separately authorized design change and its new acceptance boundary. |  |\n| `allocation_soil` | reusable_soil_handover; waste_soil_handover | This narrowed package is purchased to provide excavation service; displaced soil is an accompanying physical handover, not an automatic credited co-product. Retain excavation burdens on service with no avoided-fill/disposal credit. If evidence establishes independently marketed soil co-production, review that case explicitly and disclose an alternative allocation before use; do not silently transfer burdens. |  |\n\n"
@@ -969,11 +969,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36075
+              offset: 36100
               line: 544
               column: 1
             end:
-              offset: 36115
+              offset: 36140
               line: 544
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -989,15 +989,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55228"
+    - unit_id: "normative_55253"
       family: "validation"
       span:
         start:
-          offset: 55228
+          offset: 55253
           line: 594
           column: 1
         end:
-          offset: 59677
+          offset: 59702
           line: 608
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | accepted_excavation_service | Require one accepted service output linked to the reference, 1 m3 original-position basis and all qualifiers. Neither soil mass nor loose volume substitutes for this service. |  |\n| `validate_transfers` | excavate | Reconcile every soil transfer id and destination once, retain stock change and losses, and check moisture/state conversion. Reuse and waste destinations for the same physical soil are mutually exclusive. |  |\n| `validate_mode_rework` | excavate | Check lot/shift linkage for all inputs, outputs, changeover, cleaning and maintenance; retain rework fuel/hours while excluding repeated acceptance volume and unauthorized overbreak. |  |\n| `validate_shared` | excavate | Check all consumers and periods, physical attribution shares and unique event ownership; reconcile plant-service, transport, fuel and maintenance boundaries against double counting. |  |\n| `validate_emissions` | excavate | Require pollutant species/reporting basis, receiving air, compatible activity/model and non-overlapping particle fractions. Missing data must not be replaced by zero or a generic fixed identity. | `epa-ap42-construction-dust`; `epa-nonroad-exhaust` |\n| `validate_completion` | all inventory rows | Require node-specific collection links, units, bilingual rule/card alignment and a current projection. Range excursions need investigation; unresolved identities and unsupported conversions require explicit incomplete coverage. |  |\n| `atomization_plant_use_complete` | `plant_use_excavator`; `plant_use_loader`; `plant_use_onsite_haul_plant` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_plant_use` with actual records; unresolved required expansion blocks the dataset. |  |\n| `atomization_engine_species_air_complete` | `engine_species_air_carbon_monoxide`; `engine_species_air_nitrogen_monoxide`; `engine_species_air_nitrogen_dioxide`; `engine_species_air_sulfur_dioxide` | Require independent actual quantity, identity/state/gate and one property/unit for each applicable exchange in this scope; preserve full original protocol, normalization, stock, returns, waste/releases and shared-resource ownership. Reject completion on an unknown required child, unsupported native reference or missing quantity; evidenced nonoccurrence is separate from missing data. No family-total allocation, copied family Range or duplicate carrier/constituent/bundled-part exchange. Completion requires satisfying `refine_engine_species_air` with actual records; unresolved required expansion blocks the dataset. | `epa-nonroad-exhaust` |\n| `validate_atomic_exchange_unit_and_normalization` | all inventory rows | Each concrete flow card identifies exactly one actual independently supplied product/SKU/formulation, complete assembly, complete single-function or genuine complete bounded provider service, actual waste composite/state/receiver, or substance/size/receiving medium, with exactly one property and unit. Different actual identities require independent quantities and records, not a summed family exchange. A complete product/carrier includes its contents once. Same unchanged SKU/state usable supply/return pairs and matched physical internal send/receive pairs use the same selected property/unit; kg and count or MJ and kWh auxiliaries are nonadditive measurements, never duplicate exchanges. Missing identity/occurrence/quantity/native reference is a gap, not zero. An asset-equivalent formula already ending in division by N, D or A is the final quantity per reference flow. Its complete-life fraction and accepted-output normalization constitute the same normalization operation as the general normalization rule; never divide it by that denominator again. Apply the complete-life upstream burden exactly once. Actual complete provider event counts remain event quantities, not owned-asset fractions. |  |\n\n"
@@ -1017,11 +1017,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55228
+              offset: 55253
               line: 594
               column: 1
             end:
-              offset: 55250
+              offset: 55275
               line: 594
               column: 23
           text: "## 9. Validation Rules"
@@ -1106,170 +1106,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_36075"
+      unit_id: "normative_36100"
       source_span:
         start:
-          offset: 36188
+          offset: 36213
           line: 548
           column: 1
         end:
-          offset: 36544
+          offset: 36569
           line: 548
           column: 357
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mobilization"
       identity_kind: "explicit"
-      unit_id: "normative_36075"
+      unit_id: "normative_36100"
       source_span:
         start:
-          offset: 36545
+          offset: 36570
           line: 549
           column: 1
         end:
-          offset: 36958
+          offset: 36983
           line: 549
           column: 414
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_36075"
+      unit_id: "normative_36100"
       source_span:
         start:
-          offset: 36959
+          offset: 36984
           line: 550
           column: 1
         end:
-          offset: 37231
+          offset: 37256
           line: 550
           column: 273
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_soil"
       identity_kind: "explicit"
-      unit_id: "normative_36075"
+      unit_id: "normative_36100"
       source_span:
         start:
-          offset: 37232
+          offset: 37257
           line: 551
           column: 1
         end:
-          offset: 37716
+          offset: 37741
           line: 551
           column: 485
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 55323
+          offset: 55348
           line: 598
           column: 1
         end:
-          offset: 55557
+          offset: 55582
           line: 598
           column: 235
     - pointer: "/validation_rules/1"
       rule_id: "validate_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 55558
+          offset: 55583
           line: 599
           column: 1
         end:
-          offset: 55802
+          offset: 55827
           line: 599
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validate_mode_rework"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 55803
+          offset: 55828
           line: 600
           column: 1
         end:
-          offset: 56028
+          offset: 56053
           line: 600
           column: 226
     - pointer: "/validation_rules/3"
       rule_id: "validate_shared"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 56029
+          offset: 56054
           line: 601
           column: 1
         end:
-          offset: 56248
+          offset: 56273
           line: 601
           column: 220
     - pointer: "/validation_rules/4"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 56249
+          offset: 56274
           line: 602
           column: 1
         end:
-          offset: 56535
+          offset: 56560
           line: 602
           column: 287
     - pointer: "/validation_rules/5"
       rule_id: "validate_completion"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 56536
+          offset: 56561
           line: 603
           column: 1
         end:
-          offset: 56815
+          offset: 56840
           line: 603
           column: 280
     - pointer: "/validation_rules/6"
       rule_id: "atomization_plant_use_complete"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 56816
+          offset: 56841
           line: 604
           column: 1
         end:
-          offset: 57543
+          offset: 57568
           line: 604
           column: 728
     - pointer: "/validation_rules/7"
       rule_id: "atomization_engine_species_air_complete"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 57544
+          offset: 57569
           line: 605
           column: 1
         end:
-          offset: 58390
+          offset: 58415
           line: 605
           column: 847
     - pointer: "/validation_rules/8"
       rule_id: "validate_atomic_exchange_unit_and_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 58391
+          offset: 58416
           line: 606
           column: 1
         end:
-          offset: 59675
+          offset: 59700
           line: 606
           column: 1285
   diagnostics:
@@ -1299,26 +1299,26 @@ normative_context:
           column: 143
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36075"
+      unit_id: "normative_36100"
       source_span:
         start:
-          offset: 36075
+          offset: 36100
           line: 544
           column: 1
         end:
-          offset: 36115
+          offset: 36140
           line: 544
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55228"
+      unit_id: "normative_55253"
       source_span:
         start:
-          offset: 55228
+          offset: 55253
           line: 594
           column: 1
         end:
-          offset: 55250
+          offset: 55275
           line: 594
           column: 23
 projection_metadata:
@@ -1328,5 +1328,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3b11718ee20bf51d933ea094b9be73f1513fb0c261ed1f7de072b2caa86b0074"
-  generated_content_sha256: "sha256:2a38a05bc33e9fcacd15f8a678a04ed340c583fedaf7696dd2d1d84405eac48d"
+    sha256: "sha256:171b1ebca3176a1bb09112fa156662c2d68525b8afbb096c2583bbf24f96191a"
+  generated_content_sha256: "sha256:a17c4247ae17b659fc09f83dba0bf8cde39cb4810b154b45440adcf247b89b3e"

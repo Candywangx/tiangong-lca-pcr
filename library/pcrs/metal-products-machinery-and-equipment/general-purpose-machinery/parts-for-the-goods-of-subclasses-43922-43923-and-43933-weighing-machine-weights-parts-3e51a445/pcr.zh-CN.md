@@ -166,7 +166,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每1,000 kg合格可销售零件净输出。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：专用电表读数，或从已核对场址总表按因果驱动因素分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

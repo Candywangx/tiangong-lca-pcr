@@ -55,7 +55,7 @@ Declare every qualifier in dataset metadata or equivalent fields. The single ref
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | net_reference | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Use paired calibrated gross/tare weights and separately measured free water, soil and external articles. Q is unique first-accepted net casing kg; counts require measured lot mass, never generic tyre weight. |
-| electric_conversion | site_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Metered kWh × 3.6 = MJ. Energy points to Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 (MJ=1; kWh=3.6). This is metering support only: verify actual supplier native property and coefficient independently; same unit group does not imply Net calorific value. |
+| electric_conversion | site_electricity | Energy | MJ | Metered kWh × 3.6 = MJ. Energy points to Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 (MJ=1; kWh=3.6). This is metering support only: verify actual supplier native property and coefficient independently; same unit group does not imply Net calorific value. |
 | raw_conversion | all inventory rows | row numerator | original unit | Keep raw units; convert each numerator before attribution and divide by Q once only. Crew vehicle-km is not goods t*km; a bundled service must not also add the same provider electricity/travel. |
 
 
@@ -129,7 +129,7 @@ Conditional actual meter load including weighing, inspection, idle and cleanup. 
 
 - Selected flow: Purchased electricity for casing inspection
 
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 
 - Amount rule: Use the single section 8 normalization of this row raw numerator from cp_energy.
 

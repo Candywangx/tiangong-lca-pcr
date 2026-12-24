@@ -112,7 +112,7 @@ Doré bullion is recorded when it enters the foreground gate as a product input.
 Record metered alternating-current electricity consumed by included production and environmental-control equipment.
 
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured electricity consumption allocated to included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

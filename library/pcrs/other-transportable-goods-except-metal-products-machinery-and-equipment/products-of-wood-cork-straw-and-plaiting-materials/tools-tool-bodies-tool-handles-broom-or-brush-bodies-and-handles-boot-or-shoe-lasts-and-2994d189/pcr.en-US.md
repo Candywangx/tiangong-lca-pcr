@@ -56,7 +56,7 @@ All qualifiers must be declared in dataset metadata, process notes or equivalent
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q is the positive total accepted net handle wood mass for one declared homogeneous production cohort, weighed using a calibrated scale after acceptance and before packaging; collect with cp_reference. Every physical row uses the same Q. |
 | moisture_basis | wood_input; finished_handle; offcut; captured_sawdust; sanding_dust; spent_abrasive | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep delivered/received wet mass and oven-dry wood mass separate. u=(m_wet-m_dry)/m_dry is dry-basis moisture fraction; m_dry=m_wet/(1+u). Sample each state representatively; meter corrections and volatile-extractive uncertainty must be retained [usda-wood-handbook-2021]. |
 | electricity_quantity | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | The platform uses this energy property for electricity. Convert measured kWh to MJ with 3.6; this is electrical energy, not fuel combustion heat. Match user-side voltage, region/year, supplier and losses before background linkage. |
-| transport_quantity | inbound_transport | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | Sum shipment kg × leg km. A background unit of t*km requires conversion by 1000; neither a mass-only transport flow nor truck mass represents freight work. |
+| transport_quantity | inbound_transport | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | Sum shipment kg × leg km. A background unit of t*km requires conversion by 1000; neither a mass-only transport flow nor truck mass represents freight work. |
 | count_conversion | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Piece counts support acceptance and yield only. Convert counts through actual calibrated net weighing for each model/moisture stratum; do not invent a universal kg per handle or density. |
 
 ## 5. System Boundary
@@ -157,10 +157,10 @@ Conditional interlocking paperboard sleeve/box with no added tape, plastic film 
 
 ###### Inbound road freight service (`inbound_transport`)
 
-Conditional for each inbound road leg not already included in delivered feedstock or auxiliary datasets. The confirmed mass*distance reference is kg*km, not mass alone; background t*km needs explicit division by 1000.
+Conditional for each inbound road leg not already included in delivered feedstock or auxiliary datasets. The confirmed mass*distance row unit is kg*km, not mass alone; background t*km needs explicit division by 1000.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Sum transported shipment mass in kg times actual leg distance in km, divided by Q.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

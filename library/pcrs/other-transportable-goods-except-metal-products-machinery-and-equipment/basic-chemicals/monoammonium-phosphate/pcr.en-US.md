@@ -252,7 +252,7 @@ Conditional stainless parts in actual maintenance or capital equipment: verify C
 Conditional separately modelled inbound freight by a 30-ton diesel truck, matching this identity. Record actual load, distances, utilisation, empty returns and supplier boundary; use kg*km, converting t*km by 1000. Other modes require their own rows; do not add transport already included in delivered supply datasets.
 
 - Selected flow: Road Transport `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Actual attributable reporting-period amount for this row from `cp_transport`, divided by P.
 - Value mode: foreground_record
 - Specificity: site_specific

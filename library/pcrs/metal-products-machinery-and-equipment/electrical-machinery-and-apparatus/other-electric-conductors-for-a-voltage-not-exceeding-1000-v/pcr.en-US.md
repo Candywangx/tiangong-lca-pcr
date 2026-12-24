@@ -56,7 +56,7 @@ Product and gate — The process output row `reference_product`, normalized to 1
 | --- | --- | --- | --- | --- |
 | `reference_mass` | reference product and mass-based inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report net saleable conductor mass excluding separable transport packaging. Normalize all foreground exchanges to 1 kg net saleable product. |
 | `length_to_mass` | product records held by length | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert length to mass only with product- and batch-specific measured net linear mass; retain the measured length, linear mass, and conversion calculation. |
-| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered electricity unit and convert to MJ with a documented unit identity; do not substitute upstream grid emissions for the purchased electricity input. |
+| `energy_conversion` | electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered electricity unit and convert to MJ with a documented unit identity; do not substitute upstream grid emissions for the purchased electricity input. |
 | `packaging_mass` | each packaging component | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure each packaging material separately and normalize by the net mass of the product shipped in that packaging configuration. |
 
 ## 5. System Boundary
@@ -144,7 +144,7 @@ Masterbatch enters when colour or other masterbatch is dosed into an insulation 
 Purchased electricity crosses the site boundary for drawing, annealing, stranding, extrusion, assembly, testing, and packing.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity attributable to the represented production lot after documented allocation of shared loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

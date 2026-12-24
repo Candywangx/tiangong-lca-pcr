@@ -382,20 +382,18 @@ Source basis — per 1 kg NH3-equivalent synthesis output.
 
 ###### Crude anhydrous ammonia (`crude_ammonia`)
 
-Transfer condensed ammonia to final conditioning with production mass, purity, and water content.
+Record the condensed stream sent from synthesis to conditioning at the internal transfer point. Use this material flow only when the lot record confirms anhydrous ammonia. Record the state, purity and water content. Exclude aqueous ammonia and keep the saleable product separate.
 
-Source basis — per process output of crude anhydrous ammonia.
-
-- Selected flow: Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
-- Flow property / unit: Mass / kg
-- Amount rule: measured condensed-ammonia mass corrected using the measured NH3 mass fraction
+- Selected flow: Ammonia, anhydrous `7f676db1-f3b1-4237-b836-91cccb31fea5`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: Sum the measured kg of crude anhydrous ammonia transferred and divide once by the positive net saleable NH3-equivalent output in kg for the same period.
 - Value mode: Calculated value (`calculated_value`)
-- Specificity: Product-specific (`product_specific`)
+- Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_quality`
-- Sources: `iso-7105-1985`
+- Sources: `us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985`
 
 ###### Recovered purge gas or exported energy (`purge_recovery`)
 
@@ -443,18 +441,18 @@ Source basis — per 1 kg NH3-equivalent synthesis output.
 
 ###### Crude anhydrous ammonia input (`conditioning_ammonia_input`)
 
-Treat upstream anhydrous ammonia as a recursive same-category input and link its upstream dataset rather than duplicating production.
+Match the receipt to the synthesis output by transfer ID, batch and period. Carry the supplying process burdens once. Record any externally supplied ammonia separately with its own provider.
 
-- Selected flow: Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
-- Flow property / unit: Mass / kg
-- Amount rule: measured transfer from synthesis reconciled to storage inventory change
-- Value mode: Foreground record (`foreground_record`)
+- Selected flow: Ammonia, anhydrous `7f676db1-f3b1-4237-b836-91cccb31fea5`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: Sum the measured kg received from synthesis and divide once by the same positive net saleable NH3-equivalent output in kg used for the sending process.
+- Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Collected record (`collected_record`)
-- Collection protocol: `cp_product_output`
-- Sources: `cdc-niosh-ammonia`
+- Evidence kind: Calculated from collection (`calculated_from_collection`)
+- Collection protocol: `cp_product_quality`
+- Sources: `us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985`
 
 ###### Refrigeration, compression, and loading energy (`storage_energy`)
 
@@ -501,7 +499,7 @@ This is the reference product after quality verification and inventory reconcili
 Output measurement — 1 kg NH3 equivalent calculated from net saleable mass and measured NH3 mass fraction.
 
 - Selected flow: Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
-- Flow property / unit: Mass / kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
 - Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
@@ -509,7 +507,7 @@ Output measurement — 1 kg NH3 equivalent calculated from net saleable mass and
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_product_output`
-- Sources: `iso-7103-1982`; `iso-7105-1985`
+- Sources: `unsd-cpc-v3-2025`; `iso-7103-1982`; `iso-7105-1985`
 
 ##### Waste flows
 
@@ -646,7 +644,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cp_upstream_methane` | `hydrogen_syngas_supply` | hydrocarbon upstream methane | supplier inventory or route model | feedstock source; geography; period; quantity; methane stages; emission factor or measured loss; uncertainty | supplier-specific data preferred; otherwise traceable route model. quantity-weighted supplier result; do not mix measured and modelled results without disclosure | kg CH4 and kg feedstock or MJ | supplier period, at least annual | period aligned or temporally adjusted | all hydrocarbon feedstock suppliers | per 1 kg reference flow | supplier assurance, model version, source citation, and uncertainty |
 | `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | hydrogen, raw syngas, nitrogen, and conditioned syngas | flow meter and composition analysis | dry and wet flow; H2; N2; CO; CO2; CH4; water; pressure; temperature | calibrated flow measurement and gas analysis. convert to a common dry-gas basis and reconcile H, N, and C balances | kg or Nm3 with reference conditions | continuous or shift | representative operating campaign and annual reconciliation | all transfer points between route steps | per 1 kg reference flow | analyzer calibration, reference conditions, and balance closure |
 | `cp_synthesis_operations` | `ammonia_synthesis` | make-up gas, recycle, purge, and ammonia production | distributed control system and production log | make-up flow; recycle flow; purge flow; composition; pressure; temperature; catalyst period; condensed NH3 | continuous process instrumentation. external input excludes internal recycle; aggregate production-weighted operating periods | kg, Nm3, deg C, and pressure with basis | continuous | complete reporting period with outages disclosed | synthesis loop and associated refrigeration | per 1 kg reference flow | instrument calibration, outage log, and synthesis-loop balance |
-| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 purity and water content | representative product sample and laboratory result | sample id; lot or tank; sampling time; sampling method; NH3 fraction; water; oil or other grade parameters | declared safe sampling procedure and validated analytical method. mass-weighted result; retain out-of-spec dispositions separately | mass fraction, mg/kg, or declared grade unit | each lot, tank, or statistically justified campaign | same lots and period as reported product | all saleable product represented by the dataset | per 1 kg reference flow | chain of custody, method identifier, laboratory QA, and repeatability |
+| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | Crude transfer mass and quality, finished product assay | paired transfer tickets, calibrated meters and laboratory results | transfer ID, lot or tank, time, sending and receiving kg, sample ID, sampling method, NH3 mass fraction, water content, grade and disposition | Pair the measurements at the same transfer point. Follow the declared safe sampling procedure to obtain representative samples and use validated analytical methods. Keep off-specification lots separate and weight assays by mass. | kg, mass fraction, mg/kg or declared grade unit | each transfer and each lot, tank or statistically justified campaign | same reporting period as final output | synthesis outlet, conditioning inlet and saleable product tanks | per 1 kg reference flow | meter calibration, chain of custody, method identifier, laboratory QA, repeatability and transfer reconciliation |
 | `cp_product_output` | `product_conditioning_storage` | net saleable product and inventory | custody meter, weighbridge, tank gauge, and sales record | gross product mass; deliveries; returns; opening and closing inventory; purity; temperature; pressure | calibrated mass measurement with inventory reconciliation. net saleable mass multiplied by measured NH3 mass fraction | kg | batch and monthly | complete reporting period | all product tanks and loading points | per 1 kg reference flow | calibration, sales reconciliation, and tank inventory closure |
 | `cp_direct_emissions` | all processes | stack, vent, flare, fugitive, and wastewater emissions | continuous monitor, stack test, leak survey, event log, or calculation | source id; pollutant; concentration; flow; duration; event; recovery; flare efficiency; method | source-appropriate monitoring or documented mass balance. calculate by pollutant and source, then sum without double counting routed streams | kg pollutant | continuous, event, or test campaign | complete reporting period including start-up and shutdown | every included emission point | per 1 kg reference flow | monitor QA, test report, leak survey, event log, and calculation sheet |
 | `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | generated, separated, captured, used, transported, stored, and vented CO2 | meter, carbon balance, custody transfer, transport and injection record | stream mass; carbon content; capture point; destination; transport loss; injected mass; leakage; permanence evidence | metering and chain-of-custody reconciliation. generated equals emitted plus exported for use plus stored plus inventory change and documented losses | kg CO2 | continuous and shipment | complete reporting period and applicable storage monitoring period | all CO2 streams connected to ammonia production | per 1 kg reference flow | meter calibration, recipient record, injection verification, and balance closure |
@@ -659,6 +657,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_nh3_equivalent` | reference product | NH3-equivalent mass = net saleable gross mass x measured NH3 mass fraction. Do not apply this formula to aqueous ammonia as a way to include it in this PCR. | gross saleable mass; NH3 mass fraction; returns; inventory change | kg NH3 equivalent | `iso-7103-1982`; `iso-7105-1985` |
+| `calc_crude_transfer` | crude_ammonia; conditioning_ammonia_input | Match both sides in physical kg before normalization. For each lot multiply transferred kg by its measured NH3 mass fraction to check NH3 content separately. Divide physical kg on each side once by the same positive period output from calc_nh3_equivalent. Keep the content check outside the inventory total. | cp_product_quality; cp_product_output | kg of transferred material per 1 kg NH3 equivalent at the plant gate | `us-epa-ap42-ammonia`; `iso-7103-1982`; `iso-7105-1985` |
 | `calc_route_material_balance` | hydrogen and synthesis route | Reconcile feedstock, hydrogen, nitrogen, carbon, and ammonia across route steps on consistent dry or wet bases; internal recycle is excluded from external input totals. | route-material records; syngas composition; synthesis records; product output | route-specific material balance and closure | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |
 | `calc_energy_by_role` | feedstock and energy | Convert each carrier with a declared factor and separately total non-energy feedstock, fuel, electricity, imported heat, and exported energy. | energy meters; feedstock records; conversion factors; exports | carrier-specific and role-specific energy inventory | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_upstream_methane` | hydrocarbon supply | Upstream methane = sum over suppliers of feedstock activity multiplied by the supplier-specific measured loss or traceable model factor; preserve supplier, geography, period, and uncertainty. | feedstock quantity; supplier methane result or model factor | kg CH4 per reference flow | `iea-ammonia-roadmap-2021` |
@@ -689,6 +688,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `validate_required_qualifiers` | foreground_dataset_conformance | Reject an incomplete reference flow when any required qualifier for purity, route, hydrogen source, energy, upstream methane, capture, allocation, or storage condition is missing. | `iea-ammonia-roadmap-2021`; `cdc-niosh-ammonia` |
 | `validate_route_consistency` | foreground_dataset_conformance | Require all included processes, inputs, emissions, and upstream datasets to agree with the declared route; unused alternative routes must not be blended into a generic result. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |
 | `validate_mass_energy_balance` | foreground_dataset_conformance | Require documented material, nitrogen, hydrogen, carbon, product-storage, and carrier-specific energy closure; internal recycle and energy export must not be double counted. | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |
+| `validate_crude_transfer` | foreground_dataset_conformance | Require the same intermediate identity and kg basis on both sides. Reconcile any difference with measured hold-up changes and documented losses. Investigate unexplained differences. Exclude this internal transfer from external purchases and count the quantity entering storage once. | `us-epa-ap42-ammonia` |
 | `validate_upstream_methane` | foreground_dataset_conformance | Hydrocarbon routes must include or link an upstream methane result with feedstock source, geography, period, method, and uncertainty. | `iea-ammonia-roadmap-2021` |
 | `validate_capture_disposition` | foreground_dataset_conformance | Require generated, separated, captured, vented, used, transported, injected, stored, leaked, and inventory-change CO2 fields to close; do not accept separation or sale alone as permanent storage. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `validate_allocation_closure` | foreground_dataset_conformance | Require pre-allocation totals, co-product quantities, allocation keys, recipients, sensitivity where material, and zero unexplained allocation difference. | `eu-cbam-2023-1773` |

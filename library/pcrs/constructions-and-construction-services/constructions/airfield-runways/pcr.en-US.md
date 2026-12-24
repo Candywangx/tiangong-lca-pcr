@@ -59,7 +59,7 @@ The reference includes its share of the complete construction, not an isolated s
 | energy_units | cn_lv; cn_mv | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the public Net calorific value property and energy unit group. Convert metered kWh using the unit-group relation 3.6 MJ/kWh; never relabel this property as Mass. |
 | material_state | fresh_concrete; topsoil; supplied_water; washout_liquid | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record physical state and measured volume. Volume-to-mass conversion needs measured density of the same material state and batch; excavated, loose and compacted soil volumes are not equal by assumption. |
 | asset_area | auxiliary installed/deployed geometry linked to plywood_form; pp_geotextile; grass_sod | Area `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | Measure installed/deployed geometry, thickness, composition and areal mass as auxiliary records; it does not replace the native inventory numerator. Purchased fabric/sod uses actual attributable consumed area including losses, reconciled to receipts, returns and stock. Reusable formwork manufacture uses panel stock area times the conserved manufacture share under cp_formwork_assets, not repeated deployed area as new manufacture. Never change a public Mass property to Area by name similarity. |
-| transport_units | road_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | Preserve public mass*distance with group reference kg*km; 1 t*km = 1000 kg*km. Use actual consignment mass and distance without assumed distance or load. |
+| transport_units | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | Preserve public mass*distance with group reference t*km; 1 t*km = 1000 kg*km. Use actual consignment mass and distance without assumed distance or load. |
 
 | Field | Value |
 | --- | --- |
@@ -67,7 +67,7 @@ The reference includes its share of the complete construction, not an isolated s
 | volume_unit_group | `93a60a57-a3c8-12da-a746-0800200c9a66` |
 | energy_unit_group | `93a60a57-a3c8-11da-a746-0800200c9a66` |
 | item_unit_group | `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
-| transport_unit_group | `3620148f-c5db-48ce-9065-a10092089aca` |
+| transport_unit_group | `838aaa21-0117-11db-92e3-0800200c9a66` |
 
 ## 5. System Boundary
 
@@ -818,7 +818,7 @@ Apply this process to actual design and site records. Attribute equipment, water
 Actual road delivery and waste export legs; record consignment mass, distance, vehicle/load and empty return allocation. This service excludes site plant operation; use separate measured fuel if the service is not linked, never both for the same leg.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Use cp_transport to collect the actual exchange amount, normalized by measured accepted area of the same scope; retain t*km and original work totals.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

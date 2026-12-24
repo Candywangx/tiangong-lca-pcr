@@ -40,7 +40,7 @@ The PCR excludes beer, wine and other non-spirit fermented beverages; denatured 
 | Reference amount | 1 |
 | Reference product flow | Packaged spirit, liqueur or other spirituous beverage, about 40% vol |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | selected route; legal or commercial product name; ABV at 20 °C; ingredient formulation; agricultural or neutral-alcohol feedstock identity; maturation status and duration; filtration technology; primary and secondary packaging composition; production geography and period; co-product treatment |
 

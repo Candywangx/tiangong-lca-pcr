@@ -189,7 +189,7 @@ Range evidence need: Establish independent, matching-identity quantity evidence 
 Transport service for the machinery itself, including declared return/empty-leg responsibility. Off-site haulage of excavated soil is a different service and is excluded after the handover gate.
 
 - Selected flow: Transport of excavation plant to and from site
-- Flow property / unit: Mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931`; Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66`; Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Collect moved plant mass and loaded distance; assign supplier-accounted empty travel once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

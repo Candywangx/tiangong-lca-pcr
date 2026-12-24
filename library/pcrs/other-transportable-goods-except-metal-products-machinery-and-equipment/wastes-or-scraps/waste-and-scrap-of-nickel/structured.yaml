@@ -125,7 +125,7 @@ measurement_rules:
       name: "verified reference property"
       uuid: ""
     required_unit: "kg; MJ; m3; kg*km"
-    rule: "Mass uses group 93a60a57-a4c8-11da-a746-0800200c9a66 and kg; electricity uses Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 with energy group 93a60a57-a3c8-11da-a746-0800200c9a66 and MJ, which does not make electricity a fuel. Hydraulic oil uses Volume 93a60a56-a3c8-22da-a746-0800200c9a66 with group 93a60a57-a3c8-12da-a746-0800200c9a66 and m3. Road service uses mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 with group 3620148f-c5db-48ce-9065-a10092089aca and kg*km. These service units do not establish metal mass or density."
+    rule: "Mass uses group 93a60a57-a4c8-11da-a746-0800200c9a66 and kg; electricity uses Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 with energy group 93a60a57-a3c8-11da-a746-0800200c9a66 and MJ, which does not make electricity a fuel. Hydraulic oil uses Volume 93a60a56-a3c8-22da-a746-0800200c9a66 with group 93a60a57-a3c8-12da-a746-0800200c9a66 and m3. Road service uses Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 with group 838aaa21-0117-11db-92e3-0800200c9a66 and kg*km. These service units do not establish metal mass or density."
 process_map:
   - id: shear
     name: "Original sheet-to-blank shearing and segregated generation"
@@ -680,8 +680,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Actual road-freight service for source receipt, intersite transfer and delivery to the named recovery receiver, with segments identified and source-sheet transport already included in its provider excluded from a second purchase. Native Product describes road freight, production mix at plant, no fixed vehicle, fuel, geography or CAS; no synonyms or additional comments. Use its mass*distance property only for service work: kg*km reference unit, not material mass. Collect loaded gross transported mass including packaging, route distances and actual vehicle/load constraints; assign causal service by the true limiting load and duration/distance. One compatible actual carrier provider includes its fuel/emissions once; do not also charge those as direct site fuel. Include separately caused return/empty travel and handling without assuming default vehicle or distance. The only normalized result for this card is q_r_c defined in calc_once after calc_raw and calc_assign, with no second division by Q_c."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Actual road-freight service for source receipt, intersite transfer and delivery to the named recovery receiver, with segments identified and source-sheet transport already included in its provider excluded from a second purchase. Native Product describes road freight, production mix at plant, no fixed vehicle, fuel, geography or CAS; no synonyms or additional comments. Use its mass*distance property only for service work: kg*km (0.001 t*km) of transport, not material mass. Collect loaded gross transported mass including packaging, route distances and actual vehicle/load constraints; assign causal service by the true limiting load and duration/distance. One compatible actual carrier provider includes its fuel/emissions once; do not also charge those as direct site fuel. Include separately caused return/empty travel and handling without assuming default vehicle or distance. The only normalized result for this card is q_r_c defined in calc_once after calc_raw and calc_assign, with no second division by Q_c."
           amount:
             expression: "Use the single recorded q_r_c result; raw record cp_service."
             value_mode: "calculated_value"
@@ -1128,18 +1128,18 @@ data_sources:
     used_for: "Electric-hydraulic motor/pump and oil circuit; blade-gap/material setting and optional scrap handling; architecture only, not Nickel200 capacity, settings, oil chemistry or motor-power defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0be20188c135caf2510df31bf2a6ad90ab1867692cde35d059ca09da9fd69a81"
+  source_sha256: "sha256:65d01a2af7efae7b59b16b2c13b0119f2bd3ea341ed5d6a248dd97654c767863"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9133"
+    - unit_id: "normative_9151"
       family: "system_boundary"
       span:
         start:
-          offset: 9133
+          offset: 9151
           line: 65
           column: 1
         end:
-          offset: 15426
+          offset: 15444
           line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Actual supplied annealed pickled uncoated/unclad N02200 sheet with complete inherited provider history; original blank-shearing operation and all actual utilities/materials |\n| starting_condition_role | Foreground source-sheet receipt and original scrap generation; no zero-burden ready-scrap cut-off |\n| product_classification_scope | Narrow clean new N02200 sheet-offcut subset of CPC3.0:39362; positive mapping acceptance is separate |\n| recursive_input_rule | Compatible purchased scrap is recorded with its true upstream provider and declared recycling convention once; it cannot stand in for the original shear route or erase prior burdens |\n| upstream_dataset_requirement | Match grade, flat form, supplied state, gate, geography, time and allocation convention; include refining/rolling and other source-sheet operations once. Incompatible or missing core burden evidence prevents a quantitative claim, while routine provider matching remains collection work |\n| disclosure | All required qualifiers and full row descriptions; gross physical balances; attribution and inherited WIP/FG vectors; original Q_c services; every packaging ledger; actual species and unresolved identity |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_identity` | source and finished product | Verify the one N02200 heat, actual independent composition, annealed/pickled sheet state, nickel-primary identity, no coating/cladding and clean solid clipping form. Exclude ferrous scrap, ash/slag and material first contaminated by downstream Cu/Inconel processing. A native name, CAS or classification alone does not prove applicability. | `un-cpc3-2025`; `sm-nickel200-2006`; `vdm-nickel200-2022`; `nasa-nickel-sheet-1972`; `nautica-nickel-scrap` |\n| `sb_complete_route` | shear and prepare | Include original sheet cutting, segregated offcut capture, actual transport, inspection, necessary dry resizing and first receiver-grade release. Record actual hydraulic oil, tool consumption, protection, extraction, cleanup water, effluent, fines and emissions separately when present. The dry mechanical route does not prescribe cutting coolant, furnace, steam, boiler or reaction gas; if actual coolant, cleaning chemical, fuel, filter medium, heat exchanger water or another exchange exists, add a specific atomic row with actual formulation/state/destination before claiming completeness. Never replace a real manufacturing load with a packing-only purchase or a zero. | `vdm-nickel200-2022`; `nasa-nickel-sheet-1972`; `nautica-nickel-scrap`; `haco-hslx-shearing` |\n| `sb_upstream_once` | source sheet and parent blank | Represent supplied whole sheet and its refining, casting, rolling, annealing, pickling and transport histories once through the actual provider graph. Maintain the parent blank path and the source-separation gate, with its own exclusive downstream operations. Keep provider-bundled processes and explicit stages mutually exclusive. No presumption of zero historical burden, substitution or avoided primary nickel. | `nasa-nickel-sheet-1972`; `jrc-ilcd-2010` |\n| `sb_stocks` | all material gates | For every material and relevant element retain opening and closing WIP, inherited per-exchange vectors, actual transfers and internal recirculation. Capture start/stop, idle, cleaning, failed/Q0 lots and real rework rather than dropping them. Keep whole-stream physical V and mutually exclusive source partitions independent from attributed A. Cancel only matched internal transfers with equal state and inherited vector at combined gates. | `jrc-ilcd-2010` |\n| `sb_fg_services` | released cohorts and receiver gate | Keep first-release Q_c and later services distinct. Closing released FG is already in Q_c; opening FG carries its historical vector and original Q_c. Link storage, handling, repacking, reinspection, actual delivery and any released return to that original cohort. H counts service events only and never replaces Q_c. Combined production/service models cancel internal first-release transfers once; do not count dispatch or a returned previously released lot as new production. Correct an erroneous original release at its original event and reconcile the linked Q_c and FG records together. Distinguish a documentary correction from real return or destruction; never treat the same correction as both a Q_c reversal and an additional physical sink. | `nautica-nickel-scrap`; `jrc-ilcd-2010` |\n| `sb_packaging` | each pallet and each strap | Independently reconcile O_empty + O_WIP + O_FG + O_reusable + P + N_ext + ER = C_empty + C_WIP + C_FG + C_reusable + S + EO + W. P is actual purchased packaging, including packaging actually acquired within the whole purchased sheet consignment price without a separate invoice. N_ext is actual first external nonpurchase receipt, including an empty pallet first borrowed or leased separately from a third-party pool; it is neither P nor ER. ER requires a documented prior outward event for that same component; EO is outward reusable return. Assign each physical receipt exclusively to P, N_ext or ER by receipt ID and history. S is packaging leaving with gross physical shipments, including repeat dispatch. Opening/closing empty, WIP-attached, FG-attached and reusable states are mutually exclusive for each article at each stock date. Internal reuse cancels and is no purchase, Q or automatic coproduct. Treat a whole purchased pallet once with embodied fasteners; add a separately purchased seal or clip only if actually separate. Preserve any burden already in the sheet provider once while its physical packaging still enters this ledger, without a second upstream purchase on reuse. Record gross physical V separately from procurement and new-manufacture burdens; retain actual owner, custody, inherited exchange vector and compatible provider once for each actual exchange, with missing history explicit rather than assumed zero. The existing specific atomic input may represent the same article form received through N_ext; no duplicate same-item card is required. Any different actual inbound packaging component requires its own atomic row and ledger. | `nautica-nickel-scrap` |\n\n"
@@ -1159,11 +1159,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9133
+              offset: 9151
               line: 65
               column: 1
             end:
-              offset: 9154
+              offset: 9172
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -1179,15 +1179,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55107"
+    - unit_id: "normative_55154"
       family: "allocation"
       span:
         start:
-          offset: 55107
+          offset: 55154
           line: 544
           column: 1
         end:
-          offset: 57982
+          offset: 58029
           line: 556
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nThis section applies only to the declared attributional allocation cases. Dedicated process evidence and complete preceding source/boundary context are required.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_scope` | attributional multifunctionality | Use this hierarchy only where the declared attributional system actually requires partitioning. Establish actual waste/co-product/transfer status and study-wide recycling convention at each gate; an industrial source does not establish an LCA allocation rule, and ILCD recycling annex formulas are not automatically adopted. No fixed shares, free scrap or recovery credit. | `jrc-ilcd-2010` |\n| `al_subdivide` | each input and output burden | First separate dedicated operations and meter lots; then use virtual subdivision for exclusive exchanges. Track parent-blank-only annealing/EDM/etching/brazing separately from clean offcuts separated earlier. Assign scrap-only segregation, handling and grade tests directly to scrap. Retain actual failure and cleanup loads in the functions that caused them. | `nasa-nickel-sheet-1972`; `jrc-ilcd-2010` |\n| `al_causality` | remaining shared exchanges | For each remaining exchange determine which physical relation actually determines its existence and quantity. Embodied sheet assigned to each metallic output is not a blanket allocation of all electricity and losses by output mass. Cutting can be determined by the required parent-blank geometry while separate scrap preparation is driven by the scrap function. Demonstrate actual drivers exchange by exchange with measurements and process reasoning; do not arbitrarily choose mass, machine time, energy or economic allocation. | `jrc-ilcd-2010` |\n| `al_residual_market` | genuinely inseparable remainder | Only after exclusive assignment, subdivision/virtual subdivision and determining physical causality are exhausted may a genuine remaining shared exchange be apportioned by contemporaneous market values of co-functions in their actual states at the same common process gate. Retain quantities, states, prices, dates, currency, missing-value handling and sensitivity; downstream refined-metal prices cannot substitute for offcut value at this gate. Never include a fraction already assigned earlier. | `jrc-ilcd-2010` |\n| `al_conservation` | allocation and provider graph | Keep the unallocated physical system and all co-output burden vectors auditable, even if only the scrap dataset is delivered. Reconcile each exchange across parent blanks, scrap, rejected material, retained WIP and actual treatment; no missing inherited load or duplicated recycling provider. A whole mixed effluent or reject stream has one provider and mutually exclusive source/composition subledgers, never extra purchases for the same constituents. | `jrc-ilcd-2010` |\n\n"
@@ -1207,11 +1207,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55107
+              offset: 55154
               line: 544
               column: 1
             end:
-              offset: 55147
+              offset: 55194
               line: 544
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1227,15 +1227,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_78318"
+    - unit_id: "normative_78365"
       family: "validation"
       span:
         start:
-          offset: 78318
+          offset: 78365
           line: 600
           column: 1
         end:
-          offset: 81284
+          offset: 81331
           line: 612
           column: 1
       markdown: "## 9. Validation Rules\n\nAny unknown core relationship remains inconclusive; a structural check is not scientific approval. Use the full descriptions and original gates, not just this table.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_applicability` | source and reference | Reject an untraceable or mixed-grade source, iron/copper-primary substitute, coating/cladding or post-braze contamination. Require complete qualifiers and the full finished-card restrictions. A core terminal identity or manufacturing evidence gap prevents claiming this boundary complete. | `un-cpc3-2025`; `sm-nickel200-2006`; `vdm-nickel200-2022`; `nasa-nickel-sheet-1972`; `nautica-nickel-scrap` |\n| `val_units_once` | all inventory rows | Require current property/unit compatibility, declared raw conversions and exactly one calc_once division. Check Q_c first release and non-addition of closing FG. Q_c=0 keeps all actual loads and forbids unit output; H service activity is never production Q_c. | `jrc-ilcd-2010` |\n| `val_native` | every UUID-bearing row | Enforce each complete native name, form, route, CAS when present, geography, media, properties and comments in the row description. Require independent one-provider applicability. Do not bind the CTUe steel-drum candidate, indoor-air nickel to outdoor release, fixed-composition steel strap to an unverified grade, or a petroleum/PAO oil candidate to a different formulation. Auxiliary unresolved UUIDs retain a specific atomic name and disclosed gap; they do not invalidate independently demonstrated core methodology. | `vdm-nickel200-2022`; `nautica-nickel-scrap` |\n| `val_balances` | material and relevant elements and species | Require separate full manufacturing, preparation, released-FG and combined physical ledgers plus every packaging identity. Whole mixed streams and their source/composition partitions are non-additive. One balance residual cannot establish two unknown species or a chemical reaction. Keep actual external liquid/product returns and treatment destinations explicit; no missing sink hidden in OTHER. For packaging require measured first nonpurchase receipts in N_ext, exclusive P/N_ext/ER receipt classification, same-component prior outward evidence for ER, disjoint stock states and complete gross S/EO/W. Verify physical V separately from procurement/new-manufacture loads and the actual owner/custody, inherited vector and compatible provider once; reject fabricated P/ER/opening stock or X used to hide a new physical receipt. | `jrc-ilcd-2010` |\n| `val_burden` | inherited load and allocation | Require complete once-only upstream and WIP/FG exchange vectors, exclusive/subdivided assignment, exchange-specific determining causality and documented common-gate market evidence only for a genuine remainder. Keep separate co-functions and actual treatment burdens; no automatic recovery credit, fixed ratio or missing historical burden. | `jrc-ilcd-2010` |\n\n"
@@ -1255,11 +1255,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 78318
+              offset: 78365
               line: 600
               column: 1
             end:
-              offset: 78340
+              offset: 78387
               line: 600
               column: 23
           text: "## 9. Validation Rules"
@@ -1279,428 +1279,428 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_identity"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 10508
+          offset: 10526
           line: 80
           column: 1
         end:
-          offset: 11007
+          offset: 11025
           line: 80
           column: 500
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_complete_route"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 11008
+          offset: 11026
           line: 81
           column: 1
         end:
-          offset: 11822
+          offset: 11840
           line: 81
           column: 815
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_once"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 11823
+          offset: 11841
           line: 82
           column: 1
         end:
-          offset: 12337
+          offset: 12355
           line: 82
           column: 515
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 12338
+          offset: 12356
           line: 83
           column: 1
         end:
-          offset: 12834
+          offset: 12852
           line: 83
           column: 497
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_fg_services"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 12835
+          offset: 12853
           line: 84
           column: 1
         end:
-          offset: 13685
+          offset: 13703
           line: 84
           column: 851
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 13686
+          offset: 13704
           line: 85
           column: 1
         end:
-          offset: 15424
+          offset: 15442
           line: 85
           column: 1739
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55149
+          offset: 55196
           line: 546
           column: 1
         end:
-          offset: 55310
+          offset: 55357
           line: 546
           column: 162
     - pointer: "/allocation_rules/1"
       rule_id: "al_scope"
       identity_kind: "explicit"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55383
+          offset: 55430
           line: 550
           column: 1
         end:
-          offset: 55825
+          offset: 55872
           line: 550
           column: 443
     - pointer: "/allocation_rules/2"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55826
+          offset: 55873
           line: 551
           column: 1
         end:
-          offset: 56280
+          offset: 56327
           line: 551
           column: 455
     - pointer: "/allocation_rules/3"
       rule_id: "al_causality"
       identity_kind: "explicit"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 56281
+          offset: 56328
           line: 552
           column: 1
         end:
-          offset: 56876
+          offset: 56923
           line: 552
           column: 596
     - pointer: "/allocation_rules/4"
       rule_id: "al_residual_market"
       identity_kind: "explicit"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 56877
+          offset: 56924
           line: 553
           column: 1
         end:
-          offset: 57453
+          offset: 57500
           line: 553
           column: 577
     - pointer: "/allocation_rules/5"
       rule_id: "al_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 57454
+          offset: 57501
           line: 554
           column: 1
         end:
-          offset: 57980
+          offset: 58027
           line: 554
           column: 527
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 78342
+          offset: 78389
           line: 602
           column: 1
         end:
-          offset: 78507
+          offset: 78554
           line: 602
           column: 166
     - pointer: "/validation_rules/1"
       rule_id: "val_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 78580
+          offset: 78627
           line: 606
           column: 1
         end:
-          offset: 79027
+          offset: 79074
           line: 606
           column: 448
     - pointer: "/validation_rules/2"
       rule_id: "val_units_once"
       identity_kind: "explicit"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79028
+          offset: 79075
           line: 607
           column: 1
         end:
-          offset: 79349
+          offset: 79396
           line: 607
           column: 322
     - pointer: "/validation_rules/3"
       rule_id: "val_native"
       identity_kind: "explicit"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79350
+          offset: 79397
           line: 608
           column: 1
         end:
-          offset: 79960
+          offset: 80007
           line: 608
           column: 611
     - pointer: "/validation_rules/4"
       rule_id: "val_balances"
       identity_kind: "explicit"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79961
+          offset: 80008
           line: 609
           column: 1
         end:
-          offset: 80873
+          offset: 80920
           line: 609
           column: 913
     - pointer: "/validation_rules/5"
       rule_id: "val_burden"
       identity_kind: "explicit"
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 80874
+          offset: 80921
           line: 610
           column: 1
         end:
-          offset: 81282
+          offset: 81329
           line: 610
           column: 409
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 9133
+          offset: 9151
           line: 65
           column: 1
         end:
-          offset: 9154
+          offset: 9172
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9133"
+      unit_id: "normative_9151"
       source_span:
         start:
-          offset: 9182
+          offset: 9200
           line: 69
           column: 1
         end:
-          offset: 10435
+          offset: 10453
           line: 76
           column: 221
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55107
+          offset: 55154
           line: 544
           column: 1
         end:
-          offset: 55147
+          offset: 55194
           line: 544
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55149
+          offset: 55196
           line: 546
           column: 1
         end:
-          offset: 55310
+          offset: 55357
           line: 546
           column: 162
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55383
+          offset: 55430
           line: 550
           column: 1
         end:
-          offset: 55825
+          offset: 55872
           line: 550
           column: 443
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 55826
+          offset: 55873
           line: 551
           column: 1
         end:
-          offset: 56280
+          offset: 56327
           line: 551
           column: 455
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 56281
+          offset: 56328
           line: 552
           column: 1
         end:
-          offset: 56876
+          offset: 56923
           line: 552
           column: 596
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 56877
+          offset: 56924
           line: 553
           column: 1
         end:
-          offset: 57453
+          offset: 57500
           line: 553
           column: 577
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_55107"
+      unit_id: "normative_55154"
       source_span:
         start:
-          offset: 57454
+          offset: 57501
           line: 554
           column: 1
         end:
-          offset: 57980
+          offset: 58027
           line: 554
           column: 527
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 78318
+          offset: 78365
           line: 600
           column: 1
         end:
-          offset: 78340
+          offset: 78387
           line: 600
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 78342
+          offset: 78389
           line: 602
           column: 1
         end:
-          offset: 78507
+          offset: 78554
           line: 602
           column: 166
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 78580
+          offset: 78627
           line: 606
           column: 1
         end:
-          offset: 79027
+          offset: 79074
           line: 606
           column: 448
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79028
+          offset: 79075
           line: 607
           column: 1
         end:
-          offset: 79349
+          offset: 79396
           line: 607
           column: 322
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79350
+          offset: 79397
           line: 608
           column: 1
         end:
-          offset: 79960
+          offset: 80007
           line: 608
           column: 611
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 79961
+          offset: 80008
           line: 609
           column: 1
         end:
-          offset: 80873
+          offset: 80920
           line: 609
           column: 913
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_78318"
+      unit_id: "normative_78365"
       source_span:
         start:
-          offset: 80874
+          offset: 80921
           line: 610
           column: 1
         end:
-          offset: 81282
+          offset: 81329
           line: 610
           column: 409
 projection_metadata:
@@ -1710,5 +1710,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0be20188c135caf2510df31bf2a6ad90ab1867692cde35d059ca09da9fd69a81"
-  generated_content_sha256: "sha256:41097765c0b25e024d7ea5818d37b9331d7d236ed366452834f469a0802a5440"
+    sha256: "sha256:65d01a2af7efae7b59b16b2c13b0119f2bd3ea341ed5d6a248dd97654c767863"
+  generated_content_sha256: "sha256:df523fd5172db101b6d0eeff383f362d7742445103215239328bd06b1b72cc0e"

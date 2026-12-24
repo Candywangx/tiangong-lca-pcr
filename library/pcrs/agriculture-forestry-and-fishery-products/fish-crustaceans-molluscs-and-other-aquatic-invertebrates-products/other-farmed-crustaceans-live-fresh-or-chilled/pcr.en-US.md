@@ -40,7 +40,7 @@ This is a fallback PCR. A conforming dataset must state the species or species g
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510` |
+| Reference product flow | Other farmed crustaceans, live, fresh or chilled |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
@@ -420,7 +420,7 @@ This row records the selected exchange within the declared process and system bo
 
 Source basis — harvest-size biomass entering final handling.
 
-- Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- Selected flow: Harvested live farmed crustaceans
 - Flow property / unit: Mass / kg
 - Amount rule: calculated harvest-size biomass after stocking, growth, mortalities, escapes, molts or shell losses, and grading
 - Value mode: Calculated value (`calculated_value`)
@@ -600,7 +600,7 @@ This row records the selected exchange within the declared process and system bo
 
 Output measurement — fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization.
 
-- Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- Selected flow: Marketable other farmed crustaceans, live, fresh or chilled
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
@@ -751,7 +751,7 @@ Include only the actual delivery leg within the declared boundary. Count a conta
 
 This row records the selected exchange within the declared process and system boundary.
 
-- Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
+- Selected flow: Other farmed crustaceans, live, fresh or chilled
 - Flow property / unit: Mass / kg
 - Amount rule: delivered mass at the declared gate, excluding transport packaging tare and ice unless contractually part of the product basis
 - Value mode: Calculated value (`calculated_value`)
@@ -816,7 +816,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | rule_id | Rule | Severity | Failure message |
 | --- | --- | --- | --- |
-| `val_reference_flow_uuid` | Reference product flow UUID equals `429a82ee-b7ad-437e-9cfb-4c4530d82510` unless a more specific Tiangong CPC 04392 farmed crustacean product flow is documented. | error | Reference flow must use the candidate CPC 04392 crustacean identity or document a reviewed replacement. |
+| `val_reference_flow_uuid` | Require a documented match to the eligible farmed species, live, fresh or chilled condition and declared gate before linking a UUID. Refer unresolved identities for manual review. Exclude dried products and species covered by more specific PCRs. | error | Reject unverified or incompatible product flow links. |
 | `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |
 | `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |
 | `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |

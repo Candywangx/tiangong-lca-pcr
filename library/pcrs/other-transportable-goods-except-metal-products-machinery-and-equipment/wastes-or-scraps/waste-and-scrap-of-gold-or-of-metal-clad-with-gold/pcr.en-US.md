@@ -556,10 +556,10 @@ Conditional one complete purchased adhesive tape including backing and adhesive,
 
 ###### Actual road delivery to refinery receiver (`delivery_freight`)
 
-Native Product identity is road freight, production mix at plant, with reference transport workload mass*distance and reference kg*km; it has no specified country/vehicle capacity. Choose a compatible actual carrier route/load/return arrangement. Calculate workload using actual gross transported scrap plus its packaging and distance, including actual empty/return legs through the provider convention. Do not add the carrier diesel/exhaust twice. It does not apply to air/sea/rail or passenger carriage and does not confer receiver legality.
+Native Product identity is road freight, production mix at plant, with transport work reported in kg*km (0.001 t*km); it has no specified country/vehicle capacity. Choose a compatible actual carrier route/load/return arrangement. Calculate workload using actual gross transported scrap plus its packaging and distance, including actual empty/return legs through the provider convention. Do not add the carrier diesel/exhaust twice. It does not apply to air/sea/rail or passenger carriage and does not confer receiver legality.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Use the single original-cohort s_jc result in section8; retain undivided raw H and gross physical V
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

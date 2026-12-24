@@ -207,7 +207,7 @@ Petroleum lubricating oil consumed by the included line; reconcile receipts, sto
 Only actual non-articulated diesel cargo HDV total weight >31.0 t matching this transport identity and provider load/empty-return convention. Record wet transported mass and actual leg distance. Chip production and separately purchased transport must not overlap. Other vehicles/modes require separate atomic service cards.
 
 - Selected flow: Rigid Truck transport `fba6a49d-22e7-4ce6-81d1-3aa2bfd41ba4`
-- Flow property / unit: Mass times distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Use cp_transport and cp_stock to retain this atomic exchange gross quantity, unit, stage and origin. Reconcile with cohort and opening/closing raw, WIP and accepted-board stock; assign causally to the same newly accepted cohort and divide by Q from cp_reference (per 1 kg reference flow). Previously accepted returns never create Q; their services use the matched original accepted subset mass and inherited vector under allocation_stock, never this new-production denominator. Missing records are unknown, not zero; use not_applicable only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

@@ -86,7 +86,7 @@ measurement_rules:
     applies_to: "purchased electricity"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; do not mix upstream generation losses into foreground metered use."
   - id: mu_gas_volume_to_mass
@@ -172,7 +172,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Record metered electricity consumed by the included production operations and allocated facility loads."
           amount:
             expression: "Metered process electricity plus consistently allocated shared-site electricity, converted under mu_electricity"
@@ -561,7 +561,7 @@ data_sources:
     used_for: "Official CPC 43944 identity, inclusion wording and separation from adjacent machinery-parts categories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:815a4389c285d602fd2cd6c99fe4273f40fa6a938d645f6f72f7448001db42c0"
+  source_sha256: "sha256:e9090c013833bedb0a0b85e63da48828d2d3e80c61e8b7d6ff552a411da00cb1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5425"
@@ -612,15 +612,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18920"
+    - unit_id: "normative_18959"
       family: "allocation"
       span:
         start:
-          offset: 18920
+          offset: 18959
           line: 319
           column: 1
         end:
-          offset: 19914
+          offset: 19953
           line: 328
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | multi-product production | Prefer direct metering, bill-of-material tracing and process subdivision by part family and route before allocation. |  |\n| `al_shared_operations` | shared utilities and operations | Allocate unavoidable shared utilities and operations using a documented physical driver that represents causality, such as machine time, metered energy, processed mass or production time; do not default to revenue. |  |\n| `al_scrap` | production scrap | Report scrap as a separate waste output and disclose internal closed-loop return. Do not subtract an avoided-primary-material credit inside the foreground inventory unless the study's declared allocation model requires it. |  |\n| `al_rework` | internal rework | Keep rework energy and material losses inside the foreground system and count only finally accepted output in the reference flow. |  |\n\n"
@@ -640,11 +640,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18920
+              offset: 18959
               line: 319
               column: 1
             end:
-              offset: 18960
+              offset: 18999
               line: 319
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -660,15 +660,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25922"
+    - unit_id: "normative_25961"
       family: "validation"
       span:
         start:
-          offset: 25922
+          offset: 25961
           line: 361
           column: 1
         end:
-          offset: 27035
+          offset: 27074
           line: 371
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_flow` | reference product | Confirm that exactly 1 kg of accepted, unpackaged finished output is the reference flow and that product qualifiers are complete. | `un-cpc-3-0-structure-2025` |\n| `val_atomic_rows` | inventory | Reject combined material, utility, waste or emission labels; each reported exchange shall retain one physical or chemical identity. |  |\n| `val_route_consistency` | conditional flows | Confirm that each material, welding, water, waste and direct-emission row is used only when its declared route applies and is otherwise explicitly not applicable. |  |\n| `val_mass_balance` | material conversion | Reconcile net material inputs with accepted product, wastes, internal returns and stock changes; investigate unexplained gaps before publication. |  |\n| `val_no_double_count` | energy and emissions | Exclude upstream electricity emissions from direct elementary outputs and do not count internally recirculated water, regrind or scrap as a second external input or output. |  |\n\n"
@@ -688,11 +688,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25922
+              offset: 25961
               line: 361
               column: 1
             end:
-              offset: 25944
+              offset: 25983
               line: 361
               column: 23
           text: "## 9. Validation Rules"
@@ -764,118 +764,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_18920"
+      unit_id: "normative_18959"
       source_span:
         start:
-          offset: 19033
+          offset: 19072
           line: 323
           column: 1
         end:
-          offset: 19200
+          offset: 19239
           line: 323
           column: 168
     - pointer: "/allocation_rules/1"
       rule_id: "al_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_18920"
+      unit_id: "normative_18959"
       source_span:
         start:
-          offset: 19201
+          offset: 19240
           line: 324
           column: 1
         end:
-          offset: 19481
+          offset: 19520
           line: 324
           column: 281
     - pointer: "/allocation_rules/2"
       rule_id: "al_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_18920"
+      unit_id: "normative_18959"
       source_span:
         start:
-          offset: 19482
+          offset: 19521
           line: 325
           column: 1
         end:
-          offset: 19743
+          offset: 19782
           line: 325
           column: 262
     - pointer: "/allocation_rules/3"
       rule_id: "al_rework"
       identity_kind: "explicit"
-      unit_id: "normative_18920"
+      unit_id: "normative_18959"
       source_span:
         start:
-          offset: 19744
+          offset: 19783
           line: 326
           column: 1
         end:
-          offset: 19912
+          offset: 19951
           line: 326
           column: 169
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 26017
+          offset: 26056
           line: 365
           column: 1
         end:
-          offset: 26223
+          offset: 26262
           line: 365
           column: 207
     - pointer: "/validation_rules/1"
       rule_id: "val_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 26224
+          offset: 26263
           line: 366
           column: 1
         end:
-          offset: 26394
+          offset: 26433
           line: 366
           column: 171
     - pointer: "/validation_rules/2"
       rule_id: "val_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 26395
+          offset: 26434
           line: 367
           column: 1
         end:
-          offset: 26610
+          offset: 26649
           line: 367
           column: 216
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 26611
+          offset: 26650
           line: 368
           column: 1
         end:
-          offset: 26806
+          offset: 26845
           line: 368
           column: 196
     - pointer: "/validation_rules/4"
       rule_id: "val_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 26807
+          offset: 26846
           line: 369
           column: 1
         end:
-          offset: 27033
+          offset: 27072
           line: 369
           column: 227
   diagnostics:
@@ -905,26 +905,26 @@ normative_context:
           column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18920"
+      unit_id: "normative_18959"
       source_span:
         start:
-          offset: 18920
+          offset: 18959
           line: 319
           column: 1
         end:
-          offset: 18960
+          offset: 18999
           line: 319
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25922"
+      unit_id: "normative_25961"
       source_span:
         start:
-          offset: 25922
+          offset: 25961
           line: 361
           column: 1
         end:
-          offset: 25944
+          offset: 25983
           line: 361
           column: 23
 projection_metadata:
@@ -934,5 +934,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:815a4389c285d602fd2cd6c99fe4273f40fa6a938d645f6f72f7448001db42c0"
-  generated_content_sha256: "sha256:844ba44455d9605c0689a20ce36b590ececfa1fe5719803bf6bdfc8d35eeeadd"
+    sha256: "sha256:e9090c013833bedb0a0b85e63da48828d2d3e80c61e8b7d6ff552a411da00cb1"
+  generated_content_sha256: "sha256:5c556f7556b8afeab390bdf0c11d60a51530666cae40f73a524c4f3b11855e35"

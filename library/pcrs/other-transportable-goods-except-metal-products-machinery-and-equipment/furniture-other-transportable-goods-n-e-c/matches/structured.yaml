@@ -112,7 +112,7 @@ measurement_rules:
     applies_to: "electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "MJ"
     rule: "Keep meter kWh separate from the selected supplier flow’s native property. The verified Energy property points to Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66; 1 kWh = 3.6 MJ. This is a unit conversion only, not evidence that the unresolved supplier flow uses net calorific value."
   - id: no_default_amount
@@ -177,7 +177,7 @@ process_inventory:
           role: "Purchased electricity"
           name: "Purchased electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Only separately metered production-environment electricity attributable to the cohort and outside the opaque provider coverage. Record voltage, geography, time and supplier native property independently; no assumed grid, fuel, boiler or process is introduced."
           amount:
             expression: "Preserve raw amounts from cp_electricity. First-release cohort intensity uses the once-attributed amount divided by verified positive W only; if W is zero or unavailable keep raw records and no manufactured intensity. Gross physical movement and embodied/new environmental shares stay separate."
@@ -456,7 +456,7 @@ process_inventory:
           role: "Purchased electricity"
           name: "Purchased electricity"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Only actually metered or otherwise defensibly measured electricity for the separately declared post-release inventory service, including a period with no new first release. Keep the raw kWh/MJ by period and original cohort, separate from original production and from supplier-included electricity. Verify allocation, actual supplier and native property; normalize a separate service inventory only with that cohort’s verified positive W_original, otherwise retain raw amount and unresolved intensity."
           amount:
             expression: "Preserve period raw amount from cp_post_electricity; separate later-stage amount / verified positive W_original only; if unavailable, intensity remains unresolved without dividing by current W."
@@ -904,18 +904,18 @@ data_sources:
     used_for: "Conditional allocation-required attributional accounting: subdivision, physical causality and residual same-gate economic values. Not a matchbox measurement, universal coefficient or claim of full ILCD/PEF conformity."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:51759f894264e969b53a6076e2ec6c4f5021b713342848c053945d9ba1944e09"
+  source_sha256: "sha256:45beed743082fbfdb4d7bf8af46859af56b32fe45ae9063ab726ca66cdf362a2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7542"
+    - unit_id: "normative_7503"
       family: "system_boundary"
       span:
         start:
-          offset: 7542
+          offset: 7503
           line: 62
           column: 1
         end:
-          offset: 13845
+          offset: 13806
           line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Original manufacturing cohort with no previous finished-product release, or a documented contracted original-provider transfer still before that release; internal production remains opaque. |\n| starting_condition_role | First-release environmental accounting gate; upstream burden retained through compatible opaque provider inventory, not shifted to downstream repacking. |\n| product_classification_scope | CPC 3.0 38998, narrower household-box state and gate; official leaf and HS correspondence are not manufacturing evidence. |\n| recursive_input_rule | A same-category external input keeps its actual origin, release status and included environmental coverage. Already-released purchases/returns enter the post-release ledger with inherited burden; they never create Q. Opaque original manufacturing supply before release includes completed upstream coverage once. |\n| upstream_dataset_requirement | Identify and pin the actual provider dataset, reference quantity, date, geography, site, technology and covered stages; reconcile original production, functional retail box, rejects, transport, utilities and provider exclusions without disclosing internal manufacture. An undifferentiated corporate footprint is insufficient. |\n| disclosure | Disclose physical perimeter, original and contracted manufacturer responsibilities, title/custody, transfer and first-release evidence, reporting period, both stock ledgers, provider coverage, ordinary packaging pools and all unresolved quantities/identities. Off-site ownership is not on-site stock. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_original_gate | factory_release | Q counts only the first eligible finished-release event of this original manufacturer’s cohort. Verify actual original manufacture and contracted-provider handover. Already-released purchased goods plus secondary boxing, relabelling or resale are outside production qualification. | smi-environment-2021 |\n| b_opaque_coverage | factory_release | Keep provider production and internal product inputs opaque. Obtain verified aggregate LCI coverage and reconcile overlaps/exclusions; do not substitute an unsupported product factor or environmental zero. Check physical ordinary-packaging movements and actual metered utility use regardless of provider coverage. Add separate environmental burdens only for the attributable shares outside the verified provider boundary. | ilcd-allocation-2010 |\n| b_two_ledgers | factory_release; released_custody | Keep adjacent pre-release and released-product physical ledgers in the same count/mass perimeter. The identical Q/W transfer leaves the first and enters the second and cancels in consolidation. Opening released stock, external already-released receipts, genuine returns and later dispatches do not create Q. Retained samples still on site and registration changes are not fictitious movements. | ilcd-allocation-2010 |\n| b_pack_pool | carton; film; pallet | For each actually present packaging article keep opening/closing stock, purchases, first non-purchase external receipts (with goods, borrowed or freely transferred, whether supplier coverage is known or not), and genuine returns traced to the same article previously dispatched from this site. These receipt classes are mutually exclusive. Outward transfers, dispatch and waste are gross; internal reuse cancels. An off-site owned article is an outward movement, not simultaneous in-perimeter stock. | ilcd-allocation-2010 |\n| b_embodied_burden | all cohorts and article pools | For each original article, cohort and exchange close: opening carried burden + remaining previously incurred burden brought in externally + genuinely new burden = current attribution + closing carried burden + mutually exclusive external/other attribution. Retain inherited finished-product and packaging burden on true returns and first external receipts; never recharge the same manufacture, purchase, freight or service. Unknown supplier coverage remains a gap. | ilcd-allocation-2010 |\n| b_nonoperational | all processes | The gate is documentary and environmental. Do not open products or supply recipes, internal constituents, ignition materials, parameters, manufacture, testing or use steps. External reject/disposal cards represent only intact identified articles with documented authorised receiver; other actual damage/loss follows b_actual_anomalies. No disposal method is prescribed. | smi-solstickan-family-2006 |\n| b_zero_release_period | released_custody; all article pools | A period with current W = 0 may still have real service electricity, freight, storage or added exterior packaging for previously released boxes. Preserve raw amounts by period, article and original release cohort, including physical stocks/movements and remaining/new burdens. Do not divide by current zero W, discard them, create Q or roll them into new manufacture. A later-stage cohort service intensity is available only when a positive measured W_original for that original release cohort is independently verified; otherwise keep raw records and an unresolved intensity. | ilcd-allocation-2010 |\n| b_return_once | all original articles and cohorts | Match each re-entry to its prior outward burden entry. Restore the verified remaining share exactly once: either reverse the matching outward attribution or record its return carry-in, never both. If a transferred share has already been netted/reversed, do not add it again. Previously fully attributed shares are not new procurement or manufacture. | ilcd-allocation-2010 |\n| b_actual_anomalies | pre-release, released and packaging ledgers | Documented breakage or loss that does not satisfy intact-article external handover is not D and is not an inferred emission. Keep its evidence in a separate anomaly/reclassification account, with original article, quantity/unit, location, status and burden responsibility; an on-site reclassification is paired within the perimeter. Report an unresolved residual when quantity, destination or remaining burden is not established. Never silently erase stock, force a balance, invent a waste identity or prescribe handling steps. | ilcd-allocation-2010 |\n\n"
@@ -935,11 +935,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7542
+              offset: 7503
               line: 62
               column: 1
             end:
-              offset: 7563
+              offset: 7524
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -955,15 +955,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39244"
+    - unit_id: "normative_39127"
       family: "allocation"
       span:
         start:
-          offset: 39244
+          offset: 39127
           line: 441
           column: 1
         end:
-          offset: 40900
+          offset: 40783
           line: 450
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct | all processes | Use direct cohort measurement and provider subdivision first. Distinguish original manufacturing from post-release storage/handling. Attribute dedicated inputs/losses to their actual cohort; do not shift unrelated products or old stock into W. | ilcd-allocation-2010 |\n| a_residual | shared environmental burdens | For genuinely inseparable residuals use documented determining physical causality; justify meter/time/mass drivers with actual records. Where no such relationship is established, require independent review of same-gate, same-condition economic values and sensitivity before adoption. No universal mass split, donation-receipt driver, blanket proxy or unreviewed factor. | ilcd-allocation-2010 |\n| a_article_history | product and packaging cohorts | Use the burden carry-forward identity b_embodied_burden independently for each article/cohort/exchange. Returnable articles retain remaining documented shares; newly borne freight/service is charged once even if the article was borrowed or received free. Obtain supplier coverage or retain the gap. Physical inward mass is not automatically new procurement burden. | ilcd-allocation-2010 |\n| a_no_credit | all outputs | The functional retail box is part of the reference product, not a co-product. Supplemental first-release transfers and outward packaging/product ledger movements have no second product credit. Waste treatment remains with its actual provider; no avoided virgin production or recycling credit is assumed. | ilcd-allocation-2010 |\n\n"
@@ -983,11 +983,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39244
+              offset: 39127
               line: 441
               column: 1
             end:
-              offset: 39284
+              offset: 39167
               line: 441
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1003,15 +1003,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56304"
+    - unit_id: "normative_56187"
       family: "validation"
       span:
         start:
-          offset: 56304
+          offset: 56187
           line: 489
           column: 1
         end:
-          offset: 60045
+          offset: 59928
           line: 503
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope | reference_product_closed_box | Verify actual original household-box SKU, unchanged closed state, manufacturer, date/lot and first-release evidence. Independent product-category evidence is not a measured lot or permission to treat a multipack as an individually sealed box. | smi-solstickan-family-2006; solstickan-household-receipts |\n| v_quantity | all inventory rows | For a new manufacturing intensity require positive W, Q, intact mass/tare evidence and the same denominator in every row and language. Raw zero-release periods and separate later services follow later_service_basis without inventing current manufacture. Do not use marked contents count, company average footprint or shipping-case count as a lot measurement. Unresolved conversion prevents a qualified dataset. | smi-packaging-count-faq; smi-environment-2021 |\n| v_coverage | factory_release | Verify compatible opaque original-provider environmental coverage and no double counting with external utility/packaging additions. Missing original manufacturing burden, supplier handover or first release blocks qualification even when the box is physically documented. | ilcd-allocation-2010 |\n| v_ledgers | factory_release; released_custody | Close both physical ledgers with matching Q/W gate; account for actual pre-release returns/transfers, first outside already-released receipts, genuine returns and disposals with exclusive subtypes and matching cards/protocols. Retained samples and status-only changes do not create physical flows. | ilcd-allocation-2010 |\n| v_pool_history | all article/cohort pools | Close physical and historical environmental-burden identities independently; record every actual purchase, first non-purchase receipt and traceable true return. Count actual procurement, freight and service once even when supplier coverage is missing. Off-site ownership cannot be both issued and inside stock. Unknown remaining shares are pending review. | ilcd-allocation-2010 |\n| v_atomic_identity | all inventory rows | Each applicable row is one atomic exchange. Confirm native flow type, state, supplier route, property/unit and Chinese baseName before adopting any UUID. Fixed historical support rows establish Mass/kg, Energy/MJ/kWh and Goods transport/t*km/kg*km only, not present product identity, native net calorific value or current platform observation. | ilcd-allocation-2010 |\n| v_no_defaults | all processes | Do not invent actual amounts, UUIDs, quantitative ranges, site conclusions or applicability. A conditional absent flow needs evidence; an unknown flow remains unresolved. Add other actually identified ordinary packaging/utility exchanges as separate bilingual atomic cards before completion; do not silently omit them or expand into internal manufacturing. | ilcd-allocation-2010 |\n| v_zero_release_service | released_custody; all article pools | For a current-zero-release period retain actual raw service electricity, freight, packaging and stock records with period/original-cohort tags; do not normalize by W = 0 or erase them. Accept later-stage intensity only with independently verified positive W_original and separate attribution. Return burden already netted against an outward entry cannot be added a second time. | ilcd-allocation-2010 |\n| v_anomaly | all physical and burden ledgers | Any actual damage/loss outside intact D must have an evidenced anomaly/reclassification or explicit unclosed residual, never silent stock disappearance or inferred waste/emission. Keep the original remaining burden responsibility until evidenced attribution; no handling steps follow from this record. | ilcd-allocation-2010 |\n\n"
@@ -1031,11 +1031,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56304
+              offset: 56187
               line: 489
               column: 1
             end:
-              offset: 56326
+              offset: 56209
               line: 489
               column: 23
           text: "## 9. Validation Rules"
@@ -1055,336 +1055,336 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_original_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 9277
+          offset: 9238
           line: 77
           column: 1
         end:
-          offset: 9620
+          offset: 9581
           line: 77
           column: 344
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_opaque_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 9621
+          offset: 9582
           line: 78
           column: 1
         end:
-          offset: 10107
+          offset: 10068
           line: 78
           column: 487
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_two_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 10108
+          offset: 10069
           line: 79
           column: 1
         end:
-          offset: 10580
+          offset: 10541
           line: 79
           column: 473
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_pack_pool"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 10581
+          offset: 10542
           line: 80
           column: 1
         end:
-          offset: 11144
+          offset: 11105
           line: 80
           column: 564
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_embodied_burden"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 11145
+          offset: 11106
           line: 81
           column: 1
         end:
-          offset: 11688
+          offset: 11649
           line: 81
           column: 544
     - pointer: "/system_boundary/rules/5"
       rule_id: "b_nonoperational"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 11689
+          offset: 11650
           line: 82
           column: 1
         end:
-          offset: 12126
+          offset: 12087
           line: 82
           column: 438
     - pointer: "/system_boundary/rules/6"
       rule_id: "b_zero_release_period"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 12127
+          offset: 12088
           line: 83
           column: 1
         end:
-          offset: 12792
+          offset: 12753
           line: 83
           column: 666
     - pointer: "/system_boundary/rules/7"
       rule_id: "b_return_once"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 12793
+          offset: 12754
           line: 84
           column: 1
         end:
-          offset: 13221
+          offset: 13182
           line: 84
           column: 429
     - pointer: "/system_boundary/rules/8"
       rule_id: "b_actual_anomalies"
       identity_kind: "explicit"
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 13222
+          offset: 13183
           line: 85
           column: 1
         end:
-          offset: 13843
+          offset: 13804
           line: 85
           column: 622
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct"
       identity_kind: "explicit"
-      unit_id: "normative_39244"
+      unit_id: "normative_39127"
       source_span:
         start:
-          offset: 39357
+          offset: 39240
           line: 445
           column: 1
         end:
-          offset: 39654
+          offset: 39537
           line: 445
           column: 298
     - pointer: "/allocation_rules/1"
       rule_id: "a_residual"
       identity_kind: "explicit"
-      unit_id: "normative_39244"
+      unit_id: "normative_39127"
       source_span:
         start:
-          offset: 39655
+          offset: 39538
           line: 446
           column: 1
         end:
-          offset: 40095
+          offset: 39978
           line: 446
           column: 441
     - pointer: "/allocation_rules/2"
       rule_id: "a_article_history"
       identity_kind: "explicit"
-      unit_id: "normative_39244"
+      unit_id: "normative_39127"
       source_span:
         start:
-          offset: 40096
+          offset: 39979
           line: 447
           column: 1
         end:
-          offset: 40539
+          offset: 40422
           line: 447
           column: 444
     - pointer: "/allocation_rules/3"
       rule_id: "a_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_39244"
+      unit_id: "normative_39127"
       source_span:
         start:
-          offset: 40540
+          offset: 40423
           line: 448
           column: 1
         end:
-          offset: 40898
+          offset: 40781
           line: 448
           column: 359
     - pointer: "/validation_rules/0"
       rule_id: "v_scope"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 56399
+          offset: 56282
           line: 493
           column: 1
         end:
-          offset: 56746
+          offset: 56629
           line: 493
           column: 348
     - pointer: "/validation_rules/1"
       rule_id: "v_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 56747
+          offset: 56630
           line: 494
           column: 1
         end:
-          offset: 57243
+          offset: 57126
           line: 494
           column: 497
     - pointer: "/validation_rules/2"
       rule_id: "v_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 57244
+          offset: 57127
           line: 495
           column: 1
         end:
-          offset: 57572
+          offset: 57455
           line: 495
           column: 329
     - pointer: "/validation_rules/3"
       rule_id: "v_ledgers"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 57573
+          offset: 57456
           line: 496
           column: 1
         end:
-          offset: 57945
+          offset: 57828
           line: 496
           column: 373
     - pointer: "/validation_rules/4"
       rule_id: "v_pool_history"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 57946
+          offset: 57829
           line: 497
           column: 1
         end:
-          offset: 58372
+          offset: 58255
           line: 497
           column: 427
     - pointer: "/validation_rules/5"
       rule_id: "v_atomic_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 58373
+          offset: 58256
           line: 498
           column: 1
         end:
-          offset: 58784
+          offset: 58667
           line: 498
           column: 412
     - pointer: "/validation_rules/6"
       rule_id: "v_no_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 58785
+          offset: 58668
           line: 499
           column: 1
         end:
-          offset: 59200
+          offset: 59083
           line: 499
           column: 416
     - pointer: "/validation_rules/7"
       rule_id: "v_zero_release_service"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 59201
+          offset: 59084
           line: 500
           column: 1
         end:
-          offset: 59668
+          offset: 59551
           line: 500
           column: 468
     - pointer: "/validation_rules/8"
       rule_id: "v_anomaly"
       identity_kind: "explicit"
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 59669
+          offset: 59552
           line: 501
           column: 1
         end:
-          offset: 60043
+          offset: 59926
           line: 501
           column: 375
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 7542
+          offset: 7503
           line: 62
           column: 1
         end:
-          offset: 7563
+          offset: 7524
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7542"
+      unit_id: "normative_7503"
       source_span:
         start:
-          offset: 7591
+          offset: 7552
           line: 66
           column: 1
         end:
-          offset: 9204
+          offset: 9165
           line: 73
           column: 318
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39244"
+      unit_id: "normative_39127"
       source_span:
         start:
-          offset: 39244
+          offset: 39127
           line: 441
           column: 1
         end:
-          offset: 39284
+          offset: 39167
           line: 441
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56304"
+      unit_id: "normative_56187"
       source_span:
         start:
-          offset: 56304
+          offset: 56187
           line: 489
           column: 1
         end:
-          offset: 56326
+          offset: 56209
           line: 489
           column: 23
 projection_metadata:
@@ -1394,5 +1394,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:51759f894264e969b53a6076e2ec6c4f5021b713342848c053945d9ba1944e09"
-  generated_content_sha256: "sha256:18d79dfa6d7bdbe59c0475b2013406e32cf499b61c264036dc691e59cdf681ca"
+    sha256: "sha256:45beed743082fbfdb4d7bf8af46859af56b32fe45ae9063ab726ca66cdf362a2"
+  generated_content_sha256: "sha256:4688ecc971a10bcd883bc0dd293e3c7391c145b2a4e7e7d1f63480be1c09f221"

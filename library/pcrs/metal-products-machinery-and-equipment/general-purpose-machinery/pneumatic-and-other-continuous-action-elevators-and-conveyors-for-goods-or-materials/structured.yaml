@@ -85,7 +85,7 @@ measurement_rules:
     applies_to: "Electricity rows"
     required_property_ref:
       name: "Net calorific value"
-      uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
+      uuid: "93a60a56-a3c8-11da-a746-0800200c9a66"
     required_unit: "MJ"
     rule: "Preserve metered electricity in its source unit and convert kWh to MJ using 1 kWh = 3.6 MJ; do not combine electricity with fuel or compressed-air consumption."
   - id: mu_gas_reference_conditions
@@ -156,7 +156,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity powers cutting, forming, welding, machining, extraction, and supporting fabrication operations within the reporting boundary. Source basis — per 1,000 kg finished equipment."
           amount:
             expression: "Metered electricity attributable to fabrication, converted from kWh where necessary"
@@ -270,7 +270,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity powers pretreatment, extraction, coating application, curing auxiliaries, and other included finishing operations. Source basis — per 1,000 kg finished equipment."
           amount:
             expression: "Metered electricity attributable to included surface-finishing operations"
@@ -400,7 +400,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity powers mechanical assembly, electrical integration, fastening, local lifting, and assembly-area tools attributable to the declared equipment. Source basis — per 1,000 kg finished equipment."
           amount:
             expression: "Metered or allocated assembly electricity supported by equipment hours or production records"
@@ -455,7 +455,7 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
-          property_unit: "Net calorific value / MJ"
+          property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Electricity powers unloaded and loaded functional tests, control verification, safety-function tests, and documented re-tests before release. Source basis — per 1,000 kg finished equipment."
           amount:
             expression: "Metered electricity for factory acceptance tests and attributable re-tests"
@@ -795,7 +795,7 @@ data_sources:
     used_for: "Safety integration, functional testing, technical instructions, blockage handling, control safety, and applicable noise and hazardous-substance emission disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d923782b3c7ea0bae5d8d98909bba856c194489c812bb9af0a5f8531ba4e641d"
+  source_sha256: "sha256:b0008bfbe600a6d53b4d07e599ce09399c36a514a788bcb5c1c76b73e75539c9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6435"
@@ -846,15 +846,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26269"
+    - unit_id: "normative_26425"
       family: "allocation"
       span:
         start:
-          offset: 26269
+          offset: 26425
           line: 460
           column: 1
         end:
-          offset: 27487
+          offset: 27643
           line: 469
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide` | multi_product_manufacturing | Prefer direct metering, work-order records, and process subdivision to assign materials, energy, test media, scrap, and outsourced operations to the declared equipment configuration. |  |\n| `al_physical` | residual_shared_inputs | When subdivision is not feasible, allocate shared material-processing and energy inputs using a documented physical driver such as machine time, processed mass, weld length, coating area, or test duration that causally represents consumption. |  |\n| `al_economic_last_resort` | residual_shared_overheads | Use economic allocation only when no defensible physical driver exists; disclose the value basis, currency year, product mix, sensitivity result, and fraction assigned to the reference product. |  |\n| `al_scrap` | ferrous_scrap_and_recycling | Report scrap at the point it leaves the foreground process with its measured mass and destination. Do not subtract an avoided-primary-material credit from the foreground inventory; any recycling benefit belongs to a separately declared downstream modelling convention. |  |\n\n"
@@ -874,11 +874,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26269
+              offset: 26425
               line: 460
               column: 1
             end:
-              offset: 26309
+              offset: 26465
               line: 460
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -894,15 +894,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39146"
+    - unit_id: "normative_39302"
       family: "validation"
       span:
         start:
-          offset: 39146
+          offset: 39302
           line: 510
           column: 1
         end:
-          offset: 41119
+          offset: 41275
           line: 522
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference` | reference_flow | Confirm the reference product UUID, mass property, mass unit group, exact 1,000 kg normalization, and all required qualifiers; reject packed mass substituted for unpacked equipment mass. | un-cpc-3-0-structure-2025 |\n| `vr_inventory` | process_inventory | Confirm every row is one atomic exchange, each UUID-bearing row matches the declared flow type, property, unit group, and official Chinese name, and every unresolved row appears in manifest review metadata. |  |\n| `vr_mass_balance` | material_fabrication_and_packing | Confirm carbon-steel plate, steel scrap, returned stock, installed mass, supplied packing, and reference product are reconciled without an unreported recycling credit. |  |\n| `vr_energy_separation` | energy_and_test_media | Confirm electricity, natural gas, and compressed air are separately metered or causally allocated, use their declared properties and units, and are not combined into one utility row. |  |\n| `vr_route` | conditional_rows | Confirm each conditional exchange is supported by the declared technology route and production records; do not apply belt, gas-curing, oxygen-cutting, compressed-air, or wooden-crate rows to an absent route. |  |\n| `vr_performance_safety` | factory_acceptance_testing | Confirm functional and safety acceptance evidence covers the declared configuration, reasonably foreseeable use, control and stopping functions, safe blockage handling, and declared conveying performance; document deviations and re-tests. | eu-machinery-regulation-2023-1230 |\n| `vr_disclosure` | published_dataset | Confirm required metadata, temporal and site coverage, allocation drivers, upstream dataset links, proxies, cut-offs, outsourced operations, noise and hazardous-substance emission information where applicable, and excluded stages are disclosed. | eu-machinery-regulation-2023-1230 |\n\n"
@@ -922,11 +922,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39146
+              offset: 39302
               line: 510
               column: 1
             end:
-              offset: 39168
+              offset: 39324
               line: 510
               column: 23
           text: "## 9. Validation Rules"
@@ -1011,144 +1011,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_26269"
+      unit_id: "normative_26425"
       source_span:
         start:
-          offset: 26382
+          offset: 26538
           line: 464
           column: 1
         end:
-          offset: 26618
+          offset: 26774
           line: 464
           column: 237
     - pointer: "/allocation_rules/1"
       rule_id: "al_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26269"
+      unit_id: "normative_26425"
       source_span:
         start:
-          offset: 26619
+          offset: 26775
           line: 465
           column: 1
         end:
-          offset: 26909
+          offset: 27065
           line: 465
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "al_economic_last_resort"
       identity_kind: "explicit"
-      unit_id: "normative_26269"
+      unit_id: "normative_26425"
       source_span:
         start:
-          offset: 26910
+          offset: 27066
           line: 466
           column: 1
         end:
-          offset: 27166
+          offset: 27322
           line: 466
           column: 257
     - pointer: "/allocation_rules/3"
       rule_id: "al_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_26269"
+      unit_id: "normative_26425"
       source_span:
         start:
-          offset: 27167
+          offset: 27323
           line: 467
           column: 1
         end:
-          offset: 27485
+          offset: 27641
           line: 467
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 39241
+          offset: 39397
           line: 514
           column: 1
         end:
-          offset: 39493
+          offset: 39649
           line: 514
           column: 253
     - pointer: "/validation_rules/1"
       rule_id: "vr_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 39494
+          offset: 39650
           line: 515
           column: 1
         end:
-          offset: 39744
+          offset: 39900
           line: 515
           column: 251
     - pointer: "/validation_rules/2"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 39745
+          offset: 39901
           line: 516
           column: 1
         end:
-          offset: 39974
+          offset: 40130
           line: 516
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "vr_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 39975
+          offset: 40131
           line: 517
           column: 1
         end:
-          offset: 40213
+          offset: 40369
           line: 517
           column: 239
     - pointer: "/validation_rules/4"
       rule_id: "vr_route"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 40214
+          offset: 40370
           line: 518
           column: 1
         end:
-          offset: 40460
+          offset: 40616
           line: 518
           column: 247
     - pointer: "/validation_rules/5"
       rule_id: "vr_performance_safety"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 40461
+          offset: 40617
           line: 519
           column: 1
         end:
-          offset: 40794
+          offset: 40950
           line: 519
           column: 334
     - pointer: "/validation_rules/6"
       rule_id: "vr_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 40795
+          offset: 40951
           line: 520
           column: 1
         end:
-          offset: 41117
+          offset: 41273
           line: 520
           column: 323
   diagnostics:
@@ -1178,26 +1178,26 @@ normative_context:
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26269"
+      unit_id: "normative_26425"
       source_span:
         start:
-          offset: 26269
+          offset: 26425
           line: 460
           column: 1
         end:
-          offset: 26309
+          offset: 26465
           line: 460
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39146"
+      unit_id: "normative_39302"
       source_span:
         start:
-          offset: 39146
+          offset: 39302
           line: 510
           column: 1
         end:
-          offset: 39168
+          offset: 39324
           line: 510
           column: 23
 projection_metadata:
@@ -1207,5 +1207,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d923782b3c7ea0bae5d8d98909bba856c194489c812bb9af0a5f8531ba4e641d"
-  generated_content_sha256: "sha256:5fadbe7f48e046b683135922ab943fa404dbbcc4b69a65e751f3ecc4923d7838"
+    sha256: "sha256:b0008bfbe600a6d53b4d07e599ce09399c36a514a788bcb5c1c76b73e75539c9"
+  generated_content_sha256: "sha256:a3d8944d9627e8803eebd0b0036056e45ef38281a032cc6fd2d906ad0f8eb340"

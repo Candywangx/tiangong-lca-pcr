@@ -140,10 +140,10 @@ Conditional measured diesel for owned collection vehicles and material handlers;
 
 ###### Purchased road collection and receiver freight (`freight`)
 
-Conditional purchased road-freight service for each actual collection-to-yard and yard-to-receiver leg, including actual return/empty movements in the provider inventory. Native Product is road freight production mix at plant, reference transport performance/kg*km; no truck class, geography or provider is fixed. Use real cargo mass and distance, convert tonne-km by 1000, and match provider load/empty-trip conventions without inventing payload or counting own fuel for this leg again.
+Conditional purchased road-freight service for each actual collection-to-yard and yard-to-receiver leg, including actual return/empty movements in the provider inventory. Native Product is road freight production mix at plant, transport work reported in kg*km (0.001 t*km); no truck class, geography or provider is fixed. Use real cargo mass and distance, convert tonne-km by 1000, and match provider load/empty-trip conventions without inventing payload or counting own fuel for this leg again.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Transport performance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: A_i,c / Q_c; use the single calculation in section 8 for this row, after raw-unit conversion and attribution; retain raw totals in cp_transport.
 - Value mode: calculated_value
 - Specificity: site_specific
@@ -717,10 +717,10 @@ Only actual separately supplied LDPE protective film used to protect this lot; w
 
 ###### Purchased road collection and receiver freight after release (`service_freight`)
 
-Conditional purchased road-freight service for each actual collection-to-yard and yard-to-receiver leg, including actual return/empty movements in the provider inventory. Native Product is road freight production mix at plant, reference transport performance/kg*km; no truck class, geography or provider is fixed. Use real cargo mass and distance, convert tonne-km by 1000, and match provider load/empty-trip conventions without inventing payload or counting own fuel for this leg again. This card is exclusively the measured post-release service increment attached to original cohort Qc, excluding recovery-stage totals; use the original cohort's stored denominator and never create another production output.
+Conditional purchased road-freight service for each actual collection-to-yard and yard-to-receiver leg, including actual return/empty movements in the provider inventory. Native Product is road freight production mix at plant, transport work reported in kg*km (0.001 t*km); no truck class, geography or provider is fixed. Use real cargo mass and distance, convert tonne-km by 1000, and match provider load/empty-trip conventions without inventing payload or counting own fuel for this leg again. This card is exclusively the measured post-release service increment attached to original cohort Qc, excluding recovery-stage totals; use the original cohort's stored denominator and never create another production output.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: Transport performance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: A_i,c / Q_c; use the single calculation in section 8 for this row, after raw-unit conversion and attribution; retain raw totals in cp_service.
 - Value mode: calculated_value
 - Specificity: site_specific

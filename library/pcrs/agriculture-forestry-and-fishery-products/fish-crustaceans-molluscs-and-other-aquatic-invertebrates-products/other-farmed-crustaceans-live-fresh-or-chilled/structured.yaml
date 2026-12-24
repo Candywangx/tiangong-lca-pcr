@@ -47,8 +47,8 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Crustaceans and Shellfish"
-    uuid: "429a82ee-b7ad-437e-9cfb-4c4530d82510"
+    name: "Other farmed crustaceans, live, fresh or chilled"
+    uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -600,10 +600,8 @@ process_inventory:
       product:
         - row_id: harvest_size_farmed_crustacean_biomass
           role: "Harvest-size farmed crustacean biomass"
-          name: "Crustaceans and Shellfish"
+          name: "Harvested live farmed crustaceans"
           flow_type: "product"
-          flow_ref:
-            uuid: "429a82ee-b7ad-437e-9cfb-4c4530d82510"
           property_unit: "Mass / kg"
           description: "This row records the selected exchange within the declared process and system boundary. Source basis — harvest-size biomass entering final handling."
           amount:
@@ -843,10 +841,8 @@ process_inventory:
       product:
         - row_id: marketable_live_fresh_or_chilled_other_farmed_crustacean
           role: "Marketable live, fresh, or chilled other farmed crustacean"
-          name: "Crustaceans and Shellfish"
+          name: "Marketable other farmed crustaceans, live, fresh or chilled"
           flow_type: "product"
-          flow_ref:
-            uuid: "429a82ee-b7ad-437e-9cfb-4c4530d82510"
           property_unit: "Mass / kg"
           description: "This row records the selected exchange within the declared process and system boundary. Output measurement — fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization."
           amount:
@@ -1048,10 +1044,8 @@ process_inventory:
       product:
         - row_id: delivered_other_farmed_crustacean_at_declared_gate
           role: "Delivered other farmed crustacean at declared gate"
-          name: "Crustaceans and Shellfish"
+          name: "Other farmed crustaceans, live, fresh or chilled"
           flow_type: "product"
-          flow_ref:
-            uuid: "429a82ee-b7ad-437e-9cfb-4c4530d82510"
           property_unit: "Mass / kg"
           description: "This row records the selected exchange within the declared process and system boundary."
           amount:
@@ -1247,7 +1241,7 @@ dataset_production:
 validation_rules:
   - rule_id: val_reference_flow_uuid
     applies_to: "foreground_dataset_conformance"
-    rule: "Reference product flow UUID equals 429a82ee-b7ad-437e-9cfb-4c4530d82510 unless a more specific Tiangong CPC 04392 farmed crustacean product flow is documented."
+    rule: "Require a documented match to the eligible farmed species, live, fresh or chilled condition and declared gate before linking a UUID. Refer unresolved identities for manual review. Exclude dried products and species covered by more specific PCRs."
     source_ids: []
   - rule_id: val_fallback_scope
     applies_to: "foreground_dataset_conformance"
@@ -1296,18 +1290,18 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4fa4d3655dcd4c12a7bfd99bf35b2edbfe3b510b3072ff8c24791862a5c35995"
+  source_sha256: "sha256:98b199d15349943182e157f942ff4e9a5f5704b4d9aaf43483503546e62ad671"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8084"
+    - unit_id: "normative_8068"
       family: "system_boundary"
       span:
         start:
-          offset: 8084
+          offset: 8068
           line: 67
           column: 1
         end:
-          offset: 10827
+          offset: 10811
           line: 89
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary covers foreground-controlled other farmed crustacean production to the declared farm, harvest, packhouse, dispatch, or delivery gate:\n\n1. Broodstock, egg, larval, post-larval, juvenile, seed, or supplier stock sourcing, including on-site hatchery and nursery activity when controlled by the reporting operator, or purchased stock disclosure when supplied by another hatchery, collector, fisher, or farm.\n2. Hatchery, nursery, grow-out, or fattening husbandry, including stocking, feed, water intake and exchange, aeration, oxygenation, filtration, salinity control, health management, biosecurity, molting management where relevant, mortalities, and directly controlled maintenance.\n3. Harvest, grading, washing, live holding, chilling, packaging, and declared gate release.\n4. Delivery to the declared gate when the reference flow is delivered product beyond the farm, harvest, dispatch, or packhouse gate.\n\nCapital goods and long-lived infrastructure are included only when the declared data package scope requires them. Purchased seed, larvae, juveniles, feed, packaging, ice, oxygen, electricity, fuel, chemicals, and transport services require upstream datasets unless the same operator controls and reports their production in the foreground package.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | declared_broodstock_larval_post_larval_juvenile_seed_or_supplier_stocking_event |\n| starting_condition_role | aquaculture_stock_identity_and_biological_starting_condition |\n| product_classification_scope | current CPC 3.0 product category `04392`, `Other farmed crustaceans, live, fresh or chilled` |\n| recursive_input_rule | farmed crustacean broodstock, larvae, post-larvae, juveniles, seed, molted animals, or fattening stock used to produce market product are recorded as declared biological starting conditions with supplier, hatchery, farm, life-stage, source, and health disclosure, not recursively as finished reference product output |\n| upstream_dataset_requirement | broodstock, hatchery, seed, juvenile, molted-stock, fattening-stock, feed, or supplier dataset, or documented source, species, batch, count or mass, life stage, health or biosecurity status, movement permission, and certification or permit evidence |\n| disclosure | disclose species or species group, fallback justification, culture system, biological starting condition, farmed production evidence, stocking density, feed regime, water source, salinity and water exchange, aeration or oxygenation, health treatments, molting and mortality records, harvest and holding conditions, product form, packaging state, declared gate, and unresolved Tiangong UUID substitutions |\n\n"
@@ -1327,11 +1321,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8084
+              offset: 8068
               line: 67
               column: 1
             end:
-              offset: 8105
+              offset: 8089
               line: 67
               column: 22
           text: "## 5. System Boundary"
@@ -1347,15 +1341,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50855"
+    - unit_id: "normative_50787"
       family: "allocation"
       span:
         start:
-          offset: 50855
+          offset: 50787
           line: 772
           column: 1
         end:
-          offset: 52214
+          offset: 52146
           line: 780
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled other farmed crustacean output | Treat the declared reference product as the single reference product unless shells, molts, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `fallback_scope_priority` | all datasets | If a more specific canonical farmed crustacean PCR exists for the species or product state, use that PCR instead of this fallback category. | species, route, product state, classification mapping, and PCR selection note | `mass-balance-identity` |\n| `shared_system_allocation` | multi-species, multi-lot, polyculture, or shared-service farms | Allocate shared stock, feed, water, electricity, fuel, oxygen, chemicals, packaging, and infrastructure by direct measurement, batch log, biomass-time, pond-time, cage-time, package count, or another declared physical driver before economic allocation. | meters, service logs, pond or cage occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n\n"
@@ -1375,11 +1369,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50855
+              offset: 50787
               line: 772
               column: 1
             end:
-              offset: 50895
+              offset: 50827
               line: 772
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1395,18 +1389,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62678"
+    - unit_id: "normative_62610"
       family: "validation"
       span:
         start:
-          offset: 62678
+          offset: 62610
           line: 815
           column: 1
         end:
-          offset: 64169
+          offset: 64135
           line: 826
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `429a82ee-b7ad-437e-9cfb-4c4530d82510` unless a more specific Tiangong CPC 04392 farmed crustacean product flow is documented. | error | Reference flow must use the candidate CPC 04392 crustacean identity or document a reviewed replacement. |\n| `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |\n| `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, drained, ice-excluded, whole, soft-shell, molted, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Require a documented match to the eligible farmed species, live, fresh or chilled condition and declared gate before linking a UUID. Refer unresolved identities for manual review. Exclude dried products and species covered by more specific PCRs. | error | Reject unverified or incompatible product flow links. |\n| `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |\n| `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, drained, ice-excluded, whole, soft-shell, molted, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1423,11 +1417,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62678
+              offset: 62610
               line: 815
               column: 1
             end:
-              offset: 62700
+              offset: 62632
               line: 815
               column: 23
           text: "## 9. Validation Rules"
@@ -1447,232 +1441,232 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 8263
+          offset: 8247
           line: 71
           column: 1
         end:
-          offset: 8531
+          offset: 8515
           line: 71
           column: 269
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 8532
+          offset: 8516
           line: 72
           column: 1
         end:
-          offset: 8810
+          offset: 8794
           line: 72
           column: 279
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 8811
+          offset: 8795
           line: 73
           column: 1
         end:
-          offset: 8902
+          offset: 8886
           line: 73
           column: 92
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 8903
+          offset: 8887
           line: 74
           column: 1
         end:
-          offset: 9035
+          offset: 9019
           line: 74
           column: 133
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 9037
+          offset: 9021
           line: 76
           column: 1
         end:
-          offset: 9384
+          offset: 9368
           line: 76
           column: 348
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50855"
+      unit_id: "normative_50787"
       source_span:
         start:
-          offset: 50992
+          offset: 50924
           line: 776
           column: 1
         end:
-          offset: 51443
+          offset: 51375
           line: 776
           column: 452
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50855"
+      unit_id: "normative_50787"
       source_span:
         start:
-          offset: 51444
+          offset: 51376
           line: 777
           column: 1
         end:
-          offset: 51736
+          offset: 51668
           line: 777
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50855"
+      unit_id: "normative_50787"
       source_span:
         start:
-          offset: 51737
+          offset: 51669
           line: 778
           column: 1
         end:
-          offset: 52212
+          offset: 52144
           line: 778
           column: 476
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 62776
+          offset: 62708
           line: 819
           column: 1
         end:
-          offset: 63083
+          offset: 63049
           line: 819
-          column: 308
+          column: 342
     - pointer: "/validation_rules/1"
       rule_id: "val_fallback_scope"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 63084
+          offset: 63050
           line: 820
           column: 1
         end:
-          offset: 63275
+          offset: 63241
           line: 820
           column: 192
     - pointer: "/validation_rules/2"
       rule_id: "val_farmed_proof"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 63276
+          offset: 63242
           line: 821
           column: 1
         end:
-          offset: 63518
+          offset: 63484
           line: 821
           column: 243
     - pointer: "/validation_rules/3"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 63519
+          offset: 63485
           line: 822
           column: 1
         end:
-          offset: 63782
+          offset: 63748
           line: 822
           column: 264
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 63783
+          offset: 63749
           line: 823
           column: 1
         end:
-          offset: 63990
+          offset: 63956
           line: 823
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 63991
+          offset: 63957
           line: 824
           column: 1
         end:
-          offset: 64167
+          offset: 64133
           line: 824
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 8084
+          offset: 8068
           line: 67
           column: 1
         end:
-          offset: 8105
+          offset: 8089
           line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8084"
+      unit_id: "normative_8068"
       source_span:
         start:
-          offset: 9412
+          offset: 9396
           line: 80
           column: 1
         end:
-          offset: 10825
+          offset: 10809
           line: 87
           column: 421
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50855"
+      unit_id: "normative_50787"
       source_span:
         start:
-          offset: 50855
+          offset: 50787
           line: 772
           column: 1
         end:
-          offset: 50895
+          offset: 50827
           line: 772
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62678"
+      unit_id: "normative_62610"
       source_span:
         start:
-          offset: 62678
+          offset: 62610
           line: 815
           column: 1
         end:
-          offset: 62700
+          offset: 62632
           line: 815
           column: 23
 projection_metadata:
@@ -1682,5 +1676,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4fa4d3655dcd4c12a7bfd99bf35b2edbfe3b510b3072ff8c24791862a5c35995"
-  generated_content_sha256: "sha256:3e9d215af79c18d0d83e73137c20d3f96edc348c2e4afc7172cc78ef6608153a"
+    sha256: "sha256:98b199d15349943182e157f942ff4e9a5f5704b4d9aaf43483503546e62ad671"
+  generated_content_sha256: "sha256:d842f01212aff88cf765f99f2a865d7cffa020e9fe04522aa896ef7cae921995"

@@ -39,8 +39,8 @@ Exclude end-to-end postal/courier intake, postage and final delivery as finished
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified rail-carried postal and courier mail transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | on_behalf_postal_courier_operator; actual_carrier_custody_gates; letters_parcels_article_mass_including_intrinsic_packaging; reusable_receptacle_tare_excluded; actual_loaded_rail_segments_distance; pickup_drop_portion_ids; handover_acceptance_condition; contractual_timeliness_security_seal_state; car_locomotive_consist; actual_traction_supply; handling_receptacle_ownership; shunt_yard_empty_failed_return_duties; all_users_allocation; native_provider_coverage; all_user_asset_receptacle_life; period_T; uncertainty |
 
@@ -49,7 +49,7 @@ Exclude end-to-end postal/courier intake, postage and final delivery as finished
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | reference_mail_work | reference product | mass*distance | tkm | Use actual mail-article mass including intrinsic envelope/parcel packaging but excluding reusable carrier receptacle, pallets/transport equipment and rollingstock tare. Actual each-segment pickup/drop/accepted handover defines cargo work. Mailpiece/receptacle/bag/train count, billed capacity or end-user postal delivery is not this reference. |
-| tkm_alias | reference product | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. Native unit group remains Unit of kg*km, UUID3620148f-c5db-48ce-9065-a10092089aca; final TIDAS exchanges use native t*km and its actual factor. No functional/dimensional/scale change. |
+| tkm_alias | reference product | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | Declared tkm is exactly the spelling alias of verified native t*km: 1 tkm = 1 t*km = 1000 kg*km. The unit group is Units of mass*length, UUID 838aaa21-0117-11db-92e3-0800200c9a66; final TIDAS exchanges use native t*km and its actual factor. No functional/dimensional/scale change. |
 | native_quantities | all inventory rows | Actual native compatible property | Actual native unit | Preserve native provider property/unit/state/gate; keep reusable equipment count/mass distinct from transported mail mass. Volume-to-mass needs actual measured density/state, no mail-density default. Verified kWh conversion is3.6 MJ/kWh. |
 
 ## 5. System Boundary

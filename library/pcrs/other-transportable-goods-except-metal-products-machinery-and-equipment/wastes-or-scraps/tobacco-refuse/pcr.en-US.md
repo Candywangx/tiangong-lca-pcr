@@ -130,7 +130,7 @@ Meter this process and actual shared supporting equipment including idle/cleanup
 Use `calc_normalize` once for the raw physical numerator and independently attributed environmental vector; keep the complete grossV/A/Q and source/route restrictions above in consumable context.
 
 - Selected flow: Low-voltage alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Use the raw event records and the single normalisation operation specified in Section 8; preserve physical movements and independently attributed loads.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
@@ -352,7 +352,7 @@ Meter this process and actual shared supporting equipment including idle/cleanup
 Use `calc_normalize` once for the raw physical numerator and independently attributed environmental vector; keep the complete grossV/A/Q and source/route restrictions above in consumable context.
 
 - Selected flow: Low-voltage alternating-current electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / kWh
+- Flow property / unit: Energy / kWh
 - Amount rule: Use the raw event records and the single normalisation operation specified in Section 8; preserve physical movements and independently attributed loads.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

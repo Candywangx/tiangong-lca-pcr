@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品和所有按质量归一化的交换 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的计量器具确定完整发动机的交付净质量，包括随发动机供应的液体和附件，但不包括运输包装、可重复使用的试验夹具和单独出售的设备；所有清单均归一化至 1,000 kg。 |
 | `component_mass_basis` | 外购材料和内部转移 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 对干基或接收状态质量采用一致记录方式；涂层或夹带液体具有重要性时予以声明；使领用质量与产品、切屑、液体及库存变动相协调。 |
-| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留以 kWh 表示的电表读数，并按 1 kWh = 3.6 MJ 换算；披露电压等级、电网地域、场内发电、输入电力以及单独计量的试验输出或回收电力。 |
+| `electricity_energy_basis` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留以 kWh 表示的电表读数，并按 1 kWh = 3.6 MJ 换算；披露电压等级、电网地域、场内发电、输入电力以及单独计量的试验输出或回收电力。 |
 | `gas_volume_basis` | 气态天然气试验燃料 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量体积并声明温度、压力、干湿基、组成和参考条件；没有经记录的密度或组成信息时不得换算为质量。 |
 | `test_emission_basis` | 出厂试验尾气排放 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在实际试验区间内积分每种实测或计算组分，并归一化至 1,000 kg 合格发动机输出；不得以法规规定的 g/kWh 限值替代出厂试验实测清单。 |
 
@@ -186,7 +186,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 合格完整发动机输出。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：机加工分表电力，或依据机时形成书面记录的场址电力分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -363,7 +363,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 合格完整发动机输出。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：装配分表电力，或依据生产时间形成书面记录的场址电力分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -506,7 +506,7 @@ sync_with: pcr.en-US.md
 原始记录基准　每 1,000 kg 合格完整发动机输出。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表计量的试验台输入电力；输出或回收电力不得从本投入中扣除
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

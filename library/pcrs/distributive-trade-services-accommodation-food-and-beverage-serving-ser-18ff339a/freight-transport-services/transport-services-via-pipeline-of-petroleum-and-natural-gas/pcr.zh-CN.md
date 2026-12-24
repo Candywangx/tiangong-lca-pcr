@@ -39,8 +39,8 @@ sync_with: pcr.en-US.md
 | --- | --- |
 | 参考数量 | 1 |
 | 参考产品流 | 合格交付石油或天然气管道运输周转服务 |
-| 参考流属性 | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| 参考单位组 | 质量*距离 `3620148f-c5db-48ce-9065-a10092089aca` |
+| 参考流属性 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` |
+| 参考单位组 | 质量×长度单位 `838aaa21-0117-11db-92e3-0800200c9a66` |
 | 参考单位 | tkm |
 | 必需限定信息 | petroleum_or_natural_gas_identity; actual_phase_composition; receipt_delivery_gates; pressure_temperature_density_state; accepted_delivered_mass; supported_physical_path_distance; network_cohort_period_routing; linepack_open_close; own_use_fuel_withdrawal; flare_vent_leak_liquid_spill_destinations; pump_compressor_regulation_treatment_responsibility; continuous_batch_changeover; all_users_allocation; native_provider_coverage; all_user_asset_life; period_T; uncertainty |
 
@@ -49,7 +49,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用于 | required_property | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | reference_pipeline_work | reference product | 质量*距离 | tkm | 交付验收商品质量与其有据真实管线路径配对。网络中采用计量拓扑流量平衡或经验证水力路径证据将交付组次归至物理路径，不虚构分子跟踪或使用直线距离。逐路径份额只一次合计为交付验收质量。入口量留存管存拒收损失质量及预留运力不是交付输出；披露真实压力组成相态及交付资格。 |
-| tkm_alias | reference product | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | tkm | 声明tkm严格为已核实原生t*km拼写别名：1 tkm = 1 t*km = 1000 kg*km。原生单位组仍为质量*距离，UUID3620148f-c5db-48ce-9065-a10092089aca；最终TIDAS交换使用原生t*km及真实系数，不改变功能量纲尺度。 |
+| tkm_alias | reference product | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | tkm | 声明tkm严格为已核实原生t*km拼写别名：1 tkm = 1 t*km = 1000 kg*km。单位组为质量×长度单位，UUID 为 838aaa21-0117-11db-92e3-0800200c9a66；最终TIDAS交换使用原生t*km及真实系数，不改变功能量纲尺度。 |
 | state_mass_conversion | 全部数量记录行 | 真实原生兼容属性 | 真实原生单位 | 保留每次观测实测体积及参照实际压力温度组成相态密度，相关时保留气体压缩因子；采用有据逐次关系换算至统一守恒质量基准。标准体积约定须声明而非假定相同。气体能量换算采用真实组成低位热值及兼容原生基准，不用默认甲烷密度。核实kWh换算为3.6 MJ/kWh。 |
 
 ## 5. 系统边界

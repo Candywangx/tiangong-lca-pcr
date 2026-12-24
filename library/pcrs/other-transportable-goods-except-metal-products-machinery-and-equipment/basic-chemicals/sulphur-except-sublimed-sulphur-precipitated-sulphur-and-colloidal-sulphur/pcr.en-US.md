@@ -115,10 +115,10 @@ Record the whole amine-regenerator acid-gas mixture, its water and all gas compo
 
 ###### Alternating current (`electricity`)
 
-Meter imported electricity for blowers, pumps, controls and handling, recording voltage, geography, supplier and generation mix. Use the technical Energy property `f6811440-ee37-11de-8a39-0800200c9a66` and Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` for the meter ledger: 1 kWh = 3.6 MJ. The actual supplier flow and its native reference property remain unresolved; a shared energy unit group does not establish net calorific value.
+Meter imported electricity for blowers, pumps, controls and handling, recording voltage, geography, supplier and generation mix. Use Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` for the meter ledger: 1 kWh = 3.6 MJ. The actual supplier flow and its native reference property remain unresolved; a shared energy unit group does not establish net calorific value.
 
 - Selected flow: Alternating current
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measure through the collection protocol and divide by accepted net product mass for the same period; document evidence of absence rather than entering zero for missing data.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

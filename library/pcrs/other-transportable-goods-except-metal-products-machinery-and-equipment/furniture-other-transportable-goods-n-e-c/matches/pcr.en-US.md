@@ -54,7 +54,7 @@ Declare all required qualifiers in dataset metadata or equivalent package fields
 | --- | --- | --- | --- | --- |
 | complete_retail_mass | reference product | Mass | kg | Use cp_release_mass to measure W, the complete intact retail-product mass of Q uniquely first-released boxes from the same declared lot scope. Never open a box to establish its contents. Separate transport-packaging tare using independently traceable packaging records; unresolved tare prevents conversion. |
 | count_bridge | box-count observations | Mass | kg | Box count Q is a companion observation, not the denominator. W is the sum of actual eligible cohort masses; W/Q is descriptive only for that scope. Never replace actual contents tally by marked count or derive W from a catalogue box count. No default per-box mass or count is supplied. |
-| energy_meter | electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | Keep meter kWh separate from the selected supplier flow’s native property. The verified Energy property points to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; 1 kWh = 3.6 MJ. This is a unit conversion only, not evidence that the unresolved supplier flow uses net calorific value. |
+| energy_meter | electricity | Energy | MJ | Keep meter kWh separate from the selected supplier flow’s native property. The verified Energy property points to Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; 1 kWh = 3.6 MJ. This is a unit conversion only, not evidence that the unresolved supplier flow uses net calorific value. |
 | no_default_amount | all inventory rows | Row-specific measured property | as declared | Use the cohort-attributed amount per 1 kg reference flow. Keep gross physical ledgers, residual embodied environmental burden and new purchases/services as separate linked quantities; unknown is not zero and a physical return is not a new purchase. |
 | later_service_basis | released_custody and actual post-release packaging services | Mass | kg | Current W may be zero. Preserve all period raw service, utility and packaging quantities by original release cohort. Normalize a separately declared later-stage intensity only using independently verified positive W_original, the complete-retail mass first released for that original cohort, not current W or a fabricated replacement. Unknown original mass leaves intensity unresolved. |
 | transport_units | road_freight_pre; road_freight_post | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | The verified property points to Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66`, with t*km as reference; 1 kg*km = 0.001 t*km. This supports dimensional conversion only. Actual carrier flow, vehicle/load, route boundary, allocation and empty-running convention remain independently unresolved until documented. |
@@ -121,7 +121,7 @@ Only a real external contracted original-manufacturer delivery before the first 
 Only separately metered production-environment electricity attributable to the cohort and outside the opaque provider coverage. Record voltage, geography, time and supplier native property independently; no assumed grid, fuel, boiler or process is introduced.
 
 - Selected flow: Purchased electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Preserve raw amounts from cp_electricity. First-release cohort intensity uses the once-attributed amount divided by verified positive W only; if W is zero or unavailable keep raw records and no manufactured intensity. Gross physical movement and embodied/new environmental shares stay separate.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
@@ -345,7 +345,7 @@ Only actual external waste handover of this article, preserving mass/condition a
 Only actually metered or otherwise defensibly measured electricity for the separately declared post-release inventory service, including a period with no new first release. Keep the raw kWh/MJ by period and original cohort, separate from original production and from supplier-included electricity. Verify allocation, actual supplier and native property; normalize a separate service inventory only with that cohort’s verified positive W_original, otherwise retain raw amount and unresolved intensity.
 
 - Selected flow: Purchased electricity
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Preserve period raw amount from cp_post_electricity; separate later-stage amount / verified positive W_original only; if unavailable, intensity remains unresolved without dividing by current W.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

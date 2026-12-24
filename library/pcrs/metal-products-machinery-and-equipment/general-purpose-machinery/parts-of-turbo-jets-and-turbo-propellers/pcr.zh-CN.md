@@ -51,7 +51,7 @@ sync_with: pcr.en-US.md
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 已验收参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在最终清洗和验收后测量净质量；排除可拆保护帽、夹具、运输包装和不合格零件。 |
-| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 以 MJ 记录计量的交付电力；原始记录为 kWh 时按精确换算 1 kWh = 3.6 MJ，并保留原始读数。 |
+| `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 以 MJ 记录计量的交付电力；原始记录为 kWh 时按精确换算 1 kWh = 3.6 MJ，并保留原始读数。 |
 | `gas_volume` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明温度、压力及仪表报告实际体积还是标准体积；不得与电力合并。 |
 | `material_mass` | 预制件、化学品、废料、废水及直接二氧化碳 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用跨越过程边界的净质量；声明氢氧化钠溶液浓度以及废水是否为湿质量。 |
 
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 记录生产订单对应的机加工单元所消耗的交付电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：计量机加工单元电力；无直接分表时按设备时间分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -249,7 +249,7 @@ sync_with: pcr.en-US.md
 记录纳入炉次及其辅助设备所消耗的交付电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：纳入的炉次及辅助设备计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
@@ -319,7 +319,7 @@ sync_with: pcr.en-US.md
 记录纳入的槽体、通风、涂层和清洗设备所消耗的电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：纳入的槽体、通风、涂层和清洗设备应占的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
@@ -359,7 +359,7 @@ sync_with: pcr.en-US.md
 记录最终尺寸检验、无损检验和验收设备所消耗的电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：尺寸检验、无损检验和验收设备的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）

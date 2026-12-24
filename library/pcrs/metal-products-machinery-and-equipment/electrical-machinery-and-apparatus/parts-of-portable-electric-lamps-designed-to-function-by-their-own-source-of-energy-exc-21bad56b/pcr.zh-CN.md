@@ -58,7 +58,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考产品及所有按质量归一化的交换 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按工厂大门放行时验收合格的可销售零件实测净质量归一化。参考质量不包括托盘、纸箱、保护膜及其他运输包装。 |
 | `batch_to_reference_mass` | 批次记录 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg reference flow | 每项批次交换除以同一批次或有据可查的代表性汇总期间内的合格产品净质量。返工和不合格品质量须与合格输出分开。 |
-| `electricity_energy_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表记录的电能，并按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ。不得把电力换算为质量基准。 |
+| `electricity_energy_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表记录的电能，并按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ。不得把电力换算为质量基准。 |
 | `water_mass_conversion` | 工艺用水和清洗废水行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先直接测量质量。如以体积计量，须记录温度、密度来源及体积到质量的换算。 |
 
 ## 5. 系统边界
@@ -119,7 +119,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 切割、冲压、成形、机加工和局部抽排所用计量电力作为电能跨越过程边界。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录分表电量；如无分表，则按已记录的机器时间从完成核对的生产区电表分配至所声明批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -272,7 +272,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 条件性过程中泵、通风、干燥、粉末施涂、回收设备和电加热固化所用电力均须记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录分表电量；如无分表，则按有据可查的运行时间和产量从完成核对的生产线电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
@@ -365,7 +365,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 尺寸、光学、涂层、导通性或其他已声明放行设备所用电力须与加工电力分开记录。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：记录检验分表电量；如无分表，则按有据可查的检验时间从完成核对的试验区电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

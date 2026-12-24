@@ -42,7 +42,7 @@ Layer count, rigid or flexible construction, substrate and resin system, halogen
 | Reference amount | 1 |
 | Reference product flow | Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | rigid, flexible, or rigid-flex construction; substrate and resin system; layer count and stack-up; finished board thickness; copper weight or conductor thickness; panel dimensions and utilization; conductor density or declared design family; through-hole, blind-via, buried-via, microvia, or other interconnect technology; additive, semi-additive, subtractive, or mixed route; solder mask and legend system; surface finish; halogen and flame-retardant declaration; acceptance and quality class; production geography; lot and reporting period; included boundary; net-mass convention |
 
@@ -821,7 +821,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | `validate_identity_scope` | Product identity | Fail unless the product is an unpopulated printed circuit and the required construction, material, layer, route, finish, quality, geography, period, and boundary qualifiers are declared; reject PCBA, component, laminate-only, equipment, and waste-board substitutions. | `ifc-electronics-ehs-2007`; `us-epa-pwb-surface-finishes` |
-| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg accepted net output using Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66`, and unit kg; packaging and production residues shall be separate. |  |
+| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg accepted net output using Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging and production residues shall be separate. |  |
 | `validate_route_boundary` | Process map and boundary | Require every applicable operation in `boundary_required_manufacturing`, an explicit not-applicable declaration for route steps not used, and separate exclusion of PCBA and downstream equipment stages. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |
 | `validate_intermediate_links` | Foreground stage transfers | Require prepared, conditioned, and patterned panel transfers to reconcile between adjacent foreground stages without duplicate upstream burdens. |  |
 | `validate_material_and_yield` | Material balance and output | Require accepted product mass, stage yields, material inputs, rejects, residues, recoveries, and unresolved mass-balance difference on one reporting period and declared normalization basis. | `us-epa-pwb-surface-finishes` |

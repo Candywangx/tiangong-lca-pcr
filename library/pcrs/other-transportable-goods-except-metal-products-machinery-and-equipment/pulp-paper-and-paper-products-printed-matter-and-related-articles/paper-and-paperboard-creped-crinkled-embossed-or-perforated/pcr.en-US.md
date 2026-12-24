@@ -224,11 +224,11 @@ Reference unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`.
 
 ###### Inbound road freight service (`freight`)
 
-Actual inbound base paper and consumables transported by road. Preserve native mass*distance in kg*km, actual payload, route km, vehicle, utilisation and return-trip convention. Sum actual payload kg times distance km by leg; 1 t*km = 1000 kg*km. Do not add truck fuel/emissions when already covered by this transport provider. Rail and sea legs need independent atomic rows.
+Actual inbound base paper and consumables transported by road. Preserve transport work in kg*km, actual payload, route km, vehicle, utilisation and return-trip convention. Sum actual payload kg times distance km by leg; 1 t*km = 1000 kg*km. Do not add truck fuel/emissions when already covered by this transport provider. Rail and sea legs need independent atomic rows.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
-Reference unit group: `3620148f-c5db-48ce-9065-a10092089aca`.
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
+Reference unit group: `838aaa21-0117-11db-92e3-0800200c9a66`.
 - Amount rule: Collected actual shipment payload kg times route km divided by P; cp_mass and cp_freight.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`

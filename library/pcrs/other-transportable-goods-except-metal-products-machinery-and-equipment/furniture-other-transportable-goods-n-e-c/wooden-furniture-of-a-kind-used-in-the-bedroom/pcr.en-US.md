@@ -243,10 +243,10 @@ One actual treated municipal potable water supply, Product at plant/to consumer 
 
 ###### Actual inbound road freight (`inbound_freight`)
 
-Native Product is road freight transport with mass-distance reference, production mix at plant; use actual compatible road provider, real load and route. Native reference unit is kg*km; retain actual complete physical cargo including packaging in the transport workload and convert original t*km once by 1000. Determine real limiting load/volume and sharing before burden attribution. Supplier-included transport remains owned once; do not duplicate driver fuel or invent distance, vehicle size, empty return or loading.
+Native Product is road freight transport with mass-distance reference, production mix at plant; use actual compatible road provider, real load and route. Native reference unit is t*km (1 kg*km = 0.001 t*km); retain actual complete physical cargo including packaging in the transport workload and convert original t*km once by 1000. Determine real limiting load/volume and sharing before burden attribution. Supplier-included transport remains owned once; do not duplicate driver fuel or invent distance, vehicle size, empty return or loading.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Use this row’s sole already-calculated x_i; collect undivided raw quantities using cp_transport. Its numerator is attributed manufacturing A_m_i once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`

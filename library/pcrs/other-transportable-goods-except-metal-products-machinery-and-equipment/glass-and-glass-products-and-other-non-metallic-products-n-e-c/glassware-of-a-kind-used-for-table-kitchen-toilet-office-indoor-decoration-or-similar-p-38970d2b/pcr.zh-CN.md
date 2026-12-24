@@ -55,7 +55,7 @@ BREF、Mosser与La Rochere构成跨独立原始来源的透明技术综合，不
 | reference_mass | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按真实首次质量放行实测净裸碗质量；Q为规定检验后声明状态的唯一批次千克数，排除可拆标签/包装和污染。计数/容量不是质量分母。若需数量转质量，按同配置真实皮重/净重校准称量并报告实测分布，不用目录或猜测单件重。 |
 | electrical_unit | mfg_electricity; service_electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留原生广延能量基准，kWh仅乘3.6一次转MJ，保持同一原始仪表区间和供方/电压边界，不套Mass/kg。 |
 | oxygen_unit | oxygen_supply | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 采用与原生工业氧基准一致、真实记录标准参考状态的m3，独立核实组成及质量换算；积分m3不另乘时间，次级质量因子不是本场址运行密度。 |
-| freight_unit | inbound_freight; service_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | 原生kg*km采用含物件包装的实际运输毛千克及路线千米；确以吨千米记录时只乘1000一次，不默认载荷或距离。 |
+| freight_unit | inbound_freight; service_freight | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | 清单单位 kg*km采用含物件包装的实际运输毛千克及路线千米；确以吨千米记录时只乘1000一次，不默认载荷或距离。 |
 
 ## 5. 系统边界
 
@@ -388,10 +388,10 @@ BREF、Mosser与La Rochere构成跨独立原始来源的透明技术综合，不
 
 ###### 真实入厂公路运输（`inbound_freight`）
 
-仅真实采购投入配送；采用含包装的实测运输毛载荷和真实距离。其他真实运输方式在数据完成前作为具体服务另列。 条件性原生公路货运 Product flow 为30吨柴油货车的混合生产公路服务。准确原生基准为 mass*distance、kg*km，不是 tkm。确认实际车型/装载/路线及运输边界；仅真实以吨千米采集时乘1000转换。供应方已含燃料/空返时不再重复计入。 数量字段引用第8节唯一normalize_exchange结果；原始单位和归属分别仅由convert_raw及attribute_exchange处理一次。
+仅真实采购投入配送；采用含包装的实测运输毛载荷和真实距离。其他真实运输方式在数据完成前作为具体服务另列。 条件性原生公路货运 Product flow 为30吨柴油货车的混合生产公路服务。本行用 kg*km 记录货运量（1 kg*km = 0.001 t*km）。确认实际车型/装载/路线及运输边界；仅真实以吨千米采集时乘1000转换。供应方已含燃料/空返时不再重复计入。 数量字段引用第8节唯一normalize_exchange结果；原始单位和归属分别仅由convert_raw及attribute_exchange处理一次。
 
 - 选定流：公路货物运输服务 `9425f2bf-e734-4884-be1b-645473a3e82d`
-- 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - 数量规则：本交换单次单位结果q_j；原始记录及唯一计算见第8节，不再相除。
 - 数值来源模式：前景计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -976,10 +976,10 @@ BREF、Mosser与La Rochere构成跨独立原始来源的透明技术综合，不
 
 ###### 观测外运及退回公路运输（`service_freight`）
 
-区分外运/退回路线和原批次，采用真实毛载荷和路线；仅合并相同已核实服务身份，保留逐路段原始记录和供方已含范围，不默认退回距离或归当前 Q。 条件性原生公路货运 Product flow 为30吨柴油货车的混合生产公路服务。准确原生基准为 mass*distance、kg*km，不是 tkm。确认实际车型/装载/路线及运输边界；仅真实以吨千米采集时乘1000转换。供应方已含燃料/空返时不再重复计入。 数量字段引用第8节唯一normalize_exchange结果；原始单位和归属分别仅由convert_raw及attribute_exchange处理一次。
+区分外运/退回路线和原批次，采用真实毛载荷和路线；仅合并相同已核实服务身份，保留逐路段原始记录和供方已含范围，不默认退回距离或归当前 Q。 条件性原生公路货运 Product flow 为30吨柴油货车的混合生产公路服务。本行用 kg*km 记录货运量（1 kg*km = 0.001 t*km）。确认实际车型/装载/路线及运输边界；仅真实以吨千米采集时乘1000转换。供应方已含燃料/空返时不再重复计入。 数量字段引用第8节唯一normalize_exchange结果；原始单位和归属分别仅由convert_raw及attribute_exchange处理一次。
 
 - 选定流：公路货物运输服务 `9425f2bf-e734-4884-be1b-645473a3e82d`
-- 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - 数量规则：本交换单次单位结果q_j；原始记录及唯一计算见第8节，不再相除。
 - 数值来源模式：前景计算（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
@@ -1686,7 +1686,7 @@ BREF、Mosser与La Rochere构成跨独立原始来源的透明技术综合，不
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| convert_raw | all inventory rows | 归属前将原始读数转为各行原生单位/状态。电力MJ=kWh*3.6；原生货运kg*km=真实运输千克*千米，仅原始确为吨千米时乘1000。只有真实速率才对时间积分；表差/已积分m3已是数量。用该物质独立密度及实际气体标准/运行状态连接体积/质量，不套水密度或由原生次级因子推密度。燃料载体质量及低位热值热量为一次采购并行子账。 | 原始读数; 原始单位; 实测密度及气体状态; 实际低位热值; 载荷及距离 | 已换算原始总量 | `jrc-glass-bref-2013` |
+| convert_raw | all inventory rows | 归属前将原始读数转为各行原生单位/状态。电力MJ=kWh*3.6；本行货运量kg*km=真实运输千克*千米，仅原始确为吨千米时乘1000。只有真实速率才对时间积分；表差/已积分m3已是数量。用该物质独立密度及实际气体标准/运行状态连接体积/质量，不套水密度或由原生次级因子推密度。燃料载体质量及低位热值热量为一次采购并行子账。 | 原始读数; 原始单位; 实测密度及气体状态; 实际低位热值; 载荷及距离 | 已换算原始总量 | `jrc-glass-bref-2013` |
 | define_q | first_release | Q=选定批次在真实规定制造检验及声明退火/冷却状态后，校准净裸千克数的唯一新增首次放行之和。排除包装/标签及放行前废品/破坏样，保留所有相关负荷。已首次放行期末FG已在Q中；发运、退回、复验和修理不生成Q。 | cp_release; 唯一放行台账; 净裸质量; 实际质量试验 | Q，单位kg | `mosser-pressed-glass-process`; `larochere-perigord-bowl`; `ilcd-attributional-2010` |
 | attribute_exchange | all inventory rows | 制造交换j按同一交换原生单位形成A_j=B_open_j+converted_period_j+B_external_transfer_in_j-B_close_j-B_true_transfer_out_j，再依allocation_subdivide、allocation_causality及真正allocation_residual处理。B_open/B_close仅含未分配原料/WIP和真实未消耗非WIP充注/服务向量，不含新增首次放行FG或已归属产品负荷；不扣无价值废品/废物或可服务期末FG。各历史向量逐交换对应，不以存量kg替代全部负荷。内部物料/热转移抵消。服务A_j仅含归原被服务批次和原Q的真实增量，原FG制造仅连续记录，不再次加载。实物运动卡A_j为完整实测毛腿，不按经济份额缩量；这些仅账目量不发生供方采购/共产品抵扣。 | 已换算原始总量; cp_stock; 继承交换向量; 原批次及退回关联; 分配证据; 实物账分类 | 各行原生单位的A_j | `ilcd-attributional-2010` |
 | normalize_exchange | all inventory rows | 同一原批次Q>0时，在convert_raw和attribute_exchange之后仅一次q_j=A_j/Q，得到每1千克参考流结果。Q=0保留所有原始A_j及负荷，不出单位结果；卡片和协议汇总引用同一已算q_j，不再相除。first_release代表1千克参考流，服务结果保留原Q及观测期。 | A_j; Q; convert_raw; attribute_exchange; cp_release | 每1千克参考流的q_j | `ilcd-attributional-2010` |

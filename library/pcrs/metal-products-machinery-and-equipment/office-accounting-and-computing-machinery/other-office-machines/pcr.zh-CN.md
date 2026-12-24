@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_net_mass` | 参考成品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 在验收测试后、运输包装前测量成品机器质量；除非手册、散装耗材和包装属于销售机器配置的组成部分，否则予以排除，并披露所有纳入项。 |
 | `lot_normalization` | 所有清单交换 | 行特定属性 | 行特定单位 | 汇总同一生产批次的交换量并除以合格成品净质量（kg）；废品不得计入分母，其材料和处置必须单独记录。 |
-| `electricity_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表的能量基准，并按 1 kWh = 3.6 MJ 转换；披露是否包括辅助负荷和线路损耗。 |
+| `electricity_conversion` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表的能量基准，并按 1 kWh = 3.6 MJ 转换；披露是否包括辅助负荷和线路损耗。 |
 | `component_mass_accounting` | 采购和自制部件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用接收、领用、退料和实测废料记录核对进入合格产品的材料；没有型号特定质量换算记录时，不得用件数替代质量。 |
 
 ## 5. 系统边界
@@ -130,7 +130,7 @@ sync_with: pcr.en-US.md
 记录边界内金属成形和 ABS 成型设备所消耗的采购电力，包括分配的辅助负荷。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 记录声明前景内线路板装配或连接、电动机集成、适用时的固件载入以及电气测试所用采购电力。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
@@ -273,7 +273,7 @@ sync_with: pcr.en-US.md
 记录最终装配工具、功能验收测试和分配的生产线辅助设备所消耗的采购电力。不包括超过放行标准要求的使用阶段测试。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

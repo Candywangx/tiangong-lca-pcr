@@ -56,7 +56,7 @@ CPC 31330木棍仅粗修，明确未经车削、弯曲或其他加工；不是�
 | reference_mass | reference product | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Q为一个声明同质生产批组的合格柄木料正值净质量总量，在验收后、包装前以经校准的秤称量，采用cp_reference采集；全部实物流行使用同一Q。 |
 | moisture_basis | wood_input; finished_handle; offcut; captured_sawdust; sanding_dust; spent_abrasive | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分开记录交付/接收湿态质量与绝干木质质量。u=(m_wet-m_dry)/m_dry为干基含水率分数；m_dry=m_wet/(1+u)。每种状态均须代表性取样，保留含水率仪修正及挥发性抽提物不确定性[usda-wood-handbook-2021]。 |
 | electricity_quantity | electricity | 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 平台将此能量属性用于电力。计量千瓦时乘以3.6转换为MJ；这是电能而非燃料燃烧热。在背景链接前核实用户侧电压、地区/年份、供方及损失。 |
-| transport_quantity | inbound_transport | 质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | 各批次千克质量乘以路段公里距离后求和。背景t*km需按1000换算；单纯质量属性的运输流或货车质量不能表示货运工作量。 |
+| transport_quantity | inbound_transport | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | 各批次千克质量乘以路段公里距离后求和。背景t*km需按1000换算；单纯质量属性的运输流或货车质量不能表示货运工作量。 |
 | count_conversion | reference product | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 件数仅支持验收及收率核对。各型号/含水率分层均以实际校准称重转换件数；不得虚构通用的单柄质量或密度。 |
 
 ## 5. 系统边界
@@ -157,10 +157,10 @@ CPC 31330木棍仅粗修，明确未经车削、弯曲或其他加工；不是�
 
 ###### 进厂公路货运服务（`inbound_transport`）
 
-各进厂公路段在交付原料或辅料数据集尚未包含时纳入。已确认的质量*距离参考单位为kg*km，不是单独质量；背景t*km需明确除以1000。
+各进厂公路段在交付原料或辅料数据集尚未包含时纳入。已确认的质量*距离清单单位为kg*km，不是单独质量；背景t*km需明确除以1000。
 
 - 选定流：货物运输 `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- 流属性/单位：质量*距离 `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- 流属性/单位：货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - 数量规则：各运输批次实际千克质量乘以该路段公里距离后求和，再除以Q。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

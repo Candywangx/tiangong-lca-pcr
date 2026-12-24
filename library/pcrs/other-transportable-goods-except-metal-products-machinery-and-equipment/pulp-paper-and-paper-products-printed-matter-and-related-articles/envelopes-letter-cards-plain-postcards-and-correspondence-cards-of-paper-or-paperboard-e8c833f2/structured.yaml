@@ -274,10 +274,10 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931; unit group 3620148f-c5db-48ce-9065-a10092089aca / kg*km"
-          description: "One actual inbound diesel-road freight service, with measured gross consignment mass including packaging, actual route km, vehicle/fuel/emission class, loading and return convention. This broad road-freight identity has no fixed truck-size restriction but does not choose a provider. Native reference is mass*distance in kg*km: multiply measured tonne-kilometres by exactly1000, or sum gross kg times km; preserve original tonnes/distance records and the same accepted-envelope denominator. Do not count service plus its embedded fuel/exhaust again. Other modes require separate reviewed rows."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66; unit group 838aaa21-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "One actual inbound diesel-road freight service, with measured gross consignment mass including packaging, actual route km, vehicle/fuel/emission class, loading and return convention. This broad road-freight identity has no fixed truck-size restriction but does not choose a provider. Record goods transport in kg*km: multiply measured tonne-kilometres by exactly1000, or sum gross kg times km; preserve original tonnes/distance records and the same accepted-envelope denominator. Do not count service plus its embedded fuel/exhaust again. Other modes require separate reviewed rows."
           amount:
-            expression: "Measured gross tonne-kilometres multiplied by1000 to native kg*km per 1 kg reference flow; cp_transport"
+            expression: "Measured gross tonne-kilometres multiplied by1000 to reported kg*km per 1 kg reference flow; cp_transport"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -666,7 +666,7 @@ dataset_production:
       source_ids: []
     - id: native_quantity_worksheet
       applies_to: "electricity_input; transport_input; pm25_output; pmcoarse_output; pmover10_output; water_vapour_output"
-      rule: "Electricity: retain 3.6 times actual kWh in MJ. Freight: retain measured gross tonnes and actual leg kilometres, multiply their per-leg product by1000 to native kg*km, removing overlap with already included transport. PM2.5-to-10 may be compatible cumulative PM10 minus PM2.5; above-10 may be compatible total particles minus PM10. Differences need comparable size methods and nonnegative results. Water-vapour estimation uses the measured water-component balance; unresolved carrier water cannot be guessed. These supporting worksheets do not change the common reference denominator."
+      rule: "Electricity: retain 3.6 times actual kWh in MJ. Freight: retain measured gross tonnes and actual leg kilometres, multiply their per-leg product by1000 to reported kg*km, removing overlap with already included transport. PM2.5-to-10 may be compatible cumulative PM10 minus PM2.5; above-10 may be compatible total particles minus PM10. Differences need comparable size methods and nonnegative results. Water-vapour estimation uses the measured water-component balance; unresolved carrier water cannot be guessed. These supporting worksheets do not change the common reference denominator."
       inputs:
         - cp_energy
         - cp_transport
@@ -751,7 +751,7 @@ data_sources:
     used_for: "Aqueous synthetic dispersion seam function versus dextrin remoist flap function; no actual supplied full formula, solids or coat-weight default"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:16eb9aff5fea97049d3a013d25497d3e00e8e087d72ccdcd09a590003225688f"
+  source_sha256: "sha256:d39bd99585ea180213a99258db6d0f94320b40e2f05521267fac8a8ba379ebab"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5948"
@@ -802,15 +802,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29189"
+    - unit_id: "normative_29198"
       family: "allocation"
       span:
         start:
-          offset: 29189
+          offset: 29198
           line: 382
           column: 1
         end:
-          offset: 30560
+          offset: 30569
           line: 391
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | converting | Attribute consumption with stage/batch meters and production records before sharing burdens. For mixed orders, use observed causal machine time/load or throughput only where the measured relationship supports it; document denominator, idle/changeover and excluded orders. No fixed allocation share. |  |\n| allocation_physical | all inventory rows | Keep the complete physical material/water/carbon ledger and equal internal links before allocating environmental burdens. Do not multiply physical product, trim, waste or internal-transfer quantities by an allocation share. Separate burden shares from physical output masses. |  |\n| allocation_waste | trim_output; reject_output; dust_output | Classify the actual receiver/legal-economic status; this route reports paper scraps as waste for offsite treatment/recycling. No automatic substitution credit or co-product share. If scraps become co-products, independently justify the allocation method and positive data before using it. |  |\n| allocation_recycle | all inventory rows | Document upstream recycled-paper accounting and the downstream recycling boundary consistently. Internal paper/gum returns do not create saleable output or duplicate avoided burdens. |  |\n\n"
@@ -830,11 +830,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29189
+              offset: 29198
               line: 382
               column: 1
             end:
-              offset: 29229
+              offset: 29238
               line: 382
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -850,15 +850,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44101"
+    - unit_id: "normative_44112"
       family: "validation"
       span:
         start:
-          offset: 44101
+          offset: 44112
           line: 431
           column: 1
         end:
-          offset: 45989
+          offset: 46000
           line: 442
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validation_route | envelope_output | Require every declared qualifier and reject data from windows, printed/security-coated stock, peel-seal, latex self-seal or onboard papermaking unless separately reviewed. The broad reference name never expands scope automatically. |  |\n| validation_denominator | all inventory rows | Exactly one reference product output is 1 kg accepted net conditioned empty envelopes. All collection/aggregation/inventory bases use this same denominator; intermediate blanks remain internal. |  |\n| validation_balance | converting | Reconcile physical paper/adhesive/water/carbon and separate oil/packaging stocks before burden attribution; identify all residuals and uncertainties. Negative incompatible PM differences or unexplained stock loss remain pending. |  |\n| validation_linkage | all inventory rows | UUID identity alone does not establish a provider dataset. Verify complete route, grade, reference property/unit, moisture/concentration, geography/year and treatment boundary. Blank identities and unsupported bases remain disclosed gaps, not matched backgrounds or zeros. |  |\n| validation_emissions | all elementary outputs | Require actual outlet/medium/species/size evidence; separate air releases from captured waste and bulk effluent transfers. No size double counting, correction-flow substitution, unmeasured zero or biogenic-CO2 deletion. Expand actual chemistry/combustion route inventory before completeness claims. | eu-paper-bref-2015 |\n| validation_readiness | converting | This candidate methodology is unreviewed. A quantified dataset is incomplete until foreground protocols, supplier formulas, unresolved flow/provider links, actual emissions and receiver acceptance are supplied; methodology authorship is not scientific approval. |  |\n\n"
@@ -878,11 +878,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44101
+              offset: 44112
               line: 431
               column: 1
             end:
-              offset: 44123
+              offset: 44134
               line: 431
               column: 23
           text: "## 9. Validation Rules"
@@ -967,131 +967,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_29189"
+      unit_id: "normative_29198"
       source_span:
         start:
-          offset: 29302
+          offset: 29311
           line: 386
           column: 1
         end:
-          offset: 29643
+          offset: 29652
           line: 386
           column: 342
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_29189"
+      unit_id: "normative_29198"
       source_span:
         start:
-          offset: 29644
+          offset: 29653
           line: 387
           column: 1
         end:
-          offset: 29969
+          offset: 29978
           line: 387
           column: 326
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_29189"
+      unit_id: "normative_29198"
       source_span:
         start:
-          offset: 29970
+          offset: 29979
           line: 388
           column: 1
         end:
-          offset: 30326
+          offset: 30335
           line: 388
           column: 357
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_29189"
+      unit_id: "normative_29198"
       source_span:
         start:
-          offset: 30327
+          offset: 30336
           line: 389
           column: 1
         end:
-          offset: 30558
+          offset: 30567
           line: 389
           column: 232
     - pointer: "/validation_rules/0"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 44196
+          offset: 44207
           line: 435
           column: 1
         end:
-          offset: 44471
+          offset: 44482
           line: 435
           column: 276
     - pointer: "/validation_rules/1"
       rule_id: "validation_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 44472
+          offset: 44483
           line: 436
           column: 1
         end:
-          offset: 44718
+          offset: 44729
           line: 436
           column: 247
     - pointer: "/validation_rules/2"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 44719
+          offset: 44730
           line: 437
           column: 1
         end:
-          offset: 44988
+          offset: 44999
           line: 437
           column: 270
     - pointer: "/validation_rules/3"
       rule_id: "validation_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 44989
+          offset: 45000
           line: 438
           column: 1
         end:
-          offset: 45310
+          offset: 45321
           line: 438
           column: 322
     - pointer: "/validation_rules/4"
       rule_id: "validation_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 45311
+          offset: 45322
           line: 439
           column: 1
         end:
-          offset: 45682
+          offset: 45693
           line: 439
           column: 372
     - pointer: "/validation_rules/5"
       rule_id: "validation_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 45683
+          offset: 45694
           line: 440
           column: 1
         end:
-          offset: 45987
+          offset: 45998
           line: 440
           column: 305
   diagnostics:
@@ -1121,26 +1121,26 @@ normative_context:
           column: 169
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29189"
+      unit_id: "normative_29198"
       source_span:
         start:
-          offset: 29189
+          offset: 29198
           line: 382
           column: 1
         end:
-          offset: 29229
+          offset: 29238
           line: 382
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44101"
+      unit_id: "normative_44112"
       source_span:
         start:
-          offset: 44101
+          offset: 44112
           line: 431
           column: 1
         end:
-          offset: 44123
+          offset: 44134
           line: 431
           column: 23
 projection_metadata:
@@ -1150,5 +1150,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:16eb9aff5fea97049d3a013d25497d3e00e8e087d72ccdcd09a590003225688f"
-  generated_content_sha256: "sha256:0e6514c35adf78bdfb2355383503872d96e3b9c7b9ddcfe99bfbf6e68f334114"
+    sha256: "sha256:d39bd99585ea180213a99258db6d0f94320b40e2f05521267fac8a8ba379ebab"
+  generated_content_sha256: "sha256:7ae60fb67f19bf7bc1c34edba0a4676aa5426a1c852cc286286a2cddeeb461a4"

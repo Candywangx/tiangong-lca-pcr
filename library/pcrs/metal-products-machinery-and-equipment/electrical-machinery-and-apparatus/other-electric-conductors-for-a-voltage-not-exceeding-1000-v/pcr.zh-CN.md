@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- |
 | `reference_mass` | 参考产品和质量清单 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 报告可销售导体净质量，不含可分离运输包装；所有前景交换归一化到 1 kg 可销售产品净质量。 |
 | `length_to_mass` | 以长度记录的产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 仅可使用产品及批次特定的实测单位长度净质量将长度换算为质量，并保留实测长度、单位长度质量和换算过程。 |
-| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始单位，并以有记录的单位恒等式换算为 MJ；不得以电网的上游排放替代购入电力投入。 |
+| `energy_conversion` | 电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始单位，并以有记录的单位恒等式换算为 MJ；不得以电网的上游排放替代购入电力投入。 |
 | `packaging_mass` | 各包装组件 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分别计量每种包装材料，并按该包装配置所承载产品的净质量归一化。 |
 
 ## 5. 系统边界
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 购入电力为拉丝、退火、绞合、挤出、成缆、检验和包装提供能源。
 
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
-- 流属性/单位：Net calorific value / MJ
+- 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：通过电表计量并按有记录的物理驱动因素分配到代表生产批的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）

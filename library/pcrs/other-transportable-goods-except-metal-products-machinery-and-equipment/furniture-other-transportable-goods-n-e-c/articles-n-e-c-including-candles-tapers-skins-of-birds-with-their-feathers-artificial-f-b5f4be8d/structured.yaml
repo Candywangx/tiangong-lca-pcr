@@ -108,7 +108,7 @@ measurement_rules:
     applies_to: "make_electricity; service_electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "MJ"
     rule: "Convert metered electrical kWh to MJ by 3.6 before normalization. Energy is the metered technical quantity; its verified unit group has MJ=1 and kWh=3.6. Supplier flow and native property remain unbound. A common energy unit group does not establish a net-calorific-value property or a particular grid geography."
   - id: fluids_heat
@@ -206,7 +206,7 @@ process_inventory:
           role: "Electrical supply"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Collect actual alternating-current supply with site, voltage, generation mix and provider evidence. Its flow UUID and native supplier property are unresolved; the measurement Energy property is not a supplier binding. Include actual melting, heating control, cooling pumps, trimming, ventilation, lighting, idle and cleanup for the served operation. Other real supplies require their own compatible binding. Meter energy; do not add upstream generator fuel or emissions to this foreground input. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result."
           amount:
             expression: "Reuse the single section 8 physical result for this row and original cohort; no further division."
@@ -263,7 +263,7 @@ process_inventory:
           role: "Purchased hot-water thermal energy"
           name: "Purchased hot-water thermal energy"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Conditional external hot-water heating only when installed and metered. Record delivered and returned carrier state/enthalpy and the provider energy/water agreement. This is the single thermal energy purchase; carrier physical cards are a non-additive bridge. Direct electrical heating remains in electricity; do not invent a steam boiler, fuel or heat transfer technology. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result."
           amount:
             expression: "Reuse the single section 8 physical result for this row and original cohort; no further division."
@@ -884,7 +884,7 @@ process_inventory:
           role: "Electrical supply"
           name: "Alternating current"
           flow_type: "product"
-          property_unit: "Energy f6811440-ee37-11de-8a39-0800200c9a66 / MJ"
+          property_unit: "Energy / MJ"
           description: "Collect actual alternating-current supply with site, voltage, generation mix and provider evidence. Its flow UUID and native supplier property are unresolved; the measurement Energy property is not a supplier binding. Include actual melting, heating control, cooling pumps, trimming, ventilation, lighting, idle and cleanup for the served operation. Other real supplies require their own compatible binding. Meter energy; do not add upstream generator fuel or emissions to this foreground input. Keep gross physical V and each origin-cohort inherited burden vector separate; losses, failures, idle, cleanup and Q=0 are retained. Use only the already calculated normalize_once result."
           amount:
             expression: "Reuse the single section 8 physical result for this row and original cohort; no further division."
@@ -1430,18 +1430,18 @@ data_sources:
     used_for: "Attributional allocation-required cases: subdivision, exchange-specific determining physical causality and residual actual common-gate market values. Preserve the downstream-price counterexample; no prescribed candle quantities, QFD fractions or automatic credits."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a16679b6643c07c99110ff33096a12977810d6e9e6bb227b8b84caf87f8bc436"
+  source_sha256: "sha256:65290afdd95ee1ac37e5501d9f7866dda41387902fc9d3e289218ce74a169ce2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_10446"
+    - unit_id: "normative_10407"
       family: "system_boundary"
       span:
         start:
-          offset: 10446
+          offset: 10407
           line: 70
           column: 1
         end:
-          offset: 15746
+          offset: 15707
           line: 94
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased petroleum paraffin in actual received form, complete cotton wick and one identified whole colour formulation; no purchased finished-candle shortcut |\n| starting_condition_role | Foreground receipt/issue gate; supplier wax refining and wick manufacture remain upstream once |\n| product_classification_scope | Complete unscented mould-poured cylindrical paraffin pillar only |\n| recursive_input_rule | Purchased complete or returned candles retain upstream/original burdens; reinspection, remelting and redelivery never create a second first release |\n| upstream_dataset_requirement | One compatible provider for each actual wax, supplied wick, dye formulation, utility, article and treatment; supplier component production is not repurchased in foreground |\n| disclosure | Actual process and extensions; failures, trial burns, remelts, startup/idle/cleanup; raw/WIP/FG stocks, origin vectors, separate services and uncertainty |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_complete | p_make | Include receipt through first complete-candle release for the narrow scope in §1. Keep actual melting control, wick positioning, pouring/cooling/demoulding/trimming, checks and burn trials. Fragrance, plant-wax blending, dipping/extrusion or container production require an evidenced extension; actual off-route work and loads remain recorded. | stillwater-unscented-pillars; yide-pillar-production; igi-candle-waxes |\n| boundary_handoff | p_make; p_service | Record who actually performs each manufacture step and first quality release, its site/cohort and physical handoff. Link outsourced work to one supplier boundary and retain actual material custody and transport. Transfer or resale of already released candles is not new manufacture or a new Q; disclose unverified contractor coverage. |  |\n| boundary_q | finished_candle | Q counts first whole-unit quality release once, including qualified closing FG. No second output is added for that closing FG. Trial specimens destroyed before release are excluded from Q but their wax, wick, heating and emissions remain manufacturing loads. Post-release tests and repairs use original Qc; reinspection or delivery creates no Q. |  |\n| boundary_stocks | p_make; p_service | For every raw material reconcile opening + purchases + external returns received = closing + actual issues + supplier returns + losses. Record WIP by constituent/state and work stage with each inherited exchange vector. Physical stock and environmental history are separate. In manufacturing count release Q as output; downstream FG obeys opening FG + Q + returns + actual added repair material = closing FG + gross shipment + external scrap/removal, with actual changes reconciled. Cancel matching internal transfers at combined gate. |  |\n| boundary_services | p_service | Keep storage, packing, handling and dispatch preparation for opening/closing FG in the separate service ledger. Link returns to original shipment reversal and original cohort burden. Actual remelt/repair work uses p_make cards tagged to original Qc; its real additions F and displaced material exits remain. Old cohort or zero-output loads cannot be moved to a convenient positive current Q. |  |\n| boundary_packaging | p_service | For each packaging article independently: opening empty + opening WIP/FG-attached + opening reusable + purchases + first non-purchase external receipts + proven same-article returns received = all closing states + packaging leaving with gross physical shipments + external returns out + waste. First non-purchase receipts include packaging accompanying raw supplies, external loans and free transfers regardless of provider coverage. Only a return linked to the same article previously dispatched by this site is a return. Assign every physical movement and stock state; record incurred purchase, transport and service once, with unknown supplier coverage unresolved. Internal reuse cancels; no repurchase, net-Q contribution, coproduct or automatic credit. Whole supplied film/carton/label/pallet is purchased once; internal coatings/adhesives are non-additive unless separately applied. |  |\n| boundary_phases | all inventory rows | Paraffin melting/cooling alone creates neither CO2 nor reaction water. Retain actual test combustion, spills, evaporation, airborne wax droplets, collected soot, cleaning and maintenance. Separate fossil wax/dye carbon from cotton or other evidenced biogenic carbon without defaults; consumer combustion and upstream carbon uptake are not factory emissions. Record every actual species, phase, source and receiving medium independently. |  |\n| boundary_exhaust | p_make | Use one measured whole gas physical balance or a non-additive species bridge. Oxygen consumption and inlet/outlet nitrogen, argon, water and background CO2 remain explicit; no fixed air composition is imposed. Report gross inlet/outlet and net generated release separately. Thermal-carrier return is an external Product return when real; record mass, temperature/enthalpy, pressure and supply water/energy contract. One provider energy account prevents double purchase of heat plus its carrier energy. |  |\n\n"
@@ -1461,11 +1461,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 10446
+              offset: 10407
               line: 70
               column: 1
             end:
-              offset: 10467
+              offset: 10428
               line: 70
               column: 22
           text: "## 5. System Boundary"
@@ -1491,15 +1491,15 @@ normative_context:
               line: 13
               column: 1
           markdown: "# Unscented cast paraffin pillar candles: complete manufacture and first release\n\nThis method covers only complete unscented cylindrical paraffin candles with cotton wicks and actual colour formulation, formed by mould pouring. All rules inherit that scope, the first-release gate, source limitations and actual-cohort accounting. Glitter/adhesive-coated decorative pillars marked not for burning are excluded. Numeric operating or performance defaults are not supplied.\n\n"
-    - unit_id: "normative_79595"
+    - unit_id: "normative_79439"
       family: "allocation"
       span:
         start:
-          offset: 79595
+          offset: 79439
           line: 960
           column: 1
         end:
-          offset: 81605
+          offset: 81449
           line: 969
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_dedicated | environmental burden columns | Apply only to attributional situations where allocation is required. Assign exclusive operations and embodied material to their actual recipient first, then subdivide actually or by justified virtual subdivision. Record inaccessible data and potential distortion; allocation and substitution are not freely interchangeable choices. | ilcd-attributional-allocation |\n| allocation_causal | remaining environmental exchanges | Determine the physical causality separately for each remaining exchange. Dedicated wax/dye/wick stay with their recipient; heating, cooling, mould occupation, lighting and storage may have different determining drivers. Time alone or shared product mass is not automatically causal. Preserve failures, tests and losses in the responsible cohort. | ilcd-attributional-allocation |\n| allocation_residual | genuinely joint residual inventory | Only after the preceding steps, allocate genuine residual joint burdens by contemporaneous actual market value of actual co-functions at one common process gate in their real state and amount. Remove later transport/conditioning/packing from downstream prices. Document prices, state and period; no fixed share, energy-value proxy for candle function or QFD burn-performance split. Reconcile allocated plus retained vectors to the original total. | ilcd-attributional-allocation |\n| allocation_physical | all gross physical V | Do not scale down actual inputs, waste, gas emissions, repairs, replacements or heat-carrier returns by economic/service/stock environmental shares. Gross V retains its actual gate and true Q or original Qc. Internal wax reuse has no avoided-production credit. Waste price is not proof of coproduct status; each real treatment has one provider, with whole mixed waste and measured origin partitions non-additive. | ilcd-attributional-allocation |\n\n"
@@ -1519,11 +1519,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79595
+              offset: 79439
               line: 960
               column: 1
             end:
-              offset: 79635
+              offset: 79479
               line: 960
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1549,15 +1549,15 @@ normative_context:
               line: 13
               column: 1
           markdown: "# Unscented cast paraffin pillar candles: complete manufacture and first release\n\nThis method covers only complete unscented cylindrical paraffin candles with cotton wicks and actual colour formulation, formed by mould pouring. All rules inherit that scope, the first-release gate, source limitations and actual-cohort accounting. Glitter/adhesive-coated decorative pillars marked not for burning are excluded. Numeric operating or performance defaults are not supplied.\n\n"
-    - unit_id: "normative_94533"
+    - unit_id: "normative_94377"
       family: "validation"
       span:
         start:
-          offset: 94533
+          offset: 94377
           line: 1005
           column: 1
         end:
-          offset: 96778
+          offset: 96622
           line: 1015
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_whole | finished_candle | Require complete unscented paraffin body, actual cotton wick and all installed functional parts after casting/finishing and actual declared inspection. Do not substitute bulk wax, wax/soy blend, flame-free product or purchased finished candle plus packaging for the selected manufacture. Check every qualifier and actual source limitation, including the manufacturer's explicit exclusion of glitter/adhesive decorative variants from burning. | stillwater-unscented-pillars; yide-pillar-production; igi-candle-waxes |\n| validate_q | all inventory rows | Check unique first-release Q, inclusion of qualified closing FG once, excluded destructive prerelease specimens, measured whole mass, original Qc and Q=0 treatment. Verify raw collection has no division, and normalization occurs once only. Returns, reinspection and delivery create no new Q. |  |\n| validate_gates | physical and environmental ledgers | Require independent manufacturing/FG/combined balances, raw/WIP inherited vectors, each packaging equation, every species/source/phase/medium and relevant element check. Retain gross waste/emissions/repair/carrier returns independently from environmental allocation. Actual new F cannot be deducted as X. Unknown history or unmeasured required species remains an unresolved finding. |  |\n| validate_native | UUID-bearing exchanges | Recheck whole native record and exact property-to-unit chain, official Chinese basename and every card restriction. A correct family identity never waives material, route, grade, media, geography or supplier compatibility. Broad ancillary aliases are not evidence for pure chemical, isotope, default density or different state. |  |\n| validate_allocation | environmental attribution | Check exclusive assignment/subdivision, exchange-specific determining causality, then genuine residual common-gate contemporaneous market value and vector conservation. No arbitrary physical/economic choice or automatic recycling credit. Engineering syntax checks do not approve the scientific method, translation, classification mapping or publication. | ilcd-attributional-allocation |\n\n"
@@ -1577,11 +1577,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 94533
+              offset: 94377
               line: 1005
               column: 1
             end:
-              offset: 94555
+              offset: 94399
               line: 1005
               column: 23
           text: "## 9. Validation Rules"
@@ -1611,271 +1611,271 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_complete"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 11569
+          offset: 11530
           line: 85
           column: 1
         end:
-          offset: 12018
+          offset: 11979
           line: 85
           column: 450
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 12019
+          offset: 11980
           line: 86
           column: 1
         end:
-          offset: 12399
+          offset: 12360
           line: 86
           column: 381
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_q"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 12400
+          offset: 12361
           line: 87
           column: 1
         end:
-          offset: 12783
+          offset: 12744
           line: 87
           column: 384
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_stocks"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 12784
+          offset: 12745
           line: 88
           column: 1
         end:
-          offset: 13364
+          offset: 13325
           line: 88
           column: 581
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_services"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 13365
+          offset: 13326
           line: 89
           column: 1
         end:
-          offset: 13795
+          offset: 13756
           line: 89
           column: 431
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 13796
+          offset: 13757
           line: 90
           column: 1
         end:
-          offset: 14724
+          offset: 14685
           line: 90
           column: 929
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_phases"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 14725
+          offset: 14686
           line: 91
           column: 1
         end:
-          offset: 15207
+          offset: 15168
           line: 91
           column: 483
     - pointer: "/system_boundary/rules/7"
       rule_id: "boundary_exhaust"
       identity_kind: "explicit"
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 15208
+          offset: 15169
           line: 92
           column: 1
         end:
-          offset: 15744
+          offset: 15705
           line: 92
           column: 537
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_dedicated"
       identity_kind: "explicit"
-      unit_id: "normative_79595"
+      unit_id: "normative_79439"
       source_span:
         start:
-          offset: 79708
+          offset: 79552
           line: 964
           column: 1
         end:
-          offset: 80129
+          offset: 79973
           line: 964
           column: 422
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_79595"
+      unit_id: "normative_79439"
       source_span:
         start:
-          offset: 80130
+          offset: 79974
           line: 965
           column: 1
         end:
-          offset: 80567
+          offset: 80411
           line: 965
           column: 438
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_79595"
+      unit_id: "normative_79439"
       source_span:
         start:
-          offset: 80568
+          offset: 80412
           line: 966
           column: 1
         end:
-          offset: 81109
+          offset: 80953
           line: 966
           column: 542
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_79595"
+      unit_id: "normative_79439"
       source_span:
         start:
-          offset: 81110
+          offset: 80954
           line: 967
           column: 1
         end:
-          offset: 81603
+          offset: 81447
           line: 967
           column: 494
     - pointer: "/validation_rules/0"
       rule_id: "validate_whole"
       identity_kind: "explicit"
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 94628
+          offset: 94472
           line: 1009
           column: 1
         end:
-          offset: 95181
+          offset: 95025
           line: 1009
           column: 554
     - pointer: "/validation_rules/1"
       rule_id: "validate_q"
       identity_kind: "explicit"
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 95182
+          offset: 95026
           line: 1010
           column: 1
         end:
-          offset: 95514
+          offset: 95358
           line: 1010
           column: 333
     - pointer: "/validation_rules/2"
       rule_id: "validate_gates"
       identity_kind: "explicit"
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 95515
+          offset: 95359
           line: 1011
           column: 1
         end:
-          offset: 95958
+          offset: 95802
           line: 1011
           column: 444
     - pointer: "/validation_rules/3"
       rule_id: "validate_native"
       identity_kind: "explicit"
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 95959
+          offset: 95803
           line: 1012
           column: 1
         end:
-          offset: 96336
+          offset: 96180
           line: 1012
           column: 378
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 96337
+          offset: 96181
           line: 1013
           column: 1
         end:
-          offset: 96776
+          offset: 96620
           line: 1013
           column: 440
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 10446
+          offset: 10407
           line: 70
           column: 1
         end:
-          offset: 10467
+          offset: 10428
           line: 70
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_10446"
+      unit_id: "normative_10407"
       source_span:
         start:
-          offset: 10495
+          offset: 10456
           line: 74
           column: 1
         end:
-          offset: 11496
+          offset: 11457
           line: 81
           column: 171
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79595"
+      unit_id: "normative_79439"
       source_span:
         start:
-          offset: 79595
+          offset: 79439
           line: 960
           column: 1
         end:
-          offset: 79635
+          offset: 79479
           line: 960
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_94533"
+      unit_id: "normative_94377"
       source_span:
         start:
-          offset: 94533
+          offset: 94377
           line: 1005
           column: 1
         end:
-          offset: 94555
+          offset: 94399
           line: 1005
           column: 23
 projection_metadata:
@@ -1885,5 +1885,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a16679b6643c07c99110ff33096a12977810d6e9e6bb227b8b84caf87f8bc436"
-  generated_content_sha256: "sha256:b8c88ac80d239a896b42084539829f39a2dd16b18f68da3df891907eddb4a777"
+    sha256: "sha256:65290afdd95ee1ac37e5501d9f7866dda41387902fc9d3e289218ce74a169ce2"
+  generated_content_sha256: "sha256:f62cc7276128c356fd1868644a8da4883ad73451c89d42edb70b382746ff4ab8"

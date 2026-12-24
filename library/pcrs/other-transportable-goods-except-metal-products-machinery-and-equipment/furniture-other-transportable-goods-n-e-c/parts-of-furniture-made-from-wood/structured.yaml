@@ -399,8 +399,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "4f1a3f30-7b3b-11dd-ad8b-0800200c9a66"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Conditional actual road movement of sawn stock, connectors and supplies; separate any materially different real leg/provider. No second freight where incoming provider already includes it. Native Product is road freight service, production mix at plant, native mass*distance in kg*km; no fixed truck, fuel, load, route or geography. Keep each actual leg, gross transported wet cargo including packaging, distance, load/empty return and provider boundary; supplier-included freight is not procured twice. Convert t*km to kg*km by 1000 only when truly recorded on that basis; no default distance or load."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Conditional actual road movement of sawn stock, connectors and supplies; separate any materially different real leg/provider. No second freight where incoming provider already includes it. Native Product is road freight service, production mix at plant, transport work in kg*km; no fixed truck, fuel, load, route or geography. Keep each actual leg, gross transported wet cargo including packaging, distance, load/empty return and provider boundary; supplier-included freight is not procured twice. Convert t*km to kg*km by 1000 only when truly recorded on that basis; no default distance or load."
           amount:
             expression: "A / Q; determine attributed A after original-unit conversion; use the sole quotient in section 8."
             value_mode: "calculated_value"
@@ -2022,7 +2022,7 @@ data_sources:
     used_for: "Attributional allocation-required situations only: subdivision/virtual subdivision, exchange-specific determining physical causality, then residual common-gate actual-state market value; 100% accounting and recycling limitations. No consequential substitution, fixed shares or automatic waste credit."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4549283b0d87eb0eaa6c7403b3a3149867a20cb4a8022f55337de11ef30a6e3e"
+  source_sha256: "sha256:7bc7b37450bd79df63447355b4ccf01acc8b2bf751282e1f61b7b1eb211ea130"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7842"
@@ -2073,15 +2073,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_118702"
+    - unit_id: "normative_118714"
       family: "allocation"
       span:
         start:
-          offset: 118702
+          offset: 118714
           line: 1258
           column: 1
         end:
-          offset: 121142
+          offset: 121154
           line: 1268
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_framework | all burden vectors | Use attributional modelling only in situations actually requiring allocation under the cited ILCD scope. First assign dedicated operations/materials and subdivide physically or virtually by actual function. A woodturning manufacturer page supports route, not LCA allocation or a fixed share. | `ilcd-attributional-2010` |\n| allocation_causality | each still-shared exchange | For each remaining exchange identify a determining physical causal relation, with evidence and sensitivity. Material embodiment, electricity load/time, occupied storage capacity/time and transport limiting mass/volume may differ; no blanket mass/time rule and no arbitrary physical/economic choice. Keep causal driver and burden vector separate from full physical gross mass. | `ilcd-attributional-2010` |\n| allocation_residual | genuinely residual common process | Only if subdivision and exchange-specific causality leave a justified residual, allocate that residual at the same actual process gate and contemporary market value in each actual state/quality/quantity. Trace back later packing, conditioning and transport to that gate. Document units/currency/time, sensitivity and total-vector conservation; no fixed ratio. | `ilcd-attributional-2010` |\n| allocation_failures | manufacture and treatment | Keep ordinary manufacturing rejects, breakage, samples, emissions and their handling/treatment burdens with the relevant manufacturing cohort even when exported/sold. T_other is permitted only for a real distinct other cohort/function and a justified one-time allocation/handover with counterpart receipt. Waste sales alone are not that evidence; recycling/true-joint-process provisions need an explicit applicable review, not automatic credit. | `ilcd-attributional-2010` |\n| allocation_service | original cohort H and assets | Attribute only actual service over H to original cohort Q_H. Performed storage/handling/maintenance service is retained despite closing FG; carry forward only unused unassigned service/charge. Separate full physical asset stocks from actual service burden, with measured usage, new/old/repaired parts and fluids, remaining vector and no fixed life or one whole machine per kg. Stock-corrected consumption is not corrected a second time. | `ilcd-attributional-2010` |\n\n"
@@ -2101,11 +2101,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 118702
+              offset: 118714
               line: 1258
               column: 1
             end:
-              offset: 118742
+              offset: 118754
               line: 1258
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2121,15 +2121,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_146479"
+    - unit_id: "normative_146491"
       family: "validation"
       span:
         start:
-          offset: 146479
+          offset: 146491
           line: 1313
           column: 1
         end:
-          offset: 150880
+          offset: 150892
           line: 1324
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validation_identity | reference and every card | Match complete native name/synonyms/comments, CAS when meaningful, material/phase/form/route/grade/geography/compartment/type and every property before binding. UUID has no dataset-version suffix in canonical content; exact versions are external identity evidence. Wrong raw-wood/whole-furniture core references are blocking. Auxiliary/provider/quantity gaps remain explicit and do not fabricate a core identity hold. | `richman-unfinished-leg`; `drewbak-components` |\n| validation_reference | finished_leg and collection | There is one complete Product reference output linked by finished_leg, measured kg and unique first release. Counts require each actual same-configuration net complete-leg mass with moisture/calibration, never a guessed item kg or secondary property/density. Item(s) and item mean factor1 count only; this PCR does not change to an area or count denominator. | `usda-wood-handbook-2021` |\n| validation_normalization | all inventory rows | Preserve unnormalised raw records, conversions and allocation before the sole quotient. Burden rows use attributed A; gross cards use full V as A with no stock/economic correction, automatic provider multiplication or second credit. Q=0 retains all real load and has no per-unit result. Service uses original Q_H over H. | `ilcd-attributional-2010` |\n| validation_balance | manufacture FG and consolidated | Independently reconcile full physical mass, water and relevant elements, including moisture gain/loss, wood-biogenic, oil/packaging fossil and ambient carbon. Distinguish free/sorbed water and actual structural/reaction water; one residual cannot fit two unknowns, and no dry-machining reaction is presumed. COD/VOC/dust/element totals do not specify molecules. No whole-air aggregate plus species double count. | `usda-wood-handbook-2021` |\n| validation_packaging | each material P I ER S EO W | Each real packaging material has separate six-direction cards and complete wet opening/closing empty/attached-WIP/FG/reusable stocks. Repair/new water X terms remove only genuine flow overlap. If a real mixed outlet exists, its one Waste exchange replaces external component-W cards while all W source pools remain traceable. Internal reuse cancels; whole article/component sums and treatment/provider each occur once. F_in/F_out are independently observed true increments; X is only a matched duplicate of an OTHER actual same-side flow. Neither stock nor the opposite side nor card presence permits X; no retained influx is cancelled against full wet closing stock. Verify article identity or auditable batch membership, this boundary/original cohort, actual prior outward S/EO and linked return receipt with necessary earlier-period/offsite custody evidence before accepting ER. Previous use, burden handover, the same UUID/material or equal mass is insufficient; independently measured returned wet mass/state may differ. Proven first non-purchased/replacement ingress requires its own atomic I event and the complete cp_packaging Amount/collection chain. Unresolved history or paid/non-purchased status retains one full measured provisional atomic whole-article F_in and an explicit classification gap requiring resolution to one P/I/ER category before dataset acceptance, never a fabricated return, purchase or zero. I, qualified ER, P and provisional F_in are mutually exclusive; other repair/material/water F terms and contained constituents do not duplicate the whole receipt. Reclassification moves the one event without duplicated inlet/provider or deletion against closing stock. Verify inherited manufacture/service history, one burden handover, supplier-included scope and distinct incremental actual service; preserve performed original-cohort services and genuinely unused remaining vectors separately, with the sole original Q_H quotient. | `ilcd-attributional-2010` |\n| validation_uncertainty | all foreground data | Unknown means collect/review with explicit bounds, not pass or zero. Retain missing core evidence as an applicability hold; actual site/provider/auxiliary data require collection. Engineering checks establish declared consistency only, not scientific approval, translation review, classification coverage or publication. | `ilcd-attributional-2010` |\n\n"
@@ -2149,11 +2149,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 146479
+              offset: 146491
               line: 1313
               column: 1
             end:
-              offset: 146501
+              offset: 146513
               line: 1313
               column: 23
           text: "## 9. Validation Rules"
@@ -2251,144 +2251,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_framework"
       identity_kind: "explicit"
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 118815
+          offset: 118827
           line: 1262
           column: 1
         end:
-          offset: 119182
+          offset: 119194
           line: 1262
           column: 368
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causality"
       identity_kind: "explicit"
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 119183
+          offset: 119195
           line: 1263
           column: 1
         end:
-          offset: 119642
+          offset: 119654
           line: 1263
           column: 460
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 119643
+          offset: 119655
           line: 1264
           column: 1
         end:
-          offset: 120092
+          offset: 120104
           line: 1264
           column: 450
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_failures"
       identity_kind: "explicit"
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 120093
+          offset: 120105
           line: 1265
           column: 1
         end:
-          offset: 120619
+          offset: 120631
           line: 1265
           column: 527
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_service"
       identity_kind: "explicit"
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 120620
+          offset: 120632
           line: 1266
           column: 1
         end:
-          offset: 121140
+          offset: 121152
           line: 1266
           column: 521
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 146574
+          offset: 146586
           line: 1317
           column: 1
         end:
-          offset: 147093
+          offset: 147105
           line: 1317
           column: 520
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 147094
+          offset: 147106
           line: 1318
           column: 1
         end:
-          offset: 147537
+          offset: 147549
           line: 1318
           column: 444
     - pointer: "/validation_rules/2"
       rule_id: "validation_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 147538
+          offset: 147550
           line: 1319
           column: 1
         end:
-          offset: 147938
+          offset: 147950
           line: 1319
           column: 401
     - pointer: "/validation_rules/3"
       rule_id: "validation_balance"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 147939
+          offset: 147951
           line: 1320
           column: 1
         end:
-          offset: 148437
+          offset: 148449
           line: 1320
           column: 499
     - pointer: "/validation_rules/4"
       rule_id: "validation_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 148438
+          offset: 148450
           line: 1321
           column: 1
         end:
-          offset: 150478
+          offset: 150490
           line: 1321
           column: 2041
     - pointer: "/validation_rules/5"
       rule_id: "validation_uncertainty"
       identity_kind: "explicit"
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 150479
+          offset: 150491
           line: 1322
           column: 1
         end:
-          offset: 150878
+          offset: 150890
           line: 1322
           column: 400
   diagnostics:
@@ -2418,26 +2418,26 @@ normative_context:
           column: 179
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_118702"
+      unit_id: "normative_118714"
       source_span:
         start:
-          offset: 118702
+          offset: 118714
           line: 1258
           column: 1
         end:
-          offset: 118742
+          offset: 118754
           line: 1258
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_146479"
+      unit_id: "normative_146491"
       source_span:
         start:
-          offset: 146479
+          offset: 146491
           line: 1313
           column: 1
         end:
-          offset: 146501
+          offset: 146513
           line: 1313
           column: 23
 projection_metadata:
@@ -2447,5 +2447,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4549283b0d87eb0eaa6c7403b3a3149867a20cb4a8022f55337de11ef30a6e3e"
-  generated_content_sha256: "sha256:caf160f58e9ffb80adabf4d22e4d9a93faa4dec85fe050edc01a78034f27c9a8"
+    sha256: "sha256:7bc7b37450bd79df63447355b4ccf01acc8b2bf751282e1f61b7b1eb211ea130"
+  generated_content_sha256: "sha256:469f1093b1d3427564ad08276f52ed6da48a93c476fc878c73ea23e1e023ac11"

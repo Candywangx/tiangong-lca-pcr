@@ -58,7 +58,7 @@ item is the display alias for public Item(s). All inventory and collection denom
 | geometry | reference configuration | Area `93a60a56-a3c8-19da-a746-0800200c9a66` | m2 | Retain measured deck area with surveyed length/width by defined geometry, span and interface records; these are qualifiers, not inventory output normalization. |
 | electricity_basis | lv_power; mv_power | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve energy reference property. Use exact 3.6 MJ/kWh; retain supply voltage/country. |
 | liquid_basis | concrete; mains_water; river_water; washwater | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Measure volumes; only use measured density for actual material/state when converting mass. Diesel is a mass row; measured litres require actual density. |
-| freight_basis | road_freight | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | t*km | Actual cargo tonnes times actual leg kilometres, per declared reference flow; not a reference-product mass. |
+| freight_basis | road_freight | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` | t*km | Actual cargo tonnes times actual leg kilometres, per declared reference flow; not a reference-product mass. |
 
 ## 5. System Boundary
 
@@ -755,10 +755,10 @@ Only collected washwater crossing the waste boundary; meter volume and solids/al
 
 ###### freight transport (`road_freight`)
 
-Only the actual supplied road-freight legs, at the declared transport-service supply boundary, not included by upstream products; retain route, cargo, load and empty-return evidence. The public mass*distance property has kg*km as reference unit and t*km = 1000 kg*km; collect cargo tonnes times distance in km. Distinguish off-site waste transport and other transport modes; add other compatible identities as needed.
+Only the actual supplied road-freight legs, at the declared transport-service supply boundary, not included by upstream products; retain route, cargo, load and empty-return evidence. The public mass*distance property has t*km as reference unit and t*km = 1000 kg*km; collect cargo tonnes times distance in km. Distinguish off-site waste transport and other transport modes; add other compatible identities as needed.
 
 - Selected flow: freight transport `4f1a3f30-7b3b-11dd-ad8b-0800200c9a66`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / t*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / t*km
 - Amount rule: Actual attributable exchange from cp_transport; preserve physical state/unit and no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

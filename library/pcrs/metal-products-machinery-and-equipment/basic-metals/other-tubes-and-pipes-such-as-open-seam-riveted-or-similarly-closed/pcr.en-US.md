@@ -52,8 +52,8 @@ Product and gate — `reference_product_flow`
 |---|---|---|---|---|
 | `reference_product_mass` | Reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net conforming, unpackaged product mass after inspection and normalize all exchanges to 1 kg. |
 | `material_and_waste_mass` | Materials and wastes | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh purchased materials and each segregated waste stream; retain source records and moisture or solution-state qualifications. |
-| `gas_volume` | Purchased gases | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Meter each gas separately and declare pressure, temperature, composition or purity, and volume basis. |
-| `electricity_energy` | Alternating current | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Meter electricity by process; preserve the native meter unit and document conversion to MJ. |
+| `gas_volume` | Purchased gases | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Meter each gas separately and declare pressure, temperature, composition or purity, and volume basis. |
+| `electricity_energy` | Alternating current | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Meter electricity by process; preserve the native meter unit and document conversion to MJ. |
 
 ## 5. System Boundary
 
@@ -114,7 +114,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 This atomic exchange crosses the named process boundary and is quantified using the stated amount rule.
 
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter electricity used for cutting, edge preparation, roll forming, straightening, and forming-line auxiliaries, then normalize to conforming output.
 - Inclusion condition: Always include electricity consumed by the preparation and forming process.
 - Value mode: Foreground record (`foreground_record`)
@@ -254,7 +254,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 This atomic exchange crosses the named process boundary and is quantified using the stated amount rule.
 
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter electricity used by riveting, pressing, caulking, seam-closing equipment, and closure-line auxiliaries.
 - Inclusion condition: Include only when a mechanical closure process is performed; exclude for open-seam release.
 - Value mode: Foreground record (`foreground_record`)
@@ -344,7 +344,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 This atomic exchange crosses the named process boundary and is quantified using the stated amount rule.
 
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Meter electricity used for applicable conditioning, rinsing, straightening, inspection, finishing, and release activities.
 - Inclusion condition: Always include electricity consumed by the release process; document which optional operations occurred.
 - Value mode: Foreground record (`foreground_record`)

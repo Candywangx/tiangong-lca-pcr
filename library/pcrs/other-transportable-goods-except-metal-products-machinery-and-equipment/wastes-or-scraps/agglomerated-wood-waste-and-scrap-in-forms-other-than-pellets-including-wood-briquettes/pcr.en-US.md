@@ -103,7 +103,7 @@ The following cards are external exchanges of the two bounded processes. Prepara
 One actual road freight service by a 30-ton diesel truck. Native mixed-production/road identity fixes that truck type; other truck sizes/modes require different verified identities. Record gross transported load, distance, utilisation and empty-return allocation; provider includes its own fuel/emissions so do not duplicate them as plant exchanges.
 
 - Selected flow: Road freight transport service `9425f2bf-e734-4884-be1b-645473a3e82d`
-- Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km
+- Flow property / unit: Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` / kg*km
 - Amount rule: Use the sole section 8 result x_jc for this exchange from cp_supply; retain unnormalised raw records and do not divide again.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

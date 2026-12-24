@@ -185,8 +185,8 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "23859e16-623e-4ece-8994-d9af546ba56c"
-          property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km"
-          description: "Conditional: use only when this service crosses the selected upstream handover and is not already in the bone provider. A same-site separation has no invented truck leg. Native refrigerated lorry service describes collection/slaughterhouse-to-plant-gate transport and a global industry-average interface. Its illustrative200km/0.2t-km is an expert estimate, never a site default. Exact reference is mass*distance in kg*km; t-km converts by1000. Record actual payload, route, distance, temperature service and provider, including empty-trip responsibility; do not duplicate provider fuel/refrigerant burdens in foreground."
+          property_unit: "Goods transport (mass*distance) 838aaa20-0117-11db-92e3-0800200c9a66 / kg*km"
+          description: "Conditional: use only when this service crosses the selected upstream handover and is not already in the bone provider. A same-site separation has no invented truck leg. Native refrigerated lorry service describes collection/slaughterhouse-to-plant-gate transport and a global industry-average interface. Its illustrative200km/0.2t-km is an expert estimate, never a site default. Report goods transport in kg*km; t-km converts by1000. Record actual payload, route, distance, temperature service and provider, including empty-trip responsibility; do not duplicate provider fuel/refrigerant burdens in foreground."
           amount:
             expression: "N / Qc; take the calculated result once."
             value_mode: "calculated_value"
@@ -1691,7 +1691,7 @@ data_sources:
     used_for: "Corroborates the frozen 2025 raw-bone inclusion and neighbouring exclusions; does not change the frozen classification inventory or approve the narrower method."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e9f5396fd12ea7e4f71b44077bf5bfc5798991e16cec1d9a570720b9a13426cd"
+  source_sha256: "sha256:aa874b157103caa32df630484d35b7f5dca969740544e0f20568cdbc0374b6f4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7722"
@@ -1742,15 +1742,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_73359"
+    - unit_id: "normative_73367"
       family: "allocation"
       span:
         start:
-          offset: 73359
+          offset: 73367
           line: 947
           column: 1
         end:
-          offset: 75605
+          offset: 75613
           line: 957
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_scope | all processes | Use this hierarchy only for attributional situations requiring allocation. Industrial source descriptions do not establish LCA allocation or a default economic share. Describe the actual animal/meat/bone functions and their common interface before allocating upstream burdens. | ilcd-allocation-2010 |\n| allocation_subdivide | all inventory rows | First directly assign dedicated collection, species-specific sorting, cooling and cleaning using actual submeter/job records and physical or virtual subdivision. Keep the complete common process inventory; retain residual and Q0 activity explicitly rather than selecting only successful shifts. | ilcd-allocation-2010 |\n| allocation_causality | all inventory rows | For each remaining exchange identify and evidence the determining physical causal relationship with each co-function. Cooling heat load and duration may jointly determine one service; cleaning event/soiling may determine another. Mass, time, protein, energy or animal count is not automatically causal merely because available. One criterion need not apply to all exchanges. | ilcd-allocation-2010 |\n| allocation_residual | all inventory rows | Only genuinely unresolved common-process burden proceeds to market-value allocation. Use contemporaneous values of the actual co-functions at the SAME common process gate and actual state; document quantity, price, period, treatment of paid services and sensitivity. Do not combine raw bone prices with downstream meat/gelatine prices at different gates. If the basis is unavailable or unsuitable, preserve an explicit unresolved allocation rather than inventing a ratio or zero. | ilcd-allocation-2010 |\n| allocation_no_credit | all processes | Internal raw-bone transfers, returned packaging and recirculated water cancel only within their physical interfaces. They do not create extra production, substitute products, avoided disposal credits or a second upstream provider. Waste treatment is linked to the actual treatment provider and mass once; retained bone carbon is not an automatic negative emission. | ilcd-allocation-2010 |\n\n"
@@ -1770,11 +1770,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 73359
+              offset: 73367
               line: 947
               column: 1
             end:
-              offset: 73399
+              offset: 73407
               line: 947
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1790,15 +1790,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_94748"
+    - unit_id: "normative_94756"
       family: "validation"
       span:
         start:
-          offset: 94748
+          offset: 94756
           line: 1006
           column: 1
         end:
-          offset: 96690
+          offset: 96698
           line: 1017
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | released_bone | Exactly one linked first-release Product output defines1kg wet reference; its core UUID, property, unit, bovine nonfood scope and both languages agree. A true discarded Waste cannot be its substitute. | un-cpc3-2025; ec-animal-by-products |\n| validate_boundary | all processes | Verify raw terminal and actual handover before accepting the method; preserve upstream animal/meat burdens and exclude deep conversion. Permission failures affect qualified destination/Q, not actual load retention. | ilcd-allocation-2010 |\n| validate_accounting | all inventory rows | Check unique Q, original Qc, Q0, unnormalized collection, single N/Qc, full raw/WIP/FG inheritance and all three physical gates. No shrinking gross wastes or emissions by allocation, no second H divisor, no hidden actual F deducted as X. | ilcd-allocation-2010 |\n| validate_atomic | all inventory rows | Require a specific atomic identity, native unit and linked protocol/source context for every actual exchange including new inputs not in the initial list. Do not hide actual inputs, emissions or residues in other/zero/aggregate cards; alternatives need a documented non-additive bridge. | ilcd-allocation-2010 |\n| validate_pack_species | all inventory rows | Verify each packaging equation and actual molecular species/media independently from total wet mass and element balances. Never convert COD/TN/TOC directly to a molecule or fit two unknowns from one residual. | ilcd-allocation-2010 |\n| validate_missing | all processes | Disclose unavailable provider/auxiliary identities and future site quantities as ordinary data requirements. A genuine unproven core terminal or unresolved method relationship remains a substantive hold; engineering checks do not approve science, translation, mapping or publication. | ilcd-allocation-2010 |\n\n"
@@ -1818,11 +1818,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 94748
+              offset: 94756
               line: 1006
               column: 1
             end:
-              offset: 94770
+              offset: 94778
               line: 1006
               column: 23
           text: "## 9. Validation Rules"
@@ -1959,144 +1959,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_scope"
       identity_kind: "explicit"
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 73472
+          offset: 73480
           line: 951
           column: 1
         end:
-          offset: 73810
+          offset: 73818
           line: 951
           column: 339
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 73811
+          offset: 73819
           line: 952
           column: 1
         end:
-          offset: 74176
+          offset: 74184
           line: 952
           column: 366
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_causality"
       identity_kind: "explicit"
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 74177
+          offset: 74185
           line: 953
           column: 1
         end:
-          offset: 74622
+          offset: 74630
           line: 953
           column: 446
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residual"
       identity_kind: "explicit"
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 74623
+          offset: 74631
           line: 954
           column: 1
         end:
-          offset: 75172
+          offset: 75180
           line: 954
           column: 550
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 75173
+          offset: 75181
           line: 955
           column: 1
         end:
-          offset: 75603
+          offset: 75611
           line: 955
           column: 431
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 94843
+          offset: 94851
           line: 1010
           column: 1
         end:
-          offset: 95122
+          offset: 95130
           line: 1010
           column: 280
     - pointer: "/validation_rules/1"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 95123
+          offset: 95131
           line: 1011
           column: 1
         end:
-          offset: 95400
+          offset: 95408
           line: 1011
           column: 278
     - pointer: "/validation_rules/2"
       rule_id: "validate_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 95401
+          offset: 95409
           line: 1012
           column: 1
         end:
-          offset: 95708
+          offset: 95716
           line: 1012
           column: 308
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 95709
+          offset: 95717
           line: 1013
           column: 1
         end:
-          offset: 96061
+          offset: 96069
           line: 1013
           column: 353
     - pointer: "/validation_rules/4"
       rule_id: "validate_pack_species"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 96062
+          offset: 96070
           line: 1014
           column: 1
         end:
-          offset: 96342
+          offset: 96350
           line: 1014
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_missing"
       identity_kind: "explicit"
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 96343
+          offset: 96351
           line: 1015
           column: 1
         end:
-          offset: 96688
+          offset: 96696
           line: 1015
           column: 346
   diagnostics:
@@ -2126,26 +2126,26 @@ normative_context:
           column: 193
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_73359"
+      unit_id: "normative_73367"
       source_span:
         start:
-          offset: 73359
+          offset: 73367
           line: 947
           column: 1
         end:
-          offset: 73399
+          offset: 73407
           line: 947
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_94748"
+      unit_id: "normative_94756"
       source_span:
         start:
-          offset: 94748
+          offset: 94756
           line: 1006
           column: 1
         end:
-          offset: 94770
+          offset: 94778
           line: 1006
           column: 23
 projection_metadata:
@@ -2155,5 +2155,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e9f5396fd12ea7e4f71b44077bf5bfc5798991e16cec1d9a570720b9a13426cd"
-  generated_content_sha256: "sha256:b002e94f29fb501690dc13216389b5c9f945112b0188398c32d431c119b0bdc5"
+    sha256: "sha256:aa874b157103caa32df630484d35b7f5dca969740544e0f20568cdbc0374b6f4"
+  generated_content_sha256: "sha256:3d73c365ec73da90d345eab5051bc40e87d96637cc1feac47ee3c29a24077f6a"

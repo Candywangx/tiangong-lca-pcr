@@ -55,7 +55,7 @@ Product and gate — Fulfilled by 1 kg of the selected packaged operating-system
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
 | `reference_mass` | Reference product and physical carrier/package components | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure dry net mass at the publisher gate. Exclude secondary shipping and distribution packaging from the reference product, and disclose whether labels, manuals or activation cards are included. |
-| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered electricity by production period and convert kWh to MJ using 1 kWh = 3.6 MJ before normalization. Do not add upstream grid emissions as foreground elementary flows. |
+| `electricity_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electricity by production period and convert kWh to MJ using 1 kWh = 3.6 MJ before normalization. Do not add upstream grid emissions as foreground elementary flows. |
 | `component_mass_balance` | Accepted carrier and retail-package components | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Sum the dry mass of every accepted carrier and package component incorporated into saleable output. Reconcile that sum with finished net product mass and explain labels, coatings, inks, adhesives or other differences. |
 
 ## 5. System Boundary
@@ -97,7 +97,7 @@ Product and gate — Fulfilled by 1 kg of the selected packaged operating-system
 Purchased electrical energy used for release qualification, mastering, carrier replication and package assembly is recorded without adding upstream grid emissions as direct foreground emissions.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered or invoice-reconciled purchased electricity attributable to saleable packaged output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)

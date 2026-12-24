@@ -102,7 +102,7 @@ measurement_rules:
     applies_to: "Electricity"
     required_property_ref:
       name: "Energy"
-      uuid: "f6811440-ee37-11de-8a39-0800200c9a66"
+      uuid: ""
     required_unit: "kWh, MJ"
     rule: "Preserve meter kWh for reconciliation and convert once for an MJ flow using 1 kWh = 3.6 MJ. Match the facility supply interface and metering perimeter."
   - id: fuel_mass
@@ -807,18 +807,18 @@ data_sources:
     used_for: "Attributable scope, data quality, subdivision, physical allocation and documented collection for the declared conversion inventory."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:22d5276a535f59cf8b0d66c77d01183a49e07bcaa9467df9dd6901e04282ec71"
+  source_sha256: "sha256:026d364f19f29eaa92f5ab010046bdf50985672b63af55ef0366e1281f318480"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6803"
+    - unit_id: "normative_6764"
       family: "system_boundary"
       span:
         start:
-          offset: 6803
+          offset: 6764
           line: 58
           column: 1
         end:
-          offset: 11000
+          offset: 10961
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt for a paid final-assembly order of one identifiable new principal assembly set, including the customer's already painted body assembly and prepared powertrain components, at the declared factory final-assembly gate. |\n| starting_condition_role | foreground_boundary |\n| product_classification_scope | Final factory assembly of a new ordinary combustion passenger minivan and first accepted physical handback under continuing customer title. |\n| recursive_input_rule | Attribute a returned, replaced or reissued principal assembly and a repeat check to its original or documented recipient order. Reconcile stock and work in progress across the intake and handback periods and avoid repeating either the component intake or the accepted service. |\n| upstream_dataset_requirement | Maintain physical custody exchanges for the received assemblies and the finished minivan. In the customer's wider vehicle model, link production and delivery of these assemblies once, at their actual received condition. In the conversion inventory include attributable site operations and linked backgrounds for actual provider inputs and assigned waste treatment. |\n| disclosure | Declare the receipt and acceptance gates, title and fee evidence, body coating and assembly completeness, factory fuel movements and actual in-gate consumption, separated utility perimeter, staged and reworked jobs, residual recipients and incomplete measurements. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| b_eligibility | minivan_final_assembly | Join the same order's title terms, consignment receipts, finished vehicle ownership record, separate paid assembly line and first authorized acceptance and handback. Customer-supplied parts with assembler title to the output before delivery, or a purchase of principal inputs by the assembler, disqualify the service. An order with ambiguous ownership or an inseparable sale remains outside the eligible cohort. | unsd-cpc3-2025, magna-voyager-q3-2003, magna-assembly-2024, fisker-magna-2021, nio-jac-2022 |\n| b_incoming_state | minivan_final_assembly | Record the prepared body as already painted at receipt, and record which components arrived attached and which arrived separately. Require substantive assembly of a whole new vehicle. Exclude upstream stamping, body construction, main coating and engine or transmission production, including when such work is on the same campus. Intake or handling of an already complete vehicle is ineligible. | unsd-isic4-2910, eu-car-manufacturing-bemp-2019, unsd-cpc3-passenger-goods |\n| b_gate | assembly_service | Include matched receiving and staging, the final assembly line, internal moves, ordinary contractual completion checks and attributable correction before the first authorized acceptance and physical handback. A signed or equivalent customer release and a physical custody record must identify the same vehicle. Show storage after handback, distribution, in-use fuel and end of life separately. | unsd-cpc3-2025, daimlerchrysler-voyager-2002, ghg-protocol-product-2011 |\n| b_energy | Factory electricity and test fuel | Within the declared gate include directly attributable final-line, in-boundary staging, check and rework energy. Separate coating booths, ovens and unrelated service areas from common meters before attribution. Record the measured in-factory fuel consumed in matched movement or checks. Carry retained fuel as mass in the delivered vehicle and record its transfer without assigning later combustion to the service. Keep standalone regulatory tests and off-site driving outside this gate. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| b_fates | Custody, rework and residuals | Reconcile unused or rejected owner assemblies, sustained work in progress and actual loss separately from complete accepted returns. Document responsibility and destination for each actual waste stream, and link its treatment once where it falls to the service. A continued storage entry is an open stock balance. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
@@ -838,11 +838,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6803
+              offset: 6764
               line: 58
               column: 1
             end:
-              offset: 6824
+              offset: 6785
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -858,15 +858,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29161"
+    - unit_id: "normative_29122"
       family: "allocation"
       span:
         start:
-          offset: 29161
+          offset: 29122
           line: 397
           column: 1
         end:
-          offset: 31131
+          offset: 31092
           line: 405
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| a_direct_shared | Final-line utilities | Use direct meters or traceable order- or line-specific use first. For a meter covering both final assembly and other stages, identify and subtract the independently measured excluded activity and any already assigned submeter quantity. For only the remaining physically linked pool, use measured demand by line or zone and matched hours under comparable operating states. Attribute actual shared base demand with measured load and served time, and retain its unresolved share rather than allocating the plant residual by vehicle count. Verify that the sum of scopes, periods and allocated shares closes to the meter. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| a_custody | Finished minivan, owner stock returns and waste | Assign the conversion inventory to the single paid service. Record the physical vehicle and usable returned stock in the custody balance. Amounts and prices of owner material do not create co-product shares or credits. Attribute handling, documented losses and assigned waste treatment once, using actual responsibility and fate. Assess any independently produced commercial output in a subdivided process before combining results. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n| a_cohort | Pre-release correction and closed unsuccessful orders | Attribute pre-release repeat moves, checks and correction to the original or documented recipient order. Carry open or held work and its resources forward. A closed unsuccessful attempt can add burden only when assigned to the same eligible program, received state, site and comparable release cohort with a documented causal basis. It adds zero accepted service items. List unrelated and unassignable amounts separately, and withhold comparable intensity when a material share is unresolved. | ghg-protocol-product-2011 |\n\n"
@@ -886,11 +886,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29161
+              offset: 29122
               line: 397
               column: 1
             end:
-              offset: 29201
+              offset: 29162
               line: 397
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -906,15 +906,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44515"
+    - unit_id: "normative_44476"
       family: "validation"
       span:
         start:
-          offset: 44515
+          offset: 44476
           line: 439
           column: 1
         end:
-          offset: 46508
+          offset: 46469
           line: 448
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| v_scope_title | Work order and input state | Verify an actual new conventional combustion passenger minivan first manufactured to completion from consigned principal prepared inputs and an already painted body. Verify customer ownership through completed handback and a separately paid conversion line for the same order. Reject provider-owned principal inputs or finished output, a vehicle-sale price, a commercial bus or truck, a used vehicle or a mere custody or check-only activity. | unsd-cpc3-2025, unsd-isic4-2910, unsd-cpc3-passenger-goods, fisker-magna-2021, nio-jac-2022 |\n| v_reference | assembly_service | Require 1 item as the quantitative reference. Reproduce the denominator from verified first accepted handback and payment evidence for unique vehicle identifiers. Reject repeat counts and unresolved titles, fees or acceptance. Keep physical custody mass, service count and price in distinct fields. | unsd-cpc3-2025, magna-voyager-q3-2003 |\n| v_meter_and_cohort | Electricity, custody and resource totals | Verify the identity and received state of each cohort and the matching of metering intervals and earlier attributable work. Check excluded paint or body load, submeter overlap, shared energy evidence, embedded parts, pre-release rework and work-in-progress reconciliation. Material amounts without a supported physical attribution keep the inventory incomplete. | eu-car-manufacturing-bemp-2019, ghg-protocol-product-2011 |\n| v_fuel_and_fates | Finished vehicle, factory fuel and actual residuals | Reproduce net handback mass and actual fuel and material balances. Reject duplicate attribution of retained fuel, later tailpipe emissions, unresolved waste described as credited recovery, false zero and mass inferred from a model catalogue. Confirm actual recipients, indicated supply and flow identities, and unit support. | unsd-cpc3-2025, ghg-protocol-product-2011 |\n\n"
@@ -934,11 +934,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44515
+              offset: 44476
               line: 439
               column: 1
             end:
-              offset: 44537
+              offset: 44498
               line: 439
               column: 23
           text: "## 9. Validation Rules"
@@ -958,206 +958,206 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "b_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 8425
+          offset: 8386
           line: 73
           column: 1
         end:
-          offset: 8975
+          offset: 8936
           line: 73
           column: 551
     - pointer: "/system_boundary/rules/1"
       rule_id: "b_incoming_state"
       identity_kind: "explicit"
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 8976
+          offset: 8937
           line: 74
           column: 1
         end:
-          offset: 9495
+          offset: 9456
           line: 74
           column: 520
     - pointer: "/system_boundary/rules/2"
       rule_id: "b_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 9496
+          offset: 9457
           line: 75
           column: 1
         end:
-          offset: 9995
+          offset: 9956
           line: 75
           column: 500
     - pointer: "/system_boundary/rules/3"
       rule_id: "b_energy"
       identity_kind: "explicit"
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 9996
+          offset: 9957
           line: 76
           column: 1
         end:
-          offset: 10594
+          offset: 10555
           line: 76
           column: 599
     - pointer: "/system_boundary/rules/4"
       rule_id: "b_fates"
       identity_kind: "explicit"
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 10595
+          offset: 10556
           line: 77
           column: 1
         end:
-          offset: 10998
+          offset: 10959
           line: 77
           column: 404
     - pointer: "/allocation_rules/0"
       rule_id: "a_direct_shared"
       identity_kind: "explicit"
-      unit_id: "normative_29161"
+      unit_id: "normative_29122"
       source_span:
         start:
-          offset: 29274
+          offset: 29235
           line: 401
           column: 1
         end:
-          offset: 29995
+          offset: 29956
           line: 401
           column: 722
     - pointer: "/allocation_rules/1"
       rule_id: "a_custody"
       identity_kind: "explicit"
-      unit_id: "normative_29161"
+      unit_id: "normative_29122"
       source_span:
         start:
-          offset: 29996
+          offset: 29957
           line: 402
           column: 1
         end:
-          offset: 30537
+          offset: 30498
           line: 402
           column: 542
     - pointer: "/allocation_rules/2"
       rule_id: "a_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_29161"
+      unit_id: "normative_29122"
       source_span:
         start:
-          offset: 30538
+          offset: 30499
           line: 403
           column: 1
         end:
-          offset: 31129
+          offset: 31090
           line: 403
           column: 592
     - pointer: "/validation_rules/0"
       rule_id: "v_scope_title"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_44476"
       source_span:
         start:
-          offset: 44610
+          offset: 44571
           line: 443
           column: 1
         end:
-          offset: 45194
+          offset: 45155
           line: 443
           column: 585
     - pointer: "/validation_rules/1"
       rule_id: "v_reference"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_44476"
       source_span:
         start:
-          offset: 45195
+          offset: 45156
           line: 444
           column: 1
         end:
-          offset: 45570
+          offset: 45531
           line: 444
           column: 376
     - pointer: "/validation_rules/2"
       rule_id: "v_meter_and_cohort"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_44476"
       source_span:
         start:
-          offset: 45571
+          offset: 45532
           line: 445
           column: 1
         end:
-          offset: 46060
+          offset: 46021
           line: 445
           column: 490
     - pointer: "/validation_rules/3"
       rule_id: "v_fuel_and_fates"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_44476"
       source_span:
         start:
-          offset: 46061
+          offset: 46022
           line: 446
           column: 1
         end:
-          offset: 46506
+          offset: 46467
           line: 446
           column: 446
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 6803
+          offset: 6764
           line: 58
           column: 1
         end:
-          offset: 6824
+          offset: 6785
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6803"
+      unit_id: "normative_6764"
       source_span:
         start:
-          offset: 6852
+          offset: 6813
           line: 62
           column: 1
         end:
-          offset: 8352
+          offset: 8313
           line: 69
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29161"
+      unit_id: "normative_29122"
       source_span:
         start:
-          offset: 29161
+          offset: 29122
           line: 397
           column: 1
         end:
-          offset: 29201
+          offset: 29162
           line: 397
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44515"
+      unit_id: "normative_44476"
       source_span:
         start:
-          offset: 44515
+          offset: 44476
           line: 439
           column: 1
         end:
-          offset: 44537
+          offset: 44498
           line: 439
           column: 23
 projection_metadata:
@@ -1167,5 +1167,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:22d5276a535f59cf8b0d66c77d01183a49e07bcaa9467df9dd6901e04282ec71"
-  generated_content_sha256: "sha256:240d3c56cd2df2afe956178d564202e1f48d698a4054f714374f11bba2321792"
+    sha256: "sha256:026d364f19f29eaa92f5ab010046bdf50985672b63af55ef0366e1281f318480"
+  generated_content_sha256: "sha256:4360ce028538409ccab31fd812a613dacef60e6d2b8fe328c0fc271e99c79e96"

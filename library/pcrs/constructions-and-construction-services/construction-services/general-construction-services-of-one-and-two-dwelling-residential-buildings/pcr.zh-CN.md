@@ -56,7 +56,7 @@ sync_with: pcr.en-US.md
 | `native_units` | 材料及可用退回行 | 实际原生属性 | 实际供应单位 | 按 SKU 保留 Count、Area、Length、Volume 和 Mass。供应及匹配的可用退回须单位和状态相同；不得强制全部转为 Mass。完整供应包不得重复购买其已覆盖组成。 |
 | `conversion_state` | 所有换算行 | 实际相容属性 | 实际目标单位 | 保留原生数量/单位及换算因子/单位/来源；密度换算须采集实际 SKU、交付/安装状态、密度及 density_unit、水分/基准、温度及 temperature_unit。湿质量、干固体、交付松散体积及安装压实体积是不可加和的视图。 |
 | `fuel_energy` | 燃料和电力 | 实际燃料 Volume 或 Mass; 实际电力 Energy | m3 或 kg; kWh | 上游燃料供应不同于物种计算所用实际燃烧量。电力采用总计量供应及出口/临时配电损失，并明确资源责任归属；金额、小时、NCV/GCV 或 Item(s) 不得替代 Energy。 |
-| `freight_work` | 货运 | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` | kg*km | 每程采用实际装载质量 kg 乘实际载货距离 km，识别空返和上游覆盖；不得将住宅数量乘距离当作货运质量。 |
+| `freight_work` | 货运 | 货物运输（质量×距离） `838aaa20-0117-11db-92e3-0800200c9a66` | kg*km | 每程采用实际装载质量 kg 乘实际载货距离 km，识别空返和上游覆盖；不得将住宅数量乘距离当作货运质量。 |
 
 ## 5. 系统边界
 

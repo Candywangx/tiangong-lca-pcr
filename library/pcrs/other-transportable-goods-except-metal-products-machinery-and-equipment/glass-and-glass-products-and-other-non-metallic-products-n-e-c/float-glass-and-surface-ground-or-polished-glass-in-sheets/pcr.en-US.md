@@ -44,7 +44,7 @@ The category does not include tempered or heat-strengthened safety glass, lamina
 | Reference amount | 1000 |
 | Reference product flow | Float glass and surface ground or polished glass, in sheets `1b43024e-16ea-42d2-830d-329c4a2abc3d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
+| Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | glass kind: ordinary clear, low-iron, tinted or opacified; float or surface-ground/polished state; nominal and measured thickness; accepted area and net mass; measured density or declared conversion basis; iron content or applicable light-transmittance specification and test method; online coating present/absent and chemistry/function when present; internal, pre-consumer external and post-consumer cullet fractions; furnace type and fuel/electricity carriers; tin-bath and annealing route; cutting yield; delivered sheet dimensions and packing state; geography; reporting period; factory gate |
 
@@ -554,7 +554,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
 | `validate_identity` | reference product | The product resolves to CPC 3.0 37113 and declares glass kind, applicable surface state, thickness, dimensions, delivery state and online-coating status. | `unsd-cpc-3-0-explanatory-notes-2025`; `unsd-hs-7005` |
-| `validate_reference_flow` | reference flow | Net accepted unpacked output equals 1,000 kg and uses product flow `1b43024e-16ea-42d2-830d-329c4a2abc3d`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200b9a66`, and kg. |  |
+| `validate_reference_flow` | reference flow | Net accepted unpacked output equals 1,000 kg and uses product flow `1b43024e-16ea-42d2-830d-329c4a2abc3d`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |
 | `validate_area_mass` | geometry conversion | Every area-to-mass conversion identifies area, thickness and density; use of 2,500 kg/m3 is limited to the disclosed EN 572-1 conventional soda-lime-silicate calculation value. | `en-572-1-2012` |
 | `validate_optical_iron` | product qualifier | Iron content or applicable light-transmittance evidence is product-group specific and identifies the test/specification method; no category-wide value is inferred. | `en-572-1-2012` |
 | `validate_cullet` | cullet statement | Internal, pre-consumer external and post-consumer cullet masses and fractions are separately reported and reconcile to total dry batch input. | `nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013` |

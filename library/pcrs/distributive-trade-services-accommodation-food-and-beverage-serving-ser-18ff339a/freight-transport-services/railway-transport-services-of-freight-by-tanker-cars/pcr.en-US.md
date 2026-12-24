@@ -39,8 +39,8 @@ The actual reference is one tonne-kilometre of qualified completed rail-tanker f
 | --- | --- |
 | Reference amount | 1 |
 | Reference product flow | Qualified rail tank-car bulk-liquid or gas freight transport work |
-| Reference flow property | mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` |
-| Reference unit group | Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca` |
+| Reference flow property | Goods transport (mass*distance) `838aaa20-0117-11db-92e3-0800200c9a66` |
+| Reference unit group | Units of mass*length `838aaa21-0117-11db-92e3-0800200c9a66` |
 | Reference unit | tkm |
 | Required qualifiers | cargo_compound_composition_phase_hazard_state; tank_car_type_compartments_pressure_temperature; locomotive_consist_and_actual_traction; rail_origin_destination_eligible_segmentdistance_and_actualgrossdistance; actual_eligible_net_cargo_mass_each_segment_and_W_tkm; acceptance_completion_partial_loss_and_heel_rules; actual_thermal_pressure_inerting_vaporreturn_conditions; linehaul_yard_shunting_empty_reposition_failed_duties; tank_terminal_cleaning_previous_next_campaigns; provider_native_cells_cargo_custody_fates; asset_cohort_all_user_useful_life; tkm_native_t_star_km_alias_and_factor1000; actual_species_receiver_uncertainty |
 

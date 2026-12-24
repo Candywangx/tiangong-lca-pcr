@@ -55,7 +55,7 @@ content_maturity: authored_methodology
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
 | net_reference | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 使用经校准的配对毛重/皮重及单独实测的游离水、土和外部物品。Q 为唯一首次验收的净胎体 kg；件数换算须有实测批次质量，不得采用通用单胎重量。 |
-| electric_conversion | site_electricity | Energy `f6811440-ee37-11de-8a39-0800200c9a66` | MJ | 电表 kWh × 3.6 = MJ。Energy 指向能量单位组 93a60a57-a3c8-11da-a746-0800200c9a66（MJ=1；kWh=3.6）。这仅支持计量；实际供方原生属性及系数须独立核实，共用单位组不能推出其属性为净热值。 |
+| electric_conversion | site_electricity | Energy | MJ | 电表 kWh × 3.6 = MJ。Energy 指向能量单位组 93a60a57-a3c8-11da-a746-0800200c9a66（MJ=1；kWh=3.6）。这仅支持计量；实际供方原生属性及系数须独立核实，共用单位组不能推出其属性为净热值。 |
 | raw_conversion | all inventory rows | 行分子 | original unit | 保留原始单位；各分子先换算后归属，仅除以 Q 一次。人员车辆 km 不等于货物 t*km；打包服务不得再次加入同一供方电力/出行。 |
 
 
@@ -129,7 +129,7 @@ content_maturity: authored_methodology
 
 - 选定流：胎体检查用外购电力
 
-- 流属性/单位：Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- 流属性/单位：Energy / MJ
 
 - 数量规则：使用第 8 节对本行原始分子的一次归一化，原始记录见 cp_energy。
 

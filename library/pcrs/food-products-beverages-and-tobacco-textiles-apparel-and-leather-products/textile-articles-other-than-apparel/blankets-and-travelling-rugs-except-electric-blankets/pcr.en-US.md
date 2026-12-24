@@ -38,7 +38,7 @@ Electric blankets and any product incorporating an electrical device or electric
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Blanket `b7478885-d1a2-4ced-9240-4737fc0b8020` |
+| Reference product flow | Blanket `e26ce9c0-4486-48c4-9483-c4d23b48df03` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
@@ -527,9 +527,9 @@ Verify the finished paper label and its printing boundary. Count included ink, a
 
 This is the declared reference product after final inspection, at dry net mass and with its packaging state separately disclosed.
 
-Output measurement — measured dry net mass of quality-released blanket output.
+Output measurement — measured dry net mass of quality-released blanket output. Use the selected flow for the conventional woven household blanket at plant. Verify a separate match for other constructions or uses.
 
-- Selected flow: Blanket `b7478885-d1a2-4ced-9240-4737fc0b8020`
+- Selected flow: Blanket `e26ce9c0-4486-48c4-9483-c4d23b48df03`
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
@@ -595,7 +595,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_reference_identity` | reference flow | Require flow UUID `b7478885-d1a2-4ced-9240-4737fc0b8020`, public state 100 Product flow evidence, exact CPC 27110 scope, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `un-stats-cpc-3-2025` |
+| `validate_reference_identity` | reference flow | For a conventional woven and finished household blanket, require flow UUID `e26ce9c0-4486-48c4-9483-c4d23b48df03`. For a different construction or a travelling rug, verify a matching product flow before binding. Require public state 100 Product flow evidence, CPC 27110 coverage, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg. | `un-stats-cpc-3-2025` |
 | `validate_required_qualifiers` | reference product metadata | Fail completeness when any required qualifier is missing or when the product contains an electrical device or circuit. | `eu-ecolabel-textiles-2014` |
 | `validate_atomic_inventory` | process inventory | Require each inventory card to represent one exchange, retain only a directly verified UUID, and preserve an explicit unresolved reason for every UUID-free row. | `iso-14048-2002` |
 | `validate_process_route` | process boundary | Require all required processes and every applicable conditional operation; reconcile outsourced operations to linked datasets. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |

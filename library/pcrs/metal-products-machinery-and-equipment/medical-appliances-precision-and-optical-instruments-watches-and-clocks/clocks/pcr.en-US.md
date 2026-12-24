@@ -56,7 +56,7 @@ Product and gate — The mass of conforming complete clocks released by `final_c
 | --- | --- | --- | --- | --- |
 | `reference_clock_mass` | reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net mass of conforming complete clocks after calibration and testing and before sales packaging; exclude pallets, reusable transport items, and sales packaging from the reference-product mass. |
 | `component_mass_normalization` | clock movement, clock case, analog clock dial, and included battery | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg | Record each received component separately by mass and divide the accepted batch quantity by the conforming complete-clock mass from the same batch. |
-| `electricity_energy_conversion` | assembly electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ before normalization; do not add upstream grid emissions as foreground elementary flows. |
+| `electricity_energy_conversion` | assembly electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh in raw records and convert to MJ using 1 kWh = 3.6 MJ before normalization; do not add upstream grid emissions as foreground elementary flows. |
 | `defect_mass_consistency` | defective complete clock waste | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/kg | Weigh rejected complete clocks before dismantling or rework; do not combine component scrap, packaging waste, or mixed manufacturing waste with this row. |
 
 ## 5. System Boundary
@@ -160,7 +160,7 @@ Record one new button-cell battery only when it is physically supplied with the 
 Electricity crosses the foreground boundary through assembly-line, calibration-bench, test-rig, and directly attributable support loads. Grid mix, voltage, geography, losses, and meter allocation must be declared.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
-- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
+- Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity attributable to the assembly batch, converted from kWh to MJ and normalized to conforming output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)

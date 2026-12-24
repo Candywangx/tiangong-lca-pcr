@@ -125,10 +125,10 @@ Only actual diesel use in collection, on-board compaction, queueing, return trav
 
 ###### Metered received electricity (`electricity`)
 
-Conditional actual meter point, declared voltage, Seattle supply geography and provider boundary. The Chinese grid mix candidate is not a Seattle identity. Metered electrical energy uses Technical flow property Energy `f6811440-ee37-11de-8a39-0800200c9a66`, with MJ/kWh in Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`. This is the measurement basis only: the unresolved supplier flow needs its own native property verification; sharing an energy unit group does not establish net calorific value. Separate on-site generation from received electricity and charge it once through its verified generating process. Name another voltage/supply as its own atomic exchange if present.
+Conditional actual meter point, declared voltage, Seattle supply geography and provider boundary. The Chinese grid mix candidate is not a Seattle identity. Record metered electrical energy in MJ or kWh using Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`. This is the measurement basis only: the unresolved supplier flow needs its own native property verification; sharing an energy unit group does not establish net calorific value. Separate on-site generation from received electricity and charge it once through its verified generating process. Name another voltage/supply as its own atomic exchange if present.
 
 - Selected flow: Low-voltage electricity received at the collection/receiving equipment meter
-- Flow property / unit: Energy `f6811440-ee37-11de-8a39-0800200c9a66` / MJ
+- Flow property / unit: Energy / MJ
 - Amount rule: Measured attributable amount per reference flow; reuse the single normalization result in section 8.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
