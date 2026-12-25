@@ -482,8 +482,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -505,6 +503,7 @@ sync_with: pcr.en-US.md
 | `calc_water_mass` | `sf_process_water` | 用水质量 = 计量体积 × 记录条件下实测或有文件依据的密度 | 体积；密度；温度 | kg 工艺用水 |  |
 | `calc_active_naoh` | `sf_sodium_hydroxide` | 有效 NaOH 质量 = 溶液质量 × 实测浓度 | 溶液质量；浓度 | kg NaOH |  |
 | `calc_direct_co2` | `sf_co2_fossil`; `ft_co2_fossil` | 优先采用实测 CO2；否则应用有文件依据的燃料碳含量和氧化平衡，不加入上游排放 | 燃料量；碳含量；氧化率 | kg 化石源 CO2 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

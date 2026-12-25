@@ -1070,6 +1070,15 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - codex-cac-rcp-52-2003
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and raw material"
@@ -1199,7 +1208,7 @@ data_sources:
     used_for: "Abalone-specific evidence that drying records need pretreatment salt, time, temperature, moisture-transfer, and product-quality variables; not used as a universal operating range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:509348942825853936fbd0c98051cfe37e2ea9189a2276460fac03f3878ed958"
+  source_sha256: "sha256:576c3958132ceb7bead640372216fbcd4e3881372069d7d9a4c0836e36f3ca92"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6844"
@@ -1298,16 +1307,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52035"
+    - unit_id: "normative_52332"
       family: "validation"
       span:
         start:
-          offset: 52035
-          line: 736
+          offset: 52332
+          line: 735
           column: 1
         end:
-          offset: 55126
-          line: 751
+          offset: 55423
+          line: 750
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | product_identity | Confirm *Haliotis* identity, one declared raw-material source, covered preservation route, shell/form state, packaging, and storage condition; reject otherwise prepared products and undeclared route mixtures. | `environdec-fish-and-fish-products-pcr-v1`; `codex-cac-rcp-52-2003` |\n| `validate_reference_flow` | reference_flow | Confirm product flow `61e83c4f-6657-4762-9a2b-9423a54b7bd5`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, kg unit, and a reproducible net-mass convention. | `iso-14044-2006` |\n| `validate_process_completeness` | process_inventory | Confirm receipt and preparation, the actual preservation operation, packaging, and plant-gate storage are present, while non-occurring preservation routes are absent or explicitly not applicable. | `codex-cac-rcp-52-2003` |\n| `validate_mass_balance` | mass_inventory | Reconcile measured input, product, residue, wastewater, covering-liquid, moisture-removal, and inventory-change masses for each process and disclose unresolved residuals. | `iso-14044-2006`; `codex-cac-rcp-52-2003` |\n| `validate_frozen_route` | frozen_product | For frozen product, retain freezing and storage time-temperature records; use at or colder than -18 degrees C as the Codex benchmark unless a governing product or jurisdictional specification requires a different validated limit. | `codex-cac-rcp-52-2003` |\n| `validate_smoked_dried_route` | smoked_dried_product | Record smoking, drying, salt, packaging, storage, moisture, and water-activity controls. If shelf stability is claimed using the CXS 311 smoke-dried benchmark, demonstrate aw at or below 0.75 or moisture at or below 10 percent; otherwise retain the validated product-specific limit and storage requirement. | `codex-cxs-311-2013`; `fda-seafood-hazards-controls-2022` |\n| `validate_brine_and_salt` | salted_or_brined_product | Reconcile food-grade salt, water, reused brine, retained covering liquid, and spent brine; record measured formulation or final concentration rather than assuming salt uptake. | `codex-cac-rcp-52-2003`; `codex-cxs-311-2013` |\n| `validate_packaging_and_label` | packaged_product | Confirm packaging material and atmosphere, net or drained-mass convention, lot identity, and storage/handling instructions match the represented product. | `codex-cxs-311-2013`; `fda-seafood-hazards-controls-2022` |\n| `validate_data_quality` | dataset_release | Confirm temporal, technological, geographical, completeness, and precision evidence and disclose proxy datasets, allocation, exclusions, and uncertainty. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `validate_no_estimate_as_observation` | quantitative_inventory | Fail release when a provisional `reasoned_estimate` has been copied into the foreground inventory as if observed; only collected or transparently calculated values may populate the released foreground amounts. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1326,12 +1335,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52035
-              line: 736
+              offset: 52332
+              line: 735
               column: 1
             end:
-              offset: 52057
-              line: 736
+              offset: 52354
+              line: 735
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1480,132 +1489,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 52130
-          line: 740
+          offset: 52427
+          line: 739
           column: 1
         end:
-          offset: 52463
-          line: 740
+          offset: 52760
+          line: 739
           column: 334
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 52464
-          line: 741
+          offset: 52761
+          line: 740
           column: 1
         end:
-          offset: 52755
-          line: 741
+          offset: 53052
+          line: 740
           column: 292
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 52756
-          line: 742
+          offset: 53053
+          line: 741
           column: 1
         end:
-          offset: 53035
-          line: 742
+          offset: 53332
+          line: 741
           column: 280
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 53036
-          line: 743
+          offset: 53333
+          line: 742
           column: 1
         end:
-          offset: 53297
-          line: 743
+          offset: 53594
+          line: 742
           column: 262
     - pointer: "/validation_rules/4"
       rule_id: "validate_frozen_route"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 53298
-          line: 744
+          offset: 53595
+          line: 743
           column: 1
         end:
-          offset: 53600
-          line: 744
+          offset: 53897
+          line: 743
           column: 303
     - pointer: "/validation_rules/5"
       rule_id: "validate_smoked_dried_route"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 53601
-          line: 745
+          offset: 53898
+          line: 744
           column: 1
         end:
-          offset: 54026
-          line: 745
+          offset: 54323
+          line: 744
           column: 426
     - pointer: "/validation_rules/6"
       rule_id: "validate_brine_and_salt"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 54027
-          line: 746
+          offset: 54324
+          line: 745
           column: 1
         end:
-          offset: 54309
-          line: 746
+          offset: 54606
+          line: 745
           column: 283
     - pointer: "/validation_rules/7"
       rule_id: "validate_packaging_and_label"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 54310
-          line: 747
+          offset: 54607
+          line: 746
           column: 1
         end:
-          offset: 54579
-          line: 747
+          offset: 54876
+          line: 746
           column: 270
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 54580
-          line: 748
+          offset: 54877
+          line: 747
           column: 1
         end:
-          offset: 54822
-          line: 748
+          offset: 55119
+          line: 747
           column: 243
     - pointer: "/validation_rules/9"
       rule_id: "validate_no_estimate_as_observation"
       identity_kind: "explicit"
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 54823
-          line: 749
+          offset: 55120
+          line: 748
           column: 1
         end:
-          offset: 55124
-          line: 749
+          offset: 55421
+          line: 748
           column: 302
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1646,15 +1655,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52035"
+      unit_id: "normative_52332"
       source_span:
         start:
-          offset: 52035
-          line: 736
+          offset: 52332
+          line: 735
           column: 1
         end:
-          offset: 52057
-          line: 736
+          offset: 52354
+          line: 735
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1663,5 +1672,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:509348942825853936fbd0c98051cfe37e2ea9189a2276460fac03f3878ed958"
-  generated_content_sha256: "sha256:eb6968565f3cec3d550e99672597f75e5459db17788015545556066bc1178f2d"
+    sha256: "sha256:576c3958132ceb7bead640372216fbcd4e3881372069d7d9a4c0836e36f3ca92"
+  generated_content_sha256: "sha256:0001e7c32ea39e033b9da55770a6a4140284241047d8009b2e2971ffc3fbdf84"

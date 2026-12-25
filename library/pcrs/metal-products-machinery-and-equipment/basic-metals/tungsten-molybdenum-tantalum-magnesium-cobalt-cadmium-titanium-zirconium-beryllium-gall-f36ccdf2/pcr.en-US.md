@@ -316,6 +316,8 @@ Industrial oxygen is included only when purchased oxygen supports on-site natura
 
 ###### Saleable tungsten powder (`tungsten_powder_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Dry saleable tungsten powder accepted against the declared lot specification is the reference output.
 
 Output measurement — measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization.
@@ -360,8 +362,6 @@ Direct fossil carbon dioxide is included only for natural gas combusted inside t
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -378,6 +378,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_electricity_mj` | electricity records | MJ = metered kWh × 3.6 | metered kWh | MJ electricity |  |
 | `calc_gas_reference_volume` | hydrogen, natural gas and oxygen records | convert measured gas volume to the dataset-declared temperature, absolute pressure and wet/dry basis and retain the conversion inputs | measured volume; temperature; absolute pressure; moisture basis; compressibility method | m3 at declared reference condition |  |
 | `calc_direct_fossil_co2` | on-site natural-gas combustion | derive fossil CO2 from metered fuel and the verified site fuel-carbon balance; reconcile carbon in fuel, exported streams and unoxidized residues | natural-gas quantity; fuel carbon data; exported carbon; residual carbon | kg fossil CO2 | `jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use tungsten_powder_output only for the declared tungsten powder route. Other covered products require their own verified process map and product flow before calculation. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

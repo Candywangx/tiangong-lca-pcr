@@ -482,8 +482,6 @@ This card records one atomic exchange crossing the named foreground process boun
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -505,6 +503,7 @@ M is measured for the accepted configuration specified in Section 3. Match the s
 | `calc_water_mass` | `sf_process_water` | water mass = metered volume × measured or documented density at recorded conditions | volume; density; temperature | kg process water |  |
 | `calc_active_naoh` | `sf_sodium_hydroxide` | active NaOH mass = solution mass × measured concentration | solution mass; concentration | kg NaOH |  |
 | `calc_direct_co2` | `sf_co2_fossil`; `ft_co2_fossil` | Prefer measured CO2; otherwise apply the documented fuel carbon content and oxidation balance without adding upstream emissions | fuel quantity; carbon content; oxidation factor | kg fossil CO2 |  |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

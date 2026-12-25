@@ -291,7 +291,7 @@ The output is the reference product only when the frozen route is selected.
 
 Measurement basis — 1 kg qualified product excluding packaging and on the declared glaze basis.
 
-For oysters select `frozen_product` for freezing, `smoke_dry_product` for smoking or drying, or `salt_brine_product` for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -541,8 +541,6 @@ Record discharged or treated spent brine and solids; do not subtract reused brin
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -559,6 +557,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_reference_mass` | route output | Net reference product mass = gross filled unit mass minus packaging mass minus free packing medium; brined product uses the declared drained-mass result and frozen product follows the declared glaze treatment | gross mass; packaging mass; free medium mass; drained mass or deglazed mass as applicable | kg qualified reference product | `codex-cxc-52-2003`; `eu-pef-2021-2279` |
 | `calc_route_yield` | each selected route | Route yield = qualified saleable output mass divided by prepared oyster input mass; do not pool different presentation, moisture, salt, glaze, or drained-mass bases | qualified output mass; prepared oyster input mass; qualifiers | kg/kg and reciprocal input requirement | |
 | `calc_normalized_inventory` | each inventory flow | Normalized amount = lot flow amount divided by qualified reference product mass; shared utilities require a disclosed measured-duty or operating-time allocation driver | lot flow amount; reference product mass; allocation driver if shared | flow unit per kg reference product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For oysters select `frozen_product` for freezing, `smoke_dry_product` for smoking or drying, or `salt_brine_product` for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

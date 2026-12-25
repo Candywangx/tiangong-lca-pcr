@@ -524,8 +524,6 @@ Record foots, sediment, spent filter media, and off-spec oil sent to treatment, 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -544,6 +542,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_balance` | Each active process and whole foreground system | imbalance = total mass inputs - total mass outputs - documented releases - closing-stock increase + opening-stock increase; report absolute and percentage imbalance | Wet-mass records on consistent moisture basis; releases; stock changes | Mass-balance result and unexplained difference |  |
 | `calc_hexane_balance` | Solvent route | net external hexane input = purchases + opening stock - closing stock - documented net transfers; reconcile this with air, wastewater, waste, and product/meal residual solvent | Solvent purchase, stock, recovery, product/waste content, and monitoring records | Net hexane input and compartment-specific releases per kg crude oil | `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | Shared extraction burdens | factor_i = economic value_i / sum of economic values of all beneficial co-products; also calculate dry-mass and gross-energy sensitivity factors when data allow | Co-product quantities, moisture, prices, averaging period, gross energy | Allocation factors and sensitivity cases | `fao-leap-animal-feeds-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

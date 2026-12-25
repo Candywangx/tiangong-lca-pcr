@@ -1068,6 +1068,15 @@ dataset_production:
       output: "kg refrigerant emitted per kg product"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and inputs"
@@ -1175,7 +1184,7 @@ data_sources:
     used_for: "Route disclosure, sanitation/cleaning process inclusion, records, and validation context; no LCA default amounts"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f0ac3dae27f96c48ea1f3a5db79f957534784cf49e6a9796538d3a3b76b04f7e"
+  source_sha256: "sha256:e5b46b9b85174b51ddec5f7383cc82c4929cc5c2ff4d5f2fbd809470be28384a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6534"
@@ -1274,16 +1283,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51296"
+    - unit_id: "normative_51593"
       family: "validation"
       span:
         start:
-          offset: 51296
-          line: 796
+          offset: 51593
+          line: 795
           column: 1
         end:
-          offset: 53671
-          line: 809
+          offset: 53968
+          line: 808
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference product UUID, Mass flow-property UUID, mass unit-group UUID, and kg unit shall match section 3, and the normalized reference output shall equal 1 kg net saleable product. |  |\n| `validate_required_qualifiers` | Dataset metadata | Every required qualifier in section 3 shall be present; the representative Chinese Pastry flow shall not substitute for product-specific recipe, route, package, or storage declarations. | `china-gb-7099-2015`; `china-gb-8957-2016` |\n| `validate_process_coverage` | Process inventory | All required processes shall contain collected or calculated foreground values; each conditional process shall be marked applicable with data or not applicable with justification. | `eu-fdm-bref-2019` |\n| `validate_mass_balance` | Each process and complete system | Inputs, product/co-product outputs, waste, direct mass emissions, inventory change, and moisture transfer shall be reconciled on consistent product states; any residual shall be quantified and explained. | `eu-pef-2021-2279` |\n| `validate_energy_water_packaging` | Major inventory drivers | Electricity, each thermal-energy carrier, recipe water, cleaning water, wastewater, and packaging shall be separately reported or explicitly justified as not applicable. | `eu-fdm-bref-2019`; `epd-food-beverage-pcr-2025-03` |\n| `validate_allocation` | Shared processes and co-products | The dataset shall document the selected allocation hierarchy step, driver, scope, and sensitivity where another relationship is used; unweighted site averages shall fail product-specific validation. | `eu-pef-2021-2279` |\n| `validate_oven_voc_applicability` | Yeast-raised baked products | EPA oven-VOC calculation may be used only when product and process applicability, yeast percentages, and action times are documented; otherwise measured or jurisdiction-appropriate evidence is required or the gap shall be disclosed. | `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992` |\n| `validate_data_quality` | Published dataset candidate | Technology, geography, time, completeness, precision/uncertainty, documentation, and review evidence shall be disclosed; provisional reasoned estimates shall not be silently promoted to measured data. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1302,12 +1311,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51296
-              line: 796
+              offset: 51593
+              line: 795
               column: 1
             end:
-              offset: 51318
-              line: 796
+              offset: 51615
+              line: 795
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1456,106 +1465,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 51391
-          line: 800
+          offset: 51688
+          line: 799
           column: 1
         end:
-          offset: 51631
-          line: 800
+          offset: 51928
+          line: 799
           column: 241
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 51632
-          line: 801
+          offset: 51929
+          line: 800
           column: 1
         end:
-          offset: 51918
-          line: 801
+          offset: 52215
+          line: 800
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 51919
-          line: 802
+          offset: 52216
+          line: 801
           column: 1
         end:
-          offset: 52173
-          line: 802
+          offset: 52470
+          line: 801
           column: 255
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 52174
-          line: 803
+          offset: 52471
+          line: 802
           column: 1
         end:
-          offset: 52463
-          line: 803
+          offset: 52760
+          line: 802
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_water_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 52464
-          line: 804
+          offset: 52761
+          line: 803
           column: 1
         end:
-          offset: 52753
-          line: 804
+          offset: 53050
+          line: 803
           column: 290
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 52754
-          line: 805
+          offset: 53051
+          line: 804
           column: 1
         end:
-          offset: 53036
-          line: 805
+          offset: 53333
+          line: 804
           column: 283
     - pointer: "/validation_rules/6"
       rule_id: "validate_oven_voc_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 53037
-          line: 806
+          offset: 53334
+          line: 805
           column: 1
         end:
-          offset: 53387
-          line: 806
+          offset: 53684
+          line: 805
           column: 351
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 53388
-          line: 807
+          offset: 53685
+          line: 806
           column: 1
         end:
-          offset: 53669
-          line: 807
+          offset: 53966
+          line: 806
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1596,15 +1605,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51296"
+      unit_id: "normative_51593"
       source_span:
         start:
-          offset: 51296
-          line: 796
+          offset: 51593
+          line: 795
           column: 1
         end:
-          offset: 51318
-          line: 796
+          offset: 51615
+          line: 795
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1613,5 +1622,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f0ac3dae27f96c48ea1f3a5db79f957534784cf49e6a9796538d3a3b76b04f7e"
-  generated_content_sha256: "sha256:740a839c657ef900711986c3ab042633c79ded1f2d6c1a6050c1dca8f6a886be"
+    sha256: "sha256:e5b46b9b85174b51ddec5f7383cc82c4929cc5c2ff4d5f2fbd809470be28384a"
+  generated_content_sha256: "sha256:dc533e9acb2d65baae6b96f2837581b74de95e94ab10ee23d2cc4005f8867dd5"

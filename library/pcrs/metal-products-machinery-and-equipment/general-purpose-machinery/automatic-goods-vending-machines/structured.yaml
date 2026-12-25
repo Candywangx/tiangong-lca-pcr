@@ -601,15 +601,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "machine_assembly_testing_packaging"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or other verified net mass records for the accepted machine. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_batch_normalization
       applies_to: "batch component, utility, water and waste totals"
@@ -648,6 +648,15 @@ dataset_production:
         - "net and packaged scale records"
         - "each packaging row"
       output: "reconciled reference mass and packaging disclosure"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -739,7 +748,7 @@ data_sources:
     used_for: "Refrigerated and combination configuration qualifiers, vendible-capacity and test fields, and R404A, R290 and R134a refrigerant examples; not used as an empirical range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17c6dceec66cacf9def80a5bd78a002531cfe2ec2cceccd265c4afc4b16d2fd3"
+  source_sha256: "sha256:6dfcd32995125d88c740bd7651997f1bfb72c4e15f92edb5f5adee8ca906bd85"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6103"
@@ -838,16 +847,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33496"
+    - unit_id: "normative_33924"
       family: "validation"
       span:
         start:
-          offset: 33496
-          line: 449
+          offset: 33924
+          line: 448
           column: 1
         end:
-          offset: 35620
-          line: 462
+          offset: 36048
+          line: 461
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_identity` | reference flow | Confirm the output UUID is the complete CPC 43934 machine, not a cabinet, frame or machinery part, and confirm the reference amount equals the declared model's measured net mass. | `un-cpc-3-0-structure-2025` |\n| `vr_atomic_inventory` | every inventory row | Reject collection labels and combined utilities, components, refrigerants, wastes or emissions; each row must identify one physical exchange and one applicable property/unit. |  |\n| `vr_component_completeness` | purchased assemblies | Reconcile the cabinet, condensing unit when applicable, motors, board, display, dispensing mechanism and payment module to the model bill of material; disclose additional material components rather than hiding them in a combined row. | `ec-jrc-eup-lot12-2007` |\n| `vr_energy` | `assembly_electricity` | Verify meter boundary, kWh-to-MJ conversion, model-specific allocation and exclusion of use-phase electricity. | `eu-2019-2024-direct-sales-refrigeration` |\n| `vr_refrigerant_route` | refrigerant inputs and outputs | Require exactly the declared refrigerant species rows for each refrigerated model, reconcile charge and loss, and reject a combined refrigerant row or an emission assigned to the wrong air compartment. | `us-epa-energy-star-vending-v4-2019` |\n| `vr_bilingual_uuid` | UUID-bearing rows | Confirm English and Chinese use the same UUID and that Chinese uses the direct-read TianGong baseName; for HFC-134a retain the English baseName because TianGong provides no Chinese baseName. |  |\n| `vr_range_evidence` | amount ranges | Reject an externally inferred range unless at least two independent original sources have compatible boundary, functional unit and product state; specification limits are not empirical ranges. |  |\n| `vr_boundary_disclosure` | dataset profile | Confirm the core result ends at factory-gate readiness and that any distribution, use, maintenance or end-of-life scenario is a separate disclosed module. | `eu-2019-2024-direct-sales-refrigeration` |\n\n"
       headings:
@@ -866,12 +875,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33496
-              line: 449
+              offset: 33924
+              line: 448
               column: 1
             end:
-              offset: 33518
-              line: 449
+              offset: 33946
+              line: 448
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1007,106 +1016,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 33591
-          line: 453
+          offset: 34019
+          line: 452
           column: 1
         end:
-          offset: 33846
-          line: 453
+          offset: 34274
+          line: 452
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "vr_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 33847
-          line: 454
+          offset: 34275
+          line: 453
           column: 1
         end:
-          offset: 34074
-          line: 454
+          offset: 34502
+          line: 453
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "vr_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 34075
-          line: 455
+          offset: 34503
+          line: 454
           column: 1
         end:
-          offset: 34391
-          line: 455
+          offset: 34819
+          line: 454
           column: 317
     - pointer: "/validation_rules/3"
       rule_id: "vr_energy"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 34392
-          line: 456
+          offset: 34820
+          line: 455
           column: 1
         end:
-          offset: 34589
-          line: 456
+          offset: 35017
+          line: 455
           column: 198
     - pointer: "/validation_rules/4"
       rule_id: "vr_refrigerant_route"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 34590
-          line: 457
+          offset: 35018
+          line: 456
           column: 1
         end:
-          offset: 34892
-          line: 457
+          offset: 35320
+          line: 456
           column: 303
     - pointer: "/validation_rules/5"
       rule_id: "vr_bilingual_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 34893
-          line: 458
+          offset: 35321
+          line: 457
           column: 1
         end:
-          offset: 35132
-          line: 458
+          offset: 35560
+          line: 457
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "vr_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 35133
-          line: 459
+          offset: 35561
+          line: 458
           column: 1
         end:
-          offset: 35370
-          line: 459
+          offset: 35798
+          line: 458
           column: 238
     - pointer: "/validation_rules/7"
       rule_id: "vr_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 35371
-          line: 460
+          offset: 35799
+          line: 459
           column: 1
         end:
-          offset: 35618
-          line: 460
+          offset: 36046
+          line: 459
           column: 248
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1147,15 +1156,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33496"
+      unit_id: "normative_33924"
       source_span:
         start:
-          offset: 33496
-          line: 449
+          offset: 33924
+          line: 448
           column: 1
         end:
-          offset: 33518
-          line: 449
+          offset: 33946
+          line: 448
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1164,5 +1173,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17c6dceec66cacf9def80a5bd78a002531cfe2ec2cceccd265c4afc4b16d2fd3"
-  generated_content_sha256: "sha256:da978d7f30ddc22c10a137441da51152c428bacc0c06ba2ccd37c8fe19719a84"
+    sha256: "sha256:6dfcd32995125d88c740bd7651997f1bfb72c4e15f92edb5f5adee8ca906bd85"
+  generated_content_sha256: "sha256:45e249cb24de437a8890aec442c74ff64b05a9934e8cac0ac695eda45e7426f9"

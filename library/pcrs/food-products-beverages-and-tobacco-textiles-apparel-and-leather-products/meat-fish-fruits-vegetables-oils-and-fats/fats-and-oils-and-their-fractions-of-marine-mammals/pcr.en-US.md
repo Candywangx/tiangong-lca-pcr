@@ -627,8 +627,6 @@ Source basis — per finished-product batch.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -653,6 +651,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_utility_intensity` | each applicable process | utility intensity = utility quantity allocated to the process / measured qualified process output; keep water, electricity, each fuel, heat, and cooling separate | utility_quantity; allocation_driver; qualified_output_mass | utility unit per kg process output |  |
 | `calc_pollutant_load` | measured wastewater or waste-gas stream | pollutant load = matched stream volume or gas flow x measured concentration, with unit conversion and sampling representativeness documented | flow_or_volume; concentration; operating_time; conversion_factor | kg pollutant per reporting period |  |
 | `calc_reference_normalization` | finished product dataset | normalized inventory amount = reconciled foreground amount / net kg of qualified reference product transferred at the factory gate | foreground_amount; qualified_reference_product_mass | inventory amount per 1 kg reference product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

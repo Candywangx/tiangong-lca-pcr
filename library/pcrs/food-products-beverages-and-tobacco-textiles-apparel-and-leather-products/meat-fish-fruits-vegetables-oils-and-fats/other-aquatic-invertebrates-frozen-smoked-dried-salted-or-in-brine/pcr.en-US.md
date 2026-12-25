@@ -273,7 +273,7 @@ This output realizes the reference flow only for the declared `frozen` route and
 
 Measurement basis — 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses.
 
-Use `frozen_reference_product` for frozen product after the specified glaze adjustment, `smoke_dry_reference_product` for smoked or dried product, or `salt_brine_reference_product` for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -609,8 +609,6 @@ Source basis — per kg salted net product or drained brined output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -628,6 +626,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_normalization` | All inventory rows | normalized quantity = period or lot quantity divided by conforming reference product mass in kg. | inventory_quantity; conforming_reference_mass_kg | quantity_per_kg_reference_product | `eu-pef-2021-2279` |
 | `calc_mass_balance` | Each included process | Reconcile measured material inputs with product, co-product, waste, retained brine or glaze, and quantified mass transfer or loss; investigate and disclose material imbalance. | input_masses; product_masses; waste_masses; retained_or_removed_water; measured_losses | process_mass_balance | `eu-pef-2021-2279` |
 | `calc_route_selection` | Process map | Set exactly one terminal route flag true for each reference flow and exclude inventories from all non-selected route processes. | preservation_route; route_mode | selected_route_inventory | `unsd-cpc-3-0-21269` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `frozen_reference_product` for frozen product after the specified glaze adjustment, `smoke_dry_reference_product` for smoked or dried product, or `salt_brine_reference_product` for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

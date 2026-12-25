@@ -599,6 +599,15 @@ dataset_production:
         - cp_finished_output
       output: "disclosed mass-weighted product mix"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_scope
       applies_to: "reference product and product mix"
@@ -727,7 +736,7 @@ data_sources:
     used_for: "extra-high-voltage fixed-installation scope, test context, and special-cable qualifications"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ee1c6a901e3cafbe94ecae238fe05f74619d1946f6dca39d93deb98555f9b986"
+  source_sha256: "sha256:6bf9217a4ccc81331ee76d846a613bca0216873c9f5087617ba97ed55be4b219"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7219"
@@ -826,16 +835,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38607"
+    - unit_id: "normative_38891"
       family: "validation"
       span:
         start:
-          offset: 38607
-          line: 411
+          offset: 38891
+          line: 410
           column: 1
         end:
-          offset: 41815
-          line: 427
+          offset: 42099
+          line: 426
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require product flow `0280d152-5bda-4dde-be8f-2bbb8df73a05`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1,000 kg after normalization. |  |\n| `validate_voltage_scope` | product and product mix | Fail category eligibility when rated-voltage evidence is absent, ambiguous, or not greater than 1,000 V. | `iec-60502-2-2014-amd1-2024`; `iec-60840-2020-amd1-2023`; `iec-62067-2022` |\n| `validate_required_qualifiers` | dataset metadata | Require every section 3 qualifier, including product-specific kg/m and resistance at 20 °C; do not infer missing qualifiers from the CPC code or a narrow Tiangong flow name. | `iec-60228-2023`; `pep-psr-wires-cables-ed4-2022` |\n| `validate_product_mix` | aggregated production mix | Require eligible output shares to sum to 100% after excluding out-of-scope products, and retain product-specific records behind the aggregation. |  |\n| `validate_boundary_completeness` | foreground inventory | Require collected or explicitly documented not-applicable evidence for conductor materials or purchased cores, insulation and protective materials, energy, water and auxiliaries, intermediate transfers, finished output, packaging, waste, direct emissions, and all actual on-site route steps. | `pep-pcr-ed4-2021` |\n| `validate_upstream_datasets` | purchased inputs | Fail completeness if a material purchased product, energy, water, packaging, waste-treatment, or same-category intermediate lacks an upstream dataset identity or a documented justified omission. | `pep-pcr-ed4-2021` |\n| `validate_mass_and_energy_reconciliation` | process and site records | Require material-balance and energy reconciliation statements, documented stock and work-in-process changes, and review of unexplained residuals. | `pep-pcr-ed4-2021` |\n| `validate_allocation` | shared or joint operations | Require subdivision or an allocation worksheet that identifies the causal physical driver; if economic allocation is used, require prices and physical-proxy sensitivity. | `pep-pcr-ed4-2021` |\n| `validate_cutoff` | omitted flows | Require a complete omission register and evidence that the declared thresholds are met without hiding significant impacts; copper cannot be omitted. | `pep-pcr-ed4-2021` |\n| `validate_partial_lifecycle_scope` | downstream use | Require an explicit statement that the dataset ends at the manufacturing plant gate and excludes distribution, installation, use-stage electrical losses, maintenance, and end-of-life. Reject use as a complete cable EPD or service comparison without applicable downstream PCR and scenarios. | `pep-psr-wires-cables-ed4-2022`; `environdec-cpcr-004-2024` |\n| `validate_special_designs` | special products | Require a design-specific standard, route, and data for submarine, overhead, mining, nuclear, shipboard, fire-performance, or other special products; reject unsupported extrapolation from fixed-installation cable rules. | `iec-60502-2-2014-amd1-2024`; `iec-60840-2020-amd1-2023`; `iec-62067-2022` |\n\n"
       headings:
@@ -854,12 +863,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38607
-              line: 411
+              offset: 38891
+              line: 410
               column: 1
             end:
-              offset: 38629
-              line: 411
+              offset: 38913
+              line: 410
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1021,145 +1030,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 38702
-          line: 415
+          offset: 38986
+          line: 414
           column: 1
         end:
-          offset: 38983
-          line: 415
+          offset: 39267
+          line: 414
           column: 282
     - pointer: "/validation_rules/1"
       rule_id: "validate_voltage_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 38984
-          line: 416
+          offset: 39268
+          line: 415
           column: 1
         end:
-          offset: 39222
-          line: 416
+          offset: 39506
+          line: 415
           column: 239
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 39223
-          line: 417
+          offset: 39507
+          line: 416
           column: 1
         end:
-          offset: 39504
-          line: 417
+          offset: 39788
+          line: 416
           column: 282
     - pointer: "/validation_rules/3"
       rule_id: "validate_product_mix"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 39505
-          line: 418
+          offset: 39789
+          line: 417
           column: 1
         end:
-          offset: 39709
-          line: 418
+          offset: 39993
+          line: 417
           column: 205
     - pointer: "/validation_rules/4"
       rule_id: "validate_boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 39710
-          line: 419
+          offset: 39994
+          line: 418
           column: 1
         end:
-          offset: 40084
-          line: 419
+          offset: 40368
+          line: 418
           column: 375
     - pointer: "/validation_rules/5"
       rule_id: "validate_upstream_datasets"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 40085
-          line: 420
+          offset: 40369
+          line: 419
           column: 1
         end:
-          offset: 40354
-          line: 420
+          offset: 40638
+          line: 419
           column: 270
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_and_energy_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 40355
-          line: 421
+          offset: 40639
+          line: 420
           column: 1
         end:
-          offset: 40596
-          line: 421
+          offset: 40880
+          line: 420
           column: 242
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 40597
-          line: 422
+          offset: 40881
+          line: 421
           column: 1
         end:
-          offset: 40844
-          line: 422
+          offset: 41128
+          line: 421
           column: 248
     - pointer: "/validation_rules/8"
       rule_id: "validate_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 40845
-          line: 423
+          offset: 41129
+          line: 422
           column: 1
         end:
-          offset: 41054
-          line: 423
+          offset: 41338
+          line: 422
           column: 210
     - pointer: "/validation_rules/9"
       rule_id: "validate_partial_lifecycle_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 41055
-          line: 424
+          offset: 41339
+          line: 423
           column: 1
         end:
-          offset: 41464
-          line: 424
+          offset: 41748
+          line: 423
           column: 410
     - pointer: "/validation_rules/10"
       rule_id: "validate_special_designs"
       identity_kind: "explicit"
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 41465
-          line: 425
+          offset: 41749
+          line: 424
           column: 1
         end:
-          offset: 41813
-          line: 425
+          offset: 42097
+          line: 424
           column: 349
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1200,15 +1209,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38607"
+      unit_id: "normative_38891"
       source_span:
         start:
-          offset: 38607
-          line: 411
+          offset: 38891
+          line: 410
           column: 1
         end:
-          offset: 38629
-          line: 411
+          offset: 38913
+          line: 410
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1217,5 +1226,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ee1c6a901e3cafbe94ecae238fe05f74619d1946f6dca39d93deb98555f9b986"
-  generated_content_sha256: "sha256:500e23d4a3d623a7a361fb3db8186d0042acc03873535b67275d3cecd885ac6e"
+    sha256: "sha256:6bf9217a4ccc81331ee76d846a613bca0216873c9f5087617ba97ed55be4b219"
+  generated_content_sha256: "sha256:2cda85260773dcbf0004314d17e15a3a4473c4c457e5369ca617c54b91b53e7f"

@@ -485,8 +485,6 @@ Record monitored or protocol-calculated furnace, coating-line, wastewater, and o
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -504,6 +502,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_production_weighted_mix` | multi-route, multi-site, or multi-grade-family dataset | mixed amount = sum(amount_i × saleable_mass_i) / sum(saleable_mass_i); retain each component and weight | route/site/product-family results and net saleable masses | production-mass-weighted result with disclosed coverage | `worldsteel-lci-methodology` |
 | `calc_process_mass_balance` | each foreground process and linked chain | reconcile identified mass inputs = product + co-product + waste + emission outputs + documented stock change; investigate rather than force-close material gaps | measured material inputs/outputs, emissions, and opening/closing stocks | process mass-balance statement and unresolved difference | `worldsteel-lci-methodology` |
 | `calc_coating_mass` | coated product | integral coating mass shall be measured or calculated from verified coated area and coating mass per area, and the result shall use the same convention as reference product mass | coated area; coating mass per area or direct mass measurement; saleable product mass | coating mass and coating mass fraction | `iec-60404-8-4-2022`; `iec-60404-8-7-2020` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -567,7 +567,7 @@ sync_with: pcr.en-US.md
 
 计量依据　按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 
-最终测试放行取 `reference_smart_cards`。个性化和单独最终包装均在边界外且裁切后直接放行时取 `unpersonalized_cards`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - 流属性/单位：Mass / kg
@@ -609,8 +609,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -632,6 +630,8 @@ sync_with: pcr.en-US.md
 | `calc_rework_rate_count` | 各过程 | rework_rate_count_percent = 100 x cards_entering_rework / processed_card_count；报告后续合格比例和报废比例。 | processed_card_count; rework_entry_count; rework_accepted_count; rework_scrapped_count | 返工率和处置比例 |  |
 | `calc_normalized_inventory` | 全部前景行 | 对共享操作应用有记录的分配后，normalized_amount = reconciled lot amount / accepted reference mass_kg。 | reconciled lot amount; accepted reference mass; allocation driver | 每 1 kg 合格智能卡的量 |  |
 | `calc_mass_reconciliation` | 各过程 | 比较净质量投入与合格产出、废料/拒品产出、回收元件、实测排放和库存变化。调查并披露无法解释的不平衡；不得虚构流以强制平衡。 | net mass inputs; conforming outputs; wastes; recoveries; measured releases; opening/closing inventory | 质量核对结果和无法解释的差额 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 最终测试放行取 `reference_smart_cards`。个性化和单独最终包装均在边界外且裁切后直接放行时取 `unpersonalized_cards`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

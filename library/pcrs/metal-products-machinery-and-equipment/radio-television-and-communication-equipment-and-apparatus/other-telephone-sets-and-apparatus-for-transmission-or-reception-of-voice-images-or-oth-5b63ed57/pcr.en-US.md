@@ -511,8 +511,6 @@ Non-recovered residues leave treatment for final recovery or disposal and are re
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -537,6 +535,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_use_energy` | conditional use stage | electricity = sum(input power in state/load bin × hours in bin) / 1000; state whether downstream PoE or other delivered power is included | W; hours; configuration; load profile | kWh per declared period | `etsi-es-203-199-v1-4-1`; `epa-energy-star-lne-v1-1` |
 | `calc_transport` | transport | transport service = shipped mass in tonnes × route distance in km, by mode and leg | kg; km; mode; load factor | tkm | `etsi-es-203-199-v1-4-1` |
 | `calc_mass_balance` | production and end-of-life | inputs = product outputs + waste outputs + measured releases ± stock change, using consistent dry/as-received basis as applicable | mass records; stock change; releases | balance and unexplained difference | `etsi-es-203-199-v1-4-1` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

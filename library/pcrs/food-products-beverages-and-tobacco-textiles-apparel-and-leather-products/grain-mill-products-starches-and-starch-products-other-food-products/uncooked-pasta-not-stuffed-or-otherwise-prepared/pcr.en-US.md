@@ -364,8 +364,6 @@ Calculation — calculated by `calculate_conditioning_moisture_release`; not app
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -389,6 +387,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `normalize_conditioning_totals` | Conditioning, packaging, loss, and release rows | Divide each reconciled product-specific total by net conforming released product mass, excluding packaging mass. | reconciled row total; net conforming released product mass; qualifier keys | row amount per 1 kg reference product | `unafpa-dry-pasta-pefcr-2020` |
 | `calculate_conditioning_moisture_release` | Drying or moisture-conditioning water release | Moisture released to air = formed-intermediate input mass minus net released product mass minus measured product/waste outputs and any other documented mass leaving the conditioning process; a negative or unexplained result is invalid. | paired intermediate input mass; released product mass; measured waste/loss mass; other documented mass outputs; moisture-state records | kg calculated water-to-air candidate per reference flow | `unafpa-dry-pasta-pefcr-2020` |
 | `allocate_shared_manufacturing` | Unavoidable shared manufacturing data | Allocated amount = reconciled shared total multiplied by declared conforming product mass divided by total conforming mass of all products sharing the operation during the same period, only after subdivision is shown impracticable and mass is physically representative. | shared total; declared product mass; total shared-operation product mass; period; product list | allocated foreground amount with allocation disclosure | `unafpa-dry-pasta-pefcr-2020` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

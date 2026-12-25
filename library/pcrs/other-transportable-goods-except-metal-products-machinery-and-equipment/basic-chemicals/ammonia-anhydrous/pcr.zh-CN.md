@@ -623,8 +623,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -655,6 +653,7 @@ sync_with: pcr.en-US.md
 | `calc_capture_balance` | 二氧化碳处理 | 产生 CO2 = 排放 CO2 + 利用外售 CO2 + 交付验证封存 CO2 + 库存变化 + 有记录处理损失。分离不等于封存。 | 产生、分离、外售、利用、注入、泄漏、排放和库存 | 捕集平衡及去向份额 | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_allocation_closure` | 多输出过程 | 拆分并核对内部使用后，氨与联产品获配负荷之和必须逐清单行等于未分配总量。 | 未分配清单；联产品量；分配键 | 已分配清单和闭合差额 | `eu-cbam-2023-1773` |
 | `calc_storage_balance` | 产品调质与储存 | 期初库存 + 收入 + 生产 = 交付 + 期末库存 + 回收输出 + 实测释放 + 未解释差额；须调查差额，不得静默分配。 | 库存、收发、生产、回收和释放日志 | 储存质量平衡与损失量 | `cdc-niosh-ammonia` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

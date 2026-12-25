@@ -2143,6 +2143,15 @@ dataset_production:
       output: "kg of one packaging component per reference product"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "all lots and material streams"
@@ -2252,7 +2261,7 @@ data_sources:
     used_for: "Reference normalization, process reconciliation, yield, allocation-factor, wastewater, and validation calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4810b9f17e06451144640988ac874bdaf9e29bf62b57efb52db869a4885c9b17"
+  source_sha256: "sha256:41524c913319acb7605be9005110d49f5b04422aefcd1928528812dbc8f6baa9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5750"
@@ -2351,16 +2360,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_96149"
+    - unit_id: "normative_96433"
       family: "validation"
       span:
         start:
-          offset: 96149
-          line: 1813
+          offset: 96433
+          line: 1812
           column: 1
         end:
-          offset: 99810
-          line: 1829
+          offset: 100094
+          line: 1828
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Require exactly 1,000 kg after normalization, Tiangong product-flow UUID `5b331659-2216-4cc7-9e6d-11bb0b50226f`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `mass-balance-identity` |\n| `validate_product_scope` | product identity | Require paste physical state, cocoa-butter content, defatting status, roasting route, alkalisation status, moisture basis, and packaging state; reject cocoa cake, cocoa powder, sweetened preparations, and finished chocolate from this PCR. | `codex-cxs-141-1983-2025` |\n| `validate_codex_claim` | products claimed to conform to CXS 141-1983 as cocoa mass | Verify the declared composition and quality criteria against the current applicable Codex text, including cocoa butter of 47–60% m/m for cocoa mass and the applicable shell-and-germ limit; do not apply that cocoa-mass fat interval to a separately declared defatted paste. | `codex-cxs-141-1983-2025` |\n| `validate_process_route` | conditional processes | Require bean preparation for whole-bean input; keep internal and purchased nibs or paste separate; require each actual alkalising chemical; and require feed, paste, cocoa butter, cocoa cake, each utility and composition record when defatting is declared. | `eu-jrc-fdm-bref-2019` |\n| `validate_mass_balance` | each foreground process and the overall foreground system | Reconcile inputs, outputs, and stock change on consistent moisture bases; investigate and disclose material residuals outside the facility's approved measurement uncertainty. | `mass-balance-identity` |\n| `validate_allocation` | cocoa butter and any other saleable co-product | Confirm subdivision was attempted first, shared burdens use measured dry-mass factors, moisture bases are consistent, factors sum to one, and the allocation method and sensitivity are disclosed. | `eu-pef-recommendation-2021-2279`; `mass-balance-identity` |\n| `validate_cutoff_and_completeness` | foreground inventory | Require every named important flow to be measured, calculated, or marked not applicable; disclose all other exclusions and verify them against the declared cut-off method without using cut-off to omit known significant flows. | `eu-pef-recommendation-2021-2279` |\n| `validate_atomic_flows` | process inventory | Every card must name one concrete exchange; grid electricity, purchased steam, purchased hot water, each fuel, each chemical, each packaging component, each product or co-product, each waste and each elementary emission must remain separate. | `eu-jrc-fdm-bref-2019`; `eu-pef-recommendation-2021-2279` |\n| `validate_direct_emissions` | on-site fuel combustion | For every used direct fuel, calculate or measure fossil carbon dioxide, nitrogen oxides, sulfur oxides and primary PM2.5 separately using disclosed evidence; do not report a combined emissions row. | `eu-jrc-fdm-bref-2019` |\n| `validate_wastewater_rows` | wastewater and on-site treatment | Keep each stage wastewater, treatment sludge and COD, BOD5, total nitrogen, total phosphorus, suspended solids and methane result separate; mark the treatment process not applicable when all wastewater leaves untreated by the foreground site. | `eu-jrc-fdm-bref-2019` |\n| `validate_uuid_resolution` | non-reference inventory flows | Leave every non-reference UUID absent until flow-hybrid-search and state-100 direct readback agree on the exact atomic identity and support; activation or publication requires resolution or an approved explicit exception. |  |\n\n"
       headings:
@@ -2379,12 +2388,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 96149
-              line: 1813
+              offset: 96433
+              line: 1812
               column: 1
             end:
-              offset: 96171
-              line: 1813
+              offset: 96455
+              line: 1812
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2494,145 +2503,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 96244
-          line: 1817
+          offset: 96528
+          line: 1816
           column: 1
         end:
-          offset: 96556
-          line: 1817
+          offset: 96840
+          line: 1816
           column: 313
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 96557
-          line: 1818
+          offset: 96841
+          line: 1817
           column: 1
         end:
-          offset: 96873
-          line: 1818
+          offset: 97157
+          line: 1817
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_codex_claim"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 96874
-          line: 1819
+          offset: 97158
+          line: 1818
           column: 1
         end:
-          offset: 97262
-          line: 1819
+          offset: 97546
+          line: 1818
           column: 389
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 97263
-          line: 1820
+          offset: 97547
+          line: 1819
           column: 1
         end:
-          offset: 97597
-          line: 1820
+          offset: 97881
+          line: 1819
           column: 335
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 97598
-          line: 1821
+          offset: 97882
+          line: 1820
           column: 1
         end:
-          offset: 97888
-          line: 1821
+          offset: 98172
+          line: 1820
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 97889
-          line: 1822
+          offset: 98173
+          line: 1821
           column: 1
         end:
-          offset: 98221
-          line: 1822
+          offset: 98505
+          line: 1821
           column: 333
     - pointer: "/validation_rules/6"
       rule_id: "validate_cutoff_and_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 98222
-          line: 1823
+          offset: 98506
+          line: 1822
           column: 1
         end:
-          offset: 98547
-          line: 1823
+          offset: 98831
+          line: 1822
           column: 326
     - pointer: "/validation_rules/7"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 98548
-          line: 1824
+          offset: 98832
+          line: 1823
           column: 1
         end:
-          offset: 98899
-          line: 1824
+          offset: 99183
+          line: 1823
           column: 352
     - pointer: "/validation_rules/8"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 98900
-          line: 1825
+          offset: 99184
+          line: 1824
           column: 1
         end:
-          offset: 99182
-          line: 1825
+          offset: 99466
+          line: 1824
           column: 283
     - pointer: "/validation_rules/9"
       rule_id: "validate_wastewater_rows"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 99183
-          line: 1826
+          offset: 99467
+          line: 1825
           column: 1
         end:
-          offset: 99518
-          line: 1826
+          offset: 99802
+          line: 1825
           column: 336
     - pointer: "/validation_rules/10"
       rule_id: "validate_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 99519
-          line: 1827
+          offset: 99803
+          line: 1826
           column: 1
         end:
-          offset: 99808
-          line: 1827
+          offset: 100092
+          line: 1826
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2673,15 +2682,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_96149"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 96149
-          line: 1813
+          offset: 96433
+          line: 1812
           column: 1
         end:
-          offset: 96171
-          line: 1813
+          offset: 96455
+          line: 1812
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2690,5 +2699,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4810b9f17e06451144640988ac874bdaf9e29bf62b57efb52db869a4885c9b17"
-  generated_content_sha256: "sha256:8d36b6e7c8be169f8dd3de6f618eb195712d3ccba9db0729192e83d292d8efd1"
+    sha256: "sha256:41524c913319acb7605be9005110d49f5b04422aefcd1928528812dbc8f6baa9"
+  generated_content_sha256: "sha256:cf6affe068e293fdc40897cf3ba4c0e4d1c77fe23b5e8230aa53dc597376480a"

@@ -803,8 +803,6 @@ This row records the selected exchange within the declared process and system bo
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -827,6 +825,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `feed_or_bait_conversion_disclosure` | feed and bait rows | feed or bait ratio = feed or bait mass on declared basis / live biomass gain or marketable output; do not mix dry, wet, live, or thawed bases without conversion evidence | feed or bait mass, moisture or basis, biomass gain, marketable output | declared feed or bait ratio and basis | `asc-feed-standard-2026`, `fao-capture-based-aquaculture-2008` |
 | `product_form_yield` | harvested and packed product | marketable product mass = harvested mass - rejected mass - bleed, gutting, drainage, ice, tare, and handling losses according to declared product basis | harvest mass, rejected mass, product-form records, packout records | marketable live, fresh, or chilled mass | `codex-cxc-52-2003` |
 | `delivery_tonne_kilometres` | delivered reference product | tonne-km = delivered product mass in tonnes x one-way or contract-declared route distance; allocate temperature-control or live-holding inputs by load share | delivered mass, distance, route, load factor, temperature or live-holding condition | tonne-km and delivered product inventory | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

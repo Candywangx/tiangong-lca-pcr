@@ -689,6 +689,15 @@ dataset_production:
       output: "allocated molasses inventory by flow"
       source_ids:
         - ghg-protocol-product-standard-2011
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference and inventory flows"
@@ -775,7 +784,7 @@ data_sources:
     used_for: "Multi-output process definition; subdivision/system-expansion hierarchy; physical then economic allocation; waste status; consistency, completeness, disclosure, and allocation validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:99a955c4791c90f46fa2b625d192eb87fc353cfbde03477a0de25b823304b67c"
+  source_sha256: "sha256:5f4ea5f8bdeecde24087c9096a08920c7ffa6b3af6c79d5865837b79c9d1364a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5608"
@@ -874,16 +883,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39373"
+    - unit_id: "normative_39670"
       family: "validation"
       span:
         start:
-          offset: 39373
-          line: 493
+          offset: 39670
+          line: 492
           column: 1
         end:
-          offset: 41766
-          line: 504
+          offset: 42063
+          line: 503
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference product UUID, Mass flow-property UUID, Units of mass unit-group UUID, and kg unit must resolve; the dataset must declare every required qualifier and use exactly 1 kg net as-received conforming molasses as the quantitative reference. |  |\n| `validate_scope_route` | Process coverage | The declared cane, beet, or refinery route must map to all three process-map stages, including route-specific preparation, evaporation/crystallization, centrifugal separation, and molasses finishing; any non-occurring operation must be justified by the actual facility configuration. | us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019 |\n| `validate_mass_and_quality` | Foreground material balance | Wet-mass and solids-basis balances must be reproducible from raw records, inventory changes, internal recycle, wastes, and direct releases. Any residual beyond the facility's predeclared review threshold requires correction or a documented explanation; external typical molasses yield or solids values must not be substituted for missing site data. | eu-jrc-fdm-bref-2019 |\n| `validate_allocation` | Multi-output processes | Confirm subdivision is applied first; every valuable output is included; waste status is evidenced; common-process factors sum to 1; physical causality or economic exit-value data support the selected factor; and internal recycle, system expansion, or exported utilities are not double counted. | ghg-protocol-product-standard-2011 |\n| `validate_utilities_emissions` | Energy, water, wastes, and direct emissions | Reconcile imported, generated, returned, recycled, exported, and consumed utilities; verify all applicable combustion, lime/carbonation, evaporator, material-handling, waste-water, storage, and spill releases are measured or calculated from collected activity data with cited factors. | us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019 |\n| `validate_data_lineage` | Every non-fixed amount | Each foreground or calculated row must link to its collection protocol and reporting period. Each external factor or method must link to a source id, and missing values must remain findings rather than implicit zeros. | ghg-protocol-product-standard-2011 |\n\n"
       headings:
@@ -902,12 +911,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39373
-              line: 493
+              offset: 39670
+              line: 492
               column: 1
             end:
-              offset: 39395
-              line: 493
+              offset: 39692
+              line: 492
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1043,80 +1052,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 39468
-          line: 497
+          offset: 39765
+          line: 496
           column: 1
         end:
-          offset: 39771
-          line: 497
+          offset: 40068
+          line: 496
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_route"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 39772
-          line: 498
+          offset: 40069
+          line: 497
           column: 1
         end:
-          offset: 40184
-          line: 498
+          offset: 40481
+          line: 497
           column: 413
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 40185
-          line: 499
+          offset: 40482
+          line: 498
           column: 1
         end:
-          offset: 40620
-          line: 499
+          offset: 40917
+          line: 498
           column: 436
     - pointer: "/validation_rules/3"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 40621
-          line: 500
+          offset: 40918
+          line: 499
           column: 1
         end:
-          offset: 41005
-          line: 500
+          offset: 41302
+          line: 499
           column: 385
     - pointer: "/validation_rules/4"
       rule_id: "validate_utilities_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 41006
-          line: 501
+          offset: 41303
+          line: 500
           column: 1
         end:
-          offset: 41454
-          line: 501
+          offset: 41751
+          line: 500
           column: 449
     - pointer: "/validation_rules/5"
       rule_id: "validate_data_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 41455
-          line: 502
+          offset: 41752
+          line: 501
           column: 1
         end:
-          offset: 41764
-          line: 502
+          offset: 42061
+          line: 501
           column: 310
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1157,15 +1166,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39373"
+      unit_id: "normative_39670"
       source_span:
         start:
-          offset: 39373
-          line: 493
+          offset: 39670
+          line: 492
           column: 1
         end:
-          offset: 39395
-          line: 493
+          offset: 39692
+          line: 492
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1174,5 +1183,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:99a955c4791c90f46fa2b625d192eb87fc353cfbde03477a0de25b823304b67c"
-  generated_content_sha256: "sha256:e9bbec63f2f8d9f798e55bb4fefbae33cad7954a7448dbbb14ffe9d2bed17854"
+    sha256: "sha256:5f4ea5f8bdeecde24087c9096a08920c7ffa6b3af6c79d5865837b79c9d1364a"
+  generated_content_sha256: "sha256:c9cced0c7d75d20fa22b1baff9d41e710696b53064d27c67f1131174ec9fbc64"

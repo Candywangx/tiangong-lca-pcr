@@ -1024,15 +1024,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "packaging"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or traceable component and included packaging masses. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_electricity_mj
       applies_to: "every electricity row"
@@ -1091,6 +1091,15 @@ dataset_production:
       output: "atomic flow amount per reference product"
       source_ids:
         - eu-commission-pef-method-2021
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and purchased components"
@@ -1184,7 +1193,7 @@ data_sources:
     used_for: "Cutting/forming/machining, surface preparation and painting process decomposition; atomic material, wastewater, waste and air-emission candidates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7f48d66ef424c145a74fffaf3aa7354d3c1d19e21a8d526dc6b17094c7f4bf19"
+  source_sha256: "sha256:e24c26bebf5ecc86a90b554779d0ccc9a4a7bc064dfb9855fa0ed933f342798b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6319"
@@ -1283,16 +1292,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50421"
+    - unit_id: "normative_50806"
       family: "validation"
       span:
         start:
-          offset: 50421
-          line: 723
+          offset: 50806
+          line: 722
           column: 1
         end:
-          offset: 52886
-          line: 736
+          offset: 53271
+          line: 735
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | PCR and reference-product identity | Confirm that the manifest id, English and Chinese frontmatter, canonical PCR id, CPC context, reference-product UUID, flow property, unit group, and required qualifiers are mutually consistent. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_2` | functional unit | Reject a dataset that substitutes one kilogram of unspecified equipment for the declared lifting/pulling/support function; rated load, quality/test status, and design life or cycles must be present. | `eu-commission-pef-method-2021`, `eu-machinery-regulation-2023-1230` |\n| `validation_rule_3` | inventory completeness | Confirm that every included process has all known atomic inputs and outputs, each conditional row states why it applies, and actual product-specific exchanges absent from the pattern have been added rather than hidden by cut-off. | `eu-commission-pef-method-2021` |\n| `validation_rule_4` | mass and waste reconciliation | Reconcile material inputs with product mass, retained coatings/fluids, segregated scrap, wastes, emissions, stock change, and documented moisture or unmeasured differences without netting recycling credits. | `us-epa-fabricated-metal-products-1995` |\n| `validation_rule_5` | energy and direct emissions | Reconcile electricity, natural gas and diesel to meters/invoices; verify kWh-to-MJ conversion; confirm fossil CO2 includes only direct on-site combustion and NMVOC/particulate calculations include documented controls. | `eu-commission-pef-method-2021`, `us-epa-fabricated-metal-products-1995` |\n| `validation_rule_6` | factory testing | Confirm that required static/dynamic test status, test load basis, test energy/fuel, rejected material and rework are represented for products ready to be put into service. | `eu-machinery-regulation-2023-1230` |\n| `validation_rule_7` | UUID and bilingual alignment | Confirm every UUID is public state 100 and matches flow type, classification, property and unit; English and Chinese inventories must have the same ordered row ids, UUIDs and controlled values and use official Chinese flow names. |  |\n| `validation_rule_8` | unresolved evidence | Keep cast iron and polyethylene packaging film UUIDs unresolved until exact public identities are verified, and do not convert single studies, specifications, or author judgment into empirical ranges. |  |\n\n"
       headings:
@@ -1311,12 +1320,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50421
-              line: 723
+              offset: 50806
+              line: 722
               column: 1
             end:
-              offset: 50443
-              line: 723
+              offset: 50828
+              line: 722
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1452,106 +1461,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 50516
-          line: 727
+          offset: 50901
+          line: 726
           column: 1
         end:
-          offset: 50802
-          line: 727
+          offset: 51187
+          line: 726
           column: 287
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 50803
-          line: 728
+          offset: 51188
+          line: 727
           column: 1
         end:
-          offset: 51116
-          line: 728
+          offset: 51501
+          line: 727
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 51117
-          line: 729
+          offset: 51502
+          line: 728
           column: 1
         end:
-          offset: 51431
-          line: 729
+          offset: 51816
+          line: 728
           column: 315
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 51432
-          line: 730
+          offset: 51817
+          line: 729
           column: 1
         end:
-          offset: 51738
-          line: 730
+          offset: 52123
+          line: 729
           column: 307
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 51739
-          line: 731
+          offset: 52124
+          line: 730
           column: 1
         end:
-          offset: 52087
-          line: 731
+          offset: 52472
+          line: 730
           column: 349
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 52088
-          line: 732
+          offset: 52473
+          line: 731
           column: 1
         end:
-          offset: 52342
-          line: 732
+          offset: 52727
+          line: 731
           column: 255
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 52343
-          line: 733
+          offset: 52728
+          line: 732
           column: 1
         end:
-          offset: 52632
-          line: 733
+          offset: 53017
+          line: 732
           column: 290
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 52633
-          line: 734
+          offset: 53018
+          line: 733
           column: 1
         end:
-          offset: 52884
-          line: 734
+          offset: 53269
+          line: 733
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1592,15 +1601,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50421"
+      unit_id: "normative_50806"
       source_span:
         start:
-          offset: 50421
-          line: 723
+          offset: 50806
+          line: 722
           column: 1
         end:
-          offset: 50443
-          line: 723
+          offset: 50828
+          line: 722
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1609,5 +1618,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7f48d66ef424c145a74fffaf3aa7354d3c1d19e21a8d526dc6b17094c7f4bf19"
-  generated_content_sha256: "sha256:24f9c43b8cf341670d50972da14161801046cdd66383dd96015e7201f3b6a6da"
+    sha256: "sha256:e24c26bebf5ecc86a90b554779d0ccc9a4a7bc064dfb9855fa0ed933f342798b"
+  generated_content_sha256: "sha256:fe312cca5bc1811ddb2fcf39789cf6250579c530b4fe3176cf109f6e51e5e114"

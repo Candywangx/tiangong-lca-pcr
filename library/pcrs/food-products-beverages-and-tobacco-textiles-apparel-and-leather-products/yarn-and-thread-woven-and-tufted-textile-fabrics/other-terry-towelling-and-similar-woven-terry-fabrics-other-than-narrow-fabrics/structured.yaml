@@ -1124,6 +1124,15 @@ dataset_production:
       source_ids:
         - eu-textiles-bat-2022
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and qualifiers"
@@ -1232,7 +1241,7 @@ data_sources:
     used_for: "Terry construction and an industrial terry-fabric sequence including pretreatment, dyeing, washing, softening, and drying; not used to constrain fibre scope or quantities"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7399e4c58d2be2f5ed88326f3228f2894d73e88e21645a471d50ce12806205d6"
+  source_sha256: "sha256:3ee51cc18de85d187cb7b4cc9b8d28422cfa8640d805c3594a52c51fb063717c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5929"
@@ -1331,16 +1340,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53955"
+    - unit_id: "normative_54252"
       family: "validation"
       span:
         start:
-          offset: 53955
-          line: 813
+          offset: 54252
+          line: 812
           column: 1
         end:
-          offset: 56362
-          line: 827
+          offset: 56659
+          line: 826
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_product_identity` | Dataset identity | Fail if the product is not a non-narrow woven terry fabric in CPC 26850 or if fibre composition, pile construction, market state, and finish are not declared. | `un-cpc-3-26850` |\n| `validation_reference_flow` | Quantitative reference | Fail if the reference product is not linked to `93944c2a-106d-4c2d-9785-58ec3fc17a42`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, or if packaging mass is included in reference mass. | `eu-pef-2021` |\n| `validation_route` | Process completeness | Fail if terry weaving or final finishing, inspection, and packing are absent; fail if a declared wet-processing or thermal route lacks its corresponding process inventory and records. | `eu-textiles-bat-2022`; `jrc-textiles-bref-2023` |\n| `validation_atomic_rows` | Inventory exchanges | Fail if one flow card combines multiple materials, utilities, fuels, wastes, packaging components, or emissions, or if an unresolved UUID is replaced by a selector instruction. | `eu-textiles-bat-2022` |\n| `validation_foreground_evidence` | Amounts | Fail if a reported foreground amount lacks its linked collection protocol, reporting period, measurement or business record, unit, and normalisation basis. | `eu-pef-2021`; `eu-textiles-bat-2022` |\n| `validation_mass_and_water` | Reconciliation | Fail if yarn-to-fabric mass, final-fabric mass, or route-applicable water balances are not performed, or if an unexplained imbalance is silently assigned to a residual flow. | `eu-textiles-bat-2022` |\n| `validation_waste_and_emissions` | Environmental outputs | Fail if identified wastewater, textile waste, dust, VOC, ammonia, or another relevant direct emission is omitted or merged with a different destination or compartment. | `eu-textiles-bat-2022`; `eu-pef-2021` |\n| `validation_allocation` | Shared operations | Fail if shared burdens are allocated without first considering subdivision, or if the selected driver and affected exchanges are not disclosed. | `eu-pef-2021` |\n| `validation_uuid_resolution` | Tiangong references | Fail if any UUID-bearing row lacks matching row and payload UUIDs or lacks direct confirmation of type, classification, property, and unit; unresolved row_ids shall remain UUID-free. |  |\n\n"
       headings:
@@ -1359,12 +1368,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53955
-              line: 813
+              offset: 54252
+              line: 812
               column: 1
             end:
-              offset: 53977
-              line: 813
+              offset: 54274
+              line: 812
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1500,119 +1509,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 54050
-          line: 817
+          offset: 54347
+          line: 816
           column: 1
         end:
-          offset: 54282
-          line: 817
+          offset: 54579
+          line: 816
           column: 233
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 54283
-          line: 818
+          offset: 54580
+          line: 817
           column: 1
         end:
-          offset: 54603
-          line: 818
+          offset: 54900
+          line: 817
           column: 321
     - pointer: "/validation_rules/2"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 54604
-          line: 819
+          offset: 54901
+          line: 818
           column: 1
         end:
-          offset: 54886
-          line: 819
+          offset: 55183
+          line: 818
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "validation_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 54887
-          line: 820
+          offset: 55184
+          line: 819
           column: 1
         end:
-          offset: 55141
-          line: 820
+          offset: 55438
+          line: 819
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "validation_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 55142
-          line: 821
+          offset: 55439
+          line: 820
           column: 1
         end:
-          offset: 55386
-          line: 821
+          offset: 55683
+          line: 820
           column: 245
     - pointer: "/validation_rules/5"
       rule_id: "validation_mass_and_water"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 55387
-          line: 822
+          offset: 55684
+          line: 821
           column: 1
         end:
-          offset: 55636
-          line: 822
+          offset: 55933
+          line: 821
           column: 250
     - pointer: "/validation_rules/6"
       rule_id: "validation_waste_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 55637
-          line: 823
+          offset: 55934
+          line: 822
           column: 1
         end:
-          offset: 55907
-          line: 823
+          offset: 56204
+          line: 822
           column: 271
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 55908
-          line: 824
+          offset: 56205
+          line: 823
           column: 1
         end:
-          offset: 56117
-          line: 824
+          offset: 56414
+          line: 823
           column: 210
     - pointer: "/validation_rules/8"
       rule_id: "validation_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 56118
-          line: 825
+          offset: 56415
+          line: 824
           column: 1
         end:
-          offset: 56360
-          line: 825
+          offset: 56657
+          line: 824
           column: 243
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1653,15 +1662,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53955"
+      unit_id: "normative_54252"
       source_span:
         start:
-          offset: 53955
-          line: 813
+          offset: 54252
+          line: 812
           column: 1
         end:
-          offset: 53977
-          line: 813
+          offset: 54274
+          line: 812
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1670,5 +1679,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7399e4c58d2be2f5ed88326f3228f2894d73e88e21645a471d50ce12806205d6"
-  generated_content_sha256: "sha256:5fd6bdd64ab3a42ce4f677474cac6a3ebab0c25b876040add49f412f1668cbbb"
+    sha256: "sha256:3ee51cc18de85d187cb7b4cc9b8d28422cfa8640d805c3594a52c51fb063717c"
+  generated_content_sha256: "sha256:7d3e409e6560c97c69d492c3e669a69b2338dd739b1e6d68d5afcce220bd3191"

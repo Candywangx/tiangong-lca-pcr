@@ -216,8 +216,6 @@ Output measurement — counted accepted packaged instruments. Source basis — p
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-Divide the attributable total by the number of accepted units of the same declared configuration. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -235,6 +233,7 @@ Divide the attributable total by the number of accepted units of the same declar
 | `calculate_battery_items_per_item` | lithium-ion battery input | batteries transferred with accepted instruments / accepted finished instruments | `cp_material_component_issue`; `cp_finished_instrument_acceptance` | Item(s) battery per Item(s) reference flow |  |
 | `calculate_electricity_per_item` | purchased electricity | attributable metered kWh × 3.6 / accepted finished instruments | `cp_electricity_metering`; `cp_finished_instrument_acceptance` | MJ electricity per Item(s) reference flow |  |
 | `calculate_box_mass_per_item` | corrugated-board box input | net box mass issued / accepted finished instruments | `cp_packaging_issue`; `cp_finished_instrument_acceptance` | kg box per Item(s) reference flow |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 Item(s) reference flow |  |
 
 ### Data Quality Requirements
 

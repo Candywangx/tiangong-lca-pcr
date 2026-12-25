@@ -795,6 +795,15 @@ dataset_production:
         - evaporation_or_other_output
       output: "wet-route wastewater quantity with method flag"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_traceability
       applies_to: "All lots and reference flow"
@@ -877,7 +886,7 @@ data_sources:
     used_for: "Functional-unit normalization, boundary linkage, allocation hierarchy, data quality, disclosure, and validation principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b9ac15de1954700348af9a4ddabacc9c6f02e45b7455e9b4fdb5262c21712c9a"
+  source_sha256: "sha256:d764ded64c10ff4a80ea2f4dcae0a6557910cacb5c4a144e2c060421ebae7460"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5353"
@@ -976,16 +985,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44734"
+    - unit_id: "normative_45031"
       family: "validation"
       span:
         start:
-          offset: 44734
-          line: 645
+          offset: 45031
+          line: 644
           column: 1
         end:
-          offset: 46445
-          line: 657
+          offset: 46742
+          line: 656
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | The output must use Hazelnuts, shelled UUID `310457e0-388d-4c3a-9090-b4bbc5288d05`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, with every required qualifier populated. | unsd-cpc-3-0-21423; unece-ddp-04-2010 |\n| `val_reference_amount` | Reference flow | Net reference output after tare and packaging deduction must normalize to exactly 1 kg. | eu-pef-2021-2279 |\n| `val_route_exclusivity` | Final conditioning | Each represented lot must declare exactly one of `dry_route` or `wet_route`; washing water, wet-route drying energy, and wastewater must be absent from `dry_route` and linked only to `wet_route`. |  |\n| `val_process_completeness` | Foreground system | All three required processes must be represented, and any excluded on-site operation must be stated with evidence that it did not occur. |  |\n| `val_mass_and_moisture_balance` | Each foreground process | Inputs, products, co-products, wastes, inventory change, and quantified moisture change must be reconciled on a consistent basis; unresolved residuals must be disclosed. | eu-pef-2021-2279 |\n| `val_fraction_exclusivity` | Shells and other kernel fractions | A physical fraction must occur in either a product row or a waste row for its destination, never both. | eu-pef-2021-2279 |\n| `val_estimate_status` | Provisional ranges | Every `reasoned_estimate` must carry its condition and replacement trigger; validation is inconclusive for reviewed use until it is replaced by verified foreground or reviewed source evidence. |  |\n\n"
       headings:
@@ -1004,12 +1013,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44734
-              line: 645
+              offset: 45031
+              line: 644
               column: 1
             end:
-              offset: 44756
-              line: 645
+              offset: 45053
+              line: 644
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1132,93 +1141,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 44829
-          line: 649
+          offset: 45126
+          line: 648
           column: 1
         end:
-          offset: 45158
-          line: 649
+          offset: 45455
+          line: 648
           column: 330
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 45159
-          line: 650
+          offset: 45456
+          line: 649
           column: 1
         end:
-          offset: 45311
-          line: 650
+          offset: 45608
+          line: 649
           column: 153
     - pointer: "/validation_rules/2"
       rule_id: "val_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 45312
-          line: 651
+          offset: 45609
+          line: 650
           column: 1
         end:
-          offset: 45561
-          line: 651
+          offset: 45858
+          line: 650
           column: 250
     - pointer: "/validation_rules/3"
       rule_id: "val_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 45562
-          line: 652
+          offset: 45859
+          line: 651
           column: 1
         end:
-          offset: 45754
-          line: 652
+          offset: 46051
+          line: 651
           column: 193
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_and_moisture_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 45755
-          line: 653
+          offset: 46052
+          line: 652
           column: 1
         end:
-          offset: 46007
-          line: 653
+          offset: 46304
+          line: 652
           column: 253
     - pointer: "/validation_rules/5"
       rule_id: "val_fraction_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 46008
-          line: 654
+          offset: 46305
+          line: 653
           column: 1
         end:
-          offset: 46198
-          line: 654
+          offset: 46495
+          line: 653
           column: 191
     - pointer: "/validation_rules/6"
       rule_id: "val_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 46199
-          line: 655
+          offset: 46496
+          line: 654
           column: 1
         end:
-          offset: 46443
-          line: 655
+          offset: 46740
+          line: 654
           column: 245
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1259,15 +1268,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44734"
+      unit_id: "normative_45031"
       source_span:
         start:
-          offset: 44734
-          line: 645
+          offset: 45031
+          line: 644
           column: 1
         end:
-          offset: 44756
-          line: 645
+          offset: 45053
+          line: 644
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1276,5 +1285,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b9ac15de1954700348af9a4ddabacc9c6f02e45b7455e9b4fdb5262c21712c9a"
-  generated_content_sha256: "sha256:24e648f2e1d36b1be3f93a54372ce8204f817f928ea83b1c94c57920e1c1045f"
+    sha256: "sha256:d764ded64c10ff4a80ea2f4dcae0a6557910cacb5c4a144e2c060421ebae7460"
+  generated_content_sha256: "sha256:8bb4b413f8ac9abe06ab9e952d49883f52d5f10ea5345b5c1d657778452bd138"

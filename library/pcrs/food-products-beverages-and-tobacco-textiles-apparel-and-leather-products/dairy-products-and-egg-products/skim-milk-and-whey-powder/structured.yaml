@@ -792,6 +792,15 @@ dataset_production:
       output: "m3 discharge and kg pollutant per kg reference powder"
       source_ids:
         - eu-fdm-bat-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dqr_identity_and_route
       applies_to: "All data packages"
@@ -889,7 +898,7 @@ data_sources:
     used_for: "Life-cycle boundary, allocation hierarchy, data-quality disclosure, and downstream-use limitations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ef9a26257014437f3b18130686160272903b793fc2c98a75516599b7d3162c34"
+  source_sha256: "sha256:b8a507d95773bbefd8d8444f232d9d7bcda17977d1ea08a2b1bd27a45bd7b29b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5858"
@@ -988,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42279"
+    - unit_id: "normative_42576"
       family: "validation"
       span:
         start:
-          offset: 42279
-          line: 636
+          offset: 42576
+          line: 635
           column: 1
         end:
-          offset: 44478
-          line: 648
+          offset: 44775
+          line: 647
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference_product | Require exactly 1 kg net saleable powder with the Mass flow property, Units of mass unit group, kg reference unit, selected product-flow UUID, and all required qualifiers. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n| `validate_route_scope` | product_and_process_identity | Reject a package that does not identify skimmed milk powder, whey powder, or acid whey powder and its liquid feed origin, or that includes an excluded concentrated protein, lactose, casein, infant-formula, or blended product without a reviewed scope extension. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n| `validate_required_processes` | foreground_process_map | Require all four process-map entries and a quantitative record or explicit zero with reason for every conditional route-specific operation and every inventory row applicable to the site. | `eda-dairy-pefcr-2025`; `eu-fdm-bat-2019` |\n| `validate_mass_and_solids_balance` | foreground_inventory | Require wet-mass and dry-matter reconciliation across accepted feed, co-products, saleable powder, rework, wastes, wastewater solids, and measured losses; unresolved imbalance is a finding. | `eda-dairy-pefcr-2025` |\n| `validate_allocation` | shared_and_joint_operations | Require direct assignment before allocation, complete dry-matter denominators for every joint co-product, reconciliation of allocated remainders to the verified total, and disclosure of allocation factors. | `eda-dairy-pefcr-2025`; `eu-pef-method-2021` |\n| `validate_energy_water_and_emissions` | utilities_wastewater_and_drying_air | Require separate energy carriers, gross and reused water, final wastewater discharge, and measured drying dust where applicable. Compare installation BAT indicators only on their original raw-material basis. | `eu-fdm-bat-2019` |\n| `validate_composition` | released_product | Require lot evidence for the applicable Codex or declared stricter composition and acidity specification; off-specification material must not be counted as saleable reference output. | `codex-cxs-207-1999`; `codex-cxs-289-1995` |\n\n"
       headings:
@@ -1016,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42279
-              line: 636
+              offset: 42576
+              line: 635
               column: 1
             end:
-              offset: 42301
-              line: 636
+              offset: 42598
+              line: 635
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1144,93 +1153,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 42374
-          line: 640
+          offset: 42671
+          line: 639
           column: 1
         end:
-          offset: 42642
-          line: 640
+          offset: 42939
+          line: 639
           column: 269
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 42643
-          line: 641
+          offset: 42940
+          line: 640
           column: 1
         end:
-          offset: 43008
-          line: 641
+          offset: 43305
+          line: 640
           column: 366
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_processes"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 43009
-          line: 642
+          offset: 43306
+          line: 641
           column: 1
         end:
-          offset: 43300
-          line: 642
+          offset: 43597
+          line: 641
           column: 292
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_and_solids_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 43301
-          line: 643
+          offset: 43598
+          line: 642
           column: 1
         end:
-          offset: 43579
-          line: 643
+          offset: 43876
+          line: 642
           column: 279
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 43580
-          line: 644
+          offset: 43877
+          line: 643
           column: 1
         end:
-          offset: 43890
-          line: 644
+          offset: 44187
+          line: 643
           column: 311
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_water_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 43891
-          line: 645
+          offset: 44188
+          line: 644
           column: 1
         end:
-          offset: 44200
-          line: 645
+          offset: 44497
+          line: 644
           column: 310
     - pointer: "/validation_rules/6"
       rule_id: "validate_composition"
       identity_kind: "explicit"
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 44201
-          line: 646
+          offset: 44498
+          line: 645
           column: 1
         end:
-          offset: 44476
-          line: 646
+          offset: 44773
+          line: 645
           column: 276
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1271,15 +1280,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42279"
+      unit_id: "normative_42576"
       source_span:
         start:
-          offset: 42279
-          line: 636
+          offset: 42576
+          line: 635
           column: 1
         end:
-          offset: 42301
-          line: 636
+          offset: 42598
+          line: 635
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1288,5 +1297,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ef9a26257014437f3b18130686160272903b793fc2c98a75516599b7d3162c34"
-  generated_content_sha256: "sha256:b4570ec6a6bc5f4760a3558865539e4855a888157052f8f8e536394be5d8df03"
+    sha256: "sha256:b8a507d95773bbefd8d8444f232d9d7bcda17977d1ea08a2b1bd27a45bd7b29b"
+  generated_content_sha256: "sha256:65693365d81662e4f9004e95d3c8da96b5cebae7ecd0bd1b77ebf0423d16ae1c"

@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 净产品质量 1 kg，不含包装 |
 | How well | 声明产品形态、已知时的牛类别、预期用途等级、带骨状态、包装状态、热状态、发运温度和所含路线 |
 | How long or cycle | 一个生产批次或生产周期归一化到 1 kg；覆盖已声明报告期 |
-| reference_flow_link | `final_meat_output` |
+| reference_flow_link | `slaughter_meat_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -202,9 +202,11 @@ sync_with: pcr.en-US.md
 
 ###### 合格牛肉（`slaughter_meat_output`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
 - 流属性/单位：Mass / kg
-- 数量规则：归一化输出 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -732,8 +734,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -758,6 +758,8 @@ sync_with: pcr.en-US.md
 | `calc_energy_conversion` | 能源 | 用有据因子换算，并保留原单位和能源载体 | quantity; unit; factor | 按载体的 kWh 或 MJ |  |
 | `calc_refrigerant_loss` | 制冷 | 期初 + 购入 + 补加 - 期末 - 转移 - 回收 | stock and service fields | kg 未回收制冷剂 | `mass-balance-identity` |
 | `calc_packaging_consumption` | 包装 | 期初 + 入库 - 期末 - 未用退回；废料和随产品包装单列 | stock and output fields | 消耗、废料和发运包装质量 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 直接放行取 slaughter_meat_output，仅经冷却后放行取 chilled_meat_output，经分割或包装后放行取 final_meat_output。核对实测转移量和损耗。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

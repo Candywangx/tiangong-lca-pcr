@@ -532,8 +532,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -559,6 +557,7 @@ sync_with: pcr.en-US.md
 | `calc_saleable_yield` | 生长、培养和分级 | 可销售产率 = 净可销售参考质量 / 进入所代表生长或培养批次的质量。按原因单独报告淘汰率和污染率。 | `cp_setup_yield`; `cp_batch_yield_and_quality`; `cp_waste_and_discharge` | kg/kg and % rejects | `fao-quality-planting-material`; `fao-mushroom-cultivation-2001` |
 | `calc_discharge_emission` | 实测废水物质 | 排放质量 = 匹配排放体积 × 代表性实测浓度，完成单位换算。没有代表性论证，不得使用其他运行状态样品。 | `cp_water`; `cp_waste_and_discharge` | kg substance | `wur-floripefcr-2024` |
 | `calc_shared_burden` | 未计量共享操作 | 使用已声明因果驱动因子和总和为一的份额分配共享毛数量。采用与操作匹配的面积-时间和密度、腔体装载或体积-时间、周期时间、处理质量或其他有文件依据驱动因子。 | `cp_energy`; production and space records | Allocated amount and allocation share | `wur-floripefcr-2024` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

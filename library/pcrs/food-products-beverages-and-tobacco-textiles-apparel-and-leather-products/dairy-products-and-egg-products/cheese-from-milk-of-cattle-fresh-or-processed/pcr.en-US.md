@@ -143,6 +143,8 @@ Source basis — per 1 kg finished cheese from the natural/fresh route.
 
 ###### Finished cattle-milk cheese (`finished_cattle_milk_cheese`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record net conforming product mass after the full declared route, including ripening, drying, or grating losses when those operations occur before the plant gate.
 
 Output measurement — fixed reference output supported by measured batch yield.
@@ -492,8 +494,6 @@ Source basis — per 1 kg finished cheese at plant gate.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -513,6 +513,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calculate_bat_energy_indicator` | cheese-dominant installation | annual carrier energy converted to MWh / annual tonnes of raw materials; compare 0.10-0.22 MWh/t raw materials only when cheese is at least 80% of production and the BAT applicability note is met | annual energy by carrier; annual raw-material tonnes | contextual BAT energy indicator and variance explanation | `eu-2019-2031-fdm-bat` |
 | `calculate_bat_wastewater_indicator` | cheese-dominant installation | annual wastewater discharge m3 / annual tonnes of raw materials; compare 0.75-2.5 m3/t raw materials only when cheese is at least 80% of production | annual wastewater discharge; annual raw-material tonnes | contextual BAT wastewater indicator and variance explanation | `eu-2019-2031-fdm-bat` |
 | `calculate_allocation_factors` | multifunctional operations | allocation factor = declared causal physical quantity or other justified allocation variable for each co-product / sum of that variable across co-products | co-product quantities; physical-property or price evidence | allocation factors summing to 1 for the allocated burden | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use finished_cattle_milk_cheese for natural cheese or finished_processed_cheese for processed cheese. Retain the actual natural cheese feed when further processed. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

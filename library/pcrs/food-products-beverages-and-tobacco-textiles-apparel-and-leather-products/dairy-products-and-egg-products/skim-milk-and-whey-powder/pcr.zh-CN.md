@@ -600,8 +600,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -621,6 +619,7 @@ sync_with: pcr.en-US.md
 | `calc_dry_matter_allocation` | 联合乳品共产品 | 每个联合操作使用分母中所有共产品匹配的湿质量和干物质实测值计算 AFi = DMi × Qi / sum(DMj × Qj)。 | co_product_mass; dry_matter; joint_process_total | 产品特定分配因子和已分配数量 | `eda-dairy-pefcr-2025` |
 | `calc_dryer_dust` | 有组织干燥粉尘 | 排放粉尘质量等于实测浓度乘以匹配运行期间的修正干气体积，明确进行单位换算，且不得扣除已经排放的物料。 | concentration; dry_gas_flow; operating_time; reference_conditions | kg 粉尘排放及 kg/kg 参考粉体 | `eu-fdm-bat-2019` |
 | `calc_wastewater_load` | 经处理或未经处理的废水排放 | 污染物负荷等于匹配排放体积乘以污染物浓度；回用水和回收冷凝水不计入最终排放体积。 | wastewater_volume; pollutant_concentration; reused_water; condensate_reuse | m3 排放和每 kg 参考粉体的 kg 污染物 | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

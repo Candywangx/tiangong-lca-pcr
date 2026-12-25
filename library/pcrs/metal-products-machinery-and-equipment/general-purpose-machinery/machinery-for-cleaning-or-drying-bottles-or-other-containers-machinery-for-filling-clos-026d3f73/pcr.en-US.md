@@ -440,6 +440,26 @@ Source basis — per 1,000 kg net accepted machine.
 - Collection protocol: `cp_test_records`
 - Sources:
 
+#### Outputs
+
+##### Product flows
+
+###### Factory-accepted configured machinery (`reference_machine`)
+
+The reference product crosses the manufacturer gate after the declared acceptance protocol.
+
+Output measurement — 1,000 kg net accepted-machine mass.
+
+- Selected flow: Machinery for cleaning or drying bottles or other containers, machinery for filling, closing, sealing, capsuling or labelling bottles, cans, boxes, bags or other containers, machinery for aerating beverages, other packing or wrapping machinery `ac3c39d8-9b77-4499-8188-02678f654b93`
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Generic (`generic`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+- Sources: `un-cpc-3-0-structure-2025`
+
 ### Process: Dispatch preparation and packaging (`dispatch_packaging`)
 
 #### Inputs
@@ -479,26 +499,6 @@ Source basis — per 1,000 kg net accepted machine.
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources:
-
-#### Outputs
-
-##### Product flows
-
-###### Factory-accepted configured machinery (`reference_machine`)
-
-The reference product crosses the manufacturer gate after the declared acceptance protocol.
-
-Output measurement — 1,000 kg net accepted-machine mass.
-
-- Selected flow: Machinery for cleaning or drying bottles or other containers, machinery for filling, closing, sealing, capsuling or labelling bottles, cans, boxes, bags or other containers, machinery for aerating beverages, other packing or wrapping machinery `ac3c39d8-9b77-4499-8188-02678f654b93`
-- Flow property / unit: Mass / kg
-- Amount rule: 1000 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Generic (`generic`)
-- Normalization basis: per 1000 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-- Sources: `un-cpc-3-0-structure-2025`
 
 ## 7. Allocation and Co-product Handling
 

@@ -478,8 +478,6 @@ Calculation — Apply `calc_refrigerant_mass_balance` to collected ledger and eq
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -500,6 +498,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_thermal_energy` | Fuel- or steam-based pretreatment | Convert the collected carrier quantity using documented heating value or enthalpy and measured efficiency; retain the original carrier record | Fuel/steam quantity; heating value or enthalpy; efficiency | Delivered thermal energy in MJ | `mass-balance-identity` |
 | `calc_refrigerant_mass_balance` | Refrigerant emission to air | Calculate emissions by chemical from purchases/additions and opening/closing material and equipment stocks, subtracting documented recovery and transfers; calculate at facility level before causal allocation to included equipment | Opening/closing stocks; purchases; additions; recoveries; transfers; equipment charge change; allocation driver | kg emitted by refrigerant chemical per reference product | `ipcc-2006-v3-ch7` |
 | `calc_shared_cold_load` | Shared freezing or storage systems | Prefer submetering; otherwise allocate measured electricity and calculated refrigerant emissions using validated thermal load or tonne-hours that include product mass, temperature pull-down, and storage duration | Metered utilities; product mass; inlet/outlet temperature; storage tonne-hours; equipment scope | Product-attributable freezing/storage inventory | `mass-balance-identity` |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

@@ -495,8 +495,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -522,6 +520,7 @@ sync_with: pcr.en-US.md
 | `calc_transport_service` | 入厂运输 | 按运输方式的运输服务 = 可归属装运质量（t）× 路线距离（km），并声明装载和返程处理 | 装运质量；距离；运输方式；分配假设 | tkm 或运输方式特定运输服务 | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_shared_operation_allocation` | 共享能源、材料、水、排放和废物 | 可归属数量 = 共享实测数量 × 所声明因果驱动量份额；分配前优先采用细分或直接计量 | 共享计量或记录；物理驱动量；生产总体 | 已分配前景数量和分配因子 | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_yield_rework_reconciliation` | 子装配和最终装配 | 核对投入、合格产出、受控返工、不合格品、废物、退料和库存变化，并披露残余不平衡 | 材料领用；产出；返工；不合格品；废物；退料；库存 | 成品率、废物、返工和质量平衡残差 | `chalmers-active-safety-radar-2023`; `pep-ecopassport-pcr-ed4-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

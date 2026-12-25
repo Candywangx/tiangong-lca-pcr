@@ -1012,6 +1012,15 @@ dataset_production:
       source_ids:
         - eu-weee-directive-2012-19
         - eu-batteries-regulation-2023-1542
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_configuration
       applies_to: "all datasets"
@@ -1133,7 +1142,7 @@ data_sources:
     used_for: "Use-stage boundary for ultrasound equipment, electricity, production/disposal, examination supplies, data storage, and interpretation equipment"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:81fbc80372ac1119bdbced5d5c615fa377f3ccdd6cf862e694d1329b0c54d0b9"
+  source_sha256: "sha256:a2110527668ddd1b173f24101dc54ae101e587ace52c00c39e14cc20ccccb1df"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9746"
@@ -1232,16 +1241,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56154"
+    - unit_id: "normative_56451"
       family: "validation"
       span:
         start:
-          offset: 56154
-          line: 731
+          offset: 56451
+          line: 730
           column: 1
         end:
-          offset: 58753
-          line: 744
+          offset: 59050
+          line: 743
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm the product flow UUID, Mass property UUID, Units of mass UUID, kg reference unit, and 1 kg amount; reject a stand-alone probe, sensor, accessory, therapeutic unit, ionizing-radiation apparatus, or single model as the category reference. | |\n| `validate_configuration_declaration` | product identity | Require every configuration dimension in section 1 and every qualifier in section 3; fail validation when host/accessory, display/computing/power, battery, consumables, or installation boundaries are ambiguous. | `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`; `eu-mdr-2017-745` |\n| `validate_modality_separation` | aggregation and comparison | Do not aggregate monitoring, ECG, ultrasound, or other electro-diagnostic apparatus without retaining modality-specific configuration, manufacturing, use, consumable, and disinfection records. | `iec-60601-2-37-2024`; `who-oxygen-therapy-monitoring-2020` |\n| `validate_mass_balance` | manufacturing and end of life | Check net apparatus mass against host, accessories, display/computing, power, battery, consumables, packaging, rejects, and treatment outputs; report any unreconciled mass. | `kokare-cardiac-monitoring-lca-2021` |\n| `validate_use_intensity` | use-stage claims | Require annual examinations or monitoring hours, mode power and time, service life, utilization, maintenance, charging, data infrastructure, and electricity geography; a generic “in use” scenario is inconclusive. | `iec-60601-1-9-2007`; `jacr-ultrasound-lca-2026` |\n| `validate_disinfection` | reprocessing claims | Require patient-contact class, manufacturer method, agent and concentration, quantity, cycle count, reusable-item lifetime, and waste route; probe covers shall not silently eliminate required disinfection. | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |\n| `validate_battery_and_consumables` | product and use boundary | Separate original installed batteries, replacements, charging losses, diagnostic consumables, cleaning materials, and delivered starter supplies; reject double counting between product mass and use inventory. | `who-oxygen-therapy-monitoring-2020`; `eu-batteries-regulation-2023-1542` |\n| `validate_source_and_protocol_links` | all constraining rows and rules | Every external-source or source-rule claim shall cite a listed source; every collected or calculated foreground row shall link to a defined collection protocol. | |\n\n"
       headings:
@@ -1260,12 +1269,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56154
-              line: 731
+              offset: 56451
+              line: 730
               column: 1
             end:
-              offset: 56176
-              line: 731
+              offset: 56473
+              line: 730
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1414,106 +1423,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56249
-          line: 735
+          offset: 56546
+          line: 734
           column: 1
         end:
-          offset: 56548
-          line: 735
+          offset: 56845
+          line: 734
           column: 300
     - pointer: "/validation_rules/1"
       rule_id: "validate_configuration_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56549
-          line: 736
+          offset: 56846
+          line: 735
           column: 1
         end:
-          offset: 56925
-          line: 736
+          offset: 57222
+          line: 735
           column: 377
     - pointer: "/validation_rules/2"
       rule_id: "validate_modality_separation"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56926
-          line: 737
+          offset: 57223
+          line: 736
           column: 1
         end:
-          offset: 57246
-          line: 737
+          offset: 57543
+          line: 736
           column: 321
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 57247
-          line: 738
+          offset: 57544
+          line: 737
           column: 1
         end:
-          offset: 57520
-          line: 738
+          offset: 57817
+          line: 737
           column: 274
     - pointer: "/validation_rules/4"
       rule_id: "validate_use_intensity"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 57521
-          line: 739
+          offset: 57818
+          line: 738
           column: 1
         end:
-          offset: 57834
-          line: 739
+          offset: 58131
+          line: 738
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "validate_disinfection"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 57835
-          line: 740
+          offset: 58132
+          line: 739
           column: 1
         end:
-          offset: 58158
-          line: 740
+          offset: 58455
+          line: 739
           column: 324
     - pointer: "/validation_rules/6"
       rule_id: "validate_battery_and_consumables"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 58159
-          line: 741
+          offset: 58456
+          line: 740
           column: 1
         end:
-          offset: 58511
-          line: 741
+          offset: 58808
+          line: 740
           column: 353
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_and_protocol_links"
       identity_kind: "explicit"
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 58512
-          line: 742
+          offset: 58809
+          line: 741
           column: 1
         end:
-          offset: 58751
-          line: 742
+          offset: 59048
+          line: 741
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1554,15 +1563,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56154"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56154
-          line: 731
+          offset: 56451
+          line: 730
           column: 1
         end:
-          offset: 56176
-          line: 731
+          offset: 56473
+          line: 730
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1571,5 +1580,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:81fbc80372ac1119bdbced5d5c615fa377f3ccdd6cf862e694d1329b0c54d0b9"
-  generated_content_sha256: "sha256:7cf27f2315ed09c339435c7d32aadbc197a32592a44cb5cdc31ab1b441e2b16f"
+    sha256: "sha256:a2110527668ddd1b173f24101dc54ae101e587ace52c00c39e14cc20ccccb1df"
+  generated_content_sha256: "sha256:876f9202620c1a866eedc603e8a0b6801f0ad00d6035ed9e9eeb6aee790be47e"

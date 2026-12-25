@@ -575,8 +575,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -604,6 +602,8 @@ sync_with: pcr.en-US.md
 | `calc_neat_isopropanol` | 异丙醇投入 | 纯异丙醇质量 = 溶液质量 × 实测质量分数 | 溶液质量；浓度证明或实测 | kg 异丙醇 |  |
 | `calc_solvent_release` | 异丙醇向空气排放 | 排放 = 纯投入 − 回收溶剂 − 废水负荷 − 固废负荷 − 产品残留 − 库存增加；仅在各项完成核对后使用 | 已采集溶剂平衡字段 | 向空气排放 kg | `eu-pef-method-2021` |
 | `calc_process_mass_balance` | 一体化镜架和镜片路线 | 质量平衡残差 = 原子材料总投入 − 合格内部产出 − 外运原子废物 − 实测回收 − 库存增加 | 同期材料、产出、废物、回收和库存记录 | kg 残差及其占总投入比例 | `eu-pef-method-2021` |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的同一配置的合格数量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 M kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

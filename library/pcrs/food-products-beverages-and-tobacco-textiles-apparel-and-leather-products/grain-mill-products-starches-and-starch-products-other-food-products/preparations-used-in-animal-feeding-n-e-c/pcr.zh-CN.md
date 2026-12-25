@@ -891,8 +891,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -918,6 +916,7 @@ sync_with: pcr.en-US.md
 | `calc_specific_electricity` | 电力投入 | 过程电力强度 = 该过程分摊 kWh ÷ 周期过程产出 | cp_electricity_meters | 每 1,000 kg 过程产出的 kWh | `lpelc-feed-processing-energy` |
 | `calc_specific_gas` | 天然气投入 | 锅炉燃气强度 = 计量燃气体积 ÷ 周期调质饲料质量 | cp_fuel_logs | 每 1,000 kg 调质饲料的 m3 |  |
 | `calc_dry_matter` | 参考产品与饲料原料 | 干物质 = 饲喂基质量 ×（1 − 水分分数）；与饲喂基数量并列报告，不得替代 | cp_moisture_tests | kg 干物质 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

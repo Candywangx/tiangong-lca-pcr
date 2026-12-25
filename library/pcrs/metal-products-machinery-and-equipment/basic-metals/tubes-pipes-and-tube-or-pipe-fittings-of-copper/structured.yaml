@@ -775,6 +775,15 @@ dataset_production:
       output: "disclosed copper mass-balance closure"
       source_ids:
         - eu-jrc-nfm-bref-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and copper inputs"
@@ -854,7 +863,7 @@ data_sources:
     used_for: "Professional Chinese product terminology for code 41516"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:272427236f6a7ef01a57be9df04e6e1b9daebd52aef825aa17289ede15899bb0"
+  source_sha256: "sha256:415f6e460800c8788b2e96d4d2196c56a7524489001922b6c949b77d85b954b6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5850"
@@ -953,16 +962,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40219"
+    - unit_id: "normative_40503"
       family: "validation"
       span:
         start:
-          offset: 40219
-          line: 548
+          offset: 40503
+          line: 547
           column: 1
         end:
-          offset: 42157
-          line: 561
+          offset: 42441
+          line: 560
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference flow | Confirm exactly 1,000 kg net accepted product, Mass property, kg unit, and all required qualifiers; reject gross output or packaging-inclusive mass presented as the reference product. |  |\n| `validate_route_logic` | process map and inventory | Confirm one declared product form and route; route-inapplicable cards must be absent rather than populated with zero or another route's exchange. | `eu-jrc-nfm-bref-2017` |\n| `validate_atomic_flows` | inventory | Confirm every selected flow is one physical, chemical, waste, or energy exchange with the stated direction, flow type, property, and unit; reject collection labels or combined alternatives. |  |\n| `validate_uuid_identity` | UUID-bearing rows | Recheck public state 100, English and Chinese baseNames, flow type, classification, property, unit group, and reference unit; an exact fitting UUID remains required before publishing a fitting-specific dataset. |  |\n| `validate_copper_balance` | forming | Check the disclosed copper mass balance and investigate unexplained differences; do not close the balance by changing measured product or scrap. |  |\n| `validate_energy_emissions` | natural gas and fossil CO2 | Confirm direct fossil CO2 uses only on-site fuel combustion, cites the retained factor or carbon-balance record, and excludes upstream electricity and fuel-supply emissions. |  |\n| `validate_internal_loops` | water, emulsion, acid, and copper recirculation | Confirm internal recirculation is not duplicated as external input or output and only net boundary crossings are normalized. | `eu-jrc-nfm-bref-2017` |\n| `validate_bilingual_alignment` | bilingual PCR rendering | Confirm ordered process ids, row ids, UUIDs, controlled tokens, rule ids, amounts, range status, and source ids are identical in English and Chinese. |  |\n\n"
       headings:
@@ -981,12 +990,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40219
-              line: 548
+              offset: 40503
+              line: 547
               column: 1
             end:
-              offset: 40241
-              line: 548
+              offset: 40525
+              line: 547
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1096,106 +1105,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 40314
-          line: 552
+          offset: 40598
+          line: 551
           column: 1
         end:
-          offset: 40549
-          line: 552
+          offset: 40833
+          line: 551
           column: 236
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_logic"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 40550
-          line: 553
+          offset: 40834
+          line: 552
           column: 1
         end:
-          offset: 40777
-          line: 553
+          offset: 41061
+          line: 552
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 40778
-          line: 554
+          offset: 41062
+          line: 553
           column: 1
         end:
-          offset: 41012
-          line: 554
+          offset: 41296
+          line: 553
           column: 235
     - pointer: "/validation_rules/3"
       rule_id: "validate_uuid_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 41013
-          line: 555
+          offset: 41297
+          line: 554
           column: 1
         end:
-          offset: 41277
-          line: 555
+          offset: 41561
+          line: 554
           column: 265
     - pointer: "/validation_rules/4"
       rule_id: "validate_copper_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 41278
-          line: 556
+          offset: 41562
+          line: 555
           column: 1
         end:
-          offset: 41467
-          line: 556
+          offset: 41751
+          line: 555
           column: 190
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 41468
-          line: 557
+          offset: 41752
+          line: 556
           column: 1
         end:
-          offset: 41707
-          line: 557
+          offset: 41991
+          line: 556
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "validate_internal_loops"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 41708
-          line: 558
+          offset: 41992
+          line: 557
           column: 1
         end:
-          offset: 41939
-          line: 558
+          offset: 42223
+          line: 557
           column: 232
     - pointer: "/validation_rules/7"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 41940
-          line: 559
+          offset: 42224
+          line: 558
           column: 1
         end:
-          offset: 42155
-          line: 559
+          offset: 42439
+          line: 558
           column: 216
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1236,15 +1245,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40219"
+      unit_id: "normative_40503"
       source_span:
         start:
-          offset: 40219
-          line: 548
+          offset: 40503
+          line: 547
           column: 1
         end:
-          offset: 40241
-          line: 548
+          offset: 40525
+          line: 547
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1253,5 +1262,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:272427236f6a7ef01a57be9df04e6e1b9daebd52aef825aa17289ede15899bb0"
-  generated_content_sha256: "sha256:9f87363140f71e1f939a1ba3e90a42b6dcf4647c92f94d6c58ec0b51677744dd"
+    sha256: "sha256:415f6e460800c8788b2e96d4d2196c56a7524489001922b6c949b77d85b954b6"
+  generated_content_sha256: "sha256:71d7c0f14c621c92cf09a91e324f0e8bc45e251a8ea0515f4f118c08363425d7"

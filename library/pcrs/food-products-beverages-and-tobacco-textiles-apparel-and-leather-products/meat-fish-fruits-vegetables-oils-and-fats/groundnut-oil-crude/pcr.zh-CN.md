@@ -524,8 +524,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -544,6 +542,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 每个启用过程及整个前景系统 | 不平衡量 = 总质量输入 - 总质量输出 - 有记录排放 - 期末库存增加 + 期初库存增加；报告绝对值和百分比 | 一致含水基准的湿质量记录；排放；库存变化 | 质量平衡结果与不明差异 |  |
 | `calc_hexane_balance` | 溶剂路线 | 外部己烷净输入 = 采购量 + 期初库存 - 期末库存 - 有记录净转移；与空气、废水、废物和产品/粕残留溶剂核对 | 溶剂采购、库存、回收、产品/废物含量和监测记录 | 每 kg 粗油的己烷净输入及分环境区室排放 | `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | 共同萃取负荷 | factor_i = 共产品 i 的经济价值 / 全部有益共产品经济价值之和；数据允许时另算干物质质量与总能量敏感性因子 | 共产品数量、含水率、价格、平均期间、总能量 | 分配因子与敏感性情景 | `fao-leap-animal-feeds-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

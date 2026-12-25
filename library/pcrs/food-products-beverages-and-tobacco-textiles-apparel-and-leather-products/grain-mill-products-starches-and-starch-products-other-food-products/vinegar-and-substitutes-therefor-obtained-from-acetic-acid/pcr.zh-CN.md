@@ -2598,7 +2598,7 @@ sync_with: pcr.en-US.md
 
 计量依据　在声明厂门处实测的净放行质量。
 
-散装交付取 `finished_bulk_vinegar` 或 `finished_bulk_acetic_acid_substitute`。灌装交付时分别按 `packaged_finished_vinegar` 或 `packaged_finished_substitute` 的净含量计量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：自醋酸中提炼出来的醋及醋的代用品 `20393649-bcc3-43f0-a2df-1a99c0005e29`
 - UUID 状态：已在 state_code 100 核验：产品流；参考属性与 Mass 匹配
@@ -3738,8 +3738,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -3760,6 +3758,8 @@ sync_with: pcr.en-US.md
 | `calc_volume_to_mass` | 任何以体积记录的液体 | 质量 = 实测体积乘以记录条件下产品或批次特定的实测密度 | 体积；密度；测量温度和方法 | kg 液体 |  |
 | `calc_mass_reconciliation` | 每个前景过程 | 核对外部输入和内部接收转移与产品、内部发送转移、废物、排放、库存变化及有记录的测量差；调查物料差异，不得强行平账 | 全部实测质量输入、输出、转移、库存变化、废物和排放 | 过程质量平衡检查和披露的残差 | `jrc-fdm-bref-2019` |
 | `calc_allocation` | 共享过程 | 直接归属后应用第 7 节有记录的层级；保留所选驱动以及全部分子和分母数值 | 直接归属记录；共产品数量；物理驱动或经济数据 | 按产品分配的清单 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 散装交付取 `finished_bulk_vinegar` 或 `finished_bulk_acetic_acid_substitute`。灌装交付时分别按 `packaged_finished_vinegar` 或 `packaged_finished_substitute` 的净含量计量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

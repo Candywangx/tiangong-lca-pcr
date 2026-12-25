@@ -848,6 +848,15 @@ dataset_production:
         - "direct measurement"
       output: "direct elementary flow amount"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all product outputs"
@@ -948,7 +957,7 @@ data_sources:
     used_for: "Supplier material and substance declaration records, material classes, declaration scope, and supply-chain traceability"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:12c5092ecc113a23f1bd4a0165d2dcf139c32130407dd3ed40cc82fbb6778652"
+  source_sha256: "sha256:e3fc9cc1c6910c188fa4da8e5c97116bdceadf4b9aad5d460b6e53af5106fc4d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5960"
@@ -1047,16 +1056,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45610"
+    - unit_id: "normative_45907"
       family: "validation"
       span:
         start:
-          offset: 45610
-          line: 538
+          offset: 45907
+          line: 537
           column: 1
         end:
-          offset: 48232
-          line: 552
+          offset: 48529
+          line: 551
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product flow | Require the exact Tiangong product-flow UUID, Mass flow-property UUID, Units of mass UUID, and kg unit stated in Section 3; reject a substitute flow representing a component, consumable, service, or neighbouring instrument category. |  |\n| `validate_scope_qualifiers` | Dataset identity | Require every Section 3 qualifier and verify that the principal product function is within CPC 48253; fail conformance when the measured quantity, model configuration, or packaging status is missing. | `un-cpc-3-0` |\n| `validate_reference_mass` | Normalization | Verify that all foreground amounts use 1 kg of released net product mass and that separately reported packaging is excluded from the denominator. |  |\n| `validate_process_coverage` | Process inventory | Require final assembly, calibration or release testing, and packaging and release; require component fabrication whenever performed in-house and disclose purchased-versus-in-house component coverage. | `eu-pef-2021-2279` |\n| `validate_material_energy_waste_completeness` | Foreground inputs and outputs | Require product-specific BoM or component records, process energy, consumables, conforming output, rework, waste, and applicable direct emissions for every included process; unresolved residuals or omissions must be explicit findings. | `eu-pef-2021-2279` |\n| `validate_allocation` | Shared resources and multifunctional operations | Require direct metering or subdivision where feasible; otherwise require the physical driver, factor calculation, justification, and sensitivity or limitation disclosure. | `eu-pef-2021-2279` |\n| `validate_test_traceability` | Calibration and release testing | Require a controlled release procedure, reference-standard or test-system status where applicable, actual test result, final disposition, and inclusion of repeat-test and rework burdens. |  |\n| `validate_supplier_declarations` | Purchased electrotechnical content | When material declarations are claimed or used, require supplier, part, declaration scope, list or standard revision, and declared material or substance information; do not treat missing entries as zero. | `iec-62474-2018` |\n| `validate_data_quality` | Published foreground data package | Require declared site, geography, production period, model weighting, data sources, upstream dataset links, proxy and gap disclosures, and technological, geographical, temporal, completeness, and precision evidence. | `eu-pef-2021-2279`; `iec-63366-2025` |\n\n"
       headings:
@@ -1075,12 +1084,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45610
-              line: 538
+              offset: 45907
+              line: 537
               column: 1
             end:
-              offset: 45632
-              line: 538
+              offset: 45929
+              line: 537
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1203,119 +1212,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 45705
-          line: 542
+          offset: 46002
+          line: 541
           column: 1
         end:
-          offset: 46001
-          line: 542
+          offset: 46298
+          line: 541
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 46002
-          line: 543
+          offset: 46299
+          line: 542
           column: 1
         end:
-          offset: 46269
-          line: 543
+          offset: 46566
+          line: 542
           column: 268
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 46270
-          line: 544
+          offset: 46567
+          line: 543
           column: 1
         end:
-          offset: 46466
-          line: 544
+          offset: 46763
+          line: 543
           column: 197
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 46467
-          line: 545
+          offset: 46764
+          line: 544
           column: 1
         end:
-          offset: 46741
-          line: 545
+          offset: 47038
+          line: 544
           column: 275
     - pointer: "/validation_rules/4"
       rule_id: "validate_material_energy_waste_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 46742
-          line: 546
+          offset: 47039
+          line: 545
           column: 1
         end:
-          offset: 47081
-          line: 546
+          offset: 47378
+          line: 545
           column: 340
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 47082
-          line: 547
+          offset: 47379
+          line: 546
           column: 1
         end:
-          offset: 47351
-          line: 547
+          offset: 47648
+          line: 546
           column: 270
     - pointer: "/validation_rules/6"
       rule_id: "validate_test_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 47352
-          line: 548
+          offset: 47649
+          line: 547
           column: 1
         end:
-          offset: 47610
-          line: 548
+          offset: 47907
+          line: 547
           column: 259
     - pointer: "/validation_rules/7"
       rule_id: "validate_supplier_declarations"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 47611
-          line: 549
+          offset: 47908
+          line: 548
           column: 1
         end:
-          offset: 47909
-          line: 549
+          offset: 48206
+          line: 548
           column: 299
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 47910
-          line: 550
+          offset: 48207
+          line: 549
           column: 1
         end:
-          offset: 48230
-          line: 550
+          offset: 48527
+          line: 549
           column: 321
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1356,15 +1365,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45610"
+      unit_id: "normative_45907"
       source_span:
         start:
-          offset: 45610
-          line: 538
+          offset: 45907
+          line: 537
           column: 1
         end:
-          offset: 45632
-          line: 538
+          offset: 45929
+          line: 537
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1373,5 +1382,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:12c5092ecc113a23f1bd4a0165d2dcf139c32130407dd3ed40cc82fbb6778652"
-  generated_content_sha256: "sha256:5ef3594f2d9f31a7b68283d694132a2d7645e4eae69fe6d90b0c75fd8667ca5d"
+    sha256: "sha256:e3fc9cc1c6910c188fa4da8e5c97116bdceadf4b9aad5d460b6e53af5106fc4d"
+  generated_content_sha256: "sha256:c609bbd4f256572348d20f4eed0de0e5a9f9402db6386d0f137a146f575658ca"

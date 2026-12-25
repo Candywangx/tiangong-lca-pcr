@@ -705,8 +705,6 @@ Any additional material, component, utility, packaging component, waste, or dire
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -728,6 +726,8 @@ M is measured for the accepted configuration specified in Section 3. Match the s
 | `calc_inventory_balance` | issued materials, chemicals, oils, fuels, and packaging | net consumed = opening stock + receipts - closing stock - documented unopened returns - verified internal reuse; separately report retained product mass and characterized wastes | inventory movement and transfer records | reconciled net input, retained amount, and waste |  |
 | `calc_direct_fossil_co2` | `mf_fossil_co2`; `at_fossil_co2` | fossil CO2 mass = measured fuel amount x supplier-specific fossil carbon content x documented oxidation fraction x 44/12; do not calculate when fuel composition or oxidation basis is missing | fuel amount; fossil carbon content; oxidation fraction | kg carbon dioxide (fossil) |  |
 | `calc_surface_material_balance` | `st_nmvoc`; treatment losses | emitted coating solvent = solvent in net coating issue - solvent retained in coating - captured solvent - documented destruction; reconcile bath and rinse inputs to retained material, spent solution, wastewater, recovery, and measured releases | formulation, issue/return, capture, abatement, bath, rinse, waste, and discharge records | kg emitted NMVOC and treatment mass-balance residual | `ec-stm-bref-2006`; `ec-sts-bref-2020` |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

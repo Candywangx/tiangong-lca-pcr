@@ -1131,6 +1131,15 @@ dataset_production:
       output: "removed load, final discharge, and reconciliation residual"
       source_ids:
         - eu-jrc-textiles-bref-2023
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dqr_product_identity
       applies_to: "reference product and textile inputs"
@@ -1252,7 +1261,7 @@ data_sources:
     used_for: "Open full-text peer-reviewed evidence that generic cotton/polyester blend inventories have substantial uncertainty and should not replace route-specific foreground records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c5a8fd7380ac17cd5800f253f421007aa72c1a4977ee61042e5bf91e0e0792a6"
+  source_sha256: "sha256:f4572bd089b0ea4a1f212c1e019cf01f5c3c13904a0a826af7526a51ba5dade6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7437"
@@ -1351,16 +1360,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59833"
+    - unit_id: "normative_60130"
       family: "validation"
       span:
         start:
-          offset: 59833
-          line: 854
+          offset: 60130
+          line: 853
           column: 1
         end:
-          offset: 62514
-          line: 868
+          offset: 62811
+          line: 867
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | reference product | Confirm the reference-flow UUID and Mass property, all required qualifiers, man-made staple share below 85%, cotton as the sole or predominant blend partner, and exclusion of out-of-scope fabric types. |  |\n| `validate_reference_quantity` | normalized foreground dataset | Confirm exactly 1 kg conforming net fabric output, no packaging mass in the reference amount, and one declared moisture/conditioning basis across the textile mass balance. | `ec-pef-method-2021` |\n| `validate_process_coverage` | process map and inventory | Confirm every required process is present, every applicable conditional process is included, repeated treatments and subcontracted operations are disclosed, and excluded operations have an explicit reason. | `eu-jrc-textiles-bref-2023` |\n| `validate_mass_water_energy_balances` | foreground records | Confirm textile mass, water, and energy balances reconcile to control totals within the producer's documented measurement uncertainty; investigate and disclose every residual outside that tolerance. | `eu-jrc-textiles-bref-2023` |\n| `validate_flow_destinations` | product, waste, and elementary outputs | Confirm every output has exactly one modelling role and destination; distinguish direct elementary emissions, waste sent to treatment, internally reused material, and saleable co-products without double counting. | `ec-pef-method-2021` |\n| `validate_allocation` | shared or multifunctional processes | Confirm the allocation hierarchy is followed, allocated totals equal unallocated totals, causal physical drivers are preferred, and any other relationship has justification and sensitivity disclosure. | `ec-pef-method-2021` |\n| `validate_monitoring_and_loads` | wet processing, thermal finishing, and waste-water treatment | Confirm water, energy, material, waste, waste-water, and relevant emission monitoring covers the declared period and that pollutant loads use matched concentrations, flows, durations, and units. | `eu-jrc-textiles-bref-2023` |\n| `validate_source_and_range_status` | evidence and ranges | Confirm every retained quantitative range is traceable to a listed external source or foreground dataset; reject AI-authored or otherwise unsupported numerical ranges. | `valtere-et-al-2024` |\n| `validate_upstream_and_downstream_boundary` | dataset profile | Confirm purchased inputs and off-site treatments have linked upstream datasets and that distribution, use, and end-of-life are not silently included in the intermediate-product foreground result. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -1379,12 +1388,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59833
-              line: 854
+              offset: 60130
+              line: 853
               column: 1
             end:
-              offset: 59855
-              line: 854
+              offset: 60152
+              line: 853
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1559,119 +1568,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 59928
-          line: 858
+          offset: 60225
+          line: 857
           column: 1
         end:
-          offset: 60188
-          line: 858
+          offset: 60485
+          line: 857
           column: 261
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 60189
-          line: 859
+          offset: 60486
+          line: 858
           column: 1
         end:
-          offset: 60451
-          line: 859
+          offset: 60748
+          line: 858
           column: 263
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 60452
-          line: 860
+          offset: 60749
+          line: 859
           column: 1
         end:
-          offset: 60749
-          line: 860
+          offset: 61046
+          line: 859
           column: 298
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_water_energy_balances"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 60750
-          line: 861
+          offset: 61047
+          line: 860
           column: 1
         end:
-          offset: 61043
-          line: 861
+          offset: 61340
+          line: 860
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "validate_flow_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 61044
-          line: 862
+          offset: 61341
+          line: 861
           column: 1
         end:
-          offset: 61355
-          line: 862
+          offset: 61652
+          line: 861
           column: 312
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 61356
-          line: 863
+          offset: 61653
+          line: 862
           column: 1
         end:
-          offset: 61645
-          line: 863
+          offset: 61942
+          line: 862
           column: 290
     - pointer: "/validation_rules/6"
       rule_id: "validate_monitoring_and_loads"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 61646
-          line: 864
+          offset: 61943
+          line: 863
           column: 1
         end:
-          offset: 61971
-          line: 864
+          offset: 62268
+          line: 863
           column: 326
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_and_range_status"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 61972
-          line: 865
+          offset: 62269
+          line: 864
           column: 1
         end:
-          offset: 62225
-          line: 865
+          offset: 62522
+          line: 864
           column: 254
     - pointer: "/validation_rules/8"
       rule_id: "validate_upstream_and_downstream_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 62226
-          line: 866
+          offset: 62523
+          line: 865
           column: 1
         end:
-          offset: 62512
-          line: 866
+          offset: 62809
+          line: 865
           column: 287
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1712,15 +1721,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59833"
+      unit_id: "normative_60130"
       source_span:
         start:
-          offset: 59833
-          line: 854
+          offset: 60130
+          line: 853
           column: 1
         end:
-          offset: 59855
-          line: 854
+          offset: 60152
+          line: 853
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1729,5 +1738,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c5a8fd7380ac17cd5800f253f421007aa72c1a4977ee61042e5bf91e0e0792a6"
-  generated_content_sha256: "sha256:9b1c2727a75b59ed5565b507938b7136a77f7451a05a33425bf5f450e8a39d10"
+    sha256: "sha256:f4572bd089b0ea4a1f212c1e019cf01f5c3c13904a0a826af7526a51ba5dade6"
+  generated_content_sha256: "sha256:88c935ba36fc2c175c6cb9ac432809cfa93cd1f2186b62d419ceee2f8605f70a"

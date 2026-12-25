@@ -578,8 +578,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -601,6 +599,7 @@ status: candidate
 | `calc_mass_balance` | 各制造过程及前景总计 | 平衡差 = 质量投入 - 产品产出 - 废物产出 - 实测直接质量排放 - 有记录的库存变化；调查而非强制闭合差异 | BOM/收料质量、产出/返工、废物和直接排放记录 | 过程及总质量平衡差和解释 |  |
 | `calc_shared_resource_allocation` | 共用公用工程和生产线投入 | 分配量 = 实测共用总量 × 已声明因果驱动份额；分配池份额之和须为 1 | 共用计量表/发票总量和产品特定因果驱动量 | 产品/过程分配量 | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_family_scaling` | 仅同质产品系列 | 应用由代表产品得出的经审查方程或插值；验证高端、低端和中位/销量代表情形，并披露敏感参数 | 产品 LCA、质量、功率范围、部件架构、损耗、冷却和寿命 | 含不确定性/敏感性证据的产品特定清单 | `pep-ecopassport-pcr-ed4-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -329,7 +329,7 @@ Source basis — 1 kg net dry saleable scoured-wool process output.
 
 Measurement basis — fixed reference output after dry-mass normalization.
 
-Use `scoured_wool_output` for degreased wool and `carbonized_wool_output` after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Scoured Wool `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Direction: outputs
@@ -1472,8 +1472,6 @@ Source basis — per 1 kg net dry saleable carbonized-wool process output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1498,6 +1496,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_carbonising_conditions` | Sulphuric-acid loose-fibre carbonizing | Record bath acid concentration, retained acid and water after hydroextraction, drying temperature, baking temperature and final pH. The BREF typical description is 6-9% mineral-acid solution, 5-7.5% sulphuric acid and 50-65% water retained after pressing/centrifugation, drying at 65-90 °C, baking at 105-130 °C and final pH 6; values outside these are flagged for explanation, not automatically overwritten. | bath_acid_percent; retained_acid_percent; retained_water_percent; drying_temperature; baking_temperature; final_pH | disclosed carbonizing-condition record and QA flag | `eu-txt-bref-2023` |
 | `calc_wastewater_load` | Each wastewater stream | `load_kg = concentration_mg_per_L × discharge_volume_L / 1,000,000`; sum only matched samples and volumes and state interpolation. | concentration_mg_per_L; discharge_volume_L | kg pollutant by stream and route | `eu-txt-bat-2022-2508` |
 | `calc_mass_reconciliation` | Each route | Reconcile dry wool input with saleable dry wool, recovered grease, dry residues, rejects and sampled losses. Investigate and disclose material imbalance; do not use a balancing flow to conceal missing records. | dry_wool_input; saleable_dry_output; recovered_grease; dry_residues; rejects; measured_losses | mass-balance difference and explanation | `iso-14044-2006`; `eu-txt-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `scoured_wool_output` for degreased wool and `carbonized_wool_output` after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

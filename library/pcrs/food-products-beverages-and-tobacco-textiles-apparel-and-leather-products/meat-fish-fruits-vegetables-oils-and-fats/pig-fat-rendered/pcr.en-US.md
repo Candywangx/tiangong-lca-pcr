@@ -369,6 +369,8 @@ Record water, electricity, heat, filtration aids, approved additives, and packag
 
 ###### Final rendered pig fat (`final_rendered_pig_fat_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 This is the reference product at the declared factory gate. The output record shall carry every required qualifier and the applicable batch disposition.
 
 Output measurement — Fixed reference output of 1 kg after normalizing measured conforming product mass.
@@ -468,6 +470,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_energy_conversion` | Fuel, steam, and purchased heat records | converted energy = recorded carrier quantity × documented carrier-specific conversion factor; retain original quantity, factor, source, and converted result | Carrier quantity; conversion factor | Energy by carrier and process | `eu-pef-2021-2279` |
 | `calc_mass_balance` | Complete foreground system | mass balance residual = total mass inputs + opening stock - total product, co-product, waste, measured emission outputs - closing stock; investigate and disclose the residual rather than forcing it to zero | All mass flows and stock changes on a consistent basis | Mass-balance residual and reconciliation statement | `eu-pef-2021-2279` |
 | `calc_economic_allocation` | Residual shared burden after subdivision | allocation factor_i = net revenue_i / sum of net revenues for all marketable outputs at the same gate and period; allocated burden_i = shared burden × allocation factor_i | Output quantities; contemporaneous net prices; shared burden | Allocation factors and allocated residual burdens | `eu-pef-2021-2279` |
+| `calc_route_output` | Reference quantity and route selection | Use final_rendered_pig_fat_output after conditioning. For direct release after separation verify the saleable portion of rendered_pig_fat_intermediate_output against the gate records. Exclude coproducts. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

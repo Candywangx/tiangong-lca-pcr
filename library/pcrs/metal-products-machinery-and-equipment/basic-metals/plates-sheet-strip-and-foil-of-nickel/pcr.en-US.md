@@ -513,8 +513,6 @@ Source basis — per 1,000 kg net saleable reference product.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -538,6 +536,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `convert_electricity_to_mj` | Electricity rows | electricity MJ = metered kWh × 3.6 MJ/kWh; retain the original kWh reading | metered kWh | Electricity in MJ |  |
 | `reconcile_nickel_mass` | Each process material balance | nickel-bearing input = intermediate or product output + segregated scrap + other measured nickel-bearing outputs + closing work in process − opening work in process + investigated balance difference | input, output, scrap, other nickel outputs, work-in-process change | Reconciled mass balance and disclosed difference |  |
 | `convert_water_volume_to_mass` | Process-water and wastewater rows | mass = measured volume × measured density at the recorded temperature; do not assume density when concentration materially changes it | volume, density, temperature | Water or wastewater mass in kg |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

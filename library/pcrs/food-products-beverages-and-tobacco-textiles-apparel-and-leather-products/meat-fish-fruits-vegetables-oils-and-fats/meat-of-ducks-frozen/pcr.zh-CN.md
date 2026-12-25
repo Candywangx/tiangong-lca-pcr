@@ -718,8 +718,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -744,6 +742,7 @@ sync_with: pcr.en-US.md
 | `cr_storage_energy` | frozen storage | matched storage kWh × product tonne-days ÷ total room tonne-days | daily inventory, residence time, room electricity | kWh per reference-product tonne-day | `fao-who-cxc-8-1976` |
 | `cr_refrigerant` | refrigerant emission | opening charge + additions − closing charge − recovered mass | charge and service records | kg named refrigerant to air, floored at zero only after investigation |  |
 | `cr_allocation` | shared slaughter/cut burdens | shared burden × recipient plant-gate revenue ÷ total eligible revenue; repeat by split-point wet mass for sensitivity | eligible product masses, prices, revenues, shared burden | economic allocation result and wet-mass sensitivity | `ec-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

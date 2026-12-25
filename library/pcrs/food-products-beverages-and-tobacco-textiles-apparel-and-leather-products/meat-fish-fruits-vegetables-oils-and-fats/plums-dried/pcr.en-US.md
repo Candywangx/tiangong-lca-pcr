@@ -578,8 +578,6 @@ Source basis — per kg dried-plum intermediate entering finishing.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -600,6 +598,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_drying_water_balance` | Selected drying route | water transferred to air = route input mass - dried intermediate mass - rejects - other documented mass transfers, with every term on a consistent measurement basis | input and output weights; moisture basis; rejects; other transfers | kg water transferred per route basis |  |
 | `calc_direct_combustion_releases` | On-site fuel combustion | substance amount = measured carrier quantity × applicable documented factor × (1 - documented control efficiency), with carrier and factor units reconciled | carrier quantity; heating-value basis where relevant; substance factor; control efficiency | kg of each elementary flow |  |
 | `calc_route_selection` | Drying process map | Exactly one route flag is true for each represented batch; separately metered route batches may be aggregated only after independent normalization | batch_id; sun_route_flag; mechanical_route_flag; route-specific output | Validated exclusive route assignment |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

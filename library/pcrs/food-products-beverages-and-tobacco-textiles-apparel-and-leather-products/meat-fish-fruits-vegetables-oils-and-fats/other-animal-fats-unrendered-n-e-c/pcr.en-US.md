@@ -517,8 +517,6 @@ No category-wide elementary output is assumed. Record site-specific loading or c
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -540,6 +538,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_resource_use` | Shared water, energy, auxiliary, and dispatch records | normalized use = total recorded use × documented foreground allocation share ÷ net qualifying product mass; the share must use a causal meter or activity driver and remain separate by route/species stratum | meter or invoice total; allocation driver; allocation share; net product mass | resource use per kg reference product | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_co_product_allocation` | Multifunctional upstream or foreground process | Apply the ordered hierarchy: subdivision; relevant physical relationship; then another justified relationship. Record factors and verify allocated shares sum to one within the shared burden pool | direct measurements; driver data; quantities; prices; period; burden pool | allocated inputs, outputs, and emissions by co-product | `eu-pef-2021` |
 | `calc_reasoned_estimate_replacement` | Provisional QA ranges | Reasoned-estimate ranges are screening flags only and never substitute for foreground amounts. Replace a range when reviewed batch, metering, bill-of-material, route, storage, or allocation evidence is available, or when the species/material/technology/boundary changes | provisional range; new foreground evidence; change trigger | retained, revised, or removed QA range with review record |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

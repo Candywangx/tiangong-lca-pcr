@@ -1122,6 +1122,15 @@ dataset_production:
       output: "stage mass-balance reconciliation"
       source_ids:
         - jrc-ilcd-lca-detailed-2010
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and intermediates"
@@ -1235,7 +1244,7 @@ data_sources:
     used_for: "peer-reviewed full-text evidence for cotton mercerisation, reactive dyeing, recipe-specific chemicals, washing, and measured batch records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b7b426917d8bc43c86289b7410a08534f6ab9948b380bfaa4f40217391519920"
+  source_sha256: "sha256:7d2ade2526d7ec713b9c25ebf5e54546e5a03d812686fd4f095479eee2a28aa7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4996"
@@ -1334,16 +1343,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44523"
+    - unit_id: "normative_44820"
       family: "validation"
       span:
         start:
-          offset: 44523
-          line: 740
+          offset: 44820
+          line: 739
           column: 1
         end:
-          offset: 46214
-          line: 755
+          offset: 46511
+          line: 754
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms only when:\n\n- the reference output uses UUID `61be29ff-288e-4570-8335-4e03760c9255`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, and is exactly classified as CPC 3.0 `26840`;\n- all required qualifiers and the plant-gate boundary are declared, including cotton composition, terry construction, width class, colour state, finish, moisture basis, geography, and technology;\n- every required process is present and `reactive_dyeing` is present if and only if the declared route uses reactive dyeing;\n- every inventory card represents one concrete exchange, each alternative dye or chemical is a separate row, and no collection label substitutes for a flow identity;\n- all empirical quantities come from linked foreground records and no AI-authored or unsupported numeric range is used;\n- every unresolved Tiangong UUID remains absent and is reported by `row_id`; a UUID may be added only after hybrid discovery and state-100 direct readback of flow type, semantic identity, property, and unit;\n- mass transfers, accepted output, scrap, rejects, and work in progress reconcile for each production stage or the residual is quantified and explained;\n- wastewater destinations, on-site treatment, direct-heating fuel use, measured direct emissions, rework, and excluded stages are disclosed;\n- allocation is avoided by subdivision where possible, and any remaining allocation follows the declared rule and includes its fraction and sensitivity;\n- source ids, collection protocols, calculation rules, and quality evidence resolve to the records declared in this PCR.\n\n"
       headings:
@@ -1362,12 +1371,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44523
-              line: 740
+              offset: 44820
+              line: 739
               column: 1
             end:
-              offset: 44545
-              line: 740
+              offset: 44842
+              line: 739
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1477,132 +1486,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 44594
-          line: 744
+          offset: 44891
+          line: 743
           column: 1
         end:
-          offset: 44829
-          line: 744
+          offset: 45126
+          line: 743
           column: 236
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 44830
-          line: 745
+          offset: 45127
+          line: 744
           column: 1
         end:
-          offset: 45025
-          line: 745
+          offset: 45322
+          line: 744
           column: 196
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45026
-          line: 746
+          offset: 45323
+          line: 745
           column: 1
         end:
-          offset: 45150
-          line: 746
+          offset: 45447
+          line: 745
           column: 125
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45151
-          line: 747
+          offset: 45448
+          line: 746
           column: 1
         end:
-          offset: 45316
-          line: 747
+          offset: 45613
+          line: 746
           column: 166
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45317
-          line: 748
+          offset: 45614
+          line: 747
           column: 1
         end:
-          offset: 45436
-          line: 748
+          offset: 45733
+          line: 747
           column: 120
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45437
-          line: 749
+          offset: 45734
+          line: 748
           column: 1
         end:
-          offset: 45644
-          line: 749
+          offset: 45941
+          line: 748
           column: 208
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45645
-          line: 750
+          offset: 45942
+          line: 749
           column: 1
         end:
-          offset: 45797
-          line: 750
+          offset: 46094
+          line: 749
           column: 153
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45798
-          line: 751
+          offset: 46095
+          line: 750
           column: 1
         end:
-          offset: 45938
-          line: 751
+          offset: 46235
+          line: 750
           column: 141
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 45939
-          line: 752
+          offset: 46236
+          line: 751
           column: 1
         end:
-          offset: 46091
-          line: 752
+          offset: 46388
+          line: 751
           column: 153
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "snapshot_local"
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 46092
-          line: 753
+          offset: 46389
+          line: 752
           column: 1
         end:
-          offset: 46212
-          line: 753
+          offset: 46509
+          line: 752
           column: 121
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1643,15 +1652,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44523"
+      unit_id: "normative_44820"
       source_span:
         start:
-          offset: 44523
-          line: 740
+          offset: 44820
+          line: 739
           column: 1
         end:
-          offset: 44545
-          line: 740
+          offset: 44842
+          line: 739
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1660,5 +1669,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b7b426917d8bc43c86289b7410a08534f6ab9948b380bfaa4f40217391519920"
-  generated_content_sha256: "sha256:c582338fca07ea94253831a44879c102692f6a6519b5defee9a218588e0cb0b5"
+    sha256: "sha256:7d2ade2526d7ec713b9c25ebf5e54546e5a03d812686fd4f095479eee2a28aa7"
+  generated_content_sha256: "sha256:bf9174ecc21e600a56936a5e3031deeaf81c0815fc0346341b05a0523c7974ea"

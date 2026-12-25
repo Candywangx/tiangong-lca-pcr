@@ -1439,8 +1439,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1470,6 +1468,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 每种制冷剂 | 损失＝期初库存＋购入量＋接收补充量－期末库存－回收量－转出量；负值或无法解释的结果必须纠正 | 设备级制冷剂记录 | 各制冷剂的直接损失 | `eu-fdm-bat-2019` |
 | `calc_emission_load` | 每种直接空气或水污染物 | 负荷＝代表性浓度×同一运行或排放时段内积分的匹配流量，并记录单位换算 | 浓度、流量、时长、基准条件 | 污染物质量 | `eu-fdm-bat-2019` |
 | `calc_packaging_balance` | 每个包装组件 | 购入/领用质量－未使用退料＝合格包装所含质量＋单独计量的废料＋库存变化 | 组件领用、退料、产品数量、单件质量、废料 | 组件质量和废料 | `rasines-et-al-2024-precooked-vegetables` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

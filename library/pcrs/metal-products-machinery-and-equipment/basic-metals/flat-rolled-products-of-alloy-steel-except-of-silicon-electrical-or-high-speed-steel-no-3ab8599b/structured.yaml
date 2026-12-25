@@ -1036,6 +1036,15 @@ dataset_production:
         - "carrier metadata"
       output: "MJ electricity"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_01_product_identity
       applies_to: "reference product and steel intermediates"
@@ -1111,7 +1120,7 @@ data_sources:
     used_for: "Cold-rolling definition; directly associated pickling, annealing, oiling, combustion and treatment operations; chemistry-specific wastes, emissions, monitoring, and quality controls."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5b8c9c1e95296d0af69deb6261a3b22af64ae5f97989b22d49094334327cd83d"
+  source_sha256: "sha256:b48a5233b7fe4f1200a7ee45794e4605e5f285bcb8e29f946e4b8cd23f4c31d4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6329"
@@ -1210,16 +1219,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49683"
+    - unit_id: "normative_49967"
       family: "validation"
       span:
         start:
-          offset: 49683
-          line: 836
+          offset: 49967
+          line: 835
           column: 1
         end:
-          offset: 51408
-          line: 848
+          offset: 51692
+          line: 847
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_01_identity` | reference product | Fail completeness if final width is not below 600 mm, the product is silicon-electrical or high-speed steel, the terminal state is beyond cold-rolled, or required grade/state/surface qualifiers are missing. | `unsd-cpc-3-0-structure-2025` |\n| `validation_02_reference_amount` | reference flow | Confirm that the reference output is exactly 1,000 kg net saleable steel and removable packaging is reported separately. |  |\n| `validation_03_route` | process inclusion | Require cold rolling and product release; require evidence for omitting surface preparation or annealing, and record actual temper rolling, slitting, oiling, and outsourced operations. | `ec-jrc-fmp-bref-2022` |\n| `validation_04_atomicity` | inventory rows | Reject combined carrier, material, waste, wastewater/sludge, or air-emission labels; each exchange must remain one concrete flow with route conditions stated. |  |\n| `validation_05_mass_balance` | steel-bearing flows | Require a documented reconciliation for each included process and investigate any difference outside the site's declared measurement uncertainty. |  |\n| `validation_06_uuid_readiness` | Tiangong references | Treat UUID-empty rows as unresolved review items; do not substitute the rejected generic alternating-current flow or any proxy for the exact site/product state. |  |\n| `validation_07_source_and_range` | externally constrained quantities | Reject empirical ranges inferred from fewer than two independent, original, boundary-compatible sources; retain foreground collection requirements while range evidence is unresolved. |  |\n\n"
       headings:
@@ -1238,12 +1247,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49683
-              line: 836
+              offset: 49967
+              line: 835
               column: 1
             end:
-              offset: 49705
-              line: 836
+              offset: 49989
+              line: 835
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1379,93 +1388,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_01_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 49778
-          line: 840
+          offset: 50062
+          line: 839
           column: 1
         end:
-          offset: 50067
-          line: 840
+          offset: 50351
+          line: 839
           column: 290
     - pointer: "/validation_rules/1"
       rule_id: "validation_02_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 50068
-          line: 841
+          offset: 50352
+          line: 840
           column: 1
         end:
-          offset: 50247
-          line: 841
+          offset: 50531
+          line: 840
           column: 180
     - pointer: "/validation_rules/2"
       rule_id: "validation_03_route"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 50248
-          line: 842
+          offset: 50532
+          line: 841
           column: 1
         end:
-          offset: 50505
-          line: 842
+          offset: 50789
+          line: 841
           column: 258
     - pointer: "/validation_rules/3"
       rule_id: "validation_04_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 50506
-          line: 843
+          offset: 50790
+          line: 842
           column: 1
         end:
-          offset: 50716
-          line: 843
+          offset: 51000
+          line: 842
           column: 211
     - pointer: "/validation_rules/4"
       rule_id: "validation_05_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 50717
-          line: 844
+          offset: 51001
+          line: 843
           column: 1
         end:
-          offset: 50922
-          line: 844
+          offset: 51206
+          line: 843
           column: 206
     - pointer: "/validation_rules/5"
       rule_id: "validation_06_uuid_readiness"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 50923
-          line: 845
+          offset: 51207
+          line: 844
           column: 1
         end:
-          offset: 51145
-          line: 845
+          offset: 51429
+          line: 844
           column: 223
     - pointer: "/validation_rules/6"
       rule_id: "validation_07_source_and_range"
       identity_kind: "explicit"
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 51146
-          line: 846
+          offset: 51430
+          line: 845
           column: 1
         end:
-          offset: 51406
-          line: 846
+          offset: 51690
+          line: 845
           column: 261
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1506,15 +1515,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49683"
+      unit_id: "normative_49967"
       source_span:
         start:
-          offset: 49683
-          line: 836
+          offset: 49967
+          line: 835
           column: 1
         end:
-          offset: 49705
-          line: 836
+          offset: 49989
+          line: 835
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1523,5 +1532,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5b8c9c1e95296d0af69deb6261a3b22af64ae5f97989b22d49094334327cd83d"
-  generated_content_sha256: "sha256:ec452a26ae2c568b94ef1a3f540423893c6b8d5426f8b61cfccb11464bedabdf"
+    sha256: "sha256:b48a5233b7fe4f1200a7ee45794e4605e5f285bcb8e29f946e4b8cd23f4c31d4"
+  generated_content_sha256: "sha256:67241818a31ad8cd17332b28d0763dedfa94bfcd262d2c7bd661466acacb634f"

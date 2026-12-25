@@ -2780,6 +2780,15 @@ dataset_production:
       output: "disclosed allocation factors and sensitivity result where material"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and same-category inputs"
@@ -2892,7 +2901,7 @@ data_sources:
     used_for: "LCI boundary consistency, inventory completeness, allocation documentation, data quality, interpretation, and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c978482ad322b1687f248c453042dd176c46b9c46bc3e8b72d1e7e23efd6f196"
+  source_sha256: "sha256:40cb0c809d5275d6089be8d27cc734ad7c7d2511409d842653b2c18a71b168f9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7351"
@@ -2991,16 +3000,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_121790"
+    - unit_id: "normative_122087"
       family: "validation"
       span:
         start:
-          offset: 121790
-          line: 2347
+          offset: 122087
+          line: 2346
           column: 1
         end:
-          offset: 124431
-          line: 2361
+          offset: 124728
+          line: 2360
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product | Fail conformance if the reference flow is not apple juice, if net as-is mass is not 1 kg after normalization, or if packaging mass is included in product mass. | `codex-cxs-247-2005-2025` |\n| `validate_required_qualifiers` | Reference flow metadata | Fail conformance when any required qualifier is absent, including route, soluble solids, clear/cloudy state, preservation, package/bulk state, storage regime, geography, gate, or shelf life. | `codex-cxs-247-2005-2025`; `codex-cxc-50-2003` |\n| `validate_route_processes` | Process map and inventory | Fail conformance when a process used by the declared route is omitted, when a process is included without corresponding inputs and outputs, or when a purchased same-category input lacks an upstream dataset. | `fao-fruit-juice-processing-2001`; `eu-jrc-fdm-bref-2019` |\n| `validate_reconstitution` | From-concentrate route | Fail conformance when concentrate mass, concentrate soluble solids, reconstitution water, output mass, output soluble solids, governing market specification, or batch solids-balance evidence is missing. | `codex-cxs-247-2005-2025` |\n| `validate_apple_condition_control` | Whole-apple route | Fail conformance when receiving acceptance, sorting/rejection, washing, and apple-condition records are missing or when rejected fruit is hidden in a yield adjustment. | `codex-cxc-50-2003` |\n| `validate_preservation_release` | Released apple juice | Fail conformance when the declared preservation or food-safety control lacks its applicable validation, monitoring, deviation, and product-release evidence; do not infer compliance from a process label. | `us-fda-juice-haccp-21-cfr-120-24`; `codex-cxc-50-2003` |\n| `validate_mass_balance` | Each included process and complete foreground | Fail conformance when mass-balance periods differ, internal transfers are double counted, stock or rework is omitted, or a material unexplained residual remains undisclosed. | `iso-14044-2006` |\n| `validate_coproduct_status` | Pomace and recovered streams | Fail conformance when a claimed co-product lacks quantity, destination, beneficial-use evidence, and an explicit allocation treatment, or when a waste stream is silently assigned zero burden. | `iso-14044-2006` |\n| `validate_uuid_selection` | Tiangong-linked flow rows | Fail conformance when the Apple juice, Mass, or Units of mass UUID differs from the declared reference object without a documented, semantically more specific replacement and public-record readback. |  |\n\n"
       headings:
@@ -3019,12 +3028,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 121790
-              line: 2347
+              offset: 122087
+              line: 2346
               column: 1
             end:
-              offset: 121812
-              line: 2347
+              offset: 122109
+              line: 2346
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3160,119 +3169,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 121885
-          line: 2351
+          offset: 122182
+          line: 2350
           column: 1
         end:
-          offset: 122128
-          line: 2351
+          offset: 122425
+          line: 2350
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 122129
-          line: 2352
+          offset: 122426
+          line: 2351
           column: 1
         end:
-          offset: 122431
-          line: 2352
+          offset: 122728
+          line: 2351
           column: 303
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 122432
-          line: 2353
+          offset: 122729
+          line: 2352
           column: 1
         end:
-          offset: 122759
-          line: 2353
+          offset: 123056
+          line: 2352
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "validate_reconstitution"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 122760
-          line: 2354
+          offset: 123057
+          line: 2353
           column: 1
         end:
-          offset: 123047
-          line: 2354
+          offset: 123344
+          line: 2353
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_apple_condition_control"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 123048
-          line: 2355
+          offset: 123345
+          line: 2354
           column: 1
         end:
-          offset: 123298
-          line: 2355
+          offset: 123595
+          line: 2354
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "validate_preservation_release"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 123299
-          line: 2356
+          offset: 123596
+          line: 2355
           column: 1
         end:
-          offset: 123620
-          line: 2356
+          offset: 123917
+          line: 2355
           column: 322
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 123621
-          line: 2357
+          offset: 123918
+          line: 2356
           column: 1
         end:
-          offset: 123891
-          line: 2357
+          offset: 124188
+          line: 2356
           column: 271
     - pointer: "/validation_rules/7"
       rule_id: "validate_coproduct_status"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 123892
-          line: 2358
+          offset: 124189
+          line: 2357
           column: 1
         end:
-          offset: 124167
-          line: 2358
+          offset: 124464
+          line: 2357
           column: 276
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_selection"
       identity_kind: "explicit"
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 124168
-          line: 2359
+          offset: 124465
+          line: 2358
           column: 1
         end:
-          offset: 124429
-          line: 2359
+          offset: 124726
+          line: 2358
           column: 262
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -3313,15 +3322,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_121790"
+      unit_id: "normative_122087"
       source_span:
         start:
-          offset: 121790
-          line: 2347
+          offset: 122087
+          line: 2346
           column: 1
         end:
-          offset: 121812
-          line: 2347
+          offset: 122109
+          line: 2346
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3330,5 +3339,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c978482ad322b1687f248c453042dd176c46b9c46bc3e8b72d1e7e23efd6f196"
-  generated_content_sha256: "sha256:3e8f5b920922cbdba324824c7c12031752e7ad84488e5dbe080b0f2977481d59"
+    sha256: "sha256:40cb0c809d5275d6089be8d27cc734ad7c7d2511409d842653b2c18a71b168f9"
+  generated_content_sha256: "sha256:f59c256aa2c3bacee803d370f6d296f6935deb73cfe76c9aef3e117effd34703"

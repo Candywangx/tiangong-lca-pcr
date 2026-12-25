@@ -54,7 +54,7 @@ sync_with: pcr.en-US.md
 
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
-| `mu_product_mass` | 成品灯具及组成材料行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量不含产品包装的产品净质量及组成材料质量；包装须单列。 |
+| `mu_product_mass` | 成品灯具及组成材料行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量不含产品包装的产品净质量及组成材料质量；包装须单列。质量规则中的完整单元指声明的照明服务，其质量为单套灯具实测净质量乘以 calc_reference_quantity 算得的未取整灯具当量 N。 |
 | `mu_luminous_flux` | 参考流缩放 | 输出人造光通量 | lumen | 使用完整声明灯具配置的光度报告；不得以裸灯额定光通量替代灯具输出。 |
 | `mu_lifetime` | 参考流缩放 | 指定运行寿命 | h | 使用制造商在规定条件下声明的灯具寿命；不可更换光源按光源限制寿命，可更换光源按结构寿命。 |
 | `mu_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量kWh，并按1 kWh = 3.6 MJ仅转换一次；记录电压、电网地理和损耗边界。 |
@@ -553,8 +553,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-申报单元为所声明的照明服务。验收净质量 M 为一套合格灯具的实测净质量乘光通量和寿命公式得到的 N。N 不取整，单套灯具的交换量只乘一次 N。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -577,6 +575,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity` | 电力行 | MJ = 实测kWh × 3.6。 | 可归属实测kWh | 每参考流MJ |  |
 | `calc_mass_balance` | 部件制造和表面处理 | 在记录的不确定度内核对：总投入=合格产品计入质量+各项废物产出+库存变化。 | 投入、产出、废物和库存记录 | 质量平衡残差和完整性标志 |  |
 | `calc_direct_co2` | fossil_co2 | 由采集的天然气量及有据的碳/氧化数据计算现场直接化石CO2；不得包括上游电力或燃料供应排放。 | 燃料及组成采集记录 | 每参考流kg化石CO2 |  |
+| `calc_accepted_unit` | 声明功能单位 | 申报单元为所声明的照明服务。验收净质量 M 为一套合格灯具的实测净质量乘光通量和寿命公式得到的 N。N 不取整，单套灯具的交换量只乘一次 N。 | 实测质量；calc_reference_quantity 得到的 N | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

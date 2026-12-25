@@ -567,7 +567,7 @@ Calculation — measured accepted lot mass; count-derived mass is allowed only u
 
 Measurement basis — Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 
-Use `reference_smart_cards` at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use `unpersonalized_cards`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - Flow property / unit: Mass / kg
@@ -609,8 +609,6 @@ Record failed cards, cards routed to rework, cards destroyed after failed rework
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -632,6 +630,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_rework_rate_count` | each process | rework_rate_count_percent = 100 x cards_entering_rework / processed_card_count; report the fraction later accepted and the fraction later scrapped. | processed_card_count; rework_entry_count; rework_accepted_count; rework_scrapped_count | rework rate and disposition shares |  |
 | `calc_normalized_inventory` | all foreground rows | normalized_amount = reconciled lot amount / accepted reference mass_kg, after applying documented allocation for shared operations. | reconciled lot amount; accepted reference mass; allocation driver | amount per 1 kg accepted smart cards |  |
 | `calc_mass_reconciliation` | each process | Compare net mass inputs with conforming output, scrap/reject output, recovered components, emissions if measured, and inventory change. Investigate and disclose unexplained imbalance; do not force balance by inventing flows. | net mass inputs; conforming outputs; wastes; recoveries; measured releases; opening/closing inventory | mass-reconciliation result and unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_smart_cards` at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use `unpersonalized_cards`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

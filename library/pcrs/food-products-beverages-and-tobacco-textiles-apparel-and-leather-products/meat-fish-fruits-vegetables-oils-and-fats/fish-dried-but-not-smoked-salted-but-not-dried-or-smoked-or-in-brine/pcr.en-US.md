@@ -647,8 +647,6 @@ Record off-specification product and packaging waste separately by treatment or 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -668,6 +666,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_yield` | Preparation, preservation, drying, and packing | process yield = conforming process-output mass / eligible process-input fish mass on the same declared basis | eligible fish input; conforming output | kg/kg yield |  |
 | `calc_shared_energy` | Shared meters | attributable energy = measured shared energy x documented causal share; use production time, metered load, occupied capacity-time, or another justified physical driver before economic allocation | meter total; causal driver totals; product share | attributable kWh or MJ | eu-pef-2021-2279 |
 | `calc_allocation_share` | Multi-output process | Apply the selected Section 7 hierarchy and calculate shares from the same period and boundary as the allocated inventory; shares must sum to 1 within numerical tolerance | subdivided inventory or physical/economic driver data | allocated inventory and allocation shares | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

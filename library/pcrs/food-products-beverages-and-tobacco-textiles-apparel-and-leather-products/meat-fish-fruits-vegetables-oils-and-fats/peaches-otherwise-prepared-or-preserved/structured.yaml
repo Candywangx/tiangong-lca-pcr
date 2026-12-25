@@ -925,6 +925,15 @@ dataset_production:
       output: "kg substance per reference product"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "reference product and peach inputs"
@@ -1016,7 +1025,7 @@ data_sources:
     used_for: "General life-cycle boundary, data-quality, allocation, calculation, and disclosure principles; not product-specific quantitative evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60fa1d9d1fa3e987a625022daf4c83ac6dfa038aaf1def1cec5a3d7a10254912"
+  source_sha256: "sha256:c15a23d966a35ab48925775012b8e8198b3efe42a49f58b6755667b69a2453cb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5576"
@@ -1115,16 +1124,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50782"
+    - unit_id: "normative_51079"
       family: "validation"
       span:
         start:
-          offset: 50782
-          line: 703
+          offset: 51079
+          line: 702
           column: 1
         end:
-          offset: 53186
-          line: 716
+          offset: 53483
+          line: 715
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | manifest, reference flow, and dataset metadata | Confirm the canonical PCR id, Tiangong product-flow UUID, Mass UUID, Units-of-mass UUID, kg unit, and all required qualifiers exactly match the declared reference object. | `unsd-cpc-3-0-21492` |\n| `validation_mass_basis` | reference amount and process balances | Confirm the 1 kg quantitative reference excludes packaging mass and declares total net contents or drained peach solids for a product in liquid medium; reject an undocumented conversion between bases. | `codex-cxs-242-2003` |\n| `validation_route_exclusivity` | process map and inventory | Confirm exactly one preservation route is instantiated. A dataset containing both `canned_heat_preservation` and `other_declared_preservation` as concurrent routes is nonconforming. | `unsd-cpc-3-0-21492`; `codex-cxs-242-2003` |\n| `validation_process_coverage` | foreground inventory | Confirm all four process ids are present, each conditionally occurring flow is supported by occurrence or zero-use evidence, and all inputs, outputs, wastes, wastewater, and direct releases within the foreground boundary are addressed. | `eu-pef-2021-2279` |\n| `validation_record_linkage` | collected and calculated values | Confirm every `collected_record` or `calculated_from_collection` row links to a declared protocol and reconciles to raw records on the same route, product specification, period, and mass basis. | `eu-pef-2021-2279` |\n| `validation_allocation` | co-products and shared operations | Confirm subdivision was attempted first and every residual allocation or recovery claim states method, driver, values, reference period, assigned shares, and sensitivity. | `eu-pef-2021-2279` |\n| `validation_source_scope` | use of external sources | Confirm CPC supports only the category reference, CXS 242-2003 is used only for the canned-stone-fruit route, and PEF guidance is not treated as product-specific quantitative evidence. | `unsd-cpc-3-0-21492`; `codex-cxs-242-2003`; `eu-pef-2021-2279` |\n| `validation_estimate_replacement` | provisional screening envelopes | Confirm every `reasoned_estimate` is explicitly conditional, contains no invented source id or mandatory numeric value, and is replaced once its stated representative-record or source-evidence trigger is met. |  |\n\n"
       headings:
@@ -1143,12 +1152,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50782
-              line: 703
+              offset: 51079
+              line: 702
               column: 1
             end:
-              offset: 50804
-              line: 703
+              offset: 51101
+              line: 702
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1284,106 +1293,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 50877
-          line: 707
+          offset: 51174
+          line: 706
           column: 1
         end:
-          offset: 51147
-          line: 707
+          offset: 51444
+          line: 706
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validation_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 51148
-          line: 708
+          offset: 51445
+          line: 707
           column: 1
         end:
-          offset: 51441
-          line: 708
+          offset: 51738
+          line: 707
           column: 294
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 51442
-          line: 709
+          offset: 51739
+          line: 708
           column: 1
         end:
-          offset: 51733
-          line: 709
+          offset: 52030
+          line: 708
           column: 292
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 51734
-          line: 710
+          offset: 52031
+          line: 709
           column: 1
         end:
-          offset: 52049
-          line: 710
+          offset: 52346
+          line: 709
           column: 316
     - pointer: "/validation_rules/4"
       rule_id: "validation_record_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 52050
-          line: 711
+          offset: 52347
+          line: 710
           column: 1
         end:
-          offset: 52332
-          line: 711
+          offset: 52629
+          line: 710
           column: 283
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 52333
-          line: 712
+          offset: 52630
+          line: 711
           column: 1
         end:
-          offset: 52590
-          line: 712
+          offset: 52887
+          line: 711
           column: 258
     - pointer: "/validation_rules/6"
       rule_id: "validation_source_scope"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 52591
-          line: 713
+          offset: 52888
+          line: 712
           column: 1
         end:
-          offset: 52898
-          line: 713
+          offset: 53195
+          line: 712
           column: 308
     - pointer: "/validation_rules/7"
       rule_id: "validation_estimate_replacement"
       identity_kind: "explicit"
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 52899
-          line: 714
+          offset: 53196
+          line: 713
           column: 1
         end:
-          offset: 53184
-          line: 714
+          offset: 53481
+          line: 713
           column: 286
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1424,15 +1433,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50782"
+      unit_id: "normative_51079"
       source_span:
         start:
-          offset: 50782
-          line: 703
+          offset: 51079
+          line: 702
           column: 1
         end:
-          offset: 50804
-          line: 703
+          offset: 51101
+          line: 702
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1441,5 +1450,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60fa1d9d1fa3e987a625022daf4c83ac6dfa038aaf1def1cec5a3d7a10254912"
-  generated_content_sha256: "sha256:3da4c2aae21139c8bddc621ad8429580bfea02f173954e5c535ae914b209dd92"
+    sha256: "sha256:c15a23d966a35ab48925775012b8e8198b3efe42a49f58b6755667b69a2453cb"
+  generated_content_sha256: "sha256:bd8f2b51ac882134a87f08fa0d7c1b232a8c6ae2bec25880c1d01f1f46f9762f"

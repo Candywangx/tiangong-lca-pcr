@@ -339,8 +339,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -359,6 +357,7 @@ sync_with: pcr.en-US.md
 | `calc_component_mass_balance` | 组分准备和特种纱线成形 | 核对组分投入 = 合格产品 + 外运废物 + 有记录库存变化 + 其他单独识别输出；调查无法解释的差异，不得强制平衡。 | 组分领用；成形/合格/不合格/返工质量；废物；库存变化 | 质量平衡残差和完整性发现 | `eu-textiles-bat-2022` |
 | `calc_linear_density` | 纱线线密度报告 | 对调湿试样质量和长度应用已声明试验程序并以 tex 报告；保留原始观测和换算。 | 调湿试样质量；试样长度；调湿及试验方法 | 成品和组分纱线线密度 | `iso-2060-1994` |
 | `calc_shared_energy` | 共用电力 | 扣除直接计量的排除负荷后，仅按已披露因果驱动因子分配剩余共用计量用量。 | 共用电表总量；直接电表；机器小时/处理质量及运行状态 | 代表性订单分配 kWh | `ec-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

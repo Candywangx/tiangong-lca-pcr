@@ -1429,6 +1429,15 @@ dataset_production:
       output: "kg R-410A to air"
       source_ids:
         - ec-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -1532,7 +1541,7 @@ data_sources:
     used_for: "Conditional wet and dry finishing, coating, lamination, printing, resource, wastewater, and direct-emission coverage."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:93f0bef8f9b1da903794b25e9e087246d629c2acab1aba9849e2e4e8e363d658"
+  source_sha256: "sha256:3ddb5fe18fce2af90f2b67d6fac7b64d742df1dc7835173b6c203ed4b57690c2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6669"
@@ -1631,16 +1640,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62637"
+    - unit_id: "normative_62934"
       family: "validation"
       span:
         start:
-          offset: 62637
-          line: 1139
+          offset: 62934
+          line: 1138
           column: 1
         end:
-          offset: 65137
-          line: 1153
+          offset: 65434
+          line: 1152
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference flow | Require exactly 1 kg output of `686dfd81-1397-4b0b-b051-eedb1164e25d` with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and all required qualifiers. | un-cpc-3-0-structure-2023 |\n| `validation_rule_2` | semantic scope | Confirm that the product is a track suit, ski suit, swimwear item, or other n.e.c. garment made from textile fabric that is not knitted or crocheted; reject knitted or crocheted garments and products explicitly classified in another garment category. | un-cpc-3-0-structure-2023 |\n| `validation_rule_3` | route coverage | Require all actual foreground steps and prohibit simultaneous application of the declared cut-and-sew route, including every actual lining, padding, membrane, trim, seam-sealing, and finishing operation. | af-pefcr-3-1-2025 |\n| `validation_rule_4` | atomic inventory | Require each card to resolve to one specific exchange; reject collection labels, combined utilities, combined chemicals, combined packaging, or combined waste/emission rows. | ec-pef-method-2021 |\n| `validation_rule_5` | process mass balance | Require reconciled input, conforming output, waste, return, and stock-change masses for cutting, assembly, finishing, and final inspection; flag unexplained residuals. | af-pefcr-3-1-2025 |\n| `validation_rule_6` | utilities and emissions | If natural gas or diesel is reported, require separate direct combustion-emission rows or a documented controlled-equipment boundary; if R-410A make-up is reported, require a reconciled leakage or recovery explanation. | ec-pef-method-2021; jrc-textiles-bref-2023 |\n| `validation_rule_7` | BOM and primary data | Require the `dq_bom` primary-data coverage, product weight, assembly-loss evidence, manufacturing technology and energy records when applicable. | af-pefcr-3-1-2025 |\n| `validation_rule_8` | evidence and identity gaps | Reject fabricated quantities and unverified UUIDs; accept absent quantities only as foreground collection requirements and keep unresolved non-reference identities explicit in manifest review metadata. | ec-pef-method-2021 |\n| `validation_rule_9` | boundary and double counting | Confirm that supplier-embedded weaving, dyeing, coating, finishing, packaging, transport, and waste treatment are not duplicated in the foreground inventory or upstream datasets. | af-pefcr-3-1-2025 |\n\n"
       headings:
@@ -1659,12 +1668,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62637
-              line: 1139
+              offset: 62934
+              line: 1138
               column: 1
             end:
-              offset: 62659
-              line: 1139
+              offset: 62956
+              line: 1138
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1787,119 +1796,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 62732
-          line: 1143
+          offset: 63029
+          line: 1142
           column: 1
         end:
-          offset: 63005
-          line: 1143
+          offset: 63302
+          line: 1142
           column: 274
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 63006
-          line: 1144
+          offset: 63303
+          line: 1143
           column: 1
         end:
-          offset: 63327
-          line: 1144
+          offset: 63624
+          line: 1143
           column: 322
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 63328
-          line: 1145
+          offset: 63625
+          line: 1144
           column: 1
         end:
-          offset: 63594
-          line: 1145
+          offset: 63891
+          line: 1144
           column: 267
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 63595
-          line: 1146
+          offset: 63892
+          line: 1145
           column: 1
         end:
-          offset: 63834
-          line: 1146
+          offset: 64131
+          line: 1145
           column: 240
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 63835
-          line: 1147
+          offset: 64132
+          line: 1146
           column: 1
         end:
-          offset: 64071
-          line: 1147
+          offset: 64368
+          line: 1146
           column: 237
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 64072
-          line: 1148
+          offset: 64369
+          line: 1147
           column: 1
         end:
-          offset: 64387
-          line: 1148
+          offset: 64684
+          line: 1147
           column: 316
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 64388
-          line: 1149
+          offset: 64685
+          line: 1148
           column: 1
         end:
-          offset: 64601
-          line: 1149
+          offset: 64898
+          line: 1148
           column: 214
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 64602
-          line: 1150
+          offset: 64899
+          line: 1149
           column: 1
         end:
-          offset: 64879
-          line: 1150
+          offset: 65176
+          line: 1149
           column: 278
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "explicit"
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 64880
-          line: 1151
+          offset: 65177
+          line: 1150
           column: 1
         end:
-          offset: 65135
-          line: 1151
+          offset: 65432
+          line: 1150
           column: 256
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1940,15 +1949,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62637"
+      unit_id: "normative_62934"
       source_span:
         start:
-          offset: 62637
-          line: 1139
+          offset: 62934
+          line: 1138
           column: 1
         end:
-          offset: 62659
-          line: 1139
+          offset: 62956
+          line: 1138
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1957,5 +1966,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:93f0bef8f9b1da903794b25e9e087246d629c2acab1aba9849e2e4e8e363d658"
-  generated_content_sha256: "sha256:6f3a4184a8829713dbd7606344e3b96f638de709283b2802108fb05a466c0938"
+    sha256: "sha256:3ddb5fe18fce2af90f2b67d6fac7b64d742df1dc7835173b6c203ed4b57690c2"
+  generated_content_sha256: "sha256:f6d3e80d3215218c21ab00cb8f712c844e71eb0791e5c4c4e9c516bb95d326ef"

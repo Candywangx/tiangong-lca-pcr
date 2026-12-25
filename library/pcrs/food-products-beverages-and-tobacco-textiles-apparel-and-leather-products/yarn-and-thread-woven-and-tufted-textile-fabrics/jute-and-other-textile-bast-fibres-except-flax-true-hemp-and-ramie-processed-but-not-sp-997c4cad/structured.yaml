@@ -973,6 +973,23 @@ dataset_production:
       output: "reconciliation and unexplained mass difference"
       source_ids:
         - ec-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and all fibre flows"
@@ -1067,7 +1084,7 @@ data_sources:
     used_for: "Original full-text confirmation that retting routes affect water demand and BOD/COD; retained only as upstream evidence, with no case value converted into a range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:72c334efd038f668e4d6bbdc04ab18951ddd8073a6d8821581a16746077a75d5"
+  source_sha256: "sha256:98c33abaf32f06ed15c4b7e3eac8b49b5118112d0b16146d559ae5c81ce18ee9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5552"
@@ -1166,15 +1183,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45593"
+    - unit_id: "normative_46061"
       family: "validation"
       span:
         start:
-          offset: 45593
+          offset: 46061
           line: 754
           column: 1
         end:
-          offset: 47331
+          offset: 47799
           line: 765
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | Fail validation if the UUID, Product-flow type, Mass property, kg unit, CPC 26170 scope or required product-state qualifiers are missing or inconsistent. | `unsd-cpc-ver-3-2025` |\n| `validate_scope` | foreground boundary | Fail validation if cultivation, retting or primary extraction is merged without a separate upstream unit process, or if spinning and downstream conversion are included without explicit extension disclosure. | `unsd-cpc-ver-3-2025`; `fao-ijo-improved-retting-jute`; `bis-jute-certification-manual` |\n| `validate_atomic_inventory` | process inventory | Fail validation if electricity, water, batching oil, surfactant, packaging components, each waste, wastewater volume, COD, BOD5, oil and grease, or particulate emission is combined with another exchange or replaced by a selector label. | `ec-pef-2021-2279` |\n| `validate_mass_balance` | each included process | Fail validation when input, output, waste, stock and moisture reconciliation is absent; report unexplained differences rather than silently allocating them. | `ec-pef-2021-2279` |\n| `validate_allocation` | shared burdens and co-products | Fail validation when co-product status, denominator, factors or allocation hierarchy are undocumented, or when the same fibre mass is counted as both product and waste. | `ec-pef-2021-2279`; `unsd-cpc-ver-3-2025` |\n| `validate_data_quality` | published foreground data package | Fail validation when temporal, technological or geographical representativeness, meter and laboratory evidence, proxy use or missing-data disclosures are absent. | `ec-pef-2021-2279` |\n\n"
@@ -1194,11 +1211,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45593
+              offset: 46061
               line: 754
               column: 1
             end:
-              offset: 45615
+              offset: 46083
               line: 754
               column: 23
           text: "## 9. Validation Rules"
@@ -1322,79 +1339,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 45688
+          offset: 46156
           line: 758
           column: 1
         end:
-          offset: 45921
+          offset: 46389
           line: 758
           column: 234
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 45922
+          offset: 46390
           line: 759
           column: 1
         end:
-          offset: 46263
+          offset: 46731
           line: 759
           column: 342
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 46264
+          offset: 46732
           line: 760
           column: 1
         end:
-          offset: 46574
+          offset: 47042
           line: 760
           column: 311
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 46575
+          offset: 47043
           line: 761
           column: 1
         end:
-          offset: 46806
+          offset: 47274
           line: 761
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 46807
+          offset: 47275
           line: 762
           column: 1
         end:
-          offset: 47080
+          offset: 47548
           line: 762
           column: 274
     - pointer: "/validation_rules/5"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 47081
+          offset: 47549
           line: 763
           column: 1
         end:
-          offset: 47329
+          offset: 47797
           line: 763
           column: 249
   diagnostics:
@@ -1436,14 +1453,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45593"
+      unit_id: "normative_46061"
       source_span:
         start:
-          offset: 45593
+          offset: 46061
           line: 754
           column: 1
         end:
-          offset: 45615
+          offset: 46083
           line: 754
           column: 23
 projection_metadata:
@@ -1453,5 +1470,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:72c334efd038f668e4d6bbdc04ab18951ddd8073a6d8821581a16746077a75d5"
-  generated_content_sha256: "sha256:b9be84d85f93e3b9551fb13e25a23aa9fcd872d0e43e775ecc235a7c79a4bb4d"
+    sha256: "sha256:98c33abaf32f06ed15c4b7e3eac8b49b5118112d0b16146d559ae5c81ce18ee9"
+  generated_content_sha256: "sha256:f731a56565ce3f8f3613f8f89c7e232b5258d39200d0be6d9c909d78181a4adb"

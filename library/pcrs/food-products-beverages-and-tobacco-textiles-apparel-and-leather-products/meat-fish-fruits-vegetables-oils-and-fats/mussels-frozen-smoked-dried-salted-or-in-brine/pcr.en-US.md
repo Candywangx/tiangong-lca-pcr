@@ -509,8 +509,6 @@ Source basis — per 1 kg product and declared storage duration.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -528,6 +526,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_route_yield` | preparation and preservation | yield = qualified output mass divided by input mussel mass, retaining route, shell state, moisture, salt/brine, glaze, and drainage basis | input mass; output mass; qualifiers | disclosed process yield | codex-cxc-52-2003 |
 | `calc_mass_reconciliation` | each process and batch | reconcile mass inputs, product outputs, wastes, measured water loss or gain, stock change, and unresolved difference; disclose the residual and investigation threshold | collected masses and composition adjustments | batch mass balance and residual | codex-cxc-52-2003 |
 | `calc_storage_energy` | controlled storage | allocated storage energy = metered store energy multiplied by the product allocation driver divided by total driver; prefer a causal mass-time or equipment-zone driver | meter energy; product mass; residence time; zone or equipment data | storage energy per kg product | eu-pef-2021 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

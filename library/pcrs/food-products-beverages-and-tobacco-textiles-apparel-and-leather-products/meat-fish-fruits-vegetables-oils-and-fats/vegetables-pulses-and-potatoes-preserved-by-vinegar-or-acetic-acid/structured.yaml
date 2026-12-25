@@ -1006,6 +1006,15 @@ dataset_production:
       output: "attributable utility amount by process and route"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all product flows"
@@ -1104,7 +1113,7 @@ data_sources:
     used_for: "Functional-unit and reference-flow logic, life-cycle and foreground boundary, company-specific inventory, allocation hierarchy, exclusions, data quality, documentation, and validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9740fb95a321da2f2625d7f1917f8c3bf845104f048ecf4f11d2cf8c467fdc36"
+  source_sha256: "sha256:9f65fff96dd9554ffb834694ed3661bad8f604077de098a209798be93d1e2452"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6846"
@@ -1203,16 +1212,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52384"
+    - unit_id: "normative_52681"
       family: "validation"
       span:
         start:
-          offset: 52384
-          line: 848
+          offset: 52681
+          line: 847
           column: 1
         end:
-          offset: 54974
-          line: 861
+          offset: 55271
+          line: 860
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_and_flow` | Reference product | Verify the declared product is within the semantic category and that Cucumbers `54b947e7-ab56-45c8-8210-9c91b85eb845` is used only for cucumber datasets. Fail publication of another vegetable, pulse, or potato until a semantically appropriate product flow is selected. | `unsd-cpc-3-0-21340`; `codex-cxs-115-1981`; `codex-cxs-260-2007` |\n| `val_route_exclusive` | Process map and each lot | Verify exactly one preservation route is active for each lot, that route-specific inputs and wastes remain in that route, and that any period aggregation uses measured conforming product mass shares. | `codex-cxs-115-1981`; `codex-cxs-260-2007` |\n| `val_reference_mass` | Quantitative reference | Verify the denominator is exactly 1 kg net edible product including sold packing medium and excluding packaging; check tare removal and lot normalization. | `eu-pef-2021-2279`; `codex-cxs-260-2007` |\n| `val_equilibrium_ph` | Released acid-preserved product | Verify a calibrated, lot-linked equilibrium-pH result of 4.6 or less for products modelled under the cited Codex product definitions, together with sample phase, timing, method, and release decision. | `codex-cxs-115-1981`; `codex-cxs-260-2007` |\n| `val_foreground_completeness` | All four foreground processes | Verify all known material, water, energy, product, waste, packaging, wastewater, and direct-emission records are represented or explicitly justified as absent; verify linked upstream datasets and waste destinations. | `eu-pef-2021-2279` |\n| `val_mass_and_utility_reconciliation` | Each process and reporting period | Verify process mass-balance gaps are investigated and shared utilities reconcile to meters without double counting or arbitrary closure flows. | `eu-pef-2021-2279` |\n| `val_provisional_range_replacement` | Candidate quantitative guidance | Fail publication while any `reasoned_estimate` range is being used as a default amount or lacks a documented replacement assessment based on representative batches or reviewed evidence. Values outside a provisional QA range require investigation and disclosure, not automatic substitution. | `eu-pef-2021-2279` |\n| `val_allocation_and_exclusions` | Allocation, cut-offs, and reporting | Verify subdivision was attempted, the chosen residual allocation is documented and reproducible, packaging is included, exclusions are justified, and limitations prevent unsupported comparison or comparative assertion. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1231,12 +1240,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52384
-              line: 848
+              offset: 52681
+              line: 847
               column: 1
             end:
-              offset: 52406
-              line: 848
+              offset: 52703
+              line: 847
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1346,106 +1355,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_and_flow"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 52479
-          line: 852
+          offset: 52776
+          line: 851
           column: 1
         end:
-          offset: 52864
-          line: 852
+          offset: 53161
+          line: 851
           column: 386
     - pointer: "/validation_rules/1"
       rule_id: "val_route_exclusive"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 52865
-          line: 853
+          offset: 53162
+          line: 852
           column: 1
         end:
-          offset: 53164
-          line: 853
+          offset: 53461
+          line: 852
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 53165
-          line: 854
+          offset: 53462
+          line: 853
           column: 1
         end:
-          offset: 53414
-          line: 854
+          offset: 53711
+          line: 853
           column: 250
     - pointer: "/validation_rules/3"
       rule_id: "val_equilibrium_ph"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 53415
-          line: 855
+          offset: 53712
+          line: 854
           column: 1
         end:
-          offset: 53720
-          line: 855
+          offset: 54017
+          line: 854
           column: 306
     - pointer: "/validation_rules/4"
       rule_id: "val_foreground_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 53721
-          line: 856
+          offset: 54018
+          line: 855
           column: 1
         end:
-          offset: 54025
-          line: 856
+          offset: 54322
+          line: 855
           column: 305
     - pointer: "/validation_rules/5"
       rule_id: "val_mass_and_utility_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 54026
-          line: 857
+          offset: 54323
+          line: 856
           column: 1
         end:
-          offset: 54269
-          line: 857
+          offset: 54566
+          line: 856
           column: 244
     - pointer: "/validation_rules/6"
       rule_id: "val_provisional_range_replacement"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 54270
-          line: 858
+          offset: 54567
+          line: 857
           column: 1
         end:
-          offset: 54656
-          line: 858
+          offset: 54953
+          line: 857
           column: 387
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation_and_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 54657
-          line: 859
+          offset: 54954
+          line: 858
           column: 1
         end:
-          offset: 54972
-          line: 859
+          offset: 55269
+          line: 858
           column: 316
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1486,15 +1495,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52384"
+      unit_id: "normative_52681"
       source_span:
         start:
-          offset: 52384
-          line: 848
+          offset: 52681
+          line: 847
           column: 1
         end:
-          offset: 52406
-          line: 848
+          offset: 52703
+          line: 847
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1503,5 +1512,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9740fb95a321da2f2625d7f1917f8c3bf845104f048ecf4f11d2cf8c467fdc36"
-  generated_content_sha256: "sha256:b7da14f231c7fbe1cc0fe95874f4fdf2ebed274a78f0d3856894b2c3a7dc165d"
+    sha256: "sha256:9f65fff96dd9554ffb834694ed3661bad8f604077de098a209798be93d1e2452"
+  generated_content_sha256: "sha256:d9e620e8b6ce631f2efac060a8af9fa8447ea324dfe2ba4d9f64dbd2b1e98821"

@@ -401,8 +401,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -429,6 +427,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 制冷系统 | 制冷剂损失 = 期初充注 + 补充 − 回收 − 期末充注，并按有记录转移调整 | 充注和维护记录 | 按制冷剂身份记录的排放 kg | `ec-bat-slaughterhouses-2023` |
 | `calc_mass_balance` | 屠宰路线 | 比较合格活体质量及其他物料投入与参考鸡肉、共产品、废物、滞留水变化和有记录库存变化；解释残差而非强制闭合 | 全部物料投入产出；库存变化；水分或吸水 | 质量平衡残差及相对闭合度 | `mass-balance-identity`; `ifc-poultry-processing-ehs-2007` |
 | `calc_allocation_fractions` | 共享负荷 | 各共产品分配份额 = 该共产品所选分配数量 / 所有产品产出的所选分配数量之和；份额在舍入容差内合计为 1 | 直接归属；产品质量或其他物理驱动；或有记录市场价值 | 各产出的分配份额和分配负荷 | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

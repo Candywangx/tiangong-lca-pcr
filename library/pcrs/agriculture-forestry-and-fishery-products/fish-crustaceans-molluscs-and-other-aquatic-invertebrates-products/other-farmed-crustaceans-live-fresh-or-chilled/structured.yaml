@@ -1217,6 +1217,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and biological stock"
@@ -1290,7 +1307,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:98b199d15349943182e157f942ff4e9a5f5704b4d9aaf43483503546e62ad671"
+  source_sha256: "sha256:d8de39475889d0515ba43384625ce394b8f018617f5686de40312f3a748dd5fe"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8068"
@@ -1389,15 +1406,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62610"
+    - unit_id: "normative_63078"
       family: "validation"
       span:
         start:
-          offset: 62610
+          offset: 63078
           line: 815
           column: 1
         end:
-          offset: 64135
+          offset: 64603
           line: 826
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Require a documented match to the eligible farmed species, live, fresh or chilled condition and declared gate before linking a UUID. Refer unresolved identities for manual review. Exclude dried products and species covered by more specific PCRs. | error | Reject unverified or incompatible product flow links. |\n| `val_fallback_scope` | Dataset states why no more specific farmed crustacean PCR applies. | error | Other farmed crustaceans fallback PCR requires species and PCR-selection justification. |\n| `val_farmed_proof` | Dataset has controlled aquaculture, nursery, grow-out, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under a wild crustacean PCR, not this farmed product PCR. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, prepared, preserved, ornamental, or processed product. | error | Product state is outside the other farmed crustacean live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, drained, ice-excluded, whole, soft-shell, molted, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
@@ -1417,11 +1434,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62610
+              offset: 63078
               line: 815
               column: 1
             end:
-              offset: 62632
+              offset: 63100
               line: 815
               column: 23
           text: "## 9. Validation Rules"
@@ -1545,79 +1562,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 62708
+          offset: 63176
           line: 819
           column: 1
         end:
-          offset: 63049
+          offset: 63517
           line: 819
           column: 342
     - pointer: "/validation_rules/1"
       rule_id: "val_fallback_scope"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 63050
+          offset: 63518
           line: 820
           column: 1
         end:
-          offset: 63241
+          offset: 63709
           line: 820
           column: 192
     - pointer: "/validation_rules/2"
       rule_id: "val_farmed_proof"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 63242
+          offset: 63710
           line: 821
           column: 1
         end:
-          offset: 63484
+          offset: 63952
           line: 821
           column: 243
     - pointer: "/validation_rules/3"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 63485
+          offset: 63953
           line: 822
           column: 1
         end:
-          offset: 63748
+          offset: 64216
           line: 822
           column: 264
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 63749
+          offset: 64217
           line: 823
           column: 1
         end:
-          offset: 63956
+          offset: 64424
           line: 823
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 63957
+          offset: 64425
           line: 824
           column: 1
         end:
-          offset: 64133
+          offset: 64601
           line: 824
           column: 177
   diagnostics:
@@ -1659,14 +1676,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62610"
+      unit_id: "normative_63078"
       source_span:
         start:
-          offset: 62610
+          offset: 63078
           line: 815
           column: 1
         end:
-          offset: 62632
+          offset: 63100
           line: 815
           column: 23
 projection_metadata:
@@ -1676,5 +1693,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:98b199d15349943182e157f942ff4e9a5f5704b4d9aaf43483503546e62ad671"
-  generated_content_sha256: "sha256:d842f01212aff88cf765f99f2a865d7cffa020e9fe04522aa896ef7cae921995"
+    sha256: "sha256:d8de39475889d0515ba43384625ce394b8f018617f5686de40312f3a748dd5fe"
+  generated_content_sha256: "sha256:2d6d4f73ce7d2037cd14c158817b2b765bd5c8269d28bae32dbaef16f75b16ee"

@@ -607,8 +607,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -630,6 +628,7 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 每个前景过程 | 已核对投入 = 产品 + 共产品 + 废物 + 净库存变化 + 单独量化的水分损失或增加；调查并披露未解释残差，不得强制闭合 | input masses; output masses; waste masses; inventory change; moisture measurements | 过程平衡与未解释残差 | eu-pef-2021-2279 |
 | `calc_utility_intensity` | 每个公用工程行 | 归一化公用工程量 = 已核对过程公用工程量 ÷ 相容过程输出质量；载体与路线保持分开 | metered_or_allocated_utility; compatible_output_mass; carrier; route | 每过程输出或参考流的公用工程量 | eu-pef-2021-2279 |
 | `calc_wet_route_water_balance` | `wet_route` | 有测量排放时废水 = 测量排放；否则为水洗投入 - 单独测量持水 - 单独测量蒸发或其他有文件依据输出 | wash_water_quantity; measured_discharge; retained_water; evaporation_or_other_output | 带方法标志的湿法路线废水量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -3479,6 +3479,15 @@ dataset_production:
       output: "disclosed mass-balance result"
       source_ids:
         - eu-fdm-bat-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -3593,7 +3602,7 @@ data_sources:
     used_for: "Sector-general declared-unit and dataset-profile context, packaging inclusion and publication-use limitations."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4ea29ed614204235c00b88373e3f2f5d88fb606ab06cdea70d77d0ca95662c11"
+  source_sha256: "sha256:0521391acf5aa743b43016167f77b7831ec27604829ce70db1b9bed6a59b970d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7315"
@@ -3692,16 +3701,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_152641"
+    - unit_id: "normative_152938"
       family: "validation"
       span:
         start:
-          offset: 152641
-          line: 2922
+          offset: 152938
+          line: 2921
           column: 1
         end:
-          offset: 155666
-          line: 2938
+          offset: 155963
+          line: 2937
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_category_identity` | product scope | Fail if caloric status, non-alcoholic status, sold form, formula class or not-elsewhere-classified rationale is missing, or if the product belongs to an excluded or more specific category. | `unsd-cpc-3-2025`; `codex-gsfa-beverage-forms-2025` |\n| `vr_reference_flow` | reference object | Require exactly 1 kg net beverage at sold concentration, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg; packaging mass shall be separate. |  |\n| `vr_flow_substitution` | product flow identity | Accept `Carbonated beverage` `b6cb89fa-5fac-4d09-85d6-f6e1934200b2` only for a matching carbonated product or with an explicit limited-proxy disclosure. Require a more specific public Tiangong product flow when one matches the actual product. |  |\n| `vr_process_coverage` | process inventory | Require `water_preparation`, `formulation_blending`, `filling_packaging` and `cleaning_wastewater`. Require each conditional process when route records show it occurred, and require an explicit evidence-backed omission otherwise. | `eu-fdm-bat-2019` |\n| `vr_recursive_input` | same-category input | Reject double counting when a purchased beverage base, concentrate or rework input is both linked to an upstream dataset and recursively recreated, or when an internal on-site transfer is counted as a new external input. | `ghg-protocol-product-2011` |\n| `vr_mass_balance` | material inventory | Require process and facility mass-balance disclosure on a consistent basis. Investigate and disclose differences rather than forcing balance with an unidentified flow. | `eu-fdm-bat-2019` |\n| `vr_water_wastewater` | water and direct water emissions | Require water-use and wastewater-stream quantities. Where direct discharge is in scope, require time-matched flow and relevant pollutant concentrations and project substance-specific elementary releases. | `eu-fdm-bat-2019` |\n| `vr_packaging` | packaging inventory | Require package component, material, mass, format, loss and reuse/return status separately from net beverage mass. | `epd-food-beverage-pcr-2025` |\n| `vr_allocation` | shared processes and co-products | Require subdivision where practicable; otherwise require the documented physical or fallback relationship, factors, pre-allocation totals and no duplicate credit. | `ghg-protocol-product-2011` |\n| `vr_data_traceability` | foreground data | Require source record, time period, site/line/product scope, collection protocol, calculation rule, unit conversion and quality evidence for each collected or calculated row. | `ghg-protocol-product-2011` |\n| `vr_inventory_identity` | non-reference inventory flows | Require every final dataset to record the actual public Tiangong UUID for selected product, waste and elementary flows where a matching public flow exists; semantic candidate labels in this PCR are not final UUID evidence. |  |\n\n"
       headings:
@@ -3720,12 +3729,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 152641
-              line: 2922
+              offset: 152938
+              line: 2921
               column: 1
             end:
-              offset: 152663
-              line: 2922
+              offset: 152960
+              line: 2921
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3900,145 +3909,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_category_identity"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 152736
-          line: 2926
+          offset: 153033
+          line: 2925
           column: 1
         end:
-          offset: 153023
-          line: 2926
+          offset: 153320
+          line: 2925
           column: 288
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 153024
-          line: 2927
+          offset: 153321
+          line: 2926
           column: 1
         end:
-          offset: 153268
-          line: 2927
+          offset: 153565
+          line: 2926
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "vr_flow_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 153269
-          line: 2928
+          offset: 153566
+          line: 2927
           column: 1
         end:
-          offset: 153567
-          line: 2928
+          offset: 153864
+          line: 2927
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "vr_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 153568
-          line: 2929
+          offset: 153865
+          line: 2928
           column: 1
         end:
-          offset: 153865
-          line: 2929
+          offset: 154162
+          line: 2928
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "vr_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 153866
-          line: 2930
+          offset: 154163
+          line: 2929
           column: 1
         end:
-          offset: 154165
-          line: 2930
+          offset: 154462
+          line: 2929
           column: 300
     - pointer: "/validation_rules/5"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 154166
-          line: 2931
+          offset: 154463
+          line: 2930
           column: 1
         end:
-          offset: 154398
-          line: 2931
+          offset: 154695
+          line: 2930
           column: 233
     - pointer: "/validation_rules/6"
       rule_id: "vr_water_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 154399
-          line: 2932
+          offset: 154696
+          line: 2931
           column: 1
         end:
-          offset: 154685
-          line: 2932
+          offset: 154982
+          line: 2931
           column: 287
     - pointer: "/validation_rules/7"
       rule_id: "vr_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 154686
-          line: 2933
+          offset: 154983
+          line: 2932
           column: 1
         end:
-          offset: 154874
-          line: 2933
+          offset: 155171
+          line: 2932
           column: 189
     - pointer: "/validation_rules/8"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 154875
-          line: 2934
+          offset: 155172
+          line: 2933
           column: 1
         end:
-          offset: 155124
-          line: 2934
+          offset: 155421
+          line: 2933
           column: 250
     - pointer: "/validation_rules/9"
       rule_id: "vr_data_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 155125
-          line: 2935
+          offset: 155422
+          line: 2934
           column: 1
         end:
-          offset: 155376
-          line: 2935
+          offset: 155673
+          line: 2934
           column: 252
     - pointer: "/validation_rules/10"
       rule_id: "vr_inventory_identity"
       identity_kind: "explicit"
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 155377
-          line: 2936
+          offset: 155674
+          line: 2935
           column: 1
         end:
-          offset: 155664
-          line: 2936
+          offset: 155961
+          line: 2935
           column: 288
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4079,15 +4088,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_152641"
+      unit_id: "normative_152938"
       source_span:
         start:
-          offset: 152641
-          line: 2922
+          offset: 152938
+          line: 2921
           column: 1
         end:
-          offset: 152663
-          line: 2922
+          offset: 152960
+          line: 2921
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4096,5 +4105,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4ea29ed614204235c00b88373e3f2f5d88fb606ab06cdea70d77d0ca95662c11"
-  generated_content_sha256: "sha256:3e0ad5028d9fbdea0e240066d1c9d2251210ca5f20240413e92a212a9b6f53bd"
+    sha256: "sha256:0521391acf5aa743b43016167f77b7831ec27604829ce70db1b9bed6a59b970d"
+  generated_content_sha256: "sha256:c5af37363cf7b932ddeddac8efd693ff9fac7cfea98684954ec97a16157159d4"

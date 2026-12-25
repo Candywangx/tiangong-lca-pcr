@@ -241,6 +241,8 @@ Source basis — per 1,000 kg dry direct-reduced product output.
 
 ###### Direct-reduced iron pellets (`dr_dri_pellets`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record saleable DRI retaining pellet form; this is the representative reference-product row and applies only when pellets are the declared product.
 
 Output measurement — measured net dry mass of conforming pellet product ready for dispatch. Source basis — 1,000 kg dry reference product.
@@ -698,8 +700,6 @@ Source basis — per 1,000 kg dry high-purity iron output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -730,6 +730,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_route_weighting` | multi-site or multi-route dataset | weighted exchange = sum(route exchange × conforming dry route output) / sum(conforming dry output); retain separate route results in supporting data | route-specific normalized exchange; dry product output; product form and quality | production-mass-weighted exchange | `worldsteel-lci-methodology-2017` |
 | `calc_direct_air_release` | direct air emissions | release = integrated monitored release + justified gap estimate + vent and flare release - verified capture; do not subtract biogenic or upstream credits here | concentration; gas flow; time; composition; vent/flare records; capture records | kg pollutant per reporting period and per 1,000 kg product | `worldsteel-lci-methodology-2017` |
 | `calc_balance_checks` | process validation | close total mass, iron, and carbon balances for each applicable process; report residuals and explain material deviations | all measured inputs, outputs, stock changes, recycled flows, iron assays, carbon assays | mass-, iron-, and carbon-balance residuals | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Match the released form to dr_dri_pellets, dr_dri_lumps, hb_hbi, pr_high_purity_iron_lump or pr_high_purity_iron_pellet. DRI sent to briquetting is an internal transfer. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

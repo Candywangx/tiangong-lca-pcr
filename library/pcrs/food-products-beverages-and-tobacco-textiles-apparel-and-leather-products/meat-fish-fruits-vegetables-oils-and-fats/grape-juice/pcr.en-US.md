@@ -886,8 +886,6 @@ Record direct releases only when supported by foreground evidence.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -912,6 +910,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_route_weighted_result` | Multi-route dataset | total normalized inventory = sum(route normalized inventory × route released-mass share) | route inventories; released product mass by route | production-weighted dataset inventory | `iso-14044-2006` |
 | `calc_packaging_mass` | Packaging | packaging mass = verified component mass × accepted packed units, reconciled to issued and scrapped packaging | component mass; accepted units; issued material; scrap | packaging mass per kg net juice |  |
 | `calc_storage_energy` | In-scope storage | storage energy allocated to product = metered zone energy × documented product mass-time share | zone meter; product mass; residence time; total occupied mass-time | storage electricity per kg dispatched product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

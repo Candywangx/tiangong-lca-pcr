@@ -592,8 +592,6 @@ Record residual electronics, plastics, glass, metals, batteries, and disposal re
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -619,6 +617,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_battery_replacements` | Use-phase batteries | Multiply battery mass and upstream dataset by documented batteries installed initially and replaced during life; count the original battery once in production and once as waste at end-of-life, and count each replacement once as an input and spent-battery output. | chemistry; battery mass; original battery; replacement count; service life | kg battery input and waste per kg receiver over declared life | `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |
 | `calc_production_mix` | Multiple models represented by one dataset | Calculate each model-specific inventory first, then weight by accepted net receiver mass produced during the reporting period; do not average configurations with materially different bands, power topology, or integrated functions without disclosure. | model inventory; accepted mass by model; configuration qualifiers | production-weighted inventory per kg receiver | `eu-recommendation-2021-2279` |
 | `calc_end_of_life` | Receiver, battery, and packaging treatment | Multiply each separately declared discarded mass by route shares that sum to one, then apply the selected treatment datasets and the section 7 end-of-life allocation approach. | masses; collection and treatment shares; treatment datasets | treatment inputs, recovered outputs, residual wastes, burdens, and disclosed credits per kg receiver | `eu-directive-2012-19-weee`; `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

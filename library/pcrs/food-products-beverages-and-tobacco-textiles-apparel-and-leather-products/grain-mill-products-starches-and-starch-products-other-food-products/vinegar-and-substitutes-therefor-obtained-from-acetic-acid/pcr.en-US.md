@@ -2598,7 +2598,7 @@ Record Vinegar and substitutes therefor obtained from acetic acid as one indepen
 
 Measurement basis — Measured net released mass at the declared plant gate.
 
-For bulk release select `finished_bulk_vinegar` or `finished_bulk_acetic_acid_substitute`. For filled units use the net contents of `packaged_finished_vinegar` or `packaged_finished_substitute` respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Vinegar and substitutes therefor obtained from acetic acid `20393649-bcc3-43f0-a2df-1a99c0005e29`
 - UUID status: verified at state_code 100: Product flow; reference property matches Mass
@@ -3738,8 +3738,6 @@ Record Waste wooden pallets separately by measured quantity and destination.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -3760,6 +3758,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_volume_to_mass` | any volume-based liquid record | mass = measured volume multiplied by product- or batch-specific measured density at the documented condition | volume; density; measurement temperature and method | kg liquid |  |
 | `calc_mass_reconciliation` | each foreground process | reconcile external inputs plus internal received transfers with product, internal sent transfers, waste, emissions, stock change, and documented measurement difference; investigate rather than force-close material differences | all measured mass inputs, outputs, transfers, stock changes, waste, and emissions | process mass-balance check and disclosed residual | `jrc-fdm-bref-2019` |
 | `calc_allocation` | shared processes | apply the documented hierarchy in Section 7 after direct assignment; retain the chosen driver and all numerator and denominator values | directly assigned records; co-product quantities; physical driver or economic data | allocated inventory by product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For bulk release select `finished_bulk_vinegar` or `finished_bulk_acetic_acid_substitute`. For filled units use the net contents of `packaged_finished_vinegar` or `packaged_finished_substitute` respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

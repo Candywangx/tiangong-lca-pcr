@@ -512,8 +512,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 0.1 m3 申报时，归属总量除以同期对应的合格产量（m3），再乘 0.1。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -536,6 +534,7 @@ sync_with: pcr.en-US.md
 | `calc_fermentation_co2` | 发酵 | 依据实测浸出物转化或有记录的化学计量计算产生量，并分别报告产生、回收、回用、出售和排放量 | 浸出物转化；回收及排放记录 | 按路线的 kg 生物源 CO2/hl | `ec-jrc-fdm-bref-2019` |
 | `calc_reusable_packaging` | 可重复使用容器 | 容器制造按有记录的预期周转次数分摊并包括清洗、报废和替换；测试不确定周转次数 | 周转池记录；包装及公用工程数据 | 每 hl 分配的包装与清洗 | `brewers-europe-beer-pefcr-2025` |
 | `calc_downstream_scaling` | 饮用啤酒生命周期画像 | 默认 2% 损耗时每 0.1 m3 饮用量使用 0.102 m3 销售量；仅在保质期条件下使用 7%，或以代表性证据替换 | 饮用量；损耗率 | 下游模型销售量 | `brewers-europe-beer-pefcr-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 0.1 / 同批次或同期的以 m3 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 0.1 m3 参考流的交换量 |  |
 
 ### 数据质量要求
 

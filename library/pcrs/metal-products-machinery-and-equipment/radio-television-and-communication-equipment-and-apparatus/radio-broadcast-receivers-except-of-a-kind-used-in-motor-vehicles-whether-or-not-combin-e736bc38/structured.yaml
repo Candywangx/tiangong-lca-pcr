@@ -928,6 +928,15 @@ dataset_production:
         - eu-directive-2012-19-weee
         - eu-regulation-2023-1542-batteries
         - eu-recommendation-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_technological
       applies_to: "Product and process representation"
@@ -1047,7 +1056,7 @@ data_sources:
     used_for: "Conditional battery identity, replacement, removal, collection, and end-of-life disclosures for applicable markets and dates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:26633dfdd2dc01a19adef189486875bc148a91bde2e2254b31f1563c6e75ba6d"
+  source_sha256: "sha256:04cf3437c7a31628a71dae7931840630d30995835055f6837176242ad685edbb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7211"
@@ -1146,16 +1155,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47146"
+    - unit_id: "normative_47443"
       family: "validation"
       span:
         start:
-          offset: 47146
-          line: 634
+          offset: 47443
+          line: 633
           column: 1
         end:
-          offset: 50632
-          line: 649
+          offset: 50929
+          line: 648
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail if radio broadcast reception is not a marketed and testable function, CPC 47311 is not applicable, or the product is a motor-vehicle receiver, television receiver, transmitter, telecommunications receiver, part-only item, or pure audio player. |  |\n| `validate_reference_flow` | Reference flow | Fail unless the reference amount is 1 kg net finished receiver mass using Product flow `d85eef63-dec7-4d95-a2b5-546e6cb92224`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `validate_configuration` | Required qualifiers | Fail when bands or frequency ranges, modulation or digital systems, form, power topology, loudspeaker, display, clock, recording or playback functions, net mass, manufacturing geography, and reference year are missing; battery, external power supply, and optional modules must be declared present, absent, or not applicable. | `iec-82474-1-2025` |\n| `validate_inventory_completeness` | Production inventory | Fail if PCB or PCBA, enclosure, packaging, factory energy, accepted output, scrap or waste, and direct emissions screening are absent; require actual configuration rows for battery, power supply, loudspeaker, display, clock, and recording or playback modules. | `iec-82474-1-2025`; `eu-recommendation-2021-2279` |\n| `validate_power_modes` | Power testing | Fail if playback or active power and every physically available standby, off, or networked-standby mode lack measured W values and declared test states; do not treat absent modes as measured zero. | `iec-62087-6-2015`; `iec-62301-2026` |\n| `validate_eu_power_claim` | EU regulatory conformity claim | When the dataset makes an EU Regulation 2023/826 conformity claim, validate the applicable product scope, dates, mode definitions, limits, information requirements, and amendments against the regulation version in force for the placed-on-market date; otherwise report this check as not applicable. | `eu-regulation-2023-826` |\n| `validate_mass_balance` | Production processes | Fail when input, output, scrap, waste, stock-change, and emission records cannot be reconciled within a site-defined and disclosed measurement uncertainty; a numerical tolerance shall not be invented by this PCR. | `eu-recommendation-2021-2279` |\n| `validate_use_extension` | Cradle-to-grave dataset | Fail unless service life, mutually exclusive hours by mode, product-specific measured powers, regional electricity, battery replacement assumptions, and sensitivity cases are declared; skip as not applicable for factory-gate-only datasets. | `iec-62087-6-2015`; `iec-62301-2026`; `eu-recommendation-2021-2279` |\n| `validate_end_of_life_extension` | Cradle-to-grave dataset | Fail unless receiver, battery, and packaging routes are separate, route shares reconcile for each stream, regional treatment datasets are identified, and allocation or substitution is disclosed; skip as not applicable for factory-gate-only datasets. | `eu-directive-2012-19-weee`; `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |\n| `validate_data_quality` | All datasets | Fail if technological, geographical, temporal, precision, completeness, or consistency evidence is missing, or if a proxy, cut-off, allocation choice, or missing foreground measurement is undisclosed. | `eu-recommendation-2021-2279` |\n\n"
       headings:
@@ -1174,12 +1183,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47146
-              line: 634
+              offset: 47443
+              line: 633
               column: 1
             end:
-              offset: 47168
-              line: 634
+              offset: 47465
+              line: 633
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1328,132 +1337,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 47241
-          line: 638
+          offset: 47538
+          line: 637
           column: 1
         end:
-          offset: 47543
-          line: 638
+          offset: 47840
+          line: 637
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 47544
-          line: 639
+          offset: 47841
+          line: 638
           column: 1
         end:
-          offset: 47829
-          line: 639
+          offset: 48126
+          line: 638
           column: 286
     - pointer: "/validation_rules/2"
       rule_id: "validate_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 47830
-          line: 640
+          offset: 48127
+          line: 639
           column: 1
         end:
-          offset: 48228
-          line: 640
+          offset: 48525
+          line: 639
           column: 399
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 48229
-          line: 641
+          offset: 48526
+          line: 640
           column: 1
         end:
-          offset: 48603
-          line: 641
+          offset: 48900
+          line: 640
           column: 375
     - pointer: "/validation_rules/4"
       rule_id: "validate_power_modes"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 48604
-          line: 642
+          offset: 48901
+          line: 641
           column: 1
         end:
-          offset: 48884
-          line: 642
+          offset: 49181
+          line: 641
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_eu_power_claim"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 48885
-          line: 643
+          offset: 49182
+          line: 642
           column: 1
         end:
-          offset: 49274
-          line: 643
+          offset: 49571
+          line: 642
           column: 390
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 49275
-          line: 644
+          offset: 49572
+          line: 643
           column: 1
         end:
-          offset: 49572
-          line: 644
+          offset: 49869
+          line: 643
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "validate_use_extension"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 49573
-          line: 645
+          offset: 49870
+          line: 644
           column: 1
         end:
-          offset: 49939
-          line: 645
+          offset: 50236
+          line: 644
           column: 367
     - pointer: "/validation_rules/8"
       rule_id: "validate_end_of_life_extension"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 49940
-          line: 646
+          offset: 50237
+          line: 645
           column: 1
         end:
-          offset: 50352
-          line: 646
+          offset: 50649
+          line: 645
           column: 413
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 50353
-          line: 647
+          offset: 50650
+          line: 646
           column: 1
         end:
-          offset: 50630
-          line: 647
+          offset: 50927
+          line: 646
           column: 278
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1494,15 +1503,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47146"
+      unit_id: "normative_47443"
       source_span:
         start:
-          offset: 47146
-          line: 634
+          offset: 47443
+          line: 633
           column: 1
         end:
-          offset: 47168
-          line: 634
+          offset: 47465
+          line: 633
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1511,5 +1520,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:26633dfdd2dc01a19adef189486875bc148a91bde2e2254b31f1563c6e75ba6d"
-  generated_content_sha256: "sha256:fa22f74c362d32d99f6887562538bb9fc11e2b10b425ce608e07194a6b30b6cc"
+    sha256: "sha256:04cf3437c7a31628a71dae7931840630d30995835055f6837176242ad685edbb"
+  generated_content_sha256: "sha256:0e4158033968cd6f5fc4f8c32bf133e871c3074cbb5d5439a5243bb979f61f11"

@@ -709,8 +709,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -731,6 +729,8 @@ sync_with: pcr.en-US.md
 | `calc_water_effluent_balance` | 过程水和废水 | 核对进水表量与产品留存水、蒸发、单独排放非接触水、废水和有记录差异 | water meters; product moisture; evaporation estimate; wastewater meters | 每参考流用水和废水数量 | `eu-fdm-bat-2019-2031` |
 | `calc_refrigerant_loss` | 冷却和制冷 | 损失 = 期初库存 + 补充量 - 期末库存 - 回收量 - 有记录转移量；将负数或未解释平衡报告为发现 | refrigerant stock and service records | 每参考流各制冷剂物质损失 kg | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_share` | 共享多产品过程 | 由直接归属记录或选定物理/经济驱动因子计算声明分配份额；各输出份额在声明舍入容差内合计为 1 | process totals; product-specific records; allocation driver | 按产品族归属的清单 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

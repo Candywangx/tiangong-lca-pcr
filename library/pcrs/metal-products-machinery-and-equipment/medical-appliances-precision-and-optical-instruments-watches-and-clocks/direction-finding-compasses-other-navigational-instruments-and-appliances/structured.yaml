@@ -995,6 +995,15 @@ dataset_production:
         - "final disposition"
       output: "Rework-adjusted process inventory without duplicate product mass"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and product mix"
@@ -1117,7 +1126,7 @@ data_sources:
     used_for: "Conditional disclosure of electrical/electronic components, materials, and hazardous substances for downstream treatment modelling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:07cf2a8b08d01c9cde11fc3cad8b788ffa8a8fbd2c77b992d1c8bed012774a3b"
+  source_sha256: "sha256:eeb3d587e55f99437bec16306a1c9930c88f4ebc1fa4dad3441bdc537d2bbeac"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6545"
@@ -1216,16 +1225,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52467"
+    - unit_id: "normative_52764"
       family: "validation"
       span:
         start:
-          offset: 52467
-          line: 768
+          offset: 52764
+          line: 767
           column: 1
         end:
-          offset: 55161
-          line: 782
+          offset: 55458
+          line: 781
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | Confirm product flow UUID `186ab31c-d8f5-48e2-86d2-e415b035e0a3`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; reject a package with a different or missing identity. |  |\n| `validation_scope_qualifiers` | Product identity | Confirm CPC 48211 scope and every required qualifier, including technology, navigation function, application, performance/test basis, configuration, software or firmware status, mass convention, geography, period, and product mix. | unsd-cpc-3-0; iso-25862-2019; iso-8728-2024; iec-60945-2002 |\n| `validation_process_coverage` | Process map and inventory | Confirm all required processes are present, every applicable conditional process is included, outsourced controlled operations are disclosed, and all detailed process IDs match the process map. | eu-pef-2021-2279 |\n| `validation_bom_output_reconciliation` | Materials, components, packaging, and output | Confirm product-specific BOM and packaging records reconcile to conforming output, rejects, wastes, stock change, and the disclosed mass-balance residual. | eu-pef-2021-2279 |\n| `validation_energy_emissions` | Energy and direct emissions | Confirm energy records cover included equipment and support loads and each direct emission is measured or calculated from collected activity using a documented factor; unresolved sources or units fail the affected check. | eu-pef-2021-2279 |\n| `validation_test_traceability` | Calibration and testing | Confirm the applicable specification or manufacturer test basis, equipment calibration status, measured result, acceptance limit, and final disposition are traceable for the declared instrument route. | iso-25862-2019; iso-8728-2024; iec-60945-2002 |\n| `validation_allocation` | Shared and multifunctional processes | Confirm subdivision was considered first and any remaining allocation has a reproducible causal physical driver or documented fallback with sensitivity. | eu-pef-2021-2279 |\n| `validation_no_silent_cutoff` | Exclusions and data gaps | Confirm exclusions, unavailable background data, and cut-offs are explicit and justified; any silent omission makes validation inconclusive. | eu-pef-2021-2279 |\n| `validation_electronic_eol_disclosure` | Electrical or electronic configurations when downstream end of life is modelled | Confirm component, material, and hazardous-substance information needed for treatment modelling is retained and the downstream scenario is separate from foreground manufacturing. | eu-weee-2012-19 |\n\n"
       headings:
@@ -1244,12 +1253,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52467
-              line: 768
+              offset: 52764
+              line: 767
               column: 1
             end:
-              offset: 52489
-              line: 768
+              offset: 52786
+              line: 767
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1385,119 +1394,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 52562
-          line: 772
+          offset: 52859
+          line: 771
           column: 1
         end:
-          offset: 52862
-          line: 772
+          offset: 53159
+          line: 771
           column: 301
     - pointer: "/validation_rules/1"
       rule_id: "validation_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 52863
-          line: 773
+          offset: 53160
+          line: 772
           column: 1
         end:
-          offset: 53210
-          line: 773
+          offset: 53507
+          line: 772
           column: 348
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 53211
-          line: 774
+          offset: 53508
+          line: 773
           column: 1
         end:
-          offset: 53487
-          line: 774
+          offset: 53784
+          line: 773
           column: 277
     - pointer: "/validation_rules/3"
       rule_id: "validation_bom_output_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 53488
-          line: 775
+          offset: 53785
+          line: 774
           column: 1
         end:
-          offset: 53753
-          line: 775
+          offset: 54050
+          line: 774
           column: 266
     - pointer: "/validation_rules/4"
       rule_id: "validation_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 53754
-          line: 776
+          offset: 54051
+          line: 775
           column: 1
         end:
-          offset: 54059
-          line: 776
+          offset: 54356
+          line: 775
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "validation_test_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 54060
-          line: 777
+          offset: 54357
+          line: 776
           column: 1
         end:
-          offset: 54371
-          line: 777
+          offset: 54668
+          line: 776
           column: 312
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 54372
-          line: 778
+          offset: 54669
+          line: 777
           column: 1
         end:
-          offset: 54612
-          line: 778
+          offset: 54909
+          line: 777
           column: 241
     - pointer: "/validation_rules/7"
       rule_id: "validation_no_silent_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 54613
-          line: 779
+          offset: 54910
+          line: 778
           column: 1
         end:
-          offset: 54835
-          line: 779
+          offset: 55132
+          line: 778
           column: 223
     - pointer: "/validation_rules/8"
       rule_id: "validation_electronic_eol_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 54836
-          line: 780
+          offset: 55133
+          line: 779
           column: 1
         end:
-          offset: 55159
-          line: 780
+          offset: 55456
+          line: 779
           column: 324
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1538,15 +1547,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52467"
+      unit_id: "normative_52764"
       source_span:
         start:
-          offset: 52467
-          line: 768
+          offset: 52764
+          line: 767
           column: 1
         end:
-          offset: 52489
-          line: 768
+          offset: 52786
+          line: 767
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1555,5 +1564,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:07cf2a8b08d01c9cde11fc3cad8b788ffa8a8fbd2c77b992d1c8bed012774a3b"
-  generated_content_sha256: "sha256:ebe3205f88a62decf3582e6345352476f38399b3568c727a22eec1795903b4fa"
+    sha256: "sha256:eeb3d587e55f99437bec16306a1c9930c88f4ebc1fa4dad3441bdc537d2bbeac"
+  generated_content_sha256: "sha256:cf633152212d6767ce4015f1db10c7aff1856035b9b25870c94bba6b2c502686"

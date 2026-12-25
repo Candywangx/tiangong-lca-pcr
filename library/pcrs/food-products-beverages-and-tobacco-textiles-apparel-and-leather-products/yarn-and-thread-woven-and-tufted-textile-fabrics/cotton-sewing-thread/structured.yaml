@@ -1386,6 +1386,15 @@ dataset_production:
       output: "R134a_emitted_kg"
       source_ids:
         - eu-textiles-bat-2022
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and cotton-yarn input"
@@ -1457,7 +1466,7 @@ data_sources:
     used_for: "sewing-thread plying/twist, cotton mercerising, singeing, dyeing, paraffin/silicone lubrication, finishing, winding and quality qualifiers"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:09f5431aeaee044d802ea8e9a2c03cabeb961d608a22b48bc44c0656c57e65da"
+  source_sha256: "sha256:ed3f7c86b67c772097838cc078b4d4441e2e12a6129d05f28cdcf98136e865c0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5078"
@@ -1556,16 +1565,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53891"
+    - unit_id: "normative_54188"
       family: "validation"
       span:
         start:
-          offset: 53891
-          line: 1080
+          offset: 54188
+          line: 1079
           column: 1
         end:
-          offset: 55094
-          line: 1090
+          offset: 55391
+          line: 1089
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference flow | Fail if the dataset is not normalized to 1 kg net cotton sewing thread, includes spool/packaging tare, or omits any required qualifier. | `unsd-cpc-3-0-2025`; `eu-pef-2021` |\n| `validate_atomic_flows` | every inventory card | Fail any collection label, combined utility, combined chemical, combined packaging, combined waste, or combined emission; each card shall identify one exchange. | `eu-textiles-bat-2022` |\n| `validate_route_gate` | conditional processes and cards | Fail if mutually exclusive routes are averaged or a present route lacks its process and atomic exchanges. | `csir-sewing-threads-1979`; `eu-textiles-bat-2022` |\n| `validate_water_emissions` | direct discharge | Fail a direct-discharge claim that reports only wastewater volume; add separate monitored pollutant elementary flows, including COD and other relevant substances identified by the input/output inventory. | `eu-textiles-bat-2022` |\n| `validate_uuid_state` | UUID-bearing rows | Accept only Tiangong state_code=100 rows with verified exact identity and declared property/unit. |  |\n\n"
       headings:
@@ -1584,12 +1593,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53891
-              line: 1080
+              offset: 54188
+              line: 1079
               column: 1
             end:
-              offset: 53913
-              line: 1080
+              offset: 54210
+              line: 1079
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1686,67 +1695,67 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 53986
-          line: 1084
+          offset: 54283
+          line: 1083
           column: 1
         end:
-          offset: 54202
-          line: 1084
+          offset: 54499
+          line: 1083
           column: 217
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 54203
-          line: 1085
+          offset: 54500
+          line: 1084
           column: 1
         end:
-          offset: 54441
-          line: 1085
+          offset: 54738
+          line: 1084
           column: 239
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 54442
-          line: 1086
+          offset: 54739
+          line: 1085
           column: 1
         end:
-          offset: 54662
-          line: 1086
+          offset: 54959
+          line: 1085
           column: 221
     - pointer: "/validation_rules/3"
       rule_id: "validate_water_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 54663
-          line: 1087
+          offset: 54960
+          line: 1086
           column: 1
         end:
-          offset: 54943
-          line: 1087
+          offset: 55240
+          line: 1086
           column: 281
     - pointer: "/validation_rules/4"
       rule_id: "validate_uuid_state"
       identity_kind: "explicit"
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 54944
-          line: 1088
+          offset: 55241
+          line: 1087
           column: 1
         end:
-          offset: 55092
-          line: 1088
+          offset: 55389
+          line: 1087
           column: 149
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1787,15 +1796,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53891"
+      unit_id: "normative_54188"
       source_span:
         start:
-          offset: 53891
-          line: 1080
+          offset: 54188
+          line: 1079
           column: 1
         end:
-          offset: 53913
-          line: 1080
+          offset: 54210
+          line: 1079
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1804,5 +1813,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:09f5431aeaee044d802ea8e9a2c03cabeb961d608a22b48bc44c0656c57e65da"
-  generated_content_sha256: "sha256:6eb03de01388eccd349a2bae3249a8a56caee94ac59c812c3d3c4d0858c20722"
+    sha256: "sha256:ed3f7c86b67c772097838cc078b4d4441e2e12a6129d05f28cdcf98136e865c0"
+  generated_content_sha256: "sha256:0b36d1607854526a230bffadb725c9f744d9d594fe4ed7b180dae396a043cdd1"

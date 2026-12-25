@@ -1386,7 +1386,7 @@ Source basis — per 1,000 kg released reference product.
 
 Measurement basis — Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting.
 
-Use `reference_product_output` for ambient release and `cold_reference_product_output` for chilled or frozen release. Use the declared temperature and the corresponding storage records. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -1986,8 +1986,6 @@ Source basis — per MJ useful steam or hot water supplied.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2021,6 +2019,9 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_combustion_emission` | Each fuel and pollutant | pollutant_kg = fuel_energy_mj × disclosed_emission_factor_kg_per_mj; do not calculate until factor source, fuel, technology, and oxidation basis are declared | fuel_energy_mj; emission_factor_kg_per_mj | kg individual pollutant |  |
 | `calc_effluent_load` | Each direct water pollutant | pollutant_kg = flow_weighted_concentration_mg_per_l × matching_discharge_m3 / 1000 | concentration_mg_per_l; discharge_m3 | kg individual pollutant to water | `eu-fdm-bref-2019` |
 | `calc_mass_balance` | Each process and whole foreground system | mass_balance_gap_kg = total_mass_inputs_kg - total_mass_outputs_kg - measured_direct_mass_emissions_kg - stock_change_kg; report gap and investigate against the route-specific threshold | all mass inputs; all product and waste outputs; direct mass emissions; stock change | kg and percent mass-balance gap | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product_output` for ambient release and `cold_reference_product_output` for chilled or frozen release. Use the declared temperature and the corresponding storage records. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

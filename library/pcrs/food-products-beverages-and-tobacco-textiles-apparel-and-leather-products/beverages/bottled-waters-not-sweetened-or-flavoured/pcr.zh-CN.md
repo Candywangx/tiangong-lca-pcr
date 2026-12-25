@@ -1202,8 +1202,6 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1226,6 +1224,7 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 | `calc_shared_energy` | 共享电力、蒸汽或燃料 | 分配量 = 匹配总量 x 已声明生产线因果驱动量 / 匹配因果驱动量合计；保留驱动因素和分母 | 计量或发票、运行时间、额定负荷或交付热量 | 分配的 kWh、kg 蒸汽、MJ 或 kg 燃料 |  |
 | `calc_emission_load` | 每种直接水排放 | 负荷 = 流量加权浓度 x 匹配出水体积并换算单位；分别计算 COD、BOD、TSS、总氮和总磷 | 浓度、出水量和采样覆盖 | kg 排入水体的物质 |  |
 | `calc_combustion_emissions` | 场内燃料燃烧 | 对每种燃料分别应用经核验的碳平衡和源特定烟气数据或披露因子；不得合并燃料量 | 天然气、LPG 或柴油量；含碳量；烟气结果或因子 | kg 化石 CO2 和 kg NOx 排入空气 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

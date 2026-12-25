@@ -796,6 +796,15 @@ dataset_production:
       output: "Allocation factors and sensitivity case"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reference_identity
       applies_to: "Reference product"
@@ -900,7 +909,7 @@ data_sources:
     used_for: "System-boundary consistency, allocation hierarchy, transparency, data quality, sensitivity, and reporting rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:30327c3052d7811bc1748339bcfa116399a55abbfe0e1de78ebb2982622fa587"
+  source_sha256: "sha256:4fdfcc5c9a6e6f2b56c41d62a55b914afb38e74b44296a9021ad6260482be96a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6503"
@@ -999,16 +1008,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42909"
+    - unit_id: "normative_43206"
       family: "validation"
       span:
         start:
-          offset: 42909
-          line: 578
+          offset: 43206
+          line: 577
           column: 1
         end:
-          offset: 45650
-          line: 591
+          offset: 45947
+          line: 590
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference output must be 1 kg net Soya bean oil, crude `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3` using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `unsd-cpc-3-2025` |\n| `validate_scope_and_route` | Product and process boundary | Confirm soya bean origin, crude/unrefined state, declared extraction route, desolventizing and degumming status, and absence or subdivision of alkali refining, bleaching, deodorization, and other refined-oil operations. | `unsd-cpc-3-2025`; `us-epa-ap42-9-11-1-1995` |\n| `validate_process_coverage` | Process map | Receiving and preparation, route-specific extraction and recovery, crude-oil storage and loadout, utilities, co-product handling, wastes, wastewater, and direct releases must be represented or explicitly not applicable with evidence. | `us-epa-ap42-9-11-1-1995` |\n| `validate_solvent_balance` | Solvent route | Check net make-up, stock change, internal recovery, residual solvent in products and wastewater when measured, direct air loss, spills, and unexplained difference; reject double counting of circulating recovered solvent. | `us-epa-ap42-9-11-1-1995` |\n| `validate_mass_and_allocation` | Full foreground system | Require a documented mass balance, measured co-product streams, allocation factors summing to 1 within declared rounding tolerance, and preservation of the unallocated inventory. | `iso-14044-2006`; `us-epa-ap42-9-11-1-1995` |\n| `validate_codex_crude_oil_screen` | Optional identity-test results | When Codex Table A2 tests are used, screen ordinary crude soyabean oil against relative density 0.919–0.925 at 20 °C, refractive index 1.466–1.470 at 40 °C, saponification value 189–195 mg KOH/g oil, iodine value 124–139, and unsaponifiable matter no more than 15 g/kg. Any result outside the screen requires investigation and disclosure; the screen is not a food-safety certification. | `codex-cxs-210-1999-2026` |\n| `validate_temporary_defaults` | Publication and comparative use | Identify every temporary factor or proxy. A result using the AP-42 D-rated 3.3 L/Mg soybean hexane-loss default fails publication-grade completeness until replaced by a plant-specific period balance or explicitly accepted by review for a limited use. | `us-epa-ap42-9-11-1-1995`; `iso-14044-2006` |\n| `validate_bilingual_and_period_alignment` | Dataset package | Confirm that qualifiers, period totals, calculations, allocation basis, and source identifiers are internally consistent and that no process amount is normalized to a different oil output period. | `iso-14044-2006` |\n\n"
       headings:
@@ -1027,12 +1036,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42909
-              line: 578
+              offset: 43206
+              line: 577
               column: 1
             end:
-              offset: 42931
-              line: 578
+              offset: 43228
+              line: 577
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1181,106 +1190,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 43004
-          line: 582
+          offset: 43301
+          line: 581
           column: 1
         end:
-          offset: 43287
-          line: 582
+          offset: 43584
+          line: 581
           column: 284
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 43288
-          line: 583
+          offset: 43585
+          line: 582
           column: 1
         end:
-          offset: 43618
-          line: 583
+          offset: 43915
+          line: 582
           column: 331
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 43619
-          line: 584
+          offset: 43916
+          line: 583
           column: 1
         end:
-          offset: 43928
-          line: 584
+          offset: 44225
+          line: 583
           column: 310
     - pointer: "/validation_rules/3"
       rule_id: "validate_solvent_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 43929
-          line: 585
+          offset: 44226
+          line: 584
           column: 1
         end:
-          offset: 44226
-          line: 585
+          offset: 44523
+          line: 584
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 44227
-          line: 586
+          offset: 44524
+          line: 585
           column: 1
         end:
-          offset: 44513
-          line: 586
+          offset: 44810
+          line: 585
           column: 287
     - pointer: "/validation_rules/5"
       rule_id: "validate_codex_crude_oil_screen"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 44514
-          line: 587
+          offset: 44811
+          line: 586
           column: 1
         end:
-          offset: 45000
-          line: 587
+          offset: 45297
+          line: 586
           column: 487
     - pointer: "/validation_rules/6"
       rule_id: "validate_temporary_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 45001
-          line: 588
+          offset: 45298
+          line: 587
           column: 1
         end:
-          offset: 45367
-          line: 588
+          offset: 45664
+          line: 587
           column: 367
     - pointer: "/validation_rules/7"
       rule_id: "validate_bilingual_and_period_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 45368
-          line: 589
+          offset: 45665
+          line: 588
           column: 1
         end:
-          offset: 45648
-          line: 589
+          offset: 45945
+          line: 588
           column: 281
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1321,15 +1330,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42909"
+      unit_id: "normative_43206"
       source_span:
         start:
-          offset: 42909
-          line: 578
+          offset: 43206
+          line: 577
           column: 1
         end:
-          offset: 42931
-          line: 578
+          offset: 43228
+          line: 577
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1338,5 +1347,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:30327c3052d7811bc1748339bcfa116399a55abbfe0e1de78ebb2982622fa587"
-  generated_content_sha256: "sha256:1c33326d130bfc30ff88d61771b2f00ff80164c8ce423a4385e7d2a78e1d11fe"
+    sha256: "sha256:4fdfcc5c9a6e6f2b56c41d62a55b914afb38e74b44296a9021ad6260482be96a"
+  generated_content_sha256: "sha256:73949781488917aa2f1f28b6c682091ecbd31581d0e8adfc48d3c1abdb6bc152"

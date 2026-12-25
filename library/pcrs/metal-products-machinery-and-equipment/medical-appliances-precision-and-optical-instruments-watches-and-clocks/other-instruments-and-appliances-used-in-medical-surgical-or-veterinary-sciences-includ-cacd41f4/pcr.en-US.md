@@ -559,8 +559,6 @@ Output measurement — 1 kg net mass of conforming finished device.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -588,6 +586,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_water_mass` | Process water and wastewater | mass = measured volume × applicable documented density; retain both source volume and density | volume; temperature; density | kg water or wastewater |  |
 | `calc_load_allocation` | Sterilization inputs, services, and emissions | allocated amount = cycle total × declared causal share of accepted product in the load | cycle total; load composition; accepted mass; causal allocation driver | amount attributable to the declared product | `us-fda-sterilization-process-controls` |
 | `calc_packaging_mass` | Paper box and polyethylene film | packaging mass = verified average item mass × items used for accepted product | sample masses; used item count; accepted device mass | kg packaging per 1 kg reference product | `eu-mdr-2017-745` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

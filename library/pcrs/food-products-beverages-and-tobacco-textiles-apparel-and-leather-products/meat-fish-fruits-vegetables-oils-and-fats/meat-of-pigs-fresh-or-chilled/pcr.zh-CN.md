@@ -237,7 +237,7 @@ sync_with: pcr.en-US.md
 
 计量依据　将实测合格产出归一化为恰好 1,000 kg。
 
-冷却胴体取 `chilled_carcass`。分割或剔骨决定交付形态时取 `fresh_chilled_pork_output`，并注明其带骨状态和温度。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：冷却猪胴体 `452e40cd-9178-4f2e-b248-18c81dd83f43`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -574,8 +574,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -601,6 +599,8 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | refrigerant loss | 年损失 = 期初库存 + 采购 - 期末库存 - 回收量 - 有记录处置量；只分配服务于纳入制冷负荷的份额 | 库存和维护事件字段 | 每 1,000 kg 产品的制冷剂损失 kg | `eu-bat-sa-2023` |
 | `calc_mass_balance` | slaughter and cutting batches | 比较实测动物或肉类投入与参考产品、共产品、废物、可测的废水携带固体、库存变化和有记录损失；调查未解释差异，不得强制闭合 | 全部实测质量投入和产出；库存变化 | 质量平衡残差及解释 | `mass-balance-identity` |
 | `calc_allocation_factors` | shared burdens | 只有在应用分配层级后才推导因子；每个共同负荷池内所有纳入产品的因子之和必须为 1 | 细分数据；物理关系数据；数量；采用经济关系时的价格和价格期 | 按产出和负荷池区分的分配因子 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 冷却胴体取 `chilled_carcass`。分割或剔骨决定交付形态时取 `fresh_chilled_pork_output`，并注明其带骨状态和温度。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

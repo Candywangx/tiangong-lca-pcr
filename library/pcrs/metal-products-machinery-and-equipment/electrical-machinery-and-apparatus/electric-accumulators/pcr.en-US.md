@@ -1913,6 +1913,8 @@ Source basis — per kg of the conforming output of this process.
 
 ###### 3C Lithium Battery (`reference_product_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route.
 
 Output measurement — Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified. Source basis — 1 kg of conforming finished reference product.
@@ -2378,8 +2380,6 @@ Source basis — per kg of the conforming output of this process.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2404,6 +2404,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_substance_release` | Each air or water substance | Concentration × measured flow or documented input-output substance balance, with conversions retained. | substance concentration; flow; density when needed | kg by substance and compartment | `us-epa-battery-effluent-guidelines` |
 | `calc_energy_register` | Electricity | Imported electricity minus separately metered internal return; exported electricity stays a separate output. | import; internal return; export | net input and separate export | `ec-pef-method-2021` |
 | `calc_mass_balance` | Each process and package | Reconcile inputs and opening stock to products, each waste, each release, and closing stock; investigate residuals. | atomic rows and stock | residual and explanation |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use reference_product_output only for the matching released lithium battery. If sold as a tested cell, reconcile the corresponding tested cell mass at release without adding pack assembly. Require a verified product identity before binding any other chemistry or form. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

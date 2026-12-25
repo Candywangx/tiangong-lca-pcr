@@ -657,7 +657,7 @@ process_inventory:
           flow_ref:
             uuid: "da4b294a-b663-486c-8e61-05dc1a40ad40"
           property_unit: "Mass / kg"
-          description: "This is the reference output. Record accepted mass, count, measured unit-mass basis, interface, material construction, chip/module, antenna where applicable, dimensions, personalization state, and packaging inclusion. Calculation — measured accepted lot mass; count-derived mass is allowed only under calc_reference_mass. Measurement basis — Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once. Use reference_smart_cards at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use unpersonalized_cards. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "This is the reference output. Record accepted mass, count, measured unit-mass basis, interface, material construction, chip/module, antenna where applicable, dimensions, personalization state, and packaging inclusion. Calculation — measured accepted lot mass; count-derived mass is allowed only under calc_reference_mass. Measurement basis — Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -848,6 +848,25 @@ dataset_production:
         - "opening/closing inventory"
       output: "mass-reconciliation result and unexplained difference"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_smart_cards at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use unpersonalized_cards. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_profile
       applies_to: "reference product"
@@ -968,7 +987,7 @@ data_sources:
     used_for: "Narrow debit-card evidence for separating card body, chip module, NFC antenna, lamination/manufacturing, personalization, rejects, and waste fields; no category-wide numeric extrapolation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a3140e51053ef204f842d6c4a9c328f3fb8c836dcb6bc5cceed8b418bfcd4e36"
+  source_sha256: "sha256:5c8739daa14c0c7cbcff830b0a8f62e0047c00409133d61b4d99adc050568e68"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6856"
@@ -1019,15 +1038,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34936"
+    - unit_id: "normative_34708"
       family: "allocation"
       span:
         start:
-          offset: 34936
+          offset: 34708
           line: 600
           column: 1
         end:
-          offset: 36523
+          offset: 36295
           line: 610
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | multi-product card manufacturing | Subdivide records by product profile, interface, material construction, line, lot, and process wherever separate measurements exist before allocating shared burdens. |  |\n| `allocation_shared_operations` | shared lamination, printing, personalization, testing, and utilities | Allocate shared measured burdens using a documented causal physical driver such as machine time, meter interval, processed sheet area, card count adjusted by measured unit mass, or batch time. Use economic allocation only when physical causality cannot be established and disclose the sensitivity. |  |\n| `allocation_rework` | rework loops | Assign rework inputs and losses to the lot that generated the rework. Count successfully reworked cards once as accepted output and do not also count them as scrap. |  |\n| `allocation_scrap_recycling` | scrap sent to recycling or recovery | Report scrap leaving the foreground as waste. Apply recycling, recovery, or substitution credits only in a separately declared downstream model with documented method and destination; no avoided-burden credit is applied by default. |  |\n| `allocation_no_service_coproduct` | digital profiles and services | Do not allocate physical card-manufacturing burdens to eSIM profiles, subscriptions, transaction processing, or other services unless a separate service model defines the relationship and prevents double counting. | `gsma-sgp22-v3-1` |\n\n"
@@ -1047,11 +1066,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34936
+              offset: 34708
               line: 600
               column: 1
             end:
-              offset: 34976
+              offset: 34748
               line: 600
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1067,15 +1086,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46879"
+    - unit_id: "normative_47476"
       family: "validation"
       span:
         start:
-          offset: 46879
+          offset: 47476
           line: 648
           column: 1
         end:
-          offset: 50119
+          offset: 50716
           line: 663
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The reference product flow must be Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`, state-code-100 identity verified at authoring, with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `validate_interface` | product profile and process applicability | Declare exactly one interface profile: contact, contactless, or dual-interface. Contactless and dual-interface profiles must disclose antenna/inlay material and integration; contact and dual-interface profiles must disclose contact module/pad construction. | `iso-iec-14443-1-2018`; `emvco-contact-chip`; `nist-fips-201-3-front-end` |\n| `validate_card_body` | card-body construction | Declare material family, layer construction, recycled or biobased content where applicable, and upstream dataset for every material layer. | `iso-iec-7810-2019` |\n| `validate_dimensions_mass` | physical product | Report length, width, thickness, specification/drawing, measured unit mass, sampling basis, accepted count, and accepted mass. Reject datasets that assume a single card form for the entire category. | `iso-iec-7810-2019` |\n| `validate_chip_module` | electronic component boundary | Declare chip/module form, interface compatibility, single/multi-chip implementation, supplier or component identity, unit count/mass basis, and whether chip/module manufacture is upstream or foreground. Bare-chip or contact-module evidence must not represent the whole category. | `emvco-contact-chip`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017` |\n| `validate_personalization_boundary` | product state and foreground boundary | Declare unpersonalized, pre-personalized, or fully personalized output and list logical loading, encoding, key injection, visual printing/engraving, testing, and secure destruction operations included or excluded. | `nist-fips-201-3-front-end`; `gsma-sgp22-v3-1` |\n| `validate_scrap_rework` | yield and waste inventory | Report process-specific accepted, rejected, scrapped, and reworked counts and masses, denominator definitions, final destinations, and prevention of double counting. A debit-card reject observation is not a category default. | `lindgreen-debit-card-lca-2017` |\n| `validate_mass_reconciliation` | each foreground process | Provide a reconciled mass balance or a documented investigation of unexplained differences without invented flows. |  |\n| `validate_service_exclusion` | eSIM and other services | Exclude eSIM profile download, subscription management, remote provisioning, transaction processing, and other services from the physical smart-card product dataset unless separately modelled and linked without double counting. | `gsma-sgp22-v3-1` |\n| `validate_no_narrow_extrapolation` | evidence representativeness | Do not extrapolate a contact-only module, unpersonalized-card route, debit-card composition, identity-card construction, removable SIM, or one form factor to all smart cards without explicit profile matching and evidence. | `lindgreen-debit-card-lca-2017`; `nist-fips-201-3-front-end`; `gsma-sgp22-v3-1` |\n\n"
@@ -1095,11 +1114,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46879
+              offset: 47476
               line: 648
               column: 1
             end:
-              offset: 46901
+              offset: 47498
               line: 648
               column: 23
           text: "## 9. Validation Rules"
@@ -1184,196 +1203,196 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 35049
+          offset: 34821
           line: 604
           column: 1
         end:
-          offset: 35289
+          offset: 35061
           line: 604
           column: 241
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 35290
+          offset: 35062
           line: 605
           column: 1
         end:
-          offset: 35698
+          offset: 35470
           line: 605
           column: 409
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 35699
+          offset: 35471
           line: 606
           column: 1
         end:
-          offset: 35907
+          offset: 35679
           line: 606
           column: 209
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 35908
+          offset: 35680
           line: 607
           column: 1
         end:
-          offset: 36215
+          offset: 35987
           line: 607
           column: 308
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_service_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 36216
+          offset: 35988
           line: 608
           column: 1
         end:
-          offset: 36521
+          offset: 36293
           line: 608
           column: 306
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 46974
+          offset: 47571
           line: 652
           column: 1
         end:
-          offset: 47275
+          offset: 47872
           line: 652
           column: 302
     - pointer: "/validation_rules/1"
       rule_id: "validate_interface"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 47276
+          offset: 47873
           line: 653
           column: 1
         end:
-          offset: 47679
+          offset: 48276
           line: 653
           column: 404
     - pointer: "/validation_rules/2"
       rule_id: "validate_card_body"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 47680
+          offset: 48277
           line: 654
           column: 1
         end:
-          offset: 47892
+          offset: 48489
           line: 654
           column: 213
     - pointer: "/validation_rules/3"
       rule_id: "validate_dimensions_mass"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 47893
+          offset: 48490
           line: 655
           column: 1
         end:
-          offset: 48165
+          offset: 48762
           line: 655
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "validate_chip_module"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 48166
+          offset: 48763
           line: 656
           column: 1
         end:
-          offset: 48590
+          offset: 49187
           line: 656
           column: 425
     - pointer: "/validation_rules/5"
       rule_id: "validate_personalization_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 48591
+          offset: 49188
           line: 657
           column: 1
         end:
-          offset: 48935
+          offset: 49532
           line: 657
           column: 345
     - pointer: "/validation_rules/6"
       rule_id: "validate_scrap_rework"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 48936
+          offset: 49533
           line: 658
           column: 1
         end:
-          offset: 49252
+          offset: 49849
           line: 658
           column: 317
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 49253
+          offset: 49850
           line: 659
           column: 1
         end:
-          offset: 49433
+          offset: 50030
           line: 659
           column: 181
     - pointer: "/validation_rules/8"
       rule_id: "validate_service_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 49434
+          offset: 50031
           line: 660
           column: 1
         end:
-          offset: 49742
+          offset: 50339
           line: 660
           column: 309
     - pointer: "/validation_rules/9"
       rule_id: "validate_no_narrow_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 49743
+          offset: 50340
           line: 661
           column: 1
         end:
-          offset: 50117
+          offset: 50714
           line: 661
           column: 375
   diagnostics:
@@ -1403,26 +1422,26 @@ normative_context:
           column: 302
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34936"
+      unit_id: "normative_34708"
       source_span:
         start:
-          offset: 34936
+          offset: 34708
           line: 600
           column: 1
         end:
-          offset: 34976
+          offset: 34748
           line: 600
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46879"
+      unit_id: "normative_47476"
       source_span:
         start:
-          offset: 46879
+          offset: 47476
           line: 648
           column: 1
         end:
-          offset: 46901
+          offset: 47498
           line: 648
           column: 23
 projection_metadata:
@@ -1432,5 +1451,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a3140e51053ef204f842d6c4a9c328f3fb8c836dcb6bc5cceed8b418bfcd4e36"
-  generated_content_sha256: "sha256:c5a49681901288bd8447271e29f18ece3e1800e539b8a2e835e266fe4c4b89a0"
+    sha256: "sha256:5c8739daa14c0c7cbcff830b0a8f62e0047c00409133d61b4d99adc050568e68"
+  generated_content_sha256: "sha256:ad7009cdeacc1dc0f56afc726035bb30738268bed855e95e3f0b84d6f22ea575"

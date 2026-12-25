@@ -725,6 +725,15 @@ dataset_production:
         - "operating driver"
       output: "kg refrigerant attributable to included operations"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "all product and material records"
@@ -813,7 +822,7 @@ data_sources:
     used_for: "Life-cycle boundary completeness, normalization, multifunctionality and allocation hierarchy, representativeness, data quality, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a1326c88451817035f5761da8b094d53d948e7618a9321f095be799d3f7bee5a"
+  source_sha256: "sha256:48ab42d59e571383f1936d37881fbabb0426b14a916422a7669e8b06a87a5ffd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5435"
@@ -912,16 +921,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35540"
+    - unit_id: "normative_35837"
       family: "validation"
       span:
         start:
-          offset: 35540
-          line: 513
+          offset: 35837
+          line: 512
           column: 1
         end:
-          offset: 37571
-          line: 525
+          offset: 37868
+          line: 524
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Require product-flow UUID `bbae8c72-d732-4f53-bdd5-aff8a0f39d48`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg net fish-meat reference mass. |  |\n| `validate_scope_qualifiers` | dataset_identity | Reject guidance as incomplete when species/origin, upstream dataset, product form, minced status, glaze, packaging scope, freezing technology, storage regime and duration, geography, or data period are missing. | `cpc-v3-21223`; `codex-cxc-52-2003` |\n| `validate_process_coverage` | process_inventory | Require every required process and each applicable conditional process, including the complete on-site frozen chain, or a documented zero/not-applicable statement supported by facility evidence. | `codex-cxc-52-2003` |\n| `validate_mass_reconciliation` | mass_balance | Require lot- or period-consistent reconciliation of received input, net product, glaze, co-products, residues, rejects, wastewater-associated material, and inventory change; flag unexplained residuals for review. |  |\n| `validate_allocation` | multifunctionality | Require allocation avoidance evidence or the selected physical/economic method, factors, co-product status, price period when relevant, and sensitivity disclosure. | `eu-pef-2021-2279` |\n| `validate_cold_chain_quality` | food_safety_and_quality | Require linked control records for freezing, storage, package integrity, excursions, and corrective actions under applicable requirements; do not infer compliance from an average temperature alone. | `codex-cxc-52-2003`; `codex-cxs-190-1995` when applicable |\n| `validate_data_quality` | foreground_dataset | Require temporal, technological, geographical, completeness, traceability, calibration, and uncertainty/estimate disclosures, including identification of every provisional range used. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -940,12 +949,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35540
-              line: 513
+              offset: 35837
+              line: 512
               column: 1
             end:
-              offset: 35562
-              line: 513
+              offset: 35859
+              line: 512
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1068,93 +1077,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 35635
-          line: 517
+          offset: 35932
+          line: 516
           column: 1
         end:
-          offset: 35918
-          line: 517
+          offset: 36215
+          line: 516
           column: 284
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 35919
-          line: 518
+          offset: 36216
+          line: 517
           column: 1
         end:
-          offset: 36220
-          line: 518
+          offset: 36517
+          line: 517
           column: 302
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 36221
-          line: 519
+          offset: 36518
+          line: 518
           column: 1
         end:
-          offset: 36491
-          line: 519
+          offset: 36788
+          line: 518
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 36492
-          line: 520
+          offset: 36789
+          line: 519
           column: 1
         end:
-          offset: 36759
-          line: 520
+          offset: 37056
+          line: 519
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 36760
-          line: 521
+          offset: 37057
+          line: 520
           column: 1
         end:
-          offset: 36993
-          line: 521
+          offset: 37290
+          line: 520
           column: 234
     - pointer: "/validation_rules/5"
       rule_id: "validate_cold_chain_quality"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 36994
-          line: 522
+          offset: 37291
+          line: 521
           column: 1
         end:
-          offset: 37313
-          line: 522
+          offset: 37610
+          line: 521
           column: 320
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 37314
-          line: 523
+          offset: 37611
+          line: 522
           column: 1
         end:
-          offset: 37569
-          line: 523
+          offset: 37866
+          line: 522
           column: 256
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1195,15 +1204,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35540"
+      unit_id: "normative_35837"
       source_span:
         start:
-          offset: 35540
-          line: 513
+          offset: 35837
+          line: 512
           column: 1
         end:
-          offset: 35562
-          line: 513
+          offset: 35859
+          line: 512
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1212,5 +1221,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a1326c88451817035f5761da8b094d53d948e7618a9321f095be799d3f7bee5a"
-  generated_content_sha256: "sha256:242ba4eaa2c95f170896a76e572bc1e7bcd1ef39d71eaaad58e9b06eaa8be1f9"
+    sha256: "sha256:48ab42d59e571383f1936d37881fbabb0426b14a916422a7669e8b06a87a5ffd"
+  generated_content_sha256: "sha256:92752e8ad755c5ae07d32023ca28889fd90d5a949e7dd820d08891440734ab39"

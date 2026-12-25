@@ -1151,6 +1151,15 @@ dataset_production:
         - cp_moisture_tests
       output: "kg dry matter"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "whole dataset"
@@ -1228,7 +1237,7 @@ data_sources:
     used_for: "range evidence for grinding and pelleting electricity guardrails"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5a3ab220f7e270016e1aaded454b5c4eda740e7222ccadc0bf5d39518f193b36"
+  source_sha256: "sha256:4b4160987be6607d8d97993a6d93b5a3caf700aab353ad4fae7be133341af3cf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6464"
@@ -1327,16 +1336,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51629"
+    - unit_id: "normative_51913"
       family: "validation"
       span:
         start:
-          offset: 51629
-          line: 932
+          offset: 51913
+          line: 931
           column: 1
         end:
-          offset: 52643
-          line: 942
+          offset: 52927
+          line: 941
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| `val_mass_balance` | A foreground data package is rejected when mass closure per `calc_mass_closure` falls outside 98 to 102 percent of input mass without a documented explanation. |\n| `val_energy_guardrail` | Grinding and pelleting electricity outside their QA guardrail ranges, or combined mill energy outside 40 to 60 kWh per 1,000 kg feed, must be justified by meter evidence or corrected before acceptance. |\n| `val_identity_refs` | Every inventory row marked with a Tiangong UUID must carry that UUID in the data package; rows with substituted ingredient flows must declare the substitute flow identity. |\n| `val_qualifiers` | A data package missing any required qualifier of section 3 is incomplete and fails validation. |\n| `val_conditional_processes` | Conditional processes omitted from the inventory must be justified by the declared feed form; pelleted, crumbled, or extruded feed may not omit conditioning_pelleting and cooling_screening. |\n\n"
       headings:
@@ -1355,12 +1364,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51629
-              line: 932
+              offset: 51913
+              line: 931
               column: 1
             end:
-              offset: 51651
-              line: 932
+              offset: 51935
+              line: 931
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1509,67 +1518,67 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 51686
-          line: 936
+          offset: 51970
+          line: 935
           column: 1
         end:
-          offset: 51870
-          line: 936
+          offset: 52154
+          line: 935
           column: 185
     - pointer: "/validation_rules/1"
       rule_id: "val_energy_guardrail"
       identity_kind: "explicit"
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 51871
-          line: 937
+          offset: 52155
+          line: 936
           column: 1
         end:
-          offset: 52101
-          line: 937
+          offset: 52385
+          line: 936
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_identity_refs"
       identity_kind: "explicit"
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 52102
-          line: 938
+          offset: 52386
+          line: 937
           column: 1
         end:
-          offset: 52299
-          line: 938
+          offset: 52583
+          line: 937
           column: 198
     - pointer: "/validation_rules/3"
       rule_id: "val_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 52300
-          line: 939
+          offset: 52584
+          line: 938
           column: 1
         end:
-          offset: 52417
-          line: 939
+          offset: 52701
+          line: 938
           column: 118
     - pointer: "/validation_rules/4"
       rule_id: "val_conditional_processes"
       identity_kind: "explicit"
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 52418
-          line: 940
+          offset: 52702
+          line: 939
           column: 1
         end:
-          offset: 52641
-          line: 940
+          offset: 52925
+          line: 939
           column: 224
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1730,15 +1739,15 @@ normative_context:
           column: 321
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51629"
+      unit_id: "normative_51913"
       source_span:
         start:
-          offset: 51629
-          line: 932
+          offset: 51913
+          line: 931
           column: 1
         end:
-          offset: 51651
-          line: 932
+          offset: 51935
+          line: 931
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1747,5 +1756,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5a3ab220f7e270016e1aaded454b5c4eda740e7222ccadc0bf5d39518f193b36"
-  generated_content_sha256: "sha256:6253510b4960216504e3de9d189a92f0e79fa932fc4297924718c48c8707854c"
+    sha256: "sha256:4b4160987be6607d8d97993a6d93b5a3caf700aab353ad4fae7be133341af3cf"
+  generated_content_sha256: "sha256:5c247a4259a79ed10a1a472b83e33264e3a6d17914016f02e4b3aafc08e92588"

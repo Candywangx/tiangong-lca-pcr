@@ -689,8 +689,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -719,6 +717,7 @@ sync_with: pcr.en-US.md
 | `calc_removed_water` | drying and smoke-drying | 移除水 = 投入水质量 + 加水 - 产出产品水质量 - 液体废物水质量；各项均以实测质量和水分为基础 | 投入/产出质量；水分结果；加水；液体废物 | 排入空气的水和质量平衡残差 | `lemus-mondaca-2018-abalone-drying` |
 | `calc_shared_utilities` | shared meters | 采用有记录因果驱动分配共享用量；分配总和回算到实测总量并报告未分配残差 | 仪表总量；排除用量；设备时间；制冷负荷；质量-时间 | 分配公用工程量和残差 | `iso-14044-2006`; `eu-pef-method-2021` |
 | `calc_mass_balance` | each process and reporting period | 质量平衡残差 = 实测质量投入总和 - 实测质量产出总和；调查并披露水分变化、蒸发、取样、库存变化和测量不确定性 | 全部质量投入；全部质量产出；库存变化 | 质量残差和说明 | `iso-14044-2006`; `codex-cac-rcp-52-2003` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

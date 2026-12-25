@@ -450,8 +450,6 @@ SSD 仅在其为包含读写控制器和接口的完整存储单元时纳入；�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -475,6 +473,7 @@ SSD 仅在其为包含读写控制器和接口的完整存储单元时纳入；�
 | `calc_mass_balance` | 每个制造、集成和放行批次 | 使用一致的产品和包装边界核对：期初库存 + 收到投入 = 转移或放行产品 + 不合格品 + 废物 + 期末库存 + 有记录残差。 | `cp_components_bom`; `cp_integration_configuration`; `cp_output_quality`; `cp_packaging`; `cp_waste_emissions` | 各过程和批次的 kg 与残差百分比 |  |
 | `calc_discharge_emission` | 实测废水或空气物质 | 排放质量 = 匹配的排水或排气流量 × 经单位换算的代表性实测浓度。没有代表性证据时，不得使用另一条路线或运行状态的样品。 | `cp_waste_emissions` | 按环境区室的 kg substance |  |
 | `calc_shared_burden` | 未单独计量的共享操作 | 分配数量 = 共享毛量 × 声明因果份额。份额必须采用第 7 节层级并对共享总量求和为一。 | 适用采集协议；生产、机器、时间、面积、吞吐量或价格记录 | 分配数量和分配份额 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

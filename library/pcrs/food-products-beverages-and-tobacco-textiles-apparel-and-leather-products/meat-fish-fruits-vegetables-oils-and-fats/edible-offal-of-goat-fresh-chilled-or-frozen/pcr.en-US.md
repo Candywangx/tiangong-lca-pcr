@@ -1349,8 +1349,6 @@ Source basis — per 1,000 kg net chilled goat liver at dispatch.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1380,6 +1378,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_mass_allocation` | Joint slaughter burdens | `AF_liver_mass = M_liver / sum(M_i)` | wet masses of all marketable coproduct outputs in the joint system | liver wet-mass allocation factor | `lefeon-2020-slaughter-allocation` |
 | `calc_economic_allocation` | Joint slaughter burdens | `AF_liver_economic = (M_liver * P_liver) / sum(M_i * P_i)` | coproduct wet masses and contemporaneous prices on one basis | liver economic allocation factor | `lefeon-2020-slaughter-allocation` |
 | `calc_cold_room_share` | Shared cold-room electricity | `lot_electricity = interval_electricity * lot_mass_time / sum(all_mass_time)` | `interval_electricity_kWh; lot_mass_time_kg_h; all_mass_time_kg_h` | cold-holding electricity attributable to the lot |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

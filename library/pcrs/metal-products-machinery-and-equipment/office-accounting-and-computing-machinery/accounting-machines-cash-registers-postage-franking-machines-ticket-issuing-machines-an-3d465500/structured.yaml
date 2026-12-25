@@ -630,15 +630,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "machine_assembly_test_pack"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or other verified mass records including the supplied built-in modules and accessories. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_rule_1
       applies_to: "count-to-mass component and packaging records"
@@ -678,6 +678,15 @@ dataset_production:
       output: "documented mass-balance difference and investigation"
       source_ids:
         - eu-environmental-footprint-2021
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
   data_quality_requirements:
     - id: dq_rule_1
       applies_to: "product identity"
@@ -756,7 +765,7 @@ data_sources:
     used_for: "Product-specific BOM, company-specific manufacturing data, completeness, allocation hierarchy, foreground collection, and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8c53cf2a880eeb0e0be0a20e8436201cbb6867896e5a438c42d2ef3cd5517683"
+  source_sha256: "sha256:280359917a989424262654d7d33b7ca98f4d1c0e3fed1420a7339e148c9a1ddf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5920"
@@ -855,16 +864,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34081"
+    - unit_id: "normative_34536"
       family: "validation"
       span:
         start:
-          offset: 34081
-          line: 472
+          offset: 34536
+          line: 471
           column: 1
         end:
-          offset: 35759
-          line: 485
+          offset: 36214
+          line: 484
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | product classification | Confirm that the declared product is within CPC 45141 and is not a POS terminal, ATM, or similar CPC 45142 machine. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_2` | reference flow | Confirm one complete conforming machine, its net mass, included accessories, and separately reported packaging mass. |  |\n| `validation_rule_3` | BOM | Confirm the BOM is specific to the declared model/configuration and reconciles engineering changes, issues, returns, and conditional modules. | `eu-environmental-footprint-2021` |\n| `validation_rule_4` | inventory atomicity | Confirm every selected flow is one concrete physical, waste, or energy exchange and every no-exact UUID row remains explicitly unresolved. |  |\n| `validation_rule_5` | energy | Confirm electricity covers only included operations, uses the disclosed grid and voltage boundary, and converts kWh to MJ consistently. | `eu-environmental-footprint-2021` |\n| `validation_rule_6` | mass balance | Reconcile material inputs, finished net product, shipped packaging, wastes, returns, rework, and inventory change for the same period; investigate and disclose residual differences. | `eu-environmental-footprint-2021` |\n| `validation_rule_7` | allocation | Confirm subdivision was attempted before residual physical allocation and retain the driver, calculation, and sensitivity. | `eu-environmental-footprint-2021` |\n| `validation_rule_8` | scope | Confirm distribution, installation, use, maintenance, and end-of-life are excluded or separately modelled and disclosed. |  |\n\n"
       headings:
@@ -883,12 +892,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34081
-              line: 472
+              offset: 34536
+              line: 471
               column: 1
             end:
-              offset: 34103
-              line: 472
+              offset: 34558
+              line: 471
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -998,106 +1007,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34176
-          line: 476
+          offset: 34631
+          line: 475
           column: 1
         end:
-          offset: 34372
-          line: 476
+          offset: 34827
+          line: 475
           column: 197
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34373
-          line: 477
+          offset: 34828
+          line: 476
           column: 1
         end:
-          offset: 34535
-          line: 477
+          offset: 34990
+          line: 476
           column: 163
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34536
-          line: 478
+          offset: 34991
+          line: 477
           column: 1
         end:
-          offset: 34745
-          line: 478
+          offset: 35200
+          line: 477
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34746
-          line: 479
+          offset: 35201
+          line: 478
           column: 1
         end:
-          offset: 34935
-          line: 479
+          offset: 35390
+          line: 478
           column: 190
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34936
-          line: 480
+          offset: 35391
+          line: 479
           column: 1
         end:
-          offset: 35142
-          line: 480
+          offset: 35597
+          line: 479
           column: 207
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 35143
-          line: 481
+          offset: 35598
+          line: 480
           column: 1
         end:
-          offset: 35401
-          line: 481
+          offset: 35856
+          line: 480
           column: 259
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 35402
-          line: 482
+          offset: 35857
+          line: 481
           column: 1
         end:
-          offset: 35599
-          line: 482
+          offset: 36054
+          line: 481
           column: 198
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 35600
-          line: 483
+          offset: 36055
+          line: 482
           column: 1
         end:
-          offset: 35757
-          line: 483
+          offset: 36212
+          line: 482
           column: 158
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1138,15 +1147,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34081"
+      unit_id: "normative_34536"
       source_span:
         start:
-          offset: 34081
-          line: 472
+          offset: 34536
+          line: 471
           column: 1
         end:
-          offset: 34103
-          line: 472
+          offset: 34558
+          line: 471
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1155,5 +1164,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8c53cf2a880eeb0e0be0a20e8436201cbb6867896e5a438c42d2ef3cd5517683"
-  generated_content_sha256: "sha256:18c4fa7e82c389967d47a011eaf9a1e1626ed27c84297676e0d7e46cc746e3d5"
+    sha256: "sha256:280359917a989424262654d7d33b7ca98f4d1c0e3fed1420a7339e148c9a1ddf"
+  generated_content_sha256: "sha256:7b3f8dc87ba0d1cc7bca8508ca3a647af753f820070494ebd16af105ffa8e30c"

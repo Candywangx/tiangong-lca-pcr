@@ -877,6 +877,15 @@ dataset_production:
         - "Fuel/carbon data"
       output: "kg fossil CO2"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_temporal
       applies_to: "Foreground rows"
@@ -978,7 +987,7 @@ data_sources:
     used_for: "LCA scope, inventory, reporting, consistency, and review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:23dc5e7a33d943c3cfd50192fd96f466a4dc610ac66f4f1c88c74909805e210c"
+  source_sha256: "sha256:366f260d284c7595f436d3755493864f0b73e48f644de5e785589bcb11a6ccc4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4718"
@@ -1077,16 +1086,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33974"
+    - unit_id: "normative_34271"
       family: "validation"
       span:
         start:
-          offset: 33974
-          line: 631
+          offset: 34271
+          line: 630
           column: 1
         end:
-          offset: 35424
-          line: 646
+          offset: 35721
+          line: 645
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | Product identity | Product is one complete CPC 46112 machine and not an excluded product or part. | `un-cpc-3-0-structure-2025` |\n| `val_reference` | Reference flow | Reference output is 1 kg accepted product and all required qualifiers are disclosed. | `iec-60034-1-2026` |\n| `val_processes` | Process map | Both processes exist; conditional rows are included when applicable or evidenced not applicable. |  |\n| `val_atomicity` | Inventory | Every row is one atomic exchange; no umbrella utility, packaging, waste, or emission row is used. |  |\n| `val_units` | Inventory | UUID-bearing rows use audited property/unit group; electricity is MJ, gases m3, mass rows kg. |  |\n| `val_balance` | Inventory | Product and material records reconcile within disclosed tolerance; residuals are investigated. | `iso-14044-2006` |\n| `val_direct_emissions` | Elementary outputs | Foreground CO2 and NMVOC are direct releases and do not duplicate upstream emissions. |  |\n| `val_allocation` | Shared operations | Shared-operation allocation uses a documented causal physical driver. | `iso-14044-2006` |\n| `val_ranges` | External ranges | Publish no external range without two independent original, boundary-compatible sources. |  |\n| `val_uuid_gaps` | UUID-empty rows | Keep six UUID-empty rows unresolved; do not fill with unaudited proxies. |  |\n\n"
       headings:
@@ -1105,12 +1114,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33974
-              line: 631
+              offset: 34271
+              line: 630
               column: 1
             end:
-              offset: 33996
-              line: 631
+              offset: 34293
+              line: 630
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1233,132 +1242,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34069
-          line: 635
+          offset: 34366
+          line: 634
           column: 1
         end:
-          offset: 34217
-          line: 635
+          offset: 34514
+          line: 634
           column: 149
     - pointer: "/validation_rules/1"
       rule_id: "val_reference"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34218
-          line: 636
+          offset: 34515
+          line: 635
           column: 1
         end:
-          offset: 34362
-          line: 636
+          offset: 34659
+          line: 635
           column: 145
     - pointer: "/validation_rules/2"
       rule_id: "val_processes"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34363
-          line: 637
+          offset: 34660
+          line: 636
           column: 1
         end:
-          offset: 34498
-          line: 637
+          offset: 34795
+          line: 636
           column: 136
     - pointer: "/validation_rules/3"
       rule_id: "val_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34499
-          line: 638
+          offset: 34796
+          line: 637
           column: 1
         end:
-          offset: 34633
-          line: 638
+          offset: 34930
+          line: 637
           column: 135
     - pointer: "/validation_rules/4"
       rule_id: "val_units"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34634
-          line: 639
+          offset: 34931
+          line: 638
           column: 1
         end:
-          offset: 34760
-          line: 639
+          offset: 35057
+          line: 638
           column: 127
     - pointer: "/validation_rules/5"
       rule_id: "val_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34761
-          line: 640
+          offset: 35058
+          line: 639
           column: 1
         end:
-          offset: 34906
-          line: 640
+          offset: 35203
+          line: 639
           column: 146
     - pointer: "/validation_rules/6"
       rule_id: "val_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 34907
-          line: 641
+          offset: 35204
+          line: 640
           column: 1
         end:
-          offset: 35045
-          line: 641
+          offset: 35342
+          line: 640
           column: 139
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 35046
-          line: 642
+          offset: 35343
+          line: 641
           column: 1
         end:
-          offset: 35177
-          line: 642
+          offset: 35474
+          line: 641
           column: 132
     - pointer: "/validation_rules/8"
       rule_id: "val_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 35178
-          line: 643
+          offset: 35475
+          line: 642
           column: 1
         end:
-          offset: 35306
-          line: 643
+          offset: 35603
+          line: 642
           column: 129
     - pointer: "/validation_rules/9"
       rule_id: "val_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 35307
-          line: 644
+          offset: 35604
+          line: 643
           column: 1
         end:
-          offset: 35422
-          line: 644
+          offset: 35719
+          line: 643
           column: 116
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1399,15 +1408,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33974"
+      unit_id: "normative_34271"
       source_span:
         start:
-          offset: 33974
-          line: 631
+          offset: 34271
+          line: 630
           column: 1
         end:
-          offset: 33996
-          line: 631
+          offset: 34293
+          line: 630
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1416,5 +1425,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:23dc5e7a33d943c3cfd50192fd96f466a4dc610ac66f4f1c88c74909805e210c"
-  generated_content_sha256: "sha256:cf9bb3ab83b630a3c472de5702e29783c0b43eb50406312e7a3a77c58f146a19"
+    sha256: "sha256:366f260d284c7595f436d3755493864f0b73e48f644de5e785589bcb11a6ccc4"
+  generated_content_sha256: "sha256:7f352b139cbc40ead4f10398882738f5f63f3e9fd6eb496f503b9151bc3abc5d"

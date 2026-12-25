@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg live bee mass"
   how_well: "declared species, life stage, caste mix, colony or package unit, queen status, colony strength, health status, and live-bee mass or count conversion"
   how_long_or_cycle: "one declared colony production, split, queen production, package production, or dispatch cycle"
-  reference_flow_link: "declared_transferred_live_bees"
+  reference_flow_link: "healthy_live_bee_unit_for_dispatch"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -659,15 +659,15 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
-          property_unit: "Mass / kg live bee mass"
-          description: "Healthy live bee unit for dispatch is the treated or inspected live-bee product output. Raw collection or process basis: health treatment process output"
+          property_unit: "Mass / kg"
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Gate measurement — measured mass or documented count-to-mass conversion after inspection or treatment. Healthy live bee unit for dispatch is the treated or inspected live-bee product output. Raw collection or process basis: health treatment process output"
           amount:
-            expression: "measured mass or documented count-to-mass conversion after inspection or treatment"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per declared reference flow"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_health_inspection_and_certification_records
@@ -678,7 +678,7 @@ process_inventory:
                 upper: "1"
                 unit: "kg/kg health treatment process output"
                 basis: "treated or inspected live-bee process output"
-                basis_kind: "process_output"
+                basis_kind: "reference_flow"
                 evidence_kind: "method_formula"
                 source_ids:
                   - mass-balance-identity
@@ -1180,6 +1180,16 @@ dataset_production:
       output: "separate supplied product, assigned elementary abstraction and reuse ledgers"
       source_ids:
         - ecoinvent-water-supply-2023
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For direct release use healthy_live_bee_unit_for_dispatch. If packing or delivery is included use declared_transferred_live_bees at transfer. Reconcile live bee mass using weighing or the documented count conversion, excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_live_bee_identity
       applies_to: "live bee identity"
@@ -1289,18 +1299,18 @@ data_sources:
     used_for: "Method context: water supply can cover extraction, treatment and distribution; the actual provider boundary must be verified. No assumption that this PCR uses an ecoinvent provider or that a generic water UUID fits every source."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3a14ad833f5e263220e2dd78516d37c4a3254e55187fdde173bef95bfdac9d42"
+  source_sha256: "sha256:5b44506c732bcb22c356021e1da0d37d6f7a231a162080d201abc72d5fb448ef"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5796"
+    - unit_id: "normative_5800"
       family: "system_boundary"
       span:
         start:
-          offset: 5796
+          offset: 5800
           line: 64
           column: 1
         end:
-          offset: 8311
+          offset: 8315
           line: 88
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary is foreground data collection to the declared live-bee transfer gate:\n\n1. Live bee stock, queen stock, nucleus or package inputs, hive consumables, feed, water, medicines, pest-control products, packaging, cages, fuel, electricity, and purchased services when they are part of the foreground data package.\n2. Apiary establishment and colony management: splits, queen rearing, feeding, inspections, hive maintenance, moving colonies inside the foreground system, and swarm or loss management.\n3. Bee health and pest control: monitoring, sampling, treatments, certification checks, and recordkeeping for diseases and pests where material.\n4. Live-bee packing, caging, holding, ventilation, temperature control, dispatch, and delivery when included in the declared gate.\n\nHoney extraction, wax rendering, pollination service delivered to crops, and downstream crop production are outside the default boundary. Hive boxes and durable equipment are included only when the declared data package scope includes capital goods or when replacement materials cross the foreground boundary as consumables.\n\nThis boundary is a data-production abstraction. Declared parent colonies, purchased queens, packages, or nucleus colonies are starting-condition records. Same-category live-bee inputs are not recursively traced as a new live-bee PCR inside the same package; their identity, unit type, mass or count conversion, source, and prior-burden treatment are disclosed.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | parent_colony_or_live_bee_stock_entry |\n| starting_condition_role | live_bee_identity_and_reproduction_condition |\n| product_classification_scope | current CPC 3.0 product category `02196`, `Bees` |\n| recursive_input_rule | input flow in the same product category that causes recursive tracing is recorded as declared starting condition or purchased live-bee stock entry, with prior-burden treatment disclosed |\n| upstream_dataset_requirement | disclose source, unit type, species, life stage, caste mix, queen status, health status, mass or count conversion, acquisition date, and whether upstream live-bee burdens are included, excluded, or represented by secondary data |\n| disclosure | record apiary or breeder boundary, production route, colony-strength basis, live-bee mass conversion, health or certification status, feed basis, treatment regime, mortality or escape fate, package or cage state, and declared gate |\n\n"
@@ -1320,11 +1330,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5796
+              offset: 5800
               line: 64
               column: 1
             end:
-              offset: 5817
+              offset: 5821
               line: 64
               column: 22
           text: "## 5. System Boundary"
@@ -1340,16 +1350,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61624"
+    - unit_id: "normative_61728"
       family: "allocation"
       span:
         start:
-          offset: 61624
-          line: 903
+          offset: 61728
+          line: 907
           column: 1
         end:
-          offset: 62642
-          line: 914
+          offset: 62746
+          line: 918
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nNo allocation is required when the only product output is transferred live bees and dead bees or packaging residues are treated as wastes with declared treatment. If honey, wax, propolis, royal jelly, venom, pollination service, queen breeding service, hive products, or another co-product is credited inside the foreground boundary, allocation must be declared before publication.\n\nPreferred hierarchy:\n\n1. Subdivide processes when records separate live-bee production from honey extraction, wax rendering, pollination service, or other co-product routes.\n2. Use physical allocation only when a causal physical relationship is documented, such as mass for hive product streams or colony-use time for pollination service.\n3. Use economic allocation when physical allocation is not defensible and market values are available.\n4. Report system expansion or substitution only as an additional scenario, with substituted product, geography, and avoided-burden dataset disclosed.\n\n"
       headings:
@@ -1368,12 +1378,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61624
-              line: 903
+              offset: 61728
+              line: 907
               column: 1
             end:
-              offset: 61664
-              line: 903
+              offset: 61768
+              line: 907
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1388,16 +1398,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_77698"
+    - unit_id: "normative_78337"
       family: "validation"
       span:
         start:
-          offset: 77698
-          line: 956
+          offset: 78337
+          line: 961
           column: 1
         end:
-          offset: 79089
-          line: 970
+          offset: 79728
+          line: 975
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow is expressed as kg live bees and includes species, unit type, queen status, colony strength or bee-count basis, health status, geography, and declared gate\n- live-bee product is not confused with honey, wax, pollination service, beekeeping service, or equipment\n- starting-condition treatment for parent colonies, purchased queens, packages, nucleus colonies, brood frames, and same-category live-bee inputs is declared\n- count-to-mass conversion and colony-strength basis are documented\n- supplemental feed, water where used, treatments, hive consumables, packaging, energy, and movement or dispatch transport are addressed\n- disease, pest, treatment, inspection, certification, rejected stock, mortality, and swarm or escape losses have declared records and fates\n- co-product handling is declared when honey, wax, pollination service, queen breeding service, or other outputs are credited\n- values outside provisional screening ranges include source notes, corrected data, or method rationale\n- Before dataset completeness, verify calculate_water_boundary against source and provider records: no supplier-covered extraction repeated in the foreground, no reuse treated as new abstraction, no unverified water-source/compartment binding, and no missing coverage treated as zero.\n\n"
       headings:
@@ -1416,12 +1426,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 77698
-              line: 956
+              offset: 78337
+              line: 961
               column: 1
             end:
-              offset: 77720
-              line: 956
+              offset: 78359
+              line: 961
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1440,311 +1450,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 5911
+          offset: 5915
           line: 68
           column: 1
         end:
-          offset: 6145
+          offset: 6149
           line: 68
           column: 235
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 6146
+          offset: 6150
           line: 69
           column: 1
         end:
-          offset: 6331
+          offset: 6335
           line: 69
           column: 186
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 6332
+          offset: 6336
           line: 70
           column: 1
         end:
-          offset: 6476
+          offset: 6480
           line: 70
           column: 145
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 6477
+          offset: 6481
           line: 71
           column: 1
         end:
-          offset: 6607
+          offset: 6611
           line: 71
           column: 131
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 6609
+          offset: 6613
           line: 73
           column: 1
         end:
-          offset: 6933
+          offset: 6937
           line: 73
           column: 325
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 6935
+          offset: 6939
           line: 75
           column: 1
         end:
-          offset: 7295
+          offset: 7299
           line: 75
           column: 361
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 61666
-          line: 905
+          offset: 61770
+          line: 909
           column: 1
         end:
-          offset: 62047
-          line: 905
+          offset: 62151
+          line: 909
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 62071
-          line: 909
+          offset: 62175
+          line: 913
           column: 1
         end:
-          offset: 62222
-          line: 909
+          offset: 62326
+          line: 913
           column: 152
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 62223
-          line: 910
+          offset: 62327
+          line: 914
           column: 1
         end:
-          offset: 62387
-          line: 910
+          offset: 62491
+          line: 914
           column: 165
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 62388
-          line: 911
+          offset: 62492
+          line: 915
           column: 1
         end:
-          offset: 62490
-          line: 911
+          offset: 62594
+          line: 915
           column: 103
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 62491
-          line: 912
+          offset: 62595
+          line: 916
           column: 1
         end:
-          offset: 62640
-          line: 912
+          offset: 62744
+          line: 916
           column: 150
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 77790
-          line: 960
+          offset: 78429
+          line: 965
           column: 1
         end:
-          offset: 77962
-          line: 960
+          offset: 78601
+          line: 965
           column: 173
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 77963
-          line: 961
+          offset: 78602
+          line: 966
           column: 1
         end:
-          offset: 78068
-          line: 961
+          offset: 78707
+          line: 966
           column: 106
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78069
-          line: 962
+          offset: 78708
+          line: 967
           column: 1
         end:
-          offset: 78226
-          line: 962
+          offset: 78865
+          line: 967
           column: 158
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78227
-          line: 963
+          offset: 78866
+          line: 968
           column: 1
         end:
-          offset: 78294
-          line: 963
+          offset: 78933
+          line: 968
           column: 68
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78295
-          line: 964
+          offset: 78934
+          line: 969
           column: 1
         end:
-          offset: 78431
-          line: 964
+          offset: 79070
+          line: 969
           column: 137
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78432
-          line: 965
+          offset: 79071
+          line: 970
           column: 1
         end:
-          offset: 78572
-          line: 965
+          offset: 79211
+          line: 970
           column: 141
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78573
-          line: 966
+          offset: 79212
+          line: 971
           column: 1
         end:
-          offset: 78698
-          line: 966
+          offset: 79337
+          line: 971
           column: 126
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78699
-          line: 967
+          offset: 79338
+          line: 972
           column: 1
         end:
-          offset: 78802
-          line: 967
+          offset: 79441
+          line: 972
           column: 104
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 78803
-          line: 968
+          offset: 79442
+          line: 973
           column: 1
         end:
-          offset: 79087
-          line: 968
+          offset: 79726
+          line: 973
           column: 285
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 5796
+          offset: 5800
           line: 64
           column: 1
         end:
-          offset: 5817
+          offset: 5821
           line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5796"
+      unit_id: "normative_5800"
       source_span:
         start:
-          offset: 7323
+          offset: 7327
           line: 79
           column: 1
         end:
-          offset: 8309
+          offset: 8313
           line: 86
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61624"
+      unit_id: "normative_61728"
       source_span:
         start:
-          offset: 61624
-          line: 903
+          offset: 61728
+          line: 907
           column: 1
         end:
-          offset: 61664
-          line: 903
+          offset: 61768
+          line: 907
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_77698"
+      unit_id: "normative_78337"
       source_span:
         start:
-          offset: 77698
-          line: 956
+          offset: 78337
+          line: 961
           column: 1
         end:
-          offset: 77720
-          line: 956
+          offset: 78359
+          line: 961
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1753,5 +1763,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3a14ad833f5e263220e2dd78516d37c4a3254e55187fdde173bef95bfdac9d42"
-  generated_content_sha256: "sha256:6ae70ad6d15a4ff774c98edbf459e38bc3b9163c3dbbfd18762bb7fb61ccb2d9"
+    sha256: "sha256:5b44506c732bcb22c356021e1da0d37d6f7a231a162080d201abc72d5fb448ef"
+  generated_content_sha256: "sha256:ea12e65cf5d66e5b5434e92b03aea8347dfe44dad49893de0a5eca6401a700cc"

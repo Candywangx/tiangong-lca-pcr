@@ -350,7 +350,7 @@ Source basis — per 1 kg conforming inspected fabric.
 
 Measurement basis — measured accepted fabric output.
 
-For fabric sold after inspection use `inspected_fabric_output`. After further processing use the last applicable output from `pretreated_fabric_output`, `coloured_fabric_output` or `finished_fabric_output`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Woven fabrics of cotton, containing less than 85% by weight of cotton, mixed mainly or solely with man-made fibres `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -873,8 +873,6 @@ Record the discharged water volume as this single elementary exchange. Add each 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -899,6 +897,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_rule_5` | energy | convert each carrier to MJ only for an additional aggregate indicator; retain original electricity, fuel, steam, and heat quantities and conversion factors | kWh electricity; fuel mass or volume and heating value; steam or heat quantity | carrier-specific amounts and MJ per kg process output | eu-textiles-bat-2022 |
 | `calc_rule_6` | wastewater pollutant load | pollutant load = representative concentration × corresponding discharge volume, with unit conversion; calculate influent and effluent loads on matched sampling periods | concentration; volume; sampling period | kg pollutant per kg reference fabric | eu-textiles-bat-2022 |
 | `calc_rule_7` | textile mass balance | closure = yarn and fabric inputs + attributable finish add-on - saleable fabric - textile waste - samples - stock increase; report unexplained difference relative to total textile input | textile input/output masses; finish add-on; waste; samples; stock change | kg difference and percent closure | eu-textiles-bat-2022 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For fabric sold after inspection use `inspected_fabric_output`. After further processing use the last applicable output from `pretreated_fabric_output`, `coloured_fabric_output` or `finished_fabric_output`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -642,6 +642,15 @@ dataset_production:
       output: "mass reconciliation and disclosed residual in kg"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_scope
       applies_to: "product identity and boundary"
@@ -744,7 +753,7 @@ data_sources:
     used_for: "Functional unit and reference flow framing; system boundary; inventory data quality; allocation hierarchy; normalization and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a58c106f8d1c5d0ffe68f43d9adb0aef5a732ed0d8b330d32c5b43d0c5fea85f"
+  source_sha256: "sha256:c4528f440c0697a8addeb7ec4262992d884a1ab9336adab99b962709d490e7f9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7033"
@@ -843,16 +852,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36627"
+    - unit_id: "normative_36924"
       family: "validation"
       span:
         start:
-          offset: 36627
-          line: 428
+          offset: 36924
+          line: 427
           column: 1
         end:
-          offset: 39114
-          line: 442
+          offset: 39411
+          line: 441
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_complete_set_scope` | product identity | Confirm that the reference product is a complete wiring set for a vehicle, aircraft, or ship, not a single wire, cable, connector, terminal, component kit, incomplete subassembly, or complete transport equipment item. | ipc-whma-a-620 |\n| `validate_reference_identity` | reference flow | Require product flow UUID `4b3f48dd-97a6-427e-9baf-742d7eb6e9c2`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and reference amount 1. |  |\n| `validate_required_qualifiers` | functional unit and dataset metadata | Fail completeness when any required qualifier is absent or when the bill-of-material, drawing, test-specification, or packaging basis is not identifiable. | ipc-whma-a-620; nasa-std-8739-4a-change-4 |\n| `validate_process_coverage` | foreground process inventory | Require all three process-map stages or a documented aggregation that preserves preparation, assembly, testing, rework, packaging, input, output, and waste coverage. | ipc-whma-a-620; nasa-std-8739-4a-change-4 |\n| `validate_internal_transfers` | prepared-lead and assembled-harness internal flows | Confirm that each internal output has a matching downstream input and carries no duplicated upstream burden. | eu-pef-method-2021 |\n| `validate_mass_reconciliation` | whole foreground system | Require a mass-reconciliation worksheet covering inputs, accepted product, waste, scrap, rejects, work-in-progress, and stock change; unresolved residuals must be disclosed and must not be forced into another row. | eu-pef-method-2021 |\n| `validate_test_records` | accepted output | Require traceable inspection and continuity-test evidence for accepted product and all additional tests required by the declared design or acceptance specification. | ipc-whma-a-620; nasa-std-8739-4a-change-4 |\n| `validate_allocation_disclosure` | shared burdens and scrap | Require the allocation driver, data period, calculations, and scrap or waste treatment to be disclosed; prohibit unexplained revenue netting or avoided-burden credits. | iso-14044-2006; eu-pef-method-2021 |\n| `validate_no_unsourced_defaults` | all foreground amounts | Reject undocumented default quantities presented as measured or source-backed values. Foreground gaps shall remain explicit and replaceable. | iso-14044-2006; eu-pef-method-2021 |\n\n"
       headings:
@@ -871,12 +880,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36627
-              line: 428
+              offset: 36924
+              line: 427
               column: 1
             end:
-              offset: 36649
-              line: 428
+              offset: 36946
+              line: 427
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -999,119 +1008,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_complete_set_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 36722
-          line: 432
+          offset: 37019
+          line: 431
           column: 1
         end:
-          offset: 37011
-          line: 432
+          offset: 37308
+          line: 431
           column: 290
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 37012
-          line: 433
+          offset: 37309
+          line: 432
           column: 1
         end:
-          offset: 37275
-          line: 433
+          offset: 37572
+          line: 432
           column: 264
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 37276
-          line: 434
+          offset: 37573
+          line: 433
           column: 1
         end:
-          offset: 37550
-          line: 434
+          offset: 37847
+          line: 433
           column: 275
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 37551
-          line: 435
+          offset: 37848
+          line: 434
           column: 1
         end:
-          offset: 37825
-          line: 435
+          offset: 38122
+          line: 434
           column: 275
     - pointer: "/validation_rules/4"
       rule_id: "validate_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 37826
-          line: 436
+          offset: 38123
+          line: 435
           column: 1
         end:
-          offset: 38044
-          line: 436
+          offset: 38341
+          line: 435
           column: 219
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 38045
-          line: 437
+          offset: 38342
+          line: 436
           column: 1
         end:
-          offset: 38342
-          line: 437
+          offset: 38639
+          line: 436
           column: 298
     - pointer: "/validation_rules/6"
       rule_id: "validate_test_records"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 38343
-          line: 438
+          offset: 38640
+          line: 437
           column: 1
         end:
-          offset: 38599
-          line: 438
+          offset: 38896
+          line: 437
           column: 257
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 38600
-          line: 439
+          offset: 38897
+          line: 438
           column: 1
         end:
-          offset: 38870
-          line: 439
+          offset: 39167
+          line: 438
           column: 271
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_unsourced_defaults"
       identity_kind: "explicit"
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 38871
-          line: 440
+          offset: 39168
+          line: 439
           column: 1
         end:
-          offset: 39112
-          line: 440
+          offset: 39409
+          line: 439
           column: 242
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1152,15 +1161,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36627"
+      unit_id: "normative_36924"
       source_span:
         start:
-          offset: 36627
-          line: 428
+          offset: 36924
+          line: 427
           column: 1
         end:
-          offset: 36649
-          line: 428
+          offset: 36946
+          line: 427
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1169,5 +1178,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a58c106f8d1c5d0ffe68f43d9adb0aef5a732ed0d8b330d32c5b43d0c5fea85f"
-  generated_content_sha256: "sha256:d14caf67acc56f404e2bc667490470b0dc2eb9249b2a5b39d587f577da6a1ada"
+    sha256: "sha256:c4528f440c0697a8addeb7ec4262992d884a1ab9336adab99b962709d490e7f9"
+  generated_content_sha256: "sha256:b06ef88e11a0c7c62421383a8b788df0764bb82b897448d4b6642bebdb327422"

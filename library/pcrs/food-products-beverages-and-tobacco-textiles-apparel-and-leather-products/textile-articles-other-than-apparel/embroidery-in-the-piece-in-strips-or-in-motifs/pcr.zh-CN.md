@@ -460,8 +460,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -482,6 +480,7 @@ sync_with: pcr.en-US.md
 | `calc_batch_mass_balance` | 基材、衬料、刺绣线、产品、废次品、废物和在制品 | 质量平衡残差 = 材料总投入 + 期初在制品 - 净合格产出 - 单独计量废物 - 期末在制品 - 已记录退料；调查并披露非零残差 | 材料、产出、废物、退料和在制品记录 | kg 和材料投入百分比 |  |
 | `calc_shared_electricity` | 共用电表 | 分配电力 = 共用电表耗电量 × 声明的因果驱动因子份额；报告电表总量、全部分配份额和残差 | 电表耗电量；机器时间、针数、空压机时间、处理质量或其他形成文件的因果驱动因子 | 分配至批次的 kWh | `eu-pef-method-2021`; `cay-embroidery-energy-2018` |
 | `calc_supplementary_area` | 成幅、成条或花纹图案报告 | 依据受控尺寸或设计数据确定产品面积和刺绣面积；说明循环单元、开孔和不完整花纹图案的处理 | 宽度；长度；花纹图案数量；花纹图案尺寸；数字化刺绣面积 | m2/kg 及声明形态特定的补充结果 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

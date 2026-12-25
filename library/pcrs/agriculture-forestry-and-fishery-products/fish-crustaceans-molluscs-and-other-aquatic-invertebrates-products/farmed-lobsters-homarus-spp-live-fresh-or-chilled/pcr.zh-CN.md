@@ -650,8 +650,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算和质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -676,6 +674,8 @@ sync_with: pcr.en-US.md
 | `calc_waterborne_load` | discharge and direct releases | load = discharge volume x measured concentration，并按记录进行单位和背景修正 | `cp_water_temperature_salinity_and_discharge_records` | kg nutrient, solids, treatment residue, or other load | `asc-farm-standard-2025` |
 | `calc_energy_allocation` | shared energy systems | 优先用直接仪表；否则按设备小时、批次时长、水量、隔离格占用或产品质量分摊，并披露所选分摊键 | `cp_energy_and_fuel_records`; `cp_harvest_and_product_mass_records` | kWh, MJ, or fuel per reference flow | `asc-farm-standard-2025` |
 | `calc_delivery_transport_service` | delivery | tonne-km = 交付产品吨数 x 路线距离 km；有直接路线记录时可用路线特定燃料替代吨公里 | `cp_delivery_and_route_records` | tonne-km or direct delivery inventory per reference flow |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### Data Quality Requirements
 

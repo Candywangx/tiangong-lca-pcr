@@ -6932,8 +6932,6 @@ Calculation — Calculated stage-specific direct emission under calc_combustion_
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -7020,6 +7018,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_refrigerant_mass_balance` | chilled_state_conditioning; frozen_state_conditioning; packaging_storage_and_release | For each exact refrigerant substance, release equals opening charge plus make-up minus recovered mass minus closing charge, adjusted only for documented transfers; R-404A constituent emissions use supplier composition. | opening charge; make-up; recovered mass; closing charge; documented transfers; supplier composition | mass released for one refrigerant substance | `eu-jrc-sa-bref`; `eu-pef-2021-2279` |
 | `calc_wastewater_pollutant_load` | sanitation_and_wastewater_management | For each named pollutant and discharge compartment, load equals matched concentration times discharged effluent volume after unit conversion; subtracting treatment removal is allowed only when matched inlet and outlet records exist. | pollutant concentration; matched effluent volume; unit conversion; discharge compartment | mass of one pollutant discharged to water | `eu-jrc-sa-bref`; `eu-pef-2021-2279` |
 | `calc_reference_product_normalization` | reference product release | Verify one declared organ and exactly one fresh, chilled or frozen branch, subtract packaging mass from gross release mass, then divide all allocated foreground exchanges by conforming net product mass to report exactly 1 kg. | exact organ identity; declared state; gross release mass; packaging mass; allocated foreground exchanges | inventory normalized to 1 kg net conforming reference product | `unsd-cpc-21153`; `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -620,7 +620,7 @@ process_inventory:
           flow_ref:
             uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
           property_unit: "Mass / kg"
-          description: "Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis. Measurement basis — measured saleable grain mass at declared moisture basis. At farm release use saleable_maize_grain. For delivered grain use declared_delivered_maize_grain, reconciling storage losses and the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis. Measurement basis — measured saleable grain mass at declared moisture basis. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -1119,6 +1119,33 @@ dataset_production:
       output: "mass-balance reconciliation and loss rate"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "At farm release use saleable_maize_grain. For delivered grain use declared_delivered_maize_grain, reconciling storage losses and the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_grain_identity
       applies_to: "reference product and saleable output"
@@ -1212,7 +1239,7 @@ data_sources:
     used_for: "QA guardrails for reference outputs and mass-balance checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bd8e3ffe938751dbeb3b06c011aa07e74f2578eb8716708fb78f28940ce668c3"
+  source_sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4921"
@@ -1263,15 +1290,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36120"
+    - unit_id: "normative_35935"
       family: "allocation"
       span:
         start:
-          offset: 36120
+          offset: 35935
           line: 750
           column: 1
         end:
-          offset: 37086
+          offset: 36901
           line: 762
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply allocation decisions in this order:\n\n1. Avoid allocation by subdividing field production, post-harvest handling, residue management, and storage or delivery processes where records allow.\n2. Treat maize stover, cobs, husks, screenings, broken grain, spoiled grain, and dust as wastes when they are discarded or treated without product credit.\n3. Use physical mass allocation for maize grain and removed residues only when both are co-products and no more causal subdivision is available.\n4. Use economic allocation only when maize grain, stover, cobs, screenings, or other outputs are marketable co-products and price evidence is available.\n5. Disclose any substitution or avoided-burden treatment separately with evidence for the displaced product and market.\n\nResidue fate must be declared as field return, removal for feed, bedding, fuel, soil amendment, open burning, waste treatment, or another evidenced route.\n\n"
@@ -1291,11 +1318,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36120
+              offset: 35935
               line: 750
               column: 1
             end:
-              offset: 36160
+              offset: 35975
               line: 750
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1311,16 +1338,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48795"
+    - unit_id: "normative_49563"
       family: "validation"
       span:
         start:
-          offset: 48795
-          line: 809
+          offset: 49563
+          line: 810
           column: 1
         end:
-          offset: 49866
-          line: 823
+          offset: 50634
+          line: 824
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow uses kg non-seed maize grain at a declared moisture basis\n- dataset metadata distinguishes CPC 01122 maize grain from maize seed, forage maize, sweet corn, and processed maize products\n- crop year, geography, declared gate, grade or intended use, storage inclusion, and delivery inclusion are declared\n- field production and post-harvest handling are separated when records allow\n- fertilizer, fuel, irrigation, crop protection, drying energy, storage energy, transport, and packaging inputs are addressed when in scope\n- N2O, nitrate, fossil CO2, water withdrawal, land occupation, and residue fate are considered when in scope\n- harvested grain, saleable grain, moisture change, rejected material, and storage loss are reconciled by mass balance\n- allocation method is declared when stover, cobs, screenings, or other co-products receive product credit\n- values outside source-backed or internally reviewed ranges include a method note and evidence rationale\n\n"
       headings:
@@ -1339,12 +1366,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48795
-              line: 809
+              offset: 49563
+              line: 810
               column: 1
             end:
-              offset: 48817
-              line: 809
+              offset: 49585
+              line: 810
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1428,197 +1455,197 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36205
+          offset: 36020
           line: 754
           column: 1
         end:
-          offset: 36355
+          offset: 36170
           line: 754
           column: 151
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36356
+          offset: 36171
           line: 755
           column: 1
         end:
-          offset: 36510
+          offset: 36325
           line: 755
           column: 155
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36511
+          offset: 36326
           line: 756
           column: 1
         end:
-          offset: 36655
+          offset: 36470
           line: 756
           column: 145
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36656
+          offset: 36471
           line: 757
           column: 1
         end:
-          offset: 36808
+          offset: 36623
           line: 757
           column: 153
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36809
+          offset: 36624
           line: 758
           column: 1
         end:
-          offset: 36928
+          offset: 36743
           line: 758
           column: 120
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36930
+          offset: 36745
           line: 760
           column: 1
         end:
-          offset: 37084
+          offset: 36899
           line: 760
           column: 155
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 48887
-          line: 813
+          offset: 49655
+          line: 814
           column: 1
         end:
-          offset: 48961
-          line: 813
+          offset: 49729
+          line: 814
           column: 75
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 48962
-          line: 814
+          offset: 49730
+          line: 815
           column: 1
         end:
-          offset: 49088
-          line: 814
+          offset: 49856
+          line: 815
           column: 127
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49089
-          line: 815
+          offset: 49857
+          line: 816
           column: 1
         end:
-          offset: 49205
-          line: 815
+          offset: 49973
+          line: 816
           column: 117
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49206
-          line: 816
+          offset: 49974
+          line: 817
           column: 1
         end:
-          offset: 49283
-          line: 816
+          offset: 50051
+          line: 817
           column: 78
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49284
-          line: 817
+          offset: 50052
+          line: 818
           column: 1
         end:
-          offset: 49423
-          line: 817
+          offset: 50191
+          line: 818
           column: 140
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49424
-          line: 818
+          offset: 50192
+          line: 819
           column: 1
         end:
-          offset: 49532
-          line: 818
+          offset: 50300
+          line: 819
           column: 109
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49533
-          line: 819
+          offset: 50301
+          line: 820
           column: 1
         end:
-          offset: 49651
-          line: 819
+          offset: 50419
+          line: 820
           column: 119
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49652
-          line: 820
+          offset: 50420
+          line: 821
           column: 1
         end:
-          offset: 49758
-          line: 820
+          offset: 50526
+          line: 821
           column: 107
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 49759
-          line: 821
+          offset: 50527
+          line: 822
           column: 1
         end:
-          offset: 49864
-          line: 821
+          offset: 50632
+          line: 822
           column: 106
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1647,27 +1674,27 @@ normative_context:
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36120"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 36120
+          offset: 35935
           line: 750
           column: 1
         end:
-          offset: 36160
+          offset: 35975
           line: 750
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48795"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 48795
-          line: 809
+          offset: 49563
+          line: 810
           column: 1
         end:
-          offset: 48817
-          line: 809
+          offset: 49585
+          line: 810
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1676,5 +1703,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bd8e3ffe938751dbeb3b06c011aa07e74f2578eb8716708fb78f28940ce668c3"
-  generated_content_sha256: "sha256:901c519e5df3c80906a48a9c16991fbd1b0068294108f1331ad40ce6199f0aee"
+    sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
+  generated_content_sha256: "sha256:366a8529f61a08357c41d0a5d7273182f958f41ebd6da223cf17f888e195ce27"

@@ -412,8 +412,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -434,6 +432,7 @@ status: candidate
 | `electricity_conversion` | 电力记录 | MJ = kWh × 3.6；保留原始电表记录和换算方向 | kWh | MJ |  |
 | `steam_thermal_energy` | 以能量报告的蒸汽 | 热能 = 蒸汽质量 ×（供应比焓 - 返回凝结水比焓），采用声明的压力和温度 | kg 蒸汽；供应/返回条件；焓值来源 | MJ 有用蒸汽热 |  |
 | `foreground_mass_balance` | 炼油报告期 | 比较粗油、化学品和水投入与精炼油、回收产品、残余物、废水、直接排放和库存变化；调查而非强制闭合无法解释的差异。 | 全部带质量投入、产出和库存变化 | 有记录的质量平衡差异和解释 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

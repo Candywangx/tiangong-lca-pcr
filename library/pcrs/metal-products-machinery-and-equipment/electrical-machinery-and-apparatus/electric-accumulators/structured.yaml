@@ -2330,7 +2330,7 @@ process_inventory:
           flow_ref:
             uuid: "000abc1e-59e3-4336-bfd6-66575a4b0bda"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route. Output measurement — Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified. Source basis — 1 kg of conforming finished reference product."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route. Output measurement — Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified. Source basis — 1 kg of conforming finished reference product."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -3032,6 +3032,25 @@ dataset_production:
         - "atomic rows and stock"
       output: "residual and explanation"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product_output only for the matching released lithium battery. If sold as a tested cell, reconcile the corresponding tested cell mass at release without adding pack assembly. Require a verified product identity before binding any other chemistry or form. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and route"
@@ -3145,7 +3164,7 @@ data_sources:
     used_for: "Records that a battery-gigafactory BREF is under development, so no draft BAT value is treated as an adopted CPC-wide requirement."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9761f110267778ac06effc95f30b4830f7a0f30537bc6cd6c1483be6e3549caa"
+  source_sha256: "sha256:3f2e525cc6c8e9f664d4a38df90bcc40cc4f75596666f36fa6cb77e231dd1428"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4194"
@@ -3196,16 +3215,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_120344"
+    - unit_id: "normative_120436"
       family: "allocation"
       span:
         start:
-          offset: 120344
-          line: 2370
+          offset: 120436
+          line: 2372
           column: 1
         end:
-          offset: 121313
-          line: 2379
+          offset: 121405
+          line: 2381
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared operations | Subdivide by chemistry, model, line, lot, and meter before allocation. | `ec-pef-method-2021` |\n| `allocation_causal_driver` | Residual shared utilities | Use a documented causal driver such as metered energy, equipment time, dry-room volume-time, treated volume, or throughput; mass is the last resort. | `ec-pef-method-2021`; `porzio-scown-2021` |\n| `allocation_internal_recovery` | Scrap, solvent, water, and electricity returned internally | Model internal return once; record make-up, recovery burden, and losses, and prohibit duplicate credit. | `ec-pef-method-2021` |\n| `allocation_export` | Exported electricity and material leaving the system | Keep as a separate output and disclose the downstream method; do not also subtract or credit it in the foreground total. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -3224,12 +3243,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 120344
-              line: 2370
+              offset: 120436
+              line: 2372
               column: 1
             end:
-              offset: 120384
-              line: 2370
+              offset: 120476
+              line: 2372
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -3244,16 +3263,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_129455"
+    - unit_id: "normative_130410"
       family: "validation"
       span:
         start:
-          offset: 129455
-          line: 2418
+          offset: 130410
+          line: 2420
           column: 1
         end:
-          offset: 130848
-          line: 2430
+          offset: 131803
+          line: 2432
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Require exactly 1 kg, CPC 46420, Product flow, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and unit group `93a60a57-a4c8-11da-a746-0800200c9a66`. | `unsd-cpc-3-0` |\n| `validate_route_applicability` | Inventory | Require one declared route and include only applicable atomic rows; prohibit replacing absent rows with a chemistry-specific collection label. | `ec-battery-pefcr-2018` |\n| `validate_no_unverified_uuid` | Inventory links | Reject any UUID lacking both exact hybrid-search and state100 evidence. |  |\n| `validate_no_estimated_range` | Inventory amounts | Reject reasoned-estimate, AI-generated, or broad all-route quantity ranges; use foreground records or explicit calculation rules. |  |\n| `validate_carrier_separation` | Utilities | Require electricity, steam, hot water, natural gas, diesel, LPG, and each refrigerant to remain separate. | `ec-pef-method-2021` |\n| `validate_release_separation` | Wastewater and elementary flows | Require physical wastewater streams and each named substance-to-air or substance-to-water exchange separately. | `us-epa-battery-effluent-guidelines` |\n| `validate_bilingual_alignment` | Canonical and translation | Require identical process_id, row_id, rule_id, source_id, UUID, and card order. |  |\n\n"
       headings:
@@ -3272,12 +3291,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 129455
-              line: 2418
+              offset: 130410
+              line: 2420
               column: 1
             end:
-              offset: 129477
-              line: 2418
+              offset: 130432
+              line: 2420
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3361,145 +3380,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_120344"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 120457
-          line: 2374
+          offset: 120549
+          line: 2376
           column: 1
         end:
-          offset: 120607
-          line: 2374
+          offset: 120699
+          line: 2376
           column: 151
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_driver"
       identity_kind: "explicit"
-      unit_id: "normative_120344"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 120608
-          line: 2375
+          offset: 120700
+          line: 2377
           column: 1
         end:
-          offset: 120861
-          line: 2375
+          offset: 120953
+          line: 2377
           column: 254
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_120344"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 120862
-          line: 2376
+          offset: 120954
+          line: 2378
           column: 1
         end:
-          offset: 121086
-          line: 2376
+          offset: 121178
+          line: 2378
           column: 225
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_export"
       identity_kind: "explicit"
-      unit_id: "normative_120344"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 121087
-          line: 2377
+          offset: 121179
+          line: 2379
           column: 1
         end:
-          offset: 121311
-          line: 2377
+          offset: 121403
+          line: 2379
           column: 225
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 129550
-          line: 2422
+          offset: 130505
+          line: 2424
           column: 1
         end:
-          offset: 129765
-          line: 2422
+          offset: 130720
+          line: 2424
           column: 216
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 129766
-          line: 2423
+          offset: 130721
+          line: 2425
           column: 1
         end:
-          offset: 129983
-          line: 2423
+          offset: 130938
+          line: 2425
           column: 218
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_unverified_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 129984
-          line: 2424
+          offset: 130939
+          line: 2426
           column: 1
         end:
-          offset: 130112
-          line: 2424
+          offset: 131067
+          line: 2426
           column: 129
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_estimated_range"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 130113
-          line: 2425
+          offset: 131068
+          line: 2427
           column: 1
         end:
-          offset: 130301
-          line: 2425
+          offset: 131256
+          line: 2427
           column: 189
     - pointer: "/validation_rules/4"
       rule_id: "validate_carrier_separation"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 130302
-          line: 2426
+          offset: 131257
+          line: 2428
           column: 1
         end:
-          offset: 130478
-          line: 2426
+          offset: 131433
+          line: 2428
           column: 177
     - pointer: "/validation_rules/5"
       rule_id: "validate_release_separation"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 130479
-          line: 2427
+          offset: 131434
+          line: 2429
           column: 1
         end:
-          offset: 130698
-          line: 2427
+          offset: 131653
+          line: 2429
           column: 220
     - pointer: "/validation_rules/6"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 130699
-          line: 2428
+          offset: 131654
+          line: 2430
           column: 1
         end:
-          offset: 130846
-          line: 2428
+          offset: 131801
+          line: 2430
           column: 148
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -3528,27 +3547,27 @@ normative_context:
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_120344"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 120344
-          line: 2370
+          offset: 120436
+          line: 2372
           column: 1
         end:
-          offset: 120384
-          line: 2370
+          offset: 120476
+          line: 2372
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_129455"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 129455
-          line: 2418
+          offset: 130410
+          line: 2420
           column: 1
         end:
-          offset: 129477
-          line: 2418
+          offset: 130432
+          line: 2420
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3557,5 +3576,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9761f110267778ac06effc95f30b4830f7a0f30537bc6cd6c1483be6e3549caa"
-  generated_content_sha256: "sha256:918024b46c0b4d95644ddcc0d081650e8d779335c4fc08915de0f44788dd4664"
+    sha256: "sha256:3f2e525cc6c8e9f664d4a38df90bcc40cc4f75596666f36fa6cb77e231dd1428"
+  generated_content_sha256: "sha256:2e1c1e50f878bb3d85bff1c1d0508d3f5f8b948ae04a5f348d063c86c64277d4"

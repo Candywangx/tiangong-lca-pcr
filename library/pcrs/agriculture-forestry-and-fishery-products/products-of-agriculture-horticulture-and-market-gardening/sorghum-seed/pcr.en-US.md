@@ -522,7 +522,7 @@ This is the reference product. Report 1 kg net seed mass and all required qualif
 
 Measurement basis — fixed reference amount of 1 kg net marketable seed.
 
-Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -564,8 +564,6 @@ No default elementary output is specified.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -583,6 +581,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_drying_water_balance` | `drying_water_vapour` | Dry matter = wet mass × (1 − wet-basis moisture fraction); water removed = input water mass − output water mass. Investigate rather than force-close unexplained imbalance. | input/output mass and moisture | kg water removed and mass-balance discrepancy | `mass-balance-identity` |
 | `calc_managed_soil_n2o` | Direct and indirect field N2O | Apply the appropriate IPCC 2019 Chapter 11 Tier 1, Tier 2, or documented higher-tier equations to synthetic N, organic N, crop residues, volatilisation, and leaching/runoff; convert N2O-N to N2O consistently and prevent double counting. | kg N by source; residue N; applicable factors; climate/soil/management context | kg direct and indirect N2O per reference flow | `ipcc-2019-managed-soils` |
 | `calc_coproduct_allocation` | Saleable residues and rejects | Implement the declared hierarchy and calculate shares from the recorded physical relation or contemporaneous economic values; shares across allocated outputs must sum to 1. | output quantities, moisture, functions, prices, allocation choice | allocated inventory per output | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

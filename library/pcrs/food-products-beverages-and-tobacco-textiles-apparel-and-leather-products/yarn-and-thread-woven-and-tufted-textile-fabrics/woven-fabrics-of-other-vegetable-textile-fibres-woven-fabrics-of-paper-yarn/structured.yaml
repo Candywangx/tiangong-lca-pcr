@@ -793,6 +793,15 @@ dataset_production:
       output: "mass reconciliation and unexplained difference"
       source_ids:
         - eu-2022-2508-textiles-bat
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and yarn input"
@@ -891,7 +900,7 @@ data_sources:
     used_for: "Reference flow property interpretation and Mass/kg reference-unit relationship"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:207c42a0eb4d48f479f3fa9a7b3ccd192b2c4afdb8a5b50ef51e1f1e46d1a11c"
+  source_sha256: "sha256:8271bd8b373e80077d8cbf8153e830aab6866dea14c3989a56279da859df39b3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5419"
@@ -990,16 +999,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38036"
+    - unit_id: "normative_38333"
       family: "validation"
       span:
         start:
-          offset: 38036
-          line: 576
+          offset: 38333
+          line: 575
           column: 1
         end:
-          offset: 40298
-          line: 589
+          offset: 40595
+          line: 588
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail validation if CPC 26590, yarn route, fibre or paper-yarn identity, weave construction, mass fractions, treatment state or excluded-category check is missing. | `un-cpc-3-0-26590` |\n| `validate_reference_mass` | Reference flow | Require exactly 1 kg of the verified CPC 26590 Product flow with Mass as the reference property and kg as the reference unit; packaging and moisture basis shall be explicit. | `jrc-ilcd-flow-format-1-1` |\n| `validate_process_route` | Process map | Require `warp_prep_weaving` and `inspection_packaging`; require `wet_treatment` only when the declared product state includes an in-house wet operation, and reject undeclared route extensions. | `jrc-textiles-bref-2023`; `eu-2022-2508-textiles-bat` |\n| `validate_atomic_inventory` | Process inventory | Require one physical or chemical exchange per row_id, exact row order and bilingual UUID alignment; reject grouped utilities, chemicals, packaging, wastes or emissions. | `eu-2022-2508-textiles-bat` |\n| `validate_records_and_period` | Foreground amounts | Require each non-not-applicable row to link to a collection protocol and retain measurement, temporal coverage, site scope and quality evidence for the same production period. | `eu-2022-2508-textiles-bat` |\n| `validate_mass_and_water_balance` | Material and water reconciliation | Require documented mass reconciliation for each included process and a water balance when sizing or wet treatment is included; investigate unexplained differences rather than forcing a balance. | `eu-2022-2508-textiles-bat` |\n| `validate_allocation` | Shared operations | Require evidence that subdivision or direct measurement was attempted, the chosen driver has a causal or otherwise documented basis, and any economic fallback includes sensitivity information. | `iso-14044-2006` |\n| `validate_direct_releases` | Wastes and emissions | Require the site input-output inventory, permit and monitoring records to be checked for relevant wastes and direct releases; each included item shall be represented by its own exchange and treatment or receiving compartment. | `eu-2022-2508-textiles-bat` |\n\n"
       headings:
@@ -1018,12 +1027,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38036
-              line: 576
+              offset: 38333
+              line: 575
               column: 1
             end:
-              offset: 38058
-              line: 576
+              offset: 38355
+              line: 575
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1159,106 +1168,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 38128
-          line: 580
+          offset: 38425
+          line: 579
           column: 1
         end:
-          offset: 38362
-          line: 580
+          offset: 38659
+          line: 579
           column: 235
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 38363
-          line: 581
+          offset: 38660
+          line: 580
           column: 1
         end:
-          offset: 38614
-          line: 581
+          offset: 38911
+          line: 580
           column: 252
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 38615
-          line: 582
+          offset: 38912
+          line: 581
           column: 1
         end:
-          offset: 38908
-          line: 582
+          offset: 39205
+          line: 581
           column: 294
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 38909
-          line: 583
+          offset: 39206
+          line: 582
           column: 1
         end:
-          offset: 39161
-          line: 583
+          offset: 39458
+          line: 582
           column: 253
     - pointer: "/validation_rules/4"
       rule_id: "validate_records_and_period"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 39162
-          line: 584
+          offset: 39459
+          line: 583
           column: 1
         end:
-          offset: 39424
-          line: 584
+          offset: 39721
+          line: 583
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 39425
-          line: 585
+          offset: 39722
+          line: 584
           column: 1
         end:
-          offset: 39724
-          line: 585
+          offset: 40021
+          line: 584
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 39725
-          line: 586
+          offset: 40022
+          line: 585
           column: 1
         end:
-          offset: 39984
-          line: 586
+          offset: 40281
+          line: 585
           column: 260
     - pointer: "/validation_rules/7"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 39985
-          line: 587
+          offset: 40282
+          line: 586
           column: 1
         end:
-          offset: 40296
-          line: 587
+          offset: 40593
+          line: 586
           column: 312
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1299,15 +1308,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38036"
+      unit_id: "normative_38333"
       source_span:
         start:
-          offset: 38036
-          line: 576
+          offset: 38333
+          line: 575
           column: 1
         end:
-          offset: 38058
-          line: 576
+          offset: 38355
+          line: 575
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1316,5 +1325,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:207c42a0eb4d48f479f3fa9a7b3ccd192b2c4afdb8a5b50ef51e1f1e46d1a11c"
-  generated_content_sha256: "sha256:b6e589f323c186af6c2446389d1bb97e470fbdb4532d08a60f9ffdebda52a369"
+    sha256: "sha256:8271bd8b373e80077d8cbf8153e830aab6866dea14c3989a56279da859df39b3"
+  generated_content_sha256: "sha256:161e60f72b24f80c34cc837ccdfa1c3089bff46d5f19b993a7d510830b0443eb"

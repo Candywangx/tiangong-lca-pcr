@@ -1271,6 +1271,15 @@ dataset_production:
       output: "kg of one named air substance"
       source_ids:
         - ec-jrc-textiles-bref-2023
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_temporal
       applies_to: "all foreground data"
@@ -1368,7 +1377,7 @@ data_sources:
     used_for: "Chemical-by-chemical inventory and separate emission identities for textile wet processing"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:55776a986a8365eaa160a86aa4aff3a53a0b27f2c30bedece05d326aa99396db"
+  source_sha256: "sha256:d3e6ba8741dbf851a388dbcb2197980f94e19513373799a324dd71bf52bbff9c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5433"
@@ -1467,16 +1476,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61576"
+    - unit_id: "normative_61860"
       family: "validation"
       span:
         start:
-          offset: 61576
-          line: 1028
+          offset: 61860
+          line: 1027
           column: 1
         end:
-          offset: 63771
-          line: 1043
+          offset: 64055
+          line: 1042
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| `val_identity` | The reference output must use UUID `0b5c66df-5a09-41f4-8e09-39c43dd16a76`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |\n| `val_composition` | Verify from an applicable composition test that wool plus fine animal hair is at least 85% of total fibre mass after removal of non-fibrous matter; reject a dataset below the threshold. |\n| `val_reference_mass` | Verify exactly 1,000 kg net conforming fabric output after inspection, on the declared moisture/conditioning basis and excluding packaging mass. |\n| `val_process_coverage` | Require `weaving` and `final_inspection_packaging`; require `wet_finishing` when any wet finishing occurs onsite, and disclose every outsourced or excluded operation. |\n| `val_atomic_flows` | Reject aggregated selected flows. Every actual utility, fuel, refrigerant, chemical, packaging component, waste, wastewater substance, and air-emission substance must be a separate atomic exchange; unresolved Tiangong identities remain a publication blocker. |\n| `val_mass_balance` | Reconcile textile material separately for each process and for the full foreground; investigate and document residuals rather than silently balancing them. |\n| `val_wastewater` | When wet processing discharges wastewater, require measured discharge volume and separate applicable substance loads with declared treatment state, sampling coverage, and discharge point. |\n| `val_air_emissions` | When onsite combustion, drying, or chemical finishing is present, require each applicable air substance separately and document whether measured or calculated; absence claims require process and chemical evidence. |\n| `val_sources` | Reject source claims based only on search snippets or abstracts. Each normative external claim must trace to an official original or full paper; case-study values must not be promoted to generic ranges. |\n| `val_translation` | Require identical ordered `process_id`, `row_id`, Tiangong UUID, controlled-enum, source-id, system-boundary rule, allocation-rule, and validation-rule sequences in English and Chinese. |\n\n"
       headings:
@@ -1495,12 +1504,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61576
-              line: 1028
+              offset: 61860
+              line: 1027
               column: 1
             end:
-              offset: 61598
-              line: 1028
+              offset: 61882
+              line: 1027
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1636,132 +1645,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 61633
-          line: 1032
+          offset: 61917
+          line: 1031
           column: 1
         end:
-          offset: 61842
-          line: 1032
+          offset: 62126
+          line: 1031
           column: 210
     - pointer: "/validation_rules/1"
       rule_id: "val_composition"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 61843
-          line: 1033
+          offset: 62127
+          line: 1032
           column: 1
         end:
-          offset: 62052
-          line: 1033
+          offset: 62336
+          line: 1032
           column: 210
     - pointer: "/validation_rules/2"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 62053
-          line: 1034
+          offset: 62337
+          line: 1033
           column: 1
         end:
-          offset: 62224
-          line: 1034
+          offset: 62508
+          line: 1033
           column: 172
     - pointer: "/validation_rules/3"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 62225
-          line: 1035
+          offset: 62509
+          line: 1034
           column: 1
         end:
-          offset: 62420
-          line: 1035
+          offset: 62704
+          line: 1034
           column: 196
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 62421
-          line: 1036
+          offset: 62705
+          line: 1035
           column: 1
         end:
-          offset: 62704
-          line: 1036
+          offset: 62988
+          line: 1035
           column: 284
     - pointer: "/validation_rules/5"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 62705
-          line: 1037
+          offset: 62989
+          line: 1036
           column: 1
         end:
-          offset: 62885
-          line: 1037
+          offset: 63169
+          line: 1036
           column: 181
     - pointer: "/validation_rules/6"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 62886
-          line: 1038
+          offset: 63170
+          line: 1037
           column: 1
         end:
-          offset: 63096
-          line: 1038
+          offset: 63380
+          line: 1037
           column: 211
     - pointer: "/validation_rules/7"
       rule_id: "val_air_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 63097
-          line: 1039
+          offset: 63381
+          line: 1038
           column: 1
         end:
-          offset: 63336
-          line: 1039
+          offset: 63620
+          line: 1038
           column: 240
     - pointer: "/validation_rules/8"
       rule_id: "val_sources"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 63337
-          line: 1040
+          offset: 63621
+          line: 1039
           column: 1
         end:
-          offset: 63559
-          line: 1040
+          offset: 63843
+          line: 1039
           column: 223
     - pointer: "/validation_rules/9"
       rule_id: "val_translation"
       identity_kind: "explicit"
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 63560
-          line: 1041
+          offset: 63844
+          line: 1040
           column: 1
         end:
-          offset: 63769
-          line: 1041
+          offset: 64053
+          line: 1040
           column: 210
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1802,15 +1811,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61576"
+      unit_id: "normative_61860"
       source_span:
         start:
-          offset: 61576
-          line: 1028
+          offset: 61860
+          line: 1027
           column: 1
         end:
-          offset: 61598
-          line: 1028
+          offset: 61882
+          line: 1027
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1819,5 +1828,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:55776a986a8365eaa160a86aa4aff3a53a0b27f2c30bedece05d326aa99396db"
-  generated_content_sha256: "sha256:d9f9160d8e681fc7287bf992910f41165d1abeb6bf179bdb55f9244feda084a4"
+    sha256: "sha256:d3e6ba8741dbf851a388dbcb2197980f94e19513373799a324dd71bf52bbff9c"
+  generated_content_sha256: "sha256:4e628144cf688b29d32787c36a0346b1393b29ca2067cb5d488610c6f2838926"

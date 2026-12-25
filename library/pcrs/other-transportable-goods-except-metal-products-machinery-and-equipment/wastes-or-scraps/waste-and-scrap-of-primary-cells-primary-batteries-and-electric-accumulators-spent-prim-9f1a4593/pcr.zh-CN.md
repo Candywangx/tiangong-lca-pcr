@@ -146,6 +146,8 @@ sync_with: pcr.en-US.md
 
 ###### 送达的废电池批次（`delivered_waste_batteries`）
 
+
+1 kg 参考量适用于第 8 节 `calc_route_output` 选定的参考点。以收集点为参考点时，保留每千克收集量对应的实际交付量。收运在边界外时不计本转移。
 送达批次在接收时仍是废电池流；送达本身并不确立二次原料身份。
 
 产出计量　接收门卸载时的实测质量。
@@ -172,7 +174,7 @@ sync_with: pcr.en-US.md
 
 ###### 按接收状态计量的废电池批次（`received_waste_batteries`）
 
-定量参考流携带全部必需限定信息和可追溯称量记录进入过程。
+保留分选前的批次称量记录和全部必需限定信息。仅当接收点为声明参考点时才以该质量为分母。
 
 - 选定流：电池 `921de03b-28b1-4c75-8642-204afbc79d2d`
 - 流属性/单位：Mass / kg
@@ -571,6 +573,8 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 每个前景过程和生产活动 | 核对实测投入加期初库存与实测输出加期末库存和已记录直接释放；报告带符号的未解决差额，不得强制归零 | input masses; output masses; captured wastes; direct releases; opening and closing inventory | 质量平衡表和未解决差额 | `eu-waste-battery-recycling-2025-606` |
 | `calc_battery_derived_output` | 回收声明 | 仅量化能够证明来自电池投入的元素或化合物质量；按照适用方法单独识别添加试剂、大气氧、水和非电池杂质 | dry input composition; output mass and composition; reagent additions; impurity and moisture records | 按元素或化合物的电池衍生回收质量 | `eu-waste-battery-recycling-2025-606` |
 | `calc_route_intensity` | 过程能源、水、试剂、排放和残渣数据行 | 归一化量 = 实测或计算的生产活动总量除以该过程声明的质量基准；保留原始测量和基准换算 | campaign amount; process input or output mass; time and storage reconciliation | 每声明过程基准的数量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。归属总量除以 calc_route_output 选定的同批次或同期接收状态质量（kg），分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；calc_route_output 选定的接收状态质量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 以声明参考点按接收状态实测的质量为唯一分母。参考点为首次受控收集点时取 collected_waste_batteries，为接收点时取分选前的 received_waste_batteries。收运纳入边界时，用 delivered_waste_batteries 核对接收量，并按同一质量口径记录自装载以来的差异。各环节称量结果不得相加，也不得用回收组分代替分母。 | 声明参考点；适用的装载量、交付量和接收量；质量组成；记录的损耗 | 唯一的接收状态质量分母（kg） |  |
 
 ### 数据质量要求
 

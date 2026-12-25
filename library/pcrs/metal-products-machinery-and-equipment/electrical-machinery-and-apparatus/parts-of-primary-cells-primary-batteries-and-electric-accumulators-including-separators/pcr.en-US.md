@@ -210,6 +210,8 @@ Record gaseous natural gas only when it is burned on site for route-dedicated th
 
 ###### Accepted battery separator (`separator_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record only separator mass that passes release inspection. Startup web, edge trim, and rejected rolls are excluded from this output.
 
 Output measurement — accepted net dry separator mass normalized to exactly 1 kg.
@@ -805,6 +807,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_common_meter_allocation` | common utility meters | allocated utility = common-meter quantity × documented causal share; causal shares shall sum to one over the meter boundary | common-meter reading; route driver totals | route-specific electricity, gas, or water |  |
 | `calc_output_and_scrap_balance` | accepted product and solid scrap | reconcile input solids with accepted output, off-site scrap, captured residues, retained process material, and documented stock change; investigate unexplained imbalance rather than assigning it to a generic waste row | material issues; accepted output; scrap; residues; stock change | disclosed mass-balance closure |  |
 | `calc_solvent_balance` | NMP and wet-separator process oil | reconcile fresh input, recovered internal recycle, off-site waste, residual product retention, air release, and stock change without double counting internal recycle as a boundary flow | solvent or process-oil input; recovery; waste; retained mass; air emission; stock change | disclosed solvent balance | `hawley-li-ion-electrode-manufacturing-2019`; `mun-won-polyolefin-separator-manufacturing-2021` |
+| `calc_route_output` | Reference quantity and route selection | Use separator_product for the specified separator. For other covered components check electrode_graphite_anode_product, electrode_cathode_product, lead_grid_product or lead_plate_product against the actual product. Do not transfer the separator UUID or its dry basis to other parts. Require the corresponding declared unit and identity. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

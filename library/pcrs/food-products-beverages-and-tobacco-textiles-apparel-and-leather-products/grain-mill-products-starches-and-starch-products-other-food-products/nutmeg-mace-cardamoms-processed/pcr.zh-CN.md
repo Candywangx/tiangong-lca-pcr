@@ -1290,8 +1290,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 以下协议机器字段为规范字段，在两个语言文件中完全一致。
@@ -1318,6 +1316,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_components` | 牛皮纸和 LDPE | `component_input_kg = conforming_component_count * verified_component_mass_kg + attributable_component_scrap_kg` | `component_count; verified_component_mass_kg; component_scrap_kg` | `kraft_paper_input_kg_or_ldpe_input_kg` | `mass-balance-identity` |
 | `calc_shared_electricity` | 共享电表 | `allocated_kwh = shared_meter_kwh * equipment_runtime_h * measured_or_rated_load_kw / sum_all_supported_equipment_runtime_load` | `shared_meter_kwh; runtime_h; measured_or_rated_load_kw` | `process_electricity_kwh` |  |
 | `calc_ethanol_to_air` | 受控湿式清洗 | `ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg` | `ethanol_input_kg; ethanol_in_wastewater_kg; ethanol_in_collected_residue_kg` | `controlled_cleaning_ethanol_air_kg` | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

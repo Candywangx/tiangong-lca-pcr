@@ -850,6 +850,15 @@ dataset_production:
       output: "kg replacement product and kg spent lamp per reference service life"
       source_ids:
         - eu-mdr-2017-745
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 Item(s) reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference apparatus"
@@ -955,7 +964,7 @@ data_sources:
     used_for: "Conditional electrical-equipment end-of-life boundary, separate collection, contamination exception, treatment, and recovery/recycling records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e3e9ef1d5a3ba0a9419f3860687315e61b30dab9f7fd87cead8da05899a63b85"
+  source_sha256: "sha256:b392de7e809734e3ae5d140519eb1de4c8ca7ad1cd8a022ac9c7680d1dbd0df3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7631"
@@ -1054,16 +1063,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42584"
+    - unit_id: "normative_42884"
       family: "validation"
       span:
         start:
-          offset: 42584
-          line: 610
+          offset: 42884
+          line: 609
           column: 1
         end:
-          offset: 44844
-          line: 624
+          offset: 45144
+          line: 623
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference flow | Fail validation when intended purpose, ultraviolet/infrared configuration, wavelength band, source technology, model, service-life basis, or market state is missing. | `un-cpc-3-0-structure-2025`; `iec-60601-2-57-2023`; `eu-mdr-2017-745` |\n| `validate_reference_count` | normalization | Require exactly one released apparatus as the reference amount and require net mass plus packaged mass as separate metadata; lamp count cannot replace apparatus count. |  |\n| `validate_atomic_rows` | inventory | Reject combined utilities, combined ultraviolet/infrared emitter rows, unspecified packaging, unspecified waste, or any row that cannot resolve to one concrete exchange. |  |\n| `validate_variant_conditions` | inventory applicability | Require ultraviolet rows only for ultraviolet-containing configurations and infrared rows only for infrared-containing configurations; require an explicit zero or not-applicable record for demonstrably absent conditional flows. | `iec-60601-2-57-2023` |\n| `validate_energy` | electricity | Require kWh source records, the exact 3.6 MJ/kWh conversion, electricity geography, and separate manufacturing, packaging, and use-stage values. |  |\n| `validate_transport` | distribution | Require mass, distance, mode, vehicle or vessel class, and route for each included transport leg; do not merge road and sea services. | `eu-pef-2021-2279` |\n| `validate_lifecycle_claim` | system boundary | Reject a cradle-to-grave claim unless distribution, use/maintenance, replacement, and end-of-life modules are complete or each exclusion is justified as not applicable to the declared configuration. | `eu-pef-2021-2279`; `eu-mdr-2017-745`; `eu-weee-2012-19` |\n| `validate_uuid_gaps` | unresolved flow identity | Keep every unresolved UUID explicit and prevent substitution of rejected broad, mismatched, or unspecified candidates. |  |\n| `validate_no_external_ranges` | quantitative evidence | Treat all amounts as foreground collection or calculation requirements until at least two independent, original-text-verified, boundary-compatible sources or reviewed foreground datasets justify a range. |  |\n\n"
       headings:
@@ -1082,12 +1091,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42584
-              line: 610
+              offset: 42884
+              line: 609
               column: 1
             end:
-              offset: 42606
-              line: 610
+              offset: 42906
+              line: 609
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1223,119 +1232,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 42679
-          line: 614
+          offset: 42979
+          line: 613
           column: 1
         end:
-          offset: 42959
-          line: 614
+          offset: 43259
+          line: 613
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_count"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 42960
-          line: 615
+          offset: 43260
+          line: 614
           column: 1
         end:
-          offset: 43179
-          line: 615
+          offset: 43479
+          line: 614
           column: 220
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 43180
-          line: 616
+          offset: 43480
+          line: 615
           column: 1
         end:
-          offset: 43393
-          line: 616
+          offset: 43693
+          line: 615
           column: 214
     - pointer: "/validation_rules/3"
       rule_id: "validate_variant_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 43394
-          line: 617
+          offset: 43694
+          line: 616
           column: 1
         end:
-          offset: 43707
-          line: 617
+          offset: 44007
+          line: 616
           column: 314
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 43708
-          line: 618
+          offset: 44008
+          line: 617
           column: 1
         end:
-          offset: 43893
-          line: 618
+          offset: 44193
+          line: 617
           column: 186
     - pointer: "/validation_rules/5"
       rule_id: "validate_transport"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 43894
-          line: 619
+          offset: 44194
+          line: 618
           column: 1
         end:
-          offset: 44090
-          line: 619
+          offset: 44390
+          line: 618
           column: 197
     - pointer: "/validation_rules/6"
       rule_id: "validate_lifecycle_claim"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 44091
-          line: 620
+          offset: 44391
+          line: 619
           column: 1
         end:
-          offset: 44399
-          line: 620
+          offset: 44699
+          line: 619
           column: 309
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 44400
-          line: 621
+          offset: 44700
+          line: 620
           column: 1
         end:
-          offset: 44575
-          line: 621
+          offset: 44875
+          line: 620
           column: 176
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_external_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 44576
-          line: 622
+          offset: 44876
+          line: 621
           column: 1
         end:
-          offset: 44842
-          line: 622
+          offset: 45142
+          line: 621
           column: 267
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1376,15 +1385,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42584"
+      unit_id: "normative_42884"
       source_span:
         start:
-          offset: 42584
-          line: 610
+          offset: 42884
+          line: 609
           column: 1
         end:
-          offset: 42606
-          line: 610
+          offset: 42906
+          line: 609
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1393,5 +1402,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e3e9ef1d5a3ba0a9419f3860687315e61b30dab9f7fd87cead8da05899a63b85"
-  generated_content_sha256: "sha256:bc4e4d4bbeb9a28023d73d16dd3ceefbeb8160b3221d4619481ad67d983f4aff"
+    sha256: "sha256:b392de7e809734e3ae5d140519eb1de4c8ca7ad1cd8a022ac9c7680d1dbd0df3"
+  generated_content_sha256: "sha256:17fb58dfd309efc56db2a856fa4e5813ff2cd208f20b99081d33f566237cd16a"

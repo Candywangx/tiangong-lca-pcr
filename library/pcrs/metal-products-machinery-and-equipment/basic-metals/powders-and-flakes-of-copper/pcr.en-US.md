@@ -630,8 +630,6 @@ Calculation — measured process-vent heptane or calculated loss under `calc_hep
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -654,6 +652,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_direct_fossil_co2` | Direct fossil CO2 | Use measured stack CO2 where representative; otherwise calculate only from foreground fossil natural-gas consumption and documented fuel carbon content and oxidation, excluding upstream emissions | natural_gas_volume; fuel composition or carbon content; oxidation evidence | kg direct fossil CO2 |  |
 | `calc_heptane_balance` | Heptane route | fresh heptane + opening inventory = recovered heptane + returned heptane + waste heptane + direct air release + closing inventory + documented residual | fresh, recovered, returned, waste, release, and inventory records | kg net consumption, kg direct release, and balance residual | `uspto-us4884754-copper-flakes` |
 | `calc_route_normalization` | All process rows | Normalize each selected route exchange by the accepted dry intermediate, link the intermediate to finishing, then normalize the combined system by net dry accepted reference product without double counting internal transfers | process totals; intermediate transfers; accepted product | exchange per 1 kg reference product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

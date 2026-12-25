@@ -216,7 +216,7 @@ This is the reference product if no cold stage follows; otherwise it is the link
 
 Measurement basis — measured conforming output, normalized to 1,000 kg when final.
 
-Select `hot_formed_alloy_steel_section_output` for sections sold after hot forming. After cold finishing select `reference_product_cold_route` and reconcile hot feed with cold process losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Angles, shapes and sections, of alloy steel
 - Flow property / unit: Mass / kg
@@ -489,6 +489,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `steel_mass_reconciliation` | Each route | feedstock + opening work-in-process = product + scrap + scale + other declared steel outputs + closing work-in-process; investigate residual | steel masses and stock changes | residual and completeness evidence | |
 | `electricity_unit_conversion` | Electricity | MJ = kWh × 3.6 | kWh | MJ | |
 | `route_linking` | Linked routes | Reconcile hot output and cold input after stock change and count upstream burdens once. | hot output; cold input; stock change | linked amount and residual | |
+| `calc_route_output` | Reference quantity and route selection | Select `hot_formed_alloy_steel_section_output` for sections sold after hot forming. After cold finishing select `reference_product_cold_route` and reconcile hot feed with cold process losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

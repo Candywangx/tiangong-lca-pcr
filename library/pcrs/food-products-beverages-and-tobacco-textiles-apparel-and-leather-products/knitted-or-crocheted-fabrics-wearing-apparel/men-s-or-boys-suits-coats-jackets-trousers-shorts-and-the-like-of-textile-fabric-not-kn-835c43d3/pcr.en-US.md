@@ -1059,8 +1059,6 @@ Record the inventory-balance loss of R-410A to air; other refrigerants require s
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1081,6 +1079,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_05` | purchased steam or hot water | Thermal energy is calculated from metered mass or volume and documented supply/return enthalpy; steam and hot water remain separate outputs of the calculation. | Meter reading; temperature; pressure; enthalpy factor | MJ of purchased steam or hot water | `afw-pefcr-2025` |
 | `calc_06` | refrigerant loss | Refrigerant emitted = opening stock + purchases - closing stock - quantity recovered - quantity transferred to verified equipment inventory. | Refrigerant inventory and service records | kg R-410A emitted | `ec-pef-method-2021` |
 | `calc_07` | direct combustion emission | Emission = collected fuel quantity × disclosed factor for the specific fuel, combustion technology, pollutant, and jurisdiction; create one output row per pollutant. | Fuel record; factor reference; control efficiency | kg of one elementary emission | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

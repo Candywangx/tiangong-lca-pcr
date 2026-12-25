@@ -880,6 +880,15 @@ dataset_production:
       output: "kg imbalance and reconciliation status"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and variants"
@@ -993,7 +1002,7 @@ data_sources:
     used_for: "CPC 3.0 category identity and exclusion of whole vehicles, standalone parts, and non-vehicle receivers from this classification leaf."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38b40b84a2bcc23097e84589f0a84b88f17a3371561ce0b59ea05190f9f499b3"
+  source_sha256: "sha256:f25a22f1e0b52524992d6a16682e44235c4a28b08fd762632c9f73dfbe4b34fe"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7803"
@@ -1092,16 +1101,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47403"
+    - unit_id: "normative_47700"
       family: "validation"
       span:
         start:
-          offset: 47403
-          line: 685
+          offset: 47700
+          line: 684
           column: 1
         end:
-          offset: 50054
-          line: 699
+          offset: 50351
+          line: 698
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_scope` | product identity | Confirm that the product is a radio broadcast receiver designed for a motor vehicle and cannot operate without an external power source. Reject portable/self-powered receivers, non-vehicle receivers, standalone parts, complete vehicles, and model-exclusive category claims. | `unsd-cpc-3-0` |\n| `validate_reference_identity` | reference flow | Require product flow UUID `0d100766-4820-4747-aea0-1185a8c4383a`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and a reference amount of 1. |  |\n| `validate_required_qualifiers` | product and dataset metadata | Fail completeness when form, supported bands, external power specification, combined functions, wiring/accessory content, power modes, net mass, packaging mass, delivery state, geography, or reporting period is missing. | `iso-16750-2-2023`; `iec-62087-6-2015` |\n| `validate_power_measurement` | operating, idle/standby, and automatic power-down records | Reject a power claim that omits the external DC supply condition and functional mode or substitutes nameplate maximum power for measured mode power. | `iec-62087-6-2015`; `iso-16750-2-2023` |\n| `validate_delivery_mass` | reference output and packaging | Confirm that included harnesses/accessories follow the declared delivery configuration and that distribution packaging is inventoried separately from the 1 kg net reference output. |  |\n| `validate_process_coverage` | foreground process map | Require incoming control, unit integration, configuration/test, and packaging/delivery; require electronic assembly and rework/waste handling when their inclusion conditions apply. | `iec-63366-2025`; `iso-14044-2006` |\n| `validate_material_and_energy_records` | foreground inventory | Require traceable component/material quantities, manufacturing electricity, accepted output, rework, waste, and applicable direct emissions with protocol links and consistent normalization. | `iec-62474-2018`; `iso-14044-2006` |\n| `validate_allocation` | shared operations and variants | Require subdivision or a documented physical allocation driver, production-mass weighting for grouped variants, and retention of rework burdens; reject undisclosed recycling credits. | `iso-14044-2006`; `iec-63366-2025` |\n| `validate_mass_balance_and_gaps` | process and system totals | Require reported mass-reconciliation status, quantified unresolved imbalance, cut-offs, proxy data, supplier coverage, and material data gaps. | `iso-14044-2006` |\n\n"
       headings:
@@ -1120,12 +1129,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47403
-              line: 685
+              offset: 47700
+              line: 684
               column: 1
             end:
-              offset: 47425
-              line: 685
+              offset: 47722
+              line: 684
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1248,119 +1257,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 47498
-          line: 689
+          offset: 47795
+          line: 688
           column: 1
         end:
-          offset: 47839
-          line: 689
+          offset: 48136
+          line: 688
           column: 342
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 47840
-          line: 690
+          offset: 48137
+          line: 689
           column: 1
         end:
-          offset: 48108
-          line: 690
+          offset: 48405
+          line: 689
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 48109
-          line: 691
+          offset: 48406
+          line: 690
           column: 1
         end:
-          offset: 48437
-          line: 691
+          offset: 48734
+          line: 690
           column: 329
     - pointer: "/validation_rules/3"
       rule_id: "validate_power_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 48438
-          line: 692
+          offset: 48735
+          line: 691
           column: 1
         end:
-          offset: 48722
-          line: 692
+          offset: 49019
+          line: 691
           column: 285
     - pointer: "/validation_rules/4"
       rule_id: "validate_delivery_mass"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 48723
-          line: 693
+          offset: 49020
+          line: 692
           column: 1
         end:
-          offset: 48970
-          line: 693
+          offset: 49267
+          line: 692
           column: 248
     - pointer: "/validation_rules/5"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 48971
-          line: 694
+          offset: 49268
+          line: 693
           column: 1
         end:
-          offset: 49247
-          line: 694
+          offset: 49544
+          line: 693
           column: 277
     - pointer: "/validation_rules/6"
       rule_id: "validate_material_and_energy_records"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 49248
-          line: 695
+          offset: 49545
+          line: 694
           column: 1
         end:
-          offset: 49542
-          line: 695
+          offset: 49839
+          line: 694
           column: 295
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 49543
-          line: 696
+          offset: 49840
+          line: 695
           column: 1
         end:
-          offset: 49823
-          line: 696
+          offset: 50120
+          line: 695
           column: 281
     - pointer: "/validation_rules/8"
       rule_id: "validate_mass_balance_and_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 49824
-          line: 697
+          offset: 50121
+          line: 696
           column: 1
         end:
-          offset: 50052
-          line: 697
+          offset: 50349
+          line: 696
           column: 229
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1401,15 +1410,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47403"
+      unit_id: "normative_47700"
       source_span:
         start:
-          offset: 47403
-          line: 685
+          offset: 47700
+          line: 684
           column: 1
         end:
-          offset: 47425
-          line: 685
+          offset: 47722
+          line: 684
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1418,5 +1427,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38b40b84a2bcc23097e84589f0a84b88f17a3371561ce0b59ea05190f9f499b3"
-  generated_content_sha256: "sha256:7337da2f10e826edc62f51c60fc7b346fc44cdbd3ea68f1d0bda6d147290d244"
+    sha256: "sha256:f25a22f1e0b52524992d6a16682e44235c4a28b08fd762632c9f73dfbe4b34fe"
+  generated_content_sha256: "sha256:05c7407e07d7a58592dcf4629216610fff37a3b0c29dff8783e2218bf3e3f4d1"

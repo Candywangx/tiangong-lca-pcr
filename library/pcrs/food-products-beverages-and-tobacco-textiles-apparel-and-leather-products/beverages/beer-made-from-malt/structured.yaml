@@ -747,6 +747,15 @@ dataset_production:
       output: "sold amount for downstream model"
       source_ids:
         - brewers-europe-beer-pefcr-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 0.1 / positive conforming final output in m3 for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 0.1 m3 reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reporting_period
       applies_to: "Foreground records"
@@ -846,7 +855,7 @@ data_sources:
     used_for: "Environmental inventory and beer BAT-associated energy and wastewater levels. These are installation reference ranges, not fixed inventory values or product conformity limits."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:958fe60e2aaeecf16f8b195d997f3ea87cb29030f6b393422c71717150bc18fb"
+  source_sha256: "sha256:6c682abafd7349bea20719b70814fdc1b7d0081f153895c496e4f3f05ca5cf51"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4724"
@@ -945,16 +954,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33639"
+    - unit_id: "normative_33923"
       family: "validation"
       span:
         start:
-          offset: 33639
-          line: 551
+          offset: 33923
+          line: 550
           column: 1
         end:
-          offset: 35937
-          line: 566
+          offset: 36221
+          line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_qualifiers` | Dataset metadata | Confirm CPC 24310 alcoholic malt beer and record beer type, alcoholic strength, package, site, period, and shelf life; reject non-alcoholic beer and industrial ethanol broth. | `brewers-europe-beer-pefcr-2025` |\n| `validate_reference_volume` | Reference flow | Require exactly 0.1 m3 of active Beer flow `6da29594-9e39-48eb-82d1-c7a4484d3740` as the quantitative reference. |  |\n| `validate_process_completeness` | Foreground | Require all three process-map stages with utilities, losses, wastes, and co-products. | `ec-jrc-fdm-bref-2019` |\n| `validate_total_energy` | Brewery total | Compare normalized annual energy with 0.02-0.05 MWh/hl; investigate, reconcile, and explain outside values without replacing measurements. | `eu-bat-fdm-2019` |\n| `validate_water_use` | Brewery total | Compare total intake with the 0.60 m3/hl screening ceiling; higher values require water-balance and boundary review. | `ec-jrc-fdm-bref-2019` |\n| `validate_wastewater` | Brewery total | Compare wastewater with 0.15-0.60 m3/hl; review discharge, evaporation, product, co-product moisture, recycling, and treatment boundary outside this range. | `ec-jrc-fdm-bref-2019`; `eu-bat-fdm-2019` |\n| `validate_mass_volume_balance` | Processes and period | Reconcile ingredients, water, wort, beer, carbon dioxide, co-products, wastes, evaporation, wastewater, filling loss, stock change, and internal transfers; disclose residual uncertainty. | `eu-bat-fdm-2019` |\n| `validate_allocation` | Multi-product site | Verify subdivision first, direct assignment of beer-specific materials, volume allocation of residual shared beverage operations, and disclosed denominators and co-product treatment. | `brewers-europe-beer-pefcr-2025` |\n| `validate_temporal_quality` | Foreground data | Require continuous 12-month coverage and flag company data older than three years unless representativeness is justified. | `brewers-europe-beer-pefcr-2025` |\n| `validate_downstream_scaling` | Lifecycle model | Reconcile sold and consumed volumes and verify the declared 2%, 7%, or evidence-based loss without changing the brewery-gate reference flow. | `brewers-europe-beer-pefcr-2025` |\n\n"
       headings:
@@ -973,12 +982,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33639
-              line: 551
+              offset: 33923
+              line: 550
               column: 1
             end:
-              offset: 33661
-              line: 551
+              offset: 33945
+              line: 550
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1101,132 +1110,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33734
-          line: 555
+          offset: 34018
+          line: 554
           column: 1
         end:
-          offset: 33999
-          line: 555
+          offset: 34283
+          line: 554
           column: 266
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_volume"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34000
-          line: 556
+          offset: 34284
+          line: 555
           column: 1
         end:
-          offset: 34166
-          line: 556
+          offset: 34450
+          line: 555
           column: 167
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34167
-          line: 557
+          offset: 34451
+          line: 556
           column: 1
         end:
-          offset: 34328
-          line: 557
+          offset: 34612
+          line: 556
           column: 162
     - pointer: "/validation_rules/3"
       rule_id: "validate_total_energy"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34329
-          line: 558
+          offset: 34613
+          line: 557
           column: 1
         end:
-          offset: 34533
-          line: 558
+          offset: 34817
+          line: 557
           column: 205
     - pointer: "/validation_rules/4"
       rule_id: "validate_water_use"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34534
-          line: 559
+          offset: 34818
+          line: 558
           column: 1
         end:
-          offset: 34718
-          line: 559
+          offset: 35002
+          line: 558
           column: 185
     - pointer: "/validation_rules/5"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34719
-          line: 560
+          offset: 35003
+          line: 559
           column: 1
         end:
-          offset: 34962
-          line: 560
+          offset: 35246
+          line: 559
           column: 244
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_volume_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34963
-          line: 561
+          offset: 35247
+          line: 560
           column: 1
         end:
-          offset: 35229
-          line: 561
+          offset: 35513
+          line: 560
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 35230
-          line: 562
+          offset: 35514
+          line: 561
           column: 1
         end:
-          offset: 35496
-          line: 562
+          offset: 35780
+          line: 561
           column: 267
     - pointer: "/validation_rules/8"
       rule_id: "validate_temporal_quality"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 35497
-          line: 563
+          offset: 35781
+          line: 562
           column: 1
         end:
-          offset: 35705
-          line: 563
+          offset: 35989
+          line: 562
           column: 209
     - pointer: "/validation_rules/9"
       rule_id: "validate_downstream_scaling"
       identity_kind: "explicit"
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 35706
-          line: 564
+          offset: 35990
+          line: 563
           column: 1
         end:
-          offset: 35935
-          line: 564
+          offset: 36219
+          line: 563
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1267,15 +1276,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33639"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33639
-          line: 551
+          offset: 33923
+          line: 550
           column: 1
         end:
-          offset: 33661
-          line: 551
+          offset: 33945
+          line: 550
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1284,5 +1293,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:958fe60e2aaeecf16f8b195d997f3ea87cb29030f6b393422c71717150bc18fb"
-  generated_content_sha256: "sha256:2991bbe3cab3ad148a8fca6a390228b769e6bec27b2500d61c67fed1a415c5d5"
+    sha256: "sha256:6c682abafd7349bea20719b70814fdc1b7d0081f153895c496e4f3f05ca5cf51"
+  generated_content_sha256: "sha256:617490a30763be9f72cfe23b782418b75e0efb5bc42e557028f0973279e60028"

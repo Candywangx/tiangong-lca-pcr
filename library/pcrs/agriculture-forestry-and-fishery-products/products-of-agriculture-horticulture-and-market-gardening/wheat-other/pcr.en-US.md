@@ -503,8 +503,6 @@ Source basis — per 1,000 kg net saleable tempered grain output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -524,6 +522,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_managed_soil_emissions` | managed-soil nitrogen emissions | Apply the declared IPCC tier equations to synthetic and organic N, crop-residue N, volatilization, deposition, leaching, and runoff activity data; convert N2O-N to N2O where required and prevent double counting across pathways. | nitrogen activity fields; residue data; regional conditions; selected factors | direct and indirect N2O and associated nitrogen-loss flows | `ipcc-2019-managed-soils` |
 | `calc_lime_urea_co2` | lime and urea application | Calculate CO2 from collected lime and urea application amounts using the declared IPCC carbon-content or emission factors. | lime type and mass; urea mass; selected factors | kg CO2 per crop cycle | `ipcc-2019-managed-soils` |
 | `calc_postharvest_mass_balance` | postharvest conditioning | Reconcile received dry matter with saleable-product dry matter, collected co-products, wastes, and measured losses; water addition and removal shall be reported separately from dry-matter loss. | received and output masses; moisture; water addition; waste and co-product mass | wet-mass and dry-matter balance with unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

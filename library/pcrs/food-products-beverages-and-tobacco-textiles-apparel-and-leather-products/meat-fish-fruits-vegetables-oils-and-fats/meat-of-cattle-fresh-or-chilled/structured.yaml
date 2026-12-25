@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass, excluding packaging"
   how_well: "Declared product form, cattle class where known, intended-use grade, bone status, packaging state, thermal state, dispatch temperature, and included route"
   how_long_or_cycle: "One production batch or campaign normalized to 1 kg; coverage represents the declared reporting period"
-  reference_flow_link: "final_meat_output"
+  reference_flow_link: "slaughter_meat_output"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -273,9 +273,9 @@ process_inventory:
           flow_ref:
             uuid: "06f53118-716c-472d-b6f2-c5924840395c"
           property_unit: "Mass / kg"
-          description: "Record the saleable fresh or chilled output and link any downstream on-site process to it."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record the saleable fresh or chilled output and link any downstream on-site process to it."
           amount:
-            expression: "1 kg normalized output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
@@ -1049,6 +1049,25 @@ dataset_production:
       output: "kg consumed, scrapped, and shipped"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select slaughter_meat_output for direct release, chilled_meat_output after chilling alone or final_meat_output after cutting or packing. Reconcile measured transfers and losses. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -1161,18 +1180,18 @@ data_sources:
     used_for: "Reference normalization, yields, mass balance, refrigerant and packaging balances"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8a2550c46108d4fef0ddbea1478fcfaa1670ab55f36eb8349d2dad7380afb5f1"
+  source_sha256: "sha256:33f90bc967af6437d75585280852d3d8f383d8fb41a83179fed14f4b60e9160c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4959"
+    - unit_id: "normative_4963"
       family: "system_boundary"
       span:
         start:
-          offset: 4959
+          offset: 4963
           line: 63
           column: 1
         end:
-          offset: 7375
+          offset: 7379
           line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground route | Start with accepted live cattle at the slaughter facility gate and end with saleable fresh or chilled cattle meat at the producing facility gate. Link cattle raising and inbound transport as upstream datasets when included downstream. | `tiangong-beef-slaughter-process` |\n| `boundary_required_and_conditional_stages` | process inclusion | Include slaughter and dressing. Include chilling, cutting or deboning, packaging, and cold holding whenever they occur before the declared product leaves the producing facility. | `tiangong-beef-slaughter-process` |\n| `boundary_utilities_and_releases` | included operations | Include attributable water, electricity, heat or fuels, sanitation chemicals, refrigerant make-up, packaging, wastewater, treatment-bound residues, and direct releases. |  |\n| `boundary_capital_goods` | infrastructure | Exclude capital goods by default; report any included infrastructure as a separate scope extension. |  |\n| `boundary_same_category_input` | fresh or chilled cattle-meat input | Record a same-category intermediate once and link it to its upstream conforming process or dataset; do not recursively recreate upstream inventory. |  |\n| `boundary_transport` | transport | Exclude post-gate distribution; include and disclose inter-site transport between included foreground facilities. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live cattle accepted at the slaughter facility gate, with live mass, cattle class where known, supplier or origin, time, and inbound holding declared |\n| starting_condition_role | Upstream anchor for the slaughter-and-dressing foreground route |\n| product_classification_scope | CPC 3.0 code 21111, limited to cattle meat leaving the facility fresh or chilled |\n| recursive_input_rule | Record incoming fresh or chilled cattle meat as a linked same-category product input and do not expand it recursively within the receiving process |\n| upstream_dataset_requirement | Link live cattle to an applicable cattle-production dataset and disclose production system, live-mass basis, geography, time, and inbound transport treatment |\n| disclosure | Declare starting gate, product qualifiers, included stages, inter-site movements, and every extension or exclusion |\n\n"
@@ -1192,11 +1211,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4959
+              offset: 4963
               line: 63
               column: 1
             end:
-              offset: 4980
+              offset: 4984
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -1212,16 +1231,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33757"
+    - unit_id: "normative_33835"
       family: "allocation"
       span:
         start:
-          offset: 33757
-          line: 773
+          offset: 33835
+          line: 775
           column: 1
         end:
-          offset: 35006
-          line: 783
+          offset: 35084
+          line: 785
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_preserve_multi_output` | slaughter, dressing, cutting, and trimming | Preserve cattle meat, hides, edible offal, recovered fat, and other transferred co-products as measured outputs; do not pre-allocate the core foreground inventory. | `mass-balance-identity` |\n| `allocation_subdivide_first` | separable downstream operations | Subdivide independently measured chilling, cutting, packaging, holding, and treatment operations before considering allocation. |  |\n| `allocation_product_waste_status` | residual materials | Treat a material as product only when reporting-period records prove beneficial-use transfer; otherwise report it by actual waste treatment route. |  |\n| `allocation_single_output_projection` | downstream study | Apply any study-specific single-output allocation outside the unallocated core dataset and disclose method, formula, co-products, factor inputs, time and geography, and sensitivity. |  |\n| `allocation_no_avoided_burden_default` | co-products and wastes | Do not apply avoided-product or avoided-treatment credits by default; declare them only as a separate consequential extension. |  |\n\n"
       headings:
@@ -1240,12 +1259,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33757
-              line: 773
+              offset: 33835
+              line: 775
               column: 1
             end:
-              offset: 33797
-              line: 773
+              offset: 33875
+              line: 775
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1260,16 +1279,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42836"
+    - unit_id: "normative_43686"
       family: "validation"
       span:
         start:
-          offset: 42836
-          line: 824
+          offset: 43686
+          line: 826
           column: 1
         end:
-          offset: 45102
-          line: 842
+          offset: 45952
+          line: 844
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product category | Fail when the reference product is not cattle meat in the declared fresh or chilled state or is an excluded product. | `unsd-cpc-3-21111` |\n| `validation_reference_flow` | reference flow | Require 1 kg net product using the declared Beef, Mass, Units of mass, and kg identities; packaging mass is separate. |  |\n| `validation_qualifiers` | metadata | Require thermal state, product form, cattle class where known, grade, bone status, packaging state, temperature, gate, route, and period. |  |\n| `validation_boundary` | system boundary | Require live cattle at the slaughter gate unless a downstream process explicitly uses a linked same-category input. |  |\n| `validation_processes` | process map | Require slaughter and dressing and every conditional process whose condition occurred. | `tiangong-beef-slaughter-process` |\n| `validation_recursive_input` | same-category input | Require one upstream link and prohibit recursive duplication. |  |\n| `validation_mass_balance` | each process | Require measured inputs, products, co-products, wastes, and releases to reconcile and explain every non-zero difference. | `mass-balance-identity` |\n| `validation_multi_output` | allocation | Require explicit co-product outputs and reject allocation factors embedded in core foreground amounts. |  |\n| `validation_inventory_coverage` | included operations | Require applicable utilities, sanitation, packaging, wastewater, residues, and direct releases or an evidence-backed not-applicable declaration. |  |\n| `validation_refrigeration` | chilling and holding | Require temperature/time records and equipment-specific refrigerant accounting. |  |\n| `validation_protocol_links` | collected or calculated rows | Require a declared collection protocol with raw fields and quality evidence. |  |\n| `validation_evidence` | ranges and factors | Treat reasoned-estimate ranges as candidate QA screens only; publication-critical factors and ranges require reviewed evidence. |  |\n| `validation_dataset_profile` | downstream use | Preserve gate, multi-output status, route, qualifiers, upstream link, quality disclosure, and exclusions. |  |\n\n"
       headings:
@@ -1288,12 +1307,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42836
-              line: 824
+              offset: 43686
+              line: 826
               column: 1
             end:
-              offset: 42858
-              line: 824
+              offset: 43708
+              line: 826
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1312,363 +1331,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 5053
+          offset: 5057
           line: 67
           column: 1
         end:
-          offset: 5372
+          offset: 5376
           line: 67
           column: 320
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_required_and_conditional_stages"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 5373
+          offset: 5377
           line: 68
           column: 1
         end:
-          offset: 5655
+          offset: 5659
           line: 68
           column: 283
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_utilities_and_releases"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 5656
+          offset: 5660
           line: 69
           column: 1
         end:
-          offset: 5889
+          offset: 5893
           line: 69
           column: 234
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 5890
+          offset: 5894
           line: 70
           column: 1
         end:
-          offset: 6040
+          offset: 6044
           line: 70
           column: 151
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_same_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 6041
+          offset: 6045
           line: 71
           column: 1
         end:
-          offset: 6265
+          offset: 6269
           line: 71
           column: 225
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_transport"
       identity_kind: "explicit"
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 6266
+          offset: 6270
           line: 72
           column: 1
         end:
-          offset: 6421
+          offset: 6425
           line: 72
           column: 156
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_preserve_multi_output"
       identity_kind: "explicit"
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 33870
-          line: 777
+          offset: 33948
+          line: 779
           column: 1
         end:
-          offset: 34145
-          line: 777
+          offset: 34223
+          line: 779
           column: 276
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 34146
-          line: 778
+          offset: 34224
+          line: 780
           column: 1
         end:
-          offset: 34345
-          line: 778
+          offset: 34423
+          line: 780
           column: 200
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_product_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 34346
-          line: 779
+          offset: 34424
+          line: 781
           column: 1
         end:
-          offset: 34556
-          line: 779
+          offset: 34634
+          line: 781
           column: 211
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_single_output_projection"
       identity_kind: "explicit"
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 34557
-          line: 780
+          offset: 34635
+          line: 782
           column: 1
         end:
-          offset: 34804
-          line: 780
+          offset: 34882
+          line: 782
           column: 248
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_avoided_burden_default"
       identity_kind: "explicit"
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 34805
-          line: 781
+          offset: 34883
+          line: 783
           column: 1
         end:
-          offset: 35004
-          line: 781
+          offset: 35082
+          line: 783
           column: 200
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 42931
-          line: 828
+          offset: 43781
+          line: 830
           column: 1
         end:
-          offset: 43115
-          line: 828
+          offset: 43965
+          line: 830
           column: 185
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43116
-          line: 829
+          offset: 43966
+          line: 831
           column: 1
         end:
-          offset: 43287
-          line: 829
+          offset: 44137
+          line: 831
           column: 172
     - pointer: "/validation_rules/2"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43288
-          line: 830
+          offset: 44138
+          line: 832
           column: 1
         end:
-          offset: 43469
-          line: 830
+          offset: 44319
+          line: 832
           column: 182
     - pointer: "/validation_rules/3"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43470
-          line: 831
+          offset: 44320
+          line: 833
           column: 1
         end:
-          offset: 43634
-          line: 831
+          offset: 44484
+          line: 833
           column: 165
     - pointer: "/validation_rules/4"
       rule_id: "validation_processes"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43635
-          line: 832
+          offset: 44485
+          line: 834
           column: 1
         end:
-          offset: 43800
-          line: 832
+          offset: 44650
+          line: 834
           column: 166
     - pointer: "/validation_rules/5"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43801
-          line: 833
+          offset: 44651
+          line: 835
           column: 1
         end:
-          offset: 43922
-          line: 833
+          offset: 44772
+          line: 835
           column: 122
     - pointer: "/validation_rules/6"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 43923
-          line: 834
+          offset: 44773
+          line: 836
           column: 1
         end:
-          offset: 44116
-          line: 834
+          offset: 44966
+          line: 836
           column: 194
     - pointer: "/validation_rules/7"
       rule_id: "validation_multi_output"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44117
-          line: 835
+          offset: 44967
+          line: 837
           column: 1
         end:
-          offset: 44267
-          line: 835
+          offset: 45117
+          line: 837
           column: 151
     - pointer: "/validation_rules/8"
       rule_id: "validation_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44268
-          line: 836
+          offset: 45118
+          line: 838
           column: 1
         end:
-          offset: 44475
-          line: 836
+          offset: 45325
+          line: 838
           column: 208
     - pointer: "/validation_rules/9"
       rule_id: "validation_refrigeration"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44476
-          line: 837
+          offset: 45326
+          line: 839
           column: 1
         end:
-          offset: 44614
-          line: 837
+          offset: 45464
+          line: 839
           column: 139
     - pointer: "/validation_rules/10"
       rule_id: "validation_protocol_links"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44615
-          line: 838
+          offset: 45465
+          line: 840
           column: 1
         end:
-          offset: 44759
-          line: 838
+          offset: 45609
+          line: 840
           column: 145
     - pointer: "/validation_rules/11"
       rule_id: "validation_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44760
-          line: 839
+          offset: 45610
+          line: 841
           column: 1
         end:
-          offset: 44939
-          line: 839
+          offset: 45789
+          line: 841
           column: 180
     - pointer: "/validation_rules/12"
       rule_id: "validation_dataset_profile"
       identity_kind: "explicit"
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 44940
-          line: 840
+          offset: 45790
+          line: 842
           column: 1
         end:
-          offset: 45100
-          line: 840
+          offset: 45950
+          line: 842
           column: 161
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 4959
+          offset: 4963
           line: 63
           column: 1
         end:
-          offset: 4980
+          offset: 4984
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4959"
+      unit_id: "normative_4963"
       source_span:
         start:
-          offset: 6449
+          offset: 6453
           line: 76
           column: 1
         end:
-          offset: 7373
+          offset: 7377
           line: 83
           column: 132
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33757"
+      unit_id: "normative_33835"
       source_span:
         start:
-          offset: 33757
-          line: 773
+          offset: 33835
+          line: 775
           column: 1
         end:
-          offset: 33797
-          line: 773
+          offset: 33875
+          line: 775
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42836"
+      unit_id: "normative_43686"
       source_span:
         start:
-          offset: 42836
-          line: 824
+          offset: 43686
+          line: 826
           column: 1
         end:
-          offset: 42858
-          line: 824
+          offset: 43708
+          line: 826
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1677,5 +1696,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8a2550c46108d4fef0ddbea1478fcfaa1670ab55f36eb8349d2dad7380afb5f1"
-  generated_content_sha256: "sha256:d489d907d70514afc9d2f5aa8ba7e904f2e9a9b52dcdb01a83ce16c150359222"
+    sha256: "sha256:33f90bc967af6437d75585280852d3d8f383d8fb41a83179fed14f4b60e9160c"
+  generated_content_sha256: "sha256:66eceb05a959e783651a26b6e4c6a42631a6dd8194b84e722e2e06488b15a1ce"

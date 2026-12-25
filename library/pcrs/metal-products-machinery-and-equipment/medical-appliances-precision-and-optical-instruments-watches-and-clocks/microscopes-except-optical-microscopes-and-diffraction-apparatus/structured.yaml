@@ -503,15 +503,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "final_acceptance_packaging"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or the verified as-built bill of materials. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_component_mass
       applies_to: "Component and subassembly rows"
@@ -547,6 +547,15 @@ dataset_production:
       inputs:
         - "cp_product_mass_acceptance records"
       output: "kg of accepted apparatus"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -640,7 +649,7 @@ data_sources:
     used_for: "Diffraction-apparatus architecture, enclosure, X-ray tube, optics, sample stage, detector, cooling configuration, and factory performance verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2d92b17033b06149efd7488f94fc4f3117c3d8a0e885d805075c028ddbcb2456"
+  source_sha256: "sha256:a731234cf7b95161e3959434af73a98d89f83432c1ec370b085fcbaa5bad36d0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5844"
@@ -739,16 +748,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28708"
+    - unit_id: "normative_29119"
       family: "validation"
       span:
         start:
-          offset: 28708
-          line: 392
+          offset: 29119
+          line: 391
           column: 1
         end:
-          offset: 30564
-          line: 405
+          offset: 30975
+          line: 404
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Confirm the Tiangong reference product UUID, Mass property, kg unit, CPC 48261 identity, and net mass of exactly one accepted apparatus. | `un-cpc-3-0-structure-2025` |\n| `val_bilingual_qualifiers` | Product metadata | Confirm all required qualifiers are populated and consistent with the declared electron-microscope or diffraction-apparatus route. | `thermo-fisher-talos-l120c-g2-2022`; `bruker-d8-advance-family` |\n| `val_inventory_atomicity` | Process inventory | Confirm each exchange is one concrete product, waste, or energy flow; reject combined utilities, component collections, packaging collections, and generic waste groupings. |  |\n| `val_route_exclusivity` | `electron_optical_column`; `xray_source_assembly` | Do not assign mutually exclusive route components together unless the delivered apparatus demonstrably contains both functions and the product description explains them. |  |\n| `val_electricity_separation` | Electricity rows | Confirm non-overlapping meter intervals or an auditable split of one total and conversion from kWh to MJ. |  |\n| `val_cleaning_balance` | Conditional precision cleaning | Reconcile water input to wastewater, retained water, evaporation, and other measured outputs; classify hazardous wastewater with a different exact flow. |  |\n| `val_mass_and_packaging` | Reference product and packaging | Confirm reference product mass excludes pallet, foam, and separately supplied spares, while all dispatched packaging is reported as separate atomic exchanges. |  |\n| `val_unresolved_uuid` | UUID-empty rows | Keep UUID empty and manifest unresolved record present until a public state-100 candidate passes semantic, classification, state, property, and unit review. |  |\n\n"
       headings:
@@ -767,12 +776,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28708
-              line: 392
+              offset: 29119
+              line: 391
               column: 1
             end:
-              offset: 28730
-              line: 392
+              offset: 29141
+              line: 391
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -882,106 +891,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 28803
-          line: 396
+          offset: 29214
+          line: 395
           column: 1
         end:
-          offset: 29017
-          line: 396
+          offset: 29428
+          line: 395
           column: 215
     - pointer: "/validation_rules/1"
       rule_id: "val_bilingual_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 29018
-          line: 397
+          offset: 29429
+          line: 396
           column: 1
         end:
-          offset: 29266
-          line: 397
+          offset: 29677
+          line: 396
           column: 249
     - pointer: "/validation_rules/2"
       rule_id: "val_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 29267
-          line: 398
+          offset: 29678
+          line: 397
           column: 1
         end:
-          offset: 29493
-          line: 398
+          offset: 29904
+          line: 397
           column: 227
     - pointer: "/validation_rules/3"
       rule_id: "val_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 29494
-          line: 399
+          offset: 29905
+          line: 398
           column: 1
         end:
-          offset: 29748
-          line: 399
+          offset: 30159
+          line: 398
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "val_electricity_separation"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 29749
-          line: 400
+          offset: 30160
+          line: 399
           column: 1
         end:
-          offset: 29911
-          line: 400
+          offset: 30322
+          line: 399
           column: 163
     - pointer: "/validation_rules/5"
       rule_id: "val_cleaning_balance"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 29912
-          line: 401
+          offset: 30323
+          line: 400
           column: 1
         end:
-          offset: 30129
-          line: 401
+          offset: 30540
+          line: 400
           column: 218
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 30130
-          line: 402
+          offset: 30541
+          line: 401
           column: 1
         end:
-          offset: 30356
-          line: 402
+          offset: 30767
+          line: 401
           column: 227
     - pointer: "/validation_rules/7"
       rule_id: "val_unresolved_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 30357
-          line: 403
+          offset: 30768
+          line: 402
           column: 1
         end:
-          offset: 30562
-          line: 403
+          offset: 30973
+          line: 402
           column: 206
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1022,15 +1031,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28708"
+      unit_id: "normative_29119"
       source_span:
         start:
-          offset: 28708
-          line: 392
+          offset: 29119
+          line: 391
           column: 1
         end:
-          offset: 28730
-          line: 392
+          offset: 29141
+          line: 391
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1039,5 +1048,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2d92b17033b06149efd7488f94fc4f3117c3d8a0e885d805075c028ddbcb2456"
-  generated_content_sha256: "sha256:c8f1b080faf890a60b63b747bf1ea6297ff23ec33bf3075c533d7750dae7f803"
+    sha256: "sha256:a731234cf7b95161e3959434af73a98d89f83432c1ec370b085fcbaa5bad36d0"
+  generated_content_sha256: "sha256:74029035f11d609d87ddd7cdb1bd5b8de11b95c59f0ef7ea9924fc43903dd6f6"

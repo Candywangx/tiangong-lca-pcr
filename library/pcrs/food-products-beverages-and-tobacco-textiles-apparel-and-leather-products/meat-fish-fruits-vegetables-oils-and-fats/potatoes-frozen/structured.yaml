@@ -691,7 +691,7 @@ process_inventory:
           flow_ref:
             uuid: "cca3d996-be28-4f23-915d-6432bd1bdac3"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net mass of conforming frozen potato product at the declared factory gate after the represented storage period. Measurement basis — fixed reference output of 1 kg net dispatch-ready frozen potato product. Use dispatch_ready_product_output after the represented storage period. Reconcile frozen_potatoes_output before storage to dispatched net product and documented losses. Count the released product once."
+          description: "Record the net mass of conforming frozen potato product at the declared factory gate after the represented storage period. Measurement basis — fixed reference output of 1 kg net dispatch-ready frozen potato product. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -984,6 +984,16 @@ dataset_production:
         - "net product mass"
       output: "kg packaging material per reference flow"
       source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use dispatch_ready_product_output after the represented storage period. Reconcile frozen_potatoes_output before storage to dispatched net product and documented losses. Count the released product once."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: data_quality_1
       applies_to: "product identity and scope"
@@ -1059,7 +1069,7 @@ data_sources:
     used_for: "Life-cycle inventory completeness, representative and verifiable data, allocation disclosure, dataset quality, and downstream-use controls"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:84fb8e66a66920e92569b04f42d2ab4a943be5603da729a5d9cfec4f15904a8e"
+  source_sha256: "sha256:d9f20e81759979b08658da2701cca4eead52011b592db6660fce20f8d198491b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6341"
@@ -1110,15 +1120,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35764"
+    - unit_id: "normative_35691"
       family: "allocation"
       span:
         start:
-          offset: 35764
+          offset: 35691
           line: 692
           column: 1
         end:
-          offset: 37176
+          offset: 37103
           line: 701
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | shared foreground operations | Avoid allocation where practicable by subdividing uncooked and cooked routes, freezing lines, package formats, and storage periods, and by directly metering their material and energy use. | `eu-pef-2021-2279` |\n| `allocation_rule_2` | potato residues and saleable secondary outputs | First classify each output as reference product, saleable co-product, recoverable material, or waste and maintain a reconciled mass balance. Do not assign zero burden to a saleable output without justification. | `eu-pef-2021-2279` |\n| `allocation_rule_3` | unavoidable shared burdens | Use a physical causal driver such as measured mass, equipment time, thermal load, or occupied mass-time when subdivision is not possible. Use economic allocation only when no defensible physical relation exists, and disclose prices, reference period, shares, and a sensitivity check. | `eu-pef-2021-2279` |\n| `allocation_rule_4` | recycling, recovery, and avoided products | Keep collection and treatment burdens within the declared boundary and apply any recycling or substitution credit only in the downstream model under one disclosed method; do not count both a recovered-material output and an avoided-product credit in the foreground dataset. | `eu-pef-2021-2279` |\n\n"
@@ -1138,11 +1148,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35764
+              offset: 35691
               line: 692
               column: 1
             end:
-              offset: 35804
+              offset: 35731
               line: 692
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1158,16 +1168,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49507"
+    - unit_id: "normative_49807"
       family: "validation"
       span:
         start:
-          offset: 49507
-          line: 743
+          offset: 49807
+          line: 744
           column: 1
         end:
-          offset: 51420
-          line: 754
+          offset: 51720
+          line: 755
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference flow and identity | Confirm the canonical PCR id, product-flow UUID, Mass UUID, Units of mass UUID, kg reference unit, 1 kg net reference amount, and all required qualifiers; reject mashed, fried, chipped, fat-precooked, or otherwise prepared products. | `un-cpc-3-0-21313` |\n| `validation_rule_2` | route and process coverage | Require preparation, freezing and packaging, and declared factory storage; require cooking-conditioning only for boiled or steamed product, and confirm that route-specific inventories or production-weighted aggregation are used. | `un-cpc-3-0-21313`; `codex-cxc-8-1976` |\n| `validation_rule_3` | mass balance | Check that raw-potato inputs, intermediate transfers, final output, residues, losses, wastewater-related mass where material, and inventory changes reconcile; report any unexplained difference and do not silently force closure. |  |\n| `validation_rule_4` | cold-chain inventory | Confirm that freezing and storage electricity or purchased cooling, declared storage duration, temperature records, defrosting where material, refrigerant species and losses, and frozen-product losses are included or explicitly justified as zero or unavailable. | `codex-cxc-8-1976` |\n| `validation_rule_5` | allocation and completeness | Confirm that shared burdens use subdivision, direct metering, or a disclosed causal driver; verify allocation shares sum to one and that no recycling or substitution benefit is double counted. | `eu-pef-2021-2279` |\n| `validation_rule_6` | evidence readiness | Report unresolved Tiangong inventory-flow UUIDs, missing collection coverage, and every retained `reasoned_estimate`; candidate guidance is inconclusive for publication until those issues are resolved or explicitly accepted through review. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1186,12 +1196,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49507
-              line: 743
+              offset: 49807
+              line: 744
               column: 1
             end:
-              offset: 49529
-              line: 743
+              offset: 49829
+              line: 744
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1275,132 +1285,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35691"
       source_span:
         start:
-          offset: 35877
+          offset: 35804
           line: 696
           column: 1
         end:
-          offset: 36142
+          offset: 36069
           line: 696
           column: 266
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35691"
       source_span:
         start:
-          offset: 36143
+          offset: 36070
           line: 697
           column: 1
         end:
-          offset: 36449
+          offset: 36376
           line: 697
           column: 307
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35691"
       source_span:
         start:
-          offset: 36450
+          offset: 36377
           line: 698
           column: 1
         end:
-          offset: 36809
+          offset: 36736
           line: 698
           column: 360
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_35764"
+      unit_id: "normative_35691"
       source_span:
         start:
-          offset: 36810
+          offset: 36737
           line: 699
           column: 1
         end:
-          offset: 37174
+          offset: 37101
           line: 699
           column: 365
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 49602
-          line: 747
+          offset: 49902
+          line: 748
           column: 1
         end:
-          offset: 49911
-          line: 747
+          offset: 50211
+          line: 748
           column: 310
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 49912
-          line: 748
+          offset: 50212
+          line: 749
           column: 1
         end:
-          offset: 50236
-          line: 748
+          offset: 50536
+          line: 749
           column: 325
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 50237
-          line: 749
+          offset: 50537
+          line: 750
           column: 1
         end:
-          offset: 50508
-          line: 749
+          offset: 50808
+          line: 750
           column: 272
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 50509
-          line: 750
+          offset: 50809
+          line: 751
           column: 1
         end:
-          offset: 50840
-          line: 750
+          offset: 51140
+          line: 751
           column: 332
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 50841
-          line: 751
+          offset: 51141
+          line: 752
           column: 1
         end:
-          offset: 51110
-          line: 751
+          offset: 51410
+          line: 752
           column: 270
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 51111
-          line: 752
+          offset: 51411
+          line: 753
           column: 1
         end:
-          offset: 51418
-          line: 752
+          offset: 51718
+          line: 753
           column: 308
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1429,27 +1439,27 @@ normative_context:
           column: 264
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35764"
+      unit_id: "normative_35691"
       source_span:
         start:
-          offset: 35764
+          offset: 35691
           line: 692
           column: 1
         end:
-          offset: 35804
+          offset: 35731
           line: 692
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49507"
+      unit_id: "normative_49807"
       source_span:
         start:
-          offset: 49507
-          line: 743
+          offset: 49807
+          line: 744
           column: 1
         end:
-          offset: 49529
-          line: 743
+          offset: 49829
+          line: 744
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1458,5 +1468,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:84fb8e66a66920e92569b04f42d2ab4a943be5603da729a5d9cfec4f15904a8e"
-  generated_content_sha256: "sha256:a4cab18fa3a93f21f6df8bd6632023ec8d5a4ef8286c100654469cae4e60b5bd"
+    sha256: "sha256:d9f20e81759979b08658da2701cca4eead52011b592db6660fce20f8d198491b"
+  generated_content_sha256: "sha256:348723a40ba6ae1725b02dcb6e648a2e3eea5dd287396cbd8d85eb1d2170ba36"

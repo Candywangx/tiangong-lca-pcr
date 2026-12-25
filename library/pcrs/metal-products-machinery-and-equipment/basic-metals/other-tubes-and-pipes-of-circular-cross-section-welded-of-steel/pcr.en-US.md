@@ -407,8 +407,6 @@ Source basis — per kg coated conforming pipe output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -425,6 +423,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_water_mass` | water recorded by volume | water mass = metered volume × measured or justified density at the recorded condition; retain volume and density | water volume; density | kg process water |  |
 | `calc_direct_co2` | direct natural-gas combustion | direct fossil CO2 = recorded gas activity × disclosed fuel-specific factor × oxidation fraction; do not add upstream supply-chain CO2 | gas activity; factor; oxidation fraction | kg direct fossil CO2 |  |
 | `calc_zinc_balance` | galvanizing zinc input | net zinc attributed = receipts + opening bath stock - closing bath stock - separately measured residues, with allocation to the campaign disclosed | zinc receipts; stocks; residues; campaign allocation driver | kg zinc metal | `eu-fmp-bref-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

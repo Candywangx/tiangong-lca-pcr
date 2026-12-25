@@ -827,6 +827,15 @@ dataset_production:
       output: "allocated inventory by output"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_01_identity_traceability
       applies_to: "All product lots"
@@ -936,7 +945,7 @@ data_sources:
     used_for: "System-boundary completeness, primary-data quality, allocation hierarchy, shared-service treatment, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8b0df11ab43290fc195b6ce957a1c8926d02044d421b04fc1ae67ae7c296a1b4"
+  source_sha256: "sha256:9cdb5e304af5ffdb46f5f6d9dc7296f791d5e5ac09e6c7b649614b90f3819973"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6364"
@@ -1035,16 +1044,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40080"
+    - unit_id: "normative_40377"
       family: "validation"
       span:
         start:
-          offset: 40080
-          line: 586
+          offset: 40377
+          line: 585
           column: 1
         end:
-          offset: 42858
-          line: 601
+          offset: 43155
+          line: 600
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_01_reference_identity` | Reference flow | Require exactly 1 kg net target-product mass, product flow UUID `a9f77412-4b2a-4d64-b893-7356d0173ed0`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `unsd-cpc-v3-2025` |\n| `val_02_qualifiers` | Reference product metadata | Fail completeness when species or taxon, origin route, presentation, received state, glaze status, packaging, freezing route, storage duration, dispatch condition, geography, or production period is absent. | `unsd-cpc-v3-2025`; `codex-cxc-52-2003` |\n| `val_03_net_mass` | Product amount | Check that packaging, removable glaze, free water, pallets, and transport containers are excluded from the reference amount and that gross-to-net calculation inputs reconcile. | `codex-cxc-52-2003`; `codex-cxs-190-1995` |\n| `val_04_process_coverage` | Foreground boundary | Require reception, applicable preparation, actual freezing or explicit already-frozen starting condition, applicable glazing and packaging, frozen storage, and dispatch; require reasons for every omitted conditional process. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `val_05_cold_chain` | Frozen product validity | Require freezing-completion and storage time-temperature records, excursion and corrective-action disclosure, and a frozen condition at the declared dispatch gate. | `codex-cxc-52-2003` |\n| `val_06_balances` | Mass, water, and energy data | Require lot mass reconciliation, water and ice separation, carrier-specific energy totals, allocation of shared utilities, and quantified unexplained balance gaps. | `eu-pef-2021-2279` |\n| `val_07_allocation` | Co-products and shared services | Require the allocation hierarchy, selected driver, co-product or waste classification, price period when economic fallback is used, and sensitivity disclosure for material allocation choices. | `eu-pef-2021-2279` |\n| `val_08_refrigerants` | Refrigeration | Require refrigerant chemical identity and reconciled service records; reject treating the full equipment charge as an emission and flag unassigned confirmed losses. |  |\n| `val_09_reasoned_estimates` | Provisional ranges | Identify every `reasoned_estimate`, require justification and replacement status, and flag values outside a QA range for investigation rather than automatic substitution. |  |\n| `val_10_food_safety_context` | Product validity | Require the applicable hygiene, hazard-control, water-suitability, glaze or net-content, packaging-integrity, and lot-traceability evidence; report that PCR validation is not food-safety certification. | `codex-cxc-52-2003`; `codex-cxs-190-1995` |\n\n"
       headings:
@@ -1063,12 +1072,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40080
-              line: 586
+              offset: 40377
+              line: 585
               column: 1
             end:
-              offset: 40102
-              line: 586
+              offset: 40399
+              line: 585
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1217,132 +1226,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_01_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 40175
-          line: 590
+          offset: 40472
+          line: 589
           column: 1
         end:
-          offset: 40478
-          line: 590
+          offset: 40775
+          line: 589
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "val_02_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 40479
-          line: 591
+          offset: 40776
+          line: 590
           column: 1
         end:
-          offset: 40782
-          line: 591
+          offset: 41079
+          line: 590
           column: 304
     - pointer: "/validation_rules/2"
       rule_id: "val_03_net_mass"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 40783
-          line: 592
+          offset: 41080
+          line: 591
           column: 1
         end:
-          offset: 41043
-          line: 592
+          offset: 41340
+          line: 591
           column: 261
     - pointer: "/validation_rules/3"
       rule_id: "val_04_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 41044
-          line: 593
+          offset: 41341
+          line: 592
           column: 1
         end:
-          offset: 41364
-          line: 593
+          offset: 41661
+          line: 592
           column: 321
     - pointer: "/validation_rules/4"
       rule_id: "val_05_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 41365
-          line: 594
+          offset: 41662
+          line: 593
           column: 1
         end:
-          offset: 41602
-          line: 594
+          offset: 41899
+          line: 593
           column: 238
     - pointer: "/validation_rules/5"
       rule_id: "val_06_balances"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 41603
-          line: 595
+          offset: 41900
+          line: 594
           column: 1
         end:
-          offset: 41842
-          line: 595
+          offset: 42139
+          line: 594
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "val_07_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 41843
-          line: 596
+          offset: 42140
+          line: 595
           column: 1
         end:
-          offset: 42115
-          line: 596
+          offset: 42412
+          line: 595
           column: 273
     - pointer: "/validation_rules/7"
       rule_id: "val_08_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 42116
-          line: 597
+          offset: 42413
+          line: 596
           column: 1
         end:
-          offset: 42327
-          line: 597
+          offset: 42624
+          line: 596
           column: 212
     - pointer: "/validation_rules/8"
       rule_id: "val_09_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 42328
-          line: 598
+          offset: 42625
+          line: 597
           column: 1
         end:
-          offset: 42556
-          line: 598
+          offset: 42853
+          line: 597
           column: 229
     - pointer: "/validation_rules/9"
       rule_id: "val_10_food_safety_context"
       identity_kind: "explicit"
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 42557
-          line: 599
+          offset: 42854
+          line: 598
           column: 1
         end:
-          offset: 42856
-          line: 599
+          offset: 43153
+          line: 598
           column: 300
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1383,15 +1392,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40080"
+      unit_id: "normative_40377"
       source_span:
         start:
-          offset: 40080
-          line: 586
+          offset: 40377
+          line: 585
           column: 1
         end:
-          offset: 40102
-          line: 586
+          offset: 40399
+          line: 585
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1400,5 +1409,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8b0df11ab43290fc195b6ce957a1c8926d02044d421b04fc1ae67ae7c296a1b4"
-  generated_content_sha256: "sha256:27fa67bce89db93702cb8b903cf2ead302c21794bcd283917f4e1579d463e47b"
+    sha256: "sha256:9cdb5e304af5ffdb46f5f6d9dc7296f791d5e5ac09e6c7b649614b90f3819973"
+  generated_content_sha256: "sha256:e0f5d6619fa6dc6b79ee092748888589c38fb4754addd2d7330277f30b4a40a8"

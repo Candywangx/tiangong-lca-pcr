@@ -1237,6 +1237,15 @@ dataset_production:
       output: "pollutant-specific kg"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_route_identity
       applies_to: "Entire package"
@@ -1347,7 +1356,7 @@ data_sources:
     used_for: "Moisture, yield, dust, packaging, storage, wastewater, and stage-closure formulas."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b02800632f5b6315274fa658c3607997fd8b383ec71a7412b6191869f476fb6"
+  source_sha256: "sha256:02334b105973cf9c03abc990377a8e2b66a65a3251d0b23d6ffebd652b30eae0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5009"
@@ -1446,16 +1455,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67791"
+    - unit_id: "normative_68088"
       family: "validation"
       span:
         start:
-          offset: 67791
-          line: 1288
+          offset: 68088
+          line: 1287
           column: 1
         end:
-          offset: 69869
-          line: 1301
+          offset: 70166
+          line: 1300
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require UUID `3955425f-128e-48d4-b46e-04bf9ee70c22`, name `Cinnamon (canella), processed`, CPC 3.0 `23925`, `Product flow`, and `Mass`. |  |\n| `validate_locked_route` | Process map | Fail if grinding, powder output, fuel-fired drying, steam, fumigation, irradiation, refrigeration, wet bark washing, or another species/product form is averaged into the dataset. | `boundary_locked_product_form`; `boundary_no_route_substitution` |\n| `validate_moisture_and_temperature` | Drying and release | Require dryer set point 45 °C and final moisture content ≤14% wet basis with batch-linked measurements. | `sri-lanka-cinnamon-postharvest`; `li-et-al-2024-cassia-drying`; `arifin-et-al-2021-koerintji` |\n| `validate_process_completeness` | Inventory | Require all five production processes and attributable sanitation; every process, row, direction, flow type, basis, unit, protocol, and quality-evidence field must be populated. |  |\n| `validate_atomic_flows_v1` | Inventory | Reject aggregate cards named energy, materials, chemicals, fuels, refrigerants, packaging, wastes, or emissions; preserve electricity uses, packaging materials, cleaning agents, wastewater, solid wastes, dust, and water emissions as atomic rows. |  |\n| `validate_no_other_flow_uuid` | Inventory | Fail if any row other than `reference_whole_cinnamon_bark` contains a flow UUID. Flow-property and unit-group UUIDs in the reference object are not flow UUIDs. |  |\n| `validate_mass_balance` | Receipt, drying, grading, packaging | Require nonnegative component masses and stage closure; investigate unexplained mass above 2% of stage input. | `mass-balance-identity` |\n| `validate_food_safety_records` | Receipt, drying, storage, sanitation | Require mould rejection, same-day or justified drying, moisture control, pest-protected storage, sanitation records, and traceable batch labels. | `codex-cxc-78-2017`; `codex-cxc-1-1969`; `unido-postharvest-spices-2006` |\n\n"
       headings:
@@ -1474,12 +1483,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67791
-              line: 1288
+              offset: 68088
+              line: 1287
               column: 1
             end:
-              offset: 67813
-              line: 1288
+              offset: 68110
+              line: 1287
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1602,106 +1611,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67886
-          line: 1292
+          offset: 68183
+          line: 1291
           column: 1
         end:
-          offset: 68077
-          line: 1292
+          offset: 68374
+          line: 1291
           column: 192
     - pointer: "/validation_rules/1"
       rule_id: "validate_locked_route"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 68078
-          line: 1293
+          offset: 68375
+          line: 1292
           column: 1
         end:
-          offset: 68367
-          line: 1293
+          offset: 68664
+          line: 1292
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "validate_moisture_and_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 68368
-          line: 1294
+          offset: 68665
+          line: 1293
           column: 1
         end:
-          offset: 68631
-          line: 1294
+          offset: 68928
+          line: 1293
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 68632
-          line: 1295
+          offset: 68929
+          line: 1294
           column: 1
         end:
-          offset: 68862
-          line: 1295
+          offset: 69159
+          line: 1294
           column: 231
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_flows_v1"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 68863
-          line: 1296
+          offset: 69160
+          line: 1295
           column: 1
         end:
-          offset: 69156
-          line: 1296
+          offset: 69453
+          line: 1295
           column: 294
     - pointer: "/validation_rules/5"
       rule_id: "validate_no_other_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 69157
-          line: 1297
+          offset: 69454
+          line: 1296
           column: 1
         end:
-          offset: 69367
-          line: 1297
+          offset: 69664
+          line: 1296
           column: 211
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 69368
-          line: 1298
+          offset: 69665
+          line: 1297
           column: 1
         end:
-          offset: 69571
-          line: 1298
+          offset: 69868
+          line: 1297
           column: 204
     - pointer: "/validation_rules/7"
       rule_id: "validate_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 69572
-          line: 1299
+          offset: 69869
+          line: 1298
           column: 1
         end:
-          offset: 69867
-          line: 1299
+          offset: 70164
+          line: 1298
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1742,15 +1751,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67791"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67791
-          line: 1288
+          offset: 68088
+          line: 1287
           column: 1
         end:
-          offset: 67813
-          line: 1288
+          offset: 68110
+          line: 1287
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1759,5 +1768,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b02800632f5b6315274fa658c3607997fd8b383ec71a7412b6191869f476fb6"
-  generated_content_sha256: "sha256:2ae0556067fadf76f9cc17cda60e8630e5cb5bcf4fe211569f315ad14ce369e1"
+    sha256: "sha256:02334b105973cf9c03abc990377a8e2b66a65a3251d0b23d6ffebd652b30eae0"
+  generated_content_sha256: "sha256:507cac3e91222ae48722a0aa46884728dd35c26677f5cc90345eea8b609c50d0"

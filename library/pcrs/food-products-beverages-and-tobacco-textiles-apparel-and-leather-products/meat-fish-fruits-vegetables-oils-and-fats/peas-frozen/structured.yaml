@@ -842,6 +842,23 @@ dataset_production:
       output: "kWh per kg reference flow"
       source_ids:
         - eu-jrc-fdm-bref-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "Product and reference flow"
@@ -946,7 +963,7 @@ data_sources:
     used_for: "Functional unit and reference flow, lifecycle inventory, upstream linkage, foreground completeness, allocation hierarchy, data quality and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cc8aba4e0b17465cce29023adc8b80ed6f18f0907d1178d71dd1408517f463ab"
+  source_sha256: "sha256:e2ff82ee7f0c35f5ded700a93d6e5f41b967a9730b9c3aa5fc3dac059e82a9eb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5900"
@@ -1045,15 +1062,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41784"
+    - unit_id: "normative_42252"
       family: "validation"
       span:
         start:
-          offset: 41784
+          offset: 42252
           line: 634
           column: 1
         end:
-          offset: 44447
+          offset: 44915
           line: 648
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail validation unless the reference output is exactly 1 kg net `Peas, frozen` with product-flow UUID `7ee41d34-76b1-42c5-8f39-c3cdae327118`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_product_scope` | Product identity | Fail validation when the product is not whole quick-frozen *Pisum sativum* peas or when excluded mixtures, seasonings or preservation routes are represented without a separate PCR decision. | `codex-cxs-320-2015`; `usda-frozen-peas-standard` |\n| `validate_required_qualifiers` | Dataset metadata | Fail validation when any required qualifier is missing, including presentation, quality specification, fresh-pea receipt state, freezing technology, release temperature, storage duration and packaging format. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_process_coverage` | Foreground boundary | Fail validation unless all four required processes and their linked mass, water, energy, waste, wastewater and direct-emission records are present, or a documented zero/not-applicable value is provided. | `eu-jrc-fdm-bref-2019` |\n| `validate_blanching` | Blanching process | Fail validation unless the blanching schedule and evidence of adequate enzyme-inactivation or equivalent declared quality outcome are retained. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_freezing_temperature` | Freezer exit and cold storage | Fail validation unless the product reaches -18 °C or colder at its thermal centre after stabilization and on-site storage records demonstrate maintenance at -18 °C or colder, subject only to declared competent-authority tolerances. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_mass_balance` | Pea inputs and outputs | Fail validation when the pea mass balance is absent or has an unexplained difference; the dataset shall disclose the balance result and disposition of rejects and rework. | `eu-pef-2021-2279` |\n| `validate_allocation` | Shared utilities and co-products | Fail validation when allocation is used without documenting why subdivision or system expansion was not applied, the causal relationship selected, all factors and the treatment of organic residues. | `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | Reasoned estimates | Treat every `reasoned_estimate` range as a non-binding screening guardrail. Fail publication review if any such range is used as the reported foreground amount without accepted supporting evidence. |  |\n\n"
@@ -1073,11 +1090,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41784
+              offset: 42252
               line: 634
               column: 1
             end:
-              offset: 41806
+              offset: 42274
               line: 634
               column: 23
           text: "## 9. Validation Rules"
@@ -1201,118 +1218,118 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 41879
+          offset: 42347
           line: 638
           column: 1
         end:
-          offset: 42195
+          offset: 42663
           line: 638
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42196
+          offset: 42664
           line: 639
           column: 1
         end:
-          offset: 42487
+          offset: 42955
           line: 639
           column: 292
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42488
+          offset: 42956
           line: 640
           column: 1
         end:
-          offset: 42795
+          offset: 43263
           line: 640
           column: 308
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42796
+          offset: 43264
           line: 641
           column: 1
         end:
-          offset: 43079
+          offset: 43547
           line: 641
           column: 284
     - pointer: "/validation_rules/4"
       rule_id: "validate_blanching"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43080
+          offset: 43548
           line: 642
           column: 1
         end:
-          offset: 43313
+          offset: 43781
           line: 642
           column: 234
     - pointer: "/validation_rules/5"
       rule_id: "validate_freezing_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43314
+          offset: 43782
           line: 643
           column: 1
         end:
-          offset: 43658
+          offset: 44126
           line: 643
           column: 345
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43659
+          offset: 44127
           line: 644
           column: 1
         end:
-          offset: 43905
+          offset: 44373
           line: 644
           column: 247
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43906
+          offset: 44374
           line: 645
           column: 1
         end:
-          offset: 44187
+          offset: 44655
           line: 645
           column: 282
     - pointer: "/validation_rules/8"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 44188
+          offset: 44656
           line: 646
           column: 1
         end:
-          offset: 44445
+          offset: 44913
           line: 646
           column: 258
   diagnostics:
@@ -1354,14 +1371,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41784"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 41784
+          offset: 42252
           line: 634
           column: 1
         end:
-          offset: 41806
+          offset: 42274
           line: 634
           column: 23
 projection_metadata:
@@ -1371,5 +1388,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cc8aba4e0b17465cce29023adc8b80ed6f18f0907d1178d71dd1408517f463ab"
-  generated_content_sha256: "sha256:ff355a3b85bf4da7e24d80f460c8d9006654f6fc22c2946c208dcfaca08ce739"
+    sha256: "sha256:e2ff82ee7f0c35f5ded700a93d6e5f41b967a9730b9c3aa5fc3dac059e82a9eb"
+  generated_content_sha256: "sha256:9c148fc53fbee26f54ad22c9af6e2f50ae3d0ea7b599707204213b3543803a56"

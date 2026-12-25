@@ -585,8 +585,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -611,6 +609,7 @@ sync_with: pcr.en-US.md
 | `calc_recycled_input` | 炼钢路线披露 | 外部再生料投入占比 =（外部消费前废钢 + 外部消费后废钢）/ 金属炉料总量 × 100；返回废钢另行报告，并说明任何替代性适用方法 | 外部消费前废钢；外部消费后废钢；金属炉料总量；返回废钢 | 质量百分比及类别披露 | `worldsteel-lci-methodology-2017` |
 | `calc_energy_conversion` | 燃料与过程气体 | 能量 = 实测质量或标准体积 × 有记录的低位发热量；厂内产生与消耗仅核对一次 | 燃料或气体数量；低位发热量；内部转移平衡 | 可归属能量 MJ | `worldsteel-lci-methodology-2017` |
 | `calc_direct_release` | 受监测排放 | 质量释放 = 匹配浓度 × 归一化干基或湿基烟气流量，或浓度 × 排水体积，并记录单位换算和运行时间 | 浓度；流量或排水体积；运行时间；测量基准 | 释放物质质量 kg | `eu-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

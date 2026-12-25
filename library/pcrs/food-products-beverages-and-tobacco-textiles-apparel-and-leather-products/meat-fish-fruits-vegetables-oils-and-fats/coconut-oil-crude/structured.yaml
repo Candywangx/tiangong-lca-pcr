@@ -894,6 +894,15 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and copra"
@@ -987,7 +996,7 @@ data_sources:
     used_for: "Allocation disclosure, data quality, representativeness, and sensitivity expectations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b6db437f914a9617009889d4047191dd63514ad0ec63f9640a6b34552129514c"
+  source_sha256: "sha256:09c43bf4038d08b1893990d14f130d0d6c4c5aac40219a4e60a72743dde311ea"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5299"
@@ -1086,16 +1095,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42710"
+    - unit_id: "normative_43007"
       family: "validation"
       span:
         start:
-          offset: 42710
-          line: 681
+          offset: 43007
+          line: 680
           column: 1
         end:
-          offset: 44935
-          line: 694
+          offset: 45232
+          line: 693
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require exactly 1 kg net output of Tiangong flow `8b18e824-f237-4a70-9127-ddabde706d15` with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and all required qualifiers. | `codex-cxs-210-1999` |\n| `validate_scope_route` | Process coverage | Require all required processes and require `solvent_oil_recovery` only when solvent extraction occurs; reject inclusion of refining inside the crude-oil unit process unless it is separately metered or allocated to a downstream dataset. | `eu-jrc-fdm-bref-2019` |\n| `validate_internal_transfers` | Process links | Require prepared copra, cake sent to extraction, and crude-oil intermediate inputs to reconcile with their corresponding outputs over the same lot or period. | `iso-14044-2006` |\n| `validate_material_balance` | Each process and whole mill | Require a disclosed mass-balance difference and investigation of unexplained losses; do not silently close the balance by changing the reference output or assigning the difference to air. | `iso-14044-2006` |\n| `validate_energy_water` | Utilities | Require carrier-specific energy, net make-up water, internal recirculation memo flows, and wastewater discharge to use consistent boundaries and conversions without double counting. | `eu-jrc-fdm-bref-2019` |\n| `validate_solvent_route` | Conditional solvent route | Require solvent identity and a reconciled balance covering make-up, inventories, recovered recycle, transfers, destruction, and measured releases; omission is an error when the route is included. | `eu-jrc-fdm-bref-2019` |\n| `validate_allocation` | Joint products and shared services | Require the allocation hierarchy, driver, values, period, factor sum, and sensitivity result to be disclosed whenever subdivision does not fully avoid allocation. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | QA guardrails | Flag values outside a provisional `reasoned_estimate` QA guardrail for review. Do not substitute the guardrail midpoint or treat the range as an allowed conformance interval. |  |\n\n"
       headings:
@@ -1114,12 +1123,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42710
-              line: 681
+              offset: 43007
+              line: 680
               column: 1
             end:
-              offset: 42732
-              line: 681
+              offset: 43029
+              line: 680
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1255,106 +1264,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 42805
-          line: 685
+          offset: 43102
+          line: 684
           column: 1
         end:
-          offset: 43098
-          line: 685
+          offset: 43395
+          line: 684
           column: 294
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_route"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 43099
-          line: 686
+          offset: 43396
+          line: 685
           column: 1
         end:
-          offset: 43407
-          line: 686
+          offset: 43704
+          line: 685
           column: 309
     - pointer: "/validation_rules/2"
       rule_id: "validate_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 43408
-          line: 687
+          offset: 43705
+          line: 686
           column: 1
         end:
-          offset: 43636
-          line: 687
+          offset: 43933
+          line: 686
           column: 229
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 43637
-          line: 688
+          offset: 43934
+          line: 687
           column: 1
         end:
-          offset: 43907
-          line: 688
+          offset: 44204
+          line: 687
           column: 271
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 43908
-          line: 689
+          offset: 44205
+          line: 688
           column: 1
         end:
-          offset: 44156
-          line: 689
+          offset: 44453
+          line: 688
           column: 249
     - pointer: "/validation_rules/5"
       rule_id: "validate_solvent_route"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 44157
-          line: 690
+          offset: 44454
+          line: 689
           column: 1
         end:
-          offset: 44436
-          line: 690
+          offset: 44733
+          line: 689
           column: 280
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 44437
-          line: 691
+          offset: 44734
+          line: 690
           column: 1
         end:
-          offset: 44703
-          line: 691
+          offset: 45000
+          line: 690
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 44704
-          line: 692
+          offset: 45001
+          line: 691
           column: 1
         end:
-          offset: 44933
-          line: 692
+          offset: 45230
+          line: 691
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1395,15 +1404,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42710"
+      unit_id: "normative_43007"
       source_span:
         start:
-          offset: 42710
-          line: 681
+          offset: 43007
+          line: 680
           column: 1
         end:
-          offset: 42732
-          line: 681
+          offset: 43029
+          line: 680
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1412,5 +1421,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b6db437f914a9617009889d4047191dd63514ad0ec63f9640a6b34552129514c"
-  generated_content_sha256: "sha256:f6bcba645c8c2936184917da0757176600be928be3a517bc4a3a32538cd3c939"
+    sha256: "sha256:09c43bf4038d08b1893990d14f130d0d6c4c5aac40219a4e60a72743dde311ea"
+  generated_content_sha256: "sha256:0af3b8e05e52896af59326b67091aa611f79669c715d68d3fda4a9b5f0b86071"

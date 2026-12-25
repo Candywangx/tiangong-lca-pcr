@@ -164,7 +164,7 @@ sync_with: pcr.en-US.md
 
 计量依据　根据参考流定义，恰好 1 kg 验收纱线净干质量。
 
-直接沉积或镀覆金属取 `metallized_yarn_output_coating`，金属单丝与基纱加捻或包缠取 `metallized_yarn_output_combination`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -308,8 +308,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -327,6 +325,8 @@ sync_with: pcr.en-US.md
 | `calc_metal_consumption` | 直接覆层金属投入 | 净金属投入 = 金属领用量 - 经核实的洁净金属退料；不得扣除随离开前景边界废物带走的金属 | 金属领用质量；洁净退料质量 | kg 净金属投入 | `ec-pef-2021-2279` |
 | `calc_batch_mass_balance` | 每条路线和报告期间 | 质量平衡差 = 材料投入总量 - 验收纱线输出 - 实测材料废物输出 - 经核实的洁净退料；调查并披露残差，不得强制设为零 | 基材和金属投入；验收输出；废物输出；洁净退料 | kg 及材料投入总量百分比 | `ec-pef-2021-2279` |
 | `calc_metal_mass_fraction` | 参考产品限定信息 | 金属质量分数 = 验收纱线中的实测金属质量 / 验收纱线净干质量，采用批次质量核对或有记录的产品组成测试 | 验收产品金属质量；验收纱线净干质量 | kg metal/kg yarn | `repon-mikucioniene-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 直接沉积或镀覆金属取 `metallized_yarn_output_coating`，金属单丝与基纱加捻或包缠取 `metallized_yarn_output_combination`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -1834,8 +1834,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1862,6 +1860,7 @@ status: candidate
 | `calc_combustion_emissions` | 每种热力燃料 | 将燃料特定实测组成或文件化排放因子应用于实测燃料用量；化石和生物源二氧化碳分开 | 分燃料用量；热值；排放因子或烟气结果 | 各项燃烧排放 | `eu-fdm-bref-2019` |
 | `calc_maturation_loss` | 熟成 | 乙醇损失 = 装桶酒精 + 添加酒精 − 出桶酒精 − 取样 − 文件化转移，并换算为乙醇质量 | 木桶/批次 LPA 记录 | 排放到空气的乙醇 | `eu-fdm-bref-2019` |
 | `calc_cask_pallet_reuse` | 可重复使用橡木桶和木托盘 | 分配质量 = 物品质量 × 损耗或一次服务份额 / 核实的寿命周转次数；披露分配约定 | 物品质量；周转次数；损耗；产品产量 | 分配的物品质量 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

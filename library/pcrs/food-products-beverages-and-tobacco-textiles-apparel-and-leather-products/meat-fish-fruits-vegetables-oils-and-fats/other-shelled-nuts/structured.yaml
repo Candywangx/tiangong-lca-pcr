@@ -756,6 +756,15 @@ dataset_production:
       output: "documented allocation factors and allocated inventory"
       source_ids:
         - eu-recommendation-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "every foreground data package"
@@ -844,7 +853,7 @@ data_sources:
     used_for: "Functional or declared unit, reference flow, supply-chain boundary disclosure, multifunctionality hierarchy, company-specific data, and data-quality dimensions; not nut process evidence."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:842b2925dee322092d01df783f4c66317b7c3774a77f84c4ff0323857442dde4"
+  source_sha256: "sha256:153676478666784f29c87bbd8c9e119a496e199a18a4bdbb0e7dc3dd9436dbce"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6387"
@@ -943,16 +952,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41221"
+    - unit_id: "normative_41518"
       family: "validation"
       span:
         start:
-          offset: 41221
-          line: 596
+          offset: 41518
+          line: 595
           column: 1
         end:
-          offset: 43464
-          line: 608
+          offset: 43761
+          line: 607
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Reject missing species, product state or classification evidence. Reject the apricot kernel UUID for other species. Require manual review if a product-specific flow remains unresolved. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `val_reference_flow` | reference product | Confirm exactly 1 kg net product on the declared moisture basis, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must be excluded. | `eu-recommendation-2021-2279-pef` |\n| `val_process_coverage` | foreground boundary | Confirm all four process-map entries are addressed, `shelling_separation` is included for in-shell receipt, and every omitted conditional operation has a documented product- and route-specific reason. | `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | each process and full route | Confirm aligned moisture and unit bases, reconcile product, co-product, waste, wastewater, emissions, and inventory change, and report every unexplained residual; this PCR supplies no invented acceptance tolerance. |  |\n| `val_allocation` | multifunctional processes | Confirm allocation was avoided where possible; otherwise verify the selected physical or economic relationship, input records, factor calculation, completeness, consistent application, and disclosure. | `eu-recommendation-2021-2279-pef` |\n| `val_almond_ddp06` | DDP-06 claims | Reject DDP-06 claims for apricot kernels or other non-almond products. For qualifying sweet whole almond kernels, route the assessment to the shelled almond PCR and verify the applicable treatment, moisture limit, quality, presentation and marking there. | `unece-ddp-06-almond-kernels-2024` |\n| `val_data_quality` | dataset release | Confirm lot traceability, measurement evidence, calibration, temporal coverage, site and technology coverage, linked upstream datasets, exclusions, and representativeness disclosure. An unresolved product-flow identity or missing major foreground record makes validation inconclusive. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -971,12 +980,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41221
-              line: 596
+              offset: 41518
+              line: 595
               column: 1
             end:
-              offset: 41243
-              line: 596
+              offset: 41540
+              line: 595
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1099,93 +1108,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 41316
-          line: 600
+          offset: 41613
+          line: 599
           column: 1
         end:
-          offset: 41586
-          line: 600
+          offset: 41883
+          line: 599
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 41587
-          line: 601
+          offset: 41884
+          line: 600
           column: 1
         end:
-          offset: 41886
-          line: 601
+          offset: 42183
+          line: 600
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 41887
-          line: 602
+          offset: 42184
+          line: 601
           column: 1
         end:
-          offset: 42204
-          line: 602
+          offset: 42501
+          line: 601
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 42205
-          line: 603
+          offset: 42502
+          line: 602
           column: 1
         end:
-          offset: 42477
-          line: 603
+          offset: 42774
+          line: 602
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 42478
-          line: 604
+          offset: 42775
+          line: 603
           column: 1
         end:
-          offset: 42765
-          line: 604
+          offset: 43062
+          line: 603
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "val_almond_ddp06"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 42766
-          line: 605
+          offset: 43063
+          line: 604
           column: 1
         end:
-          offset: 43098
-          line: 605
+          offset: 43395
+          line: 604
           column: 333
     - pointer: "/validation_rules/6"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 43099
-          line: 606
+          offset: 43396
+          line: 605
           column: 1
         end:
-          offset: 43462
-          line: 606
+          offset: 43759
+          line: 605
           column: 364
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1226,15 +1235,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41221"
+      unit_id: "normative_41518"
       source_span:
         start:
-          offset: 41221
-          line: 596
+          offset: 41518
+          line: 595
           column: 1
         end:
-          offset: 41243
-          line: 596
+          offset: 41540
+          line: 595
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1243,5 +1252,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:842b2925dee322092d01df783f4c66317b7c3774a77f84c4ff0323857442dde4"
-  generated_content_sha256: "sha256:2fafacbbfa386fb6f09ba677dfdb70d0767ec7923ac2e6a516ca2f82b0dbcb0a"
+    sha256: "sha256:153676478666784f29c87bbd8c9e119a496e199a18a4bdbb0e7dc3dd9436dbce"
+  generated_content_sha256: "sha256:be0727783826f82515d34e2569ffdf9b1989d346ac2b198402297e2824a5caa3"

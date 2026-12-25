@@ -248,7 +248,7 @@ Source basis — per production batch.
 
 Measurement basis — measured net mass of saleable lead plate.
 
-Use `out_lead_plate` only for plate. Match other declared forms to `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder` or `out_lead_flakes` respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Lead plate
 - Flow property / unit: Mass / kg
@@ -499,8 +499,6 @@ Source basis — per 1 kg saleable lead flakes.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -518,6 +516,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_normalize_mass` | all inventory rows | Divide the batch or period exchange by net saleable mass of the single declared form. | exchange; accepted product mass | exchange per kg reference product |  |
 | `calc_electricity_mj` | metered electricity | Multiply kWh by 3.6 and retain the original record. | electricity in kWh | electricity in MJ |  |
 | `calc_lead_balance` | lead-bearing flows | Compare lead in feed with lead in product, outbound residues, and releases; investigate rather than force-close the residual. | masses and lead fractions | disclosed lead-balance residual |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `out_lead_plate` only for plate. Match other declared forms to `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder` or `out_lead_flakes` respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

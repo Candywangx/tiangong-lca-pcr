@@ -212,7 +212,7 @@ Source basis — per hot-forming production batch.
 
 Measurement basis — measured conforming net output mass.
 
-Use `reference_product` for hot-finished tubes sold directly. If further processed, use `ht_finished_tube` after separate heat treatment or `cf_finished_tube` after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Other tubes and pipes, of circular cross-section, seamless; UUID unresolved
 - Flow property / unit: Mass / kg
@@ -564,8 +564,6 @@ Source basis — per 1,000 kg cold-finished conforming tube output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -594,6 +592,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_oil_consumed` | hot and cold rolling oil inputs | Consumed oil mass = issued oil - unused oil returned; oil recirculated within the same process is not a new input | stores issues; unused returns; batch output | kg oil per process output basis |  |
 | `calc_furnace_pollutant_mass` | direct furnace CO2 and nitrogen oxides | Use site-approved fuel carbon balance or concentration × dry-gas-flow × operating-time method; document units, oxygen correction, moisture basis, and process assignment | fuel and stack records | kg pollutant per process output basis | `ec-jrc-fmp-bref-2022` |
 | `calc_process_mass_balance` | each process | Reconcile input tube or billet mass with conforming tube output, segregated steel scrap, mill scale where applicable, and documented inventory change; investigate unexplained imbalance rather than forcing closure | material scale records; waste records; inventory change | documented mass-balance closure |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product` for hot-finished tubes sold directly. If further processed, use `ht_finished_tube` after separate heat treatment or `cf_finished_tube` after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

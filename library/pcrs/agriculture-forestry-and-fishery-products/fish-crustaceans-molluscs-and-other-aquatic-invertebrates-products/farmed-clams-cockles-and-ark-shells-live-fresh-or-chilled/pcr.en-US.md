@@ -50,7 +50,7 @@ Select one physical output for the declared route using the conditions on the li
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
-Product and gate — Process `landing_site_handling`, Outputs, Product flows, row `reference_product_output`
+Product and gate — Use `reference_product_output` after `landing_site_handling` or the saleable portion of `harvested_clams` for direct release at landing. Both use drained in-shell live weight.
 
 ## 4. Measurement and Unit Rules
 
@@ -530,7 +530,7 @@ Retain the actual medium-voltage delivery point. This UUID applies only to verif
 
 ###### Harvested live clams landed (`harvested_clams`)
 
-Harvested live clams are landed and transferred to landing-site handling. The quantity is obtained from landing weighing records.
+Weigh landed live clams before transfer to handling or direct release. For direct release reconcile the landing weight with the saleable dispatch weight.
 
 Source basis — per production cycle output.
 
@@ -703,7 +703,7 @@ The reference product leaves the landing-site gate live, fresh or chilled for fi
 
 Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow.
 
-Use `reference_product_output` for the lot dispatched at the landing site. For direct release at landing reconcile `harvested_clams` with the dispatched drained, in-shell weight, recording any rejects or losses. Count the released product once.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - Flow property / unit: Mass / kg
@@ -811,8 +811,6 @@ Source basis — per kg dispatched live, fresh or chilled clams.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -843,6 +841,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cr_electricity_unit_conversion` | electricity rows | electricity_MJ = electricity_kWh x 3.6 | metered electricity in kWh | electricity amount on an energy basis where the dataset requires it |  |
 | `cr_nutrient_balance` | `nutrient_n_exchange`; `nutrient_p_exchange` | net_nutrient_exchange = fertilizer_nutrient_input + influent_water_nutrient - harvested_biomass_nutrient - declared_sediment_retention; a negative result denotes net removal from the water and must be disclosed with its calculation inputs | fertilizer records; influent water nutrient tests; harvested biomass nutrient tests | net nitrogen or phosphorus exchange per kg reference product |  |
 | `cr_harvest_mass_closure` | `harvesting`; `landing_site_handling` | harvested_mass = dispatched_mass + grading_reject_mass + handling_mortality_mass; deviations beyond 10 percent must be explained in the data package | harvest yield records; dispatch records; reject records | reconciled harvest-to-dispatch mass closure |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | When landing_site_handling applies, use the dispatched mass of reference_product_output. Chilled or depurated lots require this step. For direct release at landing, use the saleable drained in-shell live weight from harvested_clams after reconciling rejects and losses. Count each released lot once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

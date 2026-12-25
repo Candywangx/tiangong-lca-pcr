@@ -4505,7 +4505,7 @@ Common wheat groats is recorded as one atomic output product exchange in this pr
 
 Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
 
-Use `final_common_wheat_groats` only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Common wheat groats
 - Flow property / unit: Mass / kg
@@ -7164,6 +7164,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `wastewater_load` | wastewater pollutants | pollutant load = measured discharge volume × representative measured concentration with unit conversion | flow volume; laboratory concentration; sampling period | pollutant mass by elementary flow | `eu-fdm-bat-2019-2031`, `eu-pef-2021-2279` |
 | `packaging_mass` | packaging | packaging mass = issued packaging stock - returned unused stock - verified clean reusable stock change | packaging issue and return records | consumed packaging mass by material | `eu-pef-2021-2279` |
 | `final_output_selection` | reference product | exactly one `final_<species>_<form>` row receives the batch net conforming mass; all other final rows are not applicable | product specification; release record; net mass | selected final-product mass | `un-cpc-3-2025`, `eu-pef-2021-2279` |
+| `calc_route_output` | Reference quantity and route selection | Use `final_common_wheat_groats` only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

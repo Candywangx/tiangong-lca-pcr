@@ -1778,6 +1778,15 @@ dataset_production:
         - all_mass_time_kg_h
       output: "cold-holding electricity attributable to the lot"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and all internal liver transfers"
@@ -1894,7 +1903,7 @@ data_sources:
     used_for: "Need for explicit coproduct allocation and comparison of wet-mass, economic, and biophysical allocation; evidence gap against transferring lamb factors to goat."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:229312f864214632f03c3ad19d1a5b5e8aaf9c09004969ac29fa4f456b010d53"
+  source_sha256: "sha256:c4d52c344eedbe6a36906b6da7c5762a9ca875eae6585cebbe1b267616df4b2d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7143"
@@ -1993,16 +2002,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_78254"
+    - unit_id: "normative_78538"
       family: "validation"
       span:
         start:
-          offset: 78254
-          line: 1396
+          offset: 78538
+          line: 1395
           column: 1
         end:
-          offset: 80705
-          line: 1411
+          offset: 80989
+          line: 1410
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail if species is not goat, tissue is not liver, state is not chilled, gallbladder removal or trimming specification is missing, package route differs without separate review, or the reference product UUID differs from `378f6bb6-a27a-41ef-890a-2243f652a9fc`. | `unsd-cpc3-21156` |\n| `validate_temperature` | Chilling and dispatch | Fail if final product has any recorded temperature above 3 °C, if dispatch temperature is below 0 °C, or if the time-temperature record is incomplete. | `eu-reg-853-2004`; `fao-who-cxc-58-2005` |\n| `validate_route_exclusivity` | Product route | Fail if fresh unchilled, frozen, or another organ route is averaged with this chilled whole-liver route. | `unsd-cpc3-21156` |\n| `validate_inspection_chain` | Evisceration and trimming | Fail if the liver cannot be linked to its carcass through post-mortem disposition or if condemned tissue enters edible output. | `eu-reg-853-2004`; `fao-small-ruminant-slaughter` |\n| `validate_atomic_flows` | Process inventory | Fail if an actual input or output is represented by a collection card such as energy, materials, chemicals, fuels, refrigerants, packaging, wastes, or emissions instead of one specific exchange per card. | `fao-who-cxc-58-2005` |\n| `validate_mass_balance` | Liver chain | Fail if an unexplained mass difference exceeds the facility's documented scale uncertainty and no corrective record closes the discrepancy. | `fao-small-ruminant-slaughter` |\n| `validate_effluent_gate` | Effluent inventory | Fail if the same wastewater or untreated pollutant mass is counted both as a waste flow to treatment and as a direct elementary emission. | `fao-small-ruminant-sanitation` |\n| `validate_refrigerant` | R717 systems | Fail if R717 additions are recorded without equipment-level balance, or if calculated loss is omitted from air emissions. | `fao-who-cxc-58-2005` |\n| `validate_allocation_sensitivity` | Joint slaughter burdens | Fail if joint burdens lack one declared primary allocation and both lot-specific wet-mass and economic sensitivity results, or if a lamb factor is used as an undisclosed goat default. | `lefeon-2020-slaughter-allocation` |\n| `validate_source_closure` | Evidence references | Fail if a source id used by a row or rule is absent from section 11, or if a listed source id is unused. |  |\n\n"
       headings:
@@ -2021,12 +2030,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 78254
-              line: 1396
+              offset: 78538
+              line: 1395
               column: 1
             end:
-              offset: 78276
-              line: 1396
+              offset: 78560
+              line: 1395
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2201,132 +2210,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 78349
-          line: 1400
+          offset: 78633
+          line: 1399
           column: 1
         end:
-          offset: 78681
-          line: 1400
+          offset: 78965
+          line: 1399
           column: 333
     - pointer: "/validation_rules/1"
       rule_id: "validate_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 78682
-          line: 1401
+          offset: 78966
+          line: 1400
           column: 1
         end:
-          offset: 78928
-          line: 1401
+          offset: 79212
+          line: 1400
           column: 247
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 78929
-          line: 1402
+          offset: 79213
+          line: 1401
           column: 1
         end:
-          offset: 79104
-          line: 1402
+          offset: 79388
+          line: 1401
           column: 176
     - pointer: "/validation_rules/3"
       rule_id: "validate_inspection_chain"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 79105
-          line: 1403
+          offset: 79389
+          line: 1402
           column: 1
         end:
-          offset: 79345
-          line: 1403
+          offset: 79629
+          line: 1402
           column: 241
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 79346
-          line: 1404
+          offset: 79630
+          line: 1403
           column: 1
         end:
-          offset: 79623
-          line: 1404
+          offset: 79907
+          line: 1403
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 79624
-          line: 1405
+          offset: 79908
+          line: 1404
           column: 1
         end:
-          offset: 79840
-          line: 1405
+          offset: 80124
+          line: 1404
           column: 217
     - pointer: "/validation_rules/6"
       rule_id: "validate_effluent_gate"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 79841
-          line: 1406
+          offset: 80125
+          line: 1405
           column: 1
         end:
-          offset: 80064
-          line: 1406
+          offset: 80348
+          line: 1405
           column: 224
     - pointer: "/validation_rules/7"
       rule_id: "validate_refrigerant"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 80065
-          line: 1407
+          offset: 80349
+          line: 1406
           column: 1
         end:
-          offset: 80254
-          line: 1407
+          offset: 80538
+          line: 1406
           column: 190
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 80255
-          line: 1408
+          offset: 80539
+          line: 1407
           column: 1
         end:
-          offset: 80541
-          line: 1408
+          offset: 80825
+          line: 1407
           column: 287
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_closure"
       identity_kind: "explicit"
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 80542
-          line: 1409
+          offset: 80826
+          line: 1408
           column: 1
         end:
-          offset: 80703
-          line: 1409
+          offset: 80987
+          line: 1408
           column: 162
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2367,15 +2376,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_78254"
+      unit_id: "normative_78538"
       source_span:
         start:
-          offset: 78254
-          line: 1396
+          offset: 78538
+          line: 1395
           column: 1
         end:
-          offset: 78276
-          line: 1396
+          offset: 78560
+          line: 1395
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2384,5 +2393,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:229312f864214632f03c3ad19d1a5b5e8aaf9c09004969ac29fa4f456b010d53"
-  generated_content_sha256: "sha256:eca493505a1f74caea169c9d36229f9c525bfdd08533df817266acda627418d3"
+    sha256: "sha256:c4d52c344eedbe6a36906b6da7c5762a9ca875eae6585cebbe1b267616df4b2d"
+  generated_content_sha256: "sha256:fac6c567fdbf8d73e97c08c23c5f62477bd82b24e09761ef76fba188e07c2b65"

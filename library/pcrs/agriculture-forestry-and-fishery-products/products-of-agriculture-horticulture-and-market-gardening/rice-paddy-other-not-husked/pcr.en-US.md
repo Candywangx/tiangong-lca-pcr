@@ -348,8 +348,6 @@ Calculation — `calc_lime_urea_co2_ipcc`. Source basis — 1,000 kg reference p
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -373,6 +371,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_lime_urea_co2_ipcc` | Lime and urea CO2 | Apply the selected IPCC carbon-emission factors to recorded lime and urea applications, convert carbon to CO2 as specified by the method, and normalize once. | Lime and urea amounts and types; factors | kg fossil CO2 per crop and per 1,000 kg paddy | `ipcc-2019-managed-soils` |
 | `calc_moisture_dry_matter` | Paddy and biomass | Dry mass = wet mass × (1 − moisture fraction on wet basis). Do not replace the wet-mass reference flow with dry mass. | Wet mass; wet-basis moisture fraction | kg dry matter | `fao-rice-postharvest-operations` |
 | `calc_allocation` | Co-product systems | Apply the documented hierarchy and factor to unallocated totals; factors must sum to one for the allocated system and mass balance must reconcile. | Unallocated inventory; output quantities or other justified drivers; factors | Allocated inventory and reconciliation | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

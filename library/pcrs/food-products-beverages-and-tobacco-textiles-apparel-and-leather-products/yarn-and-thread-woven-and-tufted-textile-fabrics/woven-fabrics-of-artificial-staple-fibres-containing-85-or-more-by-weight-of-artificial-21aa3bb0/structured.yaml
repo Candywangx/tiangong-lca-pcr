@@ -577,7 +577,7 @@ process_inventory:
           flow_ref:
             uuid: "7037e578-630a-4ba2-8768-7858df8a46aa"
           property_unit: "Mass / kg"
-          description: "Record conditioned saleable greige mass after inspection. This row is the reference output only when no later finishing process is included. Source basis — 1 kg reference fabric when weaving is the last included process. Measurement basis — measured net saleable greige fabric mass. Choose greige_fabric_output for greige fabric, or finished_fabric_output when wet pretreatment or finishing sets the delivered state. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record conditioned saleable greige mass after inspection. This row is the reference output only when no later finishing process is included. Source basis — 1 kg reference fabric when weaving is the last included process. Measurement basis — measured net saleable greige fabric mass. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -1106,6 +1106,33 @@ dataset_production:
       output: "Process-level utility amount"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Choose greige_fabric_output for greige fabric, or finished_fabric_output when wet pretreatment or finishing sets the delivered state. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and yarn inputs"
@@ -1209,7 +1236,7 @@ data_sources:
     used_for: "Peer-reviewed full-text evidence for treating pretreatment, dyeing, washing, and finishing as distinct wet-processing contributors and for collecting primary energy, water, chemical, wastewater, and direct-emission inventories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b65b98416a68e6cca81cfe15463ea0455d64f2b7b9f08e83304d27b6730c37c"
+  source_sha256: "sha256:0ee6be40a1cc3e0de1a1ba64d104f250ba6760e1ed3ae1edc321076ae0ea8347"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6195"
@@ -1260,15 +1287,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42989"
+    - unit_id: "normative_42828"
       family: "allocation"
       span:
         start:
-          offset: 42989
+          offset: 42828
           line: 829
           column: 1
         end:
-          offset: 44331
+          offset: 44170
           line: 838
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared processes and utilities | Avoid allocation where possible by submetering, lot tracking, temporal subdivision, or physical separation of processes and utility systems. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_physical_relation` | Unavoidable multifunctionality | When subdivision or system expansion is not practicable, allocate inputs and outputs using a documented causal physical relationship, such as machine time, metered energy, bath volume, or mass throughput, that represents resource use. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_other_relation` | No defensible physical relation | Use another documented relationship, including economic allocation only as a last resort, and report the factor, prices, period, currency, and sensitivity to the choice. | `eu-pef-method-2021`; `iso-14044-2006` |\n| `allocation_recycling_and_waste` | Internal reuse and saleable textile residues | Do not double count internally reused yarn, size, water, or fabric. Record recovered material once, disclose whether it remains waste or becomes a co-product, and link any off-site recycling or treatment dataset. | `eu-jrc-textiles-bref-2023`; `eu-pef-method-2021` |\n\n"
@@ -1288,11 +1315,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42989
+              offset: 42828
               line: 829
               column: 1
             end:
-              offset: 43029
+              offset: 42868
               line: 829
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1308,16 +1335,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54908"
+    - unit_id: "normative_55676"
       family: "validation"
       span:
         start:
-          offset: 54908
-          line: 877
+          offset: 55676
+          line: 878
           column: 1
         end:
-          offset: 56778
-          line: 889
+          offset: 57546
+          line: 890
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product flow UUID `7037e578-630a-4ba2-8768-7858df8a46aa`, Mass flow property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_composition_threshold` | Category scope | Fail category conformance when artificial staple fibres are less than 85% of total fibre mass or the fibre denominator and applicable ISO 1833 test basis are not documented. | `un-cpc-3-0-2025`; `iso-1833-1-2020` |\n| `validate_required_qualifiers` | Dataset metadata | Require all section 3 qualifiers, including fibre type, composition, construction, finished state, mass per unit area, moisture state, geography, and period. |  |\n| `validate_mass_balance` | Foreground processes | Require a documented mass balance for every included process and investigate any unexplained residual before accepting the dataset. | `eu-jrc-textiles-bref-2023` |\n| `validate_process_coverage` | Process map | Require both required processes and every conditional process actually used to reach the declared market state; reject a finished-fabric claim that omits performed finishing operations. | `eu-jrc-textiles-bref-2023` |\n| `validate_inventory_and_quality` | Foreground inventory | Require process-level water, energy, material, chemical, wastewater, waste-gas, and solid-waste coverage where relevant, with temporal, technological, geographical, completeness, and precision evidence. | `eu-jrc-textiles-bref-2023`; `eu-pef-method-2021` |\n| `validate_quantitative_reference` | Final output | Exactly one output row, `greige_fabric_output` or `finished_fabric_output`, must be selected as the 1 kg quantitative reference according to the declared final market state. |  |\n\n"
       headings:
@@ -1336,12 +1363,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54908
-              line: 877
+              offset: 55676
+              line: 878
               column: 1
             end:
-              offset: 54930
-              line: 877
+              offset: 55698
+              line: 878
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1412,145 +1439,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_42989"
+      unit_id: "normative_42828"
       source_span:
         start:
-          offset: 43102
+          offset: 42941
           line: 833
           column: 1
         end:
-          offset: 43353
+          offset: 43192
           line: 833
           column: 252
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_42989"
+      unit_id: "normative_42828"
       source_span:
         start:
-          offset: 43354
+          offset: 43193
           line: 834
           column: 1
         end:
-          offset: 43699
+          offset: 43538
           line: 834
           column: 346
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_42989"
+      unit_id: "normative_42828"
       source_span:
         start:
-          offset: 43700
+          offset: 43539
           line: 835
           column: 1
         end:
-          offset: 43978
+          offset: 43817
           line: 835
           column: 279
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_42989"
+      unit_id: "normative_42828"
       source_span:
         start:
-          offset: 43979
+          offset: 43818
           line: 836
           column: 1
         end:
-          offset: 44329
+          offset: 44168
           line: 836
           column: 351
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 55003
-          line: 881
+          offset: 55771
+          line: 882
           column: 1
         end:
-          offset: 55262
-          line: 881
+          offset: 56030
+          line: 882
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validate_composition_threshold"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 55263
-          line: 882
+          offset: 56031
+          line: 883
           column: 1
         end:
-          offset: 55531
-          line: 882
+          offset: 56299
+          line: 883
           column: 269
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 55532
-          line: 883
+          offset: 56300
+          line: 884
           column: 1
         end:
-          offset: 55748
-          line: 883
+          offset: 56516
+          line: 884
           column: 217
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 55749
-          line: 884
+          offset: 56517
+          line: 885
           column: 1
         end:
-          offset: 55963
-          line: 884
+          offset: 56731
+          line: 885
           column: 215
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 55964
-          line: 885
+          offset: 56732
+          line: 886
           column: 1
         end:
-          offset: 56227
-          line: 885
+          offset: 56995
+          line: 886
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 56228
-          line: 886
+          offset: 56996
+          line: 887
           column: 1
         end:
-          offset: 56544
-          line: 886
+          offset: 57312
+          line: 887
           column: 317
     - pointer: "/validation_rules/6"
       rule_id: "validate_quantitative_reference"
       identity_kind: "explicit"
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 56545
-          line: 887
+          offset: 57313
+          line: 888
           column: 1
         end:
-          offset: 56776
-          line: 887
+          offset: 57544
+          line: 888
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1579,27 +1606,27 @@ normative_context:
           column: 286
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42989"
+      unit_id: "normative_42828"
       source_span:
         start:
-          offset: 42989
+          offset: 42828
           line: 829
           column: 1
         end:
-          offset: 43029
+          offset: 42868
           line: 829
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54908"
+      unit_id: "normative_55676"
       source_span:
         start:
-          offset: 54908
-          line: 877
+          offset: 55676
+          line: 878
           column: 1
         end:
-          offset: 54930
-          line: 877
+          offset: 55698
+          line: 878
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1608,5 +1635,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b65b98416a68e6cca81cfe15463ea0455d64f2b7b9f08e83304d27b6730c37c"
-  generated_content_sha256: "sha256:677cbce3a556bd43d66ca2ed94d983c108605a8e35d0a7f533570ec4dfd90b6f"
+    sha256: "sha256:0ee6be40a1cc3e0de1a1ba64d104f250ba6760e1ed3ae1edc321076ae0ea8347"
+  generated_content_sha256: "sha256:88590d6ca68dde87071e7470ba53dabbd0f3435477587840a5e197ef1684429e"

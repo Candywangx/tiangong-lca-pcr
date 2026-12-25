@@ -524,8 +524,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -550,6 +548,7 @@ sync_with: pcr.en-US.md
 | `calc_external_cooling` | 外部设施冷却 | 分配外部冷却 = 匹配区间设施实测冷却 x 申报因果分配份额。报告驱动和敏感性；排除设备功率已包含的内部风扇和泵。 | `cp_external_cooling`; `cp_use_lifetime` | 每台设备寿命及每 kg 参考产品的 kWh 或 MJ | `itu-t-l1410-2024`; `eu-regulation-2019-424` |
 | `calc_lifetime_results` | 结果解释 | 寿命归一化结果 = 申报首次寿命总负担 / 申报运行年数；任何第二次寿命或翻新必须使用单独声明的边界和分配，不得静默延长首次寿命分母。 | `cp_use_lifetime`; `cp_end_of_life` | 每运行年及每申报寿命的负担 | `itu-t-l1410-2024` |
 | `calc_eol_balance` | 寿命终止 | 核对收集废旧设备质量 = 直接再使用 + 翻新投入 + 回收材料产出 + 处理残余物 + 实测库存变化 + 披露残差；路线份额合计为一。 | `cp_end_of_life` | kg、路线份额和残差 % | `itu-t-l1410-2024` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -322,7 +322,7 @@ process_inventory:
           flow_ref:
             uuid: "c4cb6070-944d-41be-a231-a0a2b9477174"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the only reference product output. It is a complete, tested and market-ready portable computer and not a single model proxy for the category unless the dataset explicitly declares a model-specific scope. Measurement basis — 1 kg net conforming finished equipment after assembly rejects. Use finished_portable_computer for the complete tested equipment. Track the same equipment in delivered_portable_computer through distribution and retain the downstream use and end-of-life stages. Count the released product once."
+          description: "This is the only reference product output. It is a complete, tested and market-ready portable computer and not a single model proxy for the category unless the dataset explicitly declares a model-specific scope. Measurement basis — 1 kg net conforming finished equipment after assembly rejects. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -862,6 +862,25 @@ dataset_production:
       source_ids:
         - environdec-pcr-2024-06
         - eu-weee-2012-19
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use finished_portable_computer for the complete tested equipment. Track the same equipment in delivered_portable_computer through distribution and retain the downstream use and end-of-life stages. Count the released product once."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -992,7 +1011,7 @@ data_sources:
     used_for: "Hazardous-substance and supplier material-declaration quality evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e1858f1209634d489055d1e204d425fd6f3100143379c310abe5bcc4f279ca6f"
+  source_sha256: "sha256:b0b23df4a9c7fc3eee1848d8c96d69fc801635f7ce718bdd2758ccf10e5c5db8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8044"
@@ -1043,15 +1062,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34304"
+    - unit_id: "normative_34203"
       family: "allocation"
       span:
         start:
-          offset: 34304
+          offset: 34203
           line: 577
           column: 1
         end:
-          offset: 36178
+          offset: 36077
           line: 588
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared manufacturing, assembly, testing and logistics | Avoid allocation by subdividing processes and collecting configuration-, line-, batch- or route-specific records whenever practicable. | `environdec-pcr-2024-06` |\n| `allocation_physical` | inseparable shared processes with a causal physical relationship | Use a physical basis such as mass, machine time or energy only when it reflects how inputs and outputs change and revenue per mass or energy is not materially different. | `environdec-pcr-2024-06` |\n| `allocation_economic` | inseparable shared processes without a justified physical relationship | Use representative economic values at the unit-process exit and report a sensitivity analysis; do not use price merely because mass data are inconvenient. | `environdec-pcr-2024-06` |\n| `allocation_rejects` | defective components and rejected finished machines | Assign consumed materials, component burdens, energy and waste treatment for rejects to conforming output; do not allocate them away as a separate saleable product unless a documented recovered output reaches substitution. | `environdec-pcr-2024-06` |\n| `allocation_waste_substitution` | reuse, recycling and energy recovery | Apply the point-of-substitution boundary: assign all treatment before substitution to the waste-generating system and later processing to the subsequent system; when substitution is uncertain, conservatively retain treatment in the studied product system. | `environdec-pcr-2024-06` |\n| `allocation_mass_conservation` | all allocated processes | The sum of allocated inputs and outputs shall equal the measured process totals, with no double counting or omission; disclose the basis and allocation factors. | `environdec-pcr-2024-06` |\n\n"
@@ -1071,11 +1090,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34304
+              offset: 34203
               line: 577
               column: 1
             end:
-              offset: 34344
+              offset: 34243
               line: 577
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1091,15 +1110,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47929"
+    - unit_id: "normative_48526"
       family: "validation"
       span:
         start:
-          offset: 47929
+          offset: 48526
           line: 627
           column: 1
         end:
-          offset: 51076
+          offset: 51673
           line: 642
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_exact_reference_identity` | dataset reference flow | Require UUID `c4cb6070-944d-41be-a231-a0a2b9477174`, state-compatible Product flow semantics, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg; fail component, model-family-only or wrong-classification substitutions. | `unsd-cpc-3-0` |\n| `validate_scope_and_qualifiers` | foreground package identity | Require complete portable equipment not exceeding 10 kg and every Required qualifier; a product-family or average dataset shall publish its configuration list, weighting and coverage. | `unsd-cpc-3-0`; `energy-star-computers-9-0`; `eu-reg-617-2013` |\n| `validate_reference_mass` | normalization | Require measured net equipment mass and separate packaging mass; verify that all inventory results reproduce 1 kg reference output without counting packaging in the product mass. | `environdec-pcr-2024-06`; `eu-weee-2012-19` |\n| `validate_lifecycle_completeness` | system boundary | Require material and component supply, assembly and testing, packaging and distribution, use and maintenance, and end-of-life stages; any zero or omitted activity requires evidence and a stated applicability decision. | `environdec-pcr-2024-06` |\n| `validate_critical_components` | BOM and upstream linking | Require explicit battery, PCBA, display and microprocessor rows and evaluate copper, precious metals, relevant rare earths and listed electronic materials independently of cut-off. | `environdec-pcr-2024-06` |\n| `validate_mass_balance` | component supply, assembly, packaging and EOL | Reconcile inputs, products, wastes, direct releases and stock changes; require investigation and disclosure of residuals and reject burdens. | `environdec-pcr-2024-06` |\n| `validate_operational_energy` | use stage | Require measured mode power, internally consistent annual mode hours, RSL, default settings, test uncertainty and market electricity mix; fail any calculation that substitutes certification thresholds for product data. | `environdec-pcr-2024-06`; `iec-62623-2022`; `energy-star-computers-9-0`; `eu-reg-617-2013` |\n| `validate_allocation` | shared processes and waste treatment | Require the allocation hierarchy, factors, conserved totals and economic-allocation sensitivity where used; require point-of-substitution evidence before recovered outputs cross the boundary. | `environdec-pcr-2024-06` |\n| `validate_eol_traceability` | WEEE scenario | Require collection geography, discarded and collected mass, depollution and treatment routes, recovered outputs, residues and hazardous destinations; unknown recovery is not accepted as zero-burden recycling. | `environdec-pcr-2024-06`; `eu-weee-2012-19` |\n| `validate_quantity_evidence` | all quantitative inventory | Accept collected records, calculations linked to collection, or cited external evidence; when reliable quantity evidence is missing, report the check as inconclusive and request foreground collection rather than fabricate a range. | `environdec-pcr-2024-06` |\n\n"
@@ -1119,11 +1138,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47929
+              offset: 48526
               line: 627
               column: 1
             end:
-              offset: 47951
+              offset: 48548
               line: 627
               column: 23
           text: "## 9. Validation Rules"
@@ -1221,209 +1240,209 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 34417
+          offset: 34316
           line: 581
           column: 1
         end:
-          offset: 34659
+          offset: 34558
           line: 581
           column: 243
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 34660
+          offset: 34559
           line: 582
           column: 1
         end:
-          offset: 34951
+          offset: 34850
           line: 582
           column: 292
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 34952
+          offset: 34851
           line: 583
           column: 1
         end:
-          offset: 35234
+          offset: 35133
           line: 583
           column: 283
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 35235
+          offset: 35134
           line: 584
           column: 1
         end:
-          offset: 35565
+          offset: 35464
           line: 584
           column: 331
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 35566
+          offset: 35465
           line: 585
           column: 1
         end:
-          offset: 35925
+          offset: 35824
           line: 585
           column: 360
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_mass_conservation"
       identity_kind: "explicit"
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 35926
+          offset: 35825
           line: 586
           column: 1
         end:
-          offset: 36176
+          offset: 36075
           line: 586
           column: 251
     - pointer: "/validation_rules/0"
       rule_id: "validate_exact_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 48024
+          offset: 48621
           line: 631
           column: 1
         end:
-          offset: 48390
+          offset: 48987
           line: 631
           column: 367
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_and_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 48391
+          offset: 48988
           line: 632
           column: 1
         end:
-          offset: 48707
+          offset: 49304
           line: 632
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 48708
+          offset: 49305
           line: 633
           column: 1
         end:
-          offset: 48980
+          offset: 49577
           line: 633
           column: 273
     - pointer: "/validation_rules/3"
       rule_id: "validate_lifecycle_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 48981
+          offset: 49578
           line: 634
           column: 1
         end:
-          offset: 49283
+          offset: 49880
           line: 634
           column: 303
     - pointer: "/validation_rules/4"
       rule_id: "validate_critical_components"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 49284
+          offset: 49881
           line: 635
           column: 1
         end:
-          offset: 49555
+          offset: 50152
           line: 635
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 49556
+          offset: 50153
           line: 636
           column: 1
         end:
-          offset: 49801
+          offset: 50398
           line: 636
           column: 246
     - pointer: "/validation_rules/6"
       rule_id: "validate_operational_energy"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 49802
+          offset: 50399
           line: 637
           column: 1
         end:
-          offset: 50161
+          offset: 50758
           line: 637
           column: 360
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 50162
+          offset: 50759
           line: 638
           column: 1
         end:
-          offset: 50447
+          offset: 51044
           line: 638
           column: 286
     - pointer: "/validation_rules/8"
       rule_id: "validate_eol_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 50448
+          offset: 51045
           line: 639
           column: 1
         end:
-          offset: 50752
+          offset: 51349
           line: 639
           column: 305
     - pointer: "/validation_rules/9"
       rule_id: "validate_quantity_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 50753
+          offset: 51350
           line: 640
           column: 1
         end:
-          offset: 51074
+          offset: 51671
           line: 640
           column: 322
   diagnostics:
@@ -1453,26 +1472,26 @@ normative_context:
           column: 296
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34304"
+      unit_id: "normative_34203"
       source_span:
         start:
-          offset: 34304
+          offset: 34203
           line: 577
           column: 1
         end:
-          offset: 34344
+          offset: 34243
           line: 577
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47929"
+      unit_id: "normative_48526"
       source_span:
         start:
-          offset: 47929
+          offset: 48526
           line: 627
           column: 1
         end:
-          offset: 47951
+          offset: 48548
           line: 627
           column: 23
 projection_metadata:
@@ -1482,5 +1501,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e1858f1209634d489055d1e204d425fd6f3100143379c310abe5bcc4f279ca6f"
-  generated_content_sha256: "sha256:a799c4225a8ead3f52d65ed2fa5d9e2cd75a5410d5d286905f2a55e031d06bb3"
+    sha256: "sha256:b0b23df4a9c7fc3eee1848d8c96d69fc801635f7ce718bdd2758ccf10e5c5db8"
+  generated_content_sha256: "sha256:c722ccb98a339714b9b15ee8314a7cd11d8a83df54648d8e68e2c58e1ac77cb9"

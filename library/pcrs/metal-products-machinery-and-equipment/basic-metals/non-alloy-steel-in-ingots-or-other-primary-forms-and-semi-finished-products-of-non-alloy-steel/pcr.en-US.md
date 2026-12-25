@@ -607,6 +607,8 @@ No atomic exchanges are prescribed in this flow-type group.
 
 ###### Declared representative non-alloy steel slab (`reference_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Declared representative non-alloy steel slab is recorded as one atomic exchange when it crosses this process boundary.
 
 Output measurement — measured saleable slab output normalized to 1,000 kg; other covered forms require a form-specific product flow rather than relabelling this UUID. Source basis — per 1,000 kg declared reference product at the factory gate.
@@ -723,6 +725,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_dry_mass` | wet ore, coke, dust, sludge, scale, or slag records | dry mass = wet mass × (1 - measured moisture mass fraction) | wet mass; measured moisture mass fraction | dry mass in kg | — |
 | `calc_electricity_mj` | electricity records | electricity MJ = metered kWh × 3.6 | metered kWh | electricity in MJ | — |
 | `calc_route_mix` | multi-route site average | combine only separately complete route inventories using each route's net saleable product mass share; retain route-specific results alongside the average | complete BF-BOF inventory; complete EAF inventory; route output masses | disclosed site-average inventory | — |
+| `calc_route_output` | Reference quantity and route selection | Use reference_product only for the specified slab. Reconcile bf_molten_steel or eaf_molten_steel sent to casting with casting_molten_steel as an internal transfer. For any other covered form, including molten steel only if actually sold at the declared gate, require a verified form-specific product flow and measured net dispatch mass. Do not reuse the slab UUID or count an internal transfer as a sale. | product form; verified product identity; net dispatch mass; internal transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

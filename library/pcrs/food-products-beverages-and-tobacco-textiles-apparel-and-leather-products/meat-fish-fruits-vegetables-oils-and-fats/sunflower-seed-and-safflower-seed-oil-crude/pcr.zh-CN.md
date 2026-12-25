@@ -479,8 +479,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -505,6 +503,7 @@ sync_with: pcr.en-US.md
 | `calc_water_intensity` | 工艺水与废水 | 外部供水量或废水排放量 / 合格粗油吨数，分别报告 | `cp_water_wastewater`; `cp_crude_oil_output_quality` | m3/t 粗油 | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_factors` | 不可分共享负荷 | 各共产品所选驱动因子值 / 驱动因子值总和；核实因子在舍入容差内合计为 1.000 | `cp_coproduct_residue_mass`; 分配决策记录 | 分配因子与质量分配敏感性因子 | `eu-pef-2021-2279` |
 | `calc_extraction_mass_balance` | 提取与澄清 | 制备油籽 + 物料辅助品 = 粗油 + 共产品 + 废物 + 实测库存变化 + 已量化排放 + 未解析差值 | `cp_prepared_seed_mass`; `cp_crude_oil_output_quality`; `cp_coproduct_residue_mass`; `cp_hexane_balance`; `cp_water_wastewater`; `cp_air_emissions` | 生产期质量平衡闭合与未解析差值 | `fao-ebrd-sunflower-oils-2010`; `eu-fdm-bat-2019-2031` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

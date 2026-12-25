@@ -460,7 +460,7 @@ process_inventory:
           flow_ref:
             uuid: "940c22ad-d154-42ac-9988-374cbfeb86b4"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product at the declared factory gate. The output record shall carry every required qualifier and the applicable batch disposition. Output measurement — Fixed reference output of 1 kg after normalizing measured conforming product mass."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. This is the reference product at the declared factory gate. The output record shall carry every required qualifier and the applicable batch disposition. Output measurement — Fixed reference output of 1 kg after normalizing measured conforming product mass."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -693,6 +693,16 @@ dataset_production:
       output: "Allocation factors and allocated residual burdens"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use final_rendered_pig_fat_output after conditioning. For direct release after separation verify the saleable portion of rendered_pig_fat_intermediate_output against the gate records. Exclude coproducts. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "Raw material and final product"
@@ -795,7 +805,7 @@ data_sources:
     used_for: "Applicability limitation: primary rendering and fat melting are excluded, so its performance levels are not used as rendering defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bb281e1c8202141b22acccfad3493d78344dad84e5c9b86440311adce1539bd0"
+  source_sha256: "sha256:2b014b5f65debe14af4544bea88dc1973914bfe81df7d360132d0c35796dbea8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6039"
@@ -846,16 +856,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25893"
+    - unit_id: "normative_25985"
       family: "allocation"
       span:
         start:
-          offset: 25893
-          line: 436
+          offset: 25985
+          line: 438
           column: 1
         end:
-          offset: 27806
-          line: 446
+          offset: 27898
+          line: 448
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | Rendering, separation, conditioning, and shared utilities | First subdivide the process and directly assign measured inputs, outputs, emissions, and waste treatment to the output that causes them whenever technically feasible. | `eu-pef-2021-2279` |\n| `allocation_residual_shared_flows` | Residual multifunctional burdens after subdivision | If subdivision cannot resolve shared flows, allocate the residual shared burden among marketable outputs using economic allocation based on documented, contemporaneous net revenues at the same gate and averaging period. Report quantities, prices, currency, period, calculation, and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_waste_status` | Outputs without a marketable product function | Treat an output as waste only when its legal and economic status and destination support that treatment; assign its handling and treatment burdens to the foreground system and do not give it a co-product credit without documented substitution or another governing method. | `eu-pef-2021-2279` |\n| `allocation_upstream_inheritance` | Pig raw material and other purchased inputs | Use the upstream burden and allocation already documented by the representative supplier dataset; do not reallocate the supplier process inside this gate-to-gate system. Disclose when the raw material has zero upstream burden and the rule that authorizes that choice. | `eu-pef-2021-2279` |\n| `allocation_governing_method_override` | Studies governed by a programme-specific method | When a declared study method such as PEF prescribes fixed allocation factors or another mandatory rule, apply that method and disclose the departure from the generic residual-flow rule above. Do not mix allocation systems without reconciliation. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -874,12 +884,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25893
-              line: 436
+              offset: 25985
+              line: 438
               column: 1
             end:
-              offset: 25933
-              line: 436
+              offset: 26025
+              line: 438
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -894,16 +904,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38964"
+    - unit_id: "normative_39557"
       family: "validation"
       span:
         start:
-          offset: 38964
-          line: 484
+          offset: 39557
+          line: 487
           column: 1
         end:
-          offset: 41672
-          line: 498
+          offset: 42265
+          line: 501
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference product UUID shall be `940c22ad-d154-42ac-9988-374cbfeb86b4`, the reference property UUID shall be `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit-group UUID shall be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the reference unit shall be kg. |  |\n| `validate_required_qualifiers` | Dataset identity | Fail completeness when any required qualifier is absent, including product designation, intended use or grade, raw-material tissue categories, rendering route, post-render treatment, physical state, quality specification, packaging state, factory gate, or batch/period. | `codex-cxs-211-1999`; `unsd-cpc-3-0-explanatory-notes-2025` |\n| `validate_category_scope` | Product and co-product identities | Reject unrendered pig fat, lard oil, lard stearin, chemically modified fats, and non-pig fats as the reference product; record them under their actual identity when present. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `validate_process_coverage` | Process map | Require raw-material receipt/preparation and rendering/separation; require conditioning/dispatch only when performed before the declared gate, with included and excluded operations disclosed. | `eu-pef-2021-2279` |\n| `validate_foreground_amounts` | Material, energy, water, auxiliaries, products, wastes, and emissions | Require measured or calculated-from-collection amounts, collection protocol links, period alignment, and normalization to 1 kg final product. Reject uncited default energy, water, emission, or yield values. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | Complete foreground system | Require a documented mass balance including stock changes, co-products, wastes, wastewater, and measured mass emissions; investigate and disclose material residuals. | `eu-pef-2021-2279` |\n| `validate_allocation` | Multifunctional processes | Require evidence of subdivision first and complete documentation of any residual allocation, output status, quantities, prices, period, and governing method. | `eu-pef-2021-2279` |\n| `validate_codex_claim` | Food-grade or CXS 211-1999 conformity claim | When such a claim is made, require a designation-specific crosswalk and batch evidence; do not treat CPC 21521 identity or supplementary appendix values alone as proof of conformity. | `codex-cxs-211-1999` |\n| `validate_source_applicability` | External evidence | Require each source to support the rule for which it is cited. Record that EU FDM BAT excludes primary rendering and fat melting and therefore supplies no rendering performance default. | `eu-fdm-bat-2019-2031` |\n\n"
       headings:
@@ -922,12 +932,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38964
-              line: 484
+              offset: 39557
+              line: 487
               column: 1
             end:
-              offset: 38986
-              line: 484
+              offset: 39579
+              line: 487
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1011,184 +1021,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 26006
-          line: 440
+          offset: 26098
+          line: 442
           column: 1
         end:
-          offset: 26284
-          line: 440
+          offset: 26376
+          line: 442
           column: 279
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residual_shared_flows"
       identity_kind: "explicit"
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 26285
-          line: 441
+          offset: 26377
+          line: 443
           column: 1
         end:
-          offset: 26694
-          line: 441
+          offset: 26786
+          line: 443
           column: 410
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 26695
-          line: 442
+          offset: 26787
+          line: 444
           column: 1
         end:
-          offset: 27067
-          line: 442
+          offset: 27159
+          line: 444
           column: 373
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_upstream_inheritance"
       identity_kind: "explicit"
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 27068
-          line: 443
+          offset: 27160
+          line: 445
           column: 1
         end:
-          offset: 27442
-          line: 443
+          offset: 27534
+          line: 445
           column: 375
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_governing_method_override"
       identity_kind: "explicit"
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 27443
-          line: 444
+          offset: 27535
+          line: 446
           column: 1
         end:
-          offset: 27804
-          line: 444
+          offset: 27896
+          line: 446
           column: 362
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 39059
-          line: 488
+          offset: 39652
+          line: 491
           column: 1
         end:
-          offset: 39372
-          line: 488
+          offset: 39965
+          line: 491
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 39373
-          line: 489
+          offset: 39966
+          line: 492
           column: 1
         end:
-          offset: 39760
-          line: 489
+          offset: 40353
+          line: 492
           column: 388
     - pointer: "/validation_rules/2"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 39761
-          line: 490
+          offset: 40354
+          line: 493
           column: 1
         end:
-          offset: 40042
-          line: 490
+          offset: 40635
+          line: 493
           column: 282
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 40043
-          line: 491
+          offset: 40636
+          line: 494
           column: 1
         end:
-          offset: 40303
-          line: 491
+          offset: 40896
+          line: 494
           column: 261
     - pointer: "/validation_rules/4"
       rule_id: "validate_foreground_amounts"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 40304
-          line: 492
+          offset: 40897
+          line: 495
           column: 1
         end:
-          offset: 40639
-          line: 492
+          offset: 41232
+          line: 495
           column: 336
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 40640
-          line: 493
+          offset: 41233
+          line: 496
           column: 1
         end:
-          offset: 40885
-          line: 493
+          offset: 41478
+          line: 496
           column: 246
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 40886
-          line: 494
+          offset: 41479
+          line: 497
           column: 1
         end:
-          offset: 41120
-          line: 494
+          offset: 41713
+          line: 497
           column: 235
     - pointer: "/validation_rules/7"
       rule_id: "validate_codex_claim"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 41121
-          line: 495
+          offset: 41714
+          line: 498
           column: 1
         end:
-          offset: 41401
-          line: 495
+          offset: 41994
+          line: 498
           column: 281
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 41402
-          line: 496
+          offset: 41995
+          line: 499
           column: 1
         end:
-          offset: 41670
-          line: 496
+          offset: 42263
+          line: 499
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1217,27 +1227,27 @@ normative_context:
           column: 306
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25893"
+      unit_id: "normative_25985"
       source_span:
         start:
-          offset: 25893
-          line: 436
+          offset: 25985
+          line: 438
           column: 1
         end:
-          offset: 25933
-          line: 436
+          offset: 26025
+          line: 438
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38964"
+      unit_id: "normative_39557"
       source_span:
         start:
-          offset: 38964
-          line: 484
+          offset: 39557
+          line: 487
           column: 1
         end:
-          offset: 38986
-          line: 484
+          offset: 39579
+          line: 487
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1246,5 +1256,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bb281e1c8202141b22acccfad3493d78344dad84e5c9b86440311adce1539bd0"
-  generated_content_sha256: "sha256:ec56f53898f4eec900f3e6b3501908d3ec735d4ba64035d39a7becdb4fe14cf7"
+    sha256: "sha256:2b014b5f65debe14af4544bea88dc1973914bfe81df7d360132d0c35796dbea8"
+  generated_content_sha256: "sha256:d7b62318fbe77fe04854b9e493a1ba7ec79fe570aaf6f34b3479316087b6bbe3"

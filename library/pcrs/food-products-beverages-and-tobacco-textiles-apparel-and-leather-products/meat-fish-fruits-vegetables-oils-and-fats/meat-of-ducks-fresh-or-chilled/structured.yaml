@@ -870,6 +870,15 @@ dataset_production:
       output: "Allocated foreground burden by product group"
       source_ids:
         - fao-leap-poultry-2016
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and inputs"
@@ -970,7 +979,7 @@ data_sources:
     used_for: "Product-weight reference flow, primary-processing process map, material balance, foreground collection, system boundary, co-product allocation, cut-off disclosure, and data-quality rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d7d7c7f5dc77079b085ebe4c504d23017363bb1b36d79313de5e74bd1af800c5"
+  source_sha256: "sha256:c7635f50adc72fab0fb657f3e822f7b50070eb428262e9102c73b81e7a31e957"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5816"
@@ -1069,16 +1078,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47188"
+    - unit_id: "normative_47485"
       family: "validation"
       span:
         start:
-          offset: 47188
-          line: 651
+          offset: 47485
+          line: 650
           column: 1
         end:
-          offset: 49841
-          line: 664
+          offset: 50138
+          line: 663
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The product-flow UUID must resolve exactly to an approved Product flow for Meat of ducks, fresh or chilled with CPC 21122 and the Mass reference property; stored PCR references must omit dataset versions. |  |\n| `validate_reference_qualifiers` | Dataset metadata and reference exchange | Reject or mark incomplete any data package missing cut or carcass form, bone status, skin status, packaging inclusion, fresh or chilled state, never-frozen confirmation, release temperature, edible-yield convention, geography, or production period. | `fao-leap-poultry-2016`; `eu-regulation-853-2004` |\n| `validate_process_coverage` | Foreground process map | Confirm that slaughter and dressing, chilling and facility-gate release, process water, cleaning, energy, refrigeration, co-products, waste, and wastewater are present or explicitly justified as not applicable or represented by a linked dataset. | `fao-leap-poultry-2016`; `codex-cxc-58-2005`; `eu-sa-bref-2023` |\n| `validate_mass_balance` | Live-duck to product and residual flows | Reconcile mass on consistent wet-mass and stock-change conventions. Investigate and disclose unexplained differences; do not force the balance by changing the fixed 1 kg reference output. | `fao-leap-poultry-2016` |\n| `validate_temperature_state` | Chilling, storage, and release | Verify calibrated lot-level temperature evidence and never-frozen status against the applicable jurisdictional rule. When EU Regulation (EC) No 853/2004 applies, confirm chilling as soon as possible to no more than 4 °C. | `eu-regulation-853-2004`; `codex-cxc-58-2005` |\n| `validate_allocation` | Co-product handling | Confirm subdivision before allocation, consistent product grouping, contemporaneous facility-period net-revenue keys for remaining joint burdens, waste-treatment inclusion, and disclosed sensitivity where allocation choice is material. | `fao-leap-poultry-2016` |\n| `validate_provisional_ranges` | All reasoned-estimate ranges | Treat provisional ranges only as screening signals. A value outside a range requires investigation, while a value inside a range does not prove quality; publication-critical defaults require reviewed source evidence. |  |\n| `validate_data_coverage` | Foreground data package | Report accepted inputs, checks performed, checks skipped, findings, and completeness. Missing required raw records, unresolved units, or unsupported allocation makes validation inconclusive rather than silently passing. | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |\n\n"
       headings:
@@ -1097,12 +1106,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47188
-              line: 651
+              offset: 47485
+              line: 650
               column: 1
             end:
-              offset: 47210
-              line: 651
+              offset: 47507
+              line: 650
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1251,106 +1260,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 47283
-          line: 655
+          offset: 47580
+          line: 654
           column: 1
         end:
-          offset: 47543
-          line: 655
+          offset: 47840
+          line: 654
           column: 261
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 47544
-          line: 656
+          offset: 47841
+          line: 655
           column: 1
         end:
-          offset: 47924
-          line: 656
+          offset: 48221
+          line: 655
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 47925
-          line: 657
+          offset: 48222
+          line: 656
           column: 1
         end:
-          offset: 48295
-          line: 657
+          offset: 48592
+          line: 656
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 48296
-          line: 658
+          offset: 48593
+          line: 657
           column: 1
         end:
-          offset: 48581
-          line: 658
+          offset: 48878
+          line: 657
           column: 286
     - pointer: "/validation_rules/4"
       rule_id: "validate_temperature_state"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 48582
-          line: 659
+          offset: 48879
+          line: 658
           column: 1
         end:
-          offset: 48918
-          line: 659
+          offset: 49215
+          line: 658
           column: 337
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 48919
-          line: 660
+          offset: 49216
+          line: 659
           column: 1
         end:
-          offset: 49230
-          line: 660
+          offset: 49527
+          line: 659
           column: 312
     - pointer: "/validation_rules/6"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 49231
-          line: 661
+          offset: 49528
+          line: 660
           column: 1
         end:
-          offset: 49517
-          line: 661
+          offset: 49814
+          line: 660
           column: 287
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 49518
-          line: 662
+          offset: 49815
+          line: 661
           column: 1
         end:
-          offset: 49839
-          line: 662
+          offset: 50136
+          line: 661
           column: 322
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1391,15 +1400,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47188"
+      unit_id: "normative_47485"
       source_span:
         start:
-          offset: 47188
-          line: 651
+          offset: 47485
+          line: 650
           column: 1
         end:
-          offset: 47210
-          line: 651
+          offset: 47507
+          line: 650
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1408,5 +1417,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d7d7c7f5dc77079b085ebe4c504d23017363bb1b36d79313de5e74bd1af800c5"
-  generated_content_sha256: "sha256:700f5902e3a35d10a7814df318457dc34562cd956f8daac14d168889b4c649c1"
+    sha256: "sha256:c7635f50adc72fab0fb657f3e822f7b50070eb428262e9102c73b81e7a31e957"
+  generated_content_sha256: "sha256:046c418d228a23d902b4e27a4fa37a3f5a9d458710c5bffc0270b274b3cf114f"

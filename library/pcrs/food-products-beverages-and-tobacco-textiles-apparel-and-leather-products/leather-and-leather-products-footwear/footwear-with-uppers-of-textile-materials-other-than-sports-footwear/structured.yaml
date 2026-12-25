@@ -83,7 +83,7 @@ measurement_rules:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Weigh the complete left-and-right pair after finishing and conditioning, exclude detachable sales packaging, record the reference size and scale resolution, and use the arithmetic mean of conforming measured pairs for m_pair."
+    rule: "Weigh the complete left-and-right pair after finishing and conditioning, exclude detachable sales packaging, record the reference size and scale resolution, and use the arithmetic mean of conforming measured pairs for m_pair. One complete unit is one pair of the declared size. Use m_pair as the accepted unit mass."
   - id: pair_mass_conversion
     applies_to: "conversion between pair and mass reporting"
     required_property_ref:
@@ -971,6 +971,24 @@ dataset_production:
       output: "allocated kWh or MJ"
       source_ids:
         - afw-pefcr-v3-1-2025
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "For the declared size, M is m_pair, the measured mean net mass of one conforming pair. Retain the pair count and the weighing records. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per M kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and every flow"
@@ -1078,18 +1096,18 @@ data_sources:
     used_for: "peer-reviewed full-text support for polyurethane adhesive as a distinct footwear-industry input and solvent-related inventory attention"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:22135c92513f2bd1b312bcc5ac61d2916cb51da9e568a375c144804c3017f604"
+  source_sha256: "sha256:3c991c73e278c5d45e7e25b1908a5c470c3c8893db5ddd23748c059fa3aec6fa"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6925"
+    - unit_id: "normative_7015"
       family: "system_boundary"
       span:
         start:
-          offset: 6925
+          offset: 7015
           line: 67
           column: 1
         end:
-          offset: 9550
+          offset: 9640
           line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished materials and purchased components received, identified, and accepted at the footwear manufacturing site gate |\n| starting_condition_role | Foreground gate-to-gate starting condition for footwear component preparation and final manufacturing |\n| product_classification_scope | CPC 3.0 subclass 29340 only |\n| recursive_input_rule | If a partially finished or finished CPC 29340 footwear product enters the foreground system, record it as one explicit product input, link its own upstream dataset, and do not recursively recreate the same category inside this PCR boundary. |\n| upstream_dataset_requirement | Each purchased material, component, energy carrier, packaging item, and waste-treatment service requires a geographically and technologically representative upstream dataset or a disclosed data gap. |\n| disclosure | Declare which component-making steps are on-site, which components are purchased, all contract manufacturing, the BOM and reference size, process and assembly loss treatment, energy allocation, rejected-pair fate, sales-packaging inclusion, and every excluded process. |\n\n### Normative Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground footwear manufacturing | Include receipt and internal handling of purchased inputs, upper cutting and sewing, on-site bottom-component manufacture when applicable, lasting, cementing or other declared sole attachment, finishing, inspection, and packing through conforming product at the plant gate. | `afw-pefcr-v3-1-2025`; `oliver-footwear-manufacturing-2021`; `unido-ilo-footwear-1982` |\n| `boundary_bom_and_losses` | material and component accounting | Disaggregate manufacturing into declared steps and record the BOM input, manufacturing leftover, process loss, reject, and conforming output for each step; do not hide losses in a single yield factor when step data are available. | `afw-pefcr-v3-1-2025` |\n| `boundary_purchased_inputs` | purchased materials and components | Keep each purchased input visible as an atomic product flow and link it to an upstream dataset; on-site manufacture is included only when the activity occurs inside the reporting boundary. | `afw-pefcr-v3-1-2025`; `iso-14044-2006` |\n| `boundary_exclusion_disclosure` | exclusions and cut-offs | Report every excluded attributable flow, the reason, and the expected effect; missing data remain disclosed gaps and are not represented as zero. | `afw-pefcr-v3-1-2025`; `iso-14044-2006` |\n\n"
@@ -1109,11 +1127,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6925
+              offset: 7015
               line: 67
               column: 1
             end:
-              offset: 6946
+              offset: 7036
               line: 67
               column: 22
           text: "## 5. System Boundary"
@@ -1129,15 +1147,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34207"
+    - unit_id: "normative_34297"
       family: "allocation"
       span:
         start:
-          offset: 34207
+          offset: 34297
           line: 661
           column: 1
         end:
-          offset: 35667
+          offset: 35757
           line: 670
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | multi-product or shared foreground operations | Subdivide by process line, product order, style, and reporting period whenever separate measurements exist before applying allocation. | `iso-14044-2006`; `afw-pefcr-v3-1-2025` |\n| `allocation_process_driver` | shared component and manufacturing processes | Apply the PEFCR process driver when subdivision is not possible: unit allocation for sewing and final assembly, and mass allocation for die-cutting, compound forming, insole production, stockfitting, and finishing; document the denominator and all co-produced output. | `afw-pefcr-v3-1-2025` |\n| `allocation_energy` | shared site electricity and fuel | Prefer product- or line-specific metering. Otherwise allocate measured energy by a documented causal driver such as machine operating time multiplied by measured or rated load; if only multi-site electricity data exist, use a production-mass-weighted mix and disclose the limitation. | `afw-pefcr-v3-1-2025` |\n| `allocation_recycling_no_credit` | manufacturing scrap sent to recovery | Report the scrap mass and treatment route without assigning an avoided-burden credit inside this foreground package; any circular-footprint or substitution treatment belongs to the downstream life-cycle model and must be declared separately. | `afw-pefcr-v3-1-2025` |\n\n"
@@ -1157,11 +1175,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34207
+              offset: 34297
               line: 661
               column: 1
             end:
-              offset: 34247
+              offset: 34337
               line: 661
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1177,15 +1195,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46090"
+    - unit_id: "normative_46978"
       family: "validation"
       span:
         start:
-          offset: 46090
+          offset: 46978
           line: 709
           column: 1
         end:
-          offset: 48465
+          offset: 49353
           line: 722
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category` | reference product identity | Confirm the output has textile-material uppers, is not sports footwear, and is classified in CPC 3.0 subclass 29340; reject a package that relies only on a generic shoe label. | `un-cpc-3-0-2025` |\n| `validate_reference_flow` | functional unit and reference flow | Confirm one conforming pair, its reference size, pair count, measured `m_pair`, Mass UUID, Units of mass UUID, kg reference unit, and the exact Tiangong product-flow UUID are present and mutually consistent. | `afw-pefcr-v3-1-2025` |\n| `validate_atomic_inventory` | process inventory | Confirm every selected flow is one material, component, energy carrier, waste, or elementary emission; reject plural collections, combined utilities, route selectors, and an `other` exchange. | `iso-14044-2006` |\n| `validate_process_coverage` | foreground boundary | Confirm upper cutting/preparation/sewing and final lasting/sole attachment/finishing/inspection/packing are represented; confirm bottom-component manufacture is either included or represented by explicit purchased-component inputs. | `afw-pefcr-v3-1-2025`; `oliver-footwear-manufacturing-2021`; `unido-ilo-footwear-1982` |\n| `validate_mass_balance` | every material-bearing process | Reconcile atomic material inputs with conforming outputs, recoverable transfers, stock change, offcuts, rejects, and other losses; investigate rather than force-close unexplained imbalance. | `afw-pefcr-v3-1-2025`; `iso-14044-2006` |\n| `validate_energy_allocation` | electricity and fuel | Confirm each energy carrier is separate, meter period matches production, allocation driver is causal and reproducible, and site or supply mix evidence is retained. | `afw-pefcr-v3-1-2025` |\n| `validate_no_unsupported_range` | inventory amount metadata | Confirm no single case value, repeated lower/upper value, abstract-only value, or unverified estimate is represented as an empirical range; absence of sufficient compatible evidence remains a disclosed range gap. | `iso-14044-2006` |\n| `validate_bilingual_identity` | Chinese rendering | Confirm every UUID, process id, row id, controlled token, source id, and normative rule id matches the English source, and the reference flow uses the exact Tiangong Chinese `baseName`. |  |\n\n"
@@ -1205,11 +1223,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46090
+              offset: 46978
               line: 709
               column: 1
             end:
-              offset: 46112
+              offset: 47000
               line: 709
               column: 23
           text: "## 9. Validation Rules"
@@ -1229,258 +1247,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 8244
+          offset: 8334
           line: 84
           column: 1
         end:
-          offset: 8672
+          offset: 8762
           line: 84
           column: 429
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_bom_and_losses"
       identity_kind: "explicit"
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 8673
+          offset: 8763
           line: 85
           column: 1
         end:
-          offset: 8994
+          offset: 9084
           line: 85
           column: 322
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_purchased_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 8995
+          offset: 9085
           line: 86
           column: 1
         end:
-          offset: 9296
+          offset: 9386
           line: 86
           column: 302
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclusion_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 9297
+          offset: 9387
           line: 87
           column: 1
         end:
-          offset: 9548
+          offset: 9638
           line: 87
           column: 252
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_34207"
+      unit_id: "normative_34297"
       source_span:
         start:
-          offset: 34320
+          offset: 34410
           line: 665
           column: 1
         end:
-          offset: 34579
+          offset: 34669
           line: 665
           column: 260
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_process_driver"
       identity_kind: "explicit"
-      unit_id: "normative_34207"
+      unit_id: "normative_34297"
       source_span:
         start:
-          offset: 34580
+          offset: 34670
           line: 666
           column: 1
         end:
-          offset: 34952
+          offset: 35042
           line: 666
           column: 373
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_energy"
       identity_kind: "explicit"
-      unit_id: "normative_34207"
+      unit_id: "normative_34297"
       source_span:
         start:
-          offset: 34953
+          offset: 35043
           line: 667
           column: 1
         end:
-          offset: 35321
+          offset: 35411
           line: 667
           column: 369
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_34207"
+      unit_id: "normative_34297"
       source_span:
         start:
-          offset: 35322
+          offset: 35412
           line: 668
           column: 1
         end:
-          offset: 35665
+          offset: 35755
           line: 668
           column: 344
     - pointer: "/validation_rules/0"
       rule_id: "validate_category"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 46185
+          offset: 47073
           line: 713
           column: 1
         end:
-          offset: 46435
+          offset: 47323
           line: 713
           column: 251
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 46436
+          offset: 47324
           line: 714
           column: 1
         end:
-          offset: 46736
+          offset: 47624
           line: 714
           column: 301
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 46737
+          offset: 47625
           line: 715
           column: 1
         end:
-          offset: 47001
+          offset: 47889
           line: 715
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 47002
+          offset: 47890
           line: 716
           column: 1
         end:
-          offset: 47378
+          offset: 48266
           line: 716
           column: 377
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 47379
+          offset: 48267
           line: 717
           column: 1
         end:
-          offset: 47673
+          offset: 48561
           line: 717
           column: 295
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 47674
+          offset: 48562
           line: 718
           column: 1
         end:
-          offset: 47920
+          offset: 48808
           line: 718
           column: 247
     - pointer: "/validation_rules/6"
       rule_id: "validate_no_unsupported_range"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 47921
+          offset: 48809
           line: 719
           column: 1
         end:
-          offset: 48218
+          offset: 49106
           line: 719
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "validate_bilingual_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 48219
+          offset: 49107
           line: 720
           column: 1
         end:
-          offset: 48463
+          offset: 49351
           line: 720
           column: 245
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 6925
+          offset: 7015
           line: 67
           column: 1
         end:
-          offset: 6946
+          offset: 7036
           line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6925"
+      unit_id: "normative_7015"
       source_span:
         start:
-          offset: 6974
+          offset: 7064
           line: 71
           column: 1
         end:
-          offset: 8141
+          offset: 8231
           line: 78
           column: 286
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34207"
+      unit_id: "normative_34297"
       source_span:
         start:
-          offset: 34207
+          offset: 34297
           line: 661
           column: 1
         end:
-          offset: 34247
+          offset: 34337
           line: 661
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46090"
+      unit_id: "normative_46978"
       source_span:
         start:
-          offset: 46090
+          offset: 46978
           line: 709
           column: 1
         end:
-          offset: 46112
+          offset: 47000
           line: 709
           column: 23
 projection_metadata:
@@ -1490,5 +1508,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:22135c92513f2bd1b312bcc5ac61d2916cb51da9e568a375c144804c3017f604"
-  generated_content_sha256: "sha256:277b8dca71d745a7ffe690e9ee46968c946f8bed7691502ef8fb42342dcccfd6"
+    sha256: "sha256:3c991c73e278c5d45e7e25b1908a5c470c3c8893db5ddd23748c059fa3aec6fa"
+  generated_content_sha256: "sha256:3fbb93ecddad4b63429ee9672aae6b799ba388153d6017d92683acba14632989"

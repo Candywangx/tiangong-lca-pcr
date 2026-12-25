@@ -54,7 +54,7 @@ Quantity basis — N × measured finished-product mass, in kg
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `mu_product_mass` | finished luminaire and constituent material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product and constituent masses without product packaging; report packaging in separate rows. |
+| `mu_product_mass` | finished luminaire and constituent material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product and constituent masses without product packaging; report packaging in separate rows. One complete unit for the mass rule is the declared lighting service. Its mass is the measured net mass per luminaire times the unrounded N from calc_reference_quantity. |
 | `mu_luminous_flux` | reference-flow scaling | outgoing artificial luminous flux | lumen | Use a photometric report for the complete declared luminaire configuration; do not substitute bare-lamp rated flux for luminaire output. |
 | `mu_lifetime` | reference-flow scaling | assigned operating lifetime | h | Use the manufacturer-declared luminaire life under stated conditions; for a non-replaceable source use the source-limited lifetime, and for a replaceable source use the structure lifetime. |
 | `mu_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered kWh, then convert once using 1 kWh = 3.6 MJ and document voltage, grid geography, and loss boundary. |
@@ -553,8 +553,6 @@ No atomic exchange is prescribed in this group; any actual exchange shall be rec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-The reporting unit is the declared lighting service. Its accepted net mass M equals the measured net mass of one conforming luminaire multiplied by N from the flux and lifetime calculation. Record N without rounding to a whole luminaire. Apply N once to exchanges per luminaire.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -577,6 +575,7 @@ The reporting unit is the declared lighting service. Its accepted net mass M equ
 | `calc_electricity` | electricity rows | MJ = metered kWh × 3.6. | attributable metered kWh | MJ per reference flow |  |
 | `calc_mass_balance` | component fabrication and finishing | Reconcile gross inputs = conforming product incorporated mass + each separately reported waste output + measured inventory change, within documented uncertainty. | input, output, waste, and stock records | mass-balance residual and completeness flag |  |
 | `calc_direct_co2` | fossil_co2 | Calculate direct fossil CO2 from collected natural-gas quantity and documented carbon/oxidation data; do not include upstream electricity or fuel-supply emissions. | collected fuel and composition records | kg fossil CO2 per reference flow |  |
+| `calc_accepted_unit` | Declared functional unit | The reporting unit is the declared lighting service. Its accepted net mass M equals the measured net mass of one conforming luminaire multiplied by N from the flux and lifetime calculation. Record N without rounding to a whole luminaire. Apply N once to exchanges per luminaire. | measured mass; N from calc_reference_quantity | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

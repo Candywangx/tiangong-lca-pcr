@@ -2882,8 +2882,6 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2906,6 +2904,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 | `calc_carbon_dioxide_vent` | 碳酸化直接排放 | CO2 放空 = CO2 供应 + 期初库存 - 期末库存 - 合格产品保留 CO2 - 回收 CO2 - 单独实测产品损失中的 CO2；不得报告负放空。 | 供应/库存记录；保留/回收 CO2；产品损失 | 每 1 kg 饮料净产品放空的 kg CO2 | `eu-fdm-bat-2019` |
 | `calc_wastewater_load` | 直接水体排放 | 污染物负荷 = 时间匹配浓度 × 排水量，并记录单位和密度换算；仅在研究方法明确要求净去除且进出均实测时扣除进水负荷。 | 排水流量；污染物浓度；采样区间 | 每 1 kg 饮料净产品排入接收环境的污染物 kg | `eu-fdm-bat-2019` |
 | `calc_mass_balance` | 各过程和设施总计 | 平衡差 = 物料投入总量 - 产品产出 - 废物产出 - 实测直接物料排放 - 库存增加。报告并调查差值，不得添加不明流强制归零。 | 一致湿质量基准的全部质量记录和库存变动 | 披露的质量平衡结果 | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

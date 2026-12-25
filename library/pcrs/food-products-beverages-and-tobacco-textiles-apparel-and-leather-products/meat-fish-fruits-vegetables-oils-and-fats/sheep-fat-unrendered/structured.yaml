@@ -869,6 +869,15 @@ dataset_production:
       output: "kg packaging per kg net reference product"
       source_ids:
         - eu-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_scope
       applies_to: "Product and all upstream/intermediate tissue flows"
@@ -985,7 +994,7 @@ data_sources:
     used_for: "Conditional process-inventory and monitoring completeness for water, energy, raw materials, wastewater, waste gas, residues, and process-level monitoring where the represented installation falls within or appropriately uses the FDM context. Limitation: scope and applicability remain those of the Decision; no legal capacity threshold, BAT-AEL, monitoring frequency, or sector performance value is generalized to this PCR or to all slaughter/cutting facilities."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8dbbd87430ab48bf1bf448528f0dd50d3c42d8d5f508069cfad2edbe2d2c0058"
+  source_sha256: "sha256:05737dfb27a970b318058ba7dc03faeddbe7e9feaae9e6c2adc0482030ab859f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7346"
@@ -1084,16 +1093,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49595"
+    - unit_id: "normative_49892"
       family: "validation"
       span:
         start:
-          offset: 49595
-          line: 597
+          offset: 49892
+          line: 596
           column: 1
         end:
-          offset: 52523
-          line: 611
+          offset: 52820
+          line: 610
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow and product metadata | Fail if the product-flow UUID, Mass property UUID, Units of mass UUID, kg unit, CPC reference, or sheep-only unrendered identity does not exactly match this PCR. | unsd-cpc-3-0-21514 |\n| `validate_required_qualifiers` | Foreground data package | Fail if route, anatomical tissue origin/source cut, disposition, unrendered status, temperature state, tissue/moisture convention, packaging/tare, facility/period/lot, handover, or transport ownership is missing. | unsd-cpc-3-0-21514; codex-cxc-58-2005 |\n| `validate_rendering_excluded` | Process map and inventory | Fail if rendering, melting, extraction, refining, or production of tallow/rendered fat is included in the default foreground or if a CPC 21521-21529 product is used as the reference flow. | unsd-cpc-3-0-21514; codex-cxs-211-1999 |\n| `validate_species_and_route` | Input and output identities | Fail if another species, a mixed-species fat stream, or a borrowed other-ruminant yield/allocation parameter is used without explicit exclusion from the reference product and separate scenario treatment. | unsd-cpc-3-0-21514 |\n| `validate_mass_and_tare` | Mass balance and reference amount | Fail if net reference mass is not measured or verified, packaging tare is included in the 1 kg product, or material outputs and residuals are not reconciled; flag the provisional 1.00-2.00 QA interval only for review, never automatic substitution. | eu-2021-2279-pef |\n| `validate_allocation` | Joint slaughter/cutting burdens | Fail if direct subdivision was not considered, the allocation relationship is undocumented, joint outputs are omitted, factors do not sum to 1, or a default sheep-fat allocation share is asserted without represented evidence. | eu-2021-2279-pef |\n| `validate_cold_chain` | Chilled or frozen routes | Fail if conditioning/storage energy and product losses are omitted; fail if state, duration, measurement points, or excursions are undisclosed. Mark refrigerant emissions inconclusive when charge records are insufficient rather than assuming zero. | codex-cxc-58-2005; eu-2019-2031-fdm-bat |\n| `validate_transport_handover` | Dispatch and transport | Fail if the handover point or transport ownership is ambiguous. If delivery transport is included, require mode, distance, load, route, temperature-control energy where applicable, and a reference flow located at the delivery handover. | codex-cxc-58-2005; eu-2021-2279-pef |\n| `validate_source_limits` | Quantitative and legal claims | Fail if CXS 211-1999 composition/quality values are applied to unrendered fat, if CXC 58-2005 is used as LCA quantity evidence, or if EU 2019/2031 thresholds/performance values are generalized beyond their legal and sector scope. | codex-cxs-211-1999; codex-cxc-58-2005; eu-2019-2031-fdm-bat |\n\n"
       headings:
@@ -1112,12 +1121,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49595
-              line: 597
+              offset: 49892
+              line: 596
               column: 1
             end:
-              offset: 49617
-              line: 597
+              offset: 49914
+              line: 596
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1279,119 +1288,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49690
-          line: 601
+          offset: 49987
+          line: 600
           column: 1
         end:
-          offset: 49946
-          line: 601
+          offset: 50243
+          line: 600
           column: 257
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49947
-          line: 602
+          offset: 50244
+          line: 601
           column: 1
         end:
-          offset: 50262
-          line: 602
+          offset: 50559
+          line: 601
           column: 316
     - pointer: "/validation_rules/2"
       rule_id: "validate_rendering_excluded"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50263
-          line: 603
+          offset: 50560
+          line: 602
           column: 1
         end:
-          offset: 50555
-          line: 603
+          offset: 50852
+          line: 602
           column: 293
     - pointer: "/validation_rules/3"
       rule_id: "validate_species_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50556
-          line: 604
+          offset: 50853
+          line: 603
           column: 1
         end:
-          offset: 50845
-          line: 604
+          offset: 51142
+          line: 603
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_tare"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50846
-          line: 605
+          offset: 51143
+          line: 604
           column: 1
         end:
-          offset: 51179
-          line: 605
+          offset: 51476
+          line: 604
           column: 334
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 51180
-          line: 606
+          offset: 51477
+          line: 605
           column: 1
         end:
-          offset: 51486
-          line: 606
+          offset: 51783
+          line: 605
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validate_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 51487
-          line: 607
+          offset: 51784
+          line: 606
           column: 1
         end:
-          offset: 51831
-          line: 607
+          offset: 52128
+          line: 606
           column: 345
     - pointer: "/validation_rules/7"
       rule_id: "validate_transport_handover"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 51832
-          line: 608
+          offset: 52129
+          line: 607
           column: 1
         end:
-          offset: 52166
-          line: 608
+          offset: 52463
+          line: 607
           column: 335
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_limits"
       identity_kind: "explicit"
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 52167
-          line: 609
+          offset: 52464
+          line: 608
           column: 1
         end:
-          offset: 52521
-          line: 609
+          offset: 52818
+          line: 608
           column: 355
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1432,15 +1441,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49595"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49595
-          line: 597
+          offset: 49892
+          line: 596
           column: 1
         end:
-          offset: 49617
-          line: 597
+          offset: 49914
+          line: 596
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1449,5 +1458,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8dbbd87430ab48bf1bf448528f0dd50d3c42d8d5f508069cfad2edbe2d2c0058"
-  generated_content_sha256: "sha256:a3f39e6d2022e1121c5e8cda75727c0b94d74d28726f008b47e5b454540820bc"
+    sha256: "sha256:05737dfb27a970b318058ba7dc03faeddbe7e9feaae9e6c2adc0482030ab859f"
+  generated_content_sha256: "sha256:a16a4650b87d72ef30e0f63c295fdf5cdf8dc10416a0154978b9b72d7d0ad537"

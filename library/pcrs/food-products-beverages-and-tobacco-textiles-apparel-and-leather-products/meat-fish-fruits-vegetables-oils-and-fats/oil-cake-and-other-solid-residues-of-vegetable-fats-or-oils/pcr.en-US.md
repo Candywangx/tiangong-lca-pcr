@@ -521,8 +521,6 @@ Source basis — per 1,000 kg as-sold reference product.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -544,6 +542,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_balance` | each process and total foreground | imbalance = inputs + opening stock - outputs - closing stock; investigate rather than forcing an unexplained residual to the reference product | measured product/waste masses; stock; measured emissions where material | signed imbalance and percentage of total measured input | `mass-balance-identity` |
 | `calc_net_solvent_makeup` | solvent-extraction route | net external solvent makeup = purchases + external receipts - external returns - inventory increase; reconcile with solvent in products, wastes, and releases while recording internal recovery separately | purchase/return records; opening/closing stock; product/waste tests; measured emissions | kg net makeup and solvent-balance closure | `epa-ap42-vegetable-oil-1995`; `mass-balance-identity` |
 | `calc_economic_allocation` | shared extraction burdens when physical allocation is not defensible | revenue share i = saleable mass i x representative price i / sum of saleable mass x price for all co-products at the separation point | co-product masses; contemporaneous comparable prices; moisture basis | allocation factor for each saleable co-product | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

@@ -892,6 +892,15 @@ dataset_production:
       output: "allocated foreground exchange by product group"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -999,7 +1008,7 @@ data_sources:
     used_for: "Internal versus process scrap definitions, recycled-content disclosure, dross treatment and consistent cut-off/substitution/co-product modelling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0783ab53caae4ce8f880d3c2eee7a19732a83e16546067c5eba29516af7df518"
+  source_sha256: "sha256:635de59f91fcd65ac9956b954b9b0f5223664f8136f4b72a29bc5d47b42e8a30"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6393"
@@ -1098,16 +1107,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45314"
+    - unit_id: "normative_45598"
       family: "validation"
       span:
         start:
-          offset: 45314
-          line: 674
+          offset: 45598
+          line: 673
           column: 1
         end:
-          offset: 47835
-          line: 688
+          offset: 48119
+          line: 687
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product flow `4f197be4-7b3b-11dd-ad8b-0800200c9a66`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, kg and exactly 1,000 kg net unpackaged product. | `unsd-cpc-3-0-41534` |\n| `validate_thickness_scope` | Product scope | Reject any represented product with finished nominal thickness not greater than 0.2 mm and reject foil, extrusion, casting or fabricated-component outputs. | `unsd-cpc-3-0-41534` |\n| `validate_required_qualifiers` | Dataset metadata | Reject a package missing alloy/temper, thickness, route, cast-stock source, annealing, surface treatment, primary/recycled shares, scrap-return route or delivery-state declarations; explicit not-applicable values require justification. | `iso-6361-1-2011`; `iso-2107-2023` |\n| `validate_no_narrow_proxy` | Representativeness claim | Reject a category-average claim based only on one alloy, temper, coating, gauge, application or narrow Tiangong candidate unless the dataset is labelled product-specific and makes no category-average claim. | `iso-14044-2006` |\n| `validate_route_sequence` | Process map | Require one declared cast-stock starting condition and the complete applicable sequence of hot rolling or continuous casting/rolling, cold rolling, heat treatment, surface treatment and finishing; exclude inapplicable steps explicitly. | `european-aluminium-epr-2024` |\n| `validate_metal_balance` | Aluminium-bearing flows | Require a disclosed metal-balance equation, stock change and reconciliation difference; internal return scrap must not be double-counted as external input or net output. | `iai-aluminium-scrap-2025` |\n| `validate_scrap_method` | Scrap and recycled content | Require separate internal, pre-consumer and post-consumer quantities and one consistently applied, disclosed cut-off, substitution or co-product approach for boundary-crossing process scrap. | `iai-aluminium-scrap-2025` |\n| `validate_surface_mass` | Surface-treated products | Require treatment identity and retained coating/cladding mass; do not use a coated product dataset as an untreated or whole-category default. | `iso-6361-1-2011` |\n| `validate_data_period` | Foreground data quality | Require declared geography, plants/lines, reference period, product-mix coverage, allocation drivers and evidence for outsourced operations. | `iso-14044-2006` |\n\n"
       headings:
@@ -1126,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45314
-              line: 674
+              offset: 45598
+              line: 673
               column: 1
             end:
-              offset: 45336
-              line: 674
+              offset: 45620
+              line: 673
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1293,119 +1302,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45409
-          line: 678
+          offset: 45693
+          line: 677
           column: 1
         end:
-          offset: 45707
-          line: 678
+          offset: 45991
+          line: 677
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_thickness_scope"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45708
-          line: 679
+          offset: 45992
+          line: 678
           column: 1
         end:
-          offset: 45935
-          line: 679
+          offset: 46219
+          line: 678
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45936
-          line: 680
+          offset: 46220
+          line: 679
           column: 1
         end:
-          offset: 46264
-          line: 680
+          offset: 46548
+          line: 679
           column: 329
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_narrow_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 46265
-          line: 681
+          offset: 46549
+          line: 680
           column: 1
         end:
-          offset: 46550
-          line: 681
+          offset: 46834
+          line: 680
           column: 286
     - pointer: "/validation_rules/4"
       rule_id: "validate_route_sequence"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 46551
-          line: 682
+          offset: 46835
+          line: 681
           column: 1
         end:
-          offset: 46864
-          line: 682
+          offset: 47148
+          line: 681
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "validate_metal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 46865
-          line: 683
+          offset: 47149
+          line: 682
           column: 1
         end:
-          offset: 47120
-          line: 683
+          offset: 47404
+          line: 682
           column: 256
     - pointer: "/validation_rules/6"
       rule_id: "validate_scrap_method"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 47121
-          line: 684
+          offset: 47405
+          line: 683
           column: 1
         end:
-          offset: 47399
-          line: 684
+          offset: 47683
+          line: 683
           column: 279
     - pointer: "/validation_rules/7"
       rule_id: "validate_surface_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 47400
-          line: 685
+          offset: 47684
+          line: 684
           column: 1
         end:
-          offset: 47618
-          line: 685
+          offset: 47902
+          line: 684
           column: 219
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_period"
       identity_kind: "explicit"
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 47619
-          line: 686
+          offset: 47903
+          line: 685
           column: 1
         end:
-          offset: 47833
-          line: 686
+          offset: 48117
+          line: 685
           column: 215
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1446,15 +1455,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45314"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45314
-          line: 674
+          offset: 45598
+          line: 673
           column: 1
         end:
-          offset: 45336
-          line: 674
+          offset: 45620
+          line: 673
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1463,5 +1472,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0783ab53caae4ce8f880d3c2eee7a19732a83e16546067c5eba29516af7df518"
-  generated_content_sha256: "sha256:0d04082b4c18fb927b4930863c493e726dc748f6d871838e6dd7471a7669dcaa"
+    sha256: "sha256:635de59f91fcd65ac9956b954b9b0f5223664f8136f4b72a29bc5d47b42e8a30"
+  generated_content_sha256: "sha256:b63b57d63f837e404792610ca90d97c2e035e069024dfd2369ffbfe733fa4ae0"

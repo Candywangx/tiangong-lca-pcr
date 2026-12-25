@@ -3558,6 +3558,15 @@ dataset_production:
       source_ids:
         - un-cpc-3-0
         - eu-recommendation-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_technological
       applies_to: "all foreground stages"
@@ -3707,7 +3716,7 @@ data_sources:
     used_for: "Product-specific bill of materials, company-specific foreground data, complete life-cycle inventory, allocation hierarchy, data quality, transparency, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4a7c7c08ab65dd9139be6a9c2b4bd072030faca54d3d4b3faefddbd8e8927444"
+  source_sha256: "sha256:e0291070406e9d3e44f17ff6b0bbc6b02b199cd4a661b5388f14c002fb1b9ddc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5975"
@@ -3806,16 +3815,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_146978"
+    - unit_id: "normative_147275"
       family: "validation"
       span:
         start:
-          offset: 146978
-          line: 2574
+          offset: 147275
+          line: 2573
           column: 1
         end:
-          offset: 151251
-          line: 2594
+          offset: 151548
+          line: 2593
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | reference_flow | The sole reference flow UUID shall be b1d61fc0-90f2-4ef0-959b-b62596caca1a, public state 100, version 01.01.000, Product, exact CPC 21138, Mass property 93a60a56-a3c8-11da-a746-0800200b9a66, Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, and kg. | `un-cpc-3-0` |\n| `val_reference_mass` | reference_quantity | The quantitative reference shall equal exactly 1 kg net conforming frozen product, and every packaging-component mass shall be excluded from that net mass. | `un-cpc-3-0`; `eu-recommendation-2021-2279-pef` |\n| `val_scope_state` | product_scope | Dataset metadata shall identify frozen equine meat and shall not present fresh or chilled meat or edible offal as the reference product. | `un-cpc-3-0` |\n| `val_process_coverage` | process_map | All six required processes shall contain records; on-site wastewater treatment shall be present when its inclusion condition is met and explicitly marked not applicable with evidence otherwise. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_atomic_inventory` | process_inventory | Every inventory card shall contain one named atomic exchange; no utility, refrigerant, chemical, packaging, waste, or emission selector may replace a flow identity. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_uuid_integrity` | inventory_flow_identity | Only the verified reference UUID may be populated from the supplied evidence; every non-reference UUID remains blank until hybrid discovery and public state-100 direct read independently confirm exact semantics, type, property, unit group, and unit, with unresolved row metadata updated together. | `eu-recommendation-2021-2279-pef` |\n| `val_value_mode` | inventory_amounts | The reference output alone uses fixed_value; measured records use foreground_record, derived balances use calculated_value, and no author-estimated range or default amount is permitted. | `eu-recommendation-2021-2279-pef` |\n| `val_card_completeness` | process_inventory | Every card shall have a non-empty description, selected flow, property and unit, amount rule, controlled value mode, specificity, basis, basis kind, evidence kind, collection protocol, and source ids. | `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | foreground_mass_flows | Reception, slaughter, cutting, freezing, packaging, and wastewater volume or mass balances shall be reconciled and residuals explained without inserting a default yield. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_stage_energy` | energy_inventory | Electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG shall remain separate by stage, with shared-meter allocation drivers documented. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_refrigerants` | refrigeration_inventory | Make-up and air emission shall be separately balanced for each named refrigerant at freezing and frozen storage; any additional site-used refrigerant requires its own atomic input and emission records before release. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_wastewater` | wastewater_inventory | Each originating wastewater stream, treated wastewater, sludge, screenings, and each water emission shall be separately reconciled to flow and analytical records with destination disclosed. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_allocation` | allocation | Every joint-output burden decision shall follow the declared hierarchy, disclose data and period, preserve waste status evidence, and reconcile allocated totals. | `eu-recommendation-2021-2279-pef` |\n| `val_sources` | evidence | Method claims shall cite only the three declared sources; foreground quantities shall trace to facility records rather than a source-derived default. | `un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_bilingual_alignment` | localized_markdown | English and Chinese files shall preserve identical ordered process_id, row_id, direction, flow_type, UUID, controlled amount fields, collection protocol, and source-id sequences. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -3834,12 +3843,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 146978
-              line: 2574
+              offset: 147275
+              line: 2573
               column: 1
             end:
-              offset: 147000
-              line: 2574
+              offset: 147297
+              line: 2573
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4027,197 +4036,197 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 147073
-          line: 2578
+          offset: 147370
+          line: 2577
           column: 1
         end:
-          offset: 147376
-          line: 2578
+          offset: 147673
+          line: 2577
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 147377
-          line: 2579
+          offset: 147674
+          line: 2578
           column: 1
         end:
-          offset: 147630
-          line: 2579
+          offset: 147927
+          line: 2578
           column: 254
     - pointer: "/validation_rules/2"
       rule_id: "val_scope_state"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 147631
-          line: 2580
+          offset: 147928
+          line: 2579
           column: 1
         end:
-          offset: 147822
-          line: 2580
+          offset: 148119
+          line: 2579
           column: 192
     - pointer: "/validation_rules/3"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 147823
-          line: 2581
+          offset: 148120
+          line: 2580
           column: 1
         end:
-          offset: 148118
-          line: 2581
+          offset: 148415
+          line: 2580
           column: 296
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 148119
-          line: 2582
+          offset: 148416
+          line: 2581
           column: 1
         end:
-          offset: 148391
-          line: 2582
+          offset: 148688
+          line: 2581
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "val_uuid_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 148392
-          line: 2583
+          offset: 148689
+          line: 2582
           column: 1
         end:
-          offset: 148777
-          line: 2583
+          offset: 149074
+          line: 2582
           column: 386
     - pointer: "/validation_rules/6"
       rule_id: "val_value_mode"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 148778
-          line: 2584
+          offset: 149075
+          line: 2583
           column: 1
         end:
-          offset: 149042
-          line: 2584
+          offset: 149339
+          line: 2583
           column: 265
     - pointer: "/validation_rules/7"
       rule_id: "val_card_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149043
-          line: 2585
+          offset: 149340
+          line: 2584
           column: 1
         end:
-          offset: 149329
-          line: 2585
+          offset: 149626
+          line: 2584
           column: 287
     - pointer: "/validation_rules/8"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149330
-          line: 2586
+          offset: 149627
+          line: 2585
           column: 1
         end:
-          offset: 149607
-          line: 2586
+          offset: 149904
+          line: 2585
           column: 278
     - pointer: "/validation_rules/9"
       rule_id: "val_stage_energy"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149608
-          line: 2587
+          offset: 149905
+          line: 2586
           column: 1
         end:
-          offset: 149871
-          line: 2587
+          offset: 150168
+          line: 2586
           column: 264
     - pointer: "/validation_rules/10"
       rule_id: "val_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149872
-          line: 2588
+          offset: 150169
+          line: 2587
           column: 1
         end:
-          offset: 150198
-          line: 2588
+          offset: 150495
+          line: 2587
           column: 327
     - pointer: "/validation_rules/11"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150199
-          line: 2589
+          offset: 150496
+          line: 2588
           column: 1
         end:
-          offset: 150493
-          line: 2589
+          offset: 150790
+          line: 2588
           column: 295
     - pointer: "/validation_rules/12"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150494
-          line: 2590
+          offset: 150791
+          line: 2589
           column: 1
         end:
-          offset: 150727
-          line: 2590
+          offset: 151024
+          line: 2589
           column: 234
     - pointer: "/validation_rules/13"
       rule_id: "val_sources"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150728
-          line: 2591
+          offset: 151025
+          line: 2590
           column: 1
         end:
-          offset: 150981
-          line: 2591
+          offset: 151278
+          line: 2590
           column: 254
     - pointer: "/validation_rules/14"
       rule_id: "val_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150982
-          line: 2592
+          offset: 151279
+          line: 2591
           column: 1
         end:
-          offset: 151249
-          line: 2592
+          offset: 151546
+          line: 2591
           column: 268
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4258,15 +4267,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_146978"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 146978
-          line: 2574
+          offset: 147275
+          line: 2573
           column: 1
         end:
-          offset: 147000
-          line: 2574
+          offset: 147297
+          line: 2573
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4275,5 +4284,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4a7c7c08ab65dd9139be6a9c2b4bd072030faca54d3d4b3faefddbd8e8927444"
-  generated_content_sha256: "sha256:4b026137aae96731261092e46c15bb3881c9f1119bab079f798175799e524b0a"
+    sha256: "sha256:e0291070406e9d3e44f17ff6b0bbc6b02b199cd4a661b5388f14c002fb1b9ddc"
+  generated_content_sha256: "sha256:778d65a41dffd3b8aa690130b7945eeea9ba984a028b7137c802d5394768cc37"

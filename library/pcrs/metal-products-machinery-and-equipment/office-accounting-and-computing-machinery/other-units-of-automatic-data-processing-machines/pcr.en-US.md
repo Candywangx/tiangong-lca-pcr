@@ -588,8 +588,6 @@ Source basis — per declared delivery consignment.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -609,6 +607,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_energy` | assembly, testing, warehousing, and packaging | normalized energy = measured dedicated energy plus physically allocated shared energy divided by accepted process output mass | start and end meters; shared-load total; allocation driver; accepted output mass | kWh per kg process output | `etsi-es-203-199-v1-3-1` |
 | `calc_power_profile` | device power qualifier and optional use-stage extension | use energy = sum of state-specific power multiplied by time in that state; retain workload, capacity, cooling, and interface settings | W by state; hours by state; workload and configuration | kWh for the declared profile | `etsi-es-203-199-v1-3-1` |
 | `calc_delivery` | conditional outbound delivery | transport service = sum over route legs of shipped tonnes multiplied by leg kilometres | shipped mass; distance; mode; route leg | tonne-km by mode and route | `etsi-es-203-199-v1-3-1` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

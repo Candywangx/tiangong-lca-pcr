@@ -734,8 +734,6 @@ Source basis — per kg conforming fabric output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -757,6 +755,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_fibre_fraction` | product eligibility | synthetic_staple_fraction = dry mass of synthetic staple-fibre components / total dry fibre mass × 100 | component dry masses or verified composition certificate | % by mass |  |
 | `calc_direct_emission_mass` | direct air and water emissions | emission_mass = representative concentration × measured flow × applicable operating or discharge duration, with unit conversion and non-detect treatment disclosed | concentration; flow; duration; unit conversion | kg pollutant | `eu-textiles-bat-2022` |
 | `calc_mass_balance` | each process and reporting period | mass_balance_gap = material inputs + opening stock - product outputs - waste outputs - closing stock; separately disclose measured volatile or aqueous losses where material | input/output/waste/stock masses | kg and % of inputs | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -577,7 +577,7 @@ Source basis — 1 kg oil delivered from storage.
 
 Measurement basis — measured dispatched net oil mass.
 
-Bulk oil uses `storage_oil_output`. For packaged oil use `packaging_oil_output` net of packaging. Reconcile integrated and blended oil transfers to the grade released. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
@@ -932,8 +932,6 @@ Source basis — per 1 kg accepted packaged oil output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -953,6 +951,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `exported_pomace_balance` | extracted olive pomace | exported extracted pomace = total extracted pomace produced − extracted pomace combusted on site − other measured internal use | total extracted-pomace output; internal fuel mass; other internal use | kg exported extracted olive pomace | `alonso-farinas-olive-pomace-oil-lca-2020` |
 | `blend_mass_balance` | olive-pomace-oil blend | accepted blend output + rejected oil + measured losses = refined olive-pomace oil input + virgin olive oil input | both oil inputs; accepted output; rejected output; measured loss | batch mass-balance closure and component mass fractions | `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |
 | `packaging_component_mass` | each packaging component | component mass per kg oil = issued component count × verified unit mass / accepted net packaged-oil mass; reusable pallet mass is divided by verified reuse count | issued count; unit mass; net oil mass; reuse count when applicable | kg of the specific component per kg net oil | `eu-environmental-footprint-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Bulk oil uses `storage_oil_output`. For packaged oil use `packaging_oil_output` net of packaging. Reconcile integrated and blended oil transfers to the grade released. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

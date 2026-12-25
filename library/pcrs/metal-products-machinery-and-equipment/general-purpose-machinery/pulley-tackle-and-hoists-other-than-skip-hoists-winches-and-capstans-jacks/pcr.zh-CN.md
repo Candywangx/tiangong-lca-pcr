@@ -681,8 +681,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-M 对应申报交付状态下的一个验收单元。仅计入定义为该单元组成部分的包装，扣除额外运输皮重。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -696,7 +694,7 @@ M 对应申报交付状态下的一个验收单元。仅计入定义为该单元
 | `cp_assembly_test_inputs` | `final_assembly_testing` | 电动机、电力、液压油和柴油 | 物料清单、充注单、测试日志、仪表、燃料领用记录 | 产品序列号；部件质量；kWh；液体/燃料质量；测试类型；最大工作载荷；测试时间；时间戳 | 按序列号或同质批次追踪装配和测试。汇总直接记录；电力换算 MJ；试验台剩余量按测试时间分配 | kg、kWh | 每台产品或同质测试批次 | 完整报告生产期间 | 全部装配工位和出厂试验台 | 每个参考流 | 序列号追溯、校准负载/测试设备、签署测试报告、仪表和领用记录 |
 | `cp_assembly_test_outputs` | `final_assembly_testing` | 柴油测试化石 CO2 | 燃料和测试记录 | 柴油质量；碳含量；氧化因子；产品序列号；测试时间；时间戳 | 依据采集燃料和文件化因子计算直接 CO2。汇总直接排放质量并归一化至参考产品 | kg | 每测试批次 | 与装配/测试输入相同期间 | 报告场址柴油测试设备 | 每个参考流 | 燃料规格、测试日志、计算工作簿 |
 | `cp_packaging_release` | `packaging` | 包装输入和参考产品输出 | 包装规格、领退料记录和最终称量 | 产品序列号；包装部件 id；质量；数量；托盘分配/重复使用；完整产品质量；时间戳 | 将包装领用与每台放行产品及最终秤读数核对。分别汇总各原子包装材料，并将包装产品输出与最终质量核对 | kg | 每种装运配置 | 完整报告生产期间 | 报告场址包装和放行区域 | 每个参考流 | 批准包装规格、校准秤、装运和序列号记录 |
-| `cp_accepted_unit_mass` | `packaging` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
+| `cp_accepted_unit_mass` | `packaging` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或可追溯的部件及计入交付单元的包装质量记录核实验收质量。 |
 
 ### 计算规则
 
@@ -708,6 +706,7 @@ M 对应申报交付状态下的一个验收单元。仅计入定义为该单元
 | `calc_fossil_co2` | 涂装天然气和柴油测试燃烧 | fossil_CO2_mass = collected_fuel_amount × documented_fossil_carbon_content × oxidation_fraction × 44/12，并展示单位转换 | 燃料量；碳含量；氧化率 | 每参考产品 kg 化石 CO2 | `eu-commission-pef-method-2021` |
 | `calc_nmvoc` | 油性漆料施工 | emitted_NMVOC = applied_paint_mass × VOC_mass_fraction - captured_liquid_VOC - destroyed_VOC，并受文件化质量平衡约束 | 漆料质量；VOC 含量；捕集废物；销毁效率 | 每参考产品 kg 排入空气 NMVOC | `us-epa-fabricated-metal-products-1995` |
 | `calc_shared_process_allocation` | 剩余共用记录 | product_amount = reconciled_process_total × product_physical_driver / sum_physical_drivers | 核对总量；产品和总驱动量 | 每参考产品的原子流量 | `eu-commission-pef-method-2021` |
+| `calc_accepted_unit` | 声明功能单位 | M 对应申报交付状态下的一个验收单元。仅计入定义为该单元组成部分的包装，扣除额外运输皮重。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

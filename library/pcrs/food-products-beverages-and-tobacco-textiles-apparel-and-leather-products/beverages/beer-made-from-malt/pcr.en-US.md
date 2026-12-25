@@ -512,8 +512,6 @@ Source basis — per 0.1 m3 finished beer at brewery gate.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 0.1 m3, use the attributable total divided by the corresponding qualifying output in m3, multiplied by 0.1. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -536,6 +534,7 @@ For 0.1 m3, use the attributable total divided by the corresponding qualifying o
 | `calc_fermentation_co2` | Fermentation | Calculate generation from measured extract conversion or documented stoichiometry; report generated, recovered, reused, sold, and vented amounts distinctly | extract conversion; recovery and vent records | kg biogenic CO2/hl by route | `ec-jrc-fdm-bref-2019` |
 | `calc_reusable_packaging` | Reusable containers | Divide container manufacture by documented expected trips and include washing, rejection, and replacement; test uncertain trip counts | pool records; packaging and utility data | allocated packaging and washing per hl | `brewers-europe-beer-pefcr-2025` |
 | `calc_downstream_scaling` | Consumed-beer lifecycle profile | Use 0.102 m3 sold per 0.1 m3 consumed for default 2% loss; use 7% only under the shelf-life condition or replace with representative evidence | consumed amount; loss rate | sold amount for downstream model | `brewers-europe-beer-pefcr-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 0.1 / positive conforming final output in m3 for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 0.1 m3 reference flow |  |
 
 ### Data Quality Requirements
 

@@ -756,8 +756,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -781,6 +779,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 配方、清洁和废水 | 核对进水与产品保留水、蒸发、废水和其他有记录出口；不得用配方水推断清洁水 | 水表；配方水；产品水分；废水；蒸发估算 | 用水和废水强度及残差 | `eu-fdm-bref-2019` |
 | `calc_yeast_baking_voc` | EPA 范围内酵母膨松烘焙产品 | VOC EF [lb VOC/short ton baked product] = 0.95 × Yi + 0.195 × ti - 0.51 × S - 0.86 × ts + 1.90；换算为 kg/kg 后乘产品输出。Yi、S 分别为初始和追加 baker's yeast 百分比，ti、ts 为相应作用时间（h）。 | 产品适用性；Yi；ti；S；ts；烘焙产品质量 | 产品特定烤炉 VOC 空气排放 | `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992` |
 | `calc_refrigerant_loss` | 受控储存 | 制冷剂损失 = 期初库存 + 采购/补充 - 期末库存 - 回收/转移质量，并按有记录的因果储存驱动分配给代表产品 | 制冷剂库存和服务记录；分配驱动 | 每 kg 产品的 kg 制冷剂排放 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

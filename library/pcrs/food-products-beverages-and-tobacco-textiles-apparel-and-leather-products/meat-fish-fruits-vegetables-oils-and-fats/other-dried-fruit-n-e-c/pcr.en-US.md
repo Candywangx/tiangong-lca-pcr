@@ -1798,8 +1798,6 @@ Suspended-solids load in final effluent is calculated independently from dissolv
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1826,6 +1824,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_refrigerant_loss` | drying and storage refrigerants | Opening stock plus purchases minus closing stock, recovered amount, and documented transfers equals loss for each named refrigerant. | equipment-level refrigerant records | kg emitted by refrigerant identity | |
 | `calc_effluent_load` | final effluent pollutants | Multiply final effluent volume by representative measured concentration and convert to pollutant mass; do not combine COD, BOD, nitrogen, phosphorus, or suspended solids. | final effluent flow; analyte concentration | kg of each pollutant to water | |
 | `calc_packaging_mass` | package components | Multiply verified unit component mass by conforming package count and reconcile against issued, returned, and scrap masses for each material. | component count and unit mass; issue and scrap records | kg of each package material per reference product | |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

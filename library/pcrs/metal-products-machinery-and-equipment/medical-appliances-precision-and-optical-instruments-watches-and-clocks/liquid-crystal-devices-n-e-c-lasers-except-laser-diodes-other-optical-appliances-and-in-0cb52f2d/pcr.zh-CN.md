@@ -222,7 +222,7 @@ sync_with: pcr.en-US.md
 
 计量依据　归一化前实测验收合格产品净质量。
 
-液晶器件取 `lcd_reference_product`，非激光二极管类激光器取 `laser_reference_product`，其他适用的光学仪器取 `optical_reference_product`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：未另列明的液晶装置，激光器，激光二极管除外，未另列明的其他光学器械和仪器 `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
 - 流属性/单位：Mass / kg
@@ -587,6 +587,7 @@ sync_with: pcr.en-US.md
 | `cr_electricity_mj` | electricity rows | electricity_MJ = metered_electricity_kWh × 3.6 MJ/kWh | 路线归属电表读数（kWh） | 每参考流电力（MJ） |  |
 | `cr_water_mass` | process-water rows measured by volume | water_mass_kg = measured_volume_m3 × documented_density_kg_per_m3 | 实测水体积；适用的实测或供应商密度 | 每参考流工艺用水质量（kg） |  |
 | `cr_route_mass_balance` | each selected route | 核对实测总进料与合格产品、单独报告废物、直接排放、库存变化和披露的平衡差；发布前调查重大差异 | 原子输入输出记录；期初及期末库存 | 路线质量平衡检查和未解释差异 |  |
+| `calc_route_output` | 参考数量与路线选择 | 液晶器件取 `lcd_reference_product`，非激光二极管类激光器取 `laser_reference_product`，其他适用的光学仪器取 `optical_reference_product`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -325,8 +325,6 @@ When the operation extension is included, record the allocated physical server h
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -355,6 +353,7 @@ M covers one accepted unit in the declared supply state. Include only packaging 
 | `calc_hardware_embodied_share` | optional hardware embodied burden | M_hardware = TE × (TiR ÷ EL) × (RR ÷ ToR) | total embodied emissions TE; time reserved TiR; expected life EL; resources reserved RR; total resources ToR | allocated hardware embodied emissions for the declared release or workload | `green-software-foundation-sci-1-1-0` |
 | `calc_release_material_balance` | optical-media and paper-box routes | Issued input mass = mass incorporated in conforming packages + rejected waste mass transferred out + closing stock attributable to the batch − opening stock attributable to the batch | issued material mass; conforming output and component mass; rejected waste mass; opening and closing stock | route-specific release-batch mass-balance residual |  |
 | `calc_operational_emissions_metric` | optional operational carbon-intensity disclosure | O = E × I, using electricity and a geographically and temporally appropriate location-based electricity carbon-intensity factor; keep the factor identity and units explicit | operational kWh E; location-based carbon intensity I; declared workload count | operational gCO2e per declared workload unit and assessment period | `green-software-foundation-sci-1-1-0` |
+| `calc_accepted_unit` | Declared functional unit | M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

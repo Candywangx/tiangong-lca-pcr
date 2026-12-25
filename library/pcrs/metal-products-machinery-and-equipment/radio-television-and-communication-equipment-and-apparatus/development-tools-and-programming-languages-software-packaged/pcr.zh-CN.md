@@ -325,8 +325,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-M 对应申报交付状态下的一个验收单元。仅计入定义为该单元组成部分的包装，扣除额外运输皮重。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -355,6 +353,7 @@ M 对应申报交付状态下的一个验收单元。仅计入定义为该单元
 | `calc_hardware_embodied_share` | 可选硬件隐含负荷 | M_hardware = TE × (TiR ÷ EL) × (RR ÷ ToR) | 总隐含排放 TE；预留时间 TiR；预期寿命 EL；预留资源 RR；总资源 ToR | 声明发行版或工作负载分得的硬件隐含排放 | `green-software-foundation-sci-1-1-0` |
 | `calc_release_material_balance` | 光学介质和纸盒路线 | 领用投入质量 = 合格包装中纳入的质量 + 外送的被拒废物质量 + 批次归属期末库存 − 批次归属期初库存 | 领用材料质量；合格产出和组件质量；被拒废物质量；期初和期末库存 | 路线特定的发布批次质量平衡残差 |  |
 | `calc_operational_emissions_metric` | 可选运行碳强度披露 | O = E × I，其中电量采用地域和时间适当的所在地口径电力碳强度因子；明确保留因子标识和单位 | 运行 kWh E；所在地口径碳强度 I；声明工作负载数 | 声明工作负载单元和评估期的运行 gCO2e | `green-software-foundation-sci-1-1-0` |
+| `calc_accepted_unit` | 声明功能单位 | M 对应申报交付状态下的一个验收单元。仅计入定义为该单元组成部分的包装，扣除额外运输皮重。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

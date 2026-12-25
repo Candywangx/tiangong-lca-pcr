@@ -738,6 +738,15 @@ dataset_production:
       output: "Allocation factors and sensitivity cases"
       source_ids:
         - fao-leap-animal-feeds-2016
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Feedstock and reference product"
@@ -836,7 +845,7 @@ data_sources:
     used_for: "Multifunctional process subdivision, direct assignment, oilseed-crushing allocation, economic allocation, and dry-mass/gross-energy sensitivity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1605cca3c5032f83171ac162a5e7e8d7236429201c70ed9f0fd68fb81ae09c6f"
+  source_sha256: "sha256:f356b2a94a8d08b3bda25c35c11d066acf3f4839ddcebd6a7b8ae943058cf85a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5612"
@@ -935,16 +944,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37189"
+    - unit_id: "normative_37486"
       family: "validation"
       span:
         start:
-          offset: 37189
-          line: 559
+          offset: 37486
+          line: 558
           column: 1
         end:
-          offset: 39418
-          line: 572
+          offset: 39715
+          line: 571
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_identity` | Reference product | Fail if the output is refined, blended, from another botanical source, or lacks the crude-oil route/grade declaration. | `codex-cxs-210-1999` |\n| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg after normalization, product-flow UUID `4becfdba-2a4c-4c6f-a503-75db987fdc16`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, and Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`. |  |\n| `validate_boundary` | Foreground system | Require mill receipt through physical clarification/storage/loadout, prohibit refining, and require upstream datasets rather than recursive reconstruction. | `fao-groundnut-postharvest-2002`; `us-epa-ap42-9-11-1-1995` |\n| `validate_route_inventory` | Active processes | Require preparation and clarification; require mechanical and/or solvent module consistent with the declared route and all route-specific inputs, co-products, wastes, and releases. | `fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`; `us-epa-ap42-9-11-1-1995` |\n| `validate_material_balance` | Each process and total system | Require a disclosed material-balance result on consistent wet/dry basis, stock changes, internal-transfer cancellation, and investigation of unexplained imbalance. |  |\n| `validate_solvent_route` | Solvent extraction | If solvent is used, require solvent identity, recovery-system description, net external solvent input, stock-adjusted mass balance, product/waste residuals, and compartment-specific releases; otherwise mark the check skipped as not applicable. | `us-epa-ap42-9-11-1-1995` |\n| `validate_allocation` | Co-products | Require subdivision before allocation, documented beneficial-use decisions, economic factors summing to one for remaining shared burdens, and dry-mass/gross-energy sensitivity where data allow. | `fao-leap-animal-feeds-2016` |\n| `validate_qualifiers_and_quality` | Dataset metadata | Require all reference-flow qualifiers, temporal/site coverage, feedstock condition, co-product destinations, UUID review, and quality evidence. | `fao-rural-oilseed-quality-1995` |\n\n"
       headings:
@@ -963,12 +972,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37189
-              line: 559
+              offset: 37486
+              line: 558
               column: 1
             end:
-              offset: 37211
-              line: 559
+              offset: 37508
+              line: 558
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1104,106 +1113,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 37284
-          line: 563
+          offset: 37581
+          line: 562
           column: 1
         end:
-          offset: 37479
-          line: 563
+          offset: 37776
+          line: 562
           column: 196
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 37480
-          line: 564
+          offset: 37777
+          line: 563
           column: 1
         end:
-          offset: 37761
-          line: 564
+          offset: 38058
+          line: 563
           column: 282
     - pointer: "/validation_rules/2"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 37762
-          line: 565
+          offset: 38059
+          line: 564
           column: 1
         end:
-          offset: 38025
-          line: 565
+          offset: 38322
+          line: 564
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 38026
-          line: 566
+          offset: 38323
+          line: 565
           column: 1
         end:
-          offset: 38354
-          line: 566
+          offset: 38651
+          line: 565
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 38355
-          line: 567
+          offset: 38652
+          line: 566
           column: 1
         end:
-          offset: 38587
-          line: 567
+          offset: 38884
+          line: 566
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validate_solvent_route"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 38588
-          line: 568
+          offset: 38885
+          line: 567
           column: 1
         end:
-          offset: 38911
-          line: 568
+          offset: 39208
+          line: 567
           column: 324
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 38912
-          line: 569
+          offset: 39209
+          line: 568
           column: 1
         end:
-          offset: 39178
-          line: 569
+          offset: 39475
+          line: 568
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "validate_qualifiers_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 39179
-          line: 570
+          offset: 39476
+          line: 569
           column: 1
         end:
-          offset: 39416
-          line: 570
+          offset: 39713
+          line: 569
           column: 238
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1244,15 +1253,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37189"
+      unit_id: "normative_37486"
       source_span:
         start:
-          offset: 37189
-          line: 559
+          offset: 37486
+          line: 558
           column: 1
         end:
-          offset: 37211
-          line: 559
+          offset: 37508
+          line: 558
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1261,5 +1270,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1605cca3c5032f83171ac162a5e7e8d7236429201c70ed9f0fd68fb81ae09c6f"
-  generated_content_sha256: "sha256:a6c9c1e7cf9526878b6bc15d01439475de50f32e8058afeb7c0cb777c0128a58"
+    sha256: "sha256:f356b2a94a8d08b3bda25c35c11d066acf3f4839ddcebd6a7b8ae943058cf85a"
+  generated_content_sha256: "sha256:a274dc3a353e98740fbead3c5e7ce02a1a021177c092cb2af3e167d4eb7f8766"

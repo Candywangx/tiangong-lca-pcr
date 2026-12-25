@@ -1623,7 +1623,7 @@ This atomic exchange is included only when the named flow and declared route app
 
 Measurement basis — exactly 1 kg net released product; tea and liquid-extract route only.
 
-Use `reference_product_liquid_tea_extract` only for liquid tea extract. For each lot select the matching reference_product_ row at packaging_and_storage by botanical source (tea or maté) and form (liquid extract, concentrate, instant powder or preparation). Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Packaged liquid tea extract
 - Flow property / unit: Mass / kg
@@ -1864,6 +1864,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_refrigerant_loss` | each refrigerant | loss = opening charge + additions - recovered quantity - closing charge, adjusted for documented equipment transfers | equipment inventory and service masses | refrigerant emission by identity |  |
 | `calc_pollutant_load` | wastewater or air pollutant | load = compatible measured concentration × measured stream flow × operating duration, with unit conversion | concentration; flow; time | pollutant mass | `ec-jrc-fdm-bref-2019` |
 | `calc_shared_meter` | shared equipment or utility meter | allocate only after subdivision is infeasible and use a documented causal driver such as equipment operating time, measured throughput, or delivered heat; disclose the driver | shared meter; route-specific causal driver | route-specific amount | `eu-pef-method-2021` |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product_liquid_tea_extract` only for liquid tea extract. For each lot select the matching reference_product_ row at packaging_and_storage by botanical source (tea or maté) and form (liquid extract, concentrate, instant powder or preparation). Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

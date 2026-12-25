@@ -398,7 +398,7 @@ sync_with: pcr.en-US.md
 
 计量依据　所声明参考水分以及清洁度或等级下恰好 1,000 kg 净输出。
 
-包含收后处理时取 `farm_gate_sorghum`。边界止于收获时按声明水分基准取 `harvested_sorghum`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - 流属性/单位：Mass / kg
@@ -465,8 +465,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -486,6 +484,8 @@ sync_with: pcr.en-US.md
 | `calculate_lime_urea_co2` | 石灰和尿素施用 | 按石灰材料和尿素质量分别应用所声明 IPCC 或经审查区域方法；不得与上游制造合并 | lime mass and type; urea mass; method factors | 石灰和尿素施用产生的田间 CO2 | `ipcc-2019-managed-soils` |
 | `calculate_allocation_shares` | 不可分离共产品 | 从所声明因果或经济基准导出份额，并以每个产品基准除以完整共产品集合之和 | complete co-product quantities; causal parameter or representative prices | 总和为 1 的分配份额 | `fao-leap-feed-2016` |
 | `screen_yield_context` | 所报告田间产量 | 仅与官方数据集中相同地理位置、作物定义和时期比较；差异是审查标志，不是替代值或合规失败 | foreground yield; geography; year; official comparator | 有记录的合理性审查 | `faostat-crops-livestock` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 包含收后处理时取 `farm_gate_sorghum`。边界止于收获时按声明水分基准取 `harvested_sorghum`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -319,6 +319,15 @@ dataset_production:
       output: "synthetic staple-fibre mass fraction"
       source_ids:
         - unsd-cpc-3-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_composition
       applies_to: "Reference product and incoming sliver"
@@ -388,7 +397,7 @@ data_sources:
     used_for: "Input-output inventory, process-level monitoring, synthetic/ester lubricant choice, energy and waste records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0eee24d348711b892d65a3805d886701583fd594160526c22ad334b96f838265"
+  source_sha256: "sha256:7a6ebd2c8d54c85061de12d8247d903bdab9c23b6ec50ef3d51e398b29d6ec87"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4779"
@@ -487,16 +496,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19239"
+    - unit_id: "normative_19536"
       family: "validation"
       span:
         start:
-          offset: 19239
-          line: 227
+          offset: 19536
+          line: 226
           column: 1
         end:
-          offset: 20523
-          line: 237
+          offset: 20820
+          line: 236
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Foreground data package | Confirm exactly 1 kg net accepted yarn, the reference product UUID, Mass property UUID, Units of mass UUID, kg unit, and all required qualifiers. | `unsd-cpc-3-2025` |\n| `validate_category_composition` | Product identity | Reject the package if the product is sewing thread, a filament yarn, lacks synthetic staple fibre, or has a synthetic staple-fibre mass fraction of 0.85 or greater. | `unsd-cpc-3-2025` |\n| `validate_atomic_inventory` | Process inventory | Reject combined or selector flows; each exchange shall have one specific name, one direction, one flow type, one amount record and one applicable collection protocol. |  |\n| `validate_material_reconciliation` | Material mass balance | Recalculate the matched-period material reconciliation and require the dataset to disclose and explain every difference rather than silently balancing it. | `eu-textiles-bat-2022` |\n| `validate_foreground_records` | Quantity evidence | Reject default or AI-estimated quantities; require raw foreground records, matched temporal coverage, units, normalization and retained quality evidence for all five rows. | `eu-textiles-bat-2022` |\n\n"
       headings:
@@ -515,12 +524,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19239
-              line: 227
+              offset: 19536
+              line: 226
               column: 1
             end:
-              offset: 19261
-              line: 227
+              offset: 19558
+              line: 226
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -617,67 +626,67 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 19334
-          line: 231
+          offset: 19631
+          line: 230
           column: 1
         end:
-          offset: 19557
-          line: 231
+          offset: 19854
+          line: 230
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validate_category_composition"
       identity_kind: "explicit"
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 19558
-          line: 232
+          offset: 19855
+          line: 231
           column: 1
         end:
-          offset: 19799
-          line: 232
+          offset: 20096
+          line: 231
           column: 242
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 19800
-          line: 233
+          offset: 20097
+          line: 232
           column: 1
         end:
-          offset: 20023
-          line: 233
+          offset: 20320
+          line: 232
           column: 224
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 20024
-          line: 234
+          offset: 20321
+          line: 233
           column: 1
         end:
-          offset: 20268
-          line: 234
+          offset: 20565
+          line: 233
           column: 245
     - pointer: "/validation_rules/4"
       rule_id: "validate_foreground_records"
       identity_kind: "explicit"
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 20269
-          line: 235
+          offset: 20566
+          line: 234
           column: 1
         end:
-          offset: 20521
-          line: 235
+          offset: 20818
+          line: 234
           column: 253
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -718,15 +727,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19239"
+      unit_id: "normative_19536"
       source_span:
         start:
-          offset: 19239
-          line: 227
+          offset: 19536
+          line: 226
           column: 1
         end:
-          offset: 19261
-          line: 227
+          offset: 19558
+          line: 226
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -735,5 +744,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0eee24d348711b892d65a3805d886701583fd594160526c22ad334b96f838265"
-  generated_content_sha256: "sha256:9dd7e51a2401f558bb170f628ffe06d3776fab79bd278a0c4f6aeff2f83068e5"
+    sha256: "sha256:7a6ebd2c8d54c85061de12d8247d903bdab9c23b6ec50ef3d51e398b29d6ec87"
+  generated_content_sha256: "sha256:77563f0e167159e20513052b0acdc7bb5762c0b4636875a28713636eb7c37cef"

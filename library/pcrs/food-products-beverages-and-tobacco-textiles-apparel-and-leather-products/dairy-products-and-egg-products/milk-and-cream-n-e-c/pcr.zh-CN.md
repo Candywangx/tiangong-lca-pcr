@@ -2575,8 +2575,6 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2601,6 +2599,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 | `calc_allocation` | 剩余共享负担 | 产品 i 归属量 = 共享量 × 产品 i 的有记录因子；因子来自同期间前景物理或经济记录且合计为 1 | 共享总量；输出记录；因子基准 | 按输出归属的量 | `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | 制冷系统 | 制冷剂排放 = 期初充注 + 补充 - 期末充注 - 回收量；负值或无法解释结果须核对 | 充注、补充、期末充注、回收 | 按制冷剂种类的 kg 排放量 | `eu-fdm-bref-2019` |
 | `calc_direct_water_load` | 废水直接排放 | 排放物质负荷 = 实测排水体积 × 代表性实测浓度，单位须一致 | 体积；浓度；换算 | kg 排放物质 | `eu-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

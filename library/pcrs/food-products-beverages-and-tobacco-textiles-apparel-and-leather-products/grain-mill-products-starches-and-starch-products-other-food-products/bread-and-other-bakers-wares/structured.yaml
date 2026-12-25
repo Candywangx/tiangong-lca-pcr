@@ -591,7 +591,7 @@ process_inventory:
           flow_ref:
             uuid: "82f5df4a-9ada-46d2-8686-b3b1265a8188"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. Record conforming net product mass after all included finishing and before factory-gate dispatch. Measurement basis — Exactly 1 kg net finished product; packaging mass excluded. Use reference_product_output after finishing, packing or controlled storage. For products sold directly after baking and cooling use cooled_bakers_ware. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "This is the quantitative reference output. Record conforming net product mass after all included finishing and before factory-gate dispatch. Measurement basis — Exactly 1 kg net finished product; packaging mass excluded. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -1098,6 +1098,16 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - international-epd-gpi-5-0-1
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product_output after finishing, packing or controlled storage. For products sold directly after baking and cooling use cooled_bakers_ware. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_traceability
       applies_to: "product, ingredients and packaging"
@@ -1205,7 +1215,7 @@ data_sources:
     used_for: "Bread ingredient set and process decomposition: mixing, fermentation/proving, dividing, baking, cooling and slicing"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1d1cc777bcfbf927080c3590c99f6cf895d39f49316bcca66f6c485f0766a5d1"
+  source_sha256: "sha256:426f15e2f5838a2397f62f0918706abf336cd8a2bec190a080ded663420d16fd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7763"
@@ -1256,15 +1266,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43328"
+    - unit_id: "normative_43148"
       family: "allocation"
       span:
         start:
-          offset: 43328
+          offset: 43148
           line: 775
           column: 1
         end:
-          offset: 45014
+          offset: 44834
           line: 784
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | multi-product lines and shared processes | First avoid allocation by metering, temporal separation, recipe or line subdivision, or another technically justified causal split. Preserve measured product-specific ingredient, yield and energy records whenever available. | `iso-14044-2006` |\n| `allocation_internal_rework` | dough, crumbs, trim and returned same-site material | Treat material returned to the same production system as an internal loop. Do not create a co-product credit or duplicate the upstream product burden; disclose quality limits and any additional reprocessing inputs. | `iso-14044-2006`; `eu-jrc-food-beverage-bemp-2018` |\n| `allocation_saleable_co_products` | saleable crumbs, animal-feed material, recovered heat or other outputs with economic value | When subdivision cannot resolve shared burdens, allocate according to a documented physical relationship that reflects the way inputs and outputs change. Use economic allocation only when no defensible physical relationship exists, and report quantities, prices, reference period and a sensitivity result. | `iso-14044-2006`; `international-epd-gpi-5-0-1` |\n| `allocation_waste_no_avoided_burden` | outputs legally or operationally managed as waste | Assign bakery operations up to the waste boundary to the reference product unless an applicable method explicitly defines another rule. Link transport and treatment burdens without assuming an avoided-product credit merely because the waste is recovered. | `international-epd-gpi-5-0-1`; `iso-14044-2006` |\n\n"
@@ -1284,11 +1294,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43328
+              offset: 43148
               line: 775
               column: 1
             end:
-              offset: 43368
+              offset: 43188
               line: 775
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1304,16 +1314,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57253"
+    - unit_id: "normative_57553"
       family: "validation"
       span:
         start:
-          offset: 57253
-          line: 827
+          offset: 57553
+          line: 828
           column: 1
         end:
-          offset: 59756
-          line: 839
+          offset: 60056
+          line: 840
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow and product metadata | Fail validation when the reference product is not a semantically included CPC 23490 ware, when the product subgroup or market state is missing, or when the reference quantity is not 1 kg net finished product excluding packaging. | `unsd-cpc-3-0-23490` |\n| `validate_required_qualifiers` | foreground data package | Fail validation when any required qualifier is absent, ambiguous or inconsistent across product metadata, the reference flow and process records. | `unsd-cpc-3-0-23490`; `federation-of-bakers-production-methods` |\n| `validate_process_coverage` | process map and inventory | Require ingredient and dough preparation, baking or equivalent thermal setting and cooling, and site utilities and cleaning. Require explicit inclusion or justified exclusion of fermentation/proofing, finishing, packaging and controlled storage. | `federation-of-bakers-production-methods`; `eu-jrc-food-beverage-bemp-2018` |\n| `validate_mass_and_period_balance` | material inventory | Require numerator and denominator period alignment, product/reject/rework separation and a disclosed mass-balance residual. Flag unexplained negative amounts, duplicate rework, packaging included in reference mass or unexplained residuals above the facility's documented investigation threshold. | `iso-14044-2006`; `eu-bat-food-drink-milk-2019` |\n| `validate_energy_water_and_emissions` | utilities and direct releases | Require energy carriers to remain separately identified, formulation water to be separated from cleaning water, and on-site air or water emissions to be substance- and compartment-specific without duplication of external treatment datasets. | `eu-bat-food-drink-milk-2019` |\n| `validate_allocation_and_proxies` | shared burdens, co-products and background links | Require the allocation hierarchy, causal driver, reconciliation and sensitivity where economic allocation is used; require every proxy or geographically mismatched upstream dataset to be disclosed. | `iso-14044-2006`; `international-epd-gpi-5-0-1` |\n| `validate_provisional_ranges` | QA screening ranges | A value outside a provisional `reasoned_estimate` range triggers investigation, not automatic rejection. Validation shall report that these broad ranges are temporary authoring estimates and shall prefer collected records and reviewed source-backed replacements. |  |\n\n"
       headings:
@@ -1332,12 +1342,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57253
-              line: 827
+              offset: 57553
+              line: 828
               column: 1
             end:
-              offset: 57275
-              line: 827
+              offset: 57575
+              line: 828
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1408,145 +1418,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_43328"
+      unit_id: "normative_43148"
       source_span:
         start:
-          offset: 43441
+          offset: 43261
           line: 779
           column: 1
         end:
-          offset: 43766
+          offset: 43586
           line: 779
           column: 326
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_rework"
       identity_kind: "explicit"
-      unit_id: "normative_43328"
+      unit_id: "normative_43148"
       source_span:
         start:
-          offset: 43767
+          offset: 43587
           line: 780
           column: 1
         end:
-          offset: 44123
+          offset: 43943
           line: 780
           column: 357
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_saleable_co_products"
       identity_kind: "explicit"
-      unit_id: "normative_43328"
+      unit_id: "normative_43148"
       source_span:
         start:
-          offset: 44124
+          offset: 43944
           line: 781
           column: 1
         end:
-          offset: 44612
+          offset: 44432
           line: 781
           column: 489
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_43328"
+      unit_id: "normative_43148"
       source_span:
         start:
-          offset: 44613
+          offset: 44433
           line: 782
           column: 1
         end:
-          offset: 45012
+          offset: 44832
           line: 782
           column: 400
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 57348
-          line: 831
+          offset: 57648
+          line: 832
           column: 1
         end:
-          offset: 57673
-          line: 831
+          offset: 57973
+          line: 832
           column: 326
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 57674
-          line: 832
+          offset: 57974
+          line: 833
           column: 1
         end:
-          offset: 57948
-          line: 832
+          offset: 58248
+          line: 833
           column: 275
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 57949
-          line: 833
+          offset: 58249
+          line: 834
           column: 1
         end:
-          offset: 58334
-          line: 833
+          offset: 58634
+          line: 834
           column: 386
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_and_period_balance"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 58335
-          line: 834
+          offset: 58635
+          line: 835
           column: 1
         end:
-          offset: 58742
-          line: 834
+          offset: 59042
+          line: 835
           column: 408
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_water_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 58743
-          line: 835
+          offset: 59043
+          line: 836
           column: 1
         end:
-          offset: 59091
-          line: 835
+          offset: 59391
+          line: 836
           column: 349
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation_and_proxies"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 59092
-          line: 836
+          offset: 59392
+          line: 837
           column: 1
         end:
-          offset: 59430
-          line: 836
+          offset: 59730
+          line: 837
           column: 339
     - pointer: "/validation_rules/6"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 59431
-          line: 837
+          offset: 59731
+          line: 838
           column: 1
         end:
-          offset: 59754
-          line: 837
+          offset: 60054
+          line: 838
           column: 324
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1575,27 +1585,27 @@ normative_context:
           column: 303
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43328"
+      unit_id: "normative_43148"
       source_span:
         start:
-          offset: 43328
+          offset: 43148
           line: 775
           column: 1
         end:
-          offset: 43368
+          offset: 43188
           line: 775
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57253"
+      unit_id: "normative_57553"
       source_span:
         start:
-          offset: 57253
-          line: 827
+          offset: 57553
+          line: 828
           column: 1
         end:
-          offset: 57275
-          line: 827
+          offset: 57575
+          line: 828
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1604,5 +1614,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1d1cc777bcfbf927080c3590c99f6cf895d39f49316bcca66f6c485f0766a5d1"
-  generated_content_sha256: "sha256:b4bba89732ad88d3221153dd886d30ca769ee9fa02c3f350c967ae464108ba9e"
+    sha256: "sha256:426f15e2f5838a2397f62f0918706abf336cd8a2bec190a080ded663420d16fd"
+  generated_content_sha256: "sha256:6326bce339be26d0ac23ab932e00a8bd69ada3938f8d37ea2161748768fc6a19"

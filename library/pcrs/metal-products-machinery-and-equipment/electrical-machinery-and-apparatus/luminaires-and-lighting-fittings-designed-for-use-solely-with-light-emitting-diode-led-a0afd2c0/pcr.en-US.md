@@ -614,8 +614,6 @@ Source basis — per treated used-luminaire mass.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -645,6 +643,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calculate_use_electricity` | downstream use scenario | use electricity = sum over operating modes of complete-luminaire power (kW) x recorded or declared hours in that mode; include required driver, control gear and control components and state reference control settings | `cp_test_performance`; `cp_use_maintenance` | kWh per declared configuration or service reference | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |
 | `calculate_replacements` | downstream maintenance scenario | calculate replacement quantities from documented component lifetimes, replaceability and scenario duration; round physical replacement counts to whole events and exclude a replacement where the complete product is retired first | `cp_test_performance`; `cp_use_maintenance` | replacement component counts, masses and associated inventories | `pep-ecopassport-psr-0014-2023` |
 | `reconcile_end_of_life` | end-of-life process | collected input mass = recovered product outputs + treatment residues + measured direct mass releases, adjusted only for documented storage change | `cp_end_of_life` | mass-balanced treatment inventory | `pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -748,6 +748,15 @@ dataset_production:
         - temperature
       output: "Water or wastewater mass in kg"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and nickel-bearing inputs"
@@ -817,7 +826,7 @@ data_sources:
     used_for: "Non-ferrous-metal process boundary completeness for raw materials, water, energy, waste, and direct releases; integrated upstream disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:34058984b36004baf069e6c72353eb887531417e9a4d593af2cb1ff56e2410ec"
+  source_sha256: "sha256:831aebdd79e888b3f12bde5f27f66a5e2929fe25badbe9d396a08de262720005"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6152"
@@ -916,16 +925,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38637"
+    - unit_id: "normative_38921"
       family: "validation"
       span:
         start:
-          offset: 38637
-          line: 552
+          offset: 38921
+          line: 551
           column: 1
         end:
-          offset: 40109
-          line: 562
+          offset: 40393
+          line: 561
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm that net accepted output is exactly 1,000 kg after normalization, excludes packaging, and carries every required qualifier. | `un-cpc-3-0-2025`; `baosteel-nuclear-power-steel-2018` |\n| `validate_route_consistency` | Process map and inventory | Confirm that every included hot-rolling, cold-rolling, heat-treatment, pickling, finishing, and on-site treatment operation has its corresponding inputs, outputs, utilities, wastes, and direct emissions; mark non-applicable conditional rows explicitly. | `baosteel-nuclear-power-steel-2018`; `eu-jrc-nfm-bref-2017` |\n| `validate_uuid_semantics` | UUID-bearing flows | Confirm flow type, English and Chinese base name, classification, property, unit group, product state, geography, technology, and general comment against a public state-100 direct read. |  |\n| `validate_material_balance` | Rolling, conditioning, and finishing | Investigate and disclose each nickel-bearing mass-balance difference before release; do not conceal the difference through allocation or an unspecified waste row. |  |\n| `validate_no_double_counting` | Energy, water, recycle, and upstream links | Confirm that internal recirculation, internally transferred intermediates, and upstream burdens are recorded once and that upstream electricity emissions are not repeated as direct emissions. |  |\n\n"
       headings:
@@ -944,12 +953,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38637
-              line: 552
+              offset: 38921
+              line: 551
               column: 1
             end:
-              offset: 38659
-              line: 552
+              offset: 38943
+              line: 551
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1059,67 +1068,67 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 38732
-          line: 556
+          offset: 39016
+          line: 555
           column: 1
         end:
-          offset: 38972
-          line: 556
+          offset: 39256
+          line: 555
           column: 241
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 38973
-          line: 557
+          offset: 39257
+          line: 556
           column: 1
         end:
-          offset: 39350
-          line: 557
+          offset: 39634
+          line: 556
           column: 378
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 39351
-          line: 558
+          offset: 39635
+          line: 557
           column: 1
         end:
-          offset: 39592
-          line: 558
+          offset: 39876
+          line: 557
           column: 242
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 39593
-          line: 559
+          offset: 39877
+          line: 558
           column: 1
         end:
-          offset: 39831
-          line: 559
+          offset: 40115
+          line: 558
           column: 239
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 39832
-          line: 560
+          offset: 40116
+          line: 559
           column: 1
         end:
-          offset: 40107
-          line: 560
+          offset: 40391
+          line: 559
           column: 276
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1160,15 +1169,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38637"
+      unit_id: "normative_38921"
       source_span:
         start:
-          offset: 38637
-          line: 552
+          offset: 38921
+          line: 551
           column: 1
         end:
-          offset: 38659
-          line: 552
+          offset: 38943
+          line: 551
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1177,5 +1186,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:34058984b36004baf069e6c72353eb887531417e9a4d593af2cb1ff56e2410ec"
-  generated_content_sha256: "sha256:fb7e03981f37b97c0a41beac603e0951e8b0592d8dfe9b255d238651c86a8ba9"
+    sha256: "sha256:831aebdd79e888b3f12bde5f27f66a5e2929fe25badbe9d396a08de262720005"
+  generated_content_sha256: "sha256:84f5c379e59ed34c4e303fbeb6bb68bdfe4369a14d4b0d9d273321e278d8fa50"

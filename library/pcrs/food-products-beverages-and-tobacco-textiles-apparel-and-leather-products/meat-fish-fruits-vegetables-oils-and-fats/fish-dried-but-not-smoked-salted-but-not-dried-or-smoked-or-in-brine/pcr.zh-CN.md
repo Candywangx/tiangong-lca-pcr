@@ -647,8 +647,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -668,6 +666,7 @@ sync_with: pcr.en-US.md
 | `calc_yield` | 整理、保存、干燥和包装 | 过程得率 = 合格过程输出质量 / 相同声明基准下的合格过程鱼投入质量 | 合格鱼投入；合格输出 | kg/kg 得率 |  |
 | `calc_shared_energy` | 共享仪表 | 可归属能源 = 实测共享能源 x 有记录的因果份额；经济分配前优先采用生产时间、计量负荷、占用容量-时间或其他合理物理驱动 | 仪表总量；因果驱动总量；产品份额 | 可归属 kWh 或 MJ | eu-pef-2021-2279 |
 | `calc_allocation_share` | 多输出过程 | 应用第 7 节所选层级，并从与被分配清单相同期间和边界的数据计算份额；数值容差内份额之和须为 1 | 细分清单或物理/经济驱动数据 | 分配后清单与分配份额 | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

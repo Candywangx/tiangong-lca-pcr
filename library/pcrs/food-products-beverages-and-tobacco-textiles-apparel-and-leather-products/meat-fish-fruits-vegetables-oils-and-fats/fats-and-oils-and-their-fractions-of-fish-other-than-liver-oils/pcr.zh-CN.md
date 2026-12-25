@@ -616,8 +616,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -643,6 +641,7 @@ sync_with: pcr.en-US.md
 | `calc_emission_load` | 实测排放 | 物质负荷 = 实测浓度 × 实测排放体积，并进行单位换算及记录未检出值处理；有直接质量测量时优先使用 | 浓度；体积或流量和时长；检出限处理 | 每时期及每 kg 参考产品的 kg 物质 | eu-pef-2021 |
 | `calc_allocation_factor` | 无法避免的分配 | factor_i = 所选物理因果量_i / 总量，或在有文件支持的后备方案中采用经济价值_i / 总价值；对所有联合归属的前景流一致应用同一基准 | 共产品数量或价值；分配基准；参考期 | 各产出的分配因子 | eu-pef-2021 |
 | `calc_liver_exclusion_balance` | 接收和产品追溯 | 接收的含鱼肝投入应为零；任何检出或声明的鱼肝物料均记录为拒收/不合格，并使受影响产品批次不适用于本 PCR | 接收身份记录；隔离记录；拒收质量；产品谱系 | 通过/失败及被拒含鱼肝物料 kg 数 | unsd-cpc-3-0-2025; codex-cxs-329-2017 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -695,8 +695,6 @@ Record offcuts, damaged packaging, release liners, and other packaging-process w
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -717,6 +715,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_energy` | Shared electricity and utility meters | attributable energy = total shared consumption × documented causal driver share; use equipment test or operating time multiplied by attributable load where direct submetering is unavailable | Metered shared consumption; equipment load; operating or test time; production records | Carrier-specific energy allocated to the product | `eu-pef-2021-2279` |
 | `calc_mass_reconciliation` | Bill of materials, intermediates, accepted product, rejects, waste, and returned unused material | Reconcile input mass with incorporated product mass, returned unused material, transferred intermediates, waste, and measured stock change; report the residual and its investigation without applying an invented acceptance tolerance | Material issue and return records; intermediate and finished output mass; waste mass; stock change | Material-specific mass-balance statement and unexplained residual |  |
 | `calc_packaging_separation` | Packaged output | gross shipped mass = net accepted instrument mass + included accessory mass already in product configuration + packaging mass; report net instrument and packaging separately | Net instrument mass; configuration record; material-specific packaging mass; gross shipment mass | 1 kg net reference product plus separate kg packaging flows | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

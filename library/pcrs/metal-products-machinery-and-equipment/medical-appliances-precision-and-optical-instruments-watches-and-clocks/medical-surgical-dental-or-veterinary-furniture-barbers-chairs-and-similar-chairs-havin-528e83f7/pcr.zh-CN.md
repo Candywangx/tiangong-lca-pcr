@@ -527,8 +527,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -554,6 +552,7 @@ sync_with: pcr.en-US.md
 | `calc_process_allocation` | 共用公用工程表计 | 单件过程交换 = 修正后报告期过程数量 × 因果分配份额 ÷ 合格件数 | 修正表计量；分配驱动因子；合格件数 | 行单位/件 |  |
 | `calc_surface_fossil_co2` | 固化直接排放 | 使用实测烟气质量，或按计量天然气和有文件记录的燃料碳平衡计算化石 CO2；排除上游供应和电力排放 | 烟气数据或修正气量；燃料碳含量；氧化基准；分配驱动因子 | kg 化石 CO2/件 |  |
 | `calc_mass_balance` | 制造和表面处理 | 将具名材料投入与产品含量、内部退回、具名废物和有记录的库存变化核对，并调查无法解释的差异 | 投入、退回、产品、废物和库存变化质量 | 质量平衡闭合及异常记录 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

@@ -728,6 +728,15 @@ dataset_production:
         - "and emission records"
       output: "signed mass-balance reconciliation and disclosed residual"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "reference product and recipe inputs"
@@ -810,7 +819,7 @@ data_sources:
     used_for: "Intermediate-product life-cycle stages, system boundary, company-specific data collection, allocation hierarchy, omission disclosure, and data-quality dimensions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a4439d5c8f47ef0157f95f189add6a7aff8901909897474a072f1fd263f7ee26"
+  source_sha256: "sha256:75a91b0a8b6a428b699f745290e7f0765961f1f50b5c18eff9eaabd9fac45464"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6334"
@@ -909,16 +918,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37843"
+    - unit_id: "normative_38140"
       family: "validation"
       span:
         start:
-          offset: 37843
-          line: 563
+          offset: 38140
+          line: 562
           column: 1
         end:
-          offset: 40098
-          line: 575
+          offset: 40395
+          line: 574
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | Confirm UUID `75c1ef5f-a7df-489a-8c49-07a90f6c4d66`, Product flow type, CPC 23640 classification, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg reference unit. | |\n| `validation_category_and_recipe` | product identity | Verify that cocoa powder and sugars characterize the dry product, required qualifiers and recipe fractions are declared, exclusions are respected, and the applicable destination-market product specification is met; where the EU sweetened-cocoa sales name is claimed, verify at least 25% cocoa powder. | `eu-cocoa-directive-2000-36`; `codex-cxs-105-1981` |\n| `validation_boundary_coverage` | process map and inventory | Verify inclusion of every operated step from receipt through accepted packed product, conditional conditioning steps, upstream provider links, cleaning and utility use, wastes, wastewater, and direct emissions; list and justify every omitted flow. | `eu-pef-2021-2279` |\n| `validation_mass_balance` | each process and reporting period | Recalculate ingredient fractions, intermediate yields, accepted output, rework, waste, stock change, and direct mass emissions; flag unexplained residuals and double-counted rework. | |\n| `validation_allocation` | shared processes and multifunctionality | Confirm that subdivision was attempted first and that every remaining allocation has a causal driver, complete factor set, consistent denominator, and documented fallback rationale. | `eu-pef-2021-2279` |\n| `validation_data_quality` | foreground and provider data | Confirm complete temporal coverage, calibration and traceability evidence, provider-dataset identity, and documented technological, geographical, time, and precision assessment; flag unresolved UUIDs and proxies. | `eu-pef-2021-2279` |\n| `validation_no_unlabelled_estimates` | all amounts | Reject an amount presented as measured, calculated, or source-backed when its record, formula, or cited source is absent; any future provisional estimate must use `reasoned_estimate`, omit a false source id, and remain replaceable. | |\n\n"
       headings:
@@ -937,12 +946,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37843
-              line: 563
+              offset: 38140
+              line: 562
               column: 1
             end:
-              offset: 37865
-              line: 563
+              offset: 38162
+              line: 562
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1065,93 +1074,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 37938
-          line: 567
+          offset: 38235
+          line: 566
           column: 1
         end:
-          offset: 38235
-          line: 567
+          offset: 38532
+          line: 566
           column: 298
     - pointer: "/validation_rules/1"
       rule_id: "validation_category_and_recipe"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 38236
-          line: 568
+          offset: 38533
+          line: 567
           column: 1
         end:
-          offset: 38647
-          line: 568
+          offset: 38944
+          line: 567
           column: 412
     - pointer: "/validation_rules/2"
       rule_id: "validation_boundary_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 38648
-          line: 569
+          offset: 38945
+          line: 568
           column: 1
         end:
-          offset: 38981
-          line: 569
+          offset: 39278
+          line: 568
           column: 334
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 38982
-          line: 570
+          offset: 39279
+          line: 569
           column: 1
         end:
-          offset: 39233
-          line: 570
+          offset: 39530
+          line: 569
           column: 252
     - pointer: "/validation_rules/4"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 39234
-          line: 571
+          offset: 39531
+          line: 570
           column: 1
         end:
-          offset: 39508
-          line: 571
+          offset: 39805
+          line: 570
           column: 275
     - pointer: "/validation_rules/5"
       rule_id: "validation_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 39509
-          line: 572
+          offset: 39806
+          line: 571
           column: 1
         end:
-          offset: 39805
-          line: 572
+          offset: 40102
+          line: 571
           column: 297
     - pointer: "/validation_rules/6"
       rule_id: "validation_no_unlabelled_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 39806
-          line: 573
+          offset: 40103
+          line: 572
           column: 1
         end:
-          offset: 40096
-          line: 573
+          offset: 40393
+          line: 572
           column: 291
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1192,15 +1201,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37843"
+      unit_id: "normative_38140"
       source_span:
         start:
-          offset: 37843
-          line: 563
+          offset: 38140
+          line: 562
           column: 1
         end:
-          offset: 37865
-          line: 563
+          offset: 38162
+          line: 562
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1209,5 +1218,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a4439d5c8f47ef0157f95f189add6a7aff8901909897474a072f1fd263f7ee26"
-  generated_content_sha256: "sha256:b4935543a4d348ae6a540cead6882175fcca919a8eb6d6aaabc8d2a466988f99"
+    sha256: "sha256:75a91b0a8b6a428b699f745290e7f0765961f1f50b5c18eff9eaabd9fac45464"
+  generated_content_sha256: "sha256:2f4d300e76c51add99d74f24f301d67c7db5a124f044278a689ebefc3e05fecf"

@@ -404,7 +404,7 @@ status: candidate
 
 计量依据　实测净干或调湿合格产出。
 
-绢纺纱未经烧毛交付取 `spun_silk_output`，烧毛后交付取 `gassing_spun_silk_output`。长丝纱取 `filament_yarn_output`，蚕胶丝取 `silkworm_gut_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：绢纺丝 `6c639604-29e8-44b6-be18-4e0ad97fdef8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -701,8 +701,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -732,6 +730,8 @@ status: candidate
 | `calc_acetic_acid_active_mass` | `silkworm_gut_acetic_acid` | active_acetic_acid_mass = 净溶液质量 × 供应商认证乙酸质量分数 | solution mass; certified mass fraction; returned solution mass | kg 活性乙酸 | `cenis-et-al-2015-silkworm-gut` |
 | `calc_direct_air_emission` | 烧毛基本流产出 | emitted_mass = 实测浓度 × 实测排气流量 × 运行时长，并进行单位换算和记录低于检出限处理 | concentration; exhaust flow; duration; abatement state | kg 污染物排放 | `ifc-textiles-ehs-2007` |
 | `calc_route_mass_balance` | 每个路线过程 | mass_balance_gap = 实测总质量投入 - 实测产品、废物和排放总质量，并报告含水率与积存项 | all mass inputs; all mass outputs; moisture change; stock change | 披露的 kg 和质量平衡缺口百分比 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 绢纺纱未经烧毛交付取 `spun_silk_output`，烧毛后交付取 `gassing_spun_silk_output`。长丝纱取 `filament_yarn_output`，蚕胶丝取 `silkworm_gut_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

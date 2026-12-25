@@ -412,8 +412,6 @@ Source basis — per 1,000 kg released refined cottonseed oil.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -434,6 +432,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `electricity_conversion` | Electricity records | MJ = kWh × 3.6; retain the original meter record and conversion direction | kWh | MJ |  |
 | `steam_thermal_energy` | Steam when energy is reported | thermal energy = steam mass × (supply specific enthalpy - returned-condensate specific enthalpy), using declared pressure and temperature | kg steam; supply/return conditions; enthalpy source | MJ useful steam energy |  |
 | `foreground_mass_balance` | Refinery reporting period | Compare crude-oil, chemical, and water inputs with refined oil, recovered products, residues, wastewater, direct releases, and inventory changes; investigate rather than force-close unexplained imbalance. | all mass-bearing inputs, outputs, and stock changes | documented mass-balance residual and explanation |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

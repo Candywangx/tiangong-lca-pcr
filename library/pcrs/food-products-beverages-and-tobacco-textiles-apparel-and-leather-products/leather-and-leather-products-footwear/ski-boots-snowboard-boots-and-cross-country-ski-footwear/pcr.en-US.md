@@ -1244,8 +1244,6 @@ Record Polypropylene adhesive-tape scrap separately when discarded tape or roll 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1274,6 +1272,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_mass_balance` | each_manufacturing_process | Reconcile material and component inputs with accepted product output, material-specific wastes, measured direct releases, rework, and inventory change; investigate rather than assign unexplained residuals. | Atomic exchanges, rework, and stock fields | Mass-balance residual and completeness finding | `eu-recommendation-2021-2279`, `afw-pefcr-v3-1-2025` |
 | `calc_solvent_release` | ethyl_acetate | Ethyl acetate to air = net ethyl-acetate input - product retention - recovered solvent - liquid waste solvent - solvent retained in solid waste, only when a verified balance is available. | Chemical issue, recovery, retention, and waste fields | kg ethyl acetate to air | `eu-recommendation-2021-2279` |
 | `calc_reference_normalization` | all_inventory_exchanges | Normalized exchange = reporting-period exchange divided by accepted net finished footwear mass; set the reference product output to exactly 1 kg. | Reporting-period exchange and accepted reference output | Exchange per 1 kg reference product | `eu-recommendation-2021-2279`, `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

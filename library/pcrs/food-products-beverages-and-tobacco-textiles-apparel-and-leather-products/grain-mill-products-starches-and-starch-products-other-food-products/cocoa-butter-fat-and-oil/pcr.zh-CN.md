@@ -563,8 +563,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -587,6 +585,7 @@ sync_with: pcr.en-US.md
 | `calc_liquor_fat_check` | 可可浆或液块进料 | 仅在适用 CXS 141-1983 符合性时，将实测或供应商声明的可可脂分数与 0.47–0.60 kg/kg 比较；不得将此区间用作默认回收率 | 可可液块质量；可可脂分数；产品符合性声明 | 组成 QA 发现 | `codex-cxs-141-1983` |
 | `calc_solvent_balance` | 溶剂萃取路线 | 溶剂损失 = 期初库存 + 采购 − 期末库存 − 回收溶剂 − 产品中溶剂 − 废物中溶剂；负值或无法解释结果需要核对 | 溶剂库存、采购、回收、产品检测、废物和排放记录 | kg 溶剂损失/kg 产品及闭合发现 | `codex-cxs-86-1981` |
 | `calc_allocation_share` | 共用制备和回收负荷 | 按已披露的过程拆分和分配层级计算可可脂份额；各共产品的分配份额合计应为一 | 子过程记录；输出数量；物理参数或价格 | 各输出分配份额 | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

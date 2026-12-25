@@ -2577,7 +2577,7 @@ Source basis — per 1 kg net edible product at the factory gate.
 
 Measurement basis — exactly 1 kg conforming net edible product.
 
-Use `pack_reference_product` at final release from storage. Reconcile `finish_reference_product` with the released edible mass after any preservation and storage losses. Count the released product once.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - Flow property / unit: Mass / kg
@@ -3366,8 +3366,6 @@ Apply the following hierarchy and preserve the decision evidence:
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -3390,6 +3388,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_balance` | Each process and total foreground | balance_gap = total_mass_inputs - total_mass_outputs - measured_direct_mass_emissions; water incorporation, evaporation, wastewater, stock change and moisture-basis conversions shall be explicit | all mass inputs; products; co-products; wastes; wastewater; mass emissions; stock change; moisture conversions | signed kg gap and percent of input mass, reported without an invented pass threshold | `eu-environmental-footprint-2021` |
 | `calc_shared_support` | Facility support | assigned_support = directly_metered_support + unresolved_support × documented_allocation_factor; allocation factors shall sum to one across recipients | facility total; direct meters; operating records; allocation basis | assigned utility or support amount per campaign | `eu-environmental-footprint-2021` |
 | `calc_allocation_factor` | Multi-output process | factor_i = documented_physical_or_other_basis_i / sum(documented_basis_all_outputs); apply the same factor to only those inseparable inputs and outputs and preserve unallocated direct records | co-product quantities; causal basis; price or other basis where approved | allocation factor and allocated inventory by output | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `pack_reference_product` at final release from storage. Reconcile `finish_reference_product` with the released edible mass after any preservation and storage losses. Count the released product once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

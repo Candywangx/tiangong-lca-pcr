@@ -414,8 +414,6 @@ Record each waste stream from settling, centrifugation, filtration, degumming wh
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -435,6 +433,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_stock_change` | Stored seed, solvent, crude oil, co-products, and wastes | consumed_or_produced = measured transfers adjusted by opening stock minus closing stock using one cut-off time | purchases/transfers; opening stock; closing stock; measurement basis | closed-period material amount | eu-pef-2021-2279 |
 | `calc_solvent_loss` | Solvent route | residual solvent loss = solvent inputs + opening stock - closing stock - recovered/offsite solvent - quantified carryover to oil, meal, wastewater, and other destinations; compare the residual with measured air release and disclose imbalance | all `cp_solvent_balance` fields | solvent loss and reconciliation gap per kg crude oil | us-epa-ap42-9-11-1-vegetable-oil-processing |
 | `calc_allocation_fraction` | Multi-output process | allocation_fraction_i = selected allocation basis for co-product i / sum of the same basis across all co-products | co-product outputs; physical relationship data or representative values/prices | allocation fraction for each co-product; total = 1.000 | eu-pef-2021-2279; ilcd-format-1-1-process |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -1073,6 +1073,15 @@ dataset_production:
       output: "route- and product-attributed burden"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -1176,7 +1185,7 @@ data_sources:
     used_for: "Generic process-flow and monitoring coverage for water, energy, raw materials, wastewater, waste gas, residues, and treatment; legal scope thresholds and sector performance levels are not generalized to this PCR"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2d5b63ede80cdcb4a1720719a45f328591766053653fad283860f39beb278fa4"
+  source_sha256: "sha256:ea9ea92396d59de16bf8f8722a6ffd7f01bce3ae6f4d80cfd8b0300680b930ba"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7001"
@@ -1275,16 +1284,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54572"
+    - unit_id: "normative_54869"
       family: "validation"
       span:
         start:
-          offset: 54572
-          line: 841
+          offset: 54869
+          line: 840
           column: 1
         end:
-          offset: 57197
-          line: 855
+          offset: 57494
+          line: 854
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The product-flow UUID shall be `70b546f4-bfbc-4e64-a70d-4ff57cedcc6d`, the Mass flow-property UUID shall be `93a60a56-a3c8-11da-a746-0800200b9a66`, the Units of mass UUID shall be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the reference unit shall be kg. |  |\n| `validate_required_qualifiers` | dataset metadata | Fail validation when any required qualifier is absent, including route identifier, mass basis, medium status, holding duration, intended next processing step, or packaging system. | `unsd-cpc-3-0-2025` |\n| `validate_not_immediate_consumption` | product scope | The dataset shall state that the product remains intended for further processing and is not ready for immediate consumption; otherwise a different product category is required. | `unsd-cpc-3-0-2025`; `codex-cxs-260-2007` |\n| `validate_route_exclusivity` | preservation inventory | A single-route dataset shall populate only the applicable route-specific agent rows. A hybrid route shall declare ordered stages and separate their activity data; a blended generic salt/SO2/other formula is invalid. | `unsd-cpc-3-0-2025` |\n| `validate_reference_mass` | mass normalization | The reference output shall equal 1 kg on the declared as-packed or drained basis; packaging shall be excluded, and retained medium inclusion shall agree with the declaration. | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |\n| `validate_inventory_balance` | foreground inventory | Check product and preservation-medium mass balances, water balance where material, energy coverage, rejects, spent liquid, treatment transfers, and route-relevant direct emissions; unexplained differences require disclosure and review. | `eu-fdm-bat-2019-2031` |\n| `validate_packaging` | packaging | Require packaging material, mass, component count, reusable-trip basis, and on-site packaging waste for every packaging format represented at the producer gate. | `eu-pef-2021-2279` |\n| `validate_estimate_replacement` | reasoned estimates | Every reasoned_estimate shall retain its provisional label and replacement trigger; it shall not be presented as a source-backed typical or allowed range. |  |\n| `validate_source_applicability` | external standards and guidance | Reject any use of Codex direct-consumption pickled-product composition or pH rules, a product-specific UNECE standard, or EU BAT performance levels unless the concrete product and facility applicability are separately demonstrated. | `codex-cxs-260-2007`; `eu-fdm-bat-2019-2031` |\n\n"
       headings:
@@ -1303,12 +1312,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54572
-              line: 841
+              offset: 54869
+              line: 840
               column: 1
             end:
-              offset: 54594
-              line: 841
+              offset: 54891
+              line: 840
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1457,119 +1466,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 54667
-          line: 845
+          offset: 54964
+          line: 844
           column: 1
         end:
-          offset: 54978
-          line: 845
+          offset: 55275
+          line: 844
           column: 312
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 54979
-          line: 846
+          offset: 55276
+          line: 845
           column: 1
         end:
-          offset: 55236
-          line: 846
+          offset: 55533
+          line: 845
           column: 258
     - pointer: "/validation_rules/2"
       rule_id: "validate_not_immediate_consumption"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 55237
-          line: 847
+          offset: 55534
+          line: 846
           column: 1
         end:
-          offset: 55516
-          line: 847
+          offset: 55813
+          line: 846
           column: 280
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 55517
-          line: 848
+          offset: 55814
+          line: 847
           column: 1
         end:
-          offset: 55814
-          line: 848
+          offset: 56111
+          line: 847
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 55815
-          line: 849
+          offset: 56112
+          line: 848
           column: 1
         end:
-          offset: 56087
-          line: 849
+          offset: 56384
+          line: 848
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 56088
-          line: 850
+          offset: 56385
+          line: 849
           column: 1
         end:
-          offset: 56406
-          line: 850
+          offset: 56703
+          line: 849
           column: 319
     - pointer: "/validation_rules/6"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 56407
-          line: 851
+          offset: 56704
+          line: 850
           column: 1
         end:
-          offset: 56627
-          line: 851
+          offset: 56924
+          line: 850
           column: 221
     - pointer: "/validation_rules/7"
       rule_id: "validate_estimate_replacement"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 56628
-          line: 852
+          offset: 56925
+          line: 851
           column: 1
         end:
-          offset: 56844
-          line: 852
+          offset: 57141
+          line: 851
           column: 217
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 56845
-          line: 853
+          offset: 57142
+          line: 852
           column: 1
         end:
-          offset: 57195
-          line: 853
+          offset: 57492
+          line: 852
           column: 351
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1610,15 +1619,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54572"
+      unit_id: "normative_54869"
       source_span:
         start:
-          offset: 54572
-          line: 841
+          offset: 54869
+          line: 840
           column: 1
         end:
-          offset: 54594
-          line: 841
+          offset: 54891
+          line: 840
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1627,5 +1636,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2d5b63ede80cdcb4a1720719a45f328591766053653fad283860f39beb278fa4"
-  generated_content_sha256: "sha256:944ff1aa6cb78bf51ef624601987e14cb395e21b7adc2bd59e8db45cb9d79027"
+    sha256: "sha256:ea9ea92396d59de16bf8f8722a6ffd7f01bce3ae6f4d80cfd8b0300680b930ba"
+  generated_content_sha256: "sha256:b2bc5879ddd07d50585237cff3d60a31ffea50aa5038f55045274676d58e8836"

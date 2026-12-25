@@ -661,7 +661,7 @@ process_inventory:
           flow_ref:
             uuid: "fa93b446-0340-4d7b-9f4d-e3f78789ea94"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
-          description: "Declared representative non-alloy steel slab is recorded as one atomic exchange when it crosses this process boundary. Output measurement — measured saleable slab output normalized to 1,000 kg; other covered forms require a form-specific product flow rather than relabelling this UUID. Source basis — per 1,000 kg declared reference product at the factory gate."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Declared representative non-alloy steel slab is recorded as one atomic exchange when it crosses this process boundary. Output measurement — measured saleable slab output normalized to 1,000 kg; other covered forms require a form-specific product flow rather than relabelling this UUID. Source basis — per 1,000 kg declared reference product at the factory gate."
           amount:
             expression: "1000 kg"
             value_mode: "foreground_record"
@@ -840,6 +840,16 @@ dataset_production:
       output: "disclosed site-average inventory"
       source_ids:
         - "—"
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product only for the specified slab. Reconcile bf_molten_steel or eaf_molten_steel sent to casting with casting_molten_steel as an internal transfer. For any other covered form, including molten steel only if actually sold at the declared gate, require a verified form-specific product flow and measured net dispatch mass. Do not reuse the slab UUID or count an internal transfer as a sale."
+      inputs:
+        - "product form"
+        - "verified product identity"
+        - "net dispatch mass"
+        - "internal transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -923,7 +933,7 @@ data_sources:
     used_for: "Professional Chinese terminology for UNCPC 41121 only; no methodology or numeric values copied"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4f13d75bee7b2294e8ef6eba147caf86d12ad191d5d7560d564cc16ca5597a8d"
+  source_sha256: "sha256:803b5bda1770cac29640859b41be97cbd34779c342eb1b1ced0d73fcf5a81735"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5347"
@@ -974,16 +984,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34922"
+    - unit_id: "normative_35014"
       family: "allocation"
       span:
         start:
-          offset: 34922
-          line: 698
+          offset: 35014
+          line: 700
           column: 1
         end:
-          offset: 36013
-          line: 706
+          offset: 36105
+          line: 708
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | independently metered route processes | Avoid allocation by subdividing ironmaking, steelmaking, gas use, casting, and treatment operations wherever their inputs and outputs are separately measured. | `worldsteel-life-cycle-thinking` |\n| `allocation_coproducts` | exported slag, process gas, steam, heat, or electricity | Identify whether each output is a co-product or waste. Use system expansion for a functionally equivalent displaced product when the study program permits it; otherwise apply the program-required allocation method and disclose the factor and sensitivity. | `worldsteel-life-cycle-thinking` |\n| `allocation_internal_returns` | internally recycled steel, dust, scale, slag, process gas, water, and heat | Keep burdens within the foreground system and record the internal transfer consistently at both process boundaries; do not award an external avoided-product credit for an internal loop. | `worldsteel-life-cycle-thinking` |\n\n"
       headings:
@@ -1002,12 +1012,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34922
-              line: 698
+              offset: 35014
+              line: 700
               column: 1
             end:
-              offset: 34962
-              line: 698
+              offset: 35054
+              line: 700
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1022,16 +1032,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41675"
+    - unit_id: "normative_42362"
       family: "validation"
       span:
         start:
-          offset: 41675
-          line: 738
+          offset: 42362
+          line: 741
           column: 1
         end:
-          offset: 43285
-          line: 749
+          offset: 43972
+          line: 752
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference product | Reject a package that omits the actual product form, non-alloy grade or chemistry basis, route, plant geography, or factory-gate state, or that relabels the representative slab UUID as another form. | `un-cpc-v3-structure-2025` |\n| `validation_route` | process map | Require at least one declared steelmaking route; require casting when the reference product is an ingot, billet, bloom, or slab; prohibit DRI, mould powder, or another conditional row when the declared route does not use it. | `eu-jrc-iron-steel-bref-2013` |\n| `validation_internal_links` | molten steel and internal returns | Require equal sending and receiving quantities and identical linking-flow identities after normalization; report any unmatched internal transfer. | — |\n| `validation_mass_balance` | metallic inputs and outputs | Reconcile metallic charge with saleable steel, internal returns, slag metal, dust, scale, and other measured losses; investigate and disclose every imbalance rather than forcing closure. | — |\n| `validation_coproducts` | slag and exported energy carriers | Require declared product-or-waste status, destination, allocation or substitution method, factor, and sensitivity where material. | `worldsteel-life-cycle-thinking` |\n| `validation_data_quality` | complete package | Require traceable raw records, temporal coverage, site coverage, calibration or reconciliation evidence, and explicit unresolved provider or UUID gaps. | `worldsteel-life-cycle-thinking` |\n\n"
       headings:
@@ -1050,12 +1060,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41675
-              line: 738
+              offset: 42362
+              line: 741
               column: 1
             end:
-              offset: 41697
-              line: 738
+              offset: 42384
+              line: 741
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1126,119 +1136,119 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_34922"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 35035
-          line: 702
+          offset: 35127
+          line: 704
           column: 1
         end:
-          offset: 35299
-          line: 702
+          offset: 35391
+          line: 704
           column: 265
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_34922"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 35300
-          line: 703
+          offset: 35392
+          line: 705
           column: 1
         end:
-          offset: 35677
-          line: 703
+          offset: 35769
+          line: 705
           column: 378
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_34922"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 35678
-          line: 704
+          offset: 35770
+          line: 706
           column: 1
         end:
-          offset: 36011
-          line: 704
+          offset: 36103
+          line: 706
           column: 334
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 41770
-          line: 742
+          offset: 42457
+          line: 745
           column: 1
         end:
-          offset: 42045
-          line: 742
+          offset: 42732
+          line: 745
           column: 276
     - pointer: "/validation_rules/1"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 42046
-          line: 743
+          offset: 42733
+          line: 746
           column: 1
         end:
-          offset: 42341
-          line: 743
+          offset: 43028
+          line: 746
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "validation_internal_links"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 42342
-          line: 744
+          offset: 43029
+          line: 747
           column: 1
         end:
-          offset: 42561
-          line: 744
+          offset: 43248
+          line: 747
           column: 220
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 42562
-          line: 745
+          offset: 43249
+          line: 748
           column: 1
         end:
-          offset: 42814
-          line: 745
+          offset: 43501
+          line: 748
           column: 253
     - pointer: "/validation_rules/4"
       rule_id: "validation_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 42815
-          line: 746
+          offset: 43502
+          line: 749
           column: 1
         end:
-          offset: 43045
-          line: 746
+          offset: 43732
+          line: 749
           column: 231
     - pointer: "/validation_rules/5"
       rule_id: "validation_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 43046
-          line: 747
+          offset: 43733
+          line: 750
           column: 1
         end:
-          offset: 43283
-          line: 747
+          offset: 43970
+          line: 750
           column: 238
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1267,27 +1277,27 @@ normative_context:
           column: 210
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34922"
+      unit_id: "normative_35014"
       source_span:
         start:
-          offset: 34922
-          line: 698
+          offset: 35014
+          line: 700
           column: 1
         end:
-          offset: 34962
-          line: 698
+          offset: 35054
+          line: 700
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41675"
+      unit_id: "normative_42362"
       source_span:
         start:
-          offset: 41675
-          line: 738
+          offset: 42362
+          line: 741
           column: 1
         end:
-          offset: 41697
-          line: 738
+          offset: 42384
+          line: 741
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1296,5 +1306,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4f13d75bee7b2294e8ef6eba147caf86d12ad191d5d7560d564cc16ca5597a8d"
-  generated_content_sha256: "sha256:11ba06ed7d1c21972f2c6379a7d753a610c5eb58d9427c6d13d75f5b7297dc9e"
+    sha256: "sha256:803b5bda1770cac29640859b41be97cbd34779c342eb1b1ced0d73fcf5a81735"
+  generated_content_sha256: "sha256:c639017068941d76a670e5dd9acfceaefc1ae539eed0025bc341308eb929fcbf"

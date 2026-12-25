@@ -820,6 +820,15 @@ dataset_production:
       output: "allocation share by output"
       source_ids:
         - ghg-protocol-product-standard-2011
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "all product and material rows"
@@ -913,7 +922,7 @@ data_sources:
     used_for: "Functional-unit framing; system boundary; foreground and upstream data separation; activity-data normalization; completeness and data-quality requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e3cef378a1abecac71578e9cbe8c2f8a6e87c15345a536adb63595156f9a4162"
+  source_sha256: "sha256:69ed0a2f79ca25a78eb99c0c8c0cd72d5c035b422754e3c9a5827af4a94d4d84"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6119"
@@ -1012,16 +1021,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43607"
+    - unit_id: "normative_43904"
       family: "validation"
       span:
         start:
-          offset: 43607
-          line: 603
+          offset: 43904
+          line: 602
           column: 1
         end:
-          offset: 45586
-          line: 614
+          offset: 45883
+          line: 613
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm flow UUID `402dbf23-610a-4be9-a34f-333ec03580a9`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, reference unit kg, fixed amount 1, and all required qualifiers. | `codex-cxs-86-1981` |\n| `validate_scope_route` | process map and boundary | Confirm the declared starting material and actual route match included process sections, and that omitted preparation, extraction, deodorization, or packaging steps are explicitly not performed or lie in linked upstream/downstream datasets. | `icco-processing-cocoa`; `eu-pef-method-2021` |\n| `validate_mass_and_solvent_balance` | each process and solvent-using route | Recalculate mass and solvent balances from raw records; unresolved differences, negative solvent losses, or product output exceeding physically available feed fat are errors or documented inconclusive findings. | `codex-cxs-141-1983`; `codex-cxs-86-1981` |\n| `validate_coproduct_allocation` | cocoa cake and other valuable outputs | Confirm valuable outputs are treated as co-products, allocation is avoided where feasible, the remaining method follows the stated hierarchy, and shares sum to one without double counting internal rework. | `ghg-protocol-product-standard-2011` |\n| `validate_product_specification` | released cocoa butter | When CXS 86-1981 conformity is claimed, verify product designation, analytical results, applicable free-fatty-acid and unsaponifiable-matter limits, and residual hexane limit for non-press cocoa butter. | `codex-cxs-86-1981` |\n| `validate_data_quality` | foreground data package | Check measurement calibration, temporal coverage, completeness, technological and geographical representativeness, source traceability, proxy disclosure, and replacement status of provisional estimates. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1040,12 +1049,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43607
-              line: 603
+              offset: 43904
+              line: 602
               column: 1
             end:
-              offset: 43629
-              line: 603
+              offset: 43926
+              line: 602
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1194,80 +1203,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 43702
-          line: 607
+          offset: 43999
+          line: 606
           column: 1
         end:
-          offset: 44011
-          line: 607
+          offset: 44308
+          line: 606
           column: 310
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_route"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 44012
-          line: 608
+          offset: 44309
+          line: 607
           column: 1
         end:
-          offset: 44356
-          line: 608
+          offset: 44653
+          line: 607
           column: 345
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_and_solvent_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 44357
-          line: 609
+          offset: 44654
+          line: 608
           column: 1
         end:
-          offset: 44692
-          line: 609
+          offset: 44989
+          line: 608
           column: 336
     - pointer: "/validation_rules/3"
       rule_id: "validate_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 44693
-          line: 610
+          offset: 44990
+          line: 609
           column: 1
         end:
-          offset: 45014
-          line: 610
+          offset: 45311
+          line: 609
           column: 322
     - pointer: "/validation_rules/4"
       rule_id: "validate_product_specification"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 45015
-          line: 611
+          offset: 45312
+          line: 610
           column: 1
         end:
-          offset: 45302
-          line: 611
+          offset: 45599
+          line: 610
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 45303
-          line: 612
+          offset: 45600
+          line: 611
           column: 1
         end:
-          offset: 45584
-          line: 612
+          offset: 45881
+          line: 611
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1308,15 +1317,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43607"
+      unit_id: "normative_43904"
       source_span:
         start:
-          offset: 43607
-          line: 603
+          offset: 43904
+          line: 602
           column: 1
         end:
-          offset: 43629
-          line: 603
+          offset: 43926
+          line: 602
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1325,5 +1334,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e3cef378a1abecac71578e9cbe8c2f8a6e87c15345a536adb63595156f9a4162"
-  generated_content_sha256: "sha256:572679f77ab9975447091c54dc6efc4c97e03d2c406c5c62ce4bc222b615b406"
+    sha256: "sha256:69ed0a2f79ca25a78eb99c0c8c0cd72d5c035b422754e3c9a5827af4a94d4d84"
+  generated_content_sha256: "sha256:3eb33a951f2fa1a9e95316ced0f13bb14b34aabdffaab1e78521baef8f561072"

@@ -1195,8 +1195,6 @@ Source basis — per m3 wastewater treated.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1219,6 +1217,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_energy` | shared electricity, steam or fuel | Allocated quantity = matched total x causal driver for declared line / sum of matched causal drivers; retain driver and denominator | meter or invoice, operating time, rated load or delivered heat | kWh, kg steam, MJ or kg fuel assigned |  |
 | `calc_emission_load` | each direct water emission | Load = flow-weighted concentration x matched effluent volume with unit conversion; calculate COD, BOD, TSS, total N and total P separately | concentration, effluent volume and sampling coverage | kg substance to water |  |
 | `calc_combustion_emissions` | on-site fuel combustion | Apply verified fuel carbon balance and source-specific stack data or disclosed factors to each fuel separately; do not combine fuel quantities | natural gas, LPG or diesel quantity; carbon content; stack result or factor | kg fossil CO2 and kg NOx to air |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

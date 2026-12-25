@@ -850,6 +850,15 @@ dataset_production:
       output: "kg, route shares and residual %"
       source_ids:
         - itu-t-l1410-2024
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_configuration_traceability
       applies_to: "Product and BOM"
@@ -974,7 +983,7 @@ data_sources:
     used_for: "Server and multi-node boundary definitions; CPU, memory, storage, I/O, PSU, configuration-family, idle and active power, operating-condition and testing disclosure; external cooling relevance; repair, upgrade, data deletion, critical-component and end-of-life information"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:116be4ed2a38fdc228d3a78e80a2822f4c15eb9c19ba0b731c79a5f4b54eb97c"
+  source_sha256: "sha256:70ed9ba6741c0be2d8d41aeed63dc3fdb39d5d658e8aa5aaf01a721286eab1fb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9707"
@@ -1073,16 +1082,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49477"
+    - unit_id: "normative_49774"
       family: "validation"
       span:
         start:
-          offset: 49477
-          line: 567
+          offset: 49774
+          line: 566
           column: 1
         end:
-          offset: 53184
-          line: 583
+          offset: 53481
+          line: 582
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Product scope | Fail when the dataset does not identify one complete single-housing machine with at least a CPU and I/O, or when a portable computer, component, peripheral, standalone storage unit, multi-node enclosure, system-form delivery or computing service is mixed into the reference product. | `energy-star-computers-v8-2022`; `eu-regulation-2019-424` |\n| `validation_reference_flow` | Reference product | Fail when the reference flow is not UUID `3c41eabb-f2b2-4e96-b24d-3485673d505f` with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, or when detachable packaging or separate peripherals are included in reference mass. |  |\n| `validation_configuration` | Required qualifiers | Fail when machine type/configuration, CPU/accelerators, memory, storage, built-in I/O, power supply, internal cooling, integrated devices, net mass per item, production test, power-test conditions or expected lifetime is missing. | `itu-t-l1410-2024`; `energy-star-computers-v8-2022`; `eu-regulation-2019-424` |\n| `validation_bom_upstream` | BOM and component supply | Fail when any material component group lacks mass or count and an upstream dataset or disclosed proxy, when BOM revision and configuration are not linked, or when significant electronic components are removed only by a mass cut-off. | `itu-t-l1410-2024` |\n| `validation_assembly_test` | Producer foreground | Fail when assembly, firmware configuration, functional test, burn-in when performed, rework, release yield, test electricity or producer waste is omitted or not assigned to the represented configuration. | `itu-t-l1410-2024`; `energy-star-computers-v8-2022`; `eu-regulation-2019-424` |\n| `validation_mass_balance` | Production and end-of-life | Fail when the BOM-to-release or end-of-life mass balance cannot be reproduced, gross rejects and recovered outputs are netted, or an unexplained residual is omitted. | `itu-t-l1410-2024` |\n| `validation_use_energy` | Use-stage electricity | Fail when use electricity relies only on PSU rating, TDP or nameplate values; when power and hours refer to different configurations or settings; or when operating modes, workload, voltage, test method and expected lifetime are not disclosed. | `energy-star-computers-v8-2022`; `eu-regulation-617-2013`; `eu-regulation-2019-424` |\n| `validation_cooling` | Cooling | Fail when internal cooling energy is added outside measured device power, when external facility cooling is included without a declared boundary and causal allocation, or when cooling and device electricity are double counted. | `itu-t-l1410-2024`; `eu-regulation-2019-424` |\n| `validation_lifetime` | Lifetime and maintenance | Fail when use-stage results lack an expected operating lifetime and evidence basis, when storage time is counted as operation, or when repair, refurbishment and second life are silently merged into the first-life boundary. | `itu-t-l1410-2024` |\n| `validation_allocation` | Shared operations and recovered outputs | Fail when practical subdivision was skipped, shares do not sum to one, the allocation driver is unrelated to burden causation, economic allocation lacks price basis and sensitivity, or recycling credits are implicit. | `itu-t-l1410-2024` |\n| `validation_no_system_proxy` | Downstream use | Fail any claim that a one-machine result represents a rack, cluster, data centre, multi-machine system, cloud or computing service without separately modelled quantities, infrastructure, networking, cooling and allocation. | `itu-t-l1410-2024`; `eu-regulation-2019-424` |\n\n"
       headings:
@@ -1101,12 +1110,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49477
-              line: 567
+              offset: 49774
+              line: 566
               column: 1
             end:
-              offset: 49499
-              line: 567
+              offset: 49796
+              line: 566
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1268,145 +1277,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 49572
-          line: 571
+          offset: 49869
+          line: 570
           column: 1
         end:
-          offset: 49958
-          line: 571
+          offset: 50255
+          line: 570
           column: 387
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 49959
-          line: 572
+          offset: 50256
+          line: 571
           column: 1
         end:
-          offset: 50292
-          line: 572
+          offset: 50589
+          line: 571
           column: 334
     - pointer: "/validation_rules/2"
       rule_id: "validation_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 50293
-          line: 573
+          offset: 50590
+          line: 572
           column: 1
         end:
-          offset: 50657
-          line: 573
+          offset: 50954
+          line: 572
           column: 365
     - pointer: "/validation_rules/3"
       rule_id: "validation_bom_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 50658
-          line: 574
+          offset: 50955
+          line: 573
           column: 1
         end:
-          offset: 50970
-          line: 574
+          offset: 51267
+          line: 573
           column: 313
     - pointer: "/validation_rules/4"
       rule_id: "validation_assembly_test"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 50971
-          line: 575
+          offset: 51268
+          line: 574
           column: 1
         end:
-          offset: 51309
-          line: 575
+          offset: 51606
+          line: 574
           column: 339
     - pointer: "/validation_rules/5"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 51310
-          line: 576
+          offset: 51607
+          line: 575
           column: 1
         end:
-          offset: 51557
-          line: 576
+          offset: 51854
+          line: 575
           column: 248
     - pointer: "/validation_rules/6"
       rule_id: "validation_use_energy"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 51558
-          line: 577
+          offset: 51855
+          line: 576
           column: 1
         end:
-          offset: 51940
-          line: 577
+          offset: 52237
+          line: 576
           column: 383
     - pointer: "/validation_rules/7"
       rule_id: "validation_cooling"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 51941
-          line: 578
+          offset: 52238
+          line: 577
           column: 1
         end:
-          offset: 52251
-          line: 578
+          offset: 52548
+          line: 577
           column: 311
     - pointer: "/validation_rules/8"
       rule_id: "validation_lifetime"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 52252
-          line: 579
+          offset: 52549
+          line: 578
           column: 1
         end:
-          offset: 52550
-          line: 579
+          offset: 52847
+          line: 578
           column: 299
     - pointer: "/validation_rules/9"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 52551
-          line: 580
+          offset: 52848
+          line: 579
           column: 1
         end:
-          offset: 52860
-          line: 580
+          offset: 53157
+          line: 579
           column: 310
     - pointer: "/validation_rules/10"
       rule_id: "validation_no_system_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 52861
-          line: 581
+          offset: 53158
+          line: 580
           column: 1
         end:
-          offset: 53182
-          line: 581
+          offset: 53479
+          line: 580
           column: 322
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1447,15 +1456,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49477"
+      unit_id: "normative_49774"
       source_span:
         start:
-          offset: 49477
-          line: 567
+          offset: 49774
+          line: 566
           column: 1
         end:
-          offset: 49499
-          line: 567
+          offset: 49796
+          line: 566
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1464,5 +1473,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:116be4ed2a38fdc228d3a78e80a2822f4c15eb9c19ba0b731c79a5f4b54eb97c"
-  generated_content_sha256: "sha256:054ce3f50abc7b715e5fd1f2867345706554f92f6267c770ca1eaa5bcdd45478"
+    sha256: "sha256:70ed9ba6741c0be2d8d41aeed63dc3fdb39d5d658e8aa5aaf01a721286eab1fb"
+  generated_content_sha256: "sha256:5449b58155274b5806d76c868f453b90d7a37c4e7a0a0126c0add74269740e1a"

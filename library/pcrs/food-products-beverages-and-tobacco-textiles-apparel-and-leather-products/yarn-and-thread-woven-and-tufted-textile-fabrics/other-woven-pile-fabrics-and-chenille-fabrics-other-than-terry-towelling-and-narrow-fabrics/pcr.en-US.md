@@ -472,8 +472,6 @@ This exchange records one rejected-fabric stream of the declared composition and
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -498,6 +496,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | calculate_net_process_water | wet processing | supplied water minus measured water internally returned to the same process; report other reuse transfers separately | cp_process_water_record | kg or m3 net process water per 1 kg wet-processed output | `eu-textiles-bat-2022` |
 | calculate_steam_heat | steam records | use direct heat measurement; otherwise calculate from measured steam mass and documented delivery/condensate enthalpy states | cp_steam_heat_record | MJ delivered process heat per 1 kg wet-processed output | `eu-textiles-bat-2022` |
 | calculate_active_chemical | formulated chemicals | as-supplied mass multiplied by recorded active mass fraction; retain both values and do not overwrite the as-supplied inventory exchange | cp_chemical_issue_record | kg active substance as a companion calculation | `roos-textile-chemicals-2018` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

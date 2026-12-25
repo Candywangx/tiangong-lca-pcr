@@ -320,7 +320,7 @@ process_inventory:
           flow_ref:
             uuid: "026ea2a8-cdc9-469d-9eb5-10a7d33efab6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This output realizes the reference flow only for the declared frozen route and deglazed mass convention. Measurement basis — 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses. Use frozen_reference_product for frozen product after the specified glaze adjustment, smoke_dry_reference_product for smoked or dried product, or salt_brine_reference_product for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+          description: "This output realizes the reference flow only for the declared frozen route and deglazed mass convention. Measurement basis — 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -787,6 +787,25 @@ dataset_production:
       output: "selected_route_inventory"
       source_ids:
         - unsd-cpc-3-0-21269
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use frozen_reference_product for frozen product after the specified glaze adjustment, smoke_dry_reference_product for smoked or dried product, or salt_brine_reference_product for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and starting material"
@@ -862,7 +881,7 @@ data_sources:
     used_for: "Functional and reference-flow framing, system boundary, inventory completeness, allocation hierarchy, normalization, data quality, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3558bf1d6f947d810f41308809969912f4841d83ca312950fd83229407992f43"
+  source_sha256: "sha256:09c8d8fd75b4a71da4a73b07b6c5d2bf172749719262219b9ab50295e29f0f4f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6518"
@@ -913,15 +932,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32090"
+    - unit_id: "normative_31908"
       family: "allocation"
       span:
         start:
-          offset: 32090
+          offset: 31908
           line: 602
           column: 1
         end:
-          offset: 33057
+          offset: 32875
           line: 610
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared_processes | Avoid allocation by subdividing routes, lots, meters, and unit operations or by using a documented physical causal relationship. | `eu-pef-2021-2279` |\n| `allocation_residual_products` | co_products_and_residues | Classify each secondary output as product, co-product, recyclable material, or waste according to its actual destination and applicable study rules; do not assign avoided burdens without a separately declared substitution model. | `eu-pef-2021-2279` |\n| `allocation_fallback` | inseparable_multioutput_process | If subdivision and physical causality are not feasible, apply an economic or other justified PEF-consistent allocation basis using representative values, disclose the formula and data period, and report sensitivity when the choice can materially change results. | `eu-pef-2021-2279` |\n\n"
@@ -941,11 +960,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32090
+              offset: 31908
               line: 602
               column: 1
             end:
-              offset: 32130
+              offset: 31948
               line: 602
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -961,15 +980,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40271"
+    - unit_id: "normative_40868"
       family: "validation"
       span:
         start:
-          offset: 40271
+          offset: 40868
           line: 642
           column: 1
         end:
-          offset: 42136
+          offset: 42733
           line: 653
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product_identity | Confirm the canonical PCR id, CPC 3.0 code `21269`, exact generic product-flow UUID `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg unit. | `unsd-cpc-3-0-21269` |\n| `validation_qualifiers` | reference_flow | Reject an incomplete reference flow when preservation route, organism identity, intended-use class, net-mass method, applicable moisture or salt condition, applicable glaze or drained-mass treatment, temperature where relevant, or packaging inclusion is missing. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `validation_route_exclusivity` | process_inventory | Require `receiving_preparation` and exactly one terminal route. For `smoking_drying_route` select one of `smoked` or `dried`; for `salting_brining_route` select one of `salted` or `in_brine`. | `unsd-cpc-3-0-21269` |\n| `validation_mass_and_inventory` | foreground_dataset | Require a route-specific reference-mass calculation, process mass balances, collection-protocol links for collected or calculated rows, upstream datasets for product inputs, and disclosure of missing flows or data. | `eu-pef-2021-2279` |\n| `validation_nonfood_boundary` | intended_use | Reject a dataset that treats non-edible, feed, bait, research, or technical product as food or claims Codex food conformity without a documented qualifying process and food-product identity. | `codex-cxc-52-2003` |\n| `validation_reasoned_estimates` | provisional_ranges | Flag every `reasoned_estimate`; before active review require replacement by representative records or reviewed source evidence, or a documented justification, uncertainty statement, and sensitivity analysis. |  |\n\n"
@@ -989,11 +1008,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40271
+              offset: 40868
               line: 642
               column: 1
             end:
-              offset: 40293
+              offset: 40890
               line: 642
               column: 23
           text: "## 9. Validation Rules"
@@ -1078,118 +1097,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32090"
+      unit_id: "normative_31908"
       source_span:
         start:
-          offset: 32203
+          offset: 32021
           line: 606
           column: 1
         end:
-          offset: 32396
+          offset: 32214
           line: 606
           column: 194
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residual_products"
       identity_kind: "explicit"
-      unit_id: "normative_32090"
+      unit_id: "normative_31908"
       source_span:
         start:
-          offset: 32397
+          offset: 32215
           line: 607
           column: 1
         end:
-          offset: 32710
+          offset: 32528
           line: 607
           column: 314
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_32090"
+      unit_id: "normative_31908"
       source_span:
         start:
-          offset: 32711
+          offset: 32529
           line: 608
           column: 1
         end:
-          offset: 33055
+          offset: 32873
           line: 608
           column: 345
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 40366
+          offset: 40963
           line: 646
           column: 1
         end:
-          offset: 40681
+          offset: 41278
           line: 646
           column: 316
     - pointer: "/validation_rules/1"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 40682
+          offset: 41279
           line: 647
           column: 1
         end:
-          offset: 41033
+          offset: 41630
           line: 647
           column: 352
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 41034
+          offset: 41631
           line: 648
           column: 1
         end:
-          offset: 41305
+          offset: 41902
           line: 648
           column: 272
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_and_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 41306
+          offset: 41903
           line: 649
           column: 1
         end:
-          offset: 41600
+          offset: 42197
           line: 649
           column: 295
     - pointer: "/validation_rules/4"
       rule_id: "validation_nonfood_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 41601
+          offset: 42198
           line: 650
           column: 1
         end:
-          offset: 41864
+          offset: 42461
           line: 650
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validation_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 41865
+          offset: 42462
           line: 651
           column: 1
         end:
-          offset: 42134
+          offset: 42731
           line: 651
           column: 270
   diagnostics:
@@ -1219,26 +1238,26 @@ normative_context:
           column: 171
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32090"
+      unit_id: "normative_31908"
       source_span:
         start:
-          offset: 32090
+          offset: 31908
           line: 602
           column: 1
         end:
-          offset: 32130
+          offset: 31948
           line: 602
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40271"
+      unit_id: "normative_40868"
       source_span:
         start:
-          offset: 40271
+          offset: 40868
           line: 642
           column: 1
         end:
-          offset: 40293
+          offset: 40890
           line: 642
           column: 23
 projection_metadata:
@@ -1248,5 +1267,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3558bf1d6f947d810f41308809969912f4841d83ca312950fd83229407992f43"
-  generated_content_sha256: "sha256:b0199cf47d6dcf1e2d6e36502d5a13500e1c247066aed34f75d2366c513016ff"
+    sha256: "sha256:09c8d8fd75b4a71da4a73b07b6c5d2bf172749719262219b9ab50295e29f0f4f"
+  generated_content_sha256: "sha256:c5973faa2f74fdb98c377f760e3db1462448fb6813cff6656af1de8403e5bfbe"

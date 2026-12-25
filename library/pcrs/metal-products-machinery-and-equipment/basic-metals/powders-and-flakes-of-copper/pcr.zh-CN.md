@@ -630,8 +630,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -654,6 +652,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_fossil_co2` | 直接化石CO2 | 有代表性时采用实测烟囱CO2；否则仅依据前景化石天然气用量以及有记录的燃料碳含量和氧化情况计算，并排除上游排放 | natural_gas_volume; 燃料组成或碳含量；氧化证据 | kg直接化石CO2 |  |
 | `calc_heptane_balance` | 正庚烷路线 | 新鲜正庚烷 + 期初库存 = 回收正庚烷 + 退回正庚烷 + 废正庚烷 + 直接空气释放 + 期末库存 + 有记录残差 | 新鲜、回收、退回、废弃、释放及库存记录 | kg净消耗、kg直接释放及平衡残差 | `uspto-us4884754-copper-flakes` |
 | `calc_route_normalization` | 所有过程行 | 将每条选定路线交换按合格干中间产品归一化，将中间产品链接至精整，再按净干合格参考产品归一化合并系统且不重复计算内部转移 | 过程总量；中间产品转移；合格产品 | 每1 kg参考产品的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

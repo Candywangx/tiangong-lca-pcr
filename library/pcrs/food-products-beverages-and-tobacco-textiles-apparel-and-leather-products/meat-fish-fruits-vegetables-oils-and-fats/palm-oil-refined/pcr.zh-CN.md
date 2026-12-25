@@ -412,8 +412,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -434,6 +432,7 @@ sync_with: pcr.en-US.md
 | `calc_wastewater_load` | 排入水体的污染物 | load_kg = treated_water_volume_m3 * concentration_mg_per_L / 1000 | 匹配的处理水体积；分析物浓度 | 排放污染物 kg | `mpob-yung-2020-refining-lca` |
 | `calc_economic_allocation` | 可销售副产品的共同精炼负荷 | 对所有可销售副产品 j，allocation_share_i = mass_i * representative_price_i / sum(mass_j * representative_price_j) | 副产品质量；代表性价格；价格期间；币种和基准 | 各可销售副产品的分配份额 | `mpob-yung-2020-refining-lca` |
 | `calc_mass_balance` | 炼油厂质量平衡 | balance_gap = total_mass_inputs - total_mass_outputs - net_inventory_change；重要时单独记录蒸发或测量项 | 实测材料投入；产品；副产品；废物；库存变化 | 质量平衡差及核对说明 | `mpob-yung-2020-refining-lca` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

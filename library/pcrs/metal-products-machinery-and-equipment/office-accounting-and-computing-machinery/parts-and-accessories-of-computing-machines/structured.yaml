@@ -183,7 +183,7 @@ process_inventory:
           name: "Steel computer chassis"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Chassis route only; weigh accepted net chassis and record count. This is the representative reference output, excluding packaging and complete-computer subassemblies. Output measurement — Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Chassis route only; weigh accepted net chassis and record count. This is the representative reference output, excluding packaging and complete-computer subassemblies. Output measurement — Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -537,6 +537,16 @@ dataset_production:
         - "output and waste records"
       output: "Reconciliation residual"
       source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use chassis_product for an assembled chassis or motherboard_product for a motherboard. Apply the matching acceptance record. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: identity_quality
       applies_to: "All part models"
@@ -603,7 +613,7 @@ data_sources:
     used_for: "Intermediate-product boundary disclosure and allocation hierarchy, adapted to inventory collection; not a claim of multi-impact certification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ea23594274832d6a852b1dbc2e67229f61b4fe804768d6c2d1e6197df16b73e4"
+  source_sha256: "sha256:12687ccdd0dbfa5c8f314aef29d03ab7b5ac5d354e324aa58c74cb691857a47a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5435"
@@ -654,16 +664,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19827"
+    - unit_id: "normative_19919"
       family: "allocation"
       span:
         start:
-          offset: 19827
-          line: 292
+          offset: 19919
+          line: 294
           column: 1
         end:
-          offset: 20566
-          line: 299
+          offset: 20658
+          line: 301
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `separate_models` | Shared finishing equipment | Separate routes and meter dedicated operations first. For inseparable shared demand, use a justified physical driver such as occupied test time; use economic allocation only if physical causation cannot be established and document sensitivity. | `ghg-protocol-product-standard-2011` |\n| `reject_burdens` | Rework and scrap | Retain rework and rejected-part production burdens in accepted output. Record waste treatment and any recycling allocation transparently; never deduct a presumed virgin-material credit from scrap mass alone. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -682,12 +692,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19827
-              line: 292
+              offset: 19919
+              line: 294
               column: 1
             end:
-              offset: 19867
-              line: 292
+              offset: 19959
+              line: 294
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -702,16 +712,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29156"
+    - unit_id: "normative_29670"
       family: "validation"
       span:
         start:
-          offset: 29156
-          line: 335
+          offset: 29670
+          line: 338
           column: 1
         end:
-          offset: 30263
-          line: 345
+          offset: 30777
+          line: 348
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `one_reference` | Reference flow | Require one eligible part model, one reference output, 1 kg net basis and all qualifiers. Never sum chassis and motherboard outputs into an interchangeable product. | |\n| `ledger_validation` | Quantities | Require a positive accepted-output denominator; reconcile count, mass, rejects, rework and stock movement with documented uncertainty. | |\n| `boundary_validation` | Completeness | Verify every supplier/freight/treatment link and onsite exchange; reject a cradle-to-gate claim supported only by finalization electricity and purchased-part mass. | |\n| `identity_validation` | UUIDs | Adopt only exact public flow identities of the right state, type, property and unit. A blank UUID remains an explicit identity gap and never licenses a proxy or omitted exchange. | |\n| `comparability` | Downstream claims | Do not use mass-normalized parts for comparative assertions without matching function, interfaces, host use and lifetime. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -730,12 +740,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29156
-              line: 335
+              offset: 29670
+              line: 338
               column: 1
             end:
-              offset: 29178
-              line: 335
+              offset: 29692
+              line: 338
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -806,93 +816,93 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "separate_models"
       identity_kind: "explicit"
-      unit_id: "normative_19827"
+      unit_id: "normative_19919"
       source_span:
         start:
-          offset: 19940
-          line: 296
+          offset: 20032
+          line: 298
           column: 1
         end:
-          offset: 20275
-          line: 296
+          offset: 20367
+          line: 298
           column: 336
     - pointer: "/allocation_rules/1"
       rule_id: "reject_burdens"
       identity_kind: "explicit"
-      unit_id: "normative_19827"
+      unit_id: "normative_19919"
       source_span:
         start:
-          offset: 20276
-          line: 297
+          offset: 20368
+          line: 299
           column: 1
         end:
-          offset: 20564
-          line: 297
+          offset: 20656
+          line: 299
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "one_reference"
       identity_kind: "explicit"
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 29251
-          line: 339
+          offset: 29765
+          line: 342
           column: 1
         end:
-          offset: 29456
-          line: 339
+          offset: 29970
+          line: 342
           column: 206
     - pointer: "/validation_rules/1"
       rule_id: "ledger_validation"
       identity_kind: "explicit"
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 29457
-          line: 340
+          offset: 29971
+          line: 343
           column: 1
         end:
-          offset: 29632
-          line: 340
+          offset: 30146
+          line: 343
           column: 176
     - pointer: "/validation_rules/2"
       rule_id: "boundary_validation"
       identity_kind: "explicit"
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 29633
-          line: 341
+          offset: 30147
+          line: 344
           column: 1
         end:
-          offset: 29841
-          line: 341
+          offset: 30355
+          line: 344
           column: 209
     - pointer: "/validation_rules/3"
       rule_id: "identity_validation"
       identity_kind: "explicit"
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 29842
-          line: 342
+          offset: 30356
+          line: 345
           column: 1
         end:
-          offset: 30058
-          line: 342
+          offset: 30572
+          line: 345
           column: 217
     - pointer: "/validation_rules/4"
       rule_id: "comparability"
       identity_kind: "explicit"
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 30059
-          line: 343
+          offset: 30573
+          line: 346
           column: 1
         end:
-          offset: 30261
-          line: 343
+          offset: 30775
+          line: 346
           column: 203
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -921,27 +931,27 @@ normative_context:
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19827"
+      unit_id: "normative_19919"
       source_span:
         start:
-          offset: 19827
-          line: 292
+          offset: 19919
+          line: 294
           column: 1
         end:
-          offset: 19867
-          line: 292
+          offset: 19959
+          line: 294
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29156"
+      unit_id: "normative_29670"
       source_span:
         start:
-          offset: 29156
-          line: 335
+          offset: 29670
+          line: 338
           column: 1
         end:
-          offset: 29178
-          line: 335
+          offset: 29692
+          line: 338
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -950,5 +960,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ea23594274832d6a852b1dbc2e67229f61b4fe804768d6c2d1e6197df16b73e4"
-  generated_content_sha256: "sha256:1c5ef81ed3595c4243a028663f1b109d6afdd2285f47e7fed6dbd6168e6cf9e5"
+    sha256: "sha256:12687ccdd0dbfa5c8f314aef29d03ab7b5ac5d354e324aa58c74cb691857a47a"
+  generated_content_sha256: "sha256:16fcf0a85c1277395f5f25fcc70952e4850e737a809ebc9ba54ff608745787a4"

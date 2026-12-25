@@ -692,6 +692,15 @@ dataset_production:
       output: "Allocated amount and allocation share"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_configuration
       applies_to: "Product and reference flow"
@@ -797,7 +806,7 @@ data_sources:
     used_for: "HDD bill-of-material grouping into enclosure, media, electronics, other parts and packaging; capacity-qualified product reporting; corroboration that component and packaging mass must remain configuration-specific"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85ca0ef3ac696f362f767597df9cd81c71d01a243b721bed12dce91959aed21f"
+  source_sha256: "sha256:4fa8885eaab3c7c20c8f72e982ec27c4178c89cea929333fcdb9a4e85e51ca46"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8623"
@@ -896,16 +905,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44716"
+    - unit_id: "normative_45013"
       family: "validation"
       span:
         start:
-          offset: 44716
-          line: 506
+          offset: 45013
+          line: 505
           column: 1
         end:
-          offset: 48010
-          line: 520
+          offset: 48307
+          line: 519
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_product_scope` | Product identity | Fail when the product is a bare chip or package, flash card or other single CPC 47550 medium, removable-media unit, empty enclosure, server, external SAN device, or another excluded product; fail when an assembled fixed SSD is not demonstrably a complete controller-and-interface read/write unit. | `unsd-cpc-3-2025`; `epa-energy-star-storage-2-1-2022` |\n| `validation_reference_identity` | Reference flow | Fail when product flow UUID `ba7ecdd7-4b59-4793-b8a6-c65d7874eeb3`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg are not used for the generic reference identity, or when the product classification does not resolve to CPC 3.0 45271. |  |\n| `validation_configuration` | Required qualifiers | Fail when delivery configuration, medium, raw and usable capacity convention, interface, controller, drive count, redundancy, included hardware, firmware, manufacturing route, net mass, and power-test configuration are missing or internally inconsistent. | `epa-energy-star-storage-2-1-2022`; `eu-2019-424-storage-ecodesign` |\n| `validation_process_coverage` | Process inventory | Fail when `fixed_media_device_supply` or `final_configuration_test_packaging` is missing, when `array_enclosure_integration` applies but is omitted, or when in-house device manufacturing and purchased-device upstream burdens are double counted. | `epa-energy-star-storage-2-1-2022`; `eu-2019-424-storage-ecodesign` |\n| `validation_mass_balance` | Components, products, packaging, rejects, and waste | Fail when process and lot mass balances are not reconciled, when packaging is included in net reference-product mass, when installed integral components are excluded from it, or when recycling and treatment credits are silently netted. | `seagate-enterprise-hdd-2016` |\n| `validation_power` | Product power and factory test energy | Fail when reported W lacks state, workload and exact configuration; when factory test energy and customer use-phase energy are mixed; or when W is converted to kWh without a declared duration. | `epa-energy-star-storage-2-1-2022` |\n| `validation_capacity` | Capacity and redundancy | Fail when raw and usable capacity are conflated, decimal and binary units are mixed without conversion, or parity, spares, checksums, cache, remapping, snapshots and system-reserved space materially affecting usable capacity are undisclosed. | `epa-energy-star-storage-2-1-2022` |\n| `validation_allocation` | Shared and multi-output operations | Fail when subdivision was feasible but not attempted, the allocation driver lacks a causal or documented relationship, shares do not sum to one, or economic allocation lacks price basis, period, currency and sensitivity. | `eu-pef-2021-2279` |\n| `validation_no_media_extrapolation` | Interpretation and comparison | Fail any use of bare NAND, packaged memory, flash-card, or other CPC 47550 evidence as a whole-product inventory for CPC 45271; fail claims that equal kg or equal nominal capacity alone establishes equivalence across HDD, SSD, hybrid, or array configurations. | `unsd-cpc-3-2025`; `epa-energy-star-storage-2-1-2022` |\n\n"
       headings:
@@ -924,12 +933,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44716
-              line: 506
+              offset: 45013
+              line: 505
               column: 1
             end:
-              offset: 44738
-              line: 506
+              offset: 45035
+              line: 505
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1078,119 +1087,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 44811
-          line: 510
+          offset: 45108
+          line: 509
           column: 1
         end:
-          offset: 45215
-          line: 510
+          offset: 45512
+          line: 509
           column: 405
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 45216
-          line: 511
+          offset: 45513
+          line: 510
           column: 1
         end:
-          offset: 45576
-          line: 511
+          offset: 45873
+          line: 510
           column: 361
     - pointer: "/validation_rules/2"
       rule_id: "validation_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 45577
-          line: 512
+          offset: 45874
+          line: 511
           column: 1
         end:
-          offset: 45956
-          line: 512
+          offset: 46253
+          line: 511
           column: 380
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 45957
-          line: 513
+          offset: 46254
+          line: 512
           column: 1
         end:
-          offset: 46327
-          line: 513
+          offset: 46624
+          line: 512
           column: 371
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 46328
-          line: 514
+          offset: 46625
+          line: 513
           column: 1
         end:
-          offset: 46681
-          line: 514
+          offset: 46978
+          line: 513
           column: 354
     - pointer: "/validation_rules/5"
       rule_id: "validation_power"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 46682
-          line: 515
+          offset: 46979
+          line: 514
           column: 1
         end:
-          offset: 46976
-          line: 515
+          offset: 47273
+          line: 514
           column: 295
     - pointer: "/validation_rules/6"
       rule_id: "validation_capacity"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 46977
-          line: 516
+          offset: 47274
+          line: 515
           column: 1
         end:
-          offset: 47309
-          line: 516
+          offset: 47606
+          line: 515
           column: 333
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 47310
-          line: 517
+          offset: 47607
+          line: 516
           column: 1
         end:
-          offset: 47618
-          line: 517
+          offset: 47915
+          line: 516
           column: 309
     - pointer: "/validation_rules/8"
       rule_id: "validation_no_media_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 47619
-          line: 518
+          offset: 47916
+          line: 517
           column: 1
         end:
-          offset: 48008
-          line: 518
+          offset: 48305
+          line: 517
           column: 390
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1231,15 +1240,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44716"
+      unit_id: "normative_45013"
       source_span:
         start:
-          offset: 44716
-          line: 506
+          offset: 45013
+          line: 505
           column: 1
         end:
-          offset: 44738
-          line: 506
+          offset: 45035
+          line: 505
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1248,5 +1257,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85ca0ef3ac696f362f767597df9cd81c71d01a243b721bed12dce91959aed21f"
-  generated_content_sha256: "sha256:684648612ecb649f37925d2944fd89dd0ebc6906c74ce9b5af71525e3e498b9f"
+    sha256: "sha256:4fa8885eaab3c7c20c8f72e982ec27c4178c89cea929333fcdb9a4e85e51ca46"
+  generated_content_sha256: "sha256:f75718f037fb7113026ab4507a484636dc674bfea57ba91904de75e35e3cabbb"

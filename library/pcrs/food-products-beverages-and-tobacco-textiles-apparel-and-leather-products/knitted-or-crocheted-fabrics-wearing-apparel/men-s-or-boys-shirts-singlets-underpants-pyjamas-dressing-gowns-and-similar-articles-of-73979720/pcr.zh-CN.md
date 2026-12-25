@@ -784,8 +784,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -806,6 +804,7 @@ sync_with: pcr.en-US.md
 | `calc_assembly_balance` | `sewing_assembly` | 将裁片和并入辅料与合格缝制坯体、分离线头、不合格纺织部件及有记录残差核对 | panel mass; component masses; accepted shell mass; separated waste masses | assembly mass-balance statement | `afw-pefcr-v3-1-2025` |
 | `calc_wet_process_balance` | `wet_processing` | 核对服装输入、水、化学品配方、干燥服装输出、废水、保留水分及有记录蒸发，且不得将电力或蒸汽并入质量平衡 | garment input mass; water mass; chemical formulation masses; dry output mass; wastewater mass | wet-process mass-balance statement | `afw-pefcr-v3-1-2025` |
 | `calc_shared_electricity` | shared electricity meter | 分配 kWh = 共享电表 kWh × 产品合格质量 / 同一计量设备与期间的合格总质量 | shared-meter kWh; product conforming mass; total conforming mass | product-specific electricity kWh | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

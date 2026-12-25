@@ -419,7 +419,7 @@ sync_with: pcr.en-US.md
 
 计量依据　将实测合格产出归一化后恰好为 1 kg。
 
-散装米取 `bulk_milled_rice`。包装后放行取 `packaged_milled_rice`，均按大米净质量并保留规定的碎米比例。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：半碾或全碾的稻米 `4125cc1c-d304-48b4-a701-f40a581df3c3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -658,8 +658,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -684,6 +682,8 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 接收、蒸谷、碾米和包装 | 平衡差 = 投入 + 期初库存 - 产出 - 期末库存；适用时单独报告水分蒸发，并调查而非强制闭合无法解释的差额 | all measured material inputs; outputs; stock changes; evaporation | 过程质量平衡差和差额比例 | `iso-14044-lca-requirements` |
 | `calc_fuel_energy` | 燃料热能 | 热能 = 实测燃料数量 × 一致基准下申明的低位或高位热值 | fuel quantity; heating value; heating-value basis | MJ 热能 | `iso-14044-lca-requirements` |
 | `calc_allocation_fraction` | 多产出残余分配 | 产出 i 的分配负荷 = 未分配过程负荷 × 产出 i 的申明分配驱动量 / 所有共产品驱动量之和 | unallocated burden; co-product outputs; selected physical or economic driver | 按产出的分配负荷和分配比例 | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 散装米取 `bulk_milled_rice`。包装后放行取 `packaged_milled_rice`，均按大米净质量并保留规定的碎米比例。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -882,8 +882,6 @@ Record unusable corrugated board generated during carton preparation as a separa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -906,6 +904,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_unit_to_mass` | sewing and assembly | burden per kg = total assembly burden / accepted item count / measured net mass per accepted item. | assembly burden; accepted item count; net mass per item | assembly burden per 1 kg reference flow | `afw-pefcr-3-1` |
 | `calc_shared_electricity` | shared electrical equipment | assigned electricity = total metered electricity × product-specific operating-time × equipment-power term / sum of all operating-time × equipment-power terms. | meter total; equipment time; equipment power | kWh assigned to product | `afw-pefcr-3-1` |
 | `calc_packaging_mass` | grouped packaging | packaging per kg = packaging piece count × verified unit mass / contained net product mass. | piece count; unit mass; contained net product mass | kg packaging per kg net product | `afw-pefcr-3-1` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

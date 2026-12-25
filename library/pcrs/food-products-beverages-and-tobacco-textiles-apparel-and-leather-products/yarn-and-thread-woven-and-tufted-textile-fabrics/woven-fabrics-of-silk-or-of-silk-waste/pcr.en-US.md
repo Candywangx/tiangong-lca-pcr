@@ -198,7 +198,7 @@ Record the measured saleable fabric output when `warp_weave` is the last foregro
 
 Measurement basis — measured conditioned mass accepted as saleable output after inspection.
 
-Use `woven_silk_fabric_output` for fabric released after weaving and `finished_woven_silk_fabric_output` for fabric released after the included wet processing. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - Flow property / unit: Mass / kg
@@ -383,6 +383,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_electricity_mj` | electricity rows | electricity_MJ = metered_electricity_kWh x 3.6 | reconciled metered kWh | MJ electricity |  |
 | `calc_process_mass_balance` | each foreground process | imbalance = mass inputs - saleable product - separately identified waste and other outputs - closing inventory change; retain the signed result and explanation. | conditioned input masses; output masses; inventory change | process mass-balance record | `eu-textiles-bat-2022` |
 | `calc_route_yield` | warp_weave and wet_processing | route_yield = saleable conditioned output mass / conditioned material input mass; calculate separately for each process and declared moisture basis. | conditioned material input; conditioned saleable output | process yield |  |
+| `calc_route_output` | Reference quantity and route selection | Use `woven_silk_fabric_output` for fabric released after weaving and `finished_woven_silk_fabric_output` for fabric released after the included wet processing. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

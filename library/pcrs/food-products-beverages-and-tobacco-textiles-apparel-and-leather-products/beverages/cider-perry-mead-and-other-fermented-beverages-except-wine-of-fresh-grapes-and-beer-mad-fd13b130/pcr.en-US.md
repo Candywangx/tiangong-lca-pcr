@@ -1047,7 +1047,9 @@ Shrink-film mass is recorded separately from cartons and other package component
 
 ###### Market-ready reference product (`reference_product_output`)
 
-This is the single reference-product exchange for the declared bulk or packaged fermented beverage.
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+This output applies only to packaged dispatch. For bulk sales measure the net release at the last applicable beverage process and omit this packaging step.
 
 Output measurement — Fixed net saleable reference amount after filling and dispatch-preparation losses. Source basis — exactly 1,000 kg reference product.
 
@@ -1687,6 +1689,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_refrigerant_loss` | Each refrigeration circuit | loss = opening_charge + additions - recovered_mass - closing_charge; retain one calculation per refrigerant | Circuit-level refrigerant inventory | Refrigerant emission to air | `ec-jrc-fdm-bref-2019` |
 | `calc_combustion_emissions` | Each fuel and emitted substance | emission_mass = fuel_activity × documented fuel- and substance-specific emission_factor | Fuel quantity; heating-value basis; factor identity | Separate CO2, CH4, N2O, or NOx emission | `eu-pef-2021` |
 | `calc_wastewater_load` | Each direct water-emission indicator | load_kg = matched_discharge_volume_m3 × concentration_mg_per_L / 1,000 | Discharge volume; matched concentration | Separate COD, BOD5, TSS, total-N, or total-P load | `ec-jrc-fdm-bref-2019` |
+| `calc_route_output` | Reference quantity and route selection | Use reference_product_output only for packaged release. For bulk dispatch use the net saleable output of the last included step, conditioned_beverage after conditioning, finished_bulk_beverage after finishing alone or fermented_beverage_output for direct release after fermentation. Count the dispatched beverage once, excluding packaging and any operations not performed. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

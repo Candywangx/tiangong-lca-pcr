@@ -419,7 +419,7 @@ This is the quantitative reference output before optional packaging. Record net 
 
 Measurement basis — exactly 1 kg after normalization of the measured conforming output.
 
-Bulk rice uses `bulk_milled_rice`. For rice released after packaging use `packaged_milled_rice` on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -658,8 +658,6 @@ Record packaging scrap, damaged packs, and rejected product-packaging combinatio
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -684,6 +682,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_balance` | Receiving, parboiling, milling, and packaging | balance gap = inputs + opening stock - outputs - closing stock; report water evaporation separately when relevant and investigate rather than force-closing unexplained gaps | all measured material inputs; outputs; stock changes; evaporation | process mass-balance gap and gap fraction | `iso-14044-lca-requirements` |
 | `calc_fuel_energy` | Fuel-derived thermal energy | thermal energy = measured fuel quantity × declared lower or higher heating value on a consistent basis | fuel quantity; heating value; heating-value basis | MJ thermal energy | `iso-14044-lca-requirements` |
 | `calc_allocation_fraction` | Residual multi-output allocation | allocated burden for output i = unallocated process burden × declared allocation driver for i / sum of the driver over all co-products | unallocated burden; co-product outputs; selected physical or economic driver | allocated burden and allocation fraction by output | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Bulk rice uses `bulk_milled_rice`. For rice released after packaging use `packaged_milled_rice` on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

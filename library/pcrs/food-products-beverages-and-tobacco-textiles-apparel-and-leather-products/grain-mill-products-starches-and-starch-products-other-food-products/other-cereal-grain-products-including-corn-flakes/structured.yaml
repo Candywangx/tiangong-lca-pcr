@@ -1068,6 +1068,15 @@ dataset_production:
       output: "pollutant-specific kg per reference flow"
       source_ids:
         - eu-commission-2019-2031-fdm-bat
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and all material rows"
@@ -1173,7 +1182,7 @@ data_sources:
     used_for: "Reference normalization, dry-matter conversion, material and water balance calculations, and QA reconciliation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c3e5da69daf65844fc0fa672ec85c2bdfbd0cce2936f6926c050f06353c5dcf0"
+  source_sha256: "sha256:f691b53a66cbd426495ef8843c0345c32fc283f1c9c51c541e75fef6cad97c06"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6510"
@@ -1272,16 +1281,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56520"
+    - unit_id: "normative_56817"
       family: "validation"
       span:
         start:
-          offset: 56520
-          line: 848
+          offset: 56817
+          line: 847
           column: 1
         end:
-          offset: 59393
-          line: 862
+          offset: 59690
+          line: 861
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | The reference product UUID shall be `53e35f86-383d-45f6-87ef-13a25f1f10e6`, the reference flow property UUID shall be `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit group UUID shall be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the reference unit shall be kg. |  |\n| `validate_required_qualifiers` | dataset_metadata | Reject an incomplete reference definition when grain identity, product form, route, formulation, moisture basis, packaging state, geography, period, allocation, or upstream boundary is missing. | `unsd-cpc-3-0-explanatory-notes` |\n| `validate_scope` | product_category | Confirm the product is within the stated semantic scope and is not milled or husked rice, a cereal-based prepared meal, flour-only output, or bakery mix/dough. | `unsd-cpc-3-0-explanatory-notes` |\n| `validate_process_coverage` | foreground_process_map | Every required process and every conditional process used by the declared route shall have inventory rows; omitted route steps shall be explicitly non-applicable rather than silently absent. | `us-epa-ap42-9-9-2-cereal-breakfast-food`; `eu-commission-2019-2031-fdm-bat` |\n| `validate_material_reconciliation` | material_and_water_balance | Calculate process and full-system mass and water balances over aligned periods. Investigate and disclose residuals before release; reasoned-estimate ranges are QA screens, not acceptance of unexplained imbalance. | `mass-conservation-identity`; `eu-commission-2019-2031-fdm-bat` |\n| `validate_energy_reconciliation` | energy_inventory | Reconcile electricity and fuel totals to meters, invoices, or delivery records; preserve carriers separately and disclose allocation of shared utilities. | `eu-commission-2019-2031-fdm-bat` |\n| `validate_coproduct_allocation` | multi_output_processes | Verify co-product/waste classification, subdivision attempts, allocation driver, factors, period, and sensitivity; prevent double credit or double burden for rework, co-products, and wastes. | `eu-commission-2021-2279-environmental-footprint` |\n| `validate_emission_specificity` | direct_emissions | Direct emissions shall use pollutant- and compartment-specific flows with measurement or calculation evidence. Captured dust and treatment residues shall not also be reported as unabated elementary emissions. | `us-epa-ap42-9-9-2-cereal-breakfast-food`; `eu-commission-2019-2031-fdm-bat` |\n| `validate_data_quality_and_sources` | all_inventory_and_rules | Verify temporal coverage, completeness, representativeness, calibration, source references, collection protocol links, and explicit disclosure of all data gaps, proxies, cut-offs, and reasoned estimates. | `eu-commission-2021-2279-environmental-footprint`; `eu-commission-2019-2031-fdm-bat` |\n\n"
       headings:
@@ -1300,12 +1309,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56520
-              line: 848
+              offset: 56817
+              line: 847
               column: 1
             end:
-              offset: 56542
-              line: 848
+              offset: 56839
+              line: 847
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1454,119 +1463,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 56615
-          line: 852
+          offset: 56912
+          line: 851
           column: 1
         end:
-          offset: 56933
-          line: 852
+          offset: 57230
+          line: 851
           column: 319
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 56934
-          line: 853
+          offset: 57231
+          line: 852
           column: 1
         end:
-          offset: 57218
-          line: 853
+          offset: 57515
+          line: 852
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 57219
-          line: 854
+          offset: 57516
+          line: 853
           column: 1
         end:
-          offset: 57455
-          line: 854
+          offset: 57752
+          line: 853
           column: 237
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 57456
-          line: 855
+          offset: 57753
+          line: 854
           column: 1
         end:
-          offset: 57784
-          line: 855
+          offset: 58081
+          line: 854
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validate_material_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 57785
-          line: 856
+          offset: 58082
+          line: 855
           column: 1
         end:
-          offset: 58133
-          line: 856
+          offset: 58430
+          line: 855
           column: 349
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 58134
-          line: 857
+          offset: 58431
+          line: 856
           column: 1
         end:
-          offset: 58381
-          line: 857
+          offset: 58678
+          line: 856
           column: 248
     - pointer: "/validation_rules/6"
       rule_id: "validate_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 58382
-          line: 858
+          offset: 58679
+          line: 857
           column: 1
         end:
-          offset: 58687
-          line: 858
+          offset: 58984
+          line: 857
           column: 306
     - pointer: "/validation_rules/7"
       rule_id: "validate_emission_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 58688
-          line: 859
+          offset: 58985
+          line: 858
           column: 1
         end:
-          offset: 59032
-          line: 859
+          offset: 59329
+          line: 858
           column: 345
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality_and_sources"
       identity_kind: "explicit"
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 59033
-          line: 860
+          offset: 59330
+          line: 859
           column: 1
         end:
-          offset: 59391
-          line: 860
+          offset: 59688
+          line: 859
           column: 359
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1607,15 +1616,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56520"
+      unit_id: "normative_56817"
       source_span:
         start:
-          offset: 56520
-          line: 848
+          offset: 56817
+          line: 847
           column: 1
         end:
-          offset: 56542
-          line: 848
+          offset: 56839
+          line: 847
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1624,5 +1633,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c3e5da69daf65844fc0fa672ec85c2bdfbd0cce2936f6926c050f06353c5dcf0"
-  generated_content_sha256: "sha256:ab2b8265785157d711ad277a3374c3259bd416d512bf4257116debba1f9b7c85"
+    sha256: "sha256:f691b53a66cbd426495ef8843c0345c32fc283f1c9c51c541e75fef6cad97c06"
+  generated_content_sha256: "sha256:5766725714310ca75bdf0e7d3127612a51f644c562591462c2ed377eda867ba2"

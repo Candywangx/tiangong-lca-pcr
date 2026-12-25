@@ -652,8 +652,6 @@ Source basis — Directly assigned or allocated to the production lot, then per 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -678,6 +676,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_water_and_wastewater_load` | Water and wastewater | Water or wastewater load = matched stream volume multiplied by measured concentration where load is not directly measured. Keep process, cooling, cleaning, brine, and condensate streams distinct. | Stream volume; concentration; sampling period; density where mass conversion is used | Stream quantity and pollutant load by period | `eu-fdm-bat-2019` |
 | `calc_shared_operation_allocation` | Shared utilities and support operations | Attributable amount = complete reconciled shared total multiplied by the documented causal allocation share; shares across all users shall sum to one for the same total and period. | Shared total; allocation driver; all user shares; production period | Attributable shared-operation amount | `eu-pef-2021-2279` |
 | `calc_coproduct_allocation` | Residual multi-output burden | Apply the selected hierarchy in Section 7. Do not calculate an allocation factor until output status, quantities, physical relation, and any economic data are documented for the same representative period. | Complete process inventory; output quantities and status; chosen relation; price period if relevant | Documented allocation factors and sensitivity result | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

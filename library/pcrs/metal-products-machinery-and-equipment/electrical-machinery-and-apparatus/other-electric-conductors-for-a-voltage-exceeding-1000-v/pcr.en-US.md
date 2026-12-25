@@ -370,8 +370,6 @@ Source basis — per 1,000 kg net saleable finished product.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -395,6 +393,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calculate_material_balance` | each process and reporting period | opening stock + external and transferred mass inputs = saleable and intermediate outputs + external waste + closing stock + documented measured releases; report imbalance before normalization | material, intermediate, output, waste, stock, and emission records | material-balance statement and unresolved imbalance | `pep-pcr-ed4-2021` |
 | `calculate_shared_allocation` | shared utilities and joint operations | allocated amount = shared measured total × documented causal-driver share; shares across all receiving products must sum to 1 | shared total; driver by receiving product; all-product driver total | allocated exchange and allocation worksheet | `pep-pcr-ed4-2021` |
 | `calculate_product_mix` | multi-product dataset | product share = net saleable mass of eligible specification / total net saleable mass of all included eligible specifications; exclude out-of-scope products before calculating shares | `cp_product_specification`; `cp_finished_output` | disclosed mass-weighted product mix |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -146,6 +146,8 @@ Source basis — per 1 kg waste batteries delivered to the receiving gate.
 
 ###### Delivered waste-battery lot (`delivered_waste_batteries`)
 
+
+The 1 kg reference applies at the gate selected by `calc_route_output` in Section 8. If collection is the reference gate, retain the actual delivered mass per kg collected. Omit this transfer when collection is outside the boundary.
 The delivered lot remains a waste-battery flow at receipt; delivery does not establish secondary-material status.
 
 Output measurement — measured mass unloaded at the receiving gate.
@@ -172,7 +174,7 @@ Output measurement — measured mass unloaded at the receiving gate.
 
 ###### As-received waste-battery lot (`received_waste_batteries`)
 
-The quantitative reference enters with all required qualifiers and a traceable weighing record.
+Record the weighed lot before sorting with all required qualifiers. This mass is the denominator only when receipt is the declared reference gate.
 
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d`
 - Flow property / unit: Mass / kg
@@ -571,6 +573,8 @@ Divide stage totals by the corresponding as-received battery mass in kg at the d
 | `calc_process_mass_balance` | Each foreground process and campaign | reconcile measured inputs plus opening inventory with measured outputs plus closing inventory and recorded direct releases; report the signed unresolved difference without forcing it to zero | input masses; output masses; captured wastes; direct releases; opening and closing inventory | mass-balance statement and unresolved difference | `eu-waste-battery-recycling-2025-606` |
 | `calc_battery_derived_output` | Recovery claims | quantify only the element or compound mass demonstrably derived from battery input; added reagents, atmospheric oxygen, water, and non-battery impurities remain separately identified according to the applicable method | dry input composition; output mass and composition; reagent additions; impurity and moisture records | battery-derived recovered mass by element or compound | `eu-waste-battery-recycling-2025-606` |
 | `calc_route_intensity` | Process energy, water, reagent, emission, and residue rows | normalized amount = measured or calculated campaign amount divided by the mass basis declared for that process; preserve the original measurement and basis conversion | campaign amount; process input or output mass; time and storage reconciliation | amount per declared process basis |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Divide the attributable total by the positive as-received mass in kg selected by calc_route_output for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; as-received mass from calc_route_output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use the measured as-received mass at the declared reference gate as the sole denominator. At first controlled collection use collected_waste_batteries. At receipt use received_waste_batteries before sorting. For in-scope transport reconcile delivered_waste_batteries with receipt and document changes from loading on the same mass basis. Never add successive weights or substitute recovered fractions. | declared reference gate; loaded, delivered and received masses as applicable; mass components; recorded losses | single as-received mass denominator in kg |  |
 
 ### Data Quality Requirements
 

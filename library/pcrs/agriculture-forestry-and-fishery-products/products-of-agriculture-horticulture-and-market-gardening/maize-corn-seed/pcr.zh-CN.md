@@ -715,8 +715,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -745,6 +743,7 @@ sync_with: pcr.en-US.md
 | `calc_managed_soil_n2o` | managed-soil direct and indirect N2O | 对合成和有机氮、归还残体氮、矿化土壤氮、挥发以及淋溶或径流项采用所声明的 IPCC Tier 1、Tier 2、Tier 3 或批准国家方法；以 44/28 将 N2O-N 转为 N2O，并按参考输出归一化 | 各来源 kg N；残体 N；适用分数和排放因子；气候或土壤条件；合格输出 | 每 1,000 kg 合格种子的 kg N2O | `ipcc-2019-managed-soils` |
 | `calc_conditioning_mass_balance` | conditioning and final preparation | 水分调整投入 = 合格及中间产品输出 + 共产品 + 废物 + 样品 + 库存变化；报告残差并与综合测量不确定度比较 | 批次质量；水分；库存；样品；拒收物；共产品 | 质量平衡残差和闭合百分比 |  |
 | `calc_allocation_factor` | unavoidable multifunctionality | 各输出的所选分配因子 = 其声明物理或经济驱动量 / 分离点所有共产品该驱动量之和；未分配废物单独报告 | 共产品数量和水分；因果驱动量或价格；分离点 | 被分配产品的分配因子之和为 1 | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -895,6 +895,15 @@ dataset_production:
         - cp_final_product_mass
       output: "provisional kWh/kg reasoned estimate"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference and intermediate product flows"
@@ -979,7 +988,7 @@ data_sources:
     used_for: "functional unit, system boundary, inventory completeness, multifunctionality hierarchy and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:21cbfc2c52605be9dc84d4af43d6e4e99818833b9847053450267da7d51c91ce"
+  source_sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5595"
@@ -1098,16 +1107,16 @@ normative_context:
               line: 10
               column: 1
           markdown: "# Vegetables provisionally preserved\nfood-products-beverages-and-tobacco-textiles-apparel-and-leather-products\n"
-    - unit_id: "normative_46083"
+    - unit_id: "normative_46380"
       family: "validation"
       span:
         start:
-          offset: 46083
-          line: 634
+          offset: 46380
+          line: 633
           column: 1
         end:
-          offset: 48052
-          line: 647
+          offset: 48349
+          line: 646
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow_semantics` | reference product flow | Fail if the dataset product is not tomato while the reference product UUID remains `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`; require a verified semantically appropriate flow before publication. |  |\n| `validate_route_exclusivity` | process selection | Require exactly one of `solution_preservation` and `gas_non_solution_preservation` for each lot; fail on neither, both, or an undeclared combined route. |  |\n| `validate_product_state` | category applicability | Require evidence that the output is provisionally preserved, unsuitable in that state for immediate consumption and intended for further processing; otherwise reject CPC-21330 applicability. | `unsd-cpc-v3-21330` |\n| `validate_reference_mass_basis` | reference and normalized amounts | Require one declared gross, net or drained mass basis, separate vegetable and medium masses, and consistent use of that basis in every normalization. |  |\n| `validate_inventory_coverage` | foreground processes | Require all known material, water, energy, product, waste and direct elementary flows, with every exclusion and data gap disclosed. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | each batch and process | Require non-negative amounts and a documented mass-balance residual within the facility's declared acceptance criterion; investigate and disclose failures. |  |\n| `validate_food_control_evidence` | applicable preservation controls | Require product description, intended use and applicable monitoring/verification records defined by the facility's GHP/HACCP system. | `codex-cxc-1-1969` |\n| `validate_reasoned_estimate` | temporary unmetered energy row | Require declared equipment, operating hours, load-factor rationale, scenario bounds, temporary status and replacement trigger; fail publication if the estimate remains unreviewed. |  |\n\n"
       headings:
@@ -1126,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46083
-              line: 634
+              offset: 46380
+              line: 633
               column: 1
             end:
-              offset: 46105
-              line: 634
+              offset: 46402
+              line: 633
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1264,106 +1273,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46178
-          line: 638
+          offset: 46475
+          line: 637
           column: 1
         end:
-          offset: 46439
-          line: 638
+          offset: 46736
+          line: 637
           column: 262
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46440
-          line: 639
+          offset: 46737
+          line: 638
           column: 1
         end:
-          offset: 46650
-          line: 639
+          offset: 46947
+          line: 638
           column: 211
     - pointer: "/validation_rules/2"
       rule_id: "validate_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46651
-          line: 640
+          offset: 46948
+          line: 639
           column: 1
         end:
-          offset: 46919
-          line: 640
+          offset: 47216
+          line: 639
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46920
-          line: 641
+          offset: 47217
+          line: 640
           column: 1
         end:
-          offset: 47145
-          line: 641
+          offset: 47442
+          line: 640
           column: 226
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 47146
-          line: 642
+          offset: 47443
+          line: 641
           column: 1
         end:
-          offset: 47357
-          line: 642
+          offset: 47654
+          line: 641
           column: 212
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 47358
-          line: 643
+          offset: 47655
+          line: 642
           column: 1
         end:
-          offset: 47571
-          line: 643
+          offset: 47868
+          line: 642
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validate_food_control_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 47572
-          line: 644
+          offset: 47869
+          line: 643
           column: 1
         end:
-          offset: 47799
-          line: 644
+          offset: 48096
+          line: 643
           column: 228
     - pointer: "/validation_rules/7"
       rule_id: "validate_reasoned_estimate"
       identity_kind: "explicit"
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 47800
-          line: 645
+          offset: 48097
+          line: 644
           column: 1
         end:
-          offset: 48050
-          line: 645
+          offset: 48347
+          line: 644
           column: 251
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1404,15 +1413,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46083"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46083
-          line: 634
+          offset: 46380
+          line: 633
           column: 1
         end:
-          offset: 46105
-          line: 634
+          offset: 46402
+          line: 633
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1421,5 +1430,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:21cbfc2c52605be9dc84d4af43d6e4e99818833b9847053450267da7d51c91ce"
-  generated_content_sha256: "sha256:c2323d9ff81162d9440e45cdb20248862dd836712a89e09f8d7fb8520c42c206"
+    sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
+  generated_content_sha256: "sha256:37ee936e8302f6fde5018b9aad26838755c465ad04f994a392ac87f0cee5ecdf"

@@ -488,15 +488,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "camera_manufacturing"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or the verified sum of the product and included packaging masses. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_reference_normalization
       applies_to: "every inventory row"
@@ -553,6 +553,15 @@ dataset_production:
         - "stock change"
         - "direct emissions"
       output: "mass-balance closure statement"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -652,7 +661,7 @@ data_sources:
     used_for: "System-boundary linkage, data representativeness, and multifunctionality decision hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:291a65dc93be2dac5e9fc291ed18be5d1d522260ea4f0a6e462b0ad57b2d9276"
+  source_sha256: "sha256:87a048ba794fcf3ac3ac60b7c33c528e90ec6e81d623dca8d95fef403d0ecedf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6034"
@@ -751,16 +760,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32018"
+    - unit_id: "normative_32415"
       family: "validation"
       span:
         start:
-          offset: 32018
-          line: 344
+          offset: 32415
+          line: 343
           column: 1
         end:
-          offset: 34404
-          line: 358
+          offset: 34801
+          line: 357
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product category and reference flow | Confirm that the output is a finished photographic or cinematographic film camera and not a digital camera, video camera, separately sold lens, projector, film, chemical, part, or accessory. | `un-cpc-3-0-structure-2025`, `un-cpc-3-0-explanatory-notes-2025` |\n| `validation_reference_mass` | functional unit and normalization | Confirm that one accepted camera is represented by measured kg in the declared package state and that every normalized amount uses the same accepted-output denominator. |  |\n| `validation_inventory_reconciliation` | foreground inventory | Confirm that production routing, bills of materials, meters, solvent records, waste manifests, and final inspection reconcile to the 12 minimum rows plus separately declared additional atomic exchanges. | `us-epa-camera-manufacturing-1977` |\n| `validation_electricity` | electricity input | Confirm original kWh or MJ readings, the 3.6 MJ/kWh conversion when used, invoice reconciliation, and the allocation driver for shared loads. |  |\n| `validation_water_and_wastewater` | process water and cleaning wastewater | Confirm source, original meter basis, density conversion, cleaning origin, treatment destination, and water-balance consistency. | `us-epa-camera-manufacturing-1977` |\n| `validation_solvent_balance` | Isopropanol input and air emission | Confirm chemical identity, purity adjustment, stocks, purchases, recovery, wastewater or waste transfers, abatement, air measurement or calculation, and nonnegative solvent-balance closure. |  |\n| `validation_rejects` | rejected camera assemblies | Confirm that complete-camera rejects are measured separately from reworked units, component scrap, lens scrap, packaging waste, and mixed manufacturing waste. |  |\n| `validation_allocation` | shared processes | Confirm that subdivision was attempted first and that any remaining allocation uses a disclosed, reproducible causal driver or a fully justified last-resort economic basis. | `eu-pef-method-2021` |\n| `validation_evidence_gaps` | ranges and unresolved UUIDs | Confirm that UUID-empty rows remain registered in manifest review metadata and that absent empirical ranges are not replaced with single-study values, snippets, or invented bounds. |  |\n\n"
       headings:
@@ -779,12 +788,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32018
-              line: 344
+              offset: 32415
+              line: 343
               column: 1
             end:
-              offset: 32040
-              line: 344
+              offset: 32437
+              line: 343
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -907,119 +916,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 32113
-          line: 348
+          offset: 32510
+          line: 347
           column: 1
         end:
-          offset: 32436
-          line: 348
+          offset: 32833
+          line: 347
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 32437
-          line: 349
+          offset: 32834
+          line: 348
           column: 1
         end:
-          offset: 32678
-          line: 349
+          offset: 33075
+          line: 348
           column: 242
     - pointer: "/validation_rules/2"
       rule_id: "validation_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 32679
-          line: 350
+          offset: 33076
+          line: 349
           column: 1
         end:
-          offset: 32985
-          line: 350
+          offset: 33382
+          line: 349
           column: 307
     - pointer: "/validation_rules/3"
       rule_id: "validation_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 32986
-          line: 351
+          offset: 33383
+          line: 350
           column: 1
         end:
-          offset: 33181
-          line: 351
+          offset: 33578
+          line: 350
           column: 196
     - pointer: "/validation_rules/4"
       rule_id: "validation_water_and_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 33182
-          line: 352
+          offset: 33579
+          line: 351
           column: 1
         end:
-          offset: 33427
-          line: 352
+          offset: 33824
+          line: 351
           column: 246
     - pointer: "/validation_rules/5"
       rule_id: "validation_solvent_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 33428
-          line: 353
+          offset: 33825
+          line: 352
           column: 1
         end:
-          offset: 33692
-          line: 353
+          offset: 34089
+          line: 352
           column: 265
     - pointer: "/validation_rules/6"
       rule_id: "validation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 33693
-          line: 354
+          offset: 34090
+          line: 353
           column: 1
         end:
-          offset: 33910
-          line: 354
+          offset: 34307
+          line: 353
           column: 218
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 33911
-          line: 355
+          offset: 34308
+          line: 354
           column: 1
         end:
-          offset: 34155
-          line: 355
+          offset: 34552
+          line: 354
           column: 245
     - pointer: "/validation_rules/8"
       rule_id: "validation_evidence_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 34156
-          line: 356
+          offset: 34553
+          line: 355
           column: 1
         end:
-          offset: 34402
-          line: 356
+          offset: 34799
+          line: 355
           column: 247
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1060,15 +1069,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32018"
+      unit_id: "normative_32415"
       source_span:
         start:
-          offset: 32018
-          line: 344
+          offset: 32415
+          line: 343
           column: 1
         end:
-          offset: 32040
-          line: 344
+          offset: 32437
+          line: 343
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1077,5 +1086,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:291a65dc93be2dac5e9fc291ed18be5d1d522260ea4f0a6e462b0ad57b2d9276"
-  generated_content_sha256: "sha256:78d215e169252b4f4b647b4eb765e1bc9384fdb4de776fb08dba64364d677980"
+    sha256: "sha256:87a048ba794fcf3ac3ac60b7c33c528e90ec6e81d623dca8d95fef403d0ecedf"
+  generated_content_sha256: "sha256:76e2c82aefbd93426776b613a6c746e123e989a23289fa0c1f187f88ddd63add"

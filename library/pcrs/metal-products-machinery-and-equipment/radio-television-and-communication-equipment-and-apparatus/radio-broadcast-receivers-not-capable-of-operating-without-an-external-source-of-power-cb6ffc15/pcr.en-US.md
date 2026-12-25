@@ -647,8 +647,6 @@ Record offcuts, damaged packaging, labels, and rejected manuals by material and 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -669,6 +667,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_variant_weighting` | multi-variant dataset | Weighted amount = sum of variant-specific normalized amount multiplied by variant accepted output mass, divided by total accepted output mass. | variant amounts; variant accepted masses; variant qualifiers | production-mass-weighted inventory and disclosed variant mix | `iso-14044-2006` |
 | `calc_mode_power` | operating, idle/standby, and automatic power-down modes | Prefer direct power measurement; otherwise power = time-aligned DC voltage × current. Report the measurement window, signal and functional state, load condition, and averaging rule for each mode. | voltage; current or direct power; time; radio band/signal; audio/display/amplifier/navigation/connectivity state | W by declared mode and variant | `iec-62087-6-2015`; `iso-16750-2-2023` |
 | `calc_mass_reconciliation` | each material process and reporting period | Imbalance = opening stock + receipts - closing stock - accepted outputs - documented returns - waste outputs. Investigate and disclose unresolved imbalance; do not force it to zero by changing measured flows. | stock, receipt, product, return, and waste masses | kg imbalance and reconciliation status | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

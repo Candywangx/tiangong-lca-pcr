@@ -963,6 +963,24 @@ dataset_production:
       source_ids:
         - ec-stm-bref-2006
         - ec-sts-bref-2020
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per M kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_configuration
       applies_to: "reference product and purchased assemblies"
@@ -1069,7 +1087,7 @@ data_sources:
     used_for: "conditional aircraft and metal-goods coating, cleaning, and degreasing route"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b492496c73ad36fb491c5dd2e343d397d9f9fcba7908e907d76a9117a9eb98c"
+  source_sha256: "sha256:9c2a6d94567bb34eef4080c6806ef9f877382281968a3c215ec27d267c251637"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6626"
@@ -1168,15 +1186,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51724"
+    - unit_id: "normative_52522"
       family: "validation"
       span:
         start:
-          offset: 51724
+          offset: 52522
           line: 743
           column: 1
         end:
-          offset: 54100
+          offset: 54898
           line: 756
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference flow | Fail when product family, configuration, function, qualification/performance class, net mass, packaged mass, acceptance basis, geography, reporting period, or factory-gate condition is missing. | `un-cpc-3-0-2025`; `navsea-jfmm-alre-2024`; `faa-part-60-fstd` |\n| `validate_reference_count` | reference product | Require exactly one released reference item after normalization and a signed release record; a bundle of modules may count as one only when the contracted delivery boundary is explicit. |  |\n| `validate_process_routes` | process map | Require assembly, acceptance testing, and delivery preparation; require each in-house fabrication, treatment, coating, hydraulic, fuel, and simulator route to activate its corresponding process and atomic rows. | `navsea-jfmm-alre-2024`; `us-navy-ford-alre-test-2017`; `faa-part-60-fstd`; `ec-stm-bref-2006`; `ec-sts-bref-2020` |\n| `validate_atomic_inventory` | process inventory | Reject plural collection rows, combined utilities or fuels, proxy UUIDs, UUID/property/unit mismatches, and conditional rows without a documented applicability decision. |  |\n| `validate_internal_links` | foreground intermediates | Require transferred amounts and identities to reconcile between fabrication, treatment, assembly, testing, and delivery-preparation processes without duplicate upstream burdens. |  |\n| `validate_direct_emissions` | fuel and coating rows | Require direct fossil CO2 and NMVOC calculations when the corresponding in-boundary fuel combustion or solvent-borne coating occurs; require composition and abatement inputs or report the calculation as incomplete. | `ec-sts-bref-2020` |\n| `validate_mass_energy` | foreground records | Require documented material and energy reconciliation, meter/reference-condition evidence, treatment recirculation treatment, waste destinations, and explanations for material residuals or shared-meter allocations. | `ec-stm-bref-2006` |\n| `validate_test_release` | accepted output | Reject an output lacking the configuration-controlled acceptance record and required objective, subjective, functional, or representative-load test evidence for its declared product family. | `navsea-jfmm-alre-2024`; `us-navy-ford-alre-test-2017`; `faa-part-60-fstd` |\n\n"
@@ -1196,11 +1214,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51724
+              offset: 52522
               line: 743
               column: 1
             end:
-              offset: 51746
+              offset: 52544
               line: 743
               column: 23
           text: "## 9. Validation Rules"
@@ -1324,105 +1342,105 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 51819
+          offset: 52617
           line: 747
           column: 1
         end:
-          offset: 52120
+          offset: 52918
           line: 747
           column: 302
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_count"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 52121
+          offset: 52919
           line: 748
           column: 1
         end:
-          offset: 52362
+          offset: 53160
           line: 748
           column: 242
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_routes"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 52363
+          offset: 53161
           line: 749
           column: 1
         end:
-          offset: 52736
+          offset: 53534
           line: 749
           column: 374
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 52737
+          offset: 53535
           line: 750
           column: 1
         end:
-          offset: 52963
+          offset: 53761
           line: 750
           column: 227
     - pointer: "/validation_rules/4"
       rule_id: "validate_internal_links"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 52964
+          offset: 53762
           line: 751
           column: 1
         end:
-          offset: 53203
+          offset: 54001
           line: 751
           column: 240
     - pointer: "/validation_rules/5"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 53204
+          offset: 54002
           line: 752
           column: 1
         end:
-          offset: 53497
+          offset: 54295
           line: 752
           column: 294
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_energy"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 53498
+          offset: 54296
           line: 753
           column: 1
         end:
-          offset: 53783
+          offset: 54581
           line: 753
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validate_test_release"
       identity_kind: "explicit"
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 53784
+          offset: 54582
           line: 754
           column: 1
         end:
-          offset: 54098
+          offset: 54896
           line: 754
           column: 315
   diagnostics:
@@ -1464,14 +1482,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51724"
+      unit_id: "normative_52522"
       source_span:
         start:
-          offset: 51724
+          offset: 52522
           line: 743
           column: 1
         end:
-          offset: 51746
+          offset: 52544
           line: 743
           column: 23
 projection_metadata:
@@ -1481,5 +1499,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b492496c73ad36fb491c5dd2e343d397d9f9fcba7908e907d76a9117a9eb98c"
-  generated_content_sha256: "sha256:f0bf6fe66bf08e3f893d99cfb1ff7051c956c251776a6b27a078af8aea8dbb2c"
+    sha256: "sha256:9c2a6d94567bb34eef4080c6806ef9f877382281968a3c215ec27d267c251637"
+  generated_content_sha256: "sha256:88c10cc7db90cfecd6f48db283e20e4746b8327322ba88fcb949f0009488562f"

@@ -762,6 +762,15 @@ dataset_production:
       output: "kg active substance as a companion calculation"
       source_ids:
         - roos-textile-chemicals-2018
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "every material and waste flow"
@@ -881,7 +890,7 @@ data_sources:
     used_for: "substance-specific textile chemical inventory and transparency"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:69f1c8dd20c7d50d4c9bdd501838dd615dbeda9b6a4f7186286798e03d12da84"
+  source_sha256: "sha256:e67d999258472ec9bbddfa6439cc2a5b8c6521b12e2ddad5a7fdfa0d02f7213f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5488"
@@ -980,16 +989,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37583"
+    - unit_id: "normative_37880"
       family: "validation"
       span:
         start:
-          offset: 37583
-          line: 513
+          offset: 37880
+          line: 512
           column: 1
         end:
-          offset: 40216
-          line: 527
+          offset: 40513
+          line: 526
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The selected reference flow UUID, Product flow type, CPC 26830 classification, Mass property, Units of mass unit group, and kg reference unit shall all be present and mutually consistent. | `un-cpc-v3-26830`; `jrc-ilcd-2010` |\n| `validate_scope_exclusions` | product identity | Reject records for terry towelling, narrow fabrics, cotton subclass 26810, man-made-fibre subclass 26820, carpets, tufted fabrics, knitted pile fabrics, apparel, or made-up articles. | `un-cpc-v3-26830` |\n| `validate_required_qualifiers` | dataset metadata | Fibre composition, pile/chenille construction, width, mass per unit area, finish state, conditioning basis, grade, geography, gate, wet-processing route, and packaging inclusion shall be declared. | `iso-3801-1977`; `jrc-ilcd-2010` |\n| `validate_atomic_inventory` | all inventory exchanges | Every actual input, output, waste, wastewater stream, and direct emission shall be represented as one atomic exchange with exact identity and destination; aggregate labels and selector instructions fail validation. | `eu-textiles-bat-2022`; `roos-textile-chemicals-2018` |\n| `validate_route_coverage` | process map | Weaving and final inspection are required; wet processing is included only when evidenced, and every included or omitted conditional process shall have a route record. | `eu-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `validate_foreground_evidence` | quantitative inventory | Every amount shall come from a foreground record or a documented calculation from foreground records. Blank, estimated, default, or AI-generated quantity ranges do not conform. | `iso-14044-2006`; `eu-textiles-bat-2022` |\n| `validate_mass_balance` | yarn, fabric, chemical, water, wastewater, and waste records | Process-level balances shall reconcile inputs, conforming outputs, waste, stock change, reuse, and documented losses within the facility's stated measurement uncertainty. | `eu-textiles-bat-2022` |\n| `validate_allocation` | shared operations and co-products | Apply subdivision first, disclose the allocation driver and denominator, and retain a sensitivity check when allocation choice can materially affect results. | `iso-14044-2006`; `jrc-ilcd-2010` |\n| `validate_uuid_gate` | UUID-bearing rows | A UUID may be retained only after flow-hybrid-search discovery and Tiangong state-100 direct readback confirm exact flow identity, flow type, required qualifiers, and compatible property/unit; unresolved or rejected candidates remain blank. |  |\n\n"
       headings:
@@ -1008,12 +1017,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37583
-              line: 513
+              offset: 37880
+              line: 512
               column: 1
             end:
-              offset: 37605
-              line: 513
+              offset: 37902
+              line: 512
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1162,119 +1171,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 37678
-          line: 517
+          offset: 37975
+          line: 516
           column: 1
         end:
-          offset: 37955
-          line: 517
+          offset: 38252
+          line: 516
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 37956
-          line: 518
+          offset: 38253
+          line: 517
           column: 1
         end:
-          offset: 38211
-          line: 518
+          offset: 38508
+          line: 517
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 38212
-          line: 519
+          offset: 38509
+          line: 518
           column: 1
         end:
-          offset: 38499
-          line: 519
+          offset: 38796
+          line: 518
           column: 288
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 38500
-          line: 520
+          offset: 38797
+          line: 519
           column: 1
         end:
-          offset: 38830
-          line: 520
+          offset: 39127
+          line: 519
           column: 331
     - pointer: "/validation_rules/4"
       rule_id: "validate_route_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 38831
-          line: 521
+          offset: 39128
+          line: 520
           column: 1
         end:
-          offset: 39094
-          line: 521
+          offset: 39391
+          line: 520
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 39095
-          line: 522
+          offset: 39392
+          line: 521
           column: 1
         end:
-          offset: 39376
-          line: 522
+          offset: 39673
+          line: 521
           column: 282
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 39377
-          line: 523
+          offset: 39674
+          line: 522
           column: 1
         end:
-          offset: 39665
-          line: 523
+          offset: 39962
+          line: 522
           column: 289
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 39666
-          line: 524
+          offset: 39963
+          line: 523
           column: 1
         end:
-          offset: 39923
-          line: 524
+          offset: 40220
+          line: 523
           column: 258
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_gate"
       identity_kind: "explicit"
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 39924
-          line: 525
+          offset: 40221
+          line: 524
           column: 1
         end:
-          offset: 40214
-          line: 525
+          offset: 40511
+          line: 524
           column: 291
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1315,15 +1324,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37583"
+      unit_id: "normative_37880"
       source_span:
         start:
-          offset: 37583
-          line: 513
+          offset: 37880
+          line: 512
           column: 1
         end:
-          offset: 37605
-          line: 513
+          offset: 37902
+          line: 512
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1332,5 +1341,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:69f1c8dd20c7d50d4c9bdd501838dd615dbeda9b6a4f7186286798e03d12da84"
-  generated_content_sha256: "sha256:954275eafa9147bdb0586f3ffa07ddaa281edd2992566869f83737f5a48e5263"
+    sha256: "sha256:e67d999258472ec9bbddfa6439cc2a5b8c6521b12e2ddad5a7fdfa0d02f7213f"
+  generated_content_sha256: "sha256:8f18eb8ceba32e7a8ff4affefc035f1ecd785314b8b574f336ec1983dbe72b47"

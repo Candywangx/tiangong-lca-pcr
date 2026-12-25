@@ -818,8 +818,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -845,6 +843,7 @@ sync_with: pcr.en-US.md
 | `calc_storage_energy` | 冷冻储存 | 分配储存电量 = 区间电量 × 有文件批次分配份额；批次结果为入库至出库各区间分配电量之和 | 区间电量；批次质量；占用容量；入库和出库时间 | 每储存批次 kWh 和 kWh/(kg·month) | `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991` |
 | `calc_revenue_share` | 共享屠宰和预处理负荷 | 对所有产生收入的共产品 j，收入份额_i = 数量_i × 代表性净价格_i / sum(数量_j × 代表性净价格_j) | 产品数量；净价格；币种和期间 | 各产品分配份额 | `fao-leap-large-ruminants-2016` |
 | `calc_mass_balance` | 每个过程和整个前景 | 质量平衡差 = 实测总投入 - 实测产品总输出 - 实测废物总输出 - 有文件库存变化；调查物料缺口，不得强制闭合 | 投入；输出；废物；库存变化 | 绝对和相对质量平衡差 | `fao-leap-large-ruminants-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

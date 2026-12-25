@@ -521,8 +521,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -545,6 +543,7 @@ sync_with: pcr.en-US.md
 | `calc_workload_energy` | 使用与维护 | 情景电力 = 对声明工作负载下各运行模式的实测或经验证模式功率 × 模式持续时间求和；单独测量的冷却和待机负荷只能加入一次。 | 分模式功率；分模式时长；工作负载；冷却和待机记录 | 每个声明工作负载和使用寿命的 kWh | `malta-healthcare-eee`; `thiel-radiology-lca` |
 | `calc_replacement_inventory` | 维护和放射源更换 | 生命周期更换量 = 每次更换的记录数量 × 声明的更换次数；每个部件、冷却剂和放射源保留为独立交换。 | 更换事件记录；数量；使用寿命；更换次数 | 每个声明使用寿命的更换清单 |  |
 | `calc_eol_balance` | 退役和生命周期末期 | 退役装置投入质量 = 回收材料 + 再利用输出 + 处理废物 + 处置 + 明确未核对质量，差异处于声明不确定度内。 | 退役质量；路线特定输出 | 生命周期末期质量平衡 | `eu-weee` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

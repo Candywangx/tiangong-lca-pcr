@@ -3104,8 +3104,6 @@ Chloride in final effluent is reported as a separate water-emission load when re
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -3132,6 +3130,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_combustion_emission` | Each dryer-combustion air emission | emission = measured fuel quantity × fuel-specific documented factor, or directly measured stack load; retain separate fuel activity records | Fuel use; heating value where applicable; factor or stack measurement | kg of one named air substance | `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031` |
 | `calc_water_pollutant_load` | Each final-effluent pollutant | load = time-matched effluent volume × measured concentration with unit conversion | Effluent flow; one pollutant concentration | kg of one named pollutant to water | `eu-bat-fdm-2019-2031` |
 | `calc_mass_balance` | Each species-specific campaign | incoming botanical mass + measured additives = net released product + each measured botanical loss + measured retained or removed water + closing work in progress; investigate residual | Lot masses; moisture; additives; screenings; dust; rejects; product; work in progress | Species- and style-specific balance and residual | `codex-cxc-78-2017`, `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

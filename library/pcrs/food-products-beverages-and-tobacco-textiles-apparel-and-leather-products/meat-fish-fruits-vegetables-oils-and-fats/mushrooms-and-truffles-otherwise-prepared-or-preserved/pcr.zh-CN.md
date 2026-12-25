@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，包括作为产品出售的可食用填充介质或配方，不包括初级包装 |
 | How well | 符合已申报的物种、形态、配方、保存路线、储存制度、食品安全放行标准和适用质量规范 |
 | How long or cycle | 在已申报储存条件下，自工厂放行至生产者声明货架期终点持续符合产品规范 |
-| reference_flow_link | `reference_product_output` |
+| reference_flow_link | `thermal_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -88,7 +88,6 @@ sync_with: pcr.en-US.md
 | `thermal_container` | 灌装、密封和热稳定化 | conditional | 仅当路线代码为 `thermal_container` 时纳入 | 互斥保存路线 | kg 合格净参考产品 |
 | `fermented_non_acetic` | 非乙酸发酵和后处理 | conditional | 仅当路线代码为 `fermented_non_acetic` 时纳入 | 互斥保存路线 | kg 合格净参考产品 |
 | `other_prepared` | 其他实质性烹调或配方及包装 | conditional | 仅当路线代码为 `other_prepared` 且不符合前两条路线定义时纳入 | 互斥制备路线 | kg 合格净参考产品 |
-| `reference_release` | 所选路线的工厂门申报 | required | 只接收所选路线的合格产出 | 仅用于核算，无新增工序 | 1 kg 合格净产品 |
 
 ### 过程：接收、分选、清洗和规格处理（`preprocessing`）
 
@@ -268,11 +267,13 @@ sync_with: pcr.en-US.md
 
 ###### 合格热处理路线产品（`thermal_reference_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 路线产出使用精确通用 CPC 分类流，并且仅计入合格销售单元。
 
 - 选定流：蘑菇和松露，以其他方式制作或保存 `a73856a4-8862-40be-b505-65863a6cfb66`
 - 流属性/单位：Mass / kg
-- 数量规则：不含包装的实测净产品质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -391,7 +392,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：蘑菇和松露，以其他方式制作或保存 `a73856a4-8862-40be-b505-65863a6cfb66`
 - 流属性/单位：Mass / kg
-- 数量规则：不含包装的实测净产品质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -509,7 +510,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：蘑菇和松露，以其他方式制作或保存 `a73856a4-8862-40be-b505-65863a6cfb66`
 - 流属性/单位：Mass / kg
-- 数量规则：不含包装的实测净产品质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -550,44 +551,6 @@ sync_with: pcr.en-US.md
 - 采集协议：`cp_other_energy`
 - 来源：`eu-pef-2021`
 
-### 过程：所选路线的工厂门申报（`reference_release`）
-
-本处是核算交接点，不增加加工、包装、能耗或损耗。
-
-#### 输入
-
-##### 产品流
-
-###### 所选路线内部转入（`selected_route_transfer`）
-
-仅将所选路线实测合格净产量归一后转入。三条路线互斥，未选路线不建清单。汇总时抵销路线产出与本行。
-
-- 选定流：蘑菇和松露，以其他方式制作或保存 `a73856a4-8862-40be-b505-65863a6cfb66`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
-#### 输出
-
-##### 产品流
-
-###### 工厂门净产品（`reference_product_output`）
-
-同一批产品仅在此申报一次，按第 4 节的净质量规则计量。
-
-- 选定流：蘑菇和松露，以其他方式制作或保存 `a73856a4-8862-40be-b505-65863a6cfb66`
-- 流属性/单位：质量 / kg
-- 数量规则：1 kg
-- 数值来源模式：固定值（`fixed_value`）
-- 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考流
-- 基准类型：参考流（`reference_flow`）
-- 证据类型：身份参考（`identity_reference`）
-
 ## 7. 分配与共产品处理
 
 | rule_id | 适用对象 | 规则 | source_ids |
@@ -620,6 +583,7 @@ sync_with: pcr.en-US.md
 | `calc_preprocessing_transfer` | 共用前处理 | 路线归属前处理数量 = 前处理总量 × 转入所选路线的实测中间体质量 / 已处理中间体总质量；有记录时采用更具因果性的实测驱动 | 共用前处理记录；路线转移质量 | 分配至所选路线的前处理清单 | `eu-pef-2021` |
 | `calc_route_mass_balance` | 每条所选路线 | 质量平衡差 = 实测质量投入总量 − 合格净产品 − 单独实测共产品 − 单独实测废物；应调查而非把无法解释的物料差静默分配 | 同一基准的批次物料、产品、共产品和废物质量 | 已披露核对差和完整性标志 | `eu-pef-2021` |
 | `calc_direct_emissions` | 场内燃料和制冷剂使用 | 分物质排放 = 采集活动量 × 有记录适用因子，并保留氧化率、密度和单位换算；有直接测量时优先使用 | 按载能体燃料；制冷剂补充；实测排放；因子和换算记录 | 每 kg 参考产品的 kg 物质特定基本流 | `eu-pef-2021` |
+| `calc_route_output` | 参考数量与路线选择 | thermal_container 取 thermal_reference_product，fermented_non_acetic 取 fermentation_reference_product，other_prepared 取 other_reference_product。采用含可食介质、不含包装的实测产品净质量。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

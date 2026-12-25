@@ -503,8 +503,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -524,6 +522,7 @@ sync_with: pcr.en-US.md
 | `calc_managed_soil_emissions` | 受管理土壤氮排放 | 将声明 IPCC 层级公式用于合成与有机 N、作物残余物 N、挥发、沉降、淋溶和径流活动数据；需要时将 N2O-N 换算为 N2O，并避免路径间重复计算。 | 氮活动字段；残余物数据；区域条件；所选因子 | 直接和间接 N2O 及相关氮损失流 | `ipcc-2019-managed-soils` |
 | `calc_lime_urea_co2` | 石灰和尿素施用 | 依据收集的石灰和尿素施用量及声明 IPCC 含碳量或排放因子计算 CO2。 | 石灰类型和质量；尿素质量；所选因子 | 每作物周期 kg CO2 | `ipcc-2019-managed-soils` |
 | `calc_postharvest_mass_balance` | 收获后调质 | 核对接收干物质与可销售产品干物质、收集联产品、废物和实测损失；加水和除水须与干物质损失分开报告。 | 接收与输出质量；水分；加水；废物与联产品质量 | 含未解释差额的湿质量和干物质平衡 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

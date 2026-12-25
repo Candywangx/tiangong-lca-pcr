@@ -739,6 +739,15 @@ dataset_production:
         - "conversion factor"
       output: "kg substance per kg net conforming apparatus"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "product scope and reference flow"
@@ -859,7 +868,7 @@ data_sources:
     used_for: "Evidence that a household AC circuit-breaker subset is limited to 440 V, 125 A, and 25 kA and must not represent the full product leaf."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e85af9cde3a75649328559b12ea34ba534cbeacda5b0f61cc165fc146f3fa6d1"
+  source_sha256: "sha256:8fb0114227892edc4046d49ef75721fa0a0500fbac9809a68221539914e65d59"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7885"
@@ -958,16 +967,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44367"
+    - unit_id: "normative_44664"
       family: "validation"
       span:
         start:
-          offset: 44367
-          line: 497
+          offset: 44664
+          line: 496
           column: 1
         end:
-          offset: 46879
-          line: 509
+          offset: 47176
+          line: 508
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_family_identity` | product identity | Reject a data package that omits apparatus family, homogeneous model-group rationale, applicable standard, rated-voltage basis, rated-current basis, pole or contact configuration, or any family-relevant switching, protection, control, or connector characteristic. | `iec-60947-1-2020`; `iec-60947-2-2024`; `iec-60947-3-2020`; `iec-60947-4-1-2023`; `iec-60947-5-1-2024`; `iec-60269-1-2024`; `iec-61984-2008` |\n| `validate_voltage_scope` | product identity | Reject apparatus with a declared rated voltage exceeding 1,000 V or with ambiguous AC/DC rated-voltage evidence. Do not use a 440 V household circuit-breaker rule to validate unrelated industrial, photovoltaic, storage, charging, fuse, contactor, relay, or connector products. | `iec-60947-1-2020`; `iec-60898-1-2015` |\n| `validate_reference_flow` | reference product | Require exactly 1 kg net conforming tested apparatus linked to product flow `13907748-8b4f-4da3-8108-c81720ca7799`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. Packaging mass shall be separate. |  |\n| `validate_material_balance` | materials and production losses | Require material receipts, stock change, incorporated product mass, rework, scrap, rejects, and waste destinations to reconcile within a documented tolerance. Reject unexplained generic material compositions or a single-device BOM extrapolated to another family. | `iec-62474-2018` |\n| `validate_process_and_test_coverage` | foreground boundary | Require assembly and family-specific factory testing for every data package. Require each controlled preparation operation and supplied primary packaging activity when applicable, together with energy, aids, wastes, direct releases, and dispositions. | `iec-60947-1-2020`; `iec-ts-63058-2021` |\n| `validate_allocation` | shared production and test burdens | Require subdivision or a documented causal allocation driver before mass allocation. Reject undisclosed cross-family allocation and netting of scrap credits from material inputs. | `iec-ts-63058-2021` |\n| `validate_data_lineage` | foreground records | Require aligned temporal coverage, site and supplier coverage, calibration evidence, raw-to-normalized calculations, upstream dataset links, proxy disclosure, and a quantified residual or unknown-material share. | `iec-62474-2018`; `iec-ts-63058-2021` |\n\n"
       headings:
@@ -986,12 +995,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44367
-              line: 497
+              offset: 44664
+              line: 496
               column: 1
             end:
-              offset: 44389
-              line: 497
+              offset: 44686
+              line: 496
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1127,93 +1136,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_family_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 44462
-          line: 501
+          offset: 44759
+          line: 500
           column: 1
         end:
-          offset: 44920
-          line: 501
+          offset: 45217
+          line: 500
           column: 459
     - pointer: "/validation_rules/1"
       rule_id: "validate_voltage_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 44921
-          line: 502
+          offset: 45218
+          line: 501
           column: 1
         end:
-          offset: 45288
-          line: 502
+          offset: 45585
+          line: 501
           column: 368
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 45289
-          line: 503
+          offset: 45586
+          line: 502
           column: 1
         end:
-          offset: 45600
-          line: 503
+          offset: 45897
+          line: 502
           column: 312
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 45601
-          line: 504
+          offset: 45898
+          line: 503
           column: 1
         end:
-          offset: 45950
-          line: 504
+          offset: 46247
+          line: 503
           column: 350
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_and_test_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 45951
-          line: 505
+          offset: 46248
+          line: 504
           column: 1
         end:
-          offset: 46308
-          line: 505
+          offset: 46605
+          line: 504
           column: 358
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 46309
-          line: 506
+          offset: 46606
+          line: 505
           column: 1
         end:
-          offset: 46574
-          line: 506
+          offset: 46871
+          line: 505
           column: 266
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 46575
-          line: 507
+          offset: 46872
+          line: 506
           column: 1
         end:
-          offset: 46877
-          line: 507
+          offset: 47174
+          line: 506
           column: 303
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1254,15 +1263,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44367"
+      unit_id: "normative_44664"
       source_span:
         start:
-          offset: 44367
-          line: 497
+          offset: 44664
+          line: 496
           column: 1
         end:
-          offset: 44389
-          line: 497
+          offset: 44686
+          line: 496
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1271,5 +1280,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e85af9cde3a75649328559b12ea34ba534cbeacda5b0f61cc165fc146f3fa6d1"
-  generated_content_sha256: "sha256:45b55c719f40b1ee6df95f084a266a2dbedb72b573c52e18de529a33e3d9c28f"
+    sha256: "sha256:8fb0114227892edc4046d49ef75721fa0a0500fbac9809a68221539914e65d59"
+  generated_content_sha256: "sha256:725b622d2b39f0a39e4109f48d904b67b138cf40ffa8792bd0166d599bcf78e5"

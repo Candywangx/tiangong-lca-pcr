@@ -840,6 +840,15 @@ dataset_production:
       output: "refrigerant-specific release per reference flow"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all batches"
@@ -940,7 +949,7 @@ data_sources:
     used_for: "Functional unit, reference flow, system boundary, complete foreground data, allocation hierarchy, cut-off, data collection, calculation, quality, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6a1399ff4c72eb7a295e475c67e0936e9c151e7747dd6f4618def1a517381838"
+  source_sha256: "sha256:a300c5e1a1ac314e222bee56215157b0eab84582b5b52460757cf5603edb2401"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6157"
@@ -1039,16 +1048,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45148"
+    - unit_id: "normative_45445"
       family: "validation"
       span:
         start:
-          offset: 45148
-          line: 600
+          offset: 45445
+          line: 599
           column: 1
         end:
-          offset: 47798
-          line: 613
+          offset: 48095
+          line: 612
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference output | Confirm the quantitative reference is exactly 1 kg net saleable product using flow `b158bec4-e459-437d-8106-88d2f3d92c8a`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `unstats-cpc-3-0` |\n| `validate_scope_and_qualifiers` | Product identity | Reject a package that omits product form, recipe or ingredient class, actual cooking or preservation route, frozen state, packaging format, production geography, technology, allocation status, or plant-gate release condition, or that falls in an explicitly excluded potato category. | `unstats-cpc-3-0`; `codex-cxs-114-1981` |\n| `validate_process_route` | Process map and inventory | Confirm every required process is represented, the conditional frozen process matches the declared product state, and every potentially applicable unit operation has an explicit included, not-applicable, or supplier-completed disposition. | `codex-cxs-114-1981`; `codex-cxc-8-1976` |\n| `validate_mass_and_water_balance` | Foreground inventory | Require process and whole-package mass reconciliation plus a water balance when water or wastewater is material; unresolved differences shall be findings, not silently allocated amounts. | `eu-pef-2021-2279` |\n| `validate_frozen_condition` | Quick-frozen product | Confirm thermal-centre temperature reached -18 degree Celsius or colder after stabilization and that on-site cold storage and dispatch records demonstrate temperature control; report every excursion and disposition. | `codex-cxs-114-1981`; `codex-cxc-8-1976` |\n| `validate_allocation` | Shared and multifunctional processes | Confirm the hierarchy of subdivision or system expansion, physical relationship, then other relationship was followed and documented; verify residue status and prevent undisclosed avoided-burden credits. | `eu-pef-2021-2279` |\n| `validate_completeness_and_cutoff` | Foreground and linked datasets | Confirm all known inputs and outputs are addressed, proxies and exclusions are disclosed, and any downstream PEF cut-off is screened, justified, and within the applicable cumulative threshold. | `eu-pef-2021-2279` |\n| `validate_source_traceability` | Records, factors, and generated dataset | Confirm foreground records are traceable to calibration, supplier, meter, batch, waste, emission, and temperature evidence; confirm every external factor has a stable source and that no provisional reasoned estimate is presented as observed data. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1067,12 +1076,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45148
-              line: 600
+              offset: 45445
+              line: 599
               column: 1
             end:
-              offset: 45170
-              line: 600
+              offset: 45467
+              line: 599
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1208,106 +1217,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 45243
-          line: 604
+          offset: 45540
+          line: 603
           column: 1
         end:
-          offset: 45559
-          line: 604
+          offset: 45856
+          line: 603
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_and_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 45560
-          line: 605
+          offset: 45857
+          line: 604
           column: 1
         end:
-          offset: 45941
-          line: 605
+          offset: 46238
+          line: 604
           column: 382
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 45942
-          line: 606
+          offset: 46239
+          line: 605
           column: 1
         end:
-          offset: 46282
-          line: 606
+          offset: 46579
+          line: 605
           column: 341
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_and_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 46283
-          line: 607
+          offset: 46580
+          line: 606
           column: 1
         end:
-          offset: 46553
-          line: 607
+          offset: 46850
+          line: 606
           column: 271
     - pointer: "/validation_rules/4"
       rule_id: "validate_frozen_condition"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 46554
-          line: 608
+          offset: 46851
+          line: 607
           column: 1
         end:
-          offset: 46869
-          line: 608
+          offset: 47166
+          line: 607
           column: 316
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 46870
-          line: 609
+          offset: 47167
+          line: 608
           column: 1
         end:
-          offset: 47161
-          line: 609
+          offset: 47458
+          line: 608
           column: 292
     - pointer: "/validation_rules/6"
       rule_id: "validate_completeness_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 47162
-          line: 610
+          offset: 47459
+          line: 609
           column: 1
         end:
-          offset: 47449
-          line: 610
+          offset: 47746
+          line: 609
           column: 288
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 47450
-          line: 611
+          offset: 47747
+          line: 610
           column: 1
         end:
-          offset: 47796
-          line: 611
+          offset: 48093
+          line: 610
           column: 347
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1348,15 +1357,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45148"
+      unit_id: "normative_45445"
       source_span:
         start:
-          offset: 45148
-          line: 600
+          offset: 45445
+          line: 599
           column: 1
         end:
-          offset: 45170
-          line: 600
+          offset: 45467
+          line: 599
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1365,5 +1374,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6a1399ff4c72eb7a295e475c67e0936e9c151e7747dd6f4618def1a517381838"
-  generated_content_sha256: "sha256:96127d6c281e80c127249bd0e2b7a6598ab59fa491057f7803a5bb92e7312a3d"
+    sha256: "sha256:a300c5e1a1ac314e222bee56215157b0eab84582b5b52460757cf5603edb2401"
+  generated_content_sha256: "sha256:bdf1a1bd3f31d29fb23b4e0f59bffc66e65e4afc8d4274575760d987a8f03a6b"

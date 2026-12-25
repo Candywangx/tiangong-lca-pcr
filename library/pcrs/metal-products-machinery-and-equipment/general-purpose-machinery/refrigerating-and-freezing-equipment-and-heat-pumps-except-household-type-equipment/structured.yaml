@@ -807,15 +807,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "final_packaging_and_release"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or the auditable model-specific bill of materials. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_normalize_per_accepted_item
       applies_to: "All foreground exchanges"
@@ -861,6 +861,24 @@ dataset_production:
       inputs:
         - "material-specific bin inventory and outbound weights"
       output: "waste mass by metal per accepted item"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per M kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_temporal_alignment
@@ -943,7 +961,7 @@ data_sources:
     used_for: "Original-text verification of equipment-category/refrigerant applicability distinctions and mixture mass-fraction treatment; used as a reporting and conformance rule, not as empirical amount evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:66ad73b6eb47402f0f97e37ab759be271bdd30640f808a00b5188b589c4b3d91"
+  source_sha256: "sha256:0b28e37b47c8b092819d6d53306de72a67f564e9f34e2418bea1e5a06ccf5a62"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6822"
@@ -1042,15 +1060,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44441"
+    - unit_id: "normative_45410"
       family: "validation"
       span:
         start:
-          offset: 44441
+          offset: 45410
           line: 638
           column: 1
         end:
-          offset: 46473
+          offset: 47442
           line: 649
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_reference` | foreground_dataset_conformance | Confirm that the modeled output is a complete non-household CPC 43913 product, the reference UUID is exact and public state 100, the output property is Mass, and one accepted item is reconciled to its net kg mass. | `un-cpc-3-0-structure-2025` |\n| `validate_qualifiers` | foreground_dataset_conformance | Reject a data package that omits equipment subtype/model, capacity and test conditions, temperature class, refrigerant species and charge, heat-source/sink configuration, electrical supply, net mass, factory geography, period, or packaging status. | `eu-2015-1095-professional-refrigeration` |\n| `validate_atomic_inventory` | foreground_dataset_conformance | Confirm every inventory card represents one atomic exchange, uses the exact audited UUID when adopted, and is either quantified or explicitly not applicable under its condition; no umbrella utility, fuel, packaging, waste, emission, component, or refrigerant selector is allowed. |  |\n| `validate_refrigerant_exclusivity` | foreground_dataset_conformance | Confirm that only refrigerants actually charged into the declared model are active, each is recorded separately, charge and factory loss close by species, and product refrigerant flows are not used as elementary emissions. | `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas` |\n| `validate_boundary_and_allocation` | foreground_dataset_conformance | Confirm factory-gate exclusions, upstream links, shared-resource drivers, rework/reject treatment, and no foreground recycling credit; report any study-level extension separately. |  |\n| `validate_bilingual_alignment` | foreground_dataset_conformance | Confirm the English and Chinese projections preserve identical process ids, row ids, rule ids, source ids, UUIDs, controlled codes, and inventory-row order, and use official TianGong Chinese base names for every UUID-bearing flow. |  |\n\n"
@@ -1070,11 +1088,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44441
+              offset: 45410
               line: 638
               column: 1
             end:
-              offset: 44463
+              offset: 45432
               line: 638
               column: 23
           text: "## 9. Validation Rules"
@@ -1198,79 +1216,79 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_reference"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 44536
+          offset: 45505
           line: 642
           column: 1
         end:
-          offset: 44852
+          offset: 45821
           line: 642
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 44853
+          offset: 45822
           line: 643
           column: 1
         end:
-          offset: 45205
+          offset: 46174
           line: 643
           column: 353
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 45206
+          offset: 46175
           line: 644
           column: 1
         end:
-          offset: 45555
+          offset: 46524
           line: 644
           column: 350
     - pointer: "/validation_rules/3"
       rule_id: "validate_refrigerant_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 45556
+          offset: 46525
           line: 645
           column: 1
         end:
-          offset: 45910
+          offset: 46879
           line: 645
           column: 355
     - pointer: "/validation_rules/4"
       rule_id: "validate_boundary_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 45911
+          offset: 46880
           line: 646
           column: 1
         end:
-          offset: 46167
+          offset: 47136
           line: 646
           column: 257
     - pointer: "/validation_rules/5"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 46168
+          offset: 47137
           line: 647
           column: 1
         end:
-          offset: 46471
+          offset: 47440
           line: 647
           column: 304
   diagnostics:
@@ -1312,14 +1330,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44441"
+      unit_id: "normative_45410"
       source_span:
         start:
-          offset: 44441
+          offset: 45410
           line: 638
           column: 1
         end:
-          offset: 44463
+          offset: 45432
           line: 638
           column: 23
 projection_metadata:
@@ -1329,5 +1347,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:66ad73b6eb47402f0f97e37ab759be271bdd30640f808a00b5188b589c4b3d91"
-  generated_content_sha256: "sha256:9b0148cae182c1da5184e3c3e3794034ce2d88e9717cac701c3b3c706663cd53"
+    sha256: "sha256:0b28e37b47c8b092819d6d53306de72a67f564e9f34e2418bea1e5a06ccf5a62"
+  generated_content_sha256: "sha256:0b9dcd1ebab7c1d81a35938bf4324de5a5f879c813ce095d5485f82d366958c2"

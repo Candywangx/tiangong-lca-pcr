@@ -552,8 +552,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -575,6 +573,7 @@ sync_with: pcr.en-US.md
 | `calc_energy_allocation` | 共用能源服务 | 可归属能源 = 实测总能源 × 有记录的因果驱动因素份额；只有符合 `allocation_mass_fallback` 时才可采用质量份额 | 计量能源；设备时间、分项计量负荷、体积—时间或批准的后备驱动因素 | 产品可归属 kWh 或 MJ | eu-commission-pef-2021 |
 | `calc_packaging_mass` | 包装 | 包装质量 = Σ（组件单位质量 × 净消耗组件数）+ 分配的实测包装边角料 | 组件规格；领用与退回数量；边角料 | 每 kg 净重产品对应的 kg 包装 | mass-balance-identity |
 | `calc_refrigerant_loss` | 制冷设备 | 制冷剂损失 = 期初充注 + 补充 - 回收量 - 期末充注；负值要求纠正记录，不得报告为排放 | 按制冷剂种类的充注与维护库存 | 分配到产品的 kg 制冷剂排放 | mass-balance-identity |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

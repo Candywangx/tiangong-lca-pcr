@@ -437,8 +437,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -448,7 +446,7 @@ sync_with: pcr.en-US.md
 | `cp_electricity` | `machine_assembly_test_pack` | 装配、测试、返工和包装用电 | 经校准仪表和生产日志 | meter_id; opening_reading; closing_reading; unit; line; shift; model; conforming_units; rework_units; downtime_exclusion | 读取专用仪表；共用时保留分配驱动因素和核对记录。电表净用量扣除有记录的边界外负荷；按第 7 节分配；除以合格产出；将 kWh 换算为 MJ | kWh and MJ | 至少每月一次，并在每次重大生产变更时记录 | 与产出和废物相同的生产期 | 所有纳入的装配、测试、检验、返工和包装作业 | 每个参考流 | 仪表校准、账单、读表日志、分配工作表、生产日志 |
 | `cp_output_mass` | `machine_assembly_test_pack` | 合格参考机器产出 | 经校准秤和放行生产记录 | model_id; serial_or_batch; net_mass; included_accessories; packaging_mass; released_count | 对代表性样本或每台机器称量，并与质量放行记录核对 | kg | 每种型号/配置及每个报告期 | 数据集所代表的完整生产期 | 所有纳入的生产线和班次 | 计算配置特定的平均净质量并乘以放行数量；包装单独记录 | 秤校准、抽样计划、放行记录、序列号/批次可追溯性 |
 | `cp_waste_mass` | `machine_assembly_test_pack` | 源头分类生产废物 | 经校准废物秤、转移联单、返工及供应商退回日志 | waste_type; source_operation; gross_mass; tare_mass; net_mass; destination; treatment_route; return_or_rework_status | 称量每种源头分类废物流，并核对转移、返工和供应商退回。按具体废物身份和去向汇总净丢弃质量；排除可用返工和供应商退回 | kg | 每次转移；按月及报告期汇总 | 与输入和产出相同的生产期 | 所有纳入的装配、测试、返工和包装区域 | 每个参考流 | 秤校准、转移联单、去向证据、返工/退回核对 |
-| `cp_accepted_unit_mass` | `machine_assembly_test_pack` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
+| `cp_accepted_unit_mass` | `machine_assembly_test_pack` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或含随附内置模块及附件的其他已核实质量记录核实验收质量。 |
 
 ### 计算规则
 
@@ -458,6 +456,7 @@ sync_with: pcr.en-US.md
 | `calc_rule_2` | 电力 | electricity_MJ_per_machine = (net_kWh × 3.6 × allocation_fraction) / conforming_machine_count | 仪表读数；排除负荷；分配驱动因素；合格产出 | 每台参考机器的 MJ | `eu-environmental-footprint-2021` |
 | `calc_rule_3` | 废物 | waste_kg_per_machine = source_separated_discarded_mass / conforming_machine_count | 废物净质量；返工和退回扣除量；合格产出 | 每台参考机器的废物 kg | `eu-environmental-footprint-2021` |
 | `calc_rule_4` | 质量平衡 | mass_balance_difference = total material inputs - finished net product - shipped packaging - source-separated wastes - verified inventory change and returns | 一个期间内所有含质量记录 | 有记录的质量平衡差异和调查结果 | `eu-environmental-footprint-2021` |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

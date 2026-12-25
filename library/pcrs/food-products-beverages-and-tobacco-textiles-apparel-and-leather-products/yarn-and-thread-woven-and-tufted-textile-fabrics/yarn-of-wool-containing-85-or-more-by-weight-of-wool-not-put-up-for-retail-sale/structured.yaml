@@ -748,6 +748,15 @@ dataset_production:
       output: "production-weighted aggregate inventory"
       source_ids:
         - bianco-et-al-2023-wool-lca
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference yarn"
@@ -863,7 +872,7 @@ data_sources:
     used_for: "woollen and worsted process decomposition, intermediates, waste streams, electricity, route distinction, and allocation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:934a4c8e31fefaaf04304d9098f439ba1551904330336b1ea8c9b1b94d89935c"
+  source_sha256: "sha256:73a77413cd495e4d014193c83d2f822be08fb70f3f10df8933b2980dea2e8126"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5450"
@@ -962,16 +971,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36871"
+    - unit_id: "normative_37168"
       family: "validation"
       span:
         start:
-          offset: 36871
-          line: 498
+          offset: 37168
+          line: 497
           column: 1
         end:
-          offset: 39171
-          line: 513
+          offset: 39468
+          line: 512
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference_identity | reference flow | The final output UUID shall be `10c7de33-bef0-4310-98e7-734d8e2e4c9f`, the flow type shall be Product flow, the CPC leaf shall be 26320, and the flow property shall be Mass. | `unsd-cpc-3-2025` |\n| validate_wool_fraction | final yarn | Reject a package when the declared or tested wool mass fraction is below 85%. | `unsd-cpc-3-2025` |\n| validate_reference_amount | final yarn | Confirm that the reference amount is 1 kg net accepted yarn at the declared conditioning state and excludes industrial packing mass. | `iso-2060-1994` |\n| validate_required_qualifiers | final yarn | Reject an incomplete package when any required qualifier in the reference-flow definition is absent. | `iso-1144-2016`; `iso-2060-1994` |\n| validate_required_processes | process map | Require fibre_preparation, spinning_and_winding, and conditioning_and_packing records, with explicit zero or not-applicable evidence only when a named operation or exchange is demonstrably absent. | `bianco-et-al-2023-wool-lca` |\n| validate_atomic_inventory | every inventory row | Each exchange shall identify one product, waste, or elementary flow; combined carriers, combined packing materials, selector instructions, and plural catch-all flows are invalid. | `eu-textiles-bat-2022` |\n| validate_flow_identity | UUID-bearing inventory rows | Confirm state code 100, the declared Product, Waste, or Elementary flow type, semantic name, reference property, and receiving compartment where applicable before use. |  |\n| validate_unresolved_rows | rows without UUID | Require the exact row_id and selected single-flow name to match manifest unresolved_identity and prohibit publication until the identity gap is resolved or formally reviewed. |  |\n| validate_mass_balance | each foreground process | Reconcile product and material inputs, product outputs, waste, internal return, stock change, and measured losses; report and justify residual imbalance. | `eu-textiles-bat-2022` |\n| validate_allocation | multi-output process | Confirm subdivision priority and disclose any physical or economic allocation basis, data, and sensitivity result. | `iso-14044-2006`; `bianco-et-al-2023-wool-lca` |\n\n"
       headings:
@@ -990,12 +999,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36871
-              line: 498
+              offset: 37168
+              line: 497
               column: 1
             end:
-              offset: 36893
-              line: 498
+              offset: 37190
+              line: 497
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1118,132 +1127,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 36966
-          line: 502
+          offset: 37263
+          line: 501
           column: 1
         end:
-          offset: 37210
-          line: 502
+          offset: 37507
+          line: 501
           column: 245
     - pointer: "/validation_rules/1"
       rule_id: "validate_wool_fraction"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37211
-          line: 503
+          offset: 37508
+          line: 502
           column: 1
         end:
-          offset: 37350
-          line: 503
+          offset: 37647
+          line: 502
           column: 140
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37351
-          line: 504
+          offset: 37648
+          line: 503
           column: 1
         end:
-          offset: 37546
-          line: 504
+          offset: 37843
+          line: 503
           column: 196
     - pointer: "/validation_rules/3"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37547
-          line: 505
+          offset: 37844
+          line: 504
           column: 1
         end:
-          offset: 37730
-          line: 505
+          offset: 38027
+          line: 504
           column: 184
     - pointer: "/validation_rules/4"
       rule_id: "validate_required_processes"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 37731
-          line: 506
+          offset: 38028
+          line: 505
           column: 1
         end:
-          offset: 38006
-          line: 506
+          offset: 38303
+          line: 505
           column: 276
     - pointer: "/validation_rules/5"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38007
-          line: 507
+          offset: 38304
+          line: 506
           column: 1
         end:
-          offset: 38264
-          line: 507
+          offset: 38561
+          line: 506
           column: 258
     - pointer: "/validation_rules/6"
       rule_id: "validate_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38265
-          line: 508
+          offset: 38562
+          line: 507
           column: 1
         end:
-          offset: 38494
-          line: 508
+          offset: 38791
+          line: 507
           column: 230
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_rows"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38495
-          line: 509
+          offset: 38792
+          line: 508
           column: 1
         end:
-          offset: 38723
-          line: 509
+          offset: 39020
+          line: 508
           column: 229
     - pointer: "/validation_rules/8"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38724
-          line: 510
+          offset: 39021
+          line: 509
           column: 1
         end:
-          offset: 38956
-          line: 510
+          offset: 39253
+          line: 509
           column: 233
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 38957
-          line: 511
+          offset: 39254
+          line: 510
           column: 1
         end:
-          offset: 39169
-          line: 511
+          offset: 39466
+          line: 510
           column: 213
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1284,15 +1293,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36871"
+      unit_id: "normative_37168"
       source_span:
         start:
-          offset: 36871
-          line: 498
+          offset: 37168
+          line: 497
           column: 1
         end:
-          offset: 36893
-          line: 498
+          offset: 37190
+          line: 497
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1301,5 +1310,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:934a4c8e31fefaaf04304d9098f439ba1551904330336b1ea8c9b1b94d89935c"
-  generated_content_sha256: "sha256:9804a5897691a07b913ba002ced2c2a2feace0e327cb81be1bb8937210633260"
+    sha256: "sha256:73a77413cd495e4d014193c83d2f822be08fb70f3f10df8933b2980dea2e8126"
+  generated_content_sha256: "sha256:2557d42c942e9caf6261eed8ae7c18c3bafd23c2539d379cb7cf01592d163ee8"

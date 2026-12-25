@@ -381,8 +381,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -399,6 +397,7 @@ sync_with: pcr.en-US.md
 | `cr_net_consumption` | 购入产品 | 净消耗量 = 采购或领用 + 期初库存 - 期末库存 - 有记录退回 | 同一范围和期间的交易与库存 | 跨越边界的净数量 | eu-pef-method-2021 |
 | `cr_reference_normalization` | 可变清单行 | 归一化数量 = 相同范围和期间的可归属净数量 / 合格零件净质量 | 净数量、合格质量、必要时的分配驱动因子 | 每 kg 参考流或过程产出的数量 | eu-pef-method-2021 |
 | `cr_scrap_reconciliation` | 机加工材料平衡 | 将金属投入与合格产出、废料、废品、返工转移和库存变化核对；调查无法解释的差额。 | 金属投入、产出、废料、废品、返工、库存 | 有记录的质量平衡与差额 | us-epa-fabricated-metal-products-1995 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

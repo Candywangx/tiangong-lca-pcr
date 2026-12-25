@@ -1208,7 +1208,7 @@ This card records the named atomic exchange for the stated route condition.
 
 Measurement basis — measured net released product; applicable only to Family B syrup.
 
-Use `packaged_maple_syrup` for family B syrup, `packaged_maple_sugar` for family B solid sugar and `packaged_formulated_sugar` for family A. Measure only the released net contents. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Maple syrup
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -1419,8 +1419,6 @@ This card records the named atomic exchange for the stated route condition.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1442,6 +1440,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_combustion_emissions` | CO2, CH4, and N2O | emission by gas and fuel = fuel energy × applicable fuel/technology emission factor; sum only after retaining fuel-resolved calculations | MJ by fuel; emission factor by gas and fuel | kg CO2 fossil; kg CO2 biogenic; kg CH4; kg N2O | `ipcc-2006-stationary-combustion` |
 | `calc_mass_balance` | each selected route | mass-balance difference = total measured mass inputs - products - separately measured wastes - wastewater - accounted evaporation or retained water; investigate unexplained differences | ingredient or sap inputs; water; products; wastes; wastewater; water vapour | route mass-balance residual |  |
 | `calc_packaging_mass` | each packaging component | component mass = verified unit mass × consumed units, adjusted for documented reusable trips where applicable | unit mass; units consumed; reuse trips; released product | kg component per 1 kg product | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `packaged_maple_syrup` for family B syrup, `packaged_maple_sugar` for family B solid sugar and `packaged_formulated_sugar` for family A. Measure only the released net contents. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

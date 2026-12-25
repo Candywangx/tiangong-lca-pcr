@@ -519,8 +519,6 @@ No default elementary output is prescribed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -542,6 +540,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_rule_4` | energy conversion | `MJ = kWh × 3.6`; do not convert primary-energy literature values into electricity without a documented primary-energy factor. | metered kWh | final energy, MJ |  |
 | `calc_rule_5` | process mass balance | Reconcile grain, tempering water, retained ingredients, outputs, waste, measured releases, and stock change on both as-produced and dry-matter bases; investigate unexplained differences before release. | all process inputs, outputs, moisture, and stock change | balance closure and unexplained difference | `eu-pef-method-2021` |
 | `calc_rule_6` | allocation | Apply the ordered hierarchy in section 7 to the reconciled joint inventory and retain unallocated quantities and factors for audit. | joint inventory; co-product quantities; causal relation or economic data | allocated inventory per reference flow | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

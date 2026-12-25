@@ -956,6 +956,15 @@ dataset_production:
       output: "1 kg net reference product plus separate kg packaging flows"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_configuration
       applies_to: "Reference flow and product family"
@@ -1081,7 +1090,7 @@ data_sources:
     used_for: "Separate electrical/electronic equipment waste, component and consumable treatment records, downstream boundary disclosure, and end-of-life scenario requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a4788d0abfe8cf7669daebd619dfe7275412c8857466074df9eace106168e381"
+  source_sha256: "sha256:696035b6407768d8810a68bb316c36c18ba986fe6196c7544c614013bb808e0f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7059"
@@ -1180,16 +1189,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54103"
+    - unit_id: "normative_54400"
       family: "validation"
       span:
         start:
-          offset: 54103
-          line: 733
+          offset: 54400
+          line: 732
           column: 1
         end:
-          offset: 57034
-          line: 747
+          offset: 57331
+          line: 746
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Quantitative reference | Fail unless the product flow is `0144e43c-eb28-46f2-be33-804023379cf1`, the flow property is Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit group is Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, the unit is kg, and the normalized output is exactly 1 kg net accepted instrument. |  |\n| `validate_scope_identity` | Covered product | Fail if the reference product is only a detector module, sensor module, bare detector, separately supplied part or accessory, radioactive source, radiation-generating treatment or inspection equipment, or non-ionizing-radiation instrument. |  |\n| `validate_required_qualifiers` | Product metadata | Fail when any required reference-flow qualifier is missing or when the delivered configuration differs from the recorded configuration. | `iec-62244-2019`; `iec-63465-2026`; `iaea-ssg-85-2023` |\n| `validate_process_coverage` | Process map and inventory | Fail if final assembly, calibration and performance verification, or packaging is missing; fail when an applicable in-house detector, electronics, printed-circuit-board, enclosure, finishing, or outsourced operation is omitted without disclosure and an upstream dataset. | `us-epa-pcb-pollution-prevention-1990`; `eu-pef-2021-2279` |\n| `validate_calibration_release` | Accepted output | Fail unless the declared calibration and application-specific performance checks are traceable to controlled records and every accepted instrument or justified production lot has a passing release decision; do not substitute a generic radiation-instrument criterion for the declared product standard. | `iec-62244-2019`; `iec-63465-2026`; `iaea-ssg-85-2023` |\n| `validate_collection_links` | Foreground-collected and calculated rows | Fail when a row using `collected_record` or `calculated_from_collection` lacks its declared collection protocol or when the protocol lacks temporal, site, method, unit, aggregation, or quality evidence. |  |\n| `validate_mass_packaging` | Bill of materials, output, waste, and packaging | Fail when net product mass includes packaging, when material-specific packaging is not reported separately, or when mass reconciliation has no disclosed residual and investigation. | `eu-pef-2021-2279` |\n| `validate_allocation` | Shared processes | Fail when shared burdens are allocated without subdivision assessment, a documented causal driver, source data, calculation, and sensitivity or fallback disclosure. | `eu-pef-2021-2279` |\n| `validate_regulated_flows` | Hazardous substances, radioactive materials, and waste | Fail when applicable regulated material, activity, hazardous-substance, or waste-treatment information is silently omitted or netted against the product inventory. | `eu-rohs-2011-65-consolidated-2021`; `eu-weee-2012-19-consolidated-2024` |\n\n"
       headings:
@@ -1208,12 +1217,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54103
-              line: 733
+              offset: 54400
+              line: 732
               column: 1
             end:
-              offset: 54125
-              line: 733
+              offset: 54422
+              line: 732
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1349,119 +1358,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 54198
-          line: 737
+          offset: 54495
+          line: 736
           column: 1
         end:
-          offset: 54554
-          line: 737
+          offset: 54851
+          line: 736
           column: 357
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 54555
-          line: 738
+          offset: 54852
+          line: 737
           column: 1
         end:
-          offset: 54847
-          line: 738
+          offset: 55144
+          line: 737
           column: 293
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 54848
-          line: 739
+          offset: 55145
+          line: 738
           column: 1
         end:
-          offset: 55096
-          line: 739
+          offset: 55393
+          line: 738
           column: 249
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 55097
-          line: 740
+          offset: 55394
+          line: 739
           column: 1
         end:
-          offset: 55490
-          line: 740
+          offset: 55787
+          line: 739
           column: 394
     - pointer: "/validation_rules/4"
       rule_id: "validate_calibration_release"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 55491
-          line: 741
+          offset: 55788
+          line: 740
           column: 1
         end:
-          offset: 55903
-          line: 741
+          offset: 56200
+          line: 740
           column: 413
     - pointer: "/validation_rules/5"
       rule_id: "validate_collection_links"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 55904
-          line: 742
+          offset: 56201
+          line: 741
           column: 1
         end:
-          offset: 56186
-          line: 742
+          offset: 56483
+          line: 741
           column: 283
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 56187
-          line: 743
+          offset: 56484
+          line: 742
           column: 1
         end:
-          offset: 56470
-          line: 743
+          offset: 56767
+          line: 742
           column: 284
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 56471
-          line: 744
+          offset: 56768
+          line: 743
           column: 1
         end:
-          offset: 56703
-          line: 744
+          offset: 57000
+          line: 743
           column: 233
     - pointer: "/validation_rules/8"
       rule_id: "validate_regulated_flows"
       identity_kind: "explicit"
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 56704
-          line: 745
+          offset: 57001
+          line: 744
           column: 1
         end:
-          offset: 57032
-          line: 745
+          offset: 57329
+          line: 744
           column: 329
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1502,15 +1511,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54103"
+      unit_id: "normative_54400"
       source_span:
         start:
-          offset: 54103
-          line: 733
+          offset: 54400
+          line: 732
           column: 1
         end:
-          offset: 54125
-          line: 733
+          offset: 54422
+          line: 732
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1519,5 +1528,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a4788d0abfe8cf7669daebd619dfe7275412c8857466074df9eace106168e381"
-  generated_content_sha256: "sha256:c1dcb1be8986ea18b3eb6ada5f401aaca37279fdbd7bd31362f9cb527ee9dfd5"
+    sha256: "sha256:696035b6407768d8810a68bb316c36c18ba986fe6196c7544c614013bb808e0f"
+  generated_content_sha256: "sha256:307225c5f322d312e9ccaa16f137f06724df2110bc1b33566fca5c41ff64a812"

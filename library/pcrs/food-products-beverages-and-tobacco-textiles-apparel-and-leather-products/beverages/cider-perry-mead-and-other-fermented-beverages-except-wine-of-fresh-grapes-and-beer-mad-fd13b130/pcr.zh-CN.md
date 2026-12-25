@@ -1047,7 +1047,9 @@ sync_with: pcr.en-US.md
 
 ###### 市场就绪参考产品（`reference_product_output`）
 
-这是已声明散装或包装发酵饮料的唯一参考产品交换。
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+本行仅适用于包装发运。散装销售时按最后一道适用饮料工序的放行净量计量，不纳入本包装工序。
 
 产出计量　扣除灌装和发运制备损失后的固定净可售参考数量。原始记录基准　恰好 1,000 kg 参考产品。
 
@@ -1687,6 +1689,7 @@ BOD5 与 COD 分开计算。
 | `calc_refrigerant_loss` | 每个制冷回路 | loss = opening_charge + additions - recovered_mass - closing_charge；每种制冷剂保留一个计算 | 回路级制冷剂库存 | 排放到空气的制冷剂 | `ec-jrc-fdm-bref-2019` |
 | `calc_combustion_emissions` | 每种燃料和排放物质 | emission_mass = fuel_activity × documented fuel- and substance-specific emission_factor | 燃料数量；热值基准；因子身份 | 分别输出 CO2、CH4、N2O 或 NOx 排放 | `eu-pef-2021` |
 | `calc_wastewater_load` | 每项直接水排放指标 | load_kg = matched_discharge_volume_m3 × concentration_mg_per_L / 1,000 | 排放体积；匹配浓度 | 分别输出 COD、BOD5、TSS、总氮或总磷负荷 | `ec-jrc-fdm-bref-2019` |
+| `calc_route_output` | 参考数量与路线选择 | 仅包装放行使用 reference_product_output。散装发运按最后一道实际工序的可售净量计量。经调质取 conditioned_beverage，后处理后直接放行取 finished_bulk_beverage，发酵后直接放行取 fermented_beverage_output。发运饮料只计一次，不含包装质量，不计未发生的工序。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

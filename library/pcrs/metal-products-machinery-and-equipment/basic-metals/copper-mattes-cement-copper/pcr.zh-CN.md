@@ -193,6 +193,8 @@ sync_with: pcr.en-US.md
 
 ###### 参考铜锍产品（`reference_product_copper_matte`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 铜锍是铜锍分支的参考输出。按干基记录放出并放行的产品质量，保留水分、铜、硫、铁、物理状态和杂质化验数据。
 
 产出计量　根据实测产品质量和代表性水分测定计算放行的干铜锍。原始记录基准　1,000 kg 干铜锍输出。
@@ -450,6 +452,7 @@ sync_with: pcr.en-US.md
 | `calc_matte_sulfur_balance` | 铜锍分支 | 核对铜精矿及其他投入中的硫与铜锍、炉渣、回收硫酸、直接硫排放及其他实测含硫输出；调查并披露残差。 | 干质量；硫化验；硫酸浓度；监测排放 | 硫平衡闭合度及归一化含硫输出 | `us-epa-ap42-primary-copper-smelting-1995` |
 | `calc_cementation_balance` | 沉积铜分支 | 核对浸出富液、钢铁废碎料、沉积铜、未反应废钢、废液、残余物和释放中的铜与铁；以 Fe + CuSO4 → Cu + FeSO4 反应作为化学计量 QA 关系，不得替代前景测量。 | 溶液流量和化验；废钢及产品质量和化验；废液组成 | 铜平衡闭合度；铁平衡闭合度；QA 残差 | `us-bureau-mines-copper-materials-survey-1965` |
 | `calc_stack_release` | 直接烟囱排放 | 污染物质量 = 经验证的控制后污染物浓度 × 相容的干或湿烟气体积；按适用情况记录水分、氧基准、温度和压力修正 | 浓度；烟气流量；运行时间；修正参数 | 释放污染物 kg | `us-epa-ap42-primary-copper-smelting-1995` |
+| `calc_route_output` | 参考数量与路线选择 | 铜锍取 reference_product_copper_matte，沉淀铜取 cement_copper_product。分别按声明的质量基准进行成分修正。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

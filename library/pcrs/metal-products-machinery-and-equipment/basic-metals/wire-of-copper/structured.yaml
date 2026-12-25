@@ -840,6 +840,15 @@ dataset_production:
       output: "internal-loop disclosure and non-double-counted inventory"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and represented strata"
@@ -971,7 +980,7 @@ data_sources:
     used_for: "Upstream copper supply and primary/secondary route metadata context; no numerical inventory copied"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2117708a004896d022108ab8425918c9e91857005ea6eb15ee0111e8f7427189"
+  source_sha256: "sha256:7a038ec005ab16c8b195561f69691b2499196e16bfbc99453353559c1b307235"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6174"
@@ -1070,16 +1079,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40879"
+    - unit_id: "normative_41163"
       family: "validation"
       span:
         start:
-          offset: 40879
-          line: 597
+          offset: 41163
+          line: 596
           column: 1
         end:
-          offset: 43178
-          line: 612
+          offset: 43462
+          line: 611
           column: 1
       markdown: "## 9. Validation Rules\n\nRules:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm the Tiangong product-flow, Mass property, Units of mass group, and kg unit; verify all required product qualifiers and the uninsulated individual-wire state are declared. | `unsd-cpc-3-0-2025`; `astm-b1-2018`; `astm-b3-2024`; `astm-b250-2026` |\n| `validate_reference_mass` | Reference amount | Confirm the reference output is exactly 1,000 kg net conforming wire and excludes reel, spool, pallet, and packaging mass. | `iso-14044-2006` |\n| `validate_process_energy` | Drawing and conditional annealing | Confirm drawing energy is present and annealing energy is present when annealing occurs; check meter scope, allocation driver, and consistency with production records. | `bechem-wire-drawing` |\n| `validate_yield_and_scrap` | Metal mass balance | Recalculate stage and total yield; confirm internal return, rework, exported scrap, residues, and unresolved variance are separately visible and not double counted. | `iso-14044-2006` |\n| `validate_auxiliary_and_waste` | Lubrication, preparation, cooling, and annealing systems | Confirm lubricant or emulsion, cleaning or pickling agents when used, water, process gas when used, spent fluid, wastewater, and treatment routes are recorded on a net-consumption or discharge basis. | `bechem-wire-drawing` |\n| `validate_boundary_exclusions` | Product scope | Reject use as a category-wide default for stranded or bunched conductor, insulated or enamelled wire and cable, winding components, cable cores, photovoltaic or charging cable, harnesses, and other downstream assemblies. | `unsd-cpc-3-0-2025`; `astm-b8-2023`; `iec-60228-2023` |\n| `validate_upstream_rod` | Wire-rod dataset | Confirm the upstream rod dataset matches the declared grade/composition, source, geography, technology, and primary/secondary route or that each proxy limitation is disclosed. | `ica-copper-environmental-profile-2023`; `aoyama-copper-wire-annealing-1989` |\n| `validate_temporal_completeness` | Foreground evidence | Confirm data cover the declared period, represented sites and product strata, and material operating states; flag unexplained omissions or unrepresentative sampling. | `iso-14044-2006` |\n\n"
       headings:
@@ -1098,12 +1107,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40879
-              line: 597
+              offset: 41163
+              line: 596
               column: 1
             end:
-              offset: 40901
-              line: 597
+              offset: 41185
+              line: 596
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1265,106 +1274,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 40982
-          line: 603
+          offset: 41266
+          line: 602
           column: 1
         end:
-          offset: 41285
-          line: 603
+          offset: 41569
+          line: 602
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41286
-          line: 604
+          offset: 41570
+          line: 603
           column: 1
         end:
-          offset: 41478
-          line: 604
+          offset: 41762
+          line: 603
           column: 193
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_energy"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41479
-          line: 605
+          offset: 41763
+          line: 604
           column: 1
         end:
-          offset: 41738
-          line: 605
+          offset: 42022
+          line: 604
           column: 260
     - pointer: "/validation_rules/3"
       rule_id: "validate_yield_and_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41739
-          line: 606
+          offset: 42023
+          line: 605
           column: 1
         end:
-          offset: 41976
-          line: 606
+          offset: 42260
+          line: 605
           column: 238
     - pointer: "/validation_rules/4"
       rule_id: "validate_auxiliary_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41977
-          line: 607
+          offset: 42261
+          line: 606
           column: 1
         end:
-          offset: 42296
-          line: 607
+          offset: 42580
+          line: 606
           column: 320
     - pointer: "/validation_rules/5"
       rule_id: "validate_boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 42297
-          line: 608
+          offset: 42581
+          line: 607
           column: 1
         end:
-          offset: 42626
-          line: 608
+          offset: 42910
+          line: 607
           column: 330
     - pointer: "/validation_rules/6"
       rule_id: "validate_upstream_rod"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 42627
-          line: 609
+          offset: 42911
+          line: 608
           column: 1
         end:
-          offset: 42930
-          line: 609
+          offset: 43214
+          line: 608
           column: 304
     - pointer: "/validation_rules/7"
       rule_id: "validate_temporal_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 42931
-          line: 610
+          offset: 43215
+          line: 609
           column: 1
         end:
-          offset: 43176
-          line: 610
+          offset: 43460
+          line: 609
           column: 246
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1405,15 +1414,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40879"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 40879
-          line: 597
+          offset: 41163
+          line: 596
           column: 1
         end:
-          offset: 40901
-          line: 597
+          offset: 41185
+          line: 596
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1422,5 +1431,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2117708a004896d022108ab8425918c9e91857005ea6eb15ee0111e8f7427189"
-  generated_content_sha256: "sha256:b3b8405769367a1897a6f4f3ffb8e032245d259a5cec2a8d122d416b9a9e1a0a"
+    sha256: "sha256:7a038ec005ab16c8b195561f69691b2499196e16bfbc99453353559c1b307235"
+  generated_content_sha256: "sha256:7100e18d034ae704c859315f4c0fb335de5d16d7ae5abd6864673b9b5a3314e0"

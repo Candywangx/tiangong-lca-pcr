@@ -619,8 +619,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -642,6 +640,7 @@ sync_with: pcr.en-US.md
 | `cr_fossil_co2` | heat_treatment_co2 | 化石源 CO2 质量 = 化石燃料质量 × 化石碳质量分数 × 氧化分数 × 44/12，或根据标准状态气体体积作等效计算；不得叠加表示同一排放的烟道结果。 | 燃料量；基准状态或密度；化石碳含量；氧化分数 | kg 化石源二氧化碳 |  |
 | `cr_metal_balance` | 钢和铝材料行 | 对每种材料和批次：投入质量 = 合格在制品质量 + 退回可复用坯料 + 已报告废料/废物 + 有记录库存变化；调查并披露残差。 | 材料领用；退回；合格输出；废料；库存变化 | 分材料核对及归一化流 |  |
 | `cr_recovered_powder` | powder_coating; powder_coating_waste | 粉末净投入 = 领用粉末 − 未使用退料；废物输出 = 发运处置的收集残余物；过程内部回收复用的粉末既非新增投入，也非跨界废物。 | 领用；未使用退料；回收复用；废物发运 | kg 粉末投入和 kg 粉末涂装废弃物 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

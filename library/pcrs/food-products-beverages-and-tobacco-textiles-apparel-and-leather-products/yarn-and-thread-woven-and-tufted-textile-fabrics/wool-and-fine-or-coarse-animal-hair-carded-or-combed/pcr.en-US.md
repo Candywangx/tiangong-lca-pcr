@@ -2172,8 +2172,6 @@ Source basis — per 1,000 kg greasy fibre entering scouring.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2198,6 +2196,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_net_water_consumption` | Wet processing | net_water_consumption = gross_water_intake - water_reused_or_recycled_to_the_same_process | gross_water_intake; recycled_water_volume | Net process water consumption | `eu-2022-2508-textiles-bat`; `mass-balance-identity` |
 | `calc_pollutant_load` | Wastewater and direct emissions | pollutant_load = matched_flow_volume * pollutant_concentration with unit conversion; use time-weighted integration for variable continuous discharge | discharge_volume; concentration; sampling_period; unit_conversion | Pollutant-specific mass by receiving compartment | `eu-2022-2508-textiles-bat` |
 | `calc_production_mix` | A dataset intentionally representing multiple measured campaigns | production_mix_value = sum(campaign_value * conforming_output_mass) / sum(conforming_output_mass), only after campaign-level fibre, route and treatment qualifiers remain available | campaign_value; conforming_output_mass; route_id; fibre_type; treatment_flags | Disclosed production-weighted mix | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

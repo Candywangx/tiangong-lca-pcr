@@ -350,7 +350,7 @@ sync_with: pcr.en-US.md
 
 计量依据　实测验收织物产出。
 
-验布后直接出售取 `inspected_fabric_output`。继续加工时，按实际末道工序选取 `pretreated_fabric_output`、`coloured_fabric_output` 或 `finished_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：含棉重量低于85%的、主要或仅仅与人造纤维混纺的棉机织织物 `a8f7d2d4-e619-4ae6-8f76-0557229851b7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -873,8 +873,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -899,6 +897,8 @@ sync_with: pcr.en-US.md
 | `calc_rule_5` | 能源 | 仅为附加汇总指标把各载能体换算成 MJ；保留原始电力、燃料、蒸汽、热量和换算因子 | kWh 电力；燃料质量/体积和热值；蒸汽或热量 | 各载能体量及 MJ/kg 过程产出 | eu-textiles-bat-2022 |
 | `calc_rule_6` | 废水污染负荷 | 污染负荷=代表性浓度×对应排放体积并换算单位；在匹配采样期计算进出水负荷 | 浓度；体积；采样期 | kg 污染物/kg 参考织物 | eu-textiles-bat-2022 |
 | `calc_rule_7` | 纺织质量平衡 | 闭合差=纱线和织物投入+可归属整理增重-可售织物-纺织废物-样品-库存增加；报告相对总纺织投入的未解释差异 | 纺织品投入产出；整理增重；废物；样品；库存变化 | kg 差异及闭合率 | eu-textiles-bat-2022 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 验布后直接出售取 `inspected_fabric_output`。继续加工时，按实际末道工序选取 `pretreated_fabric_output`、`coloured_fabric_output` 或 `finished_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

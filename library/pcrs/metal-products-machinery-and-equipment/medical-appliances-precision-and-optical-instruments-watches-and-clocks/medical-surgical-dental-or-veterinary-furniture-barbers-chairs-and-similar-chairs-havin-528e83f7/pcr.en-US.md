@@ -527,8 +527,6 @@ Output measurement — measured net mass of one quality-released finished item, 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -554,6 +552,7 @@ M is measured for the accepted configuration specified in Section 3. Match the s
 | `calc_process_allocation` | shared utility meters | process exchange per item = corrected reporting-period process quantity × causal allocation share ÷ conforming item count | corrected meter quantity; allocation driver; conforming count | row unit per item |  |
 | `calc_surface_fossil_co2` | direct curing emission | use measured stack mass, or calculate fossil CO2 from metered gas and documented fuel-carbon balance; exclude upstream supply and electricity emissions | stack data or corrected gas volume; fuel carbon content; oxidation basis; allocation driver | kg fossil CO2 per item |  |
 | `calc_mass_balance` | fabrication and surface treatment | reconcile named material inputs with product incorporation, internal return, named waste and documented stock change; investigate unexplained differences | input, return, product, waste and stock-change masses | mass-balance closure and exception record |  |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

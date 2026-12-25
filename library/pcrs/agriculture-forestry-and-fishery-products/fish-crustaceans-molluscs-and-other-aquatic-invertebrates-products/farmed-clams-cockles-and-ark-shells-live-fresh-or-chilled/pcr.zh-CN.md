@@ -49,7 +49,7 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
-产品及交付条件　过程 `landing_site_handling`，输出，产品流，行 `reference_product_output`
+产品及交付条件　经 `landing_site_handling` 后放行取 `reference_product_output`，上岸后直接交付取 `harvested_clams` 中的可售部分。两者均按沥水带壳活重计量。
 
 ## 4. 计量与单位规则
 
@@ -529,7 +529,7 @@ sync_with: pcr.en-US.md
 
 ###### 采收上岸的活蛤（`harvested_clams`）
 
-采收的活蛤上岸并转交上岸点处理。数量取自上岸称重记录。
+上岸活蛤在转入处理或直接放行前称量。直接放行时，核对上岸重量和可售发货重量。
 
 原始记录基准　每生产周期输出。
 
@@ -702,7 +702,7 @@ sync_with: pcr.en-US.md
 
 计量依据　每处理季节的发货活体重量；归一化为 1 kg 参考流。
 
-按上岸点实际发运批次取 `reference_product_output`。上岸直接放行时用 `harvested_clams` 核对沥水后的带壳发运质量，记录剔除量及损耗。放行产品只计一次。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - 流属性/单位：Mass / kg
@@ -810,8 +810,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -842,6 +840,8 @@ sync_with: pcr.en-US.md
 | `cr_electricity_unit_conversion` | 电力行 | 电力 MJ = 电力 kWh x 3.6 | 以 kWh 计量的电量 | 数据集需要能量基准时的电量 |  |
 | `cr_nutrient_balance` | `nutrient_n_exchange`；`nutrient_p_exchange` | 净养分交换 = 肥料养分输入 + 进流水养分 - 收获生物量养分 - 声明的底质滞留；结果为负表示从水体净移除，并须连同计算输入一并披露 | 肥料记录；进流水养分检测；收获生物量养分检测 | 每 kg 参考产品的净氮或净磷交换量 |  |
 | `cr_harvest_mass_closure` | `harvesting`；`landing_site_handling` | 采收质量 = 发货质量 + 分级拒收质量 + 处理环节死亡质量；偏差超过 10% 须在数据包中说明 | 采收产量记录；发货记录；拒收记录 | 核对一致的采收至发货质量闭合 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 纳入 landing_site_handling 时取 reference_product_output 的发货质量。冷藏或经净化的批次必须纳入该工序。上岸后直接交付时，核对剔除量与损耗，取 harvested_clams 中可售部分的沥水带壳活重。每批放行量只计一次。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

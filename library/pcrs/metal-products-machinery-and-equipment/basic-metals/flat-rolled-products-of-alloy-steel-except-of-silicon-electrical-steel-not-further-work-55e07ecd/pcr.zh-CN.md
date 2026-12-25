@@ -748,8 +748,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -776,6 +774,7 @@ sync_with: pcr.en-US.md
 | convert_electricity_kwh_to_mj | 所有电力行 | 报告 MJ = 实测 kWh * 3.6 | 原始 kWh；电表标识 | 以 MJ 表示的电力，并保留原始 kWh |  |
 | reconcile_process_steel_mass | 各前景过程 | 钢投入 + 期初在制品 = 合格钢输出 + 钢废料 + 其他实测含钢输出 + 期末在制品；调查并披露残差 | 对应过程的材料质量协议 | 经核对的质量平衡及残差 | `worldsteel-lci-methodology-2017` |
 | calculate_stack_mass | 采用浓度数据时的 HCl、NOx 和 CO 排放 | 排放质量 = 有效浓度 * 标准化干烟气体积，适用时修正到声明的氧和湿度基准 | 浓度；烟气体积；时间；氧；湿度；监测 QA | 排放物种 kg | `ec-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

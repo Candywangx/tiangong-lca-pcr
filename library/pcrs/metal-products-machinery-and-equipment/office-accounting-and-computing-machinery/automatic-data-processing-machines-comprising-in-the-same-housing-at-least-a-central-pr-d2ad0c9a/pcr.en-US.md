@@ -524,8 +524,6 @@ Source basis — per kg used machine entering treatment.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -550,6 +548,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_external_cooling` | External facility cooling | Allocated external cooling = measured facility cooling for matching interval x declared causal allocation share. Report the driver and sensitivity; exclude internal fans and pumps already captured in device power. | `cp_external_cooling`; `cp_use_lifetime` | kWh or MJ per machine lifetime and per kg reference product | `itu-t-l1410-2024`; `eu-regulation-2019-424` |
 | `calc_lifetime_results` | Result interpretation | Lifetime-normalized result = total burden over declared first life / declared operating years; any second life or refurbishment shall use a separately stated boundary and allocation rather than silently extending the first-life denominator. | `cp_use_lifetime`; `cp_end_of_life` | burden per operating year and per declared lifetime | `itu-t-l1410-2024` |
 | `calc_eol_balance` | End-of-life | Reconcile collected used-machine mass = direct reuse + refurbishment input + recovered material outputs + treatment residues + measured stock change + disclosed residual; route shares shall sum to one. | `cp_end_of_life` | kg, route shares and residual % | `itu-t-l1410-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

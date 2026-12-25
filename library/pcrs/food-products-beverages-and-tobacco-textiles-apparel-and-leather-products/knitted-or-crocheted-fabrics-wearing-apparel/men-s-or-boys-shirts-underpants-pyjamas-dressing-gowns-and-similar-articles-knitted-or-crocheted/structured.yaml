@@ -861,6 +861,15 @@ dataset_production:
       output: "allocated energy by product"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference garment"
@@ -949,7 +958,7 @@ data_sources:
     used_for: "Conditional textile wet-processing decomposition; process-level water, energy, chemical, wastewater, and monitoring records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f810086b72048ea91179a7a1dcede36dac4727789f7e1832eb22e71279660563"
+  source_sha256: "sha256:f23c11f69c396b99a066133d596c75a11fd1c0cc57068b59a5aca3f582b50e26"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5745"
@@ -1048,16 +1057,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37686"
+    - unit_id: "normative_37983"
       family: "validation"
       span:
         start:
-          offset: 37686
-          line: 709
+          offset: 37983
+          line: 708
           column: 1
         end:
-          offset: 39466
-          line: 722
+          offset: 39763
+          line: 721
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | Reference identity | Fail unless the reference row is public Product flow `833dd94b-bf2a-4273-99a9-e6bb3c59dedc`, exact CPC path 2>28>282>2822>28222, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and kg. | `un-cpc-3-0` |\n| `validation_rule_2` | Product scope | Fail for a product outside men's or boys' CPC 28222 knitted or crocheted shirts, underpants, pyjamas, dressing gowns, and similar articles. | `un-cpc-3-0` |\n| `validation_rule_3` | Required processes | Fail if cutting, assembly, or final inspection and packaging is absent; require an explicit applicability decision for garment wet finishing. | `epd-international-pcr-2024-03-apparel` |\n| `validation_rule_4` | Atomic exchanges | Fail if a card combines materials, utilities, chemicals, packaging, wastes, or emissions, or if its selected flow is a selector instruction. | `eu-pef-2021`; `eu-textiles-bat-2022` |\n| `validation_rule_5` | Quantities | Fail if any inventory amount is an AI estimate, unsupported default, or untraceable value instead of a foreground record or calculation from such records. | `eu-pef-2021` |\n| `validation_rule_6` | Conditional wet finishing | When wet finishing applies, fail if supplied water, electricity, applicable steam, each used recipe chemical, garment output, or wastewater is missing. | `eu-textiles-bat-2022` |\n| `validation_rule_7` | UUID control | Fail publication of any non-reference UUID unless that exact row has passed both hybrid discovery and state-100 deterministic direct read. | |\n| `validation_rule_8` | Bilingual alignment | Fail if English and Chinese differ in ordered process_id, row_id, rule_id, source_id, controlled token, or UUID. | |\n\n"
       headings:
@@ -1076,12 +1085,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37686
-              line: 709
+              offset: 37983
+              line: 708
               column: 1
             end:
-              offset: 37708
-              line: 709
+              offset: 38005
+              line: 708
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1204,106 +1213,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 37781
-          line: 713
+          offset: 38078
+          line: 712
           column: 1
         end:
-          offset: 38024
-          line: 713
+          offset: 38321
+          line: 712
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 38025
-          line: 714
+          offset: 38322
+          line: 713
           column: 1
         end:
-          offset: 38221
-          line: 714
+          offset: 38518
+          line: 713
           column: 197
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 38222
-          line: 715
+          offset: 38519
+          line: 714
           column: 1
         end:
-          offset: 38452
-          line: 715
+          offset: 38749
+          line: 714
           column: 231
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 38453
-          line: 716
+          offset: 38750
+          line: 715
           column: 1
         end:
-          offset: 38678
-          line: 716
+          offset: 38975
+          line: 715
           column: 226
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 38679
-          line: 717
+          offset: 38976
+          line: 716
           column: 1
         end:
-          offset: 38888
-          line: 717
+          offset: 39185
+          line: 716
           column: 210
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 38889
-          line: 718
+          offset: 39186
+          line: 717
           column: 1
         end:
-          offset: 39119
-          line: 718
+          offset: 39416
+          line: 717
           column: 231
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 39120
-          line: 719
+          offset: 39417
+          line: 718
           column: 1
         end:
-          offset: 39301
-          line: 719
+          offset: 39598
+          line: 718
           column: 182
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 39302
-          line: 720
+          offset: 39599
+          line: 719
           column: 1
         end:
-          offset: 39464
-          line: 720
+          offset: 39761
+          line: 719
           column: 163
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1344,15 +1353,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37686"
+      unit_id: "normative_37983"
       source_span:
         start:
-          offset: 37686
-          line: 709
+          offset: 37983
+          line: 708
           column: 1
         end:
-          offset: 37708
-          line: 709
+          offset: 38005
+          line: 708
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1361,5 +1370,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f810086b72048ea91179a7a1dcede36dac4727789f7e1832eb22e71279660563"
-  generated_content_sha256: "sha256:2c279d2c563bce7ad036c2466a0abd97561f5df5359e80fdda3ac91e60cb8cb0"
+    sha256: "sha256:f23c11f69c396b99a066133d596c75a11fd1c0cc57068b59a5aca3f582b50e26"
+  generated_content_sha256: "sha256:0fe58419a78bf688b5baf6649c7c525cfcbcc6ad6b2ea51c730cdc0607e2fb98"

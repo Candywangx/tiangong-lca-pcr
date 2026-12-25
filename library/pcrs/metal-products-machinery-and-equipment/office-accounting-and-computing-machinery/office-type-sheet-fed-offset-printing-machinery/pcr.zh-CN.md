@@ -300,8 +300,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -313,7 +311,7 @@ sync_with: pcr.en-US.md
 | `cp_packaging_mass_records` | final_assembly_test_pack | 瓦楞纸箱、实木托盘和聚乙烯拉伸膜 | 包装清单、领用和实测质量记录 | 组件编号；材料；件数；单件质量；重复使用状态；包装设计修订版；机器编号 | 按批准的包装清单分别记录各包装组件，并用经校准秤验证单件质量。汇总每台已包装合格机器的各原子包装组件装入质量 | kg | 每次包装设计修订及每个生产批次 | 声明生产期内使用的包装设计 | 范围内全部包装工位 | 每个参考流 | 包装规格；供应商记录；秤校准；设计修订版 |
 | `cp_waste_mass_records` | final_assembly_test_pack | 废纸和废油墨 | 废物容器和转移记录 | 废物编号；毛质量；皮重；净质量；污染；危险代码；去向；批次编号 | 分别称量每种废物流，并将共用容器核对至覆盖生产批次。按原子废物流汇总净质量，并用声明的物理驱动因子除以合格机器数 | kg | 每次废物转移，按批次或月核对 | 与所代表生产相同的期间 | 范围内全部装配、测试和包装区域 | 每个参考流 | 秤校准；转移联单；处理接收；核对记录 |
 | `cp_reference_product_mass` | final_assembly_test_pack | 合格完整机器 | 最终检验和净质量记录 | 序列号；型号；配置；净质量；包装质量；验收状态；放行日期 | 在安装运输包装前称量完整机器，或采用经审计的配置质量平衡 | kg | 每种配置及物料清单变更时 | 声明期间生产的配置 | 范围内全部最终放行工位 | 使用每种代表性合格配置的实测或经审计净质量 | 秤校准；签字检验记录；物料清单修订版；包装排除核查 |
-| `cp_accepted_unit_mass` | `final_assembly_test_pack` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
+| `cp_accepted_unit_mass` | `final_assembly_test_pack` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或经审核的验收配置质量平衡记录核实验收质量。 |
 
 ### 计算规则
 
@@ -323,6 +321,7 @@ sync_with: pcr.en-US.md
 | `calc_consumable_net` | lubricating_oil; planographic_printing_ink | net_consumed_mass = issued_mass - uncontaminated_returned_mass | 领用质量；未污染退回质量；合格机器数量 | 每台合格完整机器消耗的 kg |  |
 | `calc_test_paper_mass` | uncoated_woodfree_paper | 无法直接称量时，paper_mass_kg = sheet_count × length_m × width_m × grammage_g_per_m2 / 1000 | 张数；长度；宽度；定量 | 每台合格完整机器送纸的 kg |  |
 | `calc_waste_net_mass` | waste_paper; waste_ink | net_waste_mass = gross_container_mass - tare_mass | 毛质量；皮重；流身份；合格机器数量 | 每台合格完整机器的废物 kg |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

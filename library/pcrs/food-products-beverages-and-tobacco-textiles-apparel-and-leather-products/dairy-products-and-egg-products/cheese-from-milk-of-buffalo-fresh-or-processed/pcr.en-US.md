@@ -570,6 +570,8 @@ Calculate direct refrigerant emissions from verified additions, recoveries, stoc
 
 ###### Factory-gate reference cheese (`reference_cheese_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 This is the declared fresh/unripened, ripened, or processed buffalo-milk cheese released at the factory gate on the net cheese mass basis.
 
 Output measurement — measured net released product mass; normalize all inventory to 1 kg.
@@ -664,8 +666,6 @@ Record measured or calculated elementary emissions from boilers, refrigeration, 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -699,6 +699,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_utility_allocation` | common utilities | attributable utility = measured process use; for unmetered residuals, apply a disclosed causal driver over the same period and retain both facility total and allocation denominator | meters; invoices; operating driver; product output | utility by process and product | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_refrigerant_loss` | refrigeration systems | loss by refrigerant = opening stock + additions + received transfers - closing stock - recovered quantity - outgoing transfers, reconciled with service events | refrigerant stock and service records | kg direct emission by refrigerant | `eu-pef-2021` |
 | `calc_wastewater_load` | wastewater | pollutant load shall be calculated from temporally matched discharge flow and measured concentration using the documented sampling and aggregation method; do not substitute a cheese quality or facility benchmark | flow; concentration; sampling interval | kg pollutant by reporting period | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use reference_cheese_output for release after packing or storage. For earlier release use the saleable net mass from the last applicable step, primary_cheese_output, ripened_brined_cheese or processed_cheese_output. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

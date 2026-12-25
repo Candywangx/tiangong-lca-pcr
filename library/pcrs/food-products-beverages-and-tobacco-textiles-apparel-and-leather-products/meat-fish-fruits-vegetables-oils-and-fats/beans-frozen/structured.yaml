@@ -915,6 +915,15 @@ dataset_production:
       output: "kWh storage electricity per reference flow and declared duration"
       source_ids:
         - codex-cxc-8-1976
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "product and reference flow"
@@ -1020,7 +1029,7 @@ data_sources:
     used_for: "reference normalization, process mass-balance calculations, internal-loop accounting, and QA reconciliation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ae52dc17d6903a58b3196371da652f349c20655801c19c516e24ef253a6dfb23"
+  source_sha256: "sha256:ece579162ab16194c1499a3af1c6f34687f278ee688baa69803758d7dbf57b26"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5764"
@@ -1119,16 +1128,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45365"
+    - unit_id: "normative_45662"
       family: "validation"
       span:
         start:
-          offset: 45365
-          line: 741
+          offset: 45662
+          line: 740
           column: 1
         end:
-          offset: 47887
-          line: 754
+          offset: 48184
+          line: 753
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_identity` | reference flow | The reference product UUID must be `d6a6b877-75b8-48c5-b219-857c70de3e3d`, the flow property UUID must be `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit-group UUID must be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the normalized reference amount must equal 1 kg net frozen beans. |  |\n| `vr_scope_qualifiers` | product identity | Reject the data package as incomplete when species or commercial type, pod or seed form, cut style, blanching status, additives, freezing technology, packaging format, facility gate, production period, storage duration, or product-temperature basis is missing. | `codex-cxs-320-2015`; `usda-frozen-green-wax-beans-1996`; `usda-frozen-lima-beans-2013` |\n| `vr_process_completeness` | process inventory | Require all four declared foreground processes and require explicit zero, not-applicable, or exclusion evidence for every prescribed flow that does not occur. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `vr_temperature_condition` | quick freezing and in-plant cold chain | Require evidence that the thermal centre reached -18 °C or colder after stabilization and that frozen storage was maintained at -18 °C or colder subject to declared permitted tolerances; flag undocumented excursions as nonconforming. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `vr_mass_balance` | each process and total foreground | Require documented input-output reconciliation for each stage and the total foreground; fail validation when a material residual is neither corrected nor explained. | `mass-balance-identity` |\n| `vr_allocation_disclosure` | shared utilities and co-products | Require the allocation hierarchy, driver, allocation factors, co-product treatment, price period when used, and sensitivity result to be present and internally consistent. | `iso-14044-2006` |\n| `vr_no_double_counting` | utilities, refrigerant, internal recycling, and waste treatment | Ensure that purchased heat and on-site fuel, refrigerant make-up and direct loss, internal recycling and make-up, and foreground treatment and provider treatment are not counted twice. | `mass-balance-identity`; `iso-14044-2006` |\n| `vr_data_coverage` | foreground records | Require declared temporal, site, line, and shift coverage plus calibration evidence and a documented treatment for missing records before the dataset is used as reviewed background data. | `codex-cxc-8-1976` |\n\n"
       headings:
@@ -1147,12 +1156,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45365
-              line: 741
+              offset: 45662
+              line: 740
               column: 1
             end:
-              offset: 45387
-              line: 741
+              offset: 45684
+              line: 740
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1288,106 +1297,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 45460
-          line: 745
+          offset: 45757
+          line: 744
           column: 1
         end:
-          offset: 45793
-          line: 745
+          offset: 46090
+          line: 744
           column: 334
     - pointer: "/validation_rules/1"
       rule_id: "vr_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 45794
-          line: 746
+          offset: 46091
+          line: 745
           column: 1
         end:
-          offset: 46191
-          line: 746
+          offset: 46488
+          line: 745
           column: 398
     - pointer: "/validation_rules/2"
       rule_id: "vr_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 46192
-          line: 747
+          offset: 46489
+          line: 746
           column: 1
         end:
-          offset: 46445
-          line: 747
+          offset: 46742
+          line: 746
           column: 254
     - pointer: "/validation_rules/3"
       rule_id: "vr_temperature_condition"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 46446
-          line: 748
+          offset: 46743
+          line: 747
           column: 1
         end:
-          offset: 46796
-          line: 748
+          offset: 47093
+          line: 747
           column: 351
     - pointer: "/validation_rules/4"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 46797
-          line: 749
+          offset: 47094
+          line: 748
           column: 1
         end:
-          offset: 47047
-          line: 749
+          offset: 47344
+          line: 748
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "vr_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 47048
-          line: 750
+          offset: 47345
+          line: 749
           column: 1
         end:
-          offset: 47306
-          line: 750
+          offset: 47603
+          line: 749
           column: 259
     - pointer: "/validation_rules/6"
       rule_id: "vr_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 47307
-          line: 751
+          offset: 47604
+          line: 750
           column: 1
         end:
-          offset: 47631
-          line: 751
+          offset: 47928
+          line: 750
           column: 325
     - pointer: "/validation_rules/7"
       rule_id: "vr_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 47632
-          line: 752
+          offset: 47929
+          line: 751
           column: 1
         end:
-          offset: 47885
-          line: 752
+          offset: 48182
+          line: 751
           column: 254
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1428,15 +1437,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45365"
+      unit_id: "normative_45662"
       source_span:
         start:
-          offset: 45365
-          line: 741
+          offset: 45662
+          line: 740
           column: 1
         end:
-          offset: 45387
-          line: 741
+          offset: 45684
+          line: 740
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1445,5 +1454,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ae52dc17d6903a58b3196371da652f349c20655801c19c516e24ef253a6dfb23"
-  generated_content_sha256: "sha256:a1341c79c47c5e49db8a362711d57e21a16c20a7580dd0d1de50802ef4fdbdb1"
+    sha256: "sha256:ece579162ab16194c1499a3af1c6f34687f278ee688baa69803758d7dbf57b26"
+  generated_content_sha256: "sha256:2fca9adb60a1e65e41d7634c9205523207e893aec70e05b23c0661ef9ed5bbac"

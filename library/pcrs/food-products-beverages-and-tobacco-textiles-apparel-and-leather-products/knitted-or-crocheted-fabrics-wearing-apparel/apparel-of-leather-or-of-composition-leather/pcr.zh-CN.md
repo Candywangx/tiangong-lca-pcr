@@ -1206,8 +1206,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1239,6 +1237,7 @@ sync_with: pcr.en-US.md
 | `cr_fossil_co2` | 每种场内化石燃料 | 化石 CO2 = 燃料量 × 有记录碳含量 × 有记录氧化分数 × 44/12；按燃料计算后才汇总相同化石 CO2 | 燃料量；碳含量；氧化分数 | 排入空气的 kg 化石 CO2 | `ec-pef-method-2021` |
 | `cr_refrigerant_loss` | R-410A 制冷系统 | R-410A 损失 = 期初库存 + 补充 − 移出 − 期末库存，并调整有记录库存转移；仅分配服务声明场址过程的设备 | 钢瓶和设备库存；维修补充和移出；分配驱动因子 | 排入空气的 kg R-410A | `ec-pef-method-2021` |
 | `cr_steam_energy` | 购入饱和蒸汽 | 交付能量 = 计量蒸汽质量 ×（供应条件蒸汽焓 − 返回冷凝水焓）；保留供应方热力学依据 | 蒸汽质量；压力或温度；冷凝水回流及状态 | MJ 交付蒸汽 | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

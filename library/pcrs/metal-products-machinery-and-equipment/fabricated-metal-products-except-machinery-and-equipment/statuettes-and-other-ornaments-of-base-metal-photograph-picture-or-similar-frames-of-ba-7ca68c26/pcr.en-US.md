@@ -90,7 +90,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Carbon steel sheet
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -107,7 +107,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -124,7 +124,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Brass plate and strip `fff74890-cdbb-4184-84cc-b2d90582b28f`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -141,7 +141,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -162,7 +162,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Formed base-metal sheet component
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -183,7 +183,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -200,7 +200,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -217,7 +217,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Brass scrap
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -240,7 +240,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Zinc alloy ingot
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -257,7 +257,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -274,7 +274,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -295,7 +295,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Cast base-metal component
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -316,7 +316,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: zinc scrap `b1629e09-83ea-4027-aab4-3a02406fac02`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -337,7 +337,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -360,7 +360,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Formed base-metal component
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -377,7 +377,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -394,7 +394,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -411,7 +411,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -428,7 +428,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Powder Coating `0c581697-0eed-4b86-a070-b94966eb7344`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -449,7 +449,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Finished base-metal component
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -470,7 +470,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Powder coating waste `9aa53a82-5462-400e-9096-efab7718201f`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -487,7 +487,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Waste Alkaline Liquor `ce738ef0-a711-4650-a38b-34479efd7559`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -510,7 +510,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Finished base-metal component
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -527,7 +527,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Silver mirror `649a8d8c-ee6e-466e-8252-3a4bb54e6fa9`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -544,7 +544,7 @@ Source basis — 1 kg process output.
 
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Measure and normalize to 1 kg process output.
+- Amount rule: Measure per kg of process output first, then use actual process throughput and net finished mass to report per kg of finished product as specified in Section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -580,8 +580,6 @@ First subdivide by product family and route. If impracticable, use documented sy
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -594,6 +592,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | --- | --- | --- | --- | --- | --- |
 | calc_normalize | every row | reporting-period exchange / conforming process output mass | exchange; output mass | amount per kg output |  |
 | calc_balance | each process | metal inputs = product metal + scrap + measured losses, adjusted for stock change | mass records | residual |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

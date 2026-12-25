@@ -381,8 +381,6 @@ Output measurement — fixed reference amount of 1 kg of conforming covered part
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -399,6 +397,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cr_net_consumption` | purchased products | Net consumption = purchases or issues + opening inventory - closing inventory - documented returns | transactions and inventories for one scope and period | net boundary-crossing quantity | eu-pef-method-2021 |
 | `cr_reference_normalization` | variable inventory rows | Normalized amount = attributable net quantity / net conforming-part mass for the same scope and period | net quantity, conforming mass, allocation driver if needed | amount per kg reference flow or process output | eu-pef-method-2021 |
 | `cr_scrap_reconciliation` | machining material balance | Reconcile metal input with conforming output, scrap, rejects, rework transfers, and inventory changes; investigate unexplained imbalance. | metal input, output, scrap, rejects, rework, inventories | documented mass balance and residual | us-epa-fabricated-metal-products-1995 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -1890,6 +1890,15 @@ dataset_production:
       output: "Exchange amount per 1 kg reference product"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -2005,7 +2014,7 @@ data_sources:
     used_for: "Footwear BOM, manufacturing loss, packaging, and process-data structure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a2a8e2a412ce81366d78ac4348ede70bc59111acc760ce251d05aa27d17cfa33"
+  source_sha256: "sha256:cbaee6aebde0e647c63d788e54a68f84f520d7c88e4e35ed69b5607e8bda6b0e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6098"
@@ -2104,16 +2113,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_92917"
+    - unit_id: "normative_93214"
       family: "validation"
       span:
         start:
-          offset: 92917
-          line: 1549
+          offset: 93214
+          line: 1548
           column: 1
         end:
-          offset: 95905
-          line: 1566
+          offset: 96202
+          line: 1565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Reject a dataset unless the output is exactly 1 kg, uses flow `3fb395b7-1901-4a81-8b89-b8300bd9134e`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, kg, and all required qualifiers are declared. | `un-cpc-v3-2025` |\n| `validate_scope` | Product identity | Reject footwear outside CPC 29420 or without a declared tennis, basketball, gym, training, or similar athletic function. | `un-cpc-v3-2025` |\n| `validate_atomic_inventory` | Inventory rows | Reject any row combining materials, components, chemicals, energy carriers, refrigerants, packaging, wastes, or emissions; every selected flow shall denote one specific exchange. | `eu-pef-2021` |\n| `validate_bom_loss` | Materials and components | Require product-specific BOM mass, returned stock, conforming output, material-specific loss, rejects, and stock change to reconcile for every included process. | `af-pefcr-2025` |\n| `validate_adhesives_and_solvents` | Bonding | Require waterborne polyurethane dispersion, polyurethane resin, ethyl acetate, chlorinated polyolefin primer, acetone, residues, and solvent emissions as separate rows when used; add a separate atomic row for any other actual formulation or substance. | `af-pefcr-2025`; `eu-pef-2021` |\n| `validate_energy_routes` | Manufacturing energy | Require stage-specific electricity and separate purchased steam, supplied hot water, natural gas, and LPG rows whenever used; prohibit a combined heat or fuel exchange. | `eu-pef-2021` |\n| `validate_refrigerants` | Cooling systems | Require separate product-input and air-emission rows for every refrigerant actually present; R-134a rows may be not applicable only with equipment and service-log evidence. | `eu-pef-2021` |\n| `validate_direct_emissions` | Air emissions | Require ethyl acetate, acetone, R-134a, natural-gas fossil CO2, and LPG fossil CO2 as separate species and process rows when applicable. | `eu-pef-2021` |\n| `validate_packaging` | Packaging | Require tissue paper, shoe box, shipping carton, LDPE bag, paper label, and their material-specific wastes as separate rows when used, and exclude removable packaging from net reference mass. | `af-pefcr-2025` |\n| `validate_supplier_components` | Purchased components | Require a matching supplier dataset for each purchased upper, midsole, outsole, sockliner, or molded component and omit only the exact on-site operation covered upstream. | `af-pefcr-2025`; `eu-pef-2021` |\n| `validate_no_reasoned_ranges` | Amounts | Reject undocumented default quantities and AI-generated numeric ranges; use foreground records or documented calculations. | `eu-pef-2021` |\n| `validate_sources_and_protocols` | Evidence links | Require every source id and collection protocol referenced by an inventory row or rule to resolve to a declared source or protocol. | `eu-pef-2021` |\n\n"
       headings:
@@ -2132,12 +2141,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 92917
-              line: 1549
+              offset: 93214
+              line: 1548
               column: 1
             end:
-              offset: 92939
-              line: 1549
+              offset: 93236
+              line: 1548
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2273,158 +2282,158 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 93009
-          line: 1553
+          offset: 93306
+          line: 1552
           column: 1
         end:
-          offset: 93327
-          line: 1553
+          offset: 93624
+          line: 1552
           column: 319
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 93328
-          line: 1554
+          offset: 93625
+          line: 1553
           column: 1
         end:
-          offset: 93509
-          line: 1554
+          offset: 93806
+          line: 1553
           column: 182
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 93510
-          line: 1555
+          offset: 93807
+          line: 1554
           column: 1
         end:
-          offset: 93755
-          line: 1555
+          offset: 94052
+          line: 1554
           column: 246
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_loss"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 93756
-          line: 1556
+          offset: 94053
+          line: 1555
           column: 1
         end:
-          offset: 93987
-          line: 1556
+          offset: 94284
+          line: 1555
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validate_adhesives_and_solvents"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 93988
-          line: 1557
+          offset: 94285
+          line: 1556
           column: 1
         end:
-          offset: 94322
-          line: 1557
+          offset: 94619
+          line: 1556
           column: 335
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_routes"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 94323
-          line: 1558
+          offset: 94620
+          line: 1557
           column: 1
         end:
-          offset: 94561
-          line: 1558
+          offset: 94858
+          line: 1557
           column: 239
     - pointer: "/validation_rules/6"
       rule_id: "validate_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 94562
-          line: 1559
+          offset: 94859
+          line: 1558
           column: 1
         end:
-          offset: 94798
-          line: 1559
+          offset: 95095
+          line: 1558
           column: 237
     - pointer: "/validation_rules/7"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 94799
-          line: 1560
+          offset: 95096
+          line: 1559
           column: 1
         end:
-          offset: 95001
-          line: 1560
+          offset: 95298
+          line: 1559
           column: 203
     - pointer: "/validation_rules/8"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 95002
-          line: 1561
+          offset: 95299
+          line: 1560
           column: 1
         end:
-          offset: 95250
-          line: 1561
+          offset: 95547
+          line: 1560
           column: 249
     - pointer: "/validation_rules/9"
       rule_id: "validate_supplier_components"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 95251
-          line: 1562
+          offset: 95548
+          line: 1561
           column: 1
         end:
-          offset: 95514
-          line: 1562
+          offset: 95811
+          line: 1561
           column: 264
     - pointer: "/validation_rules/10"
       rule_id: "validate_no_reasoned_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 95515
-          line: 1563
+          offset: 95812
+          line: 1562
           column: 1
         end:
-          offset: 95699
-          line: 1563
+          offset: 95996
+          line: 1562
           column: 185
     - pointer: "/validation_rules/11"
       rule_id: "validate_sources_and_protocols"
       identity_kind: "explicit"
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 95700
-          line: 1564
+          offset: 95997
+          line: 1563
           column: 1
         end:
-          offset: 95903
-          line: 1564
+          offset: 96200
+          line: 1563
           column: 204
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2465,15 +2474,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_92917"
+      unit_id: "normative_93214"
       source_span:
         start:
-          offset: 92917
-          line: 1549
+          offset: 93214
+          line: 1548
           column: 1
         end:
-          offset: 92939
-          line: 1549
+          offset: 93236
+          line: 1548
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2482,5 +2491,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a2a8e2a412ce81366d78ac4348ede70bc59111acc760ce251d05aa27d17cfa33"
-  generated_content_sha256: "sha256:ceb717ec0fe57ef72d1b1d3208cdd0850fdc4ac3360cd4207b346c216e3596cb"
+    sha256: "sha256:cbaee6aebde0e647c63d788e54a68f84f520d7c88e4e35ed69b5607e8bda6b0e"
+  generated_content_sha256: "sha256:5828c9f1e0afc3003644c4c7f1d27e7e6c29568ee991e591cf991712fa28a046"

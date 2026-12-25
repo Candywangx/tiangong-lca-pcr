@@ -698,8 +698,6 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -720,6 +718,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 | `calc_shared_utility_allocation` | 共享公用工程仪表 | 优先采用直接分表；否则采用设备功率乘运行时间等实测因果驱动因子，并记录未分配基荷。 | meter total; submeter values; equipment power; operating time; throughput | 产品和过程特定的公用工程数量 | `iso-14044-2006` |
 | `calc_direct_emissions` | 直接空气和水排放 | 使用经验证的设施测量，或根据采集的浓度、流量、运行时间、碳平衡或质量平衡进行有记录的计算。不得把 AP-42 因子作为产品默认值。 | measured concentration; standardized gas or water flow; operating time; collected material and carbon records | 按污染物区分的直接排放 | `us-epa-ap42-yeast-1995`; `iso-14044-2006` |
 | `calc_packaging_normalization` | 包装 | 每参考流包装 = 核对后的投放市场包装部件质量除以发运的合格产品净质量。 | packaging component counts and masses; net dispatched product mass; rejects and returns | 每 1 kg 产品净质量的包装部件 kg 数 | `eu-commission-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

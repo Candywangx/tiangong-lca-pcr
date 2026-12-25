@@ -631,8 +631,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -652,6 +650,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_combustion_emissions` | 热处理化石 CO2、氮氧化物和一氧化碳 | 优先采用直接积分监测质量。否则浓度法质量 = 干标浓度 × 干标烟气体积并换算单位；化石 CO2 也可采用校正非 CO2 碳后的有文件依据燃料碳平衡。 | 浓度；烟气流量；时间；参考条件；适用的燃料碳；受处理产出质量 | 每 1,000 kg 受处理合格产品的污染物 kg | eu-2022-2110-fmp-bat |
 | `calc_shipment_component_mass` | 护丝器和软木垫木 | 交付质量 = 件数 × 经核实平均单件质量；组件设计或材料变化时重新称量 | 件数；抽样单件质量；退料件数 | 每 1,000 kg 参考产品的交付材料 kg | api-5ct-11 |
 | `calc_mass_reconciliation` | 主要钢质投入和含铁产出 | 核对期初库存 + 采购钢卷 + 其他已纳入钢质组件与期末库存 + 合格产品钢质量 + 外运废钢 + 有记录库存变化。说明未解决差额，不得强制闭合。 | 钢卷和接箍投入；库存变化；合格产品；废钢；内部转移 | 有文件依据的钢质量平衡差额 | cbsa-octg3-2021, jfe-speciality-pipe-tube |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

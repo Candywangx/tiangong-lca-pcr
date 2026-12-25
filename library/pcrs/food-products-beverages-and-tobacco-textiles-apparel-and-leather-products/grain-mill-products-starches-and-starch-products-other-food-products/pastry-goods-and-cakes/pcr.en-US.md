@@ -756,8 +756,6 @@ Source basis — per 1 kg net saleable product for the declared onsite storage d
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -781,6 +779,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_water_balance` | Recipe, cleaning, and wastewater | Reconcile incoming water with water retained in product, evaporation, wastewater, and other documented outlets; do not infer cleaning water from recipe water | Water meters; recipe water; product moisture; wastewater; evaporation estimate | Water-use and wastewater intensity with residual | `eu-fdm-bref-2019` |
 | `calc_yeast_baking_voc` | Yeast-raised baked products within EPA scope | VOC EF [lb VOC/short ton baked product] = 0.95 × Yi + 0.195 × ti - 0.51 × S - 0.86 × ts + 1.90; convert to kg/kg and multiply by product output. Yi and S are initial and spike baker's yeast percentages; ti and ts are their action times in hours. | Product applicability; Yi; ti; S; ts; baked-product mass | Product-specific oven VOC to air | `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992` |
 | `calc_refrigerant_loss` | Controlled storage | Refrigerant loss = opening inventory + purchases/recharge - closing inventory - recovered/transferred mass, allocated to represented product by documented causal storage driver | Refrigerant inventory and service records; allocation driver | kg refrigerant emitted per kg product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

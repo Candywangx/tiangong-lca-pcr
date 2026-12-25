@@ -843,6 +843,15 @@ dataset_production:
       output: "allocated foreground inventory by product"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and incoming beans"
@@ -943,7 +952,7 @@ data_sources:
     used_for: "LCI goal and scope, system-boundary links, recursive input treatment, allocation hierarchy, documentation, reporting, and sensitivity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:efae775e77db6d2274817dbccc151e9f90018ae806357322b6f7423ea6cac1ab"
+  source_sha256: "sha256:0c9bb917bd708300d4f0286688c782d7f4a59cd93e80e53e1bc21f0d508af2cf"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5722"
@@ -1042,16 +1051,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42243"
+    - unit_id: "normative_42540"
       family: "validation"
       span:
         start:
-          offset: 42243
-          line: 678
+          offset: 42540
+          line: 677
           column: 1
         end:
-          offset: 44880
-          line: 694
+          offset: 45177
+          line: 693
           column: 1
       markdown: "## 9. Validation Rules\n\nValidate a foreground data package against the following rules:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | The output must use product flow `e1ec238e-9181-4fd3-912e-a88b4a45ad56`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Mass unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, normalized to exactly 1 kg net finished product. | |\n| `val_required_qualifiers` | Dataset metadata | Bean type, incoming state, recipe or packing medium, preservation route, net-content basis, solid or drained fraction when relevant, container type, market state, geography, and production period must be declared. | `codex-cxs-297-2009`; `codex-cxc-23-1979` |\n| `val_process_completeness` | Process inventory | Every required process and every applicable conditional process must be represented; any omitted conditional process must have a documented non-applicability reason. | |\n| `val_packaging_separation` | Reference amount and packaging inventory | Primary, secondary, and tertiary packaging mass must not be included in the 1 kg net reference amount and must remain explicit inventory inputs when used. | |\n| `val_mass_water_energy_balance` | Foreground calculations | Mass balance, water balance, carrier-specific energy reconciliation, and released-product reconciliation must be calculated, and material unexplained differences must be investigated and disclosed. | `eu-2019-2031-fdm-bat` |\n| `val_preservation_record` | Preservation process | The declared route must have contemporaneous critical-factor records and deviation disposition; applicable low-acid or acidified low-acid hermetically sealed products must demonstrate conformity with the authorized scheduled process. | `codex-cxc-23-1979`; `us-ecfr-21-cfr-113` |\n| `val_canned_fill_check` | Canned vegetable variants within CXS 297-2009 scope | For non-vacuum canned variants claiming conformity with CXS 297-2009, verify container fill against the standard's minimum-fill requirement and record drained weight where the applicable annex requires it. | `codex-cxs-297-2009` |\n| `val_allocation_disclosure` | Multi-output operations | The allocation hierarchy, selected basis, quantities, co-product status, recovery treatment, and any sensitivity analysis must be present and arithmetically consistent. | `iso-14044-2006` |\n| `val_estimate_status` | Provisional ranges | A reasoned-estimate range may only screen or initialize data; validation must flag use of a range midpoint as a foreground value and any publication-critical range lacking reviewed evidence. | |\n\n"
       headings:
@@ -1070,12 +1079,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42243
-              line: 678
+              offset: 42540
+              line: 677
               column: 1
             end:
-              offset: 42265
-              line: 678
+              offset: 42562
+              line: 677
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1211,119 +1220,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 42403
-          line: 684
+          offset: 42700
+          line: 683
           column: 1
         end:
-          offset: 42692
-          line: 684
+          offset: 42989
+          line: 683
           column: 290
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 42693
-          line: 685
+          offset: 42990
+          line: 684
           column: 1
         end:
-          offset: 43001
-          line: 685
+          offset: 43298
+          line: 684
           column: 309
     - pointer: "/validation_rules/2"
       rule_id: "val_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 43002
-          line: 686
+          offset: 43299
+          line: 685
           column: 1
         end:
-          offset: 43222
-          line: 686
+          offset: 43519
+          line: 685
           column: 221
     - pointer: "/validation_rules/3"
       rule_id: "val_packaging_separation"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 43223
-          line: 687
+          offset: 43520
+          line: 686
           column: 1
         end:
-          offset: 43455
-          line: 687
+          offset: 43752
+          line: 686
           column: 233
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_water_energy_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 43456
-          line: 688
+          offset: 43753
+          line: 687
           column: 1
         end:
-          offset: 43742
-          line: 688
+          offset: 44039
+          line: 687
           column: 287
     - pointer: "/validation_rules/5"
       rule_id: "val_preservation_record"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 43743
-          line: 689
+          offset: 44040
+          line: 688
           column: 1
         end:
-          offset: 44075
-          line: 689
+          offset: 44372
+          line: 688
           column: 333
     - pointer: "/validation_rules/6"
       rule_id: "val_canned_fill_check"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 44076
-          line: 690
+          offset: 44373
+          line: 689
           column: 1
         end:
-          offset: 44388
-          line: 690
+          offset: 44685
+          line: 689
           column: 313
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 44389
-          line: 691
+          offset: 44686
+          line: 690
           column: 1
         end:
-          offset: 44636
-          line: 691
+          offset: 44933
+          line: 690
           column: 248
     - pointer: "/validation_rules/8"
       rule_id: "val_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 44637
-          line: 692
+          offset: 44934
+          line: 691
           column: 1
         end:
-          offset: 44878
-          line: 692
+          offset: 45175
+          line: 691
           column: 242
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1364,15 +1373,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42243"
+      unit_id: "normative_42540"
       source_span:
         start:
-          offset: 42243
-          line: 678
+          offset: 42540
+          line: 677
           column: 1
         end:
-          offset: 42265
-          line: 678
+          offset: 42562
+          line: 677
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1381,5 +1390,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:efae775e77db6d2274817dbccc151e9f90018ae806357322b6f7423ea6cac1ab"
-  generated_content_sha256: "sha256:671bbad540349d124e387a976066cfb5c14e3e911d26e8a395c0e6a8c60aa3e6"
+    sha256: "sha256:0c9bb917bd708300d4f0286688c782d7f4a59cd93e80e53e1bc21f0d508af2cf"
+  generated_content_sha256: "sha256:1bb34151e4ae14e7a23b24e63e271a34f86b94887eb0e675dee584b78238fb23"

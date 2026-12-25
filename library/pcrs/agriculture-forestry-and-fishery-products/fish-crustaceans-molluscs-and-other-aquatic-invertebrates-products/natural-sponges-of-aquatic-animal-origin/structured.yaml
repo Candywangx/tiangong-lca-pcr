@@ -809,6 +809,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and harvest lot"
@@ -874,7 +891,7 @@ data_sources:
     used_for: "normalization, allocation, landing balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dd1bf07df0a65a687b615549a9ac0690b549683a2d8e19b67fd2d4bd3707a698"
+  source_sha256: "sha256:6f9e0411779e1b051a463c202376fd1caf6a030a93cddee18d94ccce1f575e65"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6695"
@@ -973,15 +990,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44853"
+    - unit_id: "normative_45321"
       family: "validation"
       span:
         start:
-          offset: 44853
+          offset: 45321
           line: 555
           column: 1
         end:
-          offset: 46006
+          offset: 46474
           line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `972e9d63-d123-4b6e-ad97-5b72d0735453` unless a more specific Tiangong natural sponge product flow is documented. | error | Reference flow must use the natural sponges of aquatic animal origin product identity or document a reviewed replacement. |\n| `val_natural_origin` | Product is natural aquatic animal sponge and not synthetic, plastic, shaped manufactured, chemically finished, or composite sponge article. | error | Product identity is outside the natural aquatic animal sponge PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as wet, drained, cleaned, dried, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
@@ -1001,11 +1018,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44853
+              offset: 45321
               line: 555
               column: 1
             end:
-              offset: 44875
+              offset: 45343
               line: 555
               column: 23
           text: "## 9. Validation Rules"
@@ -1116,66 +1133,66 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 44951
+          offset: 45419
           line: 559
           column: 1
         end:
-          offset: 45263
+          offset: 45731
           line: 559
           column: 313
     - pointer: "/validation_rules/1"
       rule_id: "val_natural_origin"
       identity_kind: "explicit"
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 45264
+          offset: 45732
           line: 560
           column: 1
         end:
-          offset: 45513
+          offset: 45981
           line: 560
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 45514
+          offset: 45982
           line: 561
           column: 1
         end:
-          offset: 45679
+          offset: 46147
           line: 561
           column: 166
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 45680
+          offset: 46148
           line: 562
           column: 1
         end:
-          offset: 45827
+          offset: 46295
           line: 562
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 45828
+          offset: 46296
           line: 563
           column: 1
         end:
-          offset: 46004
+          offset: 46472
           line: 563
           column: 177
   diagnostics:
@@ -1217,14 +1234,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44853"
+      unit_id: "normative_45321"
       source_span:
         start:
-          offset: 44853
+          offset: 45321
           line: 555
           column: 1
         end:
-          offset: 44875
+          offset: 45343
           line: 555
           column: 23
 projection_metadata:
@@ -1234,5 +1251,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dd1bf07df0a65a687b615549a9ac0690b549683a2d8e19b67fd2d4bd3707a698"
-  generated_content_sha256: "sha256:7799f266a58e275d76d18713853acd78750a82648fc8f278df308a1d753db419"
+    sha256: "sha256:6f9e0411779e1b051a463c202376fd1caf6a030a93cddee18d94ccce1f575e65"
+  generated_content_sha256: "sha256:29823eab86ec09ea90171fa10494b1e3306be6b00dd9bf3c05576bdcefba8695"

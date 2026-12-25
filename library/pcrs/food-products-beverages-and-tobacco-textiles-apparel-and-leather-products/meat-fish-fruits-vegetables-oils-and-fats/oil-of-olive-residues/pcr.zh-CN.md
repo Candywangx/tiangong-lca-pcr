@@ -575,7 +575,7 @@ sync_with: pcr.en-US.md
 
 计量依据　实测发运净油质量。
 
-散装油取 `storage_oil_output`。包装油取扣除包装的 `packaging_oil_output`。按放行油品等级核对一体化生产和调和环节的转入量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
@@ -930,8 +930,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -951,6 +949,8 @@ sync_with: pcr.en-US.md
 | `exported_pomace_balance` | 脱油橄榄果渣 | 外送脱油果渣 = 脱油果渣总产量 − 现场燃烧质量 − 其他实测内部使用 | 脱油果渣总输出；内部燃料质量；其他内部使用 | kg 外送脱油橄榄果渣 | `alonso-farinas-olive-pomace-oil-lca-2020` |
 | `blend_mass_balance` | 橄榄渣油调和 | 合格调和输出 + 被拒油 + 实测损失 = 精炼橄榄渣油投入 + 初榨橄榄油投入 | 两种油投入；合格输出；被拒输出；实测损失 | 批次质量平衡闭合与组分质量分数 | `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |
 | `packaging_component_mass` | 每个包装组件 | 每 kg 油的组件质量 = 领用组件数量 × 经核验单件质量 / 合格净包装油质量；可复用托盘质量除以经核验复用次数 | 领用数量；单件质量；净油质量；适用时复用次数 | kg 特定组件/kg 净油 | `eu-environmental-footprint-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 散装油取 `storage_oil_output`。包装油取扣除包装的 `packaging_oil_output`。按放行油品等级核对一体化生产和调和环节的转入量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

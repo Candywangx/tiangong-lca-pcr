@@ -204,7 +204,7 @@ Record the accepted net mass of the declared product form at the manufacturing g
 
 Measurement basis — measured accepted net product mass; normalize to 1 kg reference product.
 
-At the manufacturing outlet use `unpackaged_reference_product`. When the boundary includes packaging and dispatch storage use `packaged_reference_product`, excluding packaging mass. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
 - Flow property / unit: Mass / kg
@@ -411,6 +411,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `close_material_balance` | milk-derived materials, ingredients, products, co-products, recovered materials, and losses | compare total input mass on declared bases with total output, recovery, evaporation or removed water, and loss mass; investigate and disclose unexplained imbalance before normalization | `cp_material_balance`; `cp_waste_records` | reviewed lot or campaign mass balance and disclosed residual |  |
 | `calculate_direct_emissions` | direct site emissions not continuously measured | emission by substance and compartment = collected activity quantity multiplied by the documented applicable factor, adjusted only by evidenced control efficiency | `cp_direct_emissions`; `cp_utility_records`; `cp_water_and_wastewater` | kg elementary flow per 1 kg reference product | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |
 | `allocate_shared_inventory` | shared foreground inputs and emissions | apply the declared allocation hierarchy: subdivision first, then a relevant physical relationship, then a justified other relationship; retain numerator, denominator, period, and sensitivity data | process records; co-product quantities; allocation driver records | allocated quantity per 1 kg reference product | `eu-pef-2021-2279` |
+| `calc_route_output` | Reference quantity and route selection | At the manufacturing outlet use `unpackaged_reference_product`. When the boundary includes packaging and dispatch storage use `packaged_reference_product`, excluding packaging mass. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

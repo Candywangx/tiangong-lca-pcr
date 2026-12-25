@@ -397,7 +397,7 @@ process_inventory:
           flow_ref:
             uuid: "4d92b8d4-6633-4238-b0e2-9096db3e8882"
           property_unit: "Mass / kg"
-          description: "Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle. Measurement basis — Weighed net conforming product leaving the foreground boundary. Select ar_zinc_dust_out for atomized dust, dr_zinc_dust_out for recovered dust or fl_zinc_flake_out for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle. Measurement basis — Weighed net conforming product leaving the foreground boundary. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -847,6 +847,25 @@ dataset_production:
         - "internal return records"
       output: "net external input"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select ar_zinc_dust_out for atomized dust, dr_zinc_dust_out for recovered dust or fl_zinc_flake_out for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -937,7 +956,7 @@ data_sources:
     used_for: "Professional Chinese product terminology for zinc dust, zinc powder, and flake-form powder"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7a5966c762e1d10170edf6a19fc9a7bc997490de4ad65b32f8f9b3d21b473683"
+  source_sha256: "sha256:316730d0745eb79f64310f4818386f35c96655b5f16adc6ea8a759d9833c81e4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5449"
@@ -988,15 +1007,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28795"
+    - unit_id: "normative_28613"
       family: "allocation"
       span:
         start:
-          offset: 28795
+          offset: 28613
           line: 591
           column: 1
         end:
-          offset: 29929
+          offset: 29747
           line: 600
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | multi_route_or_shared_equipment | Prefer process subdivision, route-specific meters, batch records, and operating-time attribution before applying allocation. |  |\n| `allocation_internal_recycle` | internal_zinc_recycle | Do not allocate burdens to zinc dust, off-spec particles, or dross returned within the same foreground system; subtract internal returns once so they are neither new external inputs nor additional outputs. | `eu-jrc-nfm-bref-2017` |\n| `allocation_exported_coproduct` | exported_zinc_bearing_output | When a zinc-bearing output has an intended external use and independently measured quantity, apply a documented physical causal relation where defensible; otherwise apply mass allocation and report a sensitivity case. |  |\n| `allocation_waste_treatment` | wastes | Assign collection and treatment burdens to the foreground product unless a reviewed downstream dataset documents a different cut-off; do not use an avoided-burden credit without explicit disclosure. |  |\n\n"
@@ -1016,11 +1035,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28795
+              offset: 28613
               line: 591
               column: 1
             end:
-              offset: 28835
+              offset: 28653
               line: 591
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1036,15 +1055,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39102"
+    - unit_id: "normative_39699"
       family: "validation"
       span:
         start:
-          offset: 39102
+          offset: 39699
           line: 638
           column: 1
         end:
-          offset: 40824
+          offset: 41421
           line: 650
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_flow` | foreground_dataset_conformance | Confirm that the reference output is exactly 1 kg net conforming product after normalization and that all required qualifiers are populated. |  |\n| `val_route_completeness` | process_map | Confirm that at least one product-forming route is included, each included process has all applicable atomic exchanges, and every omitted conditional row has a documented reason. | `eu-jrc-nfm-bref-2017`; `eu-cn-explanatory-notes-zinc-2019`; `us-patent-7021573-zinc-flake` |\n| `val_uuid_semantics` | uuid_bearing_rows | Confirm each UUID remains state 100 and matches the selected flow's English and Chinese baseName, flow type, classification, property, unit group, and product state. |  |\n| `val_internal_transfer` | internal_molten_zinc | Confirm `fm_molten_zinc_out` equals `ar_molten_zinc_in` for every linked campaign and is not counted as an external input. |  |\n| `val_zinc_balance` | zinc_mass_balance | Confirm all zinc-bearing inputs, products, residues, internal returns, stock changes, and direct zinc releases reconcile for the declared period; report the imbalance and investigation threshold used. | `eu-jrc-nfm-bref-2017` |\n| `val_air_emissions` | direct_air_releases | Confirm zinc and fossil carbon dioxide rows represent direct foreground releases after abatement and do not duplicate upstream electricity or fuel-supply emissions. | `eu-jrc-nfm-bref-2017` |\n| `val_no_unresolved_proxy` | publication_readiness | Reject publication if any unresolved flow is replaced by a semantic proxy or if unresolved UUID and range-evidence needs remain undisclosed. |  |\n\n"
@@ -1064,11 +1083,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39102
+              offset: 39699
               line: 638
               column: 1
             end:
-              offset: 39124
+              offset: 39721
               line: 638
               column: 23
           text: "## 9. Validation Rules"
@@ -1140,144 +1159,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_28795"
+      unit_id: "normative_28613"
       source_span:
         start:
-          offset: 28908
+          offset: 28726
           line: 595
           column: 1
         end:
-          offset: 29100
+          offset: 28918
           line: 595
           column: 193
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_28795"
+      unit_id: "normative_28613"
       source_span:
         start:
-          offset: 29101
+          offset: 28919
           line: 596
           column: 1
         end:
-          offset: 29391
+          offset: 29209
           line: 596
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_28795"
+      unit_id: "normative_28613"
       source_span:
         start:
-          offset: 29392
+          offset: 29210
           line: 597
           column: 1
         end:
-          offset: 29681
+          offset: 29499
           line: 597
           column: 290
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_28795"
+      unit_id: "normative_28613"
       source_span:
         start:
-          offset: 29682
+          offset: 29500
           line: 598
           column: 1
         end:
-          offset: 29927
+          offset: 29745
           line: 598
           column: 246
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 39197
+          offset: 39794
           line: 642
           column: 1
         end:
-          offset: 39400
+          offset: 39997
           line: 642
           column: 204
     - pointer: "/validation_rules/1"
       rule_id: "val_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 39401
+          offset: 39998
           line: 643
           column: 1
         end:
-          offset: 39718
+          offset: 40315
           line: 643
           column: 318
     - pointer: "/validation_rules/2"
       rule_id: "val_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 39719
+          offset: 40316
           line: 644
           column: 1
         end:
-          offset: 39934
+          offset: 40531
           line: 644
           column: 216
     - pointer: "/validation_rules/3"
       rule_id: "val_internal_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 39935
+          offset: 40532
           line: 645
           column: 1
         end:
-          offset: 40113
+          offset: 40710
           line: 645
           column: 179
     - pointer: "/validation_rules/4"
       rule_id: "val_zinc_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 40114
+          offset: 40711
           line: 646
           column: 1
         end:
-          offset: 40384
+          offset: 40981
           line: 646
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "val_air_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 40385
+          offset: 40982
           line: 647
           column: 1
         end:
-          offset: 40622
+          offset: 41219
           line: 647
           column: 238
     - pointer: "/validation_rules/6"
       rule_id: "val_no_unresolved_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 40623
+          offset: 41220
           line: 648
           column: 1
         end:
-          offset: 40822
+          offset: 41419
           line: 648
           column: 200
   diagnostics:
@@ -1307,26 +1326,26 @@ normative_context:
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28795"
+      unit_id: "normative_28613"
       source_span:
         start:
-          offset: 28795
+          offset: 28613
           line: 591
           column: 1
         end:
-          offset: 28835
+          offset: 28653
           line: 591
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39102"
+      unit_id: "normative_39699"
       source_span:
         start:
-          offset: 39102
+          offset: 39699
           line: 638
           column: 1
         end:
-          offset: 39124
+          offset: 39721
           line: 638
           column: 23
 projection_metadata:
@@ -1336,5 +1355,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7a5966c762e1d10170edf6a19fc9a7bc997490de4ad65b32f8f9b3d21b473683"
-  generated_content_sha256: "sha256:485677b1ba4050395879e57123cb4f0163019e2461e98fa0e550148c036e7f3c"
+    sha256: "sha256:316730d0745eb79f64310f4818386f35c96655b5f16adc6ea8a759d9833c81e4"
+  generated_content_sha256: "sha256:10694f86fe37f6c8e5fee9eebf0a48e7a54e94ef42674d34b2f238eb1ecd4cda"

@@ -1433,6 +1433,15 @@ dataset_production:
       output: "item_use_per_1_kg_reference_product"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: identity_and_formulation
       applies_to: "all datasets"
@@ -1576,7 +1585,7 @@ data_sources:
     used_for: "batch reconciliation, normalization, liner calculation, tote-service allocation, and transfer consistency"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2a593c31e24931a7c5bbd0dd5c62a99f424abb4968522c2aa6fa00f6792e13fd"
+  source_sha256: "sha256:231e33df56ac3820416bdf0ef59827e52e701331e3e2f14139ed309964b08526"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6766"
@@ -1675,16 +1684,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79297"
+    - unit_id: "normative_79594"
       family: "validation"
       span:
         start:
-          offset: 79297
-          line: 1251
+          offset: 79594
+          line: 1250
           column: 1
         end:
-          offset: 81756
-          line: 1266
+          offset: 82053
+          line: 1265
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require exactly 1 kg net refrigerated pasteurized liquid whole chicken egg with UUID `8ee52550-935f-4209-b758-c2d060bba326`, Mass property, and every required qualifier. | `tiangong_identity_reference` |\n| `validate_scope_exclusions` | product and route metadata | Fail if the dataset includes or averages separate yolk, albumen, enriched blend, salted, sugared, frozen, dried, cooked, ambient-stable, or non-thermal product. | `usda-fsis-egg-products` |\n| `validate_process_map` | foreground inventory | Require all five required process ids and at least one matched batch through each process. | `codex-cxc-15-1976`, `beitia-et-al-2024` |\n| `validate_pasteurization` | thermal pasteurization | Require formulation-specific validated time-temperature records, holding-time evidence, diversion records, and release approval; the 60 °C/3.5 min baseline is not transferable to an excluded formulation. | `cfia-egg-preventive-controls` |\n| `validate_cold_chain` | cooling and cold storage | Require rapid post-pasteurization cooling and product temperature at or below 4 °C at gate with declared storage duration. | `codex-cxc-15-1976`, `eu-reg-853-2004`, `cfia-egg-preventive-controls` |\n| `validate_atomic_flows` | inventory cards | Fail any collection placeholder and require flow_name, direction, flow_type, measurement_basis, unit, collection_protocol, and quality_evidence for every card. | — |\n| `validate_uuid_scope` | inventory identities | Permit a flow UUID only on the reference product flow; all non-reference flow UUID fields remain blank until separately reviewed. | `tiangong_identity_reference` |\n| `validate_route_gates` | utilities, refrigeration, packaging, and wastewater | Require purchased-steam versus on-site-natural-gas selection, R717 refrigeration, LDPE-lined reusable stainless-steel tote packaging, and one wastewater route without averaging. | `cfia-egg-preventive-controls`, `ipcc-2019-refrigeration` |\n| `validate_mass_balance` | batch inventory | Require explained mass balance for shell eggs, intermediates, product, coproduct, waste, rework, and losses. | `mass-balance-identity` |\n| `validate_estimates` | amount ranges | Flag every `reasoned_estimate` as provisional and fail publication use unless reviewed acceptance or stronger evidence is recorded. | `beitia-et-al-2024` |\n\n"
       headings:
@@ -1703,12 +1712,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79297
-              line: 1251
+              offset: 79594
+              line: 1250
               column: 1
             end:
-              offset: 79319
-              line: 1251
+              offset: 79616
+              line: 1250
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1896,132 +1905,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 79392
-          line: 1255
+          offset: 79689
+          line: 1254
           column: 1
         end:
-          offset: 79646
-          line: 1255
+          offset: 79943
+          line: 1254
           column: 255
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 79647
-          line: 1256
+          offset: 79944
+          line: 1255
           column: 1
         end:
-          offset: 79897
-          line: 1256
+          offset: 80194
+          line: 1255
           column: 251
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 79898
-          line: 1257
+          offset: 80195
+          line: 1256
           column: 1
         end:
-          offset: 80083
-          line: 1257
+          offset: 80380
+          line: 1256
           column: 186
     - pointer: "/validation_rules/3"
       rule_id: "validate_pasteurization"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 80084
-          line: 1258
+          offset: 80381
+          line: 1257
           column: 1
         end:
-          offset: 80377
-          line: 1258
+          offset: 80674
+          line: 1257
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "validate_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 80378
-          line: 1259
+          offset: 80675
+          line: 1258
           column: 1
         end:
-          offset: 80628
-          line: 1259
+          offset: 80925
+          line: 1258
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 80629
-          line: 1260
+          offset: 80926
+          line: 1259
           column: 1
         end:
-          offset: 80840
-          line: 1260
+          offset: 81137
+          line: 1259
           column: 212
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_scope"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 80841
-          line: 1261
+          offset: 81138
+          line: 1260
           column: 1
         end:
-          offset: 81053
-          line: 1261
+          offset: 81350
+          line: 1260
           column: 213
     - pointer: "/validation_rules/7"
       rule_id: "validate_route_gates"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 81054
-          line: 1262
+          offset: 81351
+          line: 1261
           column: 1
         end:
-          offset: 81374
-          line: 1262
+          offset: 81671
+          line: 1261
           column: 321
     - pointer: "/validation_rules/8"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 81375
-          line: 1263
+          offset: 81672
+          line: 1262
           column: 1
         end:
-          offset: 81557
-          line: 1263
+          offset: 81854
+          line: 1262
           column: 183
     - pointer: "/validation_rules/9"
       rule_id: "validate_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 81558
-          line: 1264
+          offset: 81855
+          line: 1263
           column: 1
         end:
-          offset: 81754
-          line: 1264
+          offset: 82051
+          line: 1263
           column: 197
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2158,15 +2167,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79297"
+      unit_id: "normative_79594"
       source_span:
         start:
-          offset: 79297
-          line: 1251
+          offset: 79594
+          line: 1250
           column: 1
         end:
-          offset: 79319
-          line: 1251
+          offset: 79616
+          line: 1250
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2175,5 +2184,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2a593c31e24931a7c5bbd0dd5c62a99f424abb4968522c2aa6fa00f6792e13fd"
-  generated_content_sha256: "sha256:2becacf30d838cfe9f1b14928527a29b0c44babe8ecf8139a61ff784f7d7c2d3"
+    sha256: "sha256:231e33df56ac3820416bdf0ef59827e52e701331e3e2f14139ed309964b08526"
+  generated_content_sha256: "sha256:a97a631de231082643c9b15566d11d8d32eb828512bc581035e393061fc1c6ee"

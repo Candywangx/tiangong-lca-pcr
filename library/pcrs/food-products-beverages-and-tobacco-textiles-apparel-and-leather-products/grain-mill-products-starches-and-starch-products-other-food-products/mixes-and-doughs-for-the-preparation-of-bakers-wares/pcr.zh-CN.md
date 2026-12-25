@@ -1385,7 +1385,7 @@ sync_with: pcr.en-US.md
 
 计量依据　按所选产品的放行净质量计算。每 1,000 kg 的批次结果除以 1,000 后申报。
 
-常温放行取 `reference_product_output`，冷藏或冷冻放行取 `cold_reference_product_output`。按声明的放行温度匹配储存记录。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：烘烤细点制品的混合料及面团 `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -1985,8 +1985,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2020,6 +2018,9 @@ sync_with: pcr.en-US.md
 | `calc_combustion_emission` | 每项燃料和污染物 | pollutant_kg = fuel_energy_mj × disclosed_emission_factor_kg_per_mj; do not calculate until factor source, fuel, technology, and oxidation basis are declared | fuel_energy_mj; emission_factor_kg_per_mj | kg individual pollutant |  |
 | `calc_effluent_load` | 每项直接水污染物 | pollutant_kg = flow_weighted_concentration_mg_per_l × matching_discharge_m3 / 1000 | concentration_mg_per_l; discharge_m3 | kg individual pollutant to water | `eu-fdm-bref-2019` |
 | `calc_mass_balance` | 每个过程和整个前景系统 | mass_balance_gap_kg = total_mass_inputs_kg - total_mass_outputs_kg - measured_direct_mass_emissions_kg - stock_change_kg; report gap and investigate against the route-specific threshold | all mass inputs; all product and waste outputs; direct mass emissions; stock change | kg and percent mass-balance gap | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 常温放行取 `reference_product_output`，冷藏或冷冻放行取 `cold_reference_product_output`。按声明的放行温度匹配储存记录。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

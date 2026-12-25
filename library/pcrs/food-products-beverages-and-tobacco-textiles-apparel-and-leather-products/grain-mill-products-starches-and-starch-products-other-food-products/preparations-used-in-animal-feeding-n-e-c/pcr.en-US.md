@@ -891,8 +891,6 @@ The feed-mill foreground is a single-product-per-batch operation; co-production 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -918,6 +916,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_specific_electricity` | electricity inputs | process electricity intensity = assigned kWh per process divided by process output over the period | cp_electricity_meters | kWh per 1,000 kg process output | `lpelc-feed-processing-energy` |
 | `calc_specific_gas` | natural gas input | boiler gas intensity = metered gas volume divided by conditioned feed mass over the period | cp_fuel_logs | m3 per 1,000 kg conditioned feed |  |
 | `calc_dry_matter` | reference product and feed materials | dry matter = as-fed mass multiplied by (1 minus moisture fraction); reported alongside, never instead of, as-fed amounts | cp_moisture_tests | kg dry matter |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

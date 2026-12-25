@@ -571,8 +571,6 @@ Record the complete discarded apparatus entering the declared collection or trea
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-Divide the attributable total by the number of accepted units of the same declared configuration. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -595,6 +593,7 @@ Divide the attributable total by the number of accepted units of the same declar
 | `calc_transport_service` | road and sea freight | shipped gross mass in kg × route distance in km / delivered apparatus count | shipped mass; leg distance; delivered count | kg*km per delivered apparatus | `eu-pef-2021-2279` |
 | `calc_lifetime_use` | use electricity and cleaning water | Sum mode- or event-specific amount × event count over the declared reference service life | operating-mode power and hours; standby power and hours; cleaning water and event count | MJ electricity and kg process water per reference service life | `eu-mdr-2017-745`; `eu-pef-2021-2279` |
 | `calc_replacement_balance` | replacement emitter and spent lamp rows | Sum installed replacement mass and removed spent-lamp mass separately by ultraviolet and infrared technology | service records; installed part mass; removed part mass | kg replacement product and kg spent lamp per reference service life | `eu-mdr-2017-745` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 Item(s) reference flow |  |
 
 ### Data Quality Requirements
 

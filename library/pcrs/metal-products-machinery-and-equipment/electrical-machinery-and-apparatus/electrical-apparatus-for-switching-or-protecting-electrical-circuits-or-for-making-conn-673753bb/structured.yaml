@@ -819,6 +819,15 @@ dataset_production:
       output: "separately labelled item or service-life scenario result"
       source_ids:
         - iec-ts-62271-320-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_performance
       applies_to: "Product identity and reference flow"
@@ -947,7 +956,7 @@ data_sources:
     used_for: "Goal/scope, inventory, allocation, interpretation, reporting, and critical-review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38c15ff1cb9502257fed1c6524e95b2856810c578e6e8143ce6231101e16cb67"
+  source_sha256: "sha256:f8c473acd8adb9f4c362d6d50c9d691250e7528326fd6a8000e6e5d0d575ab21"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8489"
@@ -1046,16 +1055,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51173"
+    - unit_id: "normative_51470"
       family: "validation"
       span:
         start:
-          offset: 51173
-          line: 659
+          offset: 51470
+          line: 658
           column: 1
         end:
-          offset: 54888
-          line: 674
+          offset: 55185
+          line: 673
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_boundary` | Product identity | Confirm that the product is individual switching/protection/connection apparatus rated above 1 000 V. Reject complete equipped switchgear/controlgear assemblies, cabinets, low-voltage apparatus, empty housings, conductors/cables, transformers, and installation services. | `iec-62271-1-2017-amd1-2021`; `iec-62271-200-2021-amd1-2024` |\n| `validate_reference_identity` | Reference flow | Require product flow UUID `cf33015b-81bb-4bdf-8080-72e23c262f73`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg normalized net product output. |  |\n| `validate_rated_characteristics` | Required qualifiers | Require rated voltage above 1 000 V and the apparatus-applicable current, making/breaking, short-circuit withstand, insulation, frequency, and endurance declarations. A missing applicable rating is an error; an inapplicable field requires a reason. | `iec-62271-1-2017-amd1-2021`; `iec-62271-100-2021-amd1-2024`; `iec-62271-102-2018-amd1-2022` |\n| `validate_material_disclosure` | BOM and mass balance | Require separate contact and conductor material identities and masses, insulation/interruption medium, structural material families, electronics/mechanisms, net product mass, wastes, returns, and stock changes. Reject an unspecified single total as complete BOM evidence. | `iec-ts-62271-320-2025` |\n| `validate_medium_and_leakage` | Gas- or liquid-filled technology | Require medium identity/composition, opening and closing stock, acquisitions, charge, contained delivered mass, transfers to supplier/recycling/destruction, measured releases, residual calculation, seal design, and leak-test or monitoring basis. For non-fillable technology require an explicit `not_applicable` reason. | `iec-62271-4-2022`; `us-epa-40-cfr-98-subpart-ss` |\n| `validate_life_and_maintenance` | Downstream scenario readiness | Require designed service life, mechanical/electrical endurance or operating-cycle basis, maintenance schedule and scope, replaceable parts, medium top-up and leakage basis where applicable, and recovery/disassembly instruction. Reject performance comparisons that use mass alone while these descriptors differ or are missing. | `iec-ts-62271-320-2025`; `iec-62271-4-2022` |\n| `validate_process_completeness` | Foreground inventory | Require assembly/sealing, factory testing, packing/dispatch, any controlled parts preparation, all measured utilities, rejects/wastes, direct releases, and linked upstream datasets. Reconcile product, BOM, waste, medium, and stock records for the declared period. | `iso-14044-2006`; `us-epa-40-cfr-98-subpart-ss` |\n| `validate_allocation` | Shared processes and recycling | Require subdivision or a documented causal allocation driver, separately reported recycling/recovery transfers, and no double credit. Report any non-physical allocation and sensitivity. | `iso-14044-2006` |\n| `validate_market_rules` | Jurisdiction-specific use | When the dataset claims EU market applicability, validate current Regulation (EU) 2024/573 medium identity/GWP, charge, leakage label or monitoring, commissioning class/date, and derogation documentation. Otherwise label the check skipped rather than applying EU rules globally. | `eu-regulation-2024-573` |\n| `validate_source_traceability` | Evidence and data quality | Require source ids for external method rules and retain calibration, BOM, test, medium-balance, maintenance, allocation, proxy, and dataset-version evidence sufficient for independent reproduction. | `iso-14044-2006` |\n\n"
       headings:
@@ -1074,12 +1083,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51173
-              line: 659
+              offset: 51470
+              line: 658
               column: 1
             end:
-              offset: 51195
-              line: 659
+              offset: 51492
+              line: 658
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1228,132 +1237,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 51268
-          line: 663
+          offset: 51565
+          line: 662
           column: 1
         end:
-          offset: 51655
-          line: 663
+          offset: 51952
+          line: 662
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 51656
-          line: 664
+          offset: 51953
+          line: 663
           column: 1
         end:
-          offset: 51952
-          line: 664
+          offset: 52249
+          line: 663
           column: 297
     - pointer: "/validation_rules/2"
       rule_id: "validate_rated_characteristics"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 51953
-          line: 665
+          offset: 52250
+          line: 664
           column: 1
         end:
-          offset: 52357
-          line: 665
+          offset: 52654
+          line: 664
           column: 405
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 52358
-          line: 666
+          offset: 52655
+          line: 665
           column: 1
         end:
-          offset: 52715
-          line: 666
+          offset: 53012
+          line: 665
           column: 358
     - pointer: "/validation_rules/4"
       rule_id: "validate_medium_and_leakage"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 52716
-          line: 667
+          offset: 53013
+          line: 666
           column: 1
         end:
-          offset: 53157
-          line: 667
+          offset: 53454
+          line: 666
           column: 442
     - pointer: "/validation_rules/5"
       rule_id: "validate_life_and_maintenance"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 53158
-          line: 668
+          offset: 53455
+          line: 667
           column: 1
         end:
-          offset: 53599
-          line: 668
+          offset: 53896
+          line: 667
           column: 442
     - pointer: "/validation_rules/6"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 53600
-          line: 669
+          offset: 53897
+          line: 668
           column: 1
         end:
-          offset: 53974
-          line: 669
+          offset: 54271
+          line: 668
           column: 375
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 53975
-          line: 670
+          offset: 54272
+          line: 669
           column: 1
         end:
-          offset: 54240
-          line: 670
+          offset: 54537
+          line: 669
           column: 266
     - pointer: "/validation_rules/8"
       rule_id: "validate_market_rules"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 54241
-          line: 671
+          offset: 54538
+          line: 670
           column: 1
         end:
-          offset: 54604
-          line: 671
+          offset: 54901
+          line: 670
           column: 364
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 54605
-          line: 672
+          offset: 54902
+          line: 671
           column: 1
         end:
-          offset: 54886
-          line: 672
+          offset: 55183
+          line: 671
           column: 282
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1466,15 +1475,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51173"
+      unit_id: "normative_51470"
       source_span:
         start:
-          offset: 51173
-          line: 659
+          offset: 51470
+          line: 658
           column: 1
         end:
-          offset: 51195
-          line: 659
+          offset: 51492
+          line: 658
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1483,5 +1492,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38c15ff1cb9502257fed1c6524e95b2856810c578e6e8143ce6231101e16cb67"
-  generated_content_sha256: "sha256:3f44620d600e1661acc1bf1996e5ccf8d5ce6038484713d29aaaa213ecca4cb1"
+    sha256: "sha256:f8c473acd8adb9f4c362d6d50c9d691250e7528326fd6a8000e6e5d0d575ab21"
+  generated_content_sha256: "sha256:fef36ce9a6485962a0aa85ebb5cd59688637140f343823044cccfcf54dbadbfc"

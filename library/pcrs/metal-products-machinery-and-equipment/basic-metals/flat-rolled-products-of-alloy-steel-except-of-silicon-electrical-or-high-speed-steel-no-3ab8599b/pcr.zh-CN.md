@@ -802,8 +802,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -822,6 +820,7 @@ sync_with: pcr.en-US.md
 | `calc_02_inventory_adjustment` | 化学品、油、气体和包装 | 消耗量 = 采购量 + 期初库存 - 期末库存 - 实测返回量或外运量；记录库存边界和期间匹配 | 采购、库存、返回和外运记录 | 净消耗量 |  |
 | `calc_03_steel_reconciliation` | 每个钢材加工步骤 | 钢材投入质量 = 合格输出 + 单独称量废料 + 实测其他含钢输出 + 库存变化 + 已解释测量差异 | 钢卷质量；输出质量；废料和污泥记录；库存变化 | 已核对质量平衡说明 |  |
 | `calc_04_energy_conversion` | 所报电力 | MJ = 计量kWh × 3.6；保留原始kWh记录；无声明基准条件和热值时不得换算天然气体积 | kWh；载能体元数据 | MJ电力 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -204,7 +204,7 @@ sync_with: pcr.en-US.md
 
 计量依据　实测验收净产品质量；归一化至 1 kg 参考产品。
 
-乳脂产品在生产工序出口放行时取 `unpackaged_reference_product`。包含包装和发运前储存时取 `packaged_reference_product`，扣除包装质量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：从其他动物奶中提取的黄油和其他油脂 `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
 - 流属性/单位：Mass / kg
@@ -411,6 +411,7 @@ sync_with: pcr.en-US.md
 | `close_material_balance` | 乳源物料、配料、产品、共产品、回收物料和损失 | 将申报基准上的总投入质量与总产出、回收、蒸发或去除水以及损失质量比较；归一化前调查并披露无法解释的不平衡 | `cp_material_balance`; `cp_waste_records` | 经审核的批次或生产活动质量平衡及披露残差 |  |
 | `calculate_direct_emissions` | 未连续实测的现场直接排放 | 按物质和环境区室的排放量 = 采集活动量乘以有记录的适用因子，且仅按有证据的控制效率调整 | `cp_direct_emissions`; `cp_utility_records`; `cp_water_and_wastewater` | 每 1 kg 参考产品的 kg 基本流 | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |
 | `allocate_shared_inventory` | 共享前景投入和排放 | 应用申报分配层级：先细分，其次相关物理关系，最后有理由的其他关系；保留分子、分母、期间和敏感性数据 | 过程记录；共产品数量；分配驱动记录 | 每 1 kg 参考产品的分配量 | `eu-pef-2021-2279` |
+| `calc_route_output` | 参考数量与路线选择 | 乳脂产品在生产工序出口放行时取 `unpackaged_reference_product`。包含包装和发运前储存时取 `packaged_reference_product`，扣除包装质量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

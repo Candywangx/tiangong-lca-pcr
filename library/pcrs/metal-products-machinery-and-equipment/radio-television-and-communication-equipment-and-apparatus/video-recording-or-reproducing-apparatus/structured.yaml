@@ -888,6 +888,15 @@ dataset_production:
       output: "Yield, gross resource use, and reject flows"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -1032,7 +1041,7 @@ data_sources:
     used_for: "Inventory requirements, boundary, allocation hierarchy, data quality, and interpretation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:46ca4663599f5e41c5f2f11a3cafa86880d6deda19b73a5665b41e233599f348"
+  source_sha256: "sha256:d80ca01f779adbb8889a77476656dcb080cf5f6a0098fe9f52c3ebaaf4c07918"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8084"
@@ -1131,16 +1140,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45374"
+    - unit_id: "normative_45671"
       family: "validation"
       span:
         start:
-          offset: 45374
-          line: 581
+          offset: 45671
+          line: 580
           column: 1
         end:
-          offset: 48568
-          line: 596
+          offset: 48865
+          line: 595
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | product identity | Fail if the represented product is not principally video recording or reproduction apparatus under CPC 3.0:47323, or if cameras, televisions, monitors/projectors, sound-only equipment, separately traded parts/media, or general-purpose computers are silently included. | `unsd-cpc-3-0-structure` |\n| `val_reference_uuid_mass` | reference flow | Require Product flow `72f5238b-6dc7-456f-bdd7-87c02608d719`, state code 100 at author verification, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, kg, and exactly 1 kg net released reference product. |  |\n| `val_configuration` | dataset metadata | Require recording/playback function, network/local-medium architecture, channels, resolution, installed/supported storage, power-supply configuration, applicable power modes, component/accessory split, production period, geography, and family weights. Fail a single-model dataset presented as a category default. | `iec-62087-4-2015`; `energy-star-av-v3-2014`; `eu-2023-826` |\n| `val_bom` | component and packaging inventory | Require reconciled net product mass and separate PCB, storage, power-supply, enclosure/mechanical, accessory/cable, battery, and packaging records; flag unresolved important Tiangong flow UUIDs before publication of a concrete dataset. | `iec-62474-2018`; `eu-rohs-2011-65` |\n| `val_process_coverage` | manufacturing inventory | Require component supply, assembly, firmware configuration, testing, and packaging/release, including yields, rework, rejects, process energy, packaging, and waste treatment. | `iec-63366-2025`; `iso-14044-2006` |\n| `val_power_modes` | use-stage extension | Require AC-input measured power for every applicable active and low-power mode with voltage, frequency, network/control state, channel/resolution load, storage state, transition conditions, and uncertainty. Fail use results based only on nameplate power. | `iec-62087-4-2015`; `energy-star-av-v3-2014`; `eu-2023-826`; `iec-62301-2026`; `iec-63474-2026` |\n| `val_use_energy` | use-stage extension | Require explicit service life and mode hours that sum to the declared time basis; recalculate kWh from mode-level W and h and keep the factory-gate result visible. | `iec-62087-4-2015`; `energy-star-av-v3-2014` |\n| `val_boundary_allocation` | system model | Require declared boundary, cut-offs, upstream datasets, proxies, allocation drivers, rework treatment, and any recovery credit. Do not mix an expanded use/end-of-life result with the factory-gate result without separate reporting. | `iso-14044-2006`; `iec-63366-2025` |\n| `val_end_of_life` | end-of-life extension | Require geography, collection, reuse, selective removal, treatment-route shares, recovered fractions, residues, losses, mass balance, and credit method when end of life is included. | `eu-weee-2012-19`; `iec-tr-62635-2012` |\n| `val_sources` | evidence traceability | Require every used source id to exist in Section 11 and prohibit search snippets, unverified numerical defaults, or undocumented estimates as final evidence. |  |\n\n"
       headings:
@@ -1159,12 +1168,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45374
-              line: 581
+              offset: 45671
+              line: 580
               column: 1
             end:
-              offset: 45396
-              line: 581
+              offset: 45693
+              line: 580
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1287,132 +1296,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 45469
-          line: 585
+          offset: 45766
+          line: 584
           column: 1
         end:
-          offset: 45803
-          line: 585
+          offset: 46100
+          line: 584
           column: 335
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_uuid_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 45804
-          line: 586
+          offset: 46101
+          line: 585
           column: 1
         end:
-          offset: 46107
-          line: 586
+          offset: 46404
+          line: 585
           column: 304
     - pointer: "/validation_rules/2"
       rule_id: "val_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 46108
-          line: 587
+          offset: 46405
+          line: 586
           column: 1
         end:
-          offset: 46527
-          line: 587
+          offset: 46824
+          line: 586
           column: 420
     - pointer: "/validation_rules/3"
       rule_id: "val_bom"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 46528
-          line: 588
+          offset: 46825
+          line: 587
           column: 1
         end:
-          offset: 46853
-          line: 588
+          offset: 47150
+          line: 587
           column: 326
     - pointer: "/validation_rules/4"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 46854
-          line: 589
+          offset: 47151
+          line: 588
           column: 1
         end:
-          offset: 47120
-          line: 589
+          offset: 47417
+          line: 588
           column: 267
     - pointer: "/validation_rules/5"
       rule_id: "val_power_modes"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 47121
-          line: 590
+          offset: 47418
+          line: 589
           column: 1
         end:
-          offset: 47519
-          line: 590
+          offset: 47816
+          line: 589
           column: 399
     - pointer: "/validation_rules/6"
       rule_id: "val_use_energy"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 47520
-          line: 591
+          offset: 47817
+          line: 590
           column: 1
         end:
-          offset: 47775
-          line: 591
+          offset: 48072
+          line: 590
           column: 256
     - pointer: "/validation_rules/7"
       rule_id: "val_boundary_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 47776
-          line: 592
+          offset: 48073
+          line: 591
           column: 1
         end:
-          offset: 48090
-          line: 592
+          offset: 48387
+          line: 591
           column: 315
     - pointer: "/validation_rules/8"
       rule_id: "val_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 48091
-          line: 593
+          offset: 48388
+          line: 592
           column: 1
         end:
-          offset: 48361
-          line: 593
+          offset: 48658
+          line: 592
           column: 271
     - pointer: "/validation_rules/9"
       rule_id: "val_sources"
       identity_kind: "explicit"
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 48362
-          line: 594
+          offset: 48659
+          line: 593
           column: 1
         end:
-          offset: 48566
-          line: 594
+          offset: 48863
+          line: 593
           column: 205
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1453,15 +1462,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45374"
+      unit_id: "normative_45671"
       source_span:
         start:
-          offset: 45374
-          line: 581
+          offset: 45671
+          line: 580
           column: 1
         end:
-          offset: 45396
-          line: 581
+          offset: 45693
+          line: 580
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1470,5 +1479,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:46ca4663599f5e41c5f2f11a3cafa86880d6deda19b73a5665b41e233599f348"
-  generated_content_sha256: "sha256:4e913005d84a9a9012a739de98a7cb0ab46de013af48f1f653e6b8b5fa9d429f"
+    sha256: "sha256:d80ca01f779adbb8889a77476656dcb080cf5f6a0098fe9f52c3ebaaf4c07918"
+  generated_content_sha256: "sha256:c90437a1e8d6c8b2dd3fb4b50bfaa7fbd5cb6ade3306cb1f9068c2187225af06"
