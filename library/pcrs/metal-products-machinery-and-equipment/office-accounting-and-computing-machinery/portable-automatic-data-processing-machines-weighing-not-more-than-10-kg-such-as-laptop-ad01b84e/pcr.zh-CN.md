@@ -251,7 +251,7 @@ sync_with: pcr.en-US.md
 
 计量依据　装配不合格品之后 1 kg 合格成品设备净质量。
 
-完整设备通过测试后取 `finished_portable_computer`。配送时以 `delivered_portable_computer` 跟踪同一设备，保留后续使用和寿命终止阶段。放行产品只计一次。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：重量不超过 10 千克的便携式自动数据处理机，如笔记本电脑、笔记本和次级笔记本电脑 `c4cb6070-944d-41be-a231-a0a2b9477174`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -587,8 +587,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -610,6 +608,8 @@ sync_with: pcr.en-US.md
 | `calc_lifetime_energy` | 运行电力 | 寿命期 kWh = 各模式实测功率（kW）乘以该模式年小时数后求和，再乘以 RSL；年模式小时数须内部一致，充电或外部电源损耗须遵循测试边界 | 实测模式功率；模式小时数；RSL；配置和市场权重 | 每 1 kg 参考流的寿命期运行电量 | `environdec-pcr-2024-06`; `iec-62623-2022`; `energy-star-computers-9-0`; `eu-reg-617-2013` |
 | `calc_mass_balance` | BOM、装配、包装和生命末期处理 | 投入 + 期初库存 = 产品 + 废物 + 直接排放 + 期末库存；调查并披露残差，不得通过静默缩放关键部件消除残差 | 材料和零部件投入；产品产出；废物；排放；库存 | 已核对质量平衡和未解释残差 | `environdec-pcr-2024-06` |
 | `calc_eol_scenario_weighting` | 生命末期地理组合 | 按有记录的销量、保有量或回收份额加权收集和处理路线；保守分配未收集和未知比例，替代收益单列 | 市场权重；收集比例；处理投入与产出；替代证据 | 每 1 kg 废弃设备的 WEEE 路线清单 | `environdec-pcr-2024-06`; `eu-weee-2012-19` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 完整设备通过测试后取 `finished_portable_computer`。配送时以 `delivered_portable_computer` 跟踪同一设备，保留后续使用和寿命终止阶段。放行产品只计一次。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

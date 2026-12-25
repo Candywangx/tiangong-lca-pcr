@@ -559,8 +559,6 @@ Source basis — per 1 kg product entering storage.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -582,6 +580,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_convention` | products in packing medium | calculate and retain both net content and drained edible mass using the declared test method; choose exactly one as the reference convention and report the conversion ratio | gross/tare/net and drained-mass records | declared reference mass and net-to-drained ratio | `codex-cxs-242-2003` when and only when its scope matches |
 | `calc_utility_allocation` | shared utility systems | subtract documented non-production use and allocate the remainder using a measured causal driver such as run time, metered throughput, heat duty, or mass processed | utility total; non-production use; driver values | attributable utility by process | `eu-pef-recommendation-2021-2279` |
 | `calc_allocation_share` | unavoidable multifunctionality | allocation share = selected output driver / sum of the same driver for all co-products; economic allocation uses contemporaneous net values at the co-production point | output quantities; physical driver or price; reference period | allocation share summing to 1 | `eu-pef-recommendation-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

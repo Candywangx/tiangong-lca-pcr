@@ -477,8 +477,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -501,6 +499,7 @@ sync_with: pcr.en-US.md
 | `calc_almond_dry_matter` | 不同杏仁输入形态 | 干物质输入 = 供应状态质量 × 实测固形物比例 | 供应状态质量；水分或固形物结果 | 用于可比性的 kg 干物质，同时保留供应状态质量 |  |
 | `calc_mass_balance` | 各批次和报告期 | 输入质量 = 验收产品 + 外运共产品 + 废物和排放 + 库存变化 + 有记录质量平衡残差 | 配料和水输入；中间库存；验收输出；残渣；不合格产品；废水及实测损失 | 经核对质量平衡残差和完整性标记 | `eu-pef-2021` |
 | `calc_shared_utility_allocation` | 共享公共工程 | 可归属公共工程 = 经核对共享总量 × 有文件依据的因果驱动占比 | 共享总量；设备时间、产量或周期驱动 | 各载体产品可归属公共工程量 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

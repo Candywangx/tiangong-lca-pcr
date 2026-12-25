@@ -1270,6 +1270,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and biological stock"
@@ -1363,7 +1380,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0b492b3624a3cc46d9b732d47fbfe5a49901d03a023aa37529364f014d9c257c"
+  source_sha256: "sha256:f3bfadbffa8ff8ad253ffe8d51e8e9f5c9b3c86dea8ea15c367e59104097a973"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11136"
@@ -1462,15 +1479,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_69887"
+    - unit_id: "normative_70355"
       family: "validation"
       span:
         start:
-          offset: 69887
+          offset: 70355
           line: 842
           column: 1
         end:
-          offset: 71565
+          offset: 72033
           line: 854
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `2d170776-6886-4a54-9341-ee064d0f182a` unless a more specific Tiangong farmed tuna-category product flow is documented. | error | Reference flow must use the farmed tunas, skipjack, or stripe-bellied bonito product identity or document a reviewed replacement. |\n| `val_not_wild_only` | Dataset has controlled aquaculture, ranching, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under the wild tuna PCR, not this farmed product PCR. |\n| `val_capture_based_stock_trace` | Capture-based routes include capture or supplier origin, permit or legal evidence, transfer, stocking, mortality, and harvest reconciliation. | error | Capture-based aquaculture route is missing required stock traceability evidence. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, gutted, bled, drained, ice-excluded, or another stated product basis. | error | Product mass basis is missing or ambiguous. |\n| `val_feed_bait_basis` | Feed or bait rows distinguish dry, wet, fresh, frozen, live, thawed, medicated, or declared feed basis. | warning | Feed or bait basis should be declared before comparing or normalizing inputs. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
@@ -1490,11 +1507,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 69887
+              offset: 70355
               line: 842
               column: 1
             end:
-              offset: 69909
+              offset: 70377
               line: 842
               column: 23
           text: "## 9. Validation Rules"
@@ -1631,92 +1648,92 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 69985
+          offset: 70453
           line: 846
           column: 1
         end:
-          offset: 70311
+          offset: 70779
           line: 846
           column: 327
     - pointer: "/validation_rules/1"
       rule_id: "val_not_wild_only"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 70312
+          offset: 70780
           line: 847
           column: 1
         end:
-          offset: 70542
+          offset: 71010
           line: 847
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_capture_based_stock_trace"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 70543
+          offset: 71011
           line: 848
           column: 1
         end:
-          offset: 70813
+          offset: 71281
           line: 848
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 70814
+          offset: 71282
           line: 849
           column: 1
         end:
-          offset: 71016
+          offset: 71484
           line: 849
           column: 203
     - pointer: "/validation_rules/4"
       rule_id: "val_feed_bait_basis"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 71017
+          offset: 71485
           line: 850
           column: 1
         end:
-          offset: 71238
+          offset: 71706
           line: 850
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 71239
+          offset: 71707
           line: 851
           column: 1
         end:
-          offset: 71386
+          offset: 71854
           line: 851
           column: 148
     - pointer: "/validation_rules/6"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 71387
+          offset: 71855
           line: 852
           column: 1
         end:
-          offset: 71563
+          offset: 72031
           line: 852
           column: 177
   diagnostics:
@@ -1758,14 +1775,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_69887"
+      unit_id: "normative_70355"
       source_span:
         start:
-          offset: 69887
+          offset: 70355
           line: 842
           column: 1
         end:
-          offset: 69909
+          offset: 70377
           line: 842
           column: 23
 projection_metadata:
@@ -1775,5 +1792,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0b492b3624a3cc46d9b732d47fbfe5a49901d03a023aa37529364f014d9c257c"
-  generated_content_sha256: "sha256:05cf117b9fd857ddaa02baa885ec63b0df8a4b48dc53ff0875928e204b9d258a"
+    sha256: "sha256:f3bfadbffa8ff8ad253ffe8d51e8e9f5c9b3c86dea8ea15c367e59104097a973"
+  generated_content_sha256: "sha256:41bac0d3cad06c58c7e975882ff5b60158559ccd813aca525f247db06edfe698"

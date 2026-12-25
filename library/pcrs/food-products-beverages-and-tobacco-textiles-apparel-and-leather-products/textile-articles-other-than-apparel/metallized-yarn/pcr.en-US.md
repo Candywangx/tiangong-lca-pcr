@@ -164,7 +164,7 @@ Accepted coated yarn is the route-specific reference product after in-line inspe
 
 Measurement basis — exactly 1 kg accepted net dry yarn by reference-flow definition.
 
-Use `metallized_yarn_output_coating` for direct metal deposition or plating and `metallized_yarn_output_combination` when metal filament is twisted or wrapped with the base yarn. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -308,8 +308,6 @@ Source basis — per 1 kg accepted metallized yarn from `metal_filament_combinat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -327,6 +325,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_metal_consumption` | Direct-coating metal input | net metal input = issued metal - verified clean metal return; do not subtract metal contained in waste that leaves the foreground boundary | issued metal mass; clean return mass | kg net metal input | `ec-pef-2021-2279` |
 | `calc_batch_mass_balance` | Each route and reporting period | mass-balance difference = total material inputs - accepted yarn output - measured material waste outputs - verified clean returns; investigate and disclose the residual rather than forcing it to zero | substrate and metal inputs; accepted output; waste outputs; clean returns | kg and percent of total material input | `ec-pef-2021-2279` |
 | `calc_metal_mass_fraction` | Reference product qualifier | metal mass fraction = measured metal mass in accepted yarn / accepted net dry yarn mass, using batch mass reconciliation or a documented product-composition test | accepted-product metal mass; accepted net dry yarn mass | kg metal/kg yarn | `repon-mikucioniene-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `metallized_yarn_output_coating` for direct metal deposition or plating and `metallized_yarn_output_combination` when metal filament is twisted or wrapped with the base yarn. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

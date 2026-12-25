@@ -880,6 +880,15 @@ dataset_production:
       output: "net dispatch, supported loss flows and unexplained variance"
       source_ids:
         - eu-jrc-ref-bref-2015
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1017,7 +1026,7 @@ data_sources:
     used_for: "Process-level refinery allocation and rejection of undifferentiated whole-refinery allocation as the default"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:194ef8962005647a1d6631277650db7d8cf308d8b62e95ad27b7448bd1e7983c"
+  source_sha256: "sha256:a4e2334d44d99c7670fcc4b16ee628b313656efd19fb0e1d7f447486df05adde"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6909"
@@ -1116,16 +1125,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49676"
+    - unit_id: "normative_49973"
       family: "validation"
       span:
         start:
-          offset: 49676
-          line: 655
+          offset: 49973
+          line: 654
           column: 1
         end:
-          offset: 52522
-          line: 670
+          offset: 52819
+          line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference_flow | The product flow UUID, mass property UUID, unit-group UUID, reference unit and 1 kg amount shall match the Reference Flow table. |  |\n| `validation_product_scope` | released_batches | Every reference-output batch shall be documented as finished motor gasoline under the applicable specification; excluded fuel categories and unfinished blendstocks shall not be aggregated. | `un-cpc-v3-2025`; `china-gb-17930-2016`; `us-40-cfr-1090` |\n| `validation_required_qualifiers` | dataset_metadata | All required qualifiers shall be present and internally consistent with the represented batches, geography, period and route. | `china-gb-17930-2016`; `us-40-cfr-1090` |\n| `validation_mass_conversion` | volume_based_records | Every volume-to-mass conversion shall include density, temperature basis, test method and calculation; otherwise the affected mass result is inconclusive. | `us-40-cfr-1090` |\n| `validation_process_coverage` | foreground_process_map | Every required process shall have records or an explicit non-applicability justification, and every material operating unit serving the gasoline route shall map to one process. | `epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015` |\n| `validation_recursive_input` | same_category_input | Same-category gasoline and rework inputs shall carry supplier or prior-batch identity and shall not be counted again as virgin reference output or receive duplicated upstream burden. | `eu-pef-method-2021` |\n| `validation_allocation` | multifunctionality | Allocation pools, drivers, factors and factor sums shall be reproducible; subdivision and causal assignment shall precede remaining physical or economic allocation. | `iso-14044-2006`; `eu-pef-method-2021`; `argonne-refinery-allocation-2003` |\n| `validation_mass_balance` | unit_blend_and_storage_balances | Input, output, recycle, inventory, waste and documented-loss balances shall close within the facility's approved measurement uncertainty; unexplained variance shall be reported as a finding, not forced into a flow. | `eu-jrc-ref-bref-2015` |\n| `validation_direct_releases` | emissions_and_waste | Direct process, combustion, regeneration, flare, fugitive, storage, wastewater and waste flows shall be species- and destination-specific where records permit; aggregate or omitted flows require documented limitations. | `epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015` |\n| `validation_representativeness` | published_dataset | Technology, crude/feedstock slate, product mix, time and geography shall match the stated use; an old or foreign refinery proxy shall not be presented as a current local benchmark without explicit limitation and sensitivity. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1144,12 +1153,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49676
-              line: 655
+              offset: 49973
+              line: 654
               column: 1
             end:
-              offset: 49698
-              line: 655
+              offset: 49995
+              line: 654
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1324,132 +1333,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 49771
-          line: 659
+          offset: 50068
+          line: 658
           column: 1
         end:
-          offset: 49957
-          line: 659
+          offset: 50254
+          line: 658
           column: 187
     - pointer: "/validation_rules/1"
       rule_id: "validation_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 49958
-          line: 660
+          offset: 50255
+          line: 659
           column: 1
         end:
-          offset: 50258
-          line: 660
+          offset: 50555
+          line: 659
           column: 301
     - pointer: "/validation_rules/2"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 50259
-          line: 661
+          offset: 50556
+          line: 660
           column: 1
         end:
-          offset: 50484
-          line: 661
+          offset: 50781
+          line: 660
           column: 226
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 50485
-          line: 662
+          offset: 50782
+          line: 661
           column: 1
         end:
-          offset: 50716
-          line: 662
+          offset: 51013
+          line: 661
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 50717
-          line: 663
+          offset: 51014
+          line: 662
           column: 1
         end:
-          offset: 51015
-          line: 663
+          offset: 51312
+          line: 662
           column: 299
     - pointer: "/validation_rules/5"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 51016
-          line: 664
+          offset: 51313
+          line: 663
           column: 1
         end:
-          offset: 51278
-          line: 664
+          offset: 51575
+          line: 663
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 51279
-          line: 665
+          offset: 51576
+          line: 664
           column: 1
         end:
-          offset: 51571
-          line: 665
+          offset: 51868
+          line: 664
           column: 293
     - pointer: "/validation_rules/7"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 51572
-          line: 666
+          offset: 51869
+          line: 665
           column: 1
         end:
-          offset: 51877
-          line: 666
+          offset: 52174
+          line: 665
           column: 306
     - pointer: "/validation_rules/8"
       rule_id: "validation_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 51878
-          line: 667
+          offset: 52175
+          line: 666
           column: 1
         end:
-          offset: 52214
-          line: 667
+          offset: 52511
+          line: 666
           column: 337
     - pointer: "/validation_rules/9"
       rule_id: "validation_representativeness"
       identity_kind: "explicit"
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 52215
-          line: 668
+          offset: 52512
+          line: 667
           column: 1
         end:
-          offset: 52520
-          line: 668
+          offset: 52817
+          line: 667
           column: 306
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1490,15 +1499,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49676"
+      unit_id: "normative_49973"
       source_span:
         start:
-          offset: 49676
-          line: 655
+          offset: 49973
+          line: 654
           column: 1
         end:
-          offset: 49698
-          line: 655
+          offset: 49995
+          line: 654
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1507,5 +1516,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:194ef8962005647a1d6631277650db7d8cf308d8b62e95ad27b7448bd1e7983c"
-  generated_content_sha256: "sha256:0243131585feedc9dd023570afb4f31557bd79e26f2685673e25fabafd0792e1"
+    sha256: "sha256:a4e2334d44d99c7670fcc4b16ee628b313656efd19fb0e1d7f447486df05adde"
+  generated_content_sha256: "sha256:014836f19ed2ff0155b5da5e94542f578969ae2c184d1cd0f525bd022b15f59a"

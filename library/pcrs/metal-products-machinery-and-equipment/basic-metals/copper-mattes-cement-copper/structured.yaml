@@ -245,7 +245,7 @@ process_inventory:
           name: "Copper matte"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data. Output measurement — calculate dry copper matte released from measured product mass and representative moisture determination. Source basis — 1,000 kg dry copper matte output."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data. Output measurement — calculate dry copper matte released from measured product mass and representative moisture determination. Source basis — 1,000 kg dry copper matte output."
           amount:
             expression: "1000 kg"
             value_mode: "calculated_value"
@@ -643,6 +643,16 @@ dataset_production:
       output: "kg pollutant released"
       source_ids:
         - us-epa-ap42-primary-copper-smelting-1995
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select reference_product_copper_matte for copper matte or cement_copper_product for cement copper on the declared mass basis. Keep their composition corrections separate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -737,7 +747,7 @@ data_sources:
     used_for: "Company-specific manufacturing data, completeness, transparency, normalization, data quality, and multi-functionality hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d607eaa65ea139bfdf7d6e2bba6689632c383c0a965b1e35101d031f68acb09a"
+  source_sha256: "sha256:3ce4f2e9ebe756bf2aad56a0cfcc7617ea2b8b8841ce9703283c75430bba0877"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5672"
@@ -788,16 +798,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26417"
+    - unit_id: "normative_26509"
       family: "allocation"
       span:
         start:
-          offset: 26417
-          line: 420
+          offset: 26509
+          line: 422
           column: 1
         end:
-          offset: 27997
-          line: 429
+          offset: 28089
+          line: 431
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_branches` | Facilities producing copper matte and cement copper | First subdivide process trains, meters, batches, and stock changes so each declared reference product receives directly attributable foreground inputs and outputs. | `eu-commission-pef-method-2021` |\n| `allocation_shared_services` | Shared utilities and treatment | Allocate only genuinely shared services that cannot be subdivided. Use a documented physical driver that represents causation, such as metered energy, treated gas volume, solution volume, or dry mass throughput; do not allocate by total product mass merely for convenience. | `eu-commission-pef-method-2021` |\n| `allocation_sulfuric_acid` | Recovered sulfuric acid | Keep recovered sulfuric acid as a separate product output. Prefer subdivision or system expansion; if neither is feasible, use and justify a relevant physical relationship before considering an economic relationship. Report acid concentration and allocation sensitivity. | `us-epa-ap42-primary-copper-smelting-1995`, `eu-commission-pef-method-2021` |\n| `allocation_slag_and_recycle` | Copper slag and internal recycle | Treat internal slag return as an internal transfer with no second upstream burden. Keep externally transferred slag as waste unless documented product status applies; disclose any treatment, recovery credit, or burden partitioning separately. | `us-epa-ap42-primary-copper-smelting-1995`, `eu-commission-pef-method-2021` |\n\n"
       headings:
@@ -816,12 +826,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26417
-              line: 420
+              offset: 26509
+              line: 422
               column: 1
             end:
-              offset: 26457
-              line: 420
+              offset: 26549
+              line: 422
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -836,16 +846,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37589"
+    - unit_id: "normative_38149"
       family: "validation"
       span:
         start:
-          offset: 37589
-          line: 465
+          offset: 38149
+          line: 468
           column: 1
         end:
-          offset: 39914
-          line: 477
+          offset: 40474
+          line: 480
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_branch` | Dataset identity | Confirm CPC 41411 scope, declare exactly one reference-product branch, and reject copper ore, concentrate, blister copper, anode copper, refined copper, copper alloys, powder, or scrap as the reference product. | `unsd-cpc-3-0-structure-2025` |\n| `validate_reference_mass` | Reference flow | Confirm that the reference output equals 1,000 kg dry product after the documented moisture conversion and that every inventory amount uses the same denominator. | `eu-commission-pef-method-2021` |\n| `validate_process_completeness` | Process inventory | For the selected branch, verify all relevant process steps, material and energy inputs, product and co-product outputs, wastes, and post-control elementary releases; skipped rows require a documented not-applicable basis. | `us-epa-ap42-primary-copper-smelting-1995`, `us-bureau-mines-copper-materials-survey-1965`, `eu-commission-pef-method-2021` |\n| `validate_no_double_counting` | Upstream and internal flows | Confirm upstream supply burdens appear only in linked datasets, internal recycle is not counted as a second external exchange, and sulfur routed to acid is not also recorded as sulfur-dioxide emission. | `us-epa-ap42-primary-copper-smelting-1995` |\n| `validate_balances` | Mass, copper, sulfur, and iron | Check total mass and copper closure for both branches, sulfur closure for matte, and iron closure for cementation. Report residuals, thresholds, investigations, and corrections without inventing balancing flows. | `us-epa-ap42-primary-copper-smelting-1995`, `us-bureau-mines-copper-materials-survey-1965` |\n| `validate_allocation` | Multi-output operations | Confirm subdivision was attempted first, every remaining shared burden has a causal driver, recovered sulfuric acid is a separate output, and any physical, system-expansion, or economic allocation is fully disclosed with sensitivity. | `eu-commission-pef-method-2021` |\n| `validate_uuid_status` | Tiangong flow identities | Use only directly verified state-100 UUIDs. Keep the nine declared unresolved rows UUID-empty until an exact public identity with compatible flow type, classification, product state, property, and unit group is verified. |  |\n\n"
       headings:
@@ -864,12 +874,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37589
-              line: 465
+              offset: 38149
+              line: 468
               column: 1
             end:
-              offset: 37611
-              line: 465
+              offset: 38171
+              line: 468
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -953,145 +963,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_branches"
       identity_kind: "explicit"
-      unit_id: "normative_26417"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26530
-          line: 424
+          offset: 26622
+          line: 426
           column: 1
         end:
-          offset: 26819
-          line: 424
+          offset: 26911
+          line: 426
           column: 290
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_26417"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26820
-          line: 425
+          offset: 26912
+          line: 427
           column: 1
         end:
-          offset: 27195
-          line: 425
+          offset: 27287
+          line: 427
           column: 376
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_sulfuric_acid"
       identity_kind: "explicit"
-      unit_id: "normative_26417"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 27196
-          line: 426
+          offset: 27288
+          line: 428
           column: 1
         end:
-          offset: 27603
-          line: 426
+          offset: 27695
+          line: 428
           column: 408
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_slag_and_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_26417"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 27604
-          line: 427
+          offset: 27696
+          line: 429
           column: 1
         end:
-          offset: 27995
-          line: 427
+          offset: 28087
+          line: 429
           column: 392
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_branch"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37684
-          line: 469
+          offset: 38244
+          line: 472
           column: 1
         end:
-          offset: 37982
-          line: 469
+          offset: 38542
+          line: 472
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37983
-          line: 470
+          offset: 38543
+          line: 473
           column: 1
         end:
-          offset: 38227
-          line: 470
+          offset: 38787
+          line: 473
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 38228
-          line: 471
+          offset: 38788
+          line: 474
           column: 1
         end:
-          offset: 38633
-          line: 471
+          offset: 39193
+          line: 474
           column: 406
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 38634
-          line: 472
+          offset: 39194
+          line: 475
           column: 1
         end:
-          offset: 38946
-          line: 472
+          offset: 39506
+          line: 475
           column: 313
     - pointer: "/validation_rules/4"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 38947
-          line: 473
+          offset: 39507
+          line: 476
           column: 1
         end:
-          offset: 39310
-          line: 473
+          offset: 39870
+          line: 476
           column: 364
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 39311
-          line: 474
+          offset: 39871
+          line: 477
           column: 1
         end:
-          offset: 39632
-          line: 474
+          offset: 40192
+          line: 477
           column: 322
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 39633
-          line: 475
+          offset: 40193
+          line: 478
           column: 1
         end:
-          offset: 39912
-          line: 475
+          offset: 40472
+          line: 478
           column: 280
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1120,27 +1130,27 @@ normative_context:
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26417"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26417
-          line: 420
+          offset: 26509
+          line: 422
           column: 1
         end:
-          offset: 26457
-          line: 420
+          offset: 26549
+          line: 422
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37589"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37589
-          line: 465
+          offset: 38149
+          line: 468
           column: 1
         end:
-          offset: 37611
-          line: 465
+          offset: 38171
+          line: 468
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1149,5 +1159,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d607eaa65ea139bfdf7d6e2bba6689632c383c0a965b1e35101d031f68acb09a"
-  generated_content_sha256: "sha256:0d0874aba2ffd02e9951e91cb72e6270549a7a5628422c502b3a55ee6615c9e4"
+    sha256: "sha256:3ce4f2e9ebe756bf2aad56a0cfcc7617ea2b8b8841ce9703283c75430bba0877"
+  generated_content_sha256: "sha256:b5ec639b0b540ed10d82614e77cbd21fb8d24c3c606128c87776be1a4c829b10"

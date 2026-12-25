@@ -622,8 +622,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -649,6 +647,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 纳入制冷设备 | loss_by_substance = opening_stock + purchases − additions_to_other_systems − recovered − closing_stock，并按有文件记录的转移调整；仅分配至纳入设备和输出 | 库存、采购、补充、回收、转移和设备输出记录 | 每种物质每 1 kg 产品的制冷剂排放 kg |  |
 | `calc_transport_service` | 纳入的出站配送 | transport_service_tkm = net_delivered_mass_kg / 1000 × route_distance_km；记录空返/调位和制冷处理 | net_delivered_mass_kg; route_distance_km; vehicle and return records | 每批交付及每 1 kg 接受产品的 t·km | `eu-pef-2021-2279` |
 | `calc_shared_allocation` | 共享屠宰或分割剩余负荷 | 仅在直接归属后使用有文件化研究特定或适用 PEF 分配因子；因子输入应与山羊输出、时期、地域、组织/处置类别及系统关口相匹配，分配份额应与可分配总量核对 | shared residual inventory; output categories; mass/physical drivers or economic values; allocation factors | 各输出已分配负荷、核对结果与敏感性 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

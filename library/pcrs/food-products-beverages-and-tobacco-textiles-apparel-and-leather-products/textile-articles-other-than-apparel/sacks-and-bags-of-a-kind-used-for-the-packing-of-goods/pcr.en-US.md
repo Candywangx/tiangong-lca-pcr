@@ -820,8 +820,6 @@ R-134a loss is recorded only when this exact refrigerant serves process cooling 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -850,6 +848,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_fuel_emissions` | Onsite combustion | Direct emission = collected fuel activity × documented site, supplier or authoritative emission factor; calculate each substance and fuel separately. | Fuel amount; calorific conversion; emission factor | Direct substance emission | `eu-textiles-bref-2023` |
 | `calc_refrigerant_loss` | Cooling systems | Refrigerant loss = opening charge + purchases/additions - recovered amount - closing charge, reconciled to service events. | Refrigerant stock and service records | Loss of one refrigerant to air | `eu-pef-2021` |
 | `calc_net_product_mass` | Reference product | Net product mass = gross released mass - detachable dispatch packaging mass; permanently attached liners and fittings remain in product mass. | Gross mass; packaging mass; construction record | Net accepted reference-product mass | `iso-23560-2015`; `iso-21898-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

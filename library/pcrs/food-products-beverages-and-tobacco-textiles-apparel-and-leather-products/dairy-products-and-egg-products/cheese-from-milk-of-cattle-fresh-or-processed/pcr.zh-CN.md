@@ -143,6 +143,8 @@ sync_with: pcr.en-US.md
 
 ###### 牛乳奶酪成品（`finished_cattle_milk_cheese`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 记录完整声明路线后的合格产品净质量；若熟成、干燥或磨碎发生在工厂门口之前，应包含相应损失。
 
 产出计量　由实测批次收率支持的固定参考输出。
@@ -492,8 +494,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -513,6 +513,8 @@ sync_with: pcr.en-US.md
 | `calculate_bat_energy_indicator` | 奶酪主产品工厂 | 年度载体能源换算为 MWh / 年度原料吨数；仅当奶酪占产量至少 80% 且满足 BAT 适用说明时，与 0.10-0.22 MWh/t 原料比较 | 分载体年度能源；年度原料吨数 | 背景性 BAT 能源指标及偏差说明 | `eu-2019-2031-fdm-bat` |
 | `calculate_bat_wastewater_indicator` | 奶酪主产品工厂 | 年度废水排放 m3 / 年度原料吨数；仅当奶酪占产量至少 80% 时，与 0.75-2.5 m3/t 原料比较 | 年度废水排放；年度原料吨数 | 背景性 BAT 废水指标及偏差说明 | `eu-2019-2031-fdm-bat` |
 | `calculate_allocation_factors` | 多功能操作 | 分配因子 = 各共产品所声明的因果物理量或其他有依据分配变量 / 所有共产品该变量之和 | 共产品数量；物理属性或价格证据 | 对所分配负荷合计为 1 的分配因子 | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 天然奶酪取 finished_cattle_milk_cheese，加工奶酪取 finished_processed_cheese。继续加工时保留天然奶酪的实际投料量。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

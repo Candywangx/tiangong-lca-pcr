@@ -697,8 +697,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -726,6 +724,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 每个过程及前景总计 | 闭合差 = 投入 + 库存减少 - 产品 - 副产品 - 废物 - 基本流排放 - 库存增加；报告差异及调查原因 | 匹配的物料转移、库存、成分、排放和残余物 | 物料和元素平衡闭合说明 | `eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018` |
 | `calc_recycled_content` | 再生或混合路线产品 | 外部再生含量 = 进入前景的合格外部二次材料质量 / 参照产品净质量；同时报告物料质量和铜含量口径，排除内部返回 | 外部二次投入质量和铜含量；内部返回质量；产品净质量 | 具有声明口径的再生含量分数 | `epd-pcr-2023-01-v2-0-1` |
 | `calc_direct_release` | 大气和水排放 | 排放质量 = 匹配浓度 × 排放流量 × 运行时间，并记录单位和基准条件换算 | 浓度；流量；时间；检出限规则；基准条件 | 每种污染物和排放点的 kg 排放量 | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

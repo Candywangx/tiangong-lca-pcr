@@ -514,8 +514,6 @@ Record delivered net mass, receipt temperature, packaging condition, losses, and
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -537,6 +535,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_balance` | each foreground process | unexplained balance = total mass inputs + opening stock - total mass outputs - closing stock; added or removed water, ice, and packaging are explicit flows | stream-specific input, output, waste, stock, water, ice, and packaging masses | kg and percent of total measured input, reported without forced adjustment | `eu-fdm-bat-2019-2031` |
 | `calc_transport_service` | `delivery_handoff` | tkm = net shipped mass in tonnes × actual one-way route km; empty return and refrigeration are separate model parameters | net shipped mass; distance; mode; empty return; refrigeration record | tkm and separate refrigeration inventory | `eu-pef-2021-2279` |
 | `calc_shared_allocation` | shared cattle-production or slaughter burden | Apply direct subdivision first. If a shared factor is required, calculate it from the documented method and common-stage data; for a PEF-conformant cattle slaughter model use section 4.5.1.6 without converting its values into a product yield claim | shared burden; full co-product set; direct loads; method; physical or economic driver; PEF applicability | allocated burden by output plus reconciliation and sensitivity record | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

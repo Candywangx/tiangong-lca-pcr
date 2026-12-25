@@ -559,8 +559,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -582,6 +580,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_convention` | 含装填介质的产品 | 按已声明测试方法计算并保留净含量和沥干可食质量；只选择一种作为参考口径并报告换算比 | 毛重/皮重/净重和沥干质量记录 | 已声明参考质量和净重-沥干质量比 | 仅当范围匹配时使用 `codex-cxs-242-2003` |
 | `calc_utility_allocation` | 共用公用工程系统 | 扣除已记录的非生产用途，并以运行时间、计量吞吐量、热负荷或处理质量等实测因果动因分配余量 | 公用工程总量；非生产用途；动因值 | 按过程归属的公用工程量 | `eu-pef-recommendation-2021-2279` |
 | `calc_allocation_share` | 无法避免的多功能过程 | 分配份额 = 所选输出动因 / 所有共产品同一动因之和；经济分配采用共生产点同期净值 | 输出数量；物理动因或价格；基准期 | 总和为 1 的分配份额 | `eu-pef-recommendation-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

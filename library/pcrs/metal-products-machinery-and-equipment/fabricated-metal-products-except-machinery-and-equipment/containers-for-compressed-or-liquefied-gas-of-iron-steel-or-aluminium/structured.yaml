@@ -882,6 +882,15 @@ dataset_production:
         - "waste dispatch"
       output: "kg powder input and kg powder-coating waste"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -978,7 +987,7 @@ data_sources:
     used_for: "Functional-unit framing, system-boundary and cut-off disclosure, foreground data quality, and allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:982e45f0df4bb51c28af1b33036a004f272e6d0b7aa529512515184a57cdbe66"
+  source_sha256: "sha256:6237a54b65776fa2868af0bb195ae8fce5cec1cf4de1a9fde315851b4ede31ff"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6540"
@@ -1077,16 +1086,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43942"
+    - unit_id: "normative_44239"
       family: "validation"
       span:
         start:
-          offset: 43942
-          line: 657
+          offset: 44239
+          line: 656
           column: 1
         end:
-          offset: 46131
-          line: 669
+          offset: 46428
+          line: 668
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_identity_complete` | reference product | Reject a data package that omits vessel family, refillability, shell material/alloy, stock form, seamless/welded route, water capacity, service pressure, test pressure, applicable standard, included accessories, surface finish, geography, reporting period, or net empty mass. | `un-cpc-3-0-structure-2025`; `us-dot-49-cfr-178-37`; `us-dot-49-cfr-178-46`; `us-dot-49-cfr-178-50` |\n| `vr_route_consistency` | process inventory | Require each reported flow and process to match the declared route. A conditional row may be absent only when its operation or material is demonstrably not applicable; zero must not substitute for missing data. | `us-dot-49-cfr-178-37`; `us-dot-49-cfr-178-46`; `us-dot-49-cfr-178-50` |\n| `vr_test_traceability` | inspection and release | Require traceable inspection and pressure/mechanical-test evidence at the frequency prescribed by the declared standard, and exclude failed containers from accepted output. | `us-dot-49-cfr-178-37`; `us-dot-49-cfr-178-46`; `us-dot-49-cfr-178-50` |\n| `vr_mass_balance` | metals and finished product | Require separate steel and aluminium balances to close within the site's documented measurement uncertainty; investigate residuals and prevent double counting of forming scrap, destructive-test specimens, and rejected containers. |  |\n| `vr_energy_no_double_count` | electricity and fuels | Reconcile process-level energy with facility totals and reject overlap among forming, joining, heat treatment, finishing, testing, purchased heat, and upstream electricity emissions. |  |\n| `vr_emission_no_double_count` | direct fossil carbon dioxide | Accept either a validated fuel-carbon calculation or a representative stack result for the same source and period; if both exist, use one and retain the other as a reconciliation check. |  |\n| `vr_cutoff_and_allocation` | completeness and shared operations | Require disclosed exclusions, allocation drivers, residual shared quantities, and sensitivity where the allocation choice can materially affect results. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -1105,12 +1114,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43942
-              line: 657
+              offset: 44239
+              line: 656
               column: 1
             end:
-              offset: 43964
-              line: 657
+              offset: 44261
+              line: 656
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1233,93 +1242,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_identity_complete"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 44037
-          line: 661
+          offset: 44334
+          line: 660
           column: 1
         end:
-          offset: 44463
-          line: 661
+          offset: 44760
+          line: 660
           column: 427
     - pointer: "/validation_rules/1"
       rule_id: "vr_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 44464
-          line: 662
+          offset: 44761
+          line: 661
           column: 1
         end:
-          offset: 44796
-          line: 662
+          offset: 45093
+          line: 661
           column: 333
     - pointer: "/validation_rules/2"
       rule_id: "vr_test_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 44797
-          line: 663
+          offset: 45094
+          line: 662
           column: 1
         end:
-          offset: 45096
-          line: 663
+          offset: 45393
+          line: 662
           column: 300
     - pointer: "/validation_rules/3"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 45097
-          line: 664
+          offset: 45394
+          line: 663
           column: 1
         end:
-          offset: 45383
-          line: 664
+          offset: 45680
+          line: 663
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "vr_energy_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 45384
-          line: 665
+          offset: 45681
+          line: 664
           column: 1
         end:
-          offset: 45627
-          line: 665
+          offset: 45924
+          line: 664
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "vr_emission_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 45628
-          line: 666
+          offset: 45925
+          line: 665
           column: 1
         end:
-          offset: 45883
-          line: 666
+          offset: 46180
+          line: 665
           column: 256
     - pointer: "/validation_rules/6"
       rule_id: "vr_cutoff_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 45884
-          line: 667
+          offset: 46181
+          line: 666
           column: 1
         end:
-          offset: 46129
-          line: 667
+          offset: 46426
+          line: 666
           column: 246
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1360,15 +1369,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43942"
+      unit_id: "normative_44239"
       source_span:
         start:
-          offset: 43942
-          line: 657
+          offset: 44239
+          line: 656
           column: 1
         end:
-          offset: 43964
-          line: 657
+          offset: 44261
+          line: 656
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1377,5 +1386,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:982e45f0df4bb51c28af1b33036a004f272e6d0b7aa529512515184a57cdbe66"
-  generated_content_sha256: "sha256:115fd38b041c7a107378cc60ae0c5c716ff89d159126a6f61b9b91e531ba5257"
+    sha256: "sha256:6237a54b65776fa2868af0bb195ae8fce5cec1cf4de1a9fde315851b4ede31ff"
+  generated_content_sha256: "sha256:f65bef69ed6d89cd7d088f84ac692bedb2873a954f00998cf84a62126471a98f"

@@ -389,7 +389,7 @@ process_inventory:
           flow_ref:
             uuid: "50fa22a2-c21a-49ec-a088-53d2c4656c86"
           property_unit: "Mass / kg"
-          description: "Dry saleable tungsten powder accepted against the declared lot specification is the reference output. Output measurement — measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Dry saleable tungsten powder accepted against the declared lot specification is the reference output. Output measurement — measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -514,6 +514,25 @@ dataset_production:
       output: "kg fossil CO2"
       source_ids:
         - jrc-nfm-bref-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use tungsten_powder_output only for the declared tungsten powder route. Other covered products require their own verified process map and product flow before calculation. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and all product inputs"
@@ -577,7 +596,7 @@ data_sources:
     used_for: "Non-ferrous-metal process boundary, common and sector-specific process decomposition, resource inputs, direct air/water emissions, wastes, monitoring and data-quality controls"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fdb3b858a6268688c5504e95fff597d4f2fa05b5f9ea88c93a64a6ec78b2a26e"
+  source_sha256: "sha256:21b9dadef0087ff227115500bbe432947b1f9137460490d9219ae3b7fa37f6de"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5467"
@@ -628,16 +647,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20824"
+    - unit_id: "normative_20916"
       family: "allocation"
       span:
         start:
-          offset: 20824
-          line: 353
+          offset: 20916
+          line: 355
           column: 1
         end:
-          offset: 21835
-          line: 361
+          offset: 21927
+          line: 363
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | multi-output foreground operations | Avoid allocation by subdividing independently metered unit operations and by preserving internal intermediate transfers. | `jrc-nfm-bref-2017` |\n| `allocation_recovery_loop` | recycled process material returned within the same reporting system | Treat an internal recovery loop as an internal transfer; count only make-up input and net waste or product crossing the foreground boundary. |  |\n| `allocation_joint_products` | jointly produced saleable metals or cobalt intermediates | If subdivision is not possible, apply a documented physical relation based on measured recoverable metal mass when it reflects causality; otherwise use economic allocation with the price period, currency and sensitivity disclosed. Do not credit a waste unless it leaves as a documented product with a market function. | `jrc-nfm-bref-2017` |\n\n"
       headings:
@@ -656,12 +675,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20824
-              line: 353
+              offset: 20916
+              line: 355
               column: 1
             end:
-              offset: 20864
-              line: 353
+              offset: 20956
+              line: 355
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -676,16 +695,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27102"
+    - unit_id: "normative_27959"
       family: "validation"
       span:
         start:
-          offset: 27102
-          line: 392
+          offset: 27959
+          line: 394
           column: 1
         end:
-          offset: 28525
-          line: 402
+          offset: 29382
+          line: 404
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_product` | reference flow | Confirm that the reference output is dry saleable Tungsten Powder with the stated UUID, Mass property and kg unit, or that a non-tungsten covered dataset has explicitly replaced it with an exact product identity and has not retained the tungsten UUID. | `un-cpc-3-0-2025` |\n| `validate_atomic_inventory` | all inventory rows | Confirm that every row is one physical, chemical, waste, energy or elementary exchange and that route-inapplicable rows are explicitly marked not applicable rather than merged or silently omitted. |  |\n| `validate_balance` | each reporting period | Reconcile total material, tungsten and—when fossil fuel is burned—carbon balances across inputs, products, internal transfers, wastes and direct emissions; disclose closure and unresolved loss. | `jrc-nfm-bref-2017` |\n| `validate_gas_basis` | hydrogen, natural gas and oxygen | Confirm one declared gas reference condition and verify every volume conversion from retained temperature, pressure and moisture-basis data. |  |\n| `validate_no_proxy_uuid` | UUID-empty inventory rows | Reject a dataset that assigns tungstic acid, ammonium paratungstate, tungsten tailings, mixed gas or another non-exact candidate UUID to the unresolved tungsten trioxide, leach residue, wastewater or hydrogen rows. |  |\n\n"
       headings:
@@ -704,12 +723,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27102
-              line: 392
+              offset: 27959
+              line: 394
               column: 1
             end:
-              offset: 27124
-              line: 392
+              offset: 27981
+              line: 394
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -780,106 +799,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_20824"
+      unit_id: "normative_20916"
       source_span:
         start:
-          offset: 20937
-          line: 357
+          offset: 21029
+          line: 359
           column: 1
         end:
-          offset: 21153
-          line: 357
+          offset: 21245
+          line: 359
           column: 217
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovery_loop"
       identity_kind: "explicit"
-      unit_id: "normative_20824"
+      unit_id: "normative_20916"
       source_span:
         start:
-          offset: 21154
-          line: 358
+          offset: 21246
+          line: 360
           column: 1
         end:
-          offset: 21400
-          line: 358
+          offset: 21492
+          line: 360
           column: 247
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_joint_products"
       identity_kind: "explicit"
-      unit_id: "normative_20824"
+      unit_id: "normative_20916"
       source_span:
         start:
-          offset: 21401
-          line: 359
+          offset: 21493
+          line: 361
           column: 1
         end:
-          offset: 21833
-          line: 359
+          offset: 21925
+          line: 361
           column: 433
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_product"
       identity_kind: "explicit"
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 27197
-          line: 396
+          offset: 28054
+          line: 398
           column: 1
         end:
-          offset: 27520
-          line: 396
+          offset: 28377
+          line: 398
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 27521
-          line: 397
+          offset: 28378
+          line: 399
           column: 1
         end:
-          offset: 27775
-          line: 397
+          offset: 28632
+          line: 399
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 27776
-          line: 398
+          offset: 28633
+          line: 400
           column: 1
         end:
-          offset: 28040
-          line: 398
+          offset: 28897
+          line: 400
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validate_gas_basis"
       identity_kind: "explicit"
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 28041
-          line: 399
+          offset: 28898
+          line: 401
           column: 1
         end:
-          offset: 28246
-          line: 399
+          offset: 29103
+          line: 401
           column: 206
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_proxy_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 28247
-          line: 400
+          offset: 29104
+          line: 402
           column: 1
         end:
-          offset: 28523
-          line: 400
+          offset: 29380
+          line: 402
           column: 277
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -908,27 +927,27 @@ normative_context:
           column: 216
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20824"
+      unit_id: "normative_20916"
       source_span:
         start:
-          offset: 20824
-          line: 353
+          offset: 20916
+          line: 355
           column: 1
         end:
-          offset: 20864
-          line: 353
+          offset: 20956
+          line: 355
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27102"
+      unit_id: "normative_27959"
       source_span:
         start:
-          offset: 27102
-          line: 392
+          offset: 27959
+          line: 394
           column: 1
         end:
-          offset: 27124
-          line: 392
+          offset: 27981
+          line: 394
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -937,5 +956,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fdb3b858a6268688c5504e95fff597d4f2fa05b5f9ea88c93a64a6ec78b2a26e"
-  generated_content_sha256: "sha256:383b84319a18aaadfd4609a1909251506e88d6f41bf037381e8a9576f8b23ffe"
+    sha256: "sha256:21b9dadef0087ff227115500bbe432947b1f9137460490d9219ae3b7fa37f6de"
+  generated_content_sha256: "sha256:5143def41f6dfc426f63db587de5e7cb676fd83351210f4386236fb78201ea4e"

@@ -1268,6 +1268,15 @@ dataset_production:
       output: "row amount per 1,000 kg reference product"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_instance_identity
       applies_to: "product and upstream input"
@@ -1396,7 +1405,7 @@ data_sources:
     used_for: "Meat, packaging, refrigerant, water, pollutant-load, electricity-allocation, and normalization calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:53a71dc469b2a81ecd23c740216212c21d394ed437241e77a6582e6363b6ac08"
+  source_sha256: "sha256:b6ebeeb48cea86a810128aebf651b5cd61300bafab3c235ac899b5120bb9565c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6968"
@@ -1495,16 +1504,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60309"
+    - unit_id: "normative_60593"
       family: "validation"
       span:
         start:
-          offset: 60309
-          line: 957
+          offset: 60593
+          line: 956
           column: 1
         end:
-          offset: 63263
-          line: 972
+          offset: 63547
+          line: 971
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_instance_identity` | package metadata and reference flow | Fail if species, farmed status, UNECE 9237 cut, boneless state, forced-air blast technology, R717 system, packaging configuration, or <= -18 deg C dispatch gate is missing or differs; do not infer a species market share. | `unstats-cpc-3-2025`; `unece-deer-meat-2013`; `dinz-farmed-venison`; `fao-who-cxc-8-1976` |\n| `val_reference_mass` | `dispatched_frozen_red_deer_inner_leg` | Fail unless reference output is exactly 1,000 kg net edible meat and packaging, pallet, frost, glaze, ice, and free liquid are excluded. | `unece-deer-meat-2013`; `mass-balance-identity` |\n| `val_reference_uuid` | all inventory cards | Fail unless UUID `1fc83e3b-ac93-4d3b-899e-eed337072097` appears only on `dispatched_frozen_red_deer_inner_leg` and every other card has no UUID. | `mass-balance-identity` |\n| `val_atomic_flows` | process inventory | Fail any aggregate or family card, including energy, materials, chemicals, fuels, refrigerants, packaging, wastes, emissions, or route-specific carriers; every crossing flow must have one row_id and non-empty description. | `mass-balance-identity` |\n| `val_no_undeclared_route` | process and inventory | Fail if another species, cut, bone state, freezing method, refrigerant, packaging configuration, wastewater route, fuel, steam, ice, heat carrier, or distribution transport is averaged into this instance. | `unstats-cpc-3-2025`; `unece-deer-meat-2013`; `fao-who-cxc-8-1976` |\n| `val_temperature_chain` | blast freezing, storage, and dispatch | Fail if freezer thermal-centre completion and dispatch product temperature records do not demonstrate <= -18 deg C, or if storage temperature history and excursions are missing. | `fao-who-cxc-8-1976`; `fao-meat-cold-store-manual` |\n| `val_mass_closure` | meat and packaging | Fail unresolved meat-balance differences and missing separate PA/PE, PP-label, and corrugated-cardboard input/waste reconciliations. | `mass-balance-identity` |\n| `val_refrigerant_closure` | blast and storage R717 systems | Fail if R717 make-up and loss are absent, combined across equipment groups, or not supported by charge/service/recovery records. | `fao-who-cxc-8-1976`; `mass-balance-identity` |\n| `val_wastewater_closure` | sanitation and on-site treatment | Fail if raw wastewater, treatment electricity, sludge, treated-water discharge, COD, or total-nitrogen records are missing or if pollutant samples and effluent volumes are not time matched. | `fao-who-cxc-58-2005`; `mass-balance-identity` |\n| `val_evidence_gap_disclosure` | candidate use | Mark validation inconclusive for publication if foreground quantities, non-reference UUID alignment, or the open species-market-share limitation is represented as reviewed default evidence rather than disclosed as an instance gate or evidence gap. | `mass-balance-identity` |\n\n"
       headings:
@@ -1523,12 +1532,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60309
-              line: 957
+              offset: 60593
+              line: 956
               column: 1
             end:
-              offset: 60331
-              line: 957
+              offset: 60615
+              line: 956
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1690,132 +1699,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_instance_identity"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 60404
-          line: 961
+          offset: 60688
+          line: 960
           column: 1
         end:
-          offset: 60784
-          line: 961
+          offset: 61068
+          line: 960
           column: 381
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 60785
-          line: 962
+          offset: 61069
+          line: 961
           column: 1
         end:
-          offset: 61039
-          line: 962
+          offset: 61323
+          line: 961
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "val_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 61040
-          line: 963
+          offset: 61324
+          line: 962
           column: 1
         end:
-          offset: 61259
-          line: 963
+          offset: 61543
+          line: 962
           column: 220
     - pointer: "/validation_rules/3"
       rule_id: "val_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 61260
-          line: 964
+          offset: 61544
+          line: 963
           column: 1
         end:
-          offset: 61552
-          line: 964
+          offset: 61836
+          line: 963
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "val_no_undeclared_route"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 61553
-          line: 965
+          offset: 61837
+          line: 964
           column: 1
         end:
-          offset: 61882
-          line: 965
+          offset: 62166
+          line: 964
           column: 330
     - pointer: "/validation_rules/5"
       rule_id: "val_temperature_chain"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 61883
-          line: 966
+          offset: 62167
+          line: 965
           column: 1
         end:
-          offset: 62183
-          line: 966
+          offset: 62467
+          line: 965
           column: 301
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_closure"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 62184
-          line: 967
+          offset: 62468
+          line: 966
           column: 1
         end:
-          offset: 62388
-          line: 967
+          offset: 62672
+          line: 966
           column: 205
     - pointer: "/validation_rules/7"
       rule_id: "val_refrigerant_closure"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 62389
-          line: 968
+          offset: 62673
+          line: 967
           column: 1
         end:
-          offset: 62630
-          line: 968
+          offset: 62914
+          line: 967
           column: 242
     - pointer: "/validation_rules/8"
       rule_id: "val_wastewater_closure"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 62631
-          line: 969
+          offset: 62915
+          line: 968
           column: 1
         end:
-          offset: 62935
-          line: 969
+          offset: 63219
+          line: 968
           column: 305
     - pointer: "/validation_rules/9"
       rule_id: "val_evidence_gap_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 62936
-          line: 970
+          offset: 63220
+          line: 969
           column: 1
         end:
-          offset: 63261
-          line: 970
+          offset: 63545
+          line: 969
           column: 326
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1928,15 +1937,15 @@ normative_context:
           column: 281
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60309"
+      unit_id: "normative_60593"
       source_span:
         start:
-          offset: 60309
-          line: 957
+          offset: 60593
+          line: 956
           column: 1
         end:
-          offset: 60331
-          line: 957
+          offset: 60615
+          line: 956
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1945,5 +1954,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:53a71dc469b2a81ecd23c740216212c21d394ed437241e77a6582e6363b6ac08"
-  generated_content_sha256: "sha256:50123d1d5a890b081fc50a743541a21faa149f52687e6ab07adf60537804689c"
+    sha256: "sha256:b6ebeeb48cea86a810128aebf651b5cd61300bafab3c235ac899b5120bb9565c"
+  generated_content_sha256: "sha256:c969e2d76c536aa944a47f43967d5dafd0ed6278d453160485b56c4849a91751"

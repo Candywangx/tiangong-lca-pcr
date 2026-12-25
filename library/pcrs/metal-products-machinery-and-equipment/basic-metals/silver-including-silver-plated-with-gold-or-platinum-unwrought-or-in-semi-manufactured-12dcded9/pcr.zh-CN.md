@@ -257,7 +257,7 @@ sync_with: pcr.en-US.md
 
 计量依据　扣除内部返回后的干基合格或转移质量。
 
-直接交付精炼银取 `dr_refined_silver`。按最终形态选择铸银 `mc_cast_silver`、银半制品 `sm_silver_product`、银粉 `pw_silver_powder` 或镀层银制品 `pl_plated_silver`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：银 `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - 流属性/单位：Mass / kg
@@ -941,8 +941,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -962,6 +960,8 @@ sync_with: pcr.en-US.md
 | `calc_fossil_co2` | 直接化石碳氧化 | 化石 CO2 质量 = 完全氧化的化石碳质量 × 44/12；如不完全氧化具有实质性则单独量化 | 燃料或还原剂；化石碳比例；氧化比例 | kg 化石 CO2 |  |
 | `calc_stack_mass` | 颗粒物和氮氧化物 | 排放质量 = 时间匹配的减排后浓度 × 干烟气量，并记录参考条件和含氧量修正 | 浓度；烟气流量；运行时间；修正项 | kg 污染物排放 | eu-jrc-nfm-bref-2017 |
 | `calc_plating_metal` | 镀金或镀铂 | 镀层金属输入 = 供应金属含量 + 期初镀液库存 - 期末镀液库存；核对沉积、回收、废物、带出和无法解释的损失 | 镀液补加及化验；库存；镀层化验；回收和废物 | 按去向划分的 kg 金或铂 | eu-jrc-stm-bref-2006 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 直接交付精炼银取 `dr_refined_silver`。按最终形态选择铸银 `mc_cast_silver`、银半制品 `sm_silver_product`、银粉 `pw_silver_powder` 或镀层银制品 `pl_plated_silver`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

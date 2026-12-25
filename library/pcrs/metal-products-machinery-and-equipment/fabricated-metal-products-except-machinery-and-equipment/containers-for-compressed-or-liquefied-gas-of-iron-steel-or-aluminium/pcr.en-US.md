@@ -619,8 +619,6 @@ Record the net mass of rejected aluminium containers or destructive aluminium te
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -642,6 +640,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cr_fossil_co2` | heat_treatment_co2 | Fossil CO2 mass = fossil fuel mass × fossil carbon mass fraction × oxidation fraction × 44/12, or the equivalent calculation from standardized gas volume; do not add a stack result representing the same emission. | Fuel quantity; reference conditions or density; fossil carbon content; oxidation fraction | kg fossil carbon dioxide |  |
 | `cr_metal_balance` | steel and aluminium material rows | For each material and batch, input mass = accepted work-in-process mass + returned reusable stock + reported scrap/waste + documented inventory change; investigate and disclose residual imbalance. | Material issue; return; accepted output; scrap; inventory change | Material-specific reconciliation and normalized flows |  |
 | `cr_recovered_powder` | powder_coating; powder_coating_waste | Net powder input = issued powder − unused return; waste output = collected residue dispatched as waste; powder recovered and reused within the process is neither a new input nor a waste crossing. | Issue; unused return; recovered reuse; waste dispatch | kg powder input and kg powder-coating waste |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

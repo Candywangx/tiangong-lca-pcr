@@ -711,6 +711,15 @@ dataset_production:
       source_ids:
         - fao-ebrd-sunflower-oils-2010
         - eu-fdm-bat-2019-2031
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and oilseed input"
@@ -807,7 +816,7 @@ data_sources:
     used_for: "allocation hierarchy, physical/economic allocation evidence, sensitivity and documentation requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b8db9f46118c2dfe1d1909192cda2ec8081b731cb146b4a3abd43d4cbae42fa4"
+  source_sha256: "sha256:fc56ee7f3d4ec08145b7035965b432ff8572179ebab0c2400837975842c03b89"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6012"
@@ -906,16 +915,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39694"
+    - unit_id: "normative_39991"
       family: "validation"
       span:
         start:
-          offset: 39694
-          line: 520
+          offset: 39991
+          line: 519
           column: 1
         end:
-          offset: 41899
-          line: 532
+          offset: 42196
+          line: 531
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Fail if the reference UUID, Mass property, Units of mass group, 1 kg amount, species qualifier, crude/unrefined state, or mill gate is missing or inconsistent. | `codex-cxs-210-1999-2026` |\n| `validate_route_completeness` | process map and inventory | Fail if the declared mechanical, solvent, or combined route omits a required route operation; a solvent route must include solvent recovery/desolventising and solvent balance, while refining operations must not be included in the crude-oil foreground result. | `fao-ebrd-sunflower-oils-2010`; `us-epa-ap42-9-11-1-1995` |\n| `validate_species_separation` | combined datasets | Fail if sunflower and safflower batches are aggregated without production weights, species-specific input/output records, and disclosure of the aggregation method. | `codex-cxs-210-1999-2026` |\n| `validate_mass_balance` | each process and campaign | Flag an unexplained preparation or extraction mass-balance difference above 2% of the largest material throughput; require correction or documented investigation rather than forced closure. | `fao-ebrd-sunflower-oils-2010`; `eu-fdm-bat-2019-2031` |\n| `validate_hexane_balance` | solvent route | Fail if make-up, stock change, recovered solvent, quantified product/water/waste fractions, and air emissions are not reconciled; flag a matching-scope sunflower yearly loss outside 0.2-0.7 kg/t cleaned seed for investigation, not automatic replacement. | `eu-fdm-bat-2019-2031`; `us-epa-ap42-9-11-1-1995` |\n| `validate_allocation` | co-products and shared services | Fail if allocation is used before documented subdivision review, factors do not sum to one, waste and co-product status is inconsistent, or price/physical-driver evidence and sensitivity results are absent. | `eu-pef-2021-2279` |\n| `validate_quality_and_coverage` | published foreground package | Fail if required qualifiers, protocol coverage, calibration evidence, temporal coverage, direct emissions, quality tests, or excluded-flow justifications are missing. | `codex-cxs-210-1999-2026`; `eu-fdm-bat-2019-2031` |\n\n"
       headings:
@@ -934,12 +943,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39694
-              line: 520
+              offset: 39991
+              line: 519
               column: 1
             end:
-              offset: 39716
-              line: 520
+              offset: 40013
+              line: 519
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1062,93 +1071,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 39789
-          line: 524
+          offset: 40086
+          line: 523
           column: 1
         end:
-          offset: 40029
-          line: 524
+          offset: 40326
+          line: 523
           column: 241
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 40030
-          line: 525
+          offset: 40327
+          line: 524
           column: 1
         end:
-          offset: 40412
-          line: 525
+          offset: 40709
+          line: 524
           column: 383
     - pointer: "/validation_rules/2"
       rule_id: "validate_species_separation"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 40413
-          line: 526
+          offset: 40710
+          line: 525
           column: 1
         end:
-          offset: 40660
-          line: 526
+          offset: 40957
+          line: 525
           column: 248
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 40661
-          line: 527
+          offset: 40958
+          line: 526
           column: 1
         end:
-          offset: 40965
-          line: 527
+          offset: 41262
+          line: 526
           column: 305
     - pointer: "/validation_rules/4"
       rule_id: "validate_hexane_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 40966
-          line: 528
+          offset: 41263
+          line: 527
           column: 1
         end:
-          offset: 41319
-          line: 528
+          offset: 41616
+          line: 527
           column: 354
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 41320
-          line: 529
+          offset: 41617
+          line: 528
           column: 1
         end:
-          offset: 41609
-          line: 529
+          offset: 41906
+          line: 528
           column: 290
     - pointer: "/validation_rules/6"
       rule_id: "validate_quality_and_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 41610
-          line: 530
+          offset: 41907
+          line: 529
           column: 1
         end:
-          offset: 41897
-          line: 530
+          offset: 42194
+          line: 529
           column: 288
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1189,15 +1198,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39694"
+      unit_id: "normative_39991"
       source_span:
         start:
-          offset: 39694
-          line: 520
+          offset: 39991
+          line: 519
           column: 1
         end:
-          offset: 39716
-          line: 520
+          offset: 40013
+          line: 519
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1206,5 +1215,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b8db9f46118c2dfe1d1909192cda2ec8081b731cb146b4a3abd43d4cbae42fa4"
-  generated_content_sha256: "sha256:a7637b332d31bc67b0d8c745a2ad6b51b79850e24d747ddaae4eeadfe70bc49a"
+    sha256: "sha256:fc56ee7f3d4ec08145b7035965b432ff8572179ebab0c2400837975842c03b89"
+  generated_content_sha256: "sha256:9373a0ed9ea56b305fe4d13fcd749e2007e31a9c1d05fa184f4753e08c63e57e"

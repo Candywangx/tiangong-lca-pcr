@@ -854,6 +854,15 @@ dataset_production:
       source_ids:
         - cbsa-octg3-2021
         - jfe-speciality-pipe-tube
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -958,7 +967,7 @@ data_sources:
     used_for: "Process-chemical, wastewater, waste-gas, water, energy, material-efficiency, and emissions monitoring and data-quality rules; not used as an ERW OCTG numeric range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:596e4d2a10afff92721b61b3803098697739829a28887b84dc4f2e6581365ceb"
+  source_sha256: "sha256:4fa8b00ffb7bead9d3988b299c8ac29516d67c51fbb166cada81e79753b95ab6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6411"
@@ -1057,16 +1066,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45212"
+    - unit_id: "normative_45496"
       family: "validation"
       span:
         start:
-          offset: 45212
-          line: 668
+          offset: 45496
+          line: 667
           column: 1
         end:
-          offset: 47527
-          line: 681
+          offset: 47811
+          line: 680
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference_product | Confirm exactly 1,000 kg net conforming product, the CPC 41286 TianGong reference UUID, and every required qualifier. Verify coupling inclusion and packaging exclusion from reference mass. | un-cpc-3-0-2025, api-5ct-11 |\n| `validate_welded_route` | product_and_process_identity | Reject datasets for seamless casing/tubing, line pipe, drill pipe, general welded tube, or a route that does not form and longitudinally weld flat-rolled steel feedstock. | un-cpc-3-0-2025, cbsa-octg3-2021, jfe-speciality-pipe-tube |\n| `validate_process_completeness` | foreground_inventory | Check the declared process flow against coil preparation, forming/welding, conditional heat treatment, finishing/testing, conditional coating/coupling, and shipment preparation; explain every absent conditional stage. | cbsa-octg3-2021, jfe-speciality-pipe-tube |\n| `validate_atomic_exchanges` | inventory_rows | Confirm every inventory row is one physical, chemical, waste, or energy exchange and that electricity, natural gas, water, cutting fluid, coating, packaging components, wastes, and each direct emission remain separate. | eu-2022-2110-fmp-bat |\n| `validate_mass_balance` | steel_mass_reconciliation | Review the steel mass-balance residual and supporting stock changes. Do not force the balance by changing the fixed reference flow or silently netting scrap credits. | cbsa-octg3-2021, jfe-speciality-pipe-tube |\n| `validate_water_and_energy` | meters_and_recirculation | Confirm electricity is converted consistently, natural-gas reference conditions are declared, make-up water is not confused with recirculated water, and water discharge is not double counted. | eu-2022-2110-fmp-bat |\n| `validate_uuid_and_language` | bilingual_identity | Confirm every UUID-bearing Chinese flow display uses the exact TianGong Chinese baseName and every UUID-empty row appears in manifest review metadata. |  |\n| `validate_range_evidence` | quantitative_ranges | Reject an externally inferred range unless at least two independent original sources have compatible factory-gate boundary, functional unit, and product state and the synthesis explains geographic and technological differences. |  |\n\n"
       headings:
@@ -1085,12 +1094,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45212
-              line: 668
+              offset: 45496
+              line: 667
               column: 1
             end:
-              offset: 45234
-              line: 668
+              offset: 45518
+              line: 667
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1226,106 +1235,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 45307
-          line: 672
+          offset: 45591
+          line: 671
           column: 1
         end:
-          offset: 45577
-          line: 672
+          offset: 45861
+          line: 671
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validate_welded_route"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 45578
-          line: 673
+          offset: 45862
+          line: 672
           column: 1
         end:
-          offset: 45870
-          line: 673
+          offset: 46154
+          line: 672
           column: 293
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 45871
-          line: 674
+          offset: 46155
+          line: 673
           column: 1
         end:
-          offset: 46193
-          line: 674
+          offset: 46477
+          line: 673
           column: 323
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 46194
-          line: 675
+          offset: 46478
+          line: 674
           column: 1
         end:
-          offset: 46486
-          line: 675
+          offset: 46770
+          line: 674
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 46487
-          line: 676
+          offset: 46771
+          line: 675
           column: 1
         end:
-          offset: 46754
-          line: 676
+          offset: 47038
+          line: 675
           column: 268
     - pointer: "/validation_rules/5"
       rule_id: "validate_water_and_energy"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 46755
-          line: 677
+          offset: 47039
+          line: 676
           column: 1
         end:
-          offset: 47030
-          line: 677
+          offset: 47314
+          line: 676
           column: 276
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_and_language"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 47031
-          line: 678
+          offset: 47315
+          line: 677
           column: 1
         end:
-          offset: 47240
-          line: 678
+          offset: 47524
+          line: 677
           column: 210
     - pointer: "/validation_rules/7"
       rule_id: "validate_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 47241
-          line: 679
+          offset: 47525
+          line: 678
           column: 1
         end:
-          offset: 47525
-          line: 679
+          offset: 47809
+          line: 678
           column: 285
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1366,15 +1375,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45212"
+      unit_id: "normative_45496"
       source_span:
         start:
-          offset: 45212
-          line: 668
+          offset: 45496
+          line: 667
           column: 1
         end:
-          offset: 45234
-          line: 668
+          offset: 45518
+          line: 667
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1383,5 +1392,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:596e4d2a10afff92721b61b3803098697739829a28887b84dc4f2e6581365ceb"
-  generated_content_sha256: "sha256:c6a26ec249ef3f4af8faa77b343a1b2d3abef4e633d4cd7282daecb7511b6a61"
+    sha256: "sha256:4fa8b00ffb7bead9d3988b299c8ac29516d67c51fbb166cada81e79753b95ab6"
+  generated_content_sha256: "sha256:213f27b98016ddd55b06f308936810d0e81f533b7c8a1d482824cfbafa78d99c"

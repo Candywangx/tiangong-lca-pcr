@@ -948,8 +948,6 @@ Wastewater from aqueous finishing is measured separately from sanitary wastewate
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -968,6 +966,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_balance` | each preparation and assembly stage | input + opening stock = output + return + waste + closing stock + documented residual; investigate rather than force unexplained residuals | stage-specific mass records | material-balance residual | `eu-pef-2021`; `af-pefcr-3-1` |
 | `calc_hot_water_energy` | process hot water | energy = measured water mass × documented heat capacity × temperature rise | water mass; inlet and outlet temperature; heat capacity | MJ hot-water energy | `eu-pef-2021` |
 | `calc_refrigerant_loss` | R-134a cooling system | loss = opening inventory + purchases − closing inventory − recovered refrigerant − off-site transfers | refrigerant inventory and service records | kg R-134a to air | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

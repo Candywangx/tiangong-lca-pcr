@@ -33,7 +33,7 @@ Covered products are cattle carcass meat and saleable bone-in or boneless cuts i
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Declared product form, cattle class where known, intended-use grade, bone status, packaging state, thermal state, dispatch temperature, and included route |
 | How long or cycle | One production batch or campaign normalized to 1 kg; coverage represents the declared reporting period |
-| reference_flow_link | `final_meat_output` |
+| reference_flow_link | `slaughter_meat_output` |
 
 | Field | Value |
 | --- | --- |
@@ -210,11 +210,13 @@ Source basis — per 1 kg saleable meat output.
 
 ###### Saleable cattle meat (`slaughter_meat_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record the saleable fresh or chilled output and link any downstream on-site process to it.
 
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg normalized output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -782,8 +784,6 @@ Source basis — per 1 kg net saleable output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -808,6 +808,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_energy_conversion` | energy | Convert with documented factors while preserving original unit and carrier | quantity; unit; factor | kWh or MJ by carrier |  |
 | `calc_refrigerant_loss` | refrigeration | Opening + purchases + additions - closing - transfers - recovered quantity | stock and service fields | kg unrecovered refrigerant | `mass-balance-identity` |
 | `calc_packaging_consumption` | packaging | Opening + receipts - closing - unused returns; report scrap and shipped packaging separately | stock and output fields | kg consumed, scrapped, and shipped | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select slaughter_meat_output for direct release, chilled_meat_output after chilling alone or final_meat_output after cutting or packing. Reconcile measured transfers and losses. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

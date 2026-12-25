@@ -1215,6 +1215,15 @@ dataset_production:
       output: "kg packaging per kg net product"
       source_ids:
         - afw-pefcr-3-1
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dqr_identity
       applies_to: "reference product"
@@ -1339,7 +1348,7 @@ data_sources:
     used_for: "Goal and scope, inventory, allocation, reporting and review principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7239212c5492b4fab5c5f514239169ea1395dccba4a31cbde8f0d6b302ec3a78"
+  source_sha256: "sha256:f11f2dc7a6ab55f5f15bc7decbc36b5464dbb4a46a30abe55820c5fa6382fc28"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7512"
@@ -1438,16 +1447,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54554"
+    - unit_id: "normative_54851"
       family: "validation"
       span:
         start:
-          offset: 54554
-          line: 924
+          offset: 54851
+          line: 923
           column: 1
         end:
-          offset: 57211
-          line: 939
+          offset: 57508
+          line: 938
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The output UUID shall resolve to one public Product flow whose complete name and CPC leaf exactly match 28238 and whose quantitative reference is Mass; the reference output shall equal 1 kg net product. | `un-cpc-3-2025` |\n| `validate_scope` | product and boundary | The product shall be a covered non-knitted, non-crocheted textile accessory or garment/accessory part and the foreground dataset shall stop at the reporting factory gate. | `un-cpc-3-2025`; `afw-pefcr-3-1` |\n| `validate_qualifiers` | reference metadata | Product subtype, finished-accessory or part status, end use, dimensions or size, net item mass, item count, BOM, construction, trims, finishing route, geography, period and packaging shall be declared. | `afw-pefcr-3-1` |\n| `validate_bom` | material inventory | BOM coverage shall meet the stated threshold, every included component shall have one atomic material row, and omitted mass shall be quantified and disclosed. | `afw-pefcr-3-1` |\n| `validate_mass_balance` | cutting, assembly, finishing and packaging | Inputs, unused returns, accepted outputs, rework, offcuts, rejects and scrap shall reconcile for the same production period within a declared measurement tolerance. | `afw-pefcr-3-1` |\n| `validate_energy` | process utilities | Electricity shall be separate for each process or transparently allocated from shared metering; steam, water and every fuel shall remain separate atomic exchanges. | `afw-pefcr-3-1`; `eu-textiles-bat-2022-2508` |\n| `validate_conditional_finishing` | finishing | Each wet or dry finishing route shall have complete atomic input, waste and emission records or be explicitly declared absent with route evidence. | `afw-pefcr-3-1`; `eu-textiles-bat-2022-2508` |\n| `validate_atomic_flows` | process inventory | No selected flow may be a collection, selector instruction, carrier list or combined waste; each additional material, chemical, fuel, refrigerant, packaging component, waste or emission shall have its own row. | `afw-pefcr-3-1` |\n| `validate_allocation` | shared processes | Allocation shall follow the declared hierarchy and basis; assembly and sewing unit allocation shall be converted with accepted item count and measured net mass per item. | `iso-14044-2006`; `afw-pefcr-3-1` |\n| `validate_data_quality` | foreground records | Records shall be current, representative and traceable, with calibration, stock, meter, quality and waste evidence; every data gap and withheld UUID shall be disclosed. | `ec-pef-2021-2279`; `afw-pefcr-3-1` |\n\n"
       headings:
@@ -1466,12 +1475,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54554
-              line: 924
+              offset: 54851
+              line: 923
               column: 1
             end:
-              offset: 54576
-              line: 924
+              offset: 54873
+              line: 923
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1633,132 +1642,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 54649
-          line: 928
+          offset: 54946
+          line: 927
           column: 1
         end:
-          offset: 54922
-          line: 928
+          offset: 55219
+          line: 927
           column: 274
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 54923
-          line: 929
+          offset: 55220
+          line: 928
           column: 1
         end:
-          offset: 55174
-          line: 929
+          offset: 55471
+          line: 928
           column: 252
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 55175
-          line: 930
+          offset: 55472
+          line: 929
           column: 1
         end:
-          offset: 55443
-          line: 930
+          offset: 55740
+          line: 929
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 55444
-          line: 931
+          offset: 55741
+          line: 930
           column: 1
         end:
-          offset: 55662
-          line: 931
+          offset: 55959
+          line: 930
           column: 219
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 55663
-          line: 932
+          offset: 55960
+          line: 931
           column: 1
         end:
-          offset: 55920
-          line: 932
+          offset: 56217
+          line: 931
           column: 258
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 55921
-          line: 933
+          offset: 56218
+          line: 932
           column: 1
         end:
-          offset: 56175
-          line: 933
+          offset: 56472
+          line: 932
           column: 255
     - pointer: "/validation_rules/6"
       rule_id: "validate_conditional_finishing"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 56176
-          line: 934
+          offset: 56473
+          line: 933
           column: 1
         end:
-          offset: 56420
-          line: 934
+          offset: 56717
+          line: 933
           column: 245
     - pointer: "/validation_rules/7"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 56421
-          line: 935
+          offset: 56718
+          line: 934
           column: 1
         end:
-          offset: 56698
-          line: 935
+          offset: 56995
+          line: 934
           column: 278
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 56699
-          line: 936
+          offset: 56996
+          line: 935
           column: 1
         end:
-          offset: 56951
-          line: 936
+          offset: 57248
+          line: 935
           column: 253
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 56952
-          line: 937
+          offset: 57249
+          line: 936
           column: 1
         end:
-          offset: 57209
-          line: 937
+          offset: 57506
+          line: 936
           column: 258
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1799,15 +1808,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54554"
+      unit_id: "normative_54851"
       source_span:
         start:
-          offset: 54554
-          line: 924
+          offset: 54851
+          line: 923
           column: 1
         end:
-          offset: 54576
-          line: 924
+          offset: 54873
+          line: 923
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1816,5 +1825,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7239212c5492b4fab5c5f514239169ea1395dccba4a31cbde8f0d6b302ec3a78"
-  generated_content_sha256: "sha256:a2a31288b2a29ca8c213064bbb05831650d4e278d6809f3ddb2be238c4e47edd"
+    sha256: "sha256:f11f2dc7a6ab55f5f15bc7decbc36b5464dbb4a46a30abe55820c5fa6382fc28"
+  generated_content_sha256: "sha256:5f60e9f5f803b51c611b385c6daebaf172f0d0d8a0f5abce52511328d791fa9c"

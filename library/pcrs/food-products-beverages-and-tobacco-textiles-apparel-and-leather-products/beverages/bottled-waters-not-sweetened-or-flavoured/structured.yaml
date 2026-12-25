@@ -1558,6 +1558,15 @@ dataset_production:
         - "stack result or factor"
       output: "kg fossil CO2 and kg NOx to air"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and every lot"
@@ -1678,7 +1687,7 @@ data_sources:
     used_for: "Full-text confirmation of bottled-water uptake, factory energy, PET bottle, cap, label, packaging and waste as important inventory elements; single-case quantities are not used as ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:955a252aa273633c6f50e7dfc40f559b78aeb36a25eac30614aec9cac292f582"
+  source_sha256: "sha256:c265edcc13c27dc5dc6f8d398379391ec9fc8ebcaed6c623fa31dddb2a041fb3"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8148"
@@ -1777,16 +1786,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_70049"
+    - unit_id: "normative_70346"
       family: "validation"
       span:
         start:
-          offset: 70049
-          line: 1235
+          offset: 70346
+          line: 1234
           column: 1
         end:
-          offset: 72792
-          line: 1250
+          offset: 73089
+          line: 1249
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Reject a data package containing sugar, sweetener, flavouring or another food ingredient, or one that cannot establish a covered bottled-water identity and sealed package. | `un-cpc-3-0-2023`; `fao-who-cxs-227-2001` |\n| `val_reference_flow` | reference flow | Require 1 kg net conforming bottled-water content, package tare excluded, and every required qualifier; flag the unresolved Tiangong reference identity until verified. |  |\n| `val_treatment_route` | treatment inventory | Require the actual source-specific treatment train, applied chemicals and release controls. For natural mineral or spring water, reject disinfection or composition-changing treatment prohibited by the declared legal route. | `fao-who-cxs-227-2001`; `fao-who-cxc-48-2001`; `eu-2009-54-ec` |\n| `val_atomic_inventory` | process inventory | Reject combined selected flows for chemicals, electricity, steam, fuels, packaging, wastes or emissions. Require each PET preform, cap, label, carton, film, wastewater, sludge, waste and emitted substance as its own row. |  |\n| `val_water_balance` | water processes | Require a disclosed, time-matched balance from raw water through net product, wastewater, wastes, inventory changes and identified losses; report unresolved difference. | `fao-who-cxc-48-2001` |\n| `val_hygienic_filling` | container preparation and filling | Require evidence that container preparation, filling and sealing protect against contamination and that cleaning water with possible product contact is potable. | `fao-who-cxc-48-2001`; `who-gdwq-2026` |\n| `val_packaging_balance` | packaging | Require component-specific input, conforming-unit consumption and scrap reconciliation for PET preform, cap, label, carton and film; package tare shall not enter reference-water mass. | `us-epa-awg-lca-2019`; `garfi-et-al-2016` |\n| `val_emission_loads` | direct emissions | Require each direct air or water emission to use matched activity and measurement periods, correct unit conversion and a disclosed calculation method; do not accept one combined wastewater-pollutant row. |  |\n| `val_no_unsupported_range` | all amount ranges | Reject any empirical range derived from a single case, abstract, isolated point, or incompatible boundaries; require two independent compatible originals or omit the range and retain the foreground amount rule. |  |\n| `val_dataset_profile` | publication candidate | Require complete metadata, quality disclosure, unresolved UUID disclosure, allocation, upstream dataset references, conditional-route decisions and update triggers before downstream publication. | `who-gdwq-2026` |\n\n"
       headings:
@@ -1805,12 +1814,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 70049
-              line: 1235
+              offset: 70346
+              line: 1234
               column: 1
             end:
-              offset: 70071
-              line: 1235
+              offset: 70368
+              line: 1234
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1972,132 +1981,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70144
-          line: 1239
+          offset: 70441
+          line: 1238
           column: 1
         end:
-          offset: 70405
-          line: 1239
+          offset: 70702
+          line: 1238
           column: 262
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70406
-          line: 1240
+          offset: 70703
+          line: 1239
           column: 1
         end:
-          offset: 70620
-          line: 1240
+          offset: 70917
+          line: 1239
           column: 215
     - pointer: "/validation_rules/2"
       rule_id: "val_treatment_route"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70621
-          line: 1241
+          offset: 70918
+          line: 1240
           column: 1
         end:
-          offset: 70958
-          line: 1241
+          offset: 71255
+          line: 1240
           column: 338
     - pointer: "/validation_rules/3"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70959
-          line: 1242
+          offset: 71256
+          line: 1241
           column: 1
         end:
-          offset: 71231
-          line: 1242
+          offset: 71528
+          line: 1241
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 71232
-          line: 1243
+          offset: 71529
+          line: 1242
           column: 1
         end:
-          offset: 71468
-          line: 1243
+          offset: 71765
+          line: 1242
           column: 237
     - pointer: "/validation_rules/5"
       rule_id: "val_hygienic_filling"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 71469
-          line: 1244
+          offset: 71766
+          line: 1243
           column: 1
         end:
-          offset: 71735
-          line: 1244
+          offset: 72032
+          line: 1243
           column: 267
     - pointer: "/validation_rules/6"
       rule_id: "val_packaging_balance"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 71736
-          line: 1245
+          offset: 72033
+          line: 1244
           column: 1
         end:
-          offset: 72005
-          line: 1245
+          offset: 72302
+          line: 1244
           column: 270
     - pointer: "/validation_rules/7"
       rule_id: "val_emission_loads"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 72006
-          line: 1246
+          offset: 72303
+          line: 1245
           column: 1
         end:
-          offset: 72258
-          line: 1246
+          offset: 72555
+          line: 1245
           column: 253
     - pointer: "/validation_rules/8"
       rule_id: "val_no_unsupported_range"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 72259
-          line: 1247
+          offset: 72556
+          line: 1246
           column: 1
         end:
-          offset: 72525
-          line: 1247
+          offset: 72822
+          line: 1246
           column: 267
     - pointer: "/validation_rules/9"
       rule_id: "val_dataset_profile"
       identity_kind: "explicit"
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 72526
-          line: 1248
+          offset: 72823
+          line: 1247
           column: 1
         end:
-          offset: 72790
-          line: 1248
+          offset: 73087
+          line: 1247
           column: 265
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2138,15 +2147,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_70049"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70049
-          line: 1235
+          offset: 70346
+          line: 1234
           column: 1
         end:
-          offset: 70071
-          line: 1235
+          offset: 70368
+          line: 1234
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2155,5 +2164,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:955a252aa273633c6f50e7dfc40f559b78aeb36a25eac30614aec9cac292f582"
-  generated_content_sha256: "sha256:51be0a9834785b8813dc351305cc99776158e080fe895a6bddcc69a12e56b513"
+    sha256: "sha256:c265edcc13c27dc5dc6f8d398379391ec9fc8ebcaed6c623fa31dddb2a041fb3"
+  generated_content_sha256: "sha256:7007a64c2b56b166afd185bafc4a6dcaa65cad88a1481a3a1ccae6de8cb19537"

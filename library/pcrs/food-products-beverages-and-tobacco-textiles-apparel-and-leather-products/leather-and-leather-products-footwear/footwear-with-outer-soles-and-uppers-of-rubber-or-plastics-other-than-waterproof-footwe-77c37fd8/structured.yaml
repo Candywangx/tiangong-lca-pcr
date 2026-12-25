@@ -1133,6 +1133,15 @@ dataset_production:
       output: "packaging input per conforming pair"
       source_ids:
         - afw-pefcr-v3-1-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 Item(s) reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1234,7 +1243,7 @@ data_sources:
     used_for: "system boundary, data gaps, allocation hierarchy, company-specific data, water balance, dataset quality, and verification principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2b8a4168d6d6084262c30092e94ba7d6b7922e7a5de2485e5ea5ef273a9121ba"
+  source_sha256: "sha256:1744ae76c054b40165e8f68d763c21a210ae8f03ce16b80eacfbcca9365a6afd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7598"
@@ -1333,16 +1342,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51132"
+    - unit_id: "normative_51432"
       family: "validation"
       span:
         start:
-          offset: 51132
-          line: 859
+          offset: 51432
+          line: 858
           column: 1
         end:
-          offset: 53116
-          line: 872
+          offset: 53416
+          line: 871
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | reference product | Fail if both upper and outer sole are not declared as rubber or plastics, or if the product is waterproof footwear, sports footwear, or another excluded category. | `afw-pefcr-v3-1-2025` |\n| `validate_reference_flow` | reference flow | Fail if one conforming pair, reference size, `m_pair`, BOM revision, manufacturing route, site, and reporting period are not all declared. | `afw-pefcr-v3-1-2025` |\n| `validate_process_route` | process map | Require either the separately formed component route or the one-piece moulding route, plus final inspection and packing; reject mutually inconsistent route selections. | `unido-ilo-footwear-1982` |\n| `validate_bom_and_losses` | material inventory | Fail if main materials are aggregated, BOM coverage is below the declared requirement without disclosure, or a process input is not reconciled to conforming output and material-specific loss. | `afw-pefcr-v3-1-2025` |\n| `validate_atomic_flows` | all inventory rows | Fail any collection label, combined energy carrier, combined chemical, combined packaging material, combined waste, or combined emission used as a selected flow. | `afw-pefcr-v3-1-2025` |\n| `validate_energy_water` | utilities | Require electricity, each fuel, water input, and wastewater output to be separate rows with meter, period, allocation, and normalization evidence. | `afw-pefcr-v3-1-2025`; `eu-pef-method-2021` |\n| `validate_voc` | adhesive and primer route | Require separate chemical consumption and VOC calculation or measurement evidence when solvent-containing adhesive, primer, cleaner, or finish is used. | `eu-ecolabel-footwear-2016` |\n| `validate_unresolved_identities` | reference and inventory flows | Treat every unresolved Tiangong UUID in manifest review metadata as a publication blocker, but do not substitute a narrower or collection-level flow identity. |  |\n\n"
       headings:
@@ -1361,12 +1370,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51132
-              line: 859
+              offset: 51432
+              line: 858
               column: 1
             end:
-              offset: 51154
-              line: 859
+              offset: 51454
+              line: 858
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1489,106 +1498,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 51227
-          line: 863
+          offset: 51527
+          line: 862
           column: 1
         end:
-          offset: 51456
-          line: 863
+          offset: 51756
+          line: 862
           column: 230
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 51457
-          line: 864
+          offset: 51757
+          line: 863
           column: 1
         end:
-          offset: 51668
-          line: 864
+          offset: 51968
+          line: 863
           column: 212
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 51669
-          line: 865
+          offset: 51969
+          line: 864
           column: 1
         end:
-          offset: 51909
-          line: 865
+          offset: 52209
+          line: 864
           column: 241
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_and_losses"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 51910
-          line: 866
+          offset: 52210
+          line: 865
           column: 1
         end:
-          offset: 52178
-          line: 866
+          offset: 52478
+          line: 865
           column: 269
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 52179
-          line: 867
+          offset: 52479
+          line: 866
           column: 1
         end:
-          offset: 52415
-          line: 867
+          offset: 52715
+          line: 866
           column: 237
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 52416
-          line: 868
+          offset: 52716
+          line: 867
           column: 1
         end:
-          offset: 52650
-          line: 868
+          offset: 52950
+          line: 867
           column: 235
     - pointer: "/validation_rules/6"
       rule_id: "validate_voc"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 52651
-          line: 869
+          offset: 52951
+          line: 868
           column: 1
         end:
-          offset: 52881
-          line: 869
+          offset: 53181
+          line: 868
           column: 231
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_identities"
       identity_kind: "explicit"
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 52882
-          line: 870
+          offset: 53182
+          line: 869
           column: 1
         end:
-          offset: 53114
-          line: 870
+          offset: 53414
+          line: 869
           column: 233
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1629,15 +1638,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51132"
+      unit_id: "normative_51432"
       source_span:
         start:
-          offset: 51132
-          line: 859
+          offset: 51432
+          line: 858
           column: 1
         end:
-          offset: 51154
-          line: 859
+          offset: 51454
+          line: 858
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1646,5 +1655,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2b8a4168d6d6084262c30092e94ba7d6b7922e7a5de2485e5ea5ef273a9121ba"
-  generated_content_sha256: "sha256:4bf0e29ac06aef5f0000adf75a7cb2f321aa5518a6a8c67e85412ad67df9e365"
+    sha256: "sha256:1744ae76c054b40165e8f68d763c21a210ae8f03ce16b80eacfbcca9365a6afd"
+  generated_content_sha256: "sha256:7e065e38e0f65e306ce9bb801328fa5f0a3e83e63922b675e2aefee680c0380d"

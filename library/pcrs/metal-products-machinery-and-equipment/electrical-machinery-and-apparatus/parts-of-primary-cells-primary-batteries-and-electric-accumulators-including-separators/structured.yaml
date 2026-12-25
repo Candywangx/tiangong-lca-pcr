@@ -284,7 +284,7 @@ process_inventory:
           flow_ref:
             uuid: "e99018c0-aaf6-4f02-81cd-3dadeda4fabb"
           property_unit: "Mass / kg"
-          description: "Record only separator mass that passes release inspection. Startup web, edge trim, and rejected rolls are excluded from this output. Output measurement — accepted net dry separator mass normalized to exactly 1 kg."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record only separator mass that passes release inspection. Startup web, edge trim, and rejected rolls are excluded from this output. Output measurement — accepted net dry separator mass normalized to exactly 1 kg."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -1114,6 +1114,16 @@ dataset_production:
       source_ids:
         - hawley-li-ion-electrode-manufacturing-2019
         - mun-won-polyolefin-separator-manufacturing-2021
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use separator_product for the specified separator. For other covered components check electrode_graphite_anode_product, electrode_cathode_product, lead_grid_product or lead_plate_product against the actual product. Do not transfer the separator UUID or its dry basis to other parts. Require the corresponding declared unit and identity. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and route outputs"
@@ -1196,7 +1206,7 @@ data_sources:
     used_for: "Electrode mixing, slurry, coating, drying, solvent recovery, current-collector, calendaring, waste, and quality-control process decomposition"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:07d2a50d547fb686e3e7ccd54dbedc03dc8152baa2143d42ee3992dae92cbc61"
+  source_sha256: "sha256:21f9f901e3851e82817893e702548e3bee1fc61e452944b0b8a6d72631379e21"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6147"
@@ -1247,16 +1257,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42955"
+    - unit_id: "normative_43047"
       family: "allocation"
       span:
         start:
-          offset: 42955
-          line: 778
+          offset: 43047
+          line: 780
           column: 1
         end:
-          offset: 44348
-          line: 787
+          offset: 44440
+          line: 789
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_routes` | mixed part families and technologies | Subdivide separator, electrode, grid, and plate routes and separately meter route-specific material, energy, waste, and emission flows before applying allocation. |  |\n| `allocation_common_services` | common utilities and pollution controls | Allocate only genuinely common services using a documented causal driver such as metered energy, machine time, exhaust volume, treated mass, or accepted dry output mass; do not allocate by revenue when a physical causal driver is available. |  |\n| `allocation_scrap_and_recovery` | scrap, recovered solvent, and internal recycle | Report off-site scrap and recovered solvent as separate outputs without netting them against gross material inputs. Internal recycle does not cross the system boundary; record the associated on-site energy and losses and disclose the recycle loop. | `hawley-li-ion-electrode-manufacturing-2019`; `us-epa-ap42-storage-battery-production-1995` |\n| `allocation_unavoidable_choice` | residual multi-output allocation | When subdivision and causal allocation cannot resolve a residual burden, use dry output mass, disclose the affected flows and allocation fraction, and test a plausible alternative driver in sensitivity analysis. |  |\n\n"
       headings:
@@ -1275,12 +1285,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42955
-              line: 778
+              offset: 43047
+              line: 780
               column: 1
             end:
-              offset: 42995
-              line: 778
+              offset: 43087
+              line: 780
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1295,16 +1305,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52570"
+    - unit_id: "normative_53296"
       family: "validation"
       span:
         start:
-          offset: 52570
-          line: 820
+          offset: 53296
+          line: 823
           column: 1
         end:
-          offset: 54544
-          line: 831
+          offset: 55270
+          line: 834
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_output` | reference flow | The separator route shall report exactly 1 kg accepted Battery Separator as the reference output and shall exclude offcut, reject, moisture-basis, and outbound packaging mass from that amount. A non-separator product shall not use the separator UUID. |  |\n| `validation_route_exclusivity` | process selection | At least one declared route shall apply, and every included process and row shall match the declared part family, chemistry, polarity, material, and technology; unrelated conditional rows shall be marked not applicable. |  |\n| `validation_atomic_flows` | process inventory | Each inventory card shall represent one atomic exchange with direction, flow type, property, unit, amount source, basis, evidence, and applicable route; combined utilities, materials, wastes, or emission groups fail validation. |  |\n| `validation_mass_and_solvent_balance` | foreground calculations | The data package shall present accepted-output, solid-material, and applicable solvent balances and explain material imbalances rather than assigning them to unspecified losses. | `hawley-li-ion-electrode-manufacturing-2019`; `mun-won-polyolefin-separator-manufacturing-2021`; `us-epa-ap42-storage-battery-production-1995` |\n| `validation_emission_scope` | direct elementary flows | Direct lead, sulfuric acid mist, NMP, and fossil CO2 rows shall be included only when the emitting operation occurs inside the foreground boundary; upstream electricity and purchased-input emissions shall remain in linked upstream datasets. | `hawley-li-ion-electrode-manufacturing-2019`; `us-epa-ap42-storage-battery-production-1995` |\n| `validation_unresolved_identity` | UUID-empty rows | UUID-empty rows are review-required and shall not be silently mapped to broader, differently classified, differently measured, or wrong-compartment candidates. |  |\n\n"
       headings:
@@ -1323,12 +1333,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52570
-              line: 820
+              offset: 53296
+              line: 823
               column: 1
             end:
-              offset: 52592
-              line: 820
+              offset: 53318
+              line: 823
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1399,132 +1409,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_routes"
       identity_kind: "explicit"
-      unit_id: "normative_42955"
+      unit_id: "normative_43047"
       source_span:
         start:
-          offset: 43068
-          line: 782
+          offset: 43160
+          line: 784
           column: 1
         end:
-          offset: 43308
-          line: 782
+          offset: 43400
+          line: 784
           column: 241
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_common_services"
       identity_kind: "explicit"
-      unit_id: "normative_42955"
+      unit_id: "normative_43047"
       source_span:
         start:
-          offset: 43309
-          line: 783
+          offset: 43401
+          line: 785
           column: 1
         end:
-          offset: 43629
-          line: 783
+          offset: 43721
+          line: 785
           column: 321
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_and_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_42955"
+      unit_id: "normative_43047"
       source_span:
         start:
-          offset: 43630
-          line: 784
+          offset: 43722
+          line: 786
           column: 1
         end:
-          offset: 44058
-          line: 784
+          offset: 44150
+          line: 786
           column: 429
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_unavoidable_choice"
       identity_kind: "explicit"
-      unit_id: "normative_42955"
+      unit_id: "normative_43047"
       source_span:
         start:
-          offset: 44059
-          line: 785
+          offset: 44151
+          line: 787
           column: 1
         end:
-          offset: 44346
-          line: 785
+          offset: 44438
+          line: 787
           column: 288
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 52665
-          line: 824
+          offset: 53391
+          line: 827
           column: 1
         end:
-          offset: 52971
-          line: 824
+          offset: 53697
+          line: 827
           column: 307
     - pointer: "/validation_rules/1"
       rule_id: "validation_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 52972
-          line: 825
+          offset: 53698
+          line: 828
           column: 1
         end:
-          offset: 53251
-          line: 825
+          offset: 53977
+          line: 828
           column: 280
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 53252
-          line: 826
+          offset: 53978
+          line: 829
           column: 1
         end:
-          offset: 53534
-          line: 826
+          offset: 54260
+          line: 829
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_and_solvent_balance"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 53535
-          line: 827
+          offset: 54261
+          line: 830
           column: 1
         end:
-          offset: 53927
-          line: 827
+          offset: 54653
+          line: 830
           column: 393
     - pointer: "/validation_rules/4"
       rule_id: "validation_emission_scope"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 53928
-          line: 828
+          offset: 54654
+          line: 831
           column: 1
         end:
-          offset: 54322
-          line: 828
+          offset: 55048
+          line: 831
           column: 395
     - pointer: "/validation_rules/5"
       rule_id: "validation_unresolved_identity"
       identity_kind: "explicit"
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 54323
-          line: 829
+          offset: 55049
+          line: 832
           column: 1
         end:
-          offset: 54542
-          line: 829
+          offset: 55268
+          line: 832
           column: 220
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1553,27 +1563,27 @@ normative_context:
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42955"
+      unit_id: "normative_43047"
       source_span:
         start:
-          offset: 42955
-          line: 778
+          offset: 43047
+          line: 780
           column: 1
         end:
-          offset: 42995
-          line: 778
+          offset: 43087
+          line: 780
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52570"
+      unit_id: "normative_53296"
       source_span:
         start:
-          offset: 52570
-          line: 820
+          offset: 53296
+          line: 823
           column: 1
         end:
-          offset: 52592
-          line: 820
+          offset: 53318
+          line: 823
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1582,5 +1592,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:07d2a50d547fb686e3e7ccd54dbedc03dc8152baa2143d42ee3992dae92cbc61"
-  generated_content_sha256: "sha256:f254e453c83bcf2d155d2238e8f88f5ccfaa8442ba296066490ae2658d9d5829"
+    sha256: "sha256:21f9f901e3851e82817893e702548e3bee1fc61e452944b0b8a6d72631379e21"
+  generated_content_sha256: "sha256:02e68297fd830a96f96ab7dddd2d9555cc42528d6cd9278c3a3d5c8cf20f6e8a"

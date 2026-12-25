@@ -615,8 +615,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -637,6 +635,7 @@ sync_with: pcr.en-US.md
 | `calc_allocation_factor` | shared unit or refinery burden | 分配系数 = 汽油所选因果或物理驱动量 ÷ 全部共产品相同驱动量之和；分配池内系数在舍入容差内合计为 1 | 计量驱动量；产品能量或其他物理关系；共产品集合 | 负荷分配系数 | `iso-14044-2006`; `argonne-refinery-allocation-2003` |
 | `calc_reference_normalization` | completed foreground inventory | 归一化量 = 已分配报告期数量 ÷ 在所声明大门净发运的合格车用汽油 kg | 已分配清单；参考发运质量 | 每 1 kg 参考流的清单量 | `eu-pef-method-2021` |
 | `calc_storage_reconciliation` | finished-product tankage and dispatch | 先核对接收、发运、退货和库存变化；仅将有支持证据的释放分类为排放或废物，未解释差异保留为数据质量发现 | 储罐和交接记录；泄漏、蒸气和残余物记录 | 净发运、有支持的损失流和未解释差异 | `eu-jrc-ref-bref-2015` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

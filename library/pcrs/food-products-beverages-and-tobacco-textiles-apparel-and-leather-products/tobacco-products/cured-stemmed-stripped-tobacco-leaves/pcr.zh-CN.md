@@ -829,8 +829,6 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -852,6 +850,7 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 | `calc_fuel_energy` | 每种现场燃料 | 燃料能量 = 实测燃料数量 × 一致基准上的已声明热值 | 燃料数量；热值；水分或灰分基准；高/低位热值基准 | 每种燃料的 MJ | `zhu-2025-curing-emissions` |
 | `calc_direct_emission` | 每种排放物质 | 排放质量 = 实测浓度 × 标准化排气流量 × 运行时间，或采集活动量 × 适用且有记录的因子 | 浓度；排气流量；温度；压力；时间；或活动量和因子 | 一种物质的 kg | `zhu-2025-curing-emissions` |
 | `calc_allocation_fraction` | 剩余分配 | 输出 i 的分配比例 = 输出 i 的选定驱动量 / 同期全部共产品驱动量之和 | 按输出的干质量或净收入；共享负荷 | 按输出的分配负荷和分配比例 | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

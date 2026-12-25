@@ -489,8 +489,6 @@ Include only when refrigeration equipment serves the frozen route; identify refr
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -508,6 +506,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_balance` | Each batch and route | unexplained mass = total mass inputs - identified product, co-product, waste, wastewater, moisture, and other outputs; report the signed difference and investigate material imbalance | All mass fields from `cp_batch_mass_balance` and moisture from `cp_route_control_records` | Yield, residue fractions, and unexplained mass |  |
 | `calc_route_weighting` | Multi-lot reporting | Calculate each declared route separately; if a portfolio result is required, production-weight route results by qualifying net product mass and publish the route shares and route-specific results alongside it | Route-specific normalized results; route final_net_mass_kg | Transparent route-specific and optional portfolio results |  |
 | `calc_refrigerant_loss` | Frozen-route refrigeration | loss = opening charge + additions - recovered refrigerant - closing charge; allocate only a positive reconciled loss using the documented refrigeration-service driver | Refrigerant charge and service fields; served frozen throughput | kg refrigerant emission per kg frozen target product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

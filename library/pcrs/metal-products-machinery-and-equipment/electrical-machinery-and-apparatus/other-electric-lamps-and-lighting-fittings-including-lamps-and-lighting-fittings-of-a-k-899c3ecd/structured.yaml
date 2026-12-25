@@ -74,7 +74,7 @@ measurement_rules:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Measure net product and constituent masses without product packaging; report packaging in separate rows."
+    rule: "Measure net product and constituent masses without product packaging; report packaging in separate rows. One complete unit for the mass rule is the declared lighting service. Its mass is the measured net mass per luminaire times the unrounded N from calc_reference_quantity."
   - id: mu_luminous_flux
     applies_to: "reference-flow scaling"
     required_property_ref:
@@ -840,6 +840,14 @@ dataset_production:
         - "collected fuel and composition records"
       output: "kg fossil CO2 per reference flow"
       source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "The reporting unit is the declared lighting service. Its accepted net mass M equals the measured net mass of one conforming luminaire multiplied by N from the flux and lifetime calculation. Record N without rounding to a whole luminaire. Apply N once to exchanges per luminaire."
+      inputs:
+        - "measured mass"
+        - "N from calc_reference_quantity"
+      output: "exchange per functional unit"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -917,18 +925,18 @@ data_sources:
     used_for: "Original-text-verified manufacturing-process and material-composition evidence; supports primary collection of aluminium, steel, glass, electricity, gas, and finishing operations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e97336c0150b9bfc474dba72774cdd7d24db797d8ee26ca0fefd96b9c85d4f27"
+  source_sha256: "sha256:e3872cf211420e923da58cae359ec44a47faac667325cd1baea244c068b5d002"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6079"
+    - unit_id: "normative_6249"
       family: "system_boundary"
       span:
         start:
-          offset: 6079
+          offset: 6249
           line: 64
           column: 1
         end:
-          offset: 7979
+          offset: 8149
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | All purchased materials, finished components, accessories, and packaging crossing the reporting-facility gate for the declared luminaire |\n| starting_condition_role | foreground manufacturing input boundary |\n| product_classification_scope | Finished CPC 3.0:46539 luminaire; not a solely-LED luminaire, separate lamp, or separately sold part |\n| recursive_input_rule | A purchased CPC 46539 luminaire used as an input is recorded as a separate product input with an upstream dataset and is not reopened into the same foreground process. |\n| upstream_dataset_requirement | Use supplier- or geography/technology-representative upstream datasets for each purchased atomic material, component, utility, and waste-treatment service. |\n| disclosure | Disclose make-or-buy status, included lamp/control gear/accessories, facility geography, allocation, cut-off decisions, recycled-content claims, packaging, and processes performed on site. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_complete_delivered_product` | manufacturing boundary | Include every component and accessory delivered with or required for proper operation of the declared luminaire; keep structural modification, roadworks, distribution, installation, use, maintenance, and end-of-life outside this foreground boundary. | pep-ecopassport-psr-0014-ed2-2023 |\n| `sb_atomic_bom` | material and component inputs | Record the actual bill of materials as atomic purchased material or component flows; do not combine dissimilar materials or energy carriers. | pep-ecopassport-psr-0014-ed2-2023 |\n| `sb_production_waste` | manufacturing outputs | Record each segregated production waste and its treatment destination; do not net scrap from material input. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
@@ -948,11 +956,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6079
+              offset: 6249
               line: 64
               column: 1
             end:
-              offset: 6100
+              offset: 6270
               line: 64
               column: 22
           text: "## 5. System Boundary"
@@ -968,15 +976,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31670"
+    - unit_id: "normative_31840"
       family: "allocation"
       span:
         start:
-          offset: 31670
+          offset: 31840
           line: 546
           column: 1
         end:
-          offset: 32511
+          offset: 32681
           line: 554
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Avoid allocation by metering product-specific batches, machines, finishing lines, and waste streams separately where feasible. |  |\n| `allocation_mass` | unavoidable shared process with multiple co-products | When subdivision is not feasible and physical causality cannot be established, allocate shared burdens by measured output mass and disclose all outputs and the allocation fraction. | pep-ecopassport-psr-0014-ed2-2023 |\n| `allocation_scrap` | production scrap | Report scrap as a waste output and model its treatment separately; do not subtract its mass or a recycling credit from gross material input in the foreground inventory. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
@@ -996,11 +1004,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31670
+              offset: 31840
               line: 546
               column: 1
             end:
-              offset: 31710
+              offset: 31880
               line: 546
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1016,16 +1024,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40806"
+    - unit_id: "normative_41111"
       family: "validation"
       span:
         start:
-          offset: 40806
-          line: 592
+          offset: 41111
+          line: 591
           column: 1
         end:
-          offset: 42128
-          line: 603
+          offset: 42433
+          line: 602
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | product identity | Fail if the product is solely designed for LED light sources, is a separate light source or part, or lacks evidence for the declared CPC 46539 boundary. | un-cpc-3-0-structure-2025 |\n| `val_reference_flow` | functional unit | Fail if V, H, N, net mass, supplied lamp/control-gear configuration, or photometric basis is missing or internally inconsistent. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_atomic_inventory` | process inventory | Fail if any recorded exchange combines multiple materials, utilities, fuels, wastes, or emissions, or if an actual exchange is hidden in an umbrella row. |  |\n| `val_mass_balance` | manufacturing | Flag a non-zero unexplained mass-balance residual and fail when material omissions or netted scrap prevent reconciliation. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_direct_emissions` | fossil_co2 | Fail if upstream fuel or electricity emissions are reported as direct elementary outputs, or if direct combustion CO2 lacks collected fuel evidence. |  |\n| `val_packaging` | packaging | Fail if product packaging is included in net luminaire mass or if supplied packaging components are not reported separately. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
       headings:
@@ -1044,12 +1052,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40806
-              line: 592
+              offset: 41111
+              line: 591
               column: 1
             end:
-              offset: 40828
-              line: 592
+              offset: 41133
+              line: 591
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1068,207 +1076,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_complete_delivered_product"
       identity_kind: "explicit"
-      unit_id: "normative_6079"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 7201
+          offset: 7371
           line: 79
           column: 1
         end:
-          offset: 7549
+          offset: 7719
           line: 79
           column: 349
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_atomic_bom"
       identity_kind: "explicit"
-      unit_id: "normative_6079"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 7550
+          offset: 7720
           line: 80
           column: 1
         end:
-          offset: 7780
+          offset: 7950
           line: 80
           column: 231
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_production_waste"
       identity_kind: "explicit"
-      unit_id: "normative_6079"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 7781
+          offset: 7951
           line: 81
           column: 1
         end:
-          offset: 7977
+          offset: 8147
           line: 81
           column: 197
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31670"
+      unit_id: "normative_31840"
       source_span:
         start:
-          offset: 31783
+          offset: 31953
           line: 550
           column: 1
         end:
-          offset: 31964
+          offset: 32134
           line: 550
           column: 182
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_31670"
+      unit_id: "normative_31840"
       source_span:
         start:
-          offset: 31965
+          offset: 32135
           line: 551
           column: 1
         end:
-          offset: 32260
+          offset: 32430
           line: 551
           column: 296
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_31670"
+      unit_id: "normative_31840"
       source_span:
         start:
-          offset: 32261
+          offset: 32431
           line: 552
           column: 1
         end:
-          offset: 32509
+          offset: 32679
           line: 552
           column: 249
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 40901
-          line: 596
+          offset: 41206
+          line: 595
           column: 1
         end:
-          offset: 41121
-          line: 596
+          offset: 41426
+          line: 595
           column: 221
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 41122
-          line: 597
+          offset: 41427
+          line: 596
           column: 1
         end:
-          offset: 41331
-          line: 597
+          offset: 41636
+          line: 596
           column: 210
     - pointer: "/validation_rules/2"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 41332
-          line: 598
+          offset: 41637
+          line: 597
           column: 1
         end:
-          offset: 41537
-          line: 598
+          offset: 41842
+          line: 597
           column: 206
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 41538
-          line: 599
+          offset: 41843
+          line: 598
           column: 1
         end:
-          offset: 41737
-          line: 599
+          offset: 42042
+          line: 598
           column: 200
     - pointer: "/validation_rules/4"
       rule_id: "val_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 41738
-          line: 600
+          offset: 42043
+          line: 599
           column: 1
         end:
-          offset: 41931
-          line: 600
+          offset: 42236
+          line: 599
           column: 194
     - pointer: "/validation_rules/5"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 41932
-          line: 601
+          offset: 42237
+          line: 600
           column: 1
         end:
-          offset: 42126
-          line: 601
+          offset: 42431
+          line: 600
           column: 195
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6079"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 6079
+          offset: 6249
           line: 64
           column: 1
         end:
-          offset: 6100
+          offset: 6270
           line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6079"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 6128
+          offset: 6298
           line: 68
           column: 1
         end:
-          offset: 7128
+          offset: 7298
           line: 75
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31670"
+      unit_id: "normative_31840"
       source_span:
         start:
-          offset: 31670
+          offset: 31840
           line: 546
           column: 1
         end:
-          offset: 31710
+          offset: 31880
           line: 546
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40806"
+      unit_id: "normative_41111"
       source_span:
         start:
-          offset: 40806
-          line: 592
+          offset: 41111
+          line: 591
           column: 1
         end:
-          offset: 40828
-          line: 592
+          offset: 41133
+          line: 591
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1277,5 +1285,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e97336c0150b9bfc474dba72774cdd7d24db797d8ee26ca0fefd96b9c85d4f27"
-  generated_content_sha256: "sha256:89dfd62162ef16ae3111722ef7b2e05894fbadf6e889d7a13da032751a91ec72"
+    sha256: "sha256:e3872cf211420e923da58cae359ec44a47faac667325cd1baea244c068b5d002"
+  generated_content_sha256: "sha256:6638d85bbc7063d89091252bd07f3e38a83062a4fe2ec37f6f8e59c9ca1a17e7"

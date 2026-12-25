@@ -603,6 +603,14 @@ dataset_production:
         - "and stock changes"
       output: "documented mass-balance residual and explanation"
       source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product"
@@ -711,7 +719,7 @@ data_sources:
     used_for: "Allocation hierarchy: subdivision/system expansion, relevant physical relationship, then justified other relationship including economic allocation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8eb85f804305623987fbb46fcc14b1e3e5782cae9ce46313060576ced0c6030b"
+  source_sha256: "sha256:aaa5b1e8047e889fa16e543370b9fbc921945b0782ed3038fef9ca151f52b94b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5827"
@@ -810,16 +818,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34329"
+    - unit_id: "normative_34358"
       family: "validation"
       span:
         start:
-          offset: 34329
-          line: 449
+          offset: 34358
+          line: 448
           column: 1
         end:
-          offset: 37216
-          line: 464
+          offset: 37245
+          line: 463
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Foreground data package | The quantitative reference is exactly 1 kg or an explicit multiple of bulk Cottonseed oil, refined `5c448d72-c368-4fd2-a3d0-e1cc73572241`, using Mass `93a60a56-a3c8-11da-a746-0800200b9a66` and kg from Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`. |  |\n| `validate_product_scope` | Reference product | The product is `Gossypium`-derived refined cottonseed oil; crude, hydrogenated, interesterified, fractionated, blended, formulated, non-food, or packaged products are not silently represented by this reference flow. | `codex-cxs-210-1999` |\n| `validate_route_logic` | Refinery process | Every declared unit operation has matching input/output records; chemical and physical refining are not double counted, and winterization is included only when declared. | `epa-vegetable-oil-voc-1978`; `fsanz-cot102-2004` |\n| `validate_upstream_link` | Crude-oil input | A separate upstream crude-cottonseed-oil dataset is linked and its extraction route and allocation are disclosed; cottonseed seed flow `a60671ff-7325-4636-9fba-bcc5f6afaeeb` is rejected as a crude-oil substitute. | `us-epa-vegetable-oil-neshap` |\n| `validate_quality_release` | Refined-oil output | The output has a laboratory release against the declared specification. If CXS 210-1999 is used, verify its applicable refined-oil quality limits and cottonseed-oil identity provisions using declared sampling and analysis methods. | `codex-cxs-210-1999` |\n| `validate_inventory_completeness` | Foreground reporting period | All material, utility, product, co-product, waste, wastewater, direct-emission, and inventory-change records required by the operated route are present or explicitly zero/not applicable with evidence. | `eu-fdm-bref-2019` |\n| `validate_mass_balance` | Mass-bearing inventory | The foreground mass-balance residual is calculated and explained; values are not altered merely to force closure, and wet/dry basis and stock changes are consistent. |  |\n| `validate_allocation` | Shared burdens and recovered outputs | Subdivision is attempted first; any physical or economic allocation is justified, uses reporting-period evidence, sums to 100% for allocated burdens, and includes a disclosed sensitivity. | `eu-pef-method-2021` |\n| `validate_uuid_specificity` | Inventory identities | Generic or semantically wrong UUIDs are rejected; in particular, do not use the cottonseed seed flow for crude oil or the electrolytic-manganese-slag wastewater flow for refinery wastewater. |  |\n| `validate_provisional_ranges` | Candidate-stage QA ranges | Reasoned-estimate ranges are screening flags only; foreground values outside them trigger review rather than automatic rejection, and publication requires reviewed acceptance or stronger evidence. |  |\n\n"
       headings:
@@ -838,12 +846,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34329
-              line: 449
+              offset: 34358
+              line: 448
               column: 1
             end:
-              offset: 34351
-              line: 449
+              offset: 34380
+              line: 448
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -992,132 +1000,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 34424
-          line: 453
+          offset: 34453
+          line: 452
           column: 1
         end:
-          offset: 34743
-          line: 453
+          offset: 34772
+          line: 452
           column: 320
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 34744
-          line: 454
+          offset: 34773
+          line: 453
           column: 1
         end:
-          offset: 35033
-          line: 454
+          offset: 35062
+          line: 453
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_logic"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 35034
-          line: 455
+          offset: 35063
+          line: 454
           column: 1
         end:
-          offset: 35303
-          line: 455
+          offset: 35332
+          line: 454
           column: 270
     - pointer: "/validation_rules/3"
       rule_id: "validate_upstream_link"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 35304
-          line: 456
+          offset: 35333
+          line: 455
           column: 1
         end:
-          offset: 35597
-          line: 456
+          offset: 35626
+          line: 455
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "validate_quality_release"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 35598
-          line: 457
+          offset: 35627
+          line: 456
           column: 1
         end:
-          offset: 35905
-          line: 457
+          offset: 35934
+          line: 456
           column: 308
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 35906
-          line: 458
+          offset: 35935
+          line: 457
           column: 1
         end:
-          offset: 36197
-          line: 458
+          offset: 36226
+          line: 457
           column: 292
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 36198
-          line: 459
+          offset: 36227
+          line: 458
           column: 1
         end:
-          offset: 36421
-          line: 459
+          offset: 36450
+          line: 458
           column: 224
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 36422
-          line: 460
+          offset: 36451
+          line: 459
           column: 1
         end:
-          offset: 36699
-          line: 460
+          offset: 36728
+          line: 459
           column: 278
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 36700
-          line: 461
+          offset: 36729
+          line: 460
           column: 1
         end:
-          offset: 36950
-          line: 461
+          offset: 36979
+          line: 460
           column: 251
     - pointer: "/validation_rules/9"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 36951
-          line: 462
+          offset: 36980
+          line: 461
           column: 1
         end:
-          offset: 37214
-          line: 462
+          offset: 37243
+          line: 461
           column: 264
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1158,15 +1166,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34329"
+      unit_id: "normative_34358"
       source_span:
         start:
-          offset: 34329
-          line: 449
+          offset: 34358
+          line: 448
           column: 1
         end:
-          offset: 34351
-          line: 449
+          offset: 34380
+          line: 448
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1175,5 +1183,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8eb85f804305623987fbb46fcc14b1e3e5782cae9ce46313060576ced0c6030b"
-  generated_content_sha256: "sha256:1b9e0a5471ced3d82c4b23c779b5fc98ccd746bbdc5394681158d007491dda27"
+    sha256: "sha256:aaa5b1e8047e889fa16e543370b9fbc921945b0782ed3038fef9ca151f52b94b"
+  generated_content_sha256: "sha256:90f10b4dfc0ca7bb73d70089f152fa73a5a428573c58de2372b18a185b4c5f3a"

@@ -414,8 +414,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -425,7 +423,7 @@ sync_with: pcr.en-US.md
 | `cp_water_balance` | `machine_assembly_testing_packaging` | 工艺水和废水 | 计量表、发票及排放记录 | inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition | 仅计量工艺用水和废水，或对校准储罐/称量记录进行对账；生活用水在边界外。仅将装配或测试工装清洗记录归入型号特定批次 | kg，体积转换采用实测密度 | 每批或每月 | 与生产清单相同期间 | 最终装配及测试工装清洗边界 | 每个参考流 | 计量表校准、发票、采样结果及排放联单 |
 | `cp_refrigerant_mass_balance` | `machine_assembly_testing_packaging` | 制冷剂充注及释放 | 钢瓶称量、充注站及回收日志 | species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release | 使用校准秤和充注站记录，分别对 R404A、R134a 和丙烷 R290 进行闭合质量平衡。分物种对账；安装充注量归入合格机器，正值未捕集差额归入相应基本流排放行 | kg | 每个钢瓶和生产批次 | 与制冷型号生产相同期间 | 最终制冷剂充注及回收边界 | 每个参考流 | 秤校准、钢瓶编号、机器序列号、检漏及回收记录 |
 | `cp_finished_machine_acceptance` | `machine_assembly_testing_packaging` | 验收合格参考产品 | 称量、序列号及验收记录 | model_id; serial_number; net_mass; packaged_mass; vendible_capacity; configuration; temperature_class; voltage; frequency; test_energy; refrigerant; charge; acceptance_result | 每台称量，或对型号采用有依据的抽样，并将验收结果关联生产订单 | kg 和声明性能单位 | 每台合格机器或受统计控制批次 | 当前型号修订及报告年 | 最终装配及验收测试边界 | 仅在实质未变的同一型号内平均净质量；参考数量采用声明型号值 | 校准秤、验收清单、安全测试及型号规格 |
-| `cp_accepted_unit_mass` | `machine_assembly_testing_packaging` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
+| `cp_accepted_unit_mass` | `machine_assembly_testing_packaging` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或其他经核实的验收整机净质量记录核实验收质量。 |
 
 ### 计算规则
 
@@ -435,6 +433,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | `assembly_electricity` | electricity_MJ = 净计量 kWh × 3.6 / 同型号合格机器数 | 起止 kWh；排除负荷；同型号合格机器数 | 每台验收合格成品机器的 MJ |  |
 | `calc_refrigerant_charge_and_loss` | 制冷剂输入及分物种充注损失行 | 制冷剂净用量 = 期初库存 + 采购 - 期末库存 - 退回；未捕集损失 = 净用量 - 合格机安装充注量 - 不合格机充注量 - 回收或捕集质量。负值或重大不平衡结果必须调查。 | 分物种钢瓶、库存、安装充注、回收及释放记录 | 每台验收合格机器的安装充注量和未捕集损失（kg） | `eu-2019-2024-direct-sales-refrigeration` |
 | `calc_reference_mass_reconciliation` | 参考输出及包装 | 包装质量校验 = 机器净质量 + 木托盘分摊量 + 瓦楞纸箱 + 其他单独声明包装；无法解释的差异必须更正或披露 | 净质量和包装质量称量记录；各包装行 | 对账后的参考质量和包装披露 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

@@ -401,7 +401,7 @@ sync_with: pcr.en-US.md
 
 计量依据　离开浇铸工序的合格阳极净质量。
 
-验收合格的浇铸阳极铜取 `ac_anode_copper`。浇铸前直接销售的火法精炼铜取 `fr_unrefined_copper_output`。剔除厂内回炉的不合格品。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：阳极铜 `23b431ee-f7a0-4788-b2e2-7361cd48d4ad`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -463,8 +463,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -487,6 +485,8 @@ sync_with: pcr.en-US.md
 | `calc_casting_output` | `ac_anode_copper` | 合格净质量 = 浇铸总质量 - 不合格质量 - 期末在制品增加 + 期初在制品减少 | 浇铸总量；不合格量；库存变动 | 合格阳极净质量 |  |
 | `calc_copper_reconciliation` | 两个过程 | 输入铜 = 输出铜 + 残渣含铜 + 库存变动 + 已量化未平衡差 | 质量；品位；库存 | 闭合度和未平衡差 | `ec-jrc-nfm-bref-2017` |
 | `calc_water_balance` | 浇铸冷却 | 边界输入 = 废水 + 蒸发 + 产品带出 + 库存变动 + 已量化未平衡差 | 补水；排水；蒸发；带出；库存 | 水量平衡闭合度 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 验收合格的浇铸阳极铜取 `ac_anode_copper`。浇铸前直接销售的火法精炼铜取 `fr_unrefined_copper_output`。剔除厂内回炉的不合格品。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

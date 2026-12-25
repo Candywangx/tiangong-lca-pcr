@@ -624,7 +624,7 @@ Record the net mass of conforming frozen potato product at the declared factory 
 
 Measurement basis — fixed reference output of 1 kg net dispatch-ready frozen potato product.
 
-Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses. Count the released product once.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -729,6 +729,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calculation_rule_4` | storage energy | Storage amount = attributable storage electricity / occupied net-product mass-time, multiplied by the declared reference-product storage duration. | electricity; occupied mass-time; declared duration | kWh per kg reference product for declared duration | `codex-cxc-8-1976` |
 | `calculation_rule_5` | refrigerant emissions | Refrigerant loss = opening charge + additions - recovered quantity - closing charge, adjusted for documented transfers; allocate only the equipment share serving the represented product. | charge inventory; additions; recovery; transfers; allocation driver | kg emitted refrigerant species per reference flow |  |
 | `calculation_rule_6` | packaging | Packaging input by material = verified unit mass x units used + attributable line loss - reusable packaging returned within the same accounting treatment; normalize by net product mass. | unit mass; item count; loss; returns; net product mass | kg packaging material per reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses. Count the released product once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

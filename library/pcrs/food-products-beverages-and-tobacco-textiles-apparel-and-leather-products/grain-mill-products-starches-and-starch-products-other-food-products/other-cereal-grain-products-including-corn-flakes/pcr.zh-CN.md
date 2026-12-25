@@ -810,8 +810,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -833,6 +831,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 用水和干燥过程 | 外部水 + 物料含水 = 产出含水 + 废水 + 排放到空气的水 + 期末水库存 - 期初水库存；回用水是内部循环 | 外部水和回用水；物料水分；废水；库存 | 按去向计量的 kg 或 m3 水 | `mass-conservation-identity`; `eu-commission-2019-2031-fdm-bat` |
 | `calc_shared_energy` | 共享公用工程 | 先按分表分配各能源载体；无分表时使用有记录因果驱动因素，并保留未分配残差用于 QA | 设施和过程电表；运行时间；额定负荷；过程产出 | 各过程和参考流的能源载体用量 | `eu-commission-2019-2031-fdm-bat`; `eu-commission-2021-2279-environmental-footprint` |
 | `calc_emission_load` | 直接空气或水排放 | 负荷 = 匹配流量 × 浓度 × 运行时间或排放体积，并记录单位换算和检出限处理 | 流量或体积；浓度；时间；方法元数据 | 每参考流的污染物特定 kg | `eu-commission-2019-2031-fdm-bat` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

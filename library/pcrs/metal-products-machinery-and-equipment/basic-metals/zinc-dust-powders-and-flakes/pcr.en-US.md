@@ -335,7 +335,7 @@ Record saleable material after cooling, fabric-filter recovery, classification, 
 
 Measurement basis — Weighed net conforming product leaving the foreground boundary.
 
-Select `ar_zinc_dust_out` for atomized dust, `dr_zinc_dust_out` for recovered dust or `fl_zinc_flake_out` for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - Flow property / unit: Mass / kg
@@ -599,8 +599,6 @@ Source basis — per 1 kg net conforming zinc flake.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -623,6 +621,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_zinc_air_release` | zinc elementary-flow rows | Zinc released = corrected dry-gas volume multiplied by measured zinc mass concentration, with unit conversion | dry-gas volume; zinc concentration; sampling duration | kg zinc released | `eu-jrc-nfm-bref-2017` |
 | `calc_internal_transfer_match` | `fm_molten_zinc_out`; `ar_molten_zinc_in` | The paired internal transfer quantities shall be equal for the same campaign after inventory-boundary reconciliation | transfer mass; batch id | matched internal molten-zinc mass |  |
 | `calc_net_external_input` | recycled zinc or solvent | Net external input = purchased input crossing the boundary; internally recovered material is tracked in the process balance but not added again as an external input | purchase records; internal return records | net external input |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select `ar_zinc_dust_out` for atomized dust, `dr_zinc_dust_out` for recovered dust or `fl_zinc_flake_out` for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

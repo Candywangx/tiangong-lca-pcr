@@ -478,8 +478,6 @@ Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -504,6 +502,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_normalized_inventory` | every inventory row | Normalized amount = allocated reporting-period row quantity ÷ net reporting-period conforming naphtha output × 1,000 kg. | row quantity; allocation factor; net conforming output | amount per 1,000 kg reference product | `eu-pef-2021` |
 | `calc_pollutant_release` | calculated elementary flows | Pollutant mass = integrated measured mass rate, or activity × applicable factor adjusted by verified capture and control efficiency; method, factor version, operating mode, and downtime shall be retained. | monitoring data or activity; factor; capture efficiency; control efficiency; downtime | pollutant mass by source and compartment | `us-epa-ap42-refining-2015`; `us-epa-ap42-petroleum-liquids-2008`; `eu-refinery-bat-2014` |
 | `calc_allocation_factor` | shared refinery unit or utility burdens | Allocation factor = the naphtha-specific value of the declared allocation driver divided by the sum of that driver across all co-products; apply the same factor consistently to shared inputs, wastes, and releases and document exceptions. | co-product quantities; physical or economic driver; prices and price period when used | naphtha allocation factor | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

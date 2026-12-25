@@ -2269,6 +2269,15 @@ dataset_production:
       output: "kg refrigerant emitted"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and ingredients"
@@ -2392,7 +2401,7 @@ data_sources:
     used_for: "Original full-text evidence that spice grinding creates airborne dust and requires collection/control; case values are not copied into ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:56cc1da2532742d200fbc4bee9bbaf1109d4a04d893788583d4bf42134204b74"
+  source_sha256: "sha256:b315078efc7335f2216f5158f432a65715ce6d0a49d87ea2feb89e42bd51e7d4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6540"
@@ -2491,16 +2500,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91199"
+    - unit_id: "normative_91496"
       family: "validation"
       span:
         start:
-          offset: 91199
-          line: 1809
+          offset: 91496
+          line: 1808
           column: 1
         end:
-          offset: 93595
-          line: 1823
+          offset: 93892
+          line: 1822
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | product identity | Confirm the product is within the full CPC 23929 inclusion list and is not a CPC 01961 live plant/propagation item or CPC 01962 cut flower/flower article. | `un-cpc-3-0-explanatory-notes` |\n| `validate_reference` | reference flow | Confirm exactly 1 kg net saleable product, Mass property, kg unit, and all required identity, form, moisture/solids, treatment, package, geography, and year qualifiers. | `un-cpc-3-0-explanatory-notes` |\n| `validate_route` | process coverage | Confirm every route-applicable step is included and every omitted conditional process has a documented not-applicable reason. | `fao-who-cxc-42-1995`; `fao-herb-spice-quality-assurance-1995` |\n| `validate_atomic_inventory` | inventory exchanges | Reject collective or selector rows; electricity, steam, each fuel, each ingredient, each cleaning agent, each packaging component, each refrigerant, each waste, wastewater, and each pollutant must be separate. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | material and recipe balances | Reconcile received material or ingredients, intermediates, moisture change, rework, saleable output, waste, and stock change; investigate and disclose residuals. | `eu-pef-2021-2279` |\n| `validate_hygiene` | product safety and treatment | Verify safe moisture or solids, contamination controls, treatment validation where applied, dry-environment sanitation, packaging protection, and lot traceability. | `fao-who-cxc-42-1995` |\n| `validate_direct_drying_pollutants` | direct-fired or smoke drying | If combustion gas or smoke can contact product, require route-specific monitoring or calculation for PAH and other applicable direct-drying contaminants and disclose controls; otherwise record the route as not applicable. | `fao-who-cxc-68-2009` |\n| `validate_mycotoxin_control` | dried spices and aromatics | Verify rapid drying, safe product-specific moisture or water activity, rejection controls, and disposal of contaminated material; do not apply a dried-product water-activity rule to curry paste. | `fao-who-cxc-78-2017` |\n| `validate_range_evidence` | amount ranges | Reject any single-source, single-case, copied point, lower-equals-upper, or falsely precise range; this version must project zero amount ranges. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2519,12 +2528,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91199
-              line: 1809
+              offset: 91496
+              line: 1808
               column: 1
             end:
-              offset: 91221
-              line: 1809
+              offset: 91518
+              line: 1808
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2647,119 +2656,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 91294
-          line: 1813
+          offset: 91591
+          line: 1812
           column: 1
         end:
-          offset: 91523
-          line: 1813
+          offset: 91820
+          line: 1812
           column: 230
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 91524
-          line: 1814
+          offset: 91821
+          line: 1813
           column: 1
         end:
-          offset: 91769
-          line: 1814
+          offset: 92066
+          line: 1813
           column: 246
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 91770
-          line: 1815
+          offset: 92067
+          line: 1814
           column: 1
         end:
-          offset: 92002
-          line: 1815
+          offset: 92299
+          line: 1814
           column: 233
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 92003
-          line: 1816
+          offset: 92300
+          line: 1815
           column: 1
         end:
-          offset: 92289
-          line: 1816
+          offset: 92586
+          line: 1815
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 92290
-          line: 1817
+          offset: 92587
+          line: 1816
           column: 1
         end:
-          offset: 92533
-          line: 1817
+          offset: 92830
+          line: 1816
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "validate_hygiene"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 92534
-          line: 1818
+          offset: 92831
+          line: 1817
           column: 1
         end:
-          offset: 92777
-          line: 1818
+          offset: 93074
+          line: 1817
           column: 244
     - pointer: "/validation_rules/6"
       rule_id: "validate_direct_drying_pollutants"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 92778
-          line: 1819
+          offset: 93075
+          line: 1818
           column: 1
         end:
-          offset: 93096
-          line: 1819
+          offset: 93393
+          line: 1818
           column: 319
     - pointer: "/validation_rules/7"
       rule_id: "validate_mycotoxin_control"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 93097
-          line: 1820
+          offset: 93394
+          line: 1819
           column: 1
         end:
-          offset: 93379
-          line: 1820
+          offset: 93676
+          line: 1819
           column: 283
     - pointer: "/validation_rules/8"
       rule_id: "validate_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 93380
-          line: 1821
+          offset: 93677
+          line: 1820
           column: 1
         end:
-          offset: 93593
-          line: 1821
+          offset: 93890
+          line: 1820
           column: 214
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2800,15 +2809,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91199"
+      unit_id: "normative_91496"
       source_span:
         start:
-          offset: 91199
-          line: 1809
+          offset: 91496
+          line: 1808
           column: 1
         end:
-          offset: 91221
-          line: 1809
+          offset: 91518
+          line: 1808
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2817,5 +2826,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:56cc1da2532742d200fbc4bee9bbaf1109d4a04d893788583d4bf42134204b74"
-  generated_content_sha256: "sha256:3805a9cbcf701d96cfbf7920cca131d765f823be2fa1910097907ea845cdc5f3"
+    sha256: "sha256:b315078efc7335f2216f5158f432a65715ce6d0a49d87ea2feb89e42bd51e7d4"
+  generated_content_sha256: "sha256:4bc62acc62f355dbcce4b070421d184acbb136677c448083baad9a5ca0126039"

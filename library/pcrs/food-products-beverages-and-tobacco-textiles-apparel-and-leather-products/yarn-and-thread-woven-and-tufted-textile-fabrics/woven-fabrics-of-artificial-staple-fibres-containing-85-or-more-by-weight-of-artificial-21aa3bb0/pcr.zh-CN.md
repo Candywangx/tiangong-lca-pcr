@@ -504,7 +504,7 @@ sync_with: pcr.en-US.md
 
 计量依据　实测可销售坯布净质量。
 
-坯布交付取 `greige_fabric_output`，湿法前处理或整理决定交付状态时取 `finished_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：人造短纤维机织物，按重量计，人造短纤维含量为 85%或以上 `7037e578-630a-4ba2-8768-7858df8a46aa`
 - 流属性/单位：Mass / kg
@@ -835,8 +835,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -859,6 +857,9 @@ sync_with: pcr.en-US.md
 | `calc_area_mass` | 仅有面积的卷布记录 | 织物质量 = 实测面积乘批次单位面积质量；有实测净质量时优先使用 | 面积、幅宽和长度、实测单位面积质量 | kg 织物 |  |
 | `calc_water_pollutant_mass` | 废水污染物 | 污染物质量 = 实测废水体积乘代表性浓度，并披露单位换算和采样覆盖 | `cp_water_and_wastewater` 体积与浓度 | 每报告期及每 kg 参考织物的污染物 kg | `eu-jrc-textiles-bref-2023` |
 | `calc_shared_utility_allocation` | 共用公用工程 | 仅用最能代表消耗的有记录物理驱动因子分配未计量残差，并将分配总量与设施总表核对 | 总表、分表、运行小时、机器负荷、吞吐量 | 过程级公用工程量 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 坯布交付取 `greige_fabric_output`，湿法前处理或整理决定交付状态时取 `finished_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

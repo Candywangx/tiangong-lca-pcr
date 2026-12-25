@@ -222,7 +222,7 @@ Record the net mass of acceptance-tested finished liquid-crystal devices leaving
 
 Measurement basis — measured accepted net product mass before normalization.
 
-Use `lcd_reference_product` for a liquid-crystal device, `laser_reference_product` for a non-diode laser or `optical_reference_product` for another covered optical instrument. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Liquid crystal devices n.e.c., lasers, except laser diodes, other optical appliances and instruments n.e.c. `e2494992-0c4a-4d0f-9ef2-34c4eeedce96`
 - Flow property / unit: Mass / kg
@@ -587,6 +587,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cr_electricity_mj` | electricity rows | electricity_MJ = metered_electricity_kWh × 3.6 MJ/kWh | route-attributed electricity meter reading in kWh | electricity in MJ per reference flow |  |
 | `cr_water_mass` | process-water rows measured by volume | water_mass_kg = measured_volume_m3 × documented_density_kg_per_m3 | measured water volume; applicable measured or supplier density | process-water mass in kg per reference flow |  |
 | `cr_route_mass_balance` | each selected route | reconcile total measured incoming mass with accepted product, separately reported waste, direct emissions, inventory change, and a disclosed balance difference; investigate material differences before release | atomic input and output records; opening and closing inventory | route mass-balance check and unresolved difference |  |
+| `calc_route_output` | Reference quantity and route selection | Use `lcd_reference_product` for a liquid-crystal device, `laser_reference_product` for a non-diode laser or `optical_reference_product` for another covered optical instrument. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

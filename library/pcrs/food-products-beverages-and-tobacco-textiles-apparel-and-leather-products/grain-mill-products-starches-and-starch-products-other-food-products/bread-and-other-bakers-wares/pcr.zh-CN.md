@@ -514,7 +514,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 计量依据　恰为 1 kg 净成品；不含包装质量。
 
-后加工、包装或受控储存后放行取 `reference_product_output`。烘焙冷却后直接出售取 `cooled_bakers_ware`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -811,6 +811,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | `calc_direct_emissions` | 直接空气和水排放 | 物质质量 = 实测浓度 × 在期间内积分的实测流量；无直接测量时采用采集活动量 × 有记录因子 | 浓度；流量；运行时间；燃料或活动量；因子 | 每 1 kg 成品的 kg 排放物质 | `eu-bat-food-drink-milk-2019` |
 | `calc_shared_utility_allocation` | 共享公用工程与清洗 | 优先直接计量；否则将共享总量乘以设备时间、清洗面积、产线吞吐量或实测需求等因果驱动份额，并将已分配总量与共享总量核对 | 共享总量；产品特定驱动量；驱动量总计 | 产品可归属共享投入 | `iso-14044-2006`; `eu-bat-food-drink-milk-2019` |
 | `calc_co_product_allocation` | 不可避免的多功能性 | 应用有记录的物理分配；不存在合理物理关系时，经济份额 = 共产品收入 / 代表期间总收入，并报告敏感性 | 共产品质量；物理驱动因素；价格；报告期 | 已分配负荷及敏感性结果 | `iso-14044-2006`; `international-epd-gpi-5-0-1` |
+| `calc_route_output` | 参考数量与路线选择 | 后加工、包装或受控储存后放行取 `reference_product_output`。烘焙冷却后直接出售取 `cooled_bakers_ware`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

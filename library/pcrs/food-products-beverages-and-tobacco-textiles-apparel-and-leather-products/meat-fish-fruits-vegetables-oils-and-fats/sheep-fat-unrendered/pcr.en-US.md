@@ -551,8 +551,6 @@ Record rejected product, damaged packaging, and other dispatch-stage waste separ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -580,6 +578,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_cold_energy` | `cold_conditioning` | cold-stage energy = directly metered energy, or equipment power × measured operating time adjusted by documented load data and reconciled to the relevant meter; divide by conditioned output mass and disclose storage duration | Meter/equipment readings; operating time; conditioned output mass; storage duration | Energy by carrier per kg conditioned product, with duration | eu-2019-2031-fdm-bat |
 | `calc_refrigerant_loss` | `cold_conditioning` | release by refrigerant = opening charge + additions - recovered amount - closing charge, adjusted only for documented transfers; negative or incomplete balances are inconclusive | Refrigerant charge, addition, recovery, and closing records | kg refrigerant release by identity and represented period | eu-2019-2031-fdm-bat |
 | `calc_packaging_mass` | `packaging_dispatch` | non-reusable packaging mass = issued mass - returned unused mass; for count records, multiply verified item count by verified item mass; exclude reusable equipment and report it separately | Packaging issue/return, count, item mass, reusable flag | kg packaging per kg net reference product | eu-2021-2279-pef |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

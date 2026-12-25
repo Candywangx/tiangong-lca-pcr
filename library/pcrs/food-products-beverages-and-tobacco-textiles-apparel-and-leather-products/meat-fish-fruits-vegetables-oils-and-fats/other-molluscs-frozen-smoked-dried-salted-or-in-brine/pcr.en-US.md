@@ -350,7 +350,7 @@ Report the measured conforming output net of packaging and glaze and normalize i
 
 Measurement basis — 1 kg qualifying product on the declared glaze-excluded net mass basis.
 
-Use `frozen_product` for frozen cephalopods, `smoke_dry_product` for smoked or dried product and `salt_brine_product` for salted or brined product. Apply the route-specific mass adjustments. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Cephalopod `f8506281-c8fe-4960-b1eb-331d5d75811f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -646,8 +646,6 @@ Record spent brine and salt-bearing wastewater separately from ordinary wastewat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -667,6 +665,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_glaze_exclusion` | `freeze_product` | qualifying mass = gross frozen mass - measured glaze mass - excluded packaging mass | gross mass; glaze test or glaze mass; packaging mass | glaze-excluded net product mass | `codex-cxc-52-2003` |
 | `calc_drained_mass` | `salt_or_brine_product` | use the declared standardized drainage result for reference mass; retain net contents and covering-liquid mass separately | net contents; drained mass test; drainage method | qualifying drained product mass and conversion | `codex-cxc-52-2003` |
 | `calc_refrigerant_release` | `freeze_product` | attributable release = documented system loss multiplied by a disclosed allocation share based on operating records | charge, additions, recovery, inventory change, operating driver | substance-specific refrigerant release | `eu-pef-recommendation-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `frozen_product` for frozen cephalopods, `smoke_dry_product` for smoked or dried product and `salt_brine_product` for salted or brined product. Apply the route-specific mass adjustments. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

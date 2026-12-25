@@ -684,6 +684,15 @@ dataset_production:
         - "waste and co-product mass"
       output: "wet-mass and dry-matter balance with unexplained difference"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and process identity"
@@ -779,7 +788,7 @@ data_sources:
     used_for: "Good irrigated wheat-yield context used only in the broad yield plausibility screen"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:191dac11b87e93f57dc4ce2e1a25fbf5e1df533aa129006c33c815ea5a49813c"
+  source_sha256: "sha256:58c66e5d3fc3df5b503438331525dfcd6788e5c9ac5977c5ebb66a1972b6730b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6305"
@@ -878,16 +887,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36383"
+    - unit_id: "normative_36667"
       family: "validation"
       span:
         start:
-          offset: 36383
-          line: 539
+          offset: 36667
+          line: 538
           column: 1
         end:
-          offset: 38493
-          line: 551
+          offset: 38777
+          line: 550
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference_product | Confirm the reference output is 1,000 kg of flow `78bd12e1-801c-4f96-a880-dba39e22783c` with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, and all required qualifiers. |  |\n| `validation_product_quality` | grain_quality | For common wheat and durum wheat declared suitable for human-food processing within the scope of CXS 199-1995, verify measured moisture is not above 14.5% m/m. For every wheat type, retain the separately applicable destination quality and safety evidence and do not extend CXS 199-1995 to an excluded type. | `codex-cxs-199-1995` |\n| `validation_crop_coverage` | crop_cultivation | Require complete crop-cycle coverage for material and energy inputs, harvest outputs, residue management, and direct field emissions; every omission or proxy shall be disclosed. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `validation_nitrogen_method` | managed_soil_emissions | Reconcile nitrogen activity data to the declared emission equations, identify the IPCC tier or regional method and factors, and check direct and indirect pathways for missing terms and double counting. | `ipcc-2019-managed-soils` |\n| `validation_mass_balance` | postharvest_conditioning | Require wet-mass and dry-matter balances across received grain, water addition or removal, product, co-products, wastes, and measured losses; investigate any unexplained difference. |  |\n| `validation_allocation` | multifunctionality | Confirm direct assignment or subdivision was attempted before allocation, and retain the physical or economic allocation driver, period, factor, and sensitivity where allocation remains. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `validation_reasoned_estimates` | provisional_ranges | Flag every `reasoned_estimate` as provisional and replace it with regional reviewed evidence before activation unless the review record explicitly accepts continued use. |  |\n\n"
       headings:
@@ -906,12 +915,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36383
-              line: 539
+              offset: 36667
+              line: 538
               column: 1
             end:
-              offset: 36405
-              line: 539
+              offset: 36689
+              line: 538
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1047,93 +1056,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36478
-          line: 543
+          offset: 36762
+          line: 542
           column: 1
         end:
-          offset: 36774
-          line: 543
+          offset: 37058
+          line: 542
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validation_product_quality"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36775
-          line: 544
+          offset: 37059
+          line: 543
           column: 1
         end:
-          offset: 37155
-          line: 544
+          offset: 37439
+          line: 543
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validation_crop_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 37156
-          line: 545
+          offset: 37440
+          line: 544
           column: 1
         end:
-          offset: 37436
-          line: 545
+          offset: 37720
+          line: 544
           column: 281
     - pointer: "/validation_rules/3"
       rule_id: "validation_nitrogen_method"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 37437
-          line: 546
+          offset: 37721
+          line: 545
           column: 1
         end:
-          offset: 37726
-          line: 546
+          offset: 38010
+          line: 545
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 37727
-          line: 547
+          offset: 38011
+          line: 546
           column: 1
         end:
-          offset: 37970
-          line: 547
+          offset: 38254
+          line: 546
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 37971
-          line: 548
+          offset: 38255
+          line: 547
           column: 1
         end:
-          offset: 38259
-          line: 548
+          offset: 38543
+          line: 547
           column: 289
     - pointer: "/validation_rules/6"
       rule_id: "validation_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 38260
-          line: 549
+          offset: 38544
+          line: 548
           column: 1
         end:
-          offset: 38491
-          line: 549
+          offset: 38775
+          line: 548
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1174,15 +1183,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36383"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36383
-          line: 539
+          offset: 36667
+          line: 538
           column: 1
         end:
-          offset: 36405
-          line: 539
+          offset: 36689
+          line: 538
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1191,5 +1200,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:191dac11b87e93f57dc4ce2e1a25fbf5e1df533aa129006c33c815ea5a49813c"
-  generated_content_sha256: "sha256:5b0b14f7564a9e8eead87364218df9fb10547ce1e7247a46cbf57c511015c614"
+    sha256: "sha256:58c66e5d3fc3df5b503438331525dfcd6788e5c9ac5977c5ebb66a1972b6730b"
+  generated_content_sha256: "sha256:221ee692da1d06b8de3367d4e8bb1f72b9e0671f97af8ed0fb571efb72ea5311"

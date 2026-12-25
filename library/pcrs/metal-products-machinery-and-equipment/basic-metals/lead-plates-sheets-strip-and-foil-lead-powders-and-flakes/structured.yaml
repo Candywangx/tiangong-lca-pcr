@@ -298,7 +298,7 @@ process_inventory:
           name: "Lead plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this output only when plate is the single declared reference product form. Source basis — per production batch. Measurement basis — measured net mass of saleable lead plate. Use out_lead_plate only for plate. Match other declared forms to out_lead_sheet, out_lead_strip, out_lead_foil, out_lead_powder or out_lead_flakes respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+          description: "Use this output only when plate is the single declared reference product form. Source basis — per production batch. Measurement basis — measured net mass of saleable lead plate. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -663,6 +663,25 @@ dataset_production:
         - "masses and lead fractions"
       output: "disclosed lead-balance residual"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use out_lead_plate only for plate. Match other declared forms to out_lead_sheet, out_lead_strip, out_lead_foil, out_lead_powder or out_lead_flakes respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_temporal
       applies_to: "foreground records"
@@ -740,7 +759,7 @@ data_sources:
     used_for: "Powder-route melting, pressure-air atomization, cooling, collection, and screening"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bd1fa446e875b597e0d51c1ef16e314eb164eb3a5876e8d7cd33b18d7ee6c20e"
+  source_sha256: "sha256:9c60012fd5c6806a44f3b872bd4da6c775ba6a10f34343f8cd6bcd31dde5dc93"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4515"
@@ -791,15 +810,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22212"
+    - unit_id: "normative_22068"
       family: "allocation"
       span:
         start:
-          offset: 22212
+          offset: 22068
           line: 491
           column: 1
         end:
-          offset: 23149
+          offset: 23005
           line: 500
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | route_and_product_form | First subdivide meters and batches so only the selected route and product form carry their exchanges. |  |\n| `allocation_internal_returns` | internal_lead_returns | Treat internally remelted offcuts, powder returns, and captured lead returned to this system as internal flows without external credit or burden. |  |\n| `allocation_external_scrap` | lead_scrap_leaving_system | Record lead-bearing scrap or dross leaving the foreground separately without avoided-burden credit; disclose later allocation or substitution outside this PCR. |  |\n| `allocation_shared_services` | shared_energy_and_controls | If subdivision is impossible, use a documented causal driver such as operating time, throughput, or exhaust volume; justify mass allocation if used as fallback. |  |\n\n"
@@ -819,11 +838,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22212
+              offset: 22068
               line: 491
               column: 1
             end:
-              offset: 22252
+              offset: 22108
               line: 491
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -839,15 +858,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27593"
+    - unit_id: "normative_28190"
       family: "validation"
       span:
         start:
-          offset: 27593
+          offset: 28190
           line: 532
           column: 1
         end:
-          offset: 28665
+          offset: 29262
           line: 543
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_form` | reference_flow | Exactly one product-form output row shall be the reference flow and equal 1 kg net saleable product. |  |\n| `validate_route` | process_inventory | Include `melt_cast` only when it occurs on site and exactly one applicable forming route; document omitted conditional routes. |  |\n| `validate_uuid_identity` | uuid_bearing_rows | Retain each audited state-100 base name, flow type, property, unit group, and unit; keep unresolved output forms UUID-empty. |  |\n| `validate_atomicity` | process_inventory | Do not combine electricity with fuel, multiple product forms, or dross, scrap, and air emissions. |  |\n| `validate_mass_balance` | lead_bearing_flows | Complete a same-period lead balance and investigate and disclose material residuals. |  |\n| `validate_ranges` | amount_ranges | Add no external numeric range until two independent original-text sources have compatible boundary, basis, state, geography, and technology. |  |\n\n"
@@ -867,11 +886,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27593
+              offset: 28190
               line: 532
               column: 1
             end:
-              offset: 27615
+              offset: 28212
               line: 532
               column: 23
           text: "## 9. Validation Rules"
@@ -943,131 +962,131 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_22212"
+      unit_id: "normative_22068"
       source_span:
         start:
-          offset: 22325
+          offset: 22181
           line: 495
           column: 1
         end:
-          offset: 22485
+          offset: 22341
           line: 495
           column: 161
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_22212"
+      unit_id: "normative_22068"
       source_span:
         start:
-          offset: 22486
+          offset: 22342
           line: 496
           column: 1
         end:
-          offset: 22694
+          offset: 22550
           line: 496
           column: 209
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_22212"
+      unit_id: "normative_22068"
       source_span:
         start:
-          offset: 22695
+          offset: 22551
           line: 497
           column: 1
         end:
-          offset: 22919
+          offset: 22775
           line: 497
           column: 225
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_22212"
+      unit_id: "normative_22068"
       source_span:
         start:
-          offset: 22920
+          offset: 22776
           line: 498
           column: 1
         end:
-          offset: 23147
+          offset: 23003
           line: 498
           column: 228
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_form"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 27688
+          offset: 28285
           line: 536
           column: 1
         end:
-          offset: 27840
+          offset: 28437
           line: 536
           column: 153
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 27841
+          offset: 28438
           line: 537
           column: 1
         end:
-          offset: 28013
+          offset: 28610
           line: 537
           column: 173
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_identity"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 28014
+          offset: 28611
           line: 538
           column: 1
         end:
-          offset: 28192
+          offset: 28789
           line: 538
           column: 179
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 28193
+          offset: 28790
           line: 539
           column: 1
         end:
-          offset: 28340
+          offset: 28937
           line: 539
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 28341
+          offset: 28938
           line: 540
           column: 1
         end:
-          offset: 28479
+          offset: 29076
           line: 540
           column: 139
     - pointer: "/validation_rules/5"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 28480
+          offset: 29077
           line: 541
           column: 1
         end:
-          offset: 28663
+          offset: 29260
           line: 541
           column: 184
   diagnostics:
@@ -1097,26 +1116,26 @@ normative_context:
           column: 157
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22212"
+      unit_id: "normative_22068"
       source_span:
         start:
-          offset: 22212
+          offset: 22068
           line: 491
           column: 1
         end:
-          offset: 22252
+          offset: 22108
           line: 491
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27593"
+      unit_id: "normative_28190"
       source_span:
         start:
-          offset: 27593
+          offset: 28190
           line: 532
           column: 1
         end:
-          offset: 27615
+          offset: 28212
           line: 532
           column: 23
 projection_metadata:
@@ -1126,5 +1145,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bd1fa446e875b597e0d51c1ef16e314eb164eb3a5876e8d7cd33b18d7ee6c20e"
-  generated_content_sha256: "sha256:b1dd03adbb4a77ec62cdfee1bbf35c1da837761a2e3468e9662d9292f1f71caf"
+    sha256: "sha256:9c60012fd5c6806a44f3b872bd4da6c775ba6a10f34343f8cd6bcd31dde5dc93"
+  generated_content_sha256: "sha256:987381ed351f8fd69439c6803ed600353f5d893dbbee6534f55fa9307eb39f8f"

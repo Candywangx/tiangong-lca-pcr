@@ -588,8 +588,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -619,6 +617,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mass_balance` | 每个前景过程 | 核对实测输入 = 产品输出 + 废物输出 + 直接排放 + 实测库存变化；报告残差和设施接受理由 | 过程特定质量协议 | 批次质量平衡残差和归一化流 |  |
 | `calc_agent_release` | 处理剂直接排放 | 排放 = 投加处理剂 - 产品保留处理剂 - 回收处理剂 - 捕集处理剂 - 期末库存调整，按物质和环境介质分别计算 | cp_gas_route_inputs；cp_treatment_agent_release | kg 直接基本流 |  |
 | `calc_unmetered_energy_screening` | 临时候选能源估算 | 估算值 = sum(铭牌功率 × 记录运行时间 × 有依据的负载因子) / 合格产品质量；仅适用于声明设备和运行情景，不得与同区间实测能源同时使用 | 设备铭牌；运行日志；负载因子理由；cp_final_product_mass | 临时 kWh/kg 推理估算 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -499,7 +499,7 @@ process_inventory:
           name: "Bulk aromatised grape wine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conforming bulk beverage is transferred to filling or released for declared bulk delivery after recipe and quality checks. Source basis — per formulation batch."
+          description: "After recipe and quality checks, record bulk release or transfer to filling. For bulk release match the lot to the finished beverage in Section 3 using the release records. Source basis — per formulation batch."
           amount:
             expression: "Record calibrated release-tank mass meeting the declared product specification."
             value_mode: "foreground_record"
@@ -902,7 +902,7 @@ process_inventory:
           flow_ref:
             uuid: "ec365540-43a3-42e4-975d-d2386455767a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is the conforming net beverage mass; packaging components remain separate inventory inputs. Output measurement — Set to 1,000 kg net released beverage after reconciling filler output, line losses, and rejects."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. The output is the conforming net beverage mass; packaging components remain separate inventory inputs. Output measurement — Set to 1,000 kg net released beverage after reconciling filler output, line losses, and rejects."
           amount:
             expression: "1000 kg"
             value_mode: "fixed_value"
@@ -1312,6 +1312,25 @@ dataset_production:
         - "opening and closing inventories"
       output: "closure ratio and residual mass"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For packaged delivery use packaged_product. For bulk delivery use the released net mass from bulk_aromatised_wine and omit filling_and_packaging and its losses. Verify the finished beverage against the Section 3 product identity and UUID before reporting. A tank measurement alone does not establish identity. Count the saleable beverage once, excluding packaging."
+      inputs:
+        - "delivery form"
+        - "lot release records"
+        - "net beverage mass"
+        - "finished product identity"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "all product and waste rows"
@@ -1408,7 +1427,7 @@ data_sources:
     used_for: "Original full-text process evidence for winery electricity, cleaning water, wastewater, bottling, packaging inputs, packaging formats, and solid waste outputs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b66f76d155250c8744455bdd88da063dcd0449f3eeced6ee6b1ee46f325efc79"
+  source_sha256: "sha256:f3a9b62c152c835c531d67c47e511bb319e13cb71f47626b03c7f77b68eeb5eb"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6923"
@@ -1459,16 +1478,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47471"
+    - unit_id: "normative_47613"
       family: "allocation"
       span:
         start:
-          offset: 47471
-          line: 966
+          offset: 47613
+          line: 968
           column: 1
         end:
-          offset: 48717
-          line: 976
+          offset: 48859
+          line: 978
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | product-specific batches and lines | First subdivide meters, tanks, batches, extraction campaigns, and packaging lines so that product-specific inputs and outputs are directly assigned. |  |\n| `allocation_mass` | inseparable shared operations | If subdivision is not practicable and products have comparable functions, allocate shared utilities and wastes by net conforming beverage mass; document the numerator, denominator, and reference period. |  |\n| `allocation_causal` | shared operations with measurable drivers | Use a more specific causal driver, such as line operating time, tank occupancy, cleaning cycles, or packaging counts, when it better explains resource use than mass. |  |\n| `allocation_rework` | same-category rework | Keep returned or reworked aromatised wine as a quantified product input and avoid double counting its prior production burdens. |  |\n| `allocation_recovery` | wastes sent for recovery | Report waste quantity and destination separately and disclose any substitution or recycling credit outside the foreground inventory; do not hide it in a reduced waste amount. |  |\n\n"
       headings:
@@ -1487,12 +1506,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47471
-              line: 966
+              offset: 47613
+              line: 968
               column: 1
             end:
-              offset: 47511
-              line: 966
+              offset: 47653
+              line: 968
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1507,16 +1526,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59629"
+    - unit_id: "normative_60612"
       family: "validation"
       span:
         start:
-          offset: 59629
-          line: 1019
+          offset: 60612
+          line: 1021
           column: 1
         end:
-          offset: 62036
-          line: 1033
+          offset: 63019
+          line: 1035
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | The output UUID, Mass flow property, kg unit, net beverage basis, product subtype, and required qualifiers are present and internally consistent. |  |\n| `validate_category_scope` | product category | The product is made from fresh-grape wine products and is flavoured with plants or aromatic substances; excluded wine-based drinks, cocktails, non-grape beverages, and spirits are rejected. | `eu-reg-251-2014-consolidated-2021`; `oiv-aromatised-wines-oeno-395-2011` |\n| `validate_vermouth_claim` | product sold as vermouth | When vermouth is claimed under the cited EU definition, appropriate *Artemisia* substances and the applicable composition and alcoholic-strength conditions are evidenced. | `eu-reg-251-2014-consolidated-2021` |\n| `validate_atomic_flows` | inventory | Every electricity, thermal carrier, fuel, refrigerant, water role, ingredient, chemical, packaging component, waste, wastewater indicator, and air emission used by the site is a separate row; collection labels and selector placeholders are rejected. |  |\n| `validate_process_coverage` | process map | Aromatic preparation is included when performed on site; formulation and stabilisation are included; filling and packaging are included unless the reference product is explicitly bulk delivered. | `abreu-et-al-2021-fortified-wines`; `monteiro-2022-wine-lca` |\n| `validate_mass_balance` | each process and total foreground | Product, wastes, emissions, and inventory change are reconciled to measured inputs; unexplained residuals are investigated and disclosed. |  |\n| `validate_wastewater` | wastewater | Wastewater volume and each measured COD, BOD5, total-nitrogen, and total-phosphorus load are reported at a declared treatment or discharge point without aggregation. | `monteiro-2022-wine-lca` |\n| `validate_packaging` | packaged product | The declared package format matches individual component rows and component masses; glass, PET, bag-in-box liner, corrugated board, closures, labels, film, and pallets are not aggregated. | `monteiro-2022-wine-lca` |\n| `validate_no_case_ranges` | all quantitative ranges | A single plant, batch, scenario, or literature observation is not represented as a range, and no range repeats a case value as equal lower and upper bounds. |  |\n\n"
       headings:
@@ -1535,12 +1554,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59629
-              line: 1019
+              offset: 60612
+              line: 1021
               column: 1
             end:
-              offset: 59651
-              line: 1019
+              offset: 60634
+              line: 1021
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1611,184 +1630,184 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 47584
-          line: 970
+          offset: 47726
+          line: 972
           column: 1
         end:
-          offset: 47801
-          line: 970
+          offset: 47943
+          line: 972
           column: 218
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 47802
-          line: 971
+          offset: 47944
+          line: 973
           column: 1
         end:
-          offset: 48063
-          line: 971
+          offset: 48205
+          line: 973
           column: 262
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 48064
-          line: 972
+          offset: 48206
+          line: 974
           column: 1
         end:
-          offset: 48302
-          line: 972
+          offset: 48444
+          line: 974
           column: 239
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 48303
-          line: 973
+          offset: 48445
+          line: 975
           column: 1
         end:
-          offset: 48482
-          line: 973
+          offset: 48624
+          line: 975
           column: 180
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 48483
-          line: 974
+          offset: 48625
+          line: 976
           column: 1
         end:
-          offset: 48715
-          line: 974
+          offset: 48857
+          line: 976
           column: 233
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 59724
-          line: 1023
+          offset: 60707
+          line: 1025
           column: 1
         end:
-          offset: 59928
-          line: 1023
+          offset: 60911
+          line: 1025
           column: 205
     - pointer: "/validation_rules/1"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 59929
-          line: 1024
+          offset: 60912
+          line: 1026
           column: 1
         end:
-          offset: 60245
-          line: 1024
+          offset: 61228
+          line: 1026
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_vermouth_claim"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 60246
-          line: 1025
+          offset: 61229
+          line: 1027
           column: 1
         end:
-          offset: 60513
-          line: 1025
+          offset: 61496
+          line: 1027
           column: 268
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 60514
-          line: 1026
+          offset: 61497
+          line: 1028
           column: 1
         end:
-          offset: 60808
-          line: 1026
+          offset: 61791
+          line: 1028
           column: 295
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 60809
-          line: 1027
+          offset: 61792
+          line: 1029
           column: 1
         end:
-          offset: 61114
-          line: 1027
+          offset: 62097
+          line: 1029
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 61115
-          line: 1028
+          offset: 62098
+          line: 1030
           column: 1
         end:
-          offset: 61321
-          line: 1028
+          offset: 62304
+          line: 1030
           column: 207
     - pointer: "/validation_rules/6"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 61322
-          line: 1029
+          offset: 62305
+          line: 1031
           column: 1
         end:
-          offset: 61555
-          line: 1029
+          offset: 62538
+          line: 1031
           column: 234
     - pointer: "/validation_rules/7"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 61556
-          line: 1030
+          offset: 62539
+          line: 1032
           column: 1
         end:
-          offset: 61816
-          line: 1030
+          offset: 62799
+          line: 1032
           column: 261
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_case_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 61817
-          line: 1031
+          offset: 62800
+          line: 1033
           column: 1
         end:
-          offset: 62034
-          line: 1031
+          offset: 63017
+          line: 1033
           column: 218
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1817,27 +1836,27 @@ normative_context:
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47471"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 47471
-          line: 966
+          offset: 47613
+          line: 968
           column: 1
         end:
-          offset: 47511
-          line: 966
+          offset: 47653
+          line: 968
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59629"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 59629
-          line: 1019
+          offset: 60612
+          line: 1021
           column: 1
         end:
-          offset: 59651
-          line: 1019
+          offset: 60634
+          line: 1021
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1846,5 +1865,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b66f76d155250c8744455bdd88da063dcd0449f3eeced6ee6b1ee46f325efc79"
-  generated_content_sha256: "sha256:919c18f7cfdeaefbf7673db6dd3fdaba1e77529f901ee421f3878a9564ded973"
+    sha256: "sha256:f3a9b62c152c835c531d67c47e511bb319e13cb71f47626b03c7f77b68eeb5eb"
+  generated_content_sha256: "sha256:f30ed0e2d466b24fdc6623b34ff52f52ed32eb1b3be779724f230d3e7a7c71c8"

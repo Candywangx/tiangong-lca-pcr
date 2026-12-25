@@ -355,8 +355,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -366,7 +364,7 @@ sync_with: pcr.en-US.md
 | `cp_precision_cleaning` | `precision_cleaning` | 工艺用水和废水 | 水表、批记录和排放记录 | operation_id; apparatus_serial; water_mass_kg_or_volume; temperature; density_factor; wastewater_mass_kg_or_volume; retained_water_kg; evaporation_kg; waste_classification | 分别计量输入和排放，或记录闭合质量平衡计算。按记录的批次成员分配总量；用有文件记录的密度将体积换算为质量 | kg | 每个清洗批次 | 与数据集相同生产期间 | 每个实施水基精密清洗的场址 | 每个参考流 | 水表校准、批次随行单、排放分类、质量平衡核对 |
 | `cp_dispatch_packaging` | `final_acceptance_packaging` | 发运托盘和防护泡沫 | 包装 BOM 和装箱记录 | apparatus_serial; packaging_part_number; material; quantity; unit_mass_kg; dispatched_mass_kg; reuse_count | 称量或采用核实供应商单位质量，并与装箱单核对。按材料特定行汇总发运质量；托盘质量仅按有文件记录的复用次数分摊 | kg | 每个发运配置或同质包装设计 | 数据集期间采用的当前包装设计 | 每个发运场址 | 每个参考流 | 已发布包装图纸/BOM、供应商质量规格、装箱记录、复用周转日志 |
 | `cp_product_mass_acceptance` | `final_acceptance_packaging` | 参考产品输出和验收状态 | 最终称量/BOM 记录及工厂验收报告 | apparatus_serial; model; configuration; gross_mass_kg; packaging_mass_kg; spare_mass_kg; net_product_mass_kg; acceptance_test_id; acceptance_result | 核实仪器净质量并关联通过的验收测试记录 | kg | 每台验收仪器或经核实的同质型号配置 | 与数据集相同生产期间 | 每个制造场址 | 净质量 = 毛质量 - 发运包装 - 单独供应备件；仅纳入验收产品 | 校准秤或已核对竣工 BOM、签署验收报告、序列号追溯 |
-| `cp_accepted_unit_mass` | `final_acceptance_packaging` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
+| `cp_accepted_unit_mass` | `final_acceptance_packaging` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或经核实的实际装机物料清单核实验收质量。 |
 
 ### 计算规则
 
@@ -377,6 +375,7 @@ sync_with: pcr.en-US.md
 | `calc_cleaning_balance` | `precision_cleaning_water`; `precision_cleaning_wastewater` | water_input_kg = wastewater_output_kg + retained_water_kg + evaporation_kg + measured_other_outputs；调查并披露残差 | `cp_precision_cleaning` 记录 | 核对后的 kg/验收仪器 |  |
 | `calc_packaging_mass` | `wooden_pallet`; `polyethylene_foam` | packaging_mass_kg = quantity × unit_mass_kg；可复用托盘质量仅按有文件记录的完成使用次数分摊 | `cp_dispatch_packaging` 记录 | kg/发运仪器 |  |
 | `calc_reference_product_mass` | `reference_product_output` | net_product_mass_kg = gross_mass_kg - dispatch_packaging_mass_kg - separately_supplied_spares_mass_kg | `cp_product_mass_acceptance` 记录 | 验收仪器质量（kg） |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

@@ -990,8 +990,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1014,6 +1012,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 每个过程和完整前景 | 输入纺织材料质量 = 合格纺织品输出 + 具名纺织废物 + 实测库存变化 + 有记录的回潮或取样调整 | 纱线或织物输入；输出；废物；库存；回潮基准 | 质量平衡残差及核对结果 | `iwto-wool-lca-guidelines-2016` |
 | `calc_wastewater_load` | 每种废水物质 | 负荷（kg）= 浓度（mg/L）× 排水量（m3）× 10^-3；多次样品代表同一时期时采用流量加权平均 | 浓度；体积；采样覆盖 | 一种具名物质的 kg | `ec-jrc-textiles-bref-2023` |
 | `calc_combustion_emissions` | 场内天然气燃烧 | 排放（kg）= 实测燃料能量 × 有记录的适用排放因子；一氧化氮与二氧化氮须分开，或记录实测氮氧化物的拆分方法 | 燃料能量；物质特定因子或烟气实测结果 | 一种具名空气物质的 kg | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -777,6 +777,15 @@ dataset_production:
       output: "balance and unexplained difference"
       source_ids:
         - etsi-es-203-199-v1-4-1
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and inputs"
@@ -879,7 +888,7 @@ data_sources:
     used_for: "Conditional end-of-life functionality evidence and selective treatment of applicable batteries, PCBAs, plastics, displays, cables and other components."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:200626f36750352831b4df7d42b74a256333d7d33728d71e8f30f2c129fa699e"
+  source_sha256: "sha256:9da552e4b481ce5b26375d0e462f877f341c3e19280adb5ddd2981634a012543"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7327"
@@ -978,16 +987,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40461"
+    - unit_id: "normative_40758"
       family: "validation"
       span:
         start:
-          offset: 40461
-          line: 553
+          offset: 40758
+          line: 552
           column: 1
         end:
-          offset: 42917
-          line: 567
+          offset: 43214
+          line: 566
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The reference product UUID shall be `8b57a042-ffa4-4f3d-a5c7-556fce28e7b3`, state code 100, Product flow, with Mass `93a60a56-a3c8-11da-a746-0800200b9a66` and kg from Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`. |  |\n| `validate_family_configuration` | category scope | Reject a package lacking device family and configuration qualifiers, or one that generalizes a router, switch, access point, base station, telephone or another narrow product to the whole category. | `un-cpc-v3-47223`; `epa-energy-star-lne-v1-1` |\n| `validate_reference_amount` | factory-gate output | Net finished-equipment output shall equal 1 kg after normalization; packaging shall be reported separately and must not be embedded silently. |  |\n| `validate_process_coverage` | foreground boundary | Require assembly/configuration/testing and factory-gate release, plus every applicable in-house part process. Conditional lifecycle processes shall appear whenever the claimed scope includes them. | `etsi-es-203-199-v1-4-1` |\n| `validate_bom_and_mass_balance` | production inventory | Require BOM/component traceability and a documented mass balance; unresolved significant differences are findings, not automatic cut-offs. | `etsi-es-203-199-v1-4-1` |\n| `validate_operational_energy` | conditional use stage | Require measured power/load-state data and time profile for the actual configuration, with explicit PoE/downstream-power boundary; borrowed narrow-family power values fail unless justified as a named scenario with sensitivity. | `etsi-es-203-199-v1-4-1`; `epa-energy-star-lne-v1-1` |\n| `validate_allocation` | shared processes | Require subdivision where practicable, otherwise a causal physical allocation basis; economic fallback and sensitivity shall be disclosed. | `etsi-es-203-199-v1-4-1` |\n| `validate_eol_routes` | conditional end-of-life | Require route mass balance and conditional removal/treatment of batteries, qualifying PCBAs, brominated-flame-retardant plastics, displays, external cables and other applicable components. | `eu-weee-directive-2012-19-eu` |\n| `validate_data_quality` | all data | Report methodological consistency, completeness, uncertainty, representativeness, age, acquisition method, supplier independence, geography, technology and cut-off treatment. | `etsi-es-203-199-v1-4-1` |\n\n"
       headings:
@@ -1006,12 +1015,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40461
-              line: 553
+              offset: 40758
+              line: 552
               column: 1
             end:
-              offset: 40483
-              line: 553
+              offset: 40780
+              line: 552
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1134,119 +1143,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 40556
-          line: 557
+          offset: 40853
+          line: 556
           column: 1
         end:
-          offset: 40832
-          line: 557
+          offset: 41129
+          line: 556
           column: 277
     - pointer: "/validation_rules/1"
       rule_id: "validate_family_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 40833
-          line: 558
+          offset: 41130
+          line: 557
           column: 1
         end:
-          offset: 41133
-          line: 558
+          offset: 41430
+          line: 557
           column: 301
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 41134
-          line: 559
+          offset: 41431
+          line: 558
           column: 1
         end:
-          offset: 41334
-          line: 559
+          offset: 41631
+          line: 558
           column: 201
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 41335
-          line: 560
+          offset: 41632
+          line: 559
           column: 1
         end:
-          offset: 41614
-          line: 560
+          offset: 41911
+          line: 559
           column: 280
     - pointer: "/validation_rules/4"
       rule_id: "validate_bom_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 41615
-          line: 561
+          offset: 41912
+          line: 560
           column: 1
         end:
-          offset: 41841
-          line: 561
+          offset: 42138
+          line: 560
           column: 227
     - pointer: "/validation_rules/5"
       rule_id: "validate_operational_energy"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 41842
-          line: 562
+          offset: 42139
+          line: 561
           column: 1
         end:
-          offset: 42183
-          line: 562
+          offset: 42480
+          line: 561
           column: 342
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 42184
-          line: 563
+          offset: 42481
+          line: 562
           column: 1
         end:
-          offset: 42396
-          line: 563
+          offset: 42693
+          line: 562
           column: 213
     - pointer: "/validation_rules/7"
       rule_id: "validate_eol_routes"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 42397
-          line: 564
+          offset: 42694
+          line: 563
           column: 1
         end:
-          offset: 42672
-          line: 564
+          offset: 42969
+          line: 563
           column: 276
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 42673
-          line: 565
+          offset: 42970
+          line: 564
           column: 1
         end:
-          offset: 42915
-          line: 565
+          offset: 43212
+          line: 564
           column: 243
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1287,15 +1296,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40461"
+      unit_id: "normative_40758"
       source_span:
         start:
-          offset: 40461
-          line: 553
+          offset: 40758
+          line: 552
           column: 1
         end:
-          offset: 40483
-          line: 553
+          offset: 40780
+          line: 552
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1304,5 +1313,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:200626f36750352831b4df7d42b74a256333d7d33728d71e8f30f2c129fa699e"
-  generated_content_sha256: "sha256:d07e24c11b79880ac457668179f9645032b8ba6af6f1a6029a488302bdc3daa2"
+    sha256: "sha256:9da552e4b481ce5b26375d0e462f877f341c3e19280adb5ddd2981634a012543"
+  generated_content_sha256: "sha256:0d8d4778fdf24819c73b029dd7af46aebe2158d099fc46469b5c76f6a053b259"

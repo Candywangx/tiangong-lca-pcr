@@ -1081,6 +1081,15 @@ dataset_production:
         - "cp_energy_and_fuel meter and driver records"
       output: "kWh or MJ per kg accepted product by process and carrier"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1243,7 +1252,7 @@ data_sources:
     used_for: "Units-of-mass identity and kg reference unit"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:257d048be289332250e7b725f8b51c517c6f12c6c97a25cbf35e91f1114448b5"
+  source_sha256: "sha256:cb50b4534d6066a7156d1bc4cda484dac57e40bc1692bd78bcdfa7398562f7b4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6309"
@@ -1342,16 +1351,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55040"
+    - unit_id: "normative_55337"
       family: "validation"
       span:
         start:
-          offset: 55040
-          line: 804
+          offset: 55337
+          line: 803
           column: 1
         end:
-          offset: 59047
-          line: 823
+          offset: 59344
+          line: 822
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | PCR and product identity | The foreground data package identifies CPC 46310 insulated winding wire and does not substitute a bare-wire, coaxial-cable, ignition-wiring-set, general-cable, coil, motor, transformer, or other narrower or different product. | `un-cpc-3-2023` |\n| `validation_rule_2` | reference flow identity | The quantitative reference uses Product flow `2bf8a4db-b29e-404a-ae6c-402adbb77af4`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `ilcd-units-of-mass` |\n| `validation_rule_3` | reference amount and qualifiers | The quantitative reference is exactly 1 kg accepted net insulated winding wire excluding packaging, and every required qualifier is populated. | `iec-60317-0-1-2013-amd1-2019`; `iec-60317-0-3-2024`; `iec-60851-1-2021-amd1-2025` |\n| `validation_rule_4` | process completeness | Conductor preparation, insulation application and curing or setting, and finishing, testing, and packing are present; VOC capture and treatment is present whenever its inclusion condition applies. | `jrc-sts-bref-2020` |\n| `validation_rule_5` | route applicability | Every included coating, covering, impregnation, curing, lubrication, or treatment step matches the declared route, and every non-applicable conditional step is explicitly marked rather than assigned zero by assumption. | `jrc-sts-bref-2020` |\n| `validation_rule_6` | material and product mass balance | Conductor receipt, transfer, accepted output, scrap, rejects, coating retention, coating waste, and stock changes are reconciled for the reporting period; residuals and corrections are disclosed. |  |\n| `validation_rule_7` | solvent and VOC balance | A solvent-bearing route has a closed solvent balance covering virgin and recovered solvent, stocks, product retention, wastes, captured loading, treatment, bypasses, and residual release without double counting. | `jrc-sts-bref-2020`; `eu-bat-conclusions-sts-2020` |\n| `validation_rule_8` | BAT range applicability | The 1–3.3 g VOC/kg coated-wire range is applied only to winding wire with average diameter above 0.1 mm and under the stated BAT applicability and averaging conditions; the 5–40 mg C/Nm3 range is used only for the corresponding treated waste-gas condition. | `eu-bat-conclusions-sts-2020` |\n| `validation_rule_9` | lubricant range applicability | The 5–10 mg/m2 range is used only for fine and ultrafine round wire below 0.10 mm, the 30–60 mg/m2 range only for medium and thick round wire, and neither range is assigned to rectangular wire without product-specific evidence. | `jrc-sts-bref-2020` |\n| `validation_rule_10` | water reporting | Water make-up, recirculation, and discharge are distinguished. A zero wastewater value is accepted only with a site water balance and evidence that no discharge crossed the foreground boundary. | `jrc-sts-bref-2020` |\n| `validation_rule_11` | allocation | The data package records subdivision, direct measurement, causal drivers, any mass-based fallback, internal rework, and treatment of scrap, recovered solvent, and recovered heat in accordance with Section 7. |  |\n| `validation_rule_12` | external dataset matching | Each linked input and treatment dataset records identity, geography, technology, period, and mapping rationale; known mismatches are disclosed. | `eu-environmental-footprint-2021` |\n| `validation_rule_13` | evidence and UUID discipline | No unverified UUID, fabricated value, search-result snippet, private command trace, or authoring note is used as source evidence; unresolved inventory identities remain descriptive until separately verified. |  |\n| `validation_rule_14` | bilingual and projection consistency | English and Chinese rule ids, process ids, row ids, controlled tokens, UUIDs, source ids, and quantities are aligned, and structured.yaml is regenerated from the canonical English Markdown. |  |\n\n"
       headings:
@@ -1370,12 +1379,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55040
-              line: 804
+              offset: 55337
+              line: 803
               column: 1
             end:
-              offset: 55062
-              line: 804
+              offset: 55359
+              line: 803
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1550,184 +1559,184 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55135
-          line: 808
+          offset: 55432
+          line: 807
           column: 1
         end:
-          offset: 55431
-          line: 808
+          offset: 55728
+          line: 807
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55432
-          line: 809
+          offset: 55729
+          line: 808
           column: 1
         end:
-          offset: 55698
-          line: 809
+          offset: 55995
+          line: 808
           column: 267
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55699
-          line: 810
+          offset: 55996
+          line: 809
           column: 1
         end:
-          offset: 55986
-          line: 810
+          offset: 56283
+          line: 809
           column: 288
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55987
-          line: 811
+          offset: 56284
+          line: 810
           column: 1
         end:
-          offset: 56254
-          line: 811
+          offset: 56551
+          line: 810
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56255
-          line: 812
+          offset: 56552
+          line: 811
           column: 1
         end:
-          offset: 56543
-          line: 812
+          offset: 56840
+          line: 811
           column: 289
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56544
-          line: 813
+          offset: 56841
+          line: 812
           column: 1
         end:
-          offset: 56804
-          line: 813
+          offset: 57101
+          line: 812
           column: 261
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56805
-          line: 814
+          offset: 57102
+          line: 813
           column: 1
         end:
-          offset: 57121
-          line: 814
+          offset: 57418
+          line: 813
           column: 317
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57122
-          line: 815
+          offset: 57419
+          line: 814
           column: 1
         end:
-          offset: 57462
-          line: 815
+          offset: 57759
+          line: 814
           column: 341
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57463
-          line: 816
+          offset: 57760
+          line: 815
           column: 1
         end:
-          offset: 57770
-          line: 816
+          offset: 58067
+          line: 815
           column: 308
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57771
-          line: 817
+          offset: 58068
+          line: 816
           column: 1
         end:
-          offset: 58031
-          line: 817
+          offset: 58328
+          line: 816
           column: 261
     - pointer: "/validation_rules/10"
       rule_id: "validation_rule_11"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58032
-          line: 818
+          offset: 58329
+          line: 817
           column: 1
         end:
-          offset: 58282
-          line: 818
+          offset: 58579
+          line: 817
           column: 251
     - pointer: "/validation_rules/11"
       rule_id: "validation_rule_12"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58283
-          line: 819
+          offset: 58580
+          line: 818
           column: 1
         end:
-          offset: 58517
-          line: 819
+          offset: 58814
+          line: 818
           column: 235
     - pointer: "/validation_rules/12"
       rule_id: "validation_rule_13"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58518
-          line: 820
+          offset: 58815
+          line: 819
           column: 1
         end:
-          offset: 58786
-          line: 820
+          offset: 59083
+          line: 819
           column: 269
     - pointer: "/validation_rules/13"
       rule_id: "validation_rule_14"
       identity_kind: "explicit"
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58787
-          line: 821
+          offset: 59084
+          line: 820
           column: 1
         end:
-          offset: 59045
-          line: 821
+          offset: 59342
+          line: 820
           column: 259
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1840,15 +1849,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55040"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55040
-          line: 804
+          offset: 55337
+          line: 803
           column: 1
         end:
-          offset: 55062
-          line: 804
+          offset: 55359
+          line: 803
           column: 23
     - code: "SNAPSHOT_RULE_ID_DISAMBIGUATED"
       message: "Snapshot-local candidate \"system_boundary_rule_1\" was disambiguated to \"system_boundary_rule_1_snapshot\"; authored explicit ID \"system_boundary_rule_1\" and all other authored explicit IDs remain unchanged."
@@ -1881,5 +1890,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:257d048be289332250e7b725f8b51c517c6f12c6c97a25cbf35e91f1114448b5"
-  generated_content_sha256: "sha256:8a25f1108e0f0d3f0693766b49ca888a466ac7a0f74d8a567ec073627c2ba840"
+    sha256: "sha256:cb50b4534d6066a7156d1bc4cda484dac57e40bc1692bd78bcdfa7398562f7b4"
+  generated_content_sha256: "sha256:7f0670d6e839562f72f18e94e0147db58b0f3ae5690a181d00afd21422d127d0"

@@ -709,8 +709,6 @@ Record each refrigerant substance separately using stock reconciliation and main
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -731,6 +729,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_water_effluent_balance` | process water and wastewater | reconcile incoming metered water with water retained in product, evaporation, separately discharged non-contact water, wastewater and documented difference | water meters; product moisture; evaporation estimate; wastewater meters | water-use and wastewater amount per reference flow | `eu-fdm-bat-2019-2031` |
 | `calc_refrigerant_loss` | cooling and refrigeration | loss = opening stock + additions - closing stock - recovered quantity - documented transfers; report negative or unexplained balances as findings | refrigerant stock and service records | kg loss by refrigerant substance per reference flow | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_share` | shared multi-product processes | calculate the declared allocation share from directly attributable records or the selected physical/economic driver; shares across outputs shall sum to 1 within rounding tolerance | process totals; product-specific records; allocation driver | attributable inventory by product family | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

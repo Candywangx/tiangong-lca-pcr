@@ -831,6 +831,15 @@ dataset_production:
       output: "production-mass-weighted result with retained qualifier distribution"
       source_ids:
         - pep-ecopassport-pcr-ed4
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all aggregated variants"
@@ -939,7 +948,7 @@ data_sources:
     used_for: "Smart/electronic-meter conditional branch only: metering, communication, hardware, additional features, power supply, own-energy and downstream communication-infrastructure separation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:00216708309bb168b1e3c2bf9211e7a65179b7c40dcc8556b60c83eec2c32bdc"
+  source_sha256: "sha256:6b3439f937e5984ce0eeb283210b6e2b785be2fa8604ac06427b441c75780710"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8028"
@@ -1038,16 +1047,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46762"
+    - unit_id: "normative_47059"
       family: "validation"
       span:
         start:
-          offset: 46762
-          line: 580
+          offset: 47059
+          line: 579
           column: 1
         end:
-          offset: 49121
-          line: 592
+          offset: 49418
+          line: 591
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | The product-flow UUID, Mass property UUID, Units of mass UUID and kg unit shall match section 3; the output shall be a finished meter, not a part, sensor or service. |  |\n| `validation_required_qualifiers` | Dataset identity | Reject a data package missing the measured medium, duty, technology, principle, metrological class and rated conditions, communication, power, enclosure, mounting, delivered accessories, net mass, geography or period. | `eu-mid-2014-32-eu`; `oiml-r46-2012`; `oiml-r49-2024`; `oiml-r117-2019`; `oiml-r137-2012` |\n| `validation_process_coverage` | Foreground inventory | Require component and subassembly, final assembly and configuration, calibration and verification, and packaging and dispatch processes, with conditional electronic, communication, power and medium-specific resources explicitly present or documented not applicable. | `pep-ecopassport-pcr-ed4`; `iea-4e-smart-metering-consumption-2013` |\n| `validation_mass_and_yield` | Process balances | Confirm inputs, accepted output, rework, stock change, waste and direct releases reconcile within documented measurement uncertainty and that rejects are not hidden in accepted yield. | `pep-ecopassport-pcr-ed4` |\n| `validation_calibration_traceability` | Accepted product output | Confirm each accepted meter or governed batch links to the applicable test plan, traceable standard, rated conditions, metrological class, result, adjustment, software or register version when applicable, seal and acceptance record. | `eu-mid-2014-32-eu`; `oiml-r46-2012`; `oiml-r49-2024`; `oiml-r117-2019`; `oiml-r137-2012` |\n| `validation_cutoff_and_sources` | Completeness and evidence | Confirm every exclusion is quantified and justified, significant materials and components are retained, all non-default method constraints cite valid source ids, and all foreground rows link to records or calculations. | `pep-ecopassport-pcr-ed4` |\n| `validation_variant_aggregation` | Product families and sites | Reject aggregation that combines materially different media, duties, technologies or configurations without qualifier-stratified records, production-mass weights and a sensitivity or variability disclosure. | `pep-ecopassport-pcr-ed4` |\n\n"
       headings:
@@ -1066,12 +1075,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46762
-              line: 580
+              offset: 47059
+              line: 579
               column: 1
             end:
-              offset: 46784
-              line: 580
+              offset: 47081
+              line: 579
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1194,93 +1203,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 46857
-          line: 584
+          offset: 47154
+          line: 583
           column: 1
         end:
-          offset: 47080
-          line: 584
+          offset: 47377
+          line: 583
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 47081
-          line: 585
+          offset: 47378
+          line: 584
           column: 1
         end:
-          offset: 47448
-          line: 585
+          offset: 47745
+          line: 584
           column: 368
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 47449
-          line: 586
+          offset: 47746
+          line: 585
           column: 1
         end:
-          offset: 47843
-          line: 586
+          offset: 48140
+          line: 585
           column: 395
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_and_yield"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 47844
-          line: 587
+          offset: 48141
+          line: 586
           column: 1
         end:
-          offset: 48108
-          line: 587
+          offset: 48405
+          line: 586
           column: 265
     - pointer: "/validation_rules/4"
       rule_id: "validation_calibration_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 48109
-          line: 588
+          offset: 48406
+          line: 587
           column: 1
         end:
-          offset: 48503
-          line: 588
+          offset: 48800
+          line: 587
           column: 395
     - pointer: "/validation_rules/5"
       rule_id: "validation_cutoff_and_sources"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 48504
-          line: 589
+          offset: 48801
+          line: 588
           column: 1
         end:
-          offset: 48816
-          line: 589
+          offset: 49113
+          line: 588
           column: 313
     - pointer: "/validation_rules/6"
       rule_id: "validation_variant_aggregation"
       identity_kind: "explicit"
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 48817
-          line: 590
+          offset: 49114
+          line: 589
           column: 1
         end:
-          offset: 49119
-          line: 590
+          offset: 49416
+          line: 589
           column: 303
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1321,15 +1330,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46762"
+      unit_id: "normative_47059"
       source_span:
         start:
-          offset: 46762
-          line: 580
+          offset: 47059
+          line: 579
           column: 1
         end:
-          offset: 46784
-          line: 580
+          offset: 47081
+          line: 579
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1338,5 +1347,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:00216708309bb168b1e3c2bf9211e7a65179b7c40dcc8556b60c83eec2c32bdc"
-  generated_content_sha256: "sha256:ac078313d6a86d34ce0950b2166ca6131de8994898397b2a343012f6d0a05570"
+    sha256: "sha256:6b3439f937e5984ce0eeb283210b6e2b785be2fa8604ac06427b441c75780710"
+  generated_content_sha256: "sha256:ec18e6233d675ac5cbba35d3325c8ab3dcd43982abf81f5e61b1922268b5a0f5"

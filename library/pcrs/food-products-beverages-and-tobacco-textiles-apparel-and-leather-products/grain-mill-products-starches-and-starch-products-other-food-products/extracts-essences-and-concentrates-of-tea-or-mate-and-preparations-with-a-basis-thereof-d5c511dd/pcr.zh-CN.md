@@ -1623,7 +1623,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 
 计量依据　净放行产品恰为 1 kg；仅适用于茶液体浸膏路线。
 
-仅液态茶提取物取 `reference_product_liquid_tea_extract`。在 packaging_and_storage 中按植物来源（茶或马黛茶）和形态（液态提取物、浓缩物、速溶粉或制剂）选取唯一匹配的 reference_product_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：包装 液体茶浸膏
 - 流属性/单位： 质量 / kg
@@ -1864,6 +1864,7 @@ The foreground boundary begins with receipt of the declared tea or maté raw mat
 | `calc_refrigerant_loss` | each refrigerant | loss = opening charge + additions - recovered quantity - closing charge, adjusted for documented equipment transfers | equipment inventory and service masses | refrigerant emission by identity |  |
 | `calc_pollutant_load` | wastewater or air pollutant | load = compatible measured concentration × measured stream flow × operating duration, with unit conversion | concentration; flow; time | pollutant mass | `ec-jrc-fdm-bref-2019` |
 | `calc_shared_meter` | shared equipment or utility meter | allocate only after subdivision is infeasible and use a documented causal driver such as equipment operating time, measured throughput, or delivered heat; disclose the driver | shared meter; route-specific causal driver | route-specific amount | `eu-pef-method-2021` |
+| `calc_route_output` | 参考数量与路线选择 | 仅液态茶提取物取 `reference_product_liquid_tea_extract`。在 packaging_and_storage 中按植物来源（茶或马黛茶）和形态（液态提取物、浓缩物、速溶粉或制剂）选取唯一匹配的 reference_product_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

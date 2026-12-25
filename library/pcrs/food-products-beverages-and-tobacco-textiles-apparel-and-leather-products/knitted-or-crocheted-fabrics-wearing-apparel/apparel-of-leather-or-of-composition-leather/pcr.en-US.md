@@ -1206,8 +1206,6 @@ No direct elementary output is prescribed for this process.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1239,6 +1237,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `cr_fossil_co2` | each on-site fossil fuel | fossil CO2 = fuel amount × documented carbon content × documented oxidation fraction × 44/12; calculate by fuel before summing identical fossil CO2 | fuel amount; carbon content; oxidation fraction | kg fossil CO2 to air | `ec-pef-method-2021` |
 | `cr_refrigerant_loss` | R-410A cooling system | R-410A loss = opening inventory + additions − removals − closing inventory, adjusted for documented stock transfer; allocate only equipment serving the declared site processes | cylinder and equipment inventories; service additions and removals; allocation driver | kg R-410A to air | `ec-pef-method-2021` |
 | `cr_steam_energy` | purchased saturated steam | delivered energy = metered steam mass × (steam enthalpy at supplier condition − returned condensate enthalpy); retain the supplier thermodynamic basis | steam mass; pressure or temperature; condensate return and condition | MJ delivered steam | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

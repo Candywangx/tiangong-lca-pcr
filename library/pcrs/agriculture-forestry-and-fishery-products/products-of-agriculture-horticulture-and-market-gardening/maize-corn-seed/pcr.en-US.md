@@ -715,8 +715,6 @@ Source basis — per 1,000 kg saleable maize seed at dispatch.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -745,6 +743,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_managed_soil_n2o` | managed-soil direct and indirect N2O | Apply the declared IPCC Tier 1, Tier 2, Tier 3, or approved national method to synthetic and organic N, returned residue N, mineralised soil N, volatilisation, and leaching or runoff terms; convert N2O-N to N2O by 44/28 and normalize to the reference output | kg N by source; residue N; applicable fractions and emission factors; climate or soil conditions; saleable output | kg N2O per 1,000 kg saleable seed | `ipcc-2019-managed-soils` |
 | `calc_conditioning_mass_balance` | conditioning and final preparation | moisture-adjusted input = saleable and intermediate product outputs + co-products + wastes + samples + change in stock; report residual and compare it with combined measurement uncertainty | lot masses; moisture; stock; samples; rejects; co-products | mass-balance residual and closure percentage |  |
 | `calc_allocation_factor` | unavoidable multifunctionality | selected allocation factor for each output = its declared physical or economic driver divided by the sum of that driver across co-products at the separation point; report unallocated waste separately | co-product quantities and moisture; causal driver or prices; separation point | allocation factors summing to 1 for allocated products | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

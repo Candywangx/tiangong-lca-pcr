@@ -1628,6 +1628,15 @@ dataset_production:
       source_ids:
         - eu-environmental-footprint-2021
         - nrel-ethanol-design-2011
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -1731,7 +1740,7 @@ data_sources:
     used_for: "Verified sugarcane route decomposition, juice and molasses fermentation, yeast and urea, distillation, stillage/vinasse, bagasse cogeneration, and co-product system-expansion case"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8684f2dabddef1c03b9fc5b40a7387c20fac73995d7ada207674f7abc6efb309"
+  source_sha256: "sha256:ca5206f751841a4ec06d44c7b0b789f73d057f4f5502f95460b9218764bd008d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5868"
@@ -1830,16 +1839,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_72085"
+    - unit_id: "normative_72369"
       family: "validation"
       span:
         start:
-          offset: 72085
-          line: 1274
+          offset: 72369
+          line: 1273
           column: 1
         end:
-          offset: 74201
-          line: 1287
+          offset: 74485
+          line: 1286
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference flow | Fail category conformance if the product is denatured, the measured alcoholic strength is below 80% vol, or the strength, temperature, and method are missing. | `unsd-cpc-3-0-24110` |\n| `validate_reference_amount` | Reference flow | Require exactly 1,000 kg net conforming output after stock change, off-spec product, and dispatch loss reconciliation. | `eu-environmental-footprint-2021` |\n| `validate_process_coverage` | Foreground dataset | Require feedstock preparation, fermentation, distillation and rectification, and storage/dispatch inventories; require each applicable on-site utility and wastewater process or an explicit linked external service. | `nrel-ethanol-design-2011` |\n| `validate_atomic_inventory` | Inventory rows | Reject aggregated selected-flow labels and require electricity, steam, each fuel, each refrigerant, each feedstock, each chemical, each package, each waste, and each elementary emission to remain separate. | `eu-environmental-footprint-2021` |\n| `validate_transfer_balance` | Internal intermediates | Require paired preparation-to-fermentation, fermentation-to-recovery, recovery-to-storage, and on-site steam transfers to reconcile after explicit loss and inventory change. | `nrel-ethanol-design-2011` |\n| `validate_mass_and_ethanol_balance` | Process and site totals | Require documented mass and ethanol-balance checks and investigation of material unexplained differences. | `eu-environmental-footprint-2021`; `nrel-ethanol-design-2011` |\n| `validate_emissions_wastewater` | Direct emissions and discharge | Require each applicable vent, stack, refrigerant loss, wastewater flow, COD, nitrogen, and phosphorus record or a documented not-applicable determination. | `nrel-ethanol-design-2011`; `us-epa-ap42-distilled-spirits-1997` |\n| `validate_allocation` | Multi-output processes | Reject unreported or unreproducible allocation and any credit assigned to an output sent for treatment or disposal. | `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -1858,12 +1867,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 72085
-              line: 1274
+              offset: 72369
+              line: 1273
               column: 1
             end:
-              offset: 72107
-              line: 1274
+              offset: 72391
+              line: 1273
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1986,106 +1995,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 72180
-          line: 1278
+          offset: 72464
+          line: 1277
           column: 1
         end:
-          offset: 72404
-          line: 1278
+          offset: 72688
+          line: 1277
           column: 225
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 72405
-          line: 1279
+          offset: 72689
+          line: 1278
           column: 1
         end:
-          offset: 72610
-          line: 1279
+          offset: 72894
+          line: 1278
           column: 206
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 72611
-          line: 1280
+          offset: 72895
+          line: 1279
           column: 1
         end:
-          offset: 72908
-          line: 1280
+          offset: 73192
+          line: 1279
           column: 298
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 72909
-          line: 1281
+          offset: 73193
+          line: 1280
           column: 1
         end:
-          offset: 73201
-          line: 1281
+          offset: 73485
+          line: 1280
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "validate_transfer_balance"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 73202
-          line: 1282
+          offset: 73486
+          line: 1281
           column: 1
         end:
-          offset: 73463
-          line: 1282
+          offset: 73747
+          line: 1281
           column: 262
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_ethanol_balance"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 73464
-          line: 1283
+          offset: 73748
+          line: 1282
           column: 1
         end:
-          offset: 73701
-          line: 1283
+          offset: 73985
+          line: 1282
           column: 238
     - pointer: "/validation_rules/6"
       rule_id: "validate_emissions_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 73702
-          line: 1284
+          offset: 73986
+          line: 1283
           column: 1
         end:
-          offset: 73994
-          line: 1284
+          offset: 74278
+          line: 1283
           column: 293
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 73995
-          line: 1285
+          offset: 74279
+          line: 1284
           column: 1
         end:
-          offset: 74199
-          line: 1285
+          offset: 74483
+          line: 1284
           column: 205
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2126,15 +2135,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_72085"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 72085
-          line: 1274
+          offset: 72369
+          line: 1273
           column: 1
         end:
-          offset: 72107
-          line: 1274
+          offset: 72391
+          line: 1273
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2143,5 +2152,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8684f2dabddef1c03b9fc5b40a7387c20fac73995d7ada207674f7abc6efb309"
-  generated_content_sha256: "sha256:e2fe7826afdd1ba90c7ed6eb9459df7eef76023a11f9455911ab89337bf52aa5"
+    sha256: "sha256:ca5206f751841a4ec06d44c7b0b789f73d057f4f5502f95460b9218764bd008d"
+  generated_content_sha256: "sha256:09ba03c8c83b03c4935a9308cae1659fcfa0c096e1d8055d37cdf80ee1065173"

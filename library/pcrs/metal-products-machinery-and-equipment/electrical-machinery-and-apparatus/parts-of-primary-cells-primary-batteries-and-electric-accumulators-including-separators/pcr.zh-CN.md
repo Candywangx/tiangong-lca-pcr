@@ -210,6 +210,8 @@ sync_with: pcr.en-US.md
 
 ###### 合格电池隔膜（`separator_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 仅记录通过放行检验的隔膜质量。开机膜、边料和不合格卷不得计入本输出。
 
 产出计量　将合格隔膜净干质量归一化为恰好 1 kg。
@@ -805,6 +807,7 @@ sync_with: pcr.en-US.md
 | `calc_common_meter_allocation` | 共用公用工程计量表 | 分配公用工程 = 共同计量量 × 有记录的因果份额；计量边界内因果份额合计必须为一 | 共同计量表读数；各路线驱动量合计 | 路线特定电力、天然气或水 |  |
 | `calc_output_and_scrap_balance` | 合格产品和固体废料 | 核对固体投入、合格输出、厂外废料、捕集残渣、在制物料和库存变化；调查不明差异，不得将其归入通用废物流 | 物料领用；合格输出；废料；残渣；库存变化 | 已披露的质量平衡闭合情况 |  |
 | `calc_solvent_balance` | NMP 和湿法隔膜工艺油 | 核对新鲜投入、内部回收循环、厂外废物、产品残留、空气排放和库存变化；内部循环不得重复计作边界流 | 溶剂或工艺油投入；回收；废物；残留；空气排放；库存变化 | 已披露的溶剂平衡 | `hawley-li-ion-electrode-manufacturing-2019`; `mun-won-polyolefin-separator-manufacturing-2021` |
+| `calc_route_output` | 参考数量与路线选择 | 指定隔膜取 separator_product。其他适用部件按实际产品核对 electrode_graphite_anode_product、electrode_cathode_product、lead_grid_product 或 lead_plate_product，分别确认声明单位和身份，不得套用隔膜 UUID 和干基口径。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

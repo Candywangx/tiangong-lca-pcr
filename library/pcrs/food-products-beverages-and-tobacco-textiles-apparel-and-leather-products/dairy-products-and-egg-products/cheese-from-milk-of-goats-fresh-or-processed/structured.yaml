@@ -4133,6 +4133,15 @@ dataset_production:
         - cp_finished_product_release
       output: "site-specific observed QA envelope, not a cross-site default"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_goat_origin
       applies_to: "all dairy materials"
@@ -4248,7 +4257,7 @@ data_sources:
     used_for: "Process and environmental inventory coverage, monitoring, resource records, sanitation, refrigeration, wastewater, and mass-balance data needs; BAT levels are not default LCI values"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fe0babe1a9bdc82838afd9c5527752042ad8dadfbbeb296ba38e138ed24597cc"
+  source_sha256: "sha256:66d35d0bc9ffd08950ee8ed0b13a120a6d8ca452f11296df68c6b3ef7ae16b83"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7351"
@@ -4347,16 +4356,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_201913"
+    - unit_id: "normative_202210"
       family: "validation"
       span:
         start:
-          offset: 201913
-          line: 3261
+          offset: 202210
+          line: 3260
           column: 1
         end:
-          offset: 204592
-          line: 3275
+          offset: 204889
+          line: 3274
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm UUID `e321b953-83b8-4428-9cce-3ac3aee6aae3`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg, with no dataset version stored. |  |\n| `validate_goat_only` | all dairy inputs | Fail validation if animal origin is absent, if sheep or another non-goat dairy constituent occurs, or if a mixed-species product is represented without reclassification. | `unsd-cpc-3-22254`; `codex-cxs-206-1999` |\n| `validate_state_route` | product state and process map | Require exactly one declared product state and verify that the included process records support that fresh or unripened, ripened, or processed route. | `codex-cxs-283-1978`; `codex-cxs-221-2001` |\n| `validate_brine_ingredients_packaging` | reference qualifiers | Require the brine state and mass convention, characterizing ingredients and additives, and packaging state; reject packaging included in reference cheese mass or inconsistent drained and free-brine mass bases. | `codex-cxs-206-1999`; `codex-cxs-283-1978`; `codex-cxs-221-2001` |\n| `validate_no_standard_as_lci` | all quantities | Confirm that Codex product-quality or compositional provisions and EU BAT performance information were not copied as site yield, energy, water, recipe, salt, emission, or waste quantities. Values without direct quantitative evidence shall come from identified site or batch records. | `codex-cxs-283-1978`; `codex-cxs-221-2001`; `eu-fdm-bat-2019` |\n| `validate_mass_reconciliation` | material flows | Reconcile dairy inputs, ingredients, brine, reference product, co-products, wastes, and inventory changes for each applicable batch and reporting period; investigate unexplained residuals. | `eu-fdm-bat-2019` |\n| `validate_allocation` | multifunctional and shared processes | Verify subdivision was attempted first, the selected allocation driver is supported by site-period evidence, and co-product or waste classification matches documented destination. | `eu-pef-2021-2279` |\n| `validate_temporal_coverage` | foreground data | Verify that utilities, sanitation, storage, effluent, product, co-product, and waste records cover the same included production period or have a documented reconciliation. | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `validate_observed_ranges` | QA envelopes | Confirm every non-numeric observed range was calculated only from comparable site or batch records and includes sample count, period, product state, and route; do not use it as a cross-site allowed range or default. |  |\n\n"
       headings:
@@ -4375,12 +4384,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 201913
-              line: 3261
+              offset: 202210
+              line: 3260
               column: 1
             end:
-              offset: 201935
-              line: 3261
+              offset: 202232
+              line: 3260
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4555,119 +4564,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 202008
-          line: 3265
+          offset: 202305
+          line: 3264
           column: 1
         end:
-          offset: 202267
-          line: 3265
+          offset: 202564
+          line: 3264
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validate_goat_only"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 202268
-          line: 3266
+          offset: 202565
+          line: 3265
           column: 1
         end:
-          offset: 202526
-          line: 3266
+          offset: 202823
+          line: 3265
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "validate_state_route"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 202527
-          line: 3267
+          offset: 202824
+          line: 3266
           column: 1
         end:
-          offset: 202782
-          line: 3267
+          offset: 203079
+          line: 3266
           column: 256
     - pointer: "/validation_rules/3"
       rule_id: "validate_brine_ingredients_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 202783
-          line: 3268
+          offset: 203080
+          line: 3267
           column: 1
         end:
-          offset: 203127
-          line: 3268
+          offset: 203424
+          line: 3267
           column: 345
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_standard_as_lci"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 203128
-          line: 3269
+          offset: 203425
+          line: 3268
           column: 1
         end:
-          offset: 203527
-          line: 3269
+          offset: 203824
+          line: 3268
           column: 400
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 203528
-          line: 3270
+          offset: 203825
+          line: 3269
           column: 1
         end:
-          offset: 203790
-          line: 3270
+          offset: 204087
+          line: 3269
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 203791
-          line: 3271
+          offset: 204088
+          line: 3270
           column: 1
         end:
-          offset: 204058
-          line: 3271
+          offset: 204355
+          line: 3270
           column: 268
     - pointer: "/validation_rules/7"
       rule_id: "validate_temporal_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 204059
-          line: 3272
+          offset: 204356
+          line: 3271
           column: 1
         end:
-          offset: 204323
-          line: 3272
+          offset: 204620
+          line: 3271
           column: 265
     - pointer: "/validation_rules/8"
       rule_id: "validate_observed_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 204324
-          line: 3273
+          offset: 204621
+          line: 3272
           column: 1
         end:
-          offset: 204590
-          line: 3273
+          offset: 204887
+          line: 3272
           column: 267
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4708,15 +4717,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_201913"
+      unit_id: "normative_202210"
       source_span:
         start:
-          offset: 201913
-          line: 3261
+          offset: 202210
+          line: 3260
           column: 1
         end:
-          offset: 201935
-          line: 3261
+          offset: 202232
+          line: 3260
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4725,5 +4734,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fe0babe1a9bdc82838afd9c5527752042ad8dadfbbeb296ba38e138ed24597cc"
-  generated_content_sha256: "sha256:cea21152270bb2e2530762dae0f09b17a913276cf6fcf87ed7d74f71b7488cf5"
+    sha256: "sha256:66d35d0bc9ffd08950ee8ed0b13a120a6d8ca452f11296df68c6b3ef7ae16b83"
+  generated_content_sha256: "sha256:dead2c41259dca4de8f78ef4a75daff1a188dbb82889a73e2f8a88d73660eb06"

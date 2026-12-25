@@ -762,6 +762,15 @@ dataset_production:
       output: "end-of-life mass balance"
       source_ids:
         - eu-weee
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_configuration
       applies_to: "product identity"
@@ -881,7 +890,7 @@ data_sources:
     used_for: "Jurisdiction-dependent electrical-equipment collection and treatment boundary; apply only when the equipment and waste stream fall within the applicable legal scope."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e442804d90ea2f43121b16d7f755a9cfd4b69fe89e76447b739c9848cc2f6b5b"
+  source_sha256: "sha256:d8b7e16f2c65561cde28fddc40282e4a0ec461dac000268e4419a7a2b8d8e3f0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6845"
@@ -980,16 +989,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41554"
+    - unit_id: "normative_41838"
       family: "validation"
       span:
         start:
-          offset: 41554
-          line: 559
+          offset: 41838
+          line: 558
           column: 1
         end:
-          offset: 44709
-          line: 576
+          offset: 44993
+          line: 575
           column: 1
       markdown: "## 9. Validation Rules\n\nThe following validation rules are normative:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | category and reference flow | Confirm CPC 3.0 code 48110 and exact Tiangong product flow UUID `f2980f85-95d2-48e8-9b72-8c0f38650d2f`; reject a standalone detector, subassembly kit, service, complete facility, non-ionizing scanner, or narrow model presented as the category. |  |\n| `validate_variant_axes` | required qualifiers | Require both `radiation_basis` and `application`, plus equipment configuration, fixed or mobile state, generator or sealed-source status, detector technology, geography, and reference year. | `fda-medical-xray`; `iaea-industrial-radiography`; `iaea-nuclear-medicine`; `epa-security-scanning` |\n| `validate_reference_uuid` | quantitative reference | Require Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, reference unit kg, and exactly 1,000 kg reference product output. |  |\n| `validate_component_completeness` | component declaration | Require separate declarations for the radiation generator or source assembly, detector and signal chain, high-voltage supply, integral shielding, frame or gantry, cooling, and controls; permit `not_applicable` only with a configuration-specific explanation. | `iaea-industrial-radiography`; `iaea-nuclear-medicine`; `epa-security-scanning` |\n| `validate_mass_balance` | production inventory | Reconcile component, assembly, acceptance, and packaging records to the net reference-product mass, with packaging and wastes separate and discrepancies explained within stated uncertainty. |  |\n| `validate_workload` | use and maintenance when included | Require a configuration-specific workload and mode schedule, service life, power or electricity evidence, cooling, consumables, replacement, and maintenance assumptions; reject an undeclared single-model or single-facility proxy. | `malta-healthcare-eee`; `thiel-radiology-lca` |\n| `validate_delivery_boundary` | delivery and installation | Require `delivery_boundary`; if beyond factory gate, require shipped mass, route, mode, distance, installation inputs, and commissioning records while excluding unrelated site construction. | `malta-healthcare-eee` |\n| `validate_source_consumables` | radioactive and test consumables | Keep radiopharmaceuticals, replacement sources, contrast agents, films, and test pieces separate from apparatus mass; require radionuclide, dated activity, and licensed management route when radioactive material is present. | `iaea-industrial-radiography`; `iaea-nuclear-medicine` |\n| `validate_facility_exclusion` | facility boundary | Confirm that room or bunker shielding, building HVAC, and unrelated hospital, factory, or airport activities are not used as a proxy for the delivered equipment. | `iaea-industrial-radiography`; `epa-security-scanning` |\n| `validate_source_traceability` | evidence and upstream data | Require stable source ids and retrieval dates for external rules, and versioned identity, geography, technology, and temporal metadata for upstream datasets. |  |\n\n"
       headings:
@@ -1008,12 +1017,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41554
-              line: 559
+              offset: 41838
+              line: 558
               column: 1
             end:
-              offset: 41576
-              line: 559
+              offset: 41860
+              line: 558
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1162,132 +1171,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 41696
-          line: 565
+          offset: 41980
+          line: 564
           column: 1
         end:
-          offset: 41998
-          line: 565
+          offset: 42282
+          line: 564
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "validate_variant_axes"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 41999
-          line: 566
+          offset: 42283
+          line: 565
           column: 1
         end:
-          offset: 42342
-          line: 566
+          offset: 42626
+          line: 565
           column: 344
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 42343
-          line: 567
+          offset: 42627
+          line: 566
           column: 1
         end:
-          offset: 42585
-          line: 567
+          offset: 42869
+          line: 566
           column: 243
     - pointer: "/validation_rules/3"
       rule_id: "validate_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 42586
-          line: 568
+          offset: 42870
+          line: 567
           column: 1
         end:
-          offset: 42989
-          line: 568
+          offset: 43273
+          line: 567
           column: 404
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 42990
-          line: 569
+          offset: 43274
+          line: 568
           column: 1
         end:
-          offset: 43235
-          line: 569
+          offset: 43519
+          line: 568
           column: 246
     - pointer: "/validation_rules/5"
       rule_id: "validate_workload"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 43236
-          line: 570
+          offset: 43520
+          line: 569
           column: 1
         end:
-          offset: 43575
-          line: 570
+          offset: 43859
+          line: 569
           column: 340
     - pointer: "/validation_rules/6"
       rule_id: "validate_delivery_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 43576
-          line: 571
+          offset: 43860
+          line: 570
           column: 1
         end:
-          offset: 43853
-          line: 571
+          offset: 44137
+          line: 570
           column: 278
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_consumables"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 43854
-          line: 572
+          offset: 44138
+          line: 571
           column: 1
         end:
-          offset: 44205
-          line: 572
+          offset: 44489
+          line: 571
           column: 352
     - pointer: "/validation_rules/8"
       rule_id: "validate_facility_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 44206
-          line: 573
+          offset: 44490
+          line: 572
           column: 1
         end:
-          offset: 44480
-          line: 573
+          offset: 44764
+          line: 572
           column: 275
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 44481
-          line: 574
+          offset: 44765
+          line: 573
           column: 1
         end:
-          offset: 44707
-          line: 574
+          offset: 44991
+          line: 573
           column: 227
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1328,15 +1337,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41554"
+      unit_id: "normative_41838"
       source_span:
         start:
-          offset: 41554
-          line: 559
+          offset: 41838
+          line: 558
           column: 1
         end:
-          offset: 41576
-          line: 559
+          offset: 41860
+          line: 558
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1345,5 +1354,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e442804d90ea2f43121b16d7f755a9cfd4b69fe89e76447b739c9848cc2f6b5b"
-  generated_content_sha256: "sha256:2743487fc3af8e9de2cf6cb1384271864c5776227ccc0a8cf99f110ca8d382b6"
+    sha256: "sha256:d8b7e16f2c65561cde28fddc40282e4a0ec461dac000268e4419a7a2b8d8e3f0"
+  generated_content_sha256: "sha256:0efd929c00138a71f87d345c92b06f1eaf181165d77dbc1ae452ebd0a41fe2fd"

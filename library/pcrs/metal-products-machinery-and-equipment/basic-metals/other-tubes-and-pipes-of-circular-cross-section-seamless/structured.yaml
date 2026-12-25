@@ -256,7 +256,7 @@ process_inventory:
           name: "Other tubes and pipes, of circular cross-section, seamless; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The weighed hot-finished circular seamless steel tube is the process output, sold directly or transferred to declared heat treatment or cold finishing. Source basis — per hot-forming production batch. Measurement basis — measured conforming net output mass. Use reference_product for hot-finished tubes sold directly. If further processed, use ht_finished_tube after separate heat treatment or cf_finished_tube after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "The weighed hot-finished circular seamless steel tube is the process output, sold directly or transferred to declared heat treatment or cold finishing. Source basis — per hot-forming production batch. Measurement basis — measured conforming net output mass. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1000 kg"
             value_mode: "foreground_record"
@@ -878,6 +878,25 @@ dataset_production:
         - "inventory change"
       output: "documented mass-balance closure"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product for hot-finished tubes sold directly. If further processed, use ht_finished_tube after separate heat treatment or cf_finished_tube after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and steel input"
@@ -948,7 +967,7 @@ data_sources:
     used_for: "Tube-mill process decomposition; billet or bloom inputs; natural-gas or oil firing; conditional separate heat treatment and cold finishing; water, oil, waste, and direct furnace-emission collection candidates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:35ab0afe34c2bcf57cc2151481d128b321fad6754b106d4c8bc1d0e13073fdd8"
+  source_sha256: "sha256:5d2e5d3d6664b28bc61f761f7ce1b92774356d3964ecc93ca3682eb9a6b8f817"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5757"
@@ -999,15 +1018,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28641"
+    - unit_id: "normative_28405"
       family: "allocation"
       span:
         start:
-          offset: 28641
+          offset: 28405
           line: 557
           column: 1
         end:
-          offset: 29614
+          offset: 29378
           line: 565
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | separately metered process lines | Prefer subdivision using the three process ids and direct meter, scale, stack, and waste records; do not allocate a separately measured process burden. |  |\n| `allocation_mass_shared` | unavoidable shared utilities and wastes | Allocate only an unavoidable shared total by net conforming product mass over the same measurement period, unless a documented causal engineering parameter better represents consumption. Disclose the parameter, denominator, and affected rows. |  |\n| `allocation_recovered_material` | mill scale, steel scrap, and used oil | Record the full generated waste mass and destination. Do not subtract a recycling credit or avoided product from the foreground inventory; any downstream substitution belongs to the selected system model and must be disclosed separately. |  |\n\n"
@@ -1027,11 +1046,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28641
+              offset: 28405
               line: 557
               column: 1
             end:
-              offset: 28681
+              offset: 28445
               line: 557
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1047,15 +1066,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39461"
+    - unit_id: "normative_40045"
       family: "validation"
       span:
         start:
-          offset: 39461
+          offset: 40045
           line: 608
           column: 1
         end:
-          offset: 41015
+          offset: 41599
           line: 619
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | The reference output must equal 1,000 kg net conforming uncoated and unpackaged circular-section seamless steel tube, and all required qualifiers must be present. | `unsd-cpc-3-0-structure-2025` |\n| `validate_process_applicability` | process map | Hot forming must be included. Heat treatment and cold finishing must agree with the declared delivery state, and excluded processes must carry no foreground amounts. | `ec-jrc-fmp-bref-2022` |\n| `validate_atomic_energy` | furnace and electricity inputs | Natural gas, heavy fuel oil, and alternating-current electricity must remain separate rows; only fuels actually used by the declared process may have amounts. | `ec-jrc-fmp-bref-2022` |\n| `validate_mass_balance` | each process | Input and output mass records must reconcile after accounting for conforming output, steel scrap, mill scale where applicable, and inventory change; unexplained imbalance requires review. |  |\n| `validate_direct_emissions` | fossil carbon dioxide and nitrogen oxides | Direct furnace emissions must reconcile to site fuel and stack records and must exclude upstream electricity or fuel-supply emissions. | `ec-jrc-fmp-bref-2022` |\n| `validate_uuid_gaps` | unresolved product flows | Do not replace the unresolved reference product, steel billet, or interprocess tube UUIDs with an excluded sibling, grade-specific proxy, or non-ferrous flow. | `unsd-cpc-3-0-structure-2025` |\n\n"
@@ -1075,11 +1094,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39461
+              offset: 40045
               line: 608
               column: 1
             end:
-              offset: 39483
+              offset: 40067
               line: 608
               column: 23
           text: "## 9. Validation Rules"
@@ -1138,118 +1157,118 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_28641"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 28754
+          offset: 28518
           line: 561
           column: 1
         end:
-          offset: 28974
+          offset: 28738
           line: 561
           column: 221
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass_shared"
       identity_kind: "explicit"
-      unit_id: "normative_28641"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 28975
+          offset: 28739
           line: 562
           column: 1
         end:
-          offset: 29293
+          offset: 29057
           line: 562
           column: 319
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_28641"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 29294
+          offset: 29058
           line: 563
           column: 1
         end:
-          offset: 29612
+          offset: 29376
           line: 563
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 39556
+          offset: 40140
           line: 612
           column: 1
         end:
-          offset: 39802
+          offset: 40386
           line: 612
           column: 247
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 39803
+          offset: 40387
           line: 613
           column: 1
         end:
-          offset: 40046
+          offset: 40630
           line: 613
           column: 244
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_energy"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 40047
+          offset: 40631
           line: 614
           column: 1
         end:
-          offset: 40294
+          offset: 40878
           line: 614
           column: 248
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 40295
+          offset: 40879
           line: 615
           column: 1
         end:
-          offset: 40530
+          offset: 41114
           line: 615
           column: 236
     - pointer: "/validation_rules/4"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 40531
+          offset: 41115
           line: 616
           column: 1
         end:
-          offset: 40768
+          offset: 41352
           line: 616
           column: 238
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 40769
+          offset: 41353
           line: 617
           column: 1
         end:
-          offset: 41013
+          offset: 41597
           line: 617
           column: 245
   diagnostics:
@@ -1279,26 +1298,26 @@ normative_context:
           column: 273
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28641"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 28641
+          offset: 28405
           line: 557
           column: 1
         end:
-          offset: 28681
+          offset: 28445
           line: 557
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39461"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 39461
+          offset: 40045
           line: 608
           column: 1
         end:
-          offset: 39483
+          offset: 40067
           line: 608
           column: 23
 projection_metadata:
@@ -1308,5 +1327,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:35ab0afe34c2bcf57cc2151481d128b321fad6754b106d4c8bc1d0e13073fdd8"
-  generated_content_sha256: "sha256:42d16a6a86c973d402562b0ee725ad6b4bcab0259e7b7b7e4a3857f06eef402c"
+    sha256: "sha256:5d2e5d3d6664b28bc61f761f7ce1b92774356d3964ecc93ca3682eb9a6b8f817"
+  generated_content_sha256: "sha256:02977070f3a22d1ce0e71dea64def0cff761f44400b08b021aeb9df2221e2b84"

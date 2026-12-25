@@ -769,8 +769,6 @@ Ammonia is recorded separately when the chemical recipe and monitoring programme
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -797,6 +795,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_area_to_mass` | Area-only fabric records | Multiply measured fabric area by batch-specific measured mass per unit area, then convert to kg with the measurement basis documented. | Fabric area; measured mass per unit area | Fabric mass | `eu-pef-2021` |
 | `calc_water_balance` | Wet processing and finishing | Reconcile water input, internal reuse, wastewater output, retained water, evaporation, and documented losses for the same process and period; investigate unexplained imbalance. | Metered water and wastewater; reuse; process records | Audited process water balance | `eu-textiles-bat-2022` |
 | `calc_mass_reconciliation` | Yarn-to-fabric and final finishing | Reconcile input fabric and material mass to conforming output, waste, retained process material, and documented moisture-basis change without using the reconciliation to invent missing exchanges. | Material inputs; product outputs; waste; moisture records | Audited process mass reconciliation | `eu-textiles-bat-2022`; `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

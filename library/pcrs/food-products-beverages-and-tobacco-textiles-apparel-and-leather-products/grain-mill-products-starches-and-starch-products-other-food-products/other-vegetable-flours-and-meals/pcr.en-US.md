@@ -1009,8 +1009,6 @@ Damaged liners, trim, and rejected low-density polyethylene film are weighed sep
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1032,6 +1030,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_combustion_emissions` | Each on-site fuel and pollutant | pollutant mass = fuel activity on declared basis × approved fuel/equipment-specific emission factor; document factor identity and control efficiency. | fuel amount; heating value; factor; control efficiency | kg pollutant per kg product | `olaniran-et-al-2017`; `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | Each refrigerant chemical | loss = opening charge + additions - recovered amount - closing charge; allocate only the share attributable to included systems and period. | opening, additions, recovery, closing charge; output | kg refrigerant loss per kg product | `ipcc-2019-refrigeration` |
 | `calc_allocation` | Multi-product operations | Apply the declared subdivision or allocation rule consistently to all shared inputs and outputs; retain unallocated totals and allocation factors. | total exchanges; product quantities; physical or economic factors | allocated exchanges | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

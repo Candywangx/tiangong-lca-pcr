@@ -435,7 +435,7 @@ Record electricity for pumps, conveyors, cookers, dryers, fans and cooling equip
 
 ###### Prepared product intermediate (`prepared_product_intermediate`)
 
-Measure conforming product after the last thermal step and declared cooling or drying step, before optional freezing and packaging.
+Measure conforming product after the last thermal step and any declared cooling or drying. For direct release this record supplies the mass only. The finished product retains the Section 3 identity.
 
 - Selected flow: Prepared pasta or couscous intermediate
 - Flow property / unit: Mass / kg
@@ -579,7 +579,9 @@ When packaging is in scope, record primary, secondary and transport packaging se
 
 ###### Prepared pasta or couscous output (`prepared_pasta_or_couscous_output`)
 
-This is the quantitative reference output. Record the released net edible mass after final conditioning and before adding packaging mass.
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+For release after finishing, record the net edible mass after final conditioning, excluding packaging.
 
 Output measurement — exactly 1 kg net conforming product after normalization.
 
@@ -770,6 +772,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_direct_emission` | Each on-site fuel and pollutant | direct emission = measured fuel quantity on the declared basis × reviewed applicable emission factor; no factor may be inserted without source and unit review | Fuel record; factor id, value and units | Pollutant mass by elementary flow |  |
 | `calc_refrigerant_loss` | Each refrigeration system | refrigerant loss = opening charge + additions - recovered mass - closing charge, adjusted only for documented transfers | Charge, make-up, recovery and closing records | Refrigerant loss by substance |  |
 | `calc_shared_operation_allocation` | Shared utilities and support operations | allocated amount = measured shared total × documented product-specific causal driver / sum of the same driver for all products | Shared total and selected physical driver | Product-attributed shared amount with allocation factor | `iso-14044-2006` |
+| `calc_route_output` | Reference quantity and route selection | Use prepared_pasta_or_couscous_output when finishing_and_packaging applies. For direct release after thermal processing, reconcile prepared_product_intermediate with the net edible mass released after any cooling or drying. Use that mass once for the finished product identified in Section 3. Do not count the intermediate as a second product or include packaging mass. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -350,7 +350,7 @@ sync_with: pcr.en-US.md
 
 计量依据　按已声明扣冰衣净质量基准计的 1 kg 合格产品。
 
-头足类冷冻取 `frozen_product`，熏制或干制取 `smoke_dry_product`，盐渍或盐水浸渍取 `salt_brine_product`。按对应路线调整产品质量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：冻头足类制品 `f8506281-c8fe-4960-b1eb-331d5d75811f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -646,8 +646,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -667,6 +665,8 @@ sync_with: pcr.en-US.md
 | `calc_glaze_exclusion` | `freeze_product` | 合格质量 = 冷冻毛质量 - 实测冰衣质量 - 排除的包装质量 | 毛质量；冰衣试验或冰衣质量；包装质量 | 扣冰衣净产品质量 | `codex-cxc-52-2003` |
 | `calc_drained_mass` | `salt_or_brine_product` | 用已声明标准化沥干结果作为参考质量；分别保留净含量和覆盖液质量 | 净含量；沥干质量试验；沥干方法 | 合格沥干产品质量及换算 | `codex-cxc-52-2003` |
 | `calc_refrigerant_release` | `freeze_product` | 可归属释放量 = 有记录系统损失 × 基于运行记录并已披露的分配份额 | 充注、补加、回收、库存变化、运行驱动因子 | 物质特定制冷剂释放 | `eu-pef-recommendation-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 头足类冷冻取 `frozen_product`，熏制或干制取 `smoke_dry_product`，盐渍或盐水浸渍取 `salt_brine_product`。按对应路线调整产品质量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

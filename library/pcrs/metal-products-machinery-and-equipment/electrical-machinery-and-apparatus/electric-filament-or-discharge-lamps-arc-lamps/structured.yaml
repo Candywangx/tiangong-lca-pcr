@@ -1201,6 +1201,15 @@ dataset_production:
       source_ids:
         - us-epa-mercury-emissions-lamp-manufacture
         - us-epa-electrical-components-effluent-guidelines
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_scope
       applies_to: "reference product and route"
@@ -1342,7 +1351,7 @@ data_sources:
     used_for: "Arc-route quartz, electrode, assembly, packaging and manufacturing-energy process evidence; not used as a numeric proxy for other routes"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5a6368f97d3b0b1e50abe4a1144ce181296640fc1dc06567178f904d1571264e"
+  source_sha256: "sha256:a6368f9f0df29d6bb75a6cf79f7587ca1eb895cfc3da562bc0408a8a2733117f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6778"
@@ -1441,16 +1450,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59646"
+    - unit_id: "normative_59943"
       family: "validation"
       span:
         start:
-          offset: 59646
-          line: 891
+          offset: 59943
+          line: 890
           column: 1
         end:
-          offset: 62816
-          line: 906
+          offset: 63113
+          line: 905
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require flow UUID `73b0a95f-d108-410a-ba2e-fac299a73970`, Product flow, state 100 identity evidence, CPC 46510 scope, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_product_exclusions` | product identity | Fail if the reference output is an LED/OLED light source or module, luminaire, lighting fitting, portable self-powered lamp, illuminated sign, lamp part, separate control gear, candle, tungsten filament, or other intermediate. | eu-ecodesign-light-sources-2019-2020 |\n| `validate_route_declared` | every foreground package | Require exactly one declared route for a route-specific package, or a complete route list with mass weights for a mixed package. At least one matching conditional route process must be present. | eu-ecodesign-light-sources-2019-2020; us-epa-electrical-components-effluent-guidelines |\n| `validate_no_single_route_proxy` | mixed category dataset | Fail a category-wide claim if any filament, fluorescent, other discharge, or arc route in scope is represented by LED, luminaire, component, or another lamp route without separately measured data and an explicit review decision. | welz-et-al-2011-lighting-lca |\n| `validate_reference_amount` | saleable output | Require exactly 1 kg net saleable complete lamp mass after normalization; supplied packaging mass shall be reported separately. | pep-ecopassport-pcr-ed4-2021 |\n| `validate_process_transfer_balance` | process map | Require every included process output transferred to the next process to reconcile with next-process input, rejects, inventory change, and any external transfer. | pep-ecopassport-pcr-ed4-2021 |\n| `validate_material_completeness` | manufacturing inventory | Require route-specific records for major materials/components, energy, water and chemicals where used, fill materials, packaging, saleable output, rejects, wastes, and direct releases. Missing items require a justified not-applicable or documented cut-off decision. | pep-ecopassport-pcr-ed4-2021; us-epa-electrical-components-effluent-guidelines |\n| `validate_mercury_balance` | fluorescent and mercury-bearing discharge or arc routes | Require a non-negative, reconciled mercury balance and substance-specific air, water, product, recovery, and waste terms. A regulatory maximum is not accepted as the foreground amount. | eu-mercury-regulation-2017-852-consolidated; us-epa-mercury-emissions-lamp-manufacture |\n| `validate_integrated_control_gear` | self-ballasted or integrated products | Require integrated control-gear mass and assembly inventory when present; fail if separate control gear or an entire luminaire is included in the reference product. | eu-ecodesign-light-sources-2019-2020 |\n| `validate_data_quality` | foreground and secondary evidence | Require reporting-period, site, route, calibration, completeness, source, representativeness, allocation, and uncertainty evidence sufficient for independent reproduction. | pep-ecopassport-pcr-ed4-2021 |\n\n"
       headings:
@@ -1469,12 +1478,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59646
-              line: 891
+              offset: 59943
+              line: 890
               column: 1
             end:
-              offset: 59668
-              line: 891
+              offset: 59965
+              line: 890
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1597,132 +1606,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59741
-          line: 895
+          offset: 60038
+          line: 894
           column: 1
         end:
-          offset: 60036
-          line: 895
+          offset: 60333
+          line: 894
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60037
-          line: 896
+          offset: 60334
+          line: 895
           column: 1
         end:
-          offset: 60357
-          line: 896
+          offset: 60654
+          line: 895
           column: 321
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_declared"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60358
-          line: 897
+          offset: 60655
+          line: 896
           column: 1
         end:
-          offset: 60699
-          line: 897
+          offset: 60996
+          line: 896
           column: 342
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_single_route_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60700
-          line: 898
+          offset: 60997
+          line: 897
           column: 1
         end:
-          offset: 61023
-          line: 898
+          offset: 61320
+          line: 897
           column: 324
     - pointer: "/validation_rules/4"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 61024
-          line: 899
+          offset: 61321
+          line: 898
           column: 1
         end:
-          offset: 61234
-          line: 899
+          offset: 61531
+          line: 898
           column: 211
     - pointer: "/validation_rules/5"
       rule_id: "validate_process_transfer_balance"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 61235
-          line: 900
+          offset: 61532
+          line: 899
           column: 1
         end:
-          offset: 61483
-          line: 900
+          offset: 61780
+          line: 899
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "validate_material_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 61484
-          line: 901
+          offset: 61781
+          line: 900
           column: 1
         end:
-          offset: 61895
-          line: 901
+          offset: 62192
+          line: 900
           column: 412
     - pointer: "/validation_rules/7"
       rule_id: "validate_mercury_balance"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 61896
-          line: 902
+          offset: 62193
+          line: 901
           column: 1
         end:
-          offset: 62260
-          line: 902
+          offset: 62557
+          line: 901
           column: 365
     - pointer: "/validation_rules/8"
       rule_id: "validate_integrated_control_gear"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 62261
-          line: 903
+          offset: 62558
+          line: 902
           column: 1
         end:
-          offset: 62545
-          line: 903
+          offset: 62842
+          line: 902
           column: 285
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 62546
-          line: 904
+          offset: 62843
+          line: 903
           column: 1
         end:
-          offset: 62814
-          line: 904
+          offset: 63111
+          line: 903
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1763,15 +1772,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59646"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59646
-          line: 891
+          offset: 59943
+          line: 890
           column: 1
         end:
-          offset: 59668
-          line: 891
+          offset: 59965
+          line: 890
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1780,5 +1789,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5a6368f97d3b0b1e50abe4a1144ce181296640fc1dc06567178f904d1571264e"
-  generated_content_sha256: "sha256:97e34af6dd8b1ac11b3eee2a81bf56020036588d1e8dc7b7af5ec2269849d6b1"
+    sha256: "sha256:a6368f9f0df29d6bb75a6cf79f7587ca1eb895cfc3da562bc0408a8a2733117f"
+  generated_content_sha256: "sha256:c18f0d5e2afa3ea7066c2118a93073055e30bc71de8a742f1701768ac927763c"

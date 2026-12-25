@@ -966,6 +966,15 @@ dataset_production:
       output: "production-mass-weighted mixed inventory"
       source_ids:
         - abb-pgs300-epd-2024
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_scope_identity
       applies_to: "Reference product"
@@ -1076,7 +1085,7 @@ data_sources:
     used_for: "Separate collection and downstream treatment disclosure for electronic monitoring instruments"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4d2da51dae730e3db958dd9355f82236c61f4eb198e639435f8593966c8b268b"
+  source_sha256: "sha256:58bbb1e30985e8b2bfd3713047de013bd363c6305cc1ad6409b7410c23ddc237"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7606"
@@ -1175,16 +1184,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53814"
+    - unit_id: "normative_54111"
       family: "validation"
       span:
         start:
-          offset: 53814
-          line: 696
+          offset: 54111
+          line: 695
           column: 1
         end:
-          offset: 56689
-          line: 709
+          offset: 56986
+          line: 708
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope_gate` | reference_product | Reject a dataset whose reference output is a trade or utility supply meter, automatic regulating or controlling apparatus, navigational/hydrological/meteorological or physical/chemical-analysis instrument, standalone sensor or transducer, part, module or accessory. | `iec-62828-1-2026` |\n| `validation_reference_identity` | reference_flow | Require product flow `7af33061-607c-44d5-bafb-cb4efe98f0ec`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and 1 kg measured net released-product mass excluding external packaging. |  |\n| `validation_required_qualifiers` | dataset_metadata | Fail completeness when any required measured-variable, contact-mode, architecture, measurement principle/range, medium, sensing/wetted material, housing, process connection, protection, electronics, display/communication, power, calibration, site, mass or packaging qualifier is missing. | `iec-62828-1-2026`; `iec-60529-2013`; `abb-pgs300-epd-2024` |\n| `validation_complete_bom` | component_inventory | Require explicit sensing or measuring mechanism, process-contact hardware, housing, electronics, display/communication, power-interface and other retained-component records, using documented not-fitted states for inapplicable electronic groups; require component mass reconciliation to net product mass. | `abb-pgs300-epd-2024`; `siemens-sitrans-lr250-epd-2023` |\n| `validation_process_coverage` | process_inventory | Require component supply, instrument assembly, calibration/testing and packaging; require in-house component and electronics operations when the declared route performs them, with energy, auxiliaries and wastes linked to foreground protocols. | `abb-pgs300-epd-2024` |\n| `validation_calibration_acceptance` | released_output | Count only instruments with passed configuration-specific calibration and factory acceptance as released output; preserve failed-test energy, media, rework and disposal burdens in the producing period. | `iec-62828-1-2026` |\n| `validation_no_double_counting` | upstream_and_downstream | Reject duplicated component production or transport already embedded in upstream datasets and reject factory-gate inventories that also embed undisclosed use-phase, maintenance or end-of-life burdens. | `abb-pgs300-epd-2024`; `siemens-sitrans-lr250-epd-2023` |\n| `validation_electronic_end_of_life_disclosure` | downstream_profile | For electronic configurations, require downstream users to disclose applicable separate-collection, hazardous-substance and treatment assumptions rather than treating the instrument as unsorted municipal waste. | `eu-rohs-2011-consolidated-2026`; `eu-weee-2012-consolidated-2024`; `siemens-sitrans-lr250-epd-2023` |\n\n"
       headings:
@@ -1203,12 +1212,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53814
-              line: 696
+              offset: 54111
+              line: 695
               column: 1
             end:
-              offset: 53836
-              line: 696
+              offset: 54133
+              line: 695
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1331,106 +1340,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 53909
-          line: 700
+          offset: 54206
+          line: 699
           column: 1
         end:
-          offset: 54245
-          line: 700
+          offset: 54542
+          line: 699
           column: 337
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 54246
-          line: 701
+          offset: 54543
+          line: 700
           column: 1
         end:
-          offset: 54546
-          line: 701
+          offset: 54843
+          line: 700
           column: 301
     - pointer: "/validation_rules/2"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 54547
-          line: 702
+          offset: 54844
+          line: 701
           column: 1
         end:
-          offset: 54954
-          line: 702
+          offset: 55251
+          line: 701
           column: 408
     - pointer: "/validation_rules/3"
       rule_id: "validation_complete_bom"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 54955
-          line: 703
+          offset: 55252
+          line: 702
           column: 1
         end:
-          offset: 55370
-          line: 703
+          offset: 55667
+          line: 702
           column: 416
     - pointer: "/validation_rules/4"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 55371
-          line: 704
+          offset: 55668
+          line: 703
           column: 1
         end:
-          offset: 55693
-          line: 704
+          offset: 55990
+          line: 703
           column: 323
     - pointer: "/validation_rules/5"
       rule_id: "validation_calibration_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 55694
-          line: 705
+          offset: 55991
+          line: 704
           column: 1
         end:
-          offset: 55976
-          line: 705
+          offset: 56273
+          line: 704
           column: 283
     - pointer: "/validation_rules/6"
       rule_id: "validation_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 55977
-          line: 706
+          offset: 56274
+          line: 705
           column: 1
         end:
-          offset: 56299
-          line: 706
+          offset: 56596
+          line: 705
           column: 323
     - pointer: "/validation_rules/7"
       rule_id: "validation_electronic_end_of_life_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 56300
-          line: 707
+          offset: 56597
+          line: 706
           column: 1
         end:
-          offset: 56687
-          line: 707
+          offset: 56984
+          line: 706
           column: 388
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1471,15 +1480,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53814"
+      unit_id: "normative_54111"
       source_span:
         start:
-          offset: 53814
-          line: 696
+          offset: 54111
+          line: 695
           column: 1
         end:
-          offset: 53836
-          line: 696
+          offset: 54133
+          line: 695
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1488,5 +1497,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4d2da51dae730e3db958dd9355f82236c61f4eb198e639435f8593966c8b268b"
-  generated_content_sha256: "sha256:e2c529699a67af7a3a90b3c4fb9b16c5dbb75500d54149e48368ee55a688f60c"
+    sha256: "sha256:58bbb1e30985e8b2bfd3713047de013bd363c6305cc1ad6409b7410c23ddc237"
+  generated_content_sha256: "sha256:a4e57b07d3fd7b6bf88591751d325e7afd1e3c50e0087a924c1f562c39234589"

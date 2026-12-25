@@ -993,8 +993,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1018,6 +1016,7 @@ sync_with: pcr.en-US.md
 | `calc_combustion_releases` | 场内燃料燃烧 | 直接排放 = 计量燃料量 × 声明的载能体和技术特定因子，并按测量或氧化假设修正；各基本流分开报告 | 燃料量；组成；因子身份和值；可用烟气测量 | 每参考流直接基本流质量 | `eu-jrc-fdm-bref-2019` |
 | `calc_packaging_mass` | 初级包装 | 每参考流包装质量 = 包装领用 - 退库 - 材料特定废料，再除以可销售饼干净质量，并与物料清单核对 | 包装领用；退库；废料；包装件数；产品净质量 | kg 包装材料/kg 净产品 | `environdec-pcr-2025-03` |
 | `calc_rework_netting` | 内部返工 | 保持返工产生与返回毛量可见；内部转移不作为外部投入输出，但保留额外资源和未返工损失 | 返工产生；返工返回；返工资源；返工处置 | 净外部废物和透明内部回路记录 | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

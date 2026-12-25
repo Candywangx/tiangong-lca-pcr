@@ -662,8 +662,6 @@ Output measurement — Fixed quantitative reference of 1 kg net saleable product
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -685,6 +683,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_utility` | Shared utility systems | allocated utility = metered shared total × causal process driver / sum of the same driver across served processes; use operating time only when it reasonably represents demand | shared_utility_total; causal_driver_by_process | utility amount assigned to each process | `eu-pef-method-2021` |
 | `calc_packaging_mass` | Packaging | packaging mass = sum(component unit mass × units consumed) - verified reusable components returned without crossing the boundary | component_unit_mass; units_consumed; reusable_returns | kg packaging per kg net product |  |
 | `calc_yield` | Extraction, concentration, drying, formulation, and packaging | process yield = conforming output dry mass / applicable input dry mass; for packaging use conforming net product mass / unpacked input mass | input_mass_and_dry_matter; conforming_output_mass_and_dry_matter | kg/kg process yield on declared basis |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

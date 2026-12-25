@@ -549,8 +549,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -571,6 +569,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_normalization` | 包装行 | 包装质量 = 库存领用净量减去经核实的未用退回量和另行记录的包装废物量；再除以已放行产品净质量。 | 包装领用质量；未用退回量；包装废物；已放行净质量 | kg/kg 参考产品 |  |
 | `calc_wastewater_normalization` | `cl_photochemical_wastewater` | 净废水量 = 计量处理转移体积减去经核实的同一闭路回用体积；再除以已放行产品净质量。 | 转移体积；闭路回用体积；已放行产品净质量 | m3/kg 参考产品 |  |
 | `calc_pm_normalization` | `fm_pm25_air` | 汇总可归属运行时段内实测或按控制情况计算的 PM0.2-PM2.5 排放质量，再除以已放行产品净质量。 | 实测排放质量或活动因子；控制性能；运行时段；已放行产品净质量 | kg/kg 参考产品 | us-epa-chemical-preparations-neshap-2009 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

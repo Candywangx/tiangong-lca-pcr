@@ -257,7 +257,7 @@ Source basis — per kg refined silver output.
 
 Measurement basis — measured dry saleable or transferred mass after deducting internal returns.
 
-Use `dr_refined_silver` for refined silver sold directly. Match the final form to `mc_cast_silver` for cast metal, `sm_silver_product` for semi-manufactures, `pw_silver_powder` for powder or `pl_plated_silver` for plated silver. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: silver `7db0c01b-7605-4e92-90a1-c4bc6dd8e157`
 - Flow property / unit: Mass / kg
@@ -941,8 +941,6 @@ Source basis — per kg cast silver output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -962,6 +960,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_fossil_co2` | direct fossil carbon oxidation | fossil CO2 mass = fully oxidized fossil carbon mass × 44/12; quantify incomplete oxidation separately when material | fuel or reductant; fossil carbon fraction; oxidation fraction | kg fossil CO2 |  |
 | `calc_stack_mass` | particulate matter and nitrogen oxides | emitted mass = time-aligned post-abatement concentration × dry gas volume, with documented reference-condition and oxygen corrections | concentration; gas flow; operating time; corrections | kg emitted pollutant | eu-jrc-nfm-bref-2017 |
 | `calc_plating_metal` | gold or platinum plating | coating-metal input = supplied metal content + opening bath inventory - closing bath inventory; reconcile deposit, recovery, waste, drag-out, and unexplained loss | bath additions and assays; inventories; coating assay; recovery and waste | kg gold or platinum by destination | eu-jrc-stm-bref-2006 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `dr_refined_silver` for refined silver sold directly. Match the final form to `mc_cast_silver` for cast metal, `sm_silver_product` for semi-manufactures, `pw_silver_powder` for powder or `pl_plated_silver` for plated silver. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

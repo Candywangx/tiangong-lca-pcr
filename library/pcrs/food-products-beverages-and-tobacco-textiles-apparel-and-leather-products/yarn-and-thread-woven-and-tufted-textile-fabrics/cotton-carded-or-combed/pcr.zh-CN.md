@@ -645,7 +645,7 @@ sync_with: pcr.en-US.md
 
 计量依据　实测合格普梳输出；仅作为交付产品时最终参考量固定为 1 kg。
 
-仅交付普梳棉时取 `carded_cotton_output`。交付精梳棉时取最后并条或调质后的 `combed_cotton_output`，并核算去除的短纤维。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 流名称：Cotton, carded or combed
 - 方向：输出（`outputs`）
@@ -1410,8 +1410,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1435,6 +1433,8 @@ sync_with: pcr.en-US.md
 | `calc_noils_allocation` | recovered noils product | 细分后负担遵循有文件依据的物理因果关系；若无可辩护物理关系，使用一致期间经济价值并报告敏感性 | 过程负担；合格输出/落棉质量；因果参数或代表价格 | 各产品输出分配负担 | `eu-pef-2021-2279` |
 | `calc_particulate_release` | direct cotton particulate to air | 释放质量 = 实测浓度 × 干态或实际风量 × 运行时间，并按方法进行单位和状态修正；或使用经验证除尘器入口/出口质量平衡 | 环境浓度；风量；时长；状态修正；捕集记录 | 排放颗粒物 kg | `osha-1910-1043-cotton-dust`; `eu-jrc-txt-bref-2023` |
 | `calc_weighted_additional_view` | optional portfolio result | 附加加权结果 = sum（分解分层清单 × 分层交付质量）/ 声明期间总交付质量 | 独立普梳/精梳及纤维类型数据集；交付质量；期间 | 可选产量加权视图 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅交付普梳棉时取 `carded_cotton_output`。交付精梳棉时取最后并条或调质后的 `combed_cotton_output`，并核算去除的短纤维。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

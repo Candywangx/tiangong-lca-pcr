@@ -404,7 +404,7 @@ The conforming output is the representative reference product for the silk-waste
 
 Measurement basis — Weighed net dry or conditioned conforming output.
 
-For spun silk use `spun_silk_output` before gassing or `gassing_spun_silk_output` if gassing precedes release. Use `filament_yarn_output` for filament yarn and `silkworm_gut_output` for silkworm gut. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Spun Silk `6c639604-29e8-44b6-be18-4e0ad97fdef8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -701,8 +701,6 @@ Source basis — per 1 kg net dry silkworm gut output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -732,6 +730,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_acetic_acid_active_mass` | `silkworm_gut_acetic_acid` | active_acetic_acid_mass = net solution mass × supplier-certified acetic-acid mass fraction | solution mass; certified mass fraction; returned solution mass | kg active acetic acid | `cenis-et-al-2015-silkworm-gut` |
 | `calc_direct_air_emission` | gassing elementary outputs | emitted_mass = measured concentration × measured exhaust flow × operating duration, with unit conversion and documented below-detection handling | concentration; exhaust flow; duration; abatement state | kg pollutant emitted | `ifc-textiles-ehs-2007` |
 | `calc_route_mass_balance` | each route process | mass_balance_gap = total measured mass inputs - total measured product, waste and measured emission outputs, reported with moisture and accumulation terms | all mass inputs; all mass outputs; moisture change; stock change | disclosed kg and percent mass-balance gap | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For spun silk use `spun_silk_output` before gassing or `gassing_spun_silk_output` if gassing precedes release. Use `filament_yarn_output` for filament yarn and `silkworm_gut_output` for silkworm gut. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

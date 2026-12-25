@@ -4485,7 +4485,7 @@ Propane refrigerant R290 makeup 在本过程中作为一个原子输入产品流
 
 计量依据　记录锁定批次中跨越本过程边界的实测前景数量。
 
-仅普通小麦粗粒取 `final_common_wheat_groats`。按谷物种类和交付形态（粗粒、粗粉或颗粒）在 packaging_storage_release 中匹配唯一的 final_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：Common wheat groats
 - 流属性/单位：Mass / kg
@@ -7128,6 +7128,7 @@ Nitrous oxide to air 在本过程中作为一个原子输出基本流交换单�
 | `wastewater_load` | 废水污染物 | 污染物负荷 = 实测排放体积 × 有代表性的实测浓度，并进行单位换算 | 流量体积; 实验室浓度; 采样期间 | 按基本流计的污染物质量 | `eu-fdm-bat-2019-2031`, `eu-pef-2021-2279` |
 | `packaging_mass` | 包装 | 包装消耗质量 = 已领用包装库存 - 退回未用库存 - 经核验的清洁可重复使用库存变化 | 包装领用与退回记录 | 按材料计的包装消耗质量 | `eu-pef-2021-2279` |
 | `final_output_selection` | 参考产品 | 恰好一个 `final_<species>_<form>` 行接收该批次净合格质量；其他所有最终产品行均不适用 | 产品规格; 放行记录; 净质量 | 所选最终产品质量 | `un-cpc-3-2025`, `eu-pef-2021-2279` |
+| `calc_route_output` | 参考数量与路线选择 | 仅普通小麦粗粒取 `final_common_wheat_groats`。按谷物种类和交付形态（粗粒、粗粉或颗粒）在 packaging_storage_release 中匹配唯一的 final_ 产出行。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

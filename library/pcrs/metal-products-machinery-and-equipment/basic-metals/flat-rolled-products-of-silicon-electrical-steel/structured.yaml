@@ -672,6 +672,15 @@ dataset_production:
       source_ids:
         - iec-60404-8-4-2022
         - iec-60404-8-7-2020
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -772,7 +781,7 @@ data_sources:
     used_for: "GOES/NOES identity distinction and route-dependent casting, hot rolling, cold rolling, decarburization, annealing, texture, and skin-pass process structure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5b16c568268a859dbf1c10883c2e086b1fa194fb86370f97948402330129d9a7"
+  source_sha256: "sha256:59c9a7580435b72b2ee2bfc85706a89b267471d3be78fc3692ee949c60a95cb2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6182"
@@ -871,16 +880,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38165"
+    - unit_id: "normative_38462"
       family: "validation"
       span:
         start:
-          offset: 38165
-          line: 518
+          offset: 38462
+          line: 517
           column: 1
         end:
-          offset: 40267
-          line: 530
+          offset: 40564
+          line: 529
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Require product flow `8863bbb7-7bc4-4ff1-ab21-4a01addf2ad4`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, reference unit kg, and a normalized amount of 1. | `worldsteel-lci-methodology` |\n| `val_required_qualifiers` | dataset metadata and reference product | Fail completeness when any required qualifier in section 3 is absent, internally inconsistent, or not tied to the represented production mass. | `iec-60404-8-4-2022`; `iec-60404-8-7-2020` |\n| `val_boundary_route` | process inventory | Require every route-applicable process in section 6 or a documented replacement/purchased-input gate; reject silent omission of grade-specific annealing, texture control, coating, or domain refinement. | `ec-fmp-bref-2022`; `doe-grid-supply-chain-2022`; `mehdi-et-al-2024` |\n| `val_mass_and_yield` | each process and full chain | Require input/output/stock-change reconciliation, a documented disposition for trim, scale, scrap, rejects, coating residues, and sludge, and an explanation for unresolved differences. | `worldsteel-lci-methodology` |\n| `val_route_aggregation` | mixed dataset | Require explicit production-mass weights and separate component results for materially different steelmaking routes, GOES/NOES families, semi-/fully processed states, and finishing routes. | `worldsteel-lci-methodology` |\n| `val_allocation_recycling` | co-products and scrap | Require the selected allocation/system-expansion method, substitution facts, scrap categories, and end-of-life burden or credit to be disclosed; reject double counting between the cradle-to-gate result and downstream recycling. | `iso-20915-2018`; `worldsteel-lci-methodology` |\n| `val_data_period_quality` | foreground package | Require reporting-period coverage, site scope, meter/calibration evidence, product genealogy, source-unit retention, conversion records, and disclosure of data gaps and estimates. | `worldsteel-lci-methodology` |\n\n"
       headings:
@@ -899,12 +908,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38165
-              line: 518
+              offset: 38462
+              line: 517
               column: 1
             end:
-              offset: 38187
-              line: 518
+              offset: 38484
+              line: 517
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1027,93 +1036,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 38260
-          line: 522
+          offset: 38557
+          line: 521
           column: 1
         end:
-          offset: 38547
-          line: 522
+          offset: 38844
+          line: 521
           column: 288
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 38548
-          line: 523
+          offset: 38845
+          line: 522
           column: 1
         end:
-          offset: 38808
-          line: 523
+          offset: 39105
+          line: 522
           column: 261
     - pointer: "/validation_rules/2"
       rule_id: "val_boundary_route"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 38809
-          line: 524
+          offset: 39106
+          line: 523
           column: 1
         end:
-          offset: 39128
-          line: 524
+          offset: 39425
+          line: 523
           column: 320
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_and_yield"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 39129
-          line: 525
+          offset: 39426
+          line: 524
           column: 1
         end:
-          offset: 39401
-          line: 525
+          offset: 39698
+          line: 524
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_route_aggregation"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 39402
-          line: 526
+          offset: 39699
+          line: 525
           column: 1
         end:
-          offset: 39667
-          line: 526
+          offset: 39964
+          line: 525
           column: 266
     - pointer: "/validation_rules/5"
       rule_id: "val_allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 39668
-          line: 527
+          offset: 39965
+          line: 526
           column: 1
         end:
-          offset: 40001
-          line: 527
+          offset: 40298
+          line: 526
           column: 334
     - pointer: "/validation_rules/6"
       rule_id: "val_data_period_quality"
       identity_kind: "explicit"
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 40002
-          line: 528
+          offset: 40299
+          line: 527
           column: 1
         end:
-          offset: 40265
-          line: 528
+          offset: 40562
+          line: 527
           column: 264
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1154,15 +1163,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38165"
+      unit_id: "normative_38462"
       source_span:
         start:
-          offset: 38165
-          line: 518
+          offset: 38462
+          line: 517
           column: 1
         end:
-          offset: 38187
-          line: 518
+          offset: 38484
+          line: 517
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1171,5 +1180,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5b16c568268a859dbf1c10883c2e086b1fa194fb86370f97948402330129d9a7"
-  generated_content_sha256: "sha256:e9aca93dcc2ee46f915d6fa876db4327b68be39b6d29902fcba369aa5d8cdee1"
+    sha256: "sha256:59c9a7580435b72b2ee2bfc85706a89b267471d3be78fc3692ee949c60a95cb2"
+  generated_content_sha256: "sha256:6b9065c349d4da2c3716f569ab9a3d1d16cec464f8505578ab8dcbc0af7e0186"

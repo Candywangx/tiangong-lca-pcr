@@ -815,6 +815,15 @@ dataset_production:
       output: "product-specific inventory with uncertainty/sensitivity evidence"
       source_ids:
         - pep-ecopassport-pcr-ed4-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -925,7 +934,7 @@ data_sources:
     used_for: "Conditional external-power-supply input/output declarations, load-point efficiency and no-load reporting; not a category-wide threshold"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7087b58cd6dd5b77b3090c48bc82713be2984fc3e41c99558a45419190f386de"
+  source_sha256: "sha256:fc75a3232b591380f3367fc6e450b2166316af80e0155d4355e937a830481841"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8837"
@@ -1024,16 +1033,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43763"
+    - unit_id: "normative_44060"
       family: "validation"
       span:
         start:
-          offset: 43763
-          line: 617
+          offset: 44060
+          line: 616
           column: 1
         end:
-          offset: 46007
-          line: 630
+          offset: 46304
+          line: 629
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | The reference output is exactly 1 kg of flow `2753fd9b-d904-40b2-9cae-4642fd5fc5fc`, using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `val_required_qualifiers` | dataset metadata | Product subtype, rated power or inductor rating, input/output voltage, current type, phases, efficiency/loss test basis, isolation, cooling and expected service life are declared or explicitly marked not applicable with an equivalent relevant property. | `iec-62477-1-2022`; `iec-62909-1-2025`; `iec-61683-1999`; `iec-61347-2-12-2024`; `eu-2019-1782` |\n| `val_process_route` | process map | All required processes and each applicable conditional process are included; every exclusion has product-specific evidence. |  |\n| `val_no_cross_subtype_proxy` | representative and proxy data | A photovoltaic inverter or any other single subtype is not used to represent the entire category; family scaling satisfies homogeneous-function, standard, technology and sensitivity requirements. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_mass_and_rework` | foreground inventory | Product, waste, direct-emission and rework records reconcile under `calc_mass_balance`; unexplained gaps are findings, not forced adjustments. |  |\n| `val_energy_and_efficiency` | manufacturing and performance data | Manufacturing/test electricity is separate from operational conversion losses; efficiency/loss results preserve direction, load point, electrical interfaces, temperature and auxiliary boundary. | `iec-61683-1999`; `eu-2019-1782` |\n| `val_upstream_and_recursive_inputs` | purchased components and subassemblies | Each material purchased input has an upstream dataset or disclosed gap, and every same-category input remains visible with subtype and stopping rule. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_sources_and_collection` | all constrained values and rules | Every collected/calculated row links to a collection protocol and every non-default external method constraint cites a listed source id; no uncited numeric default or legal threshold is introduced. |  |\n\n"
       headings:
@@ -1052,12 +1061,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43763
-              line: 617
+              offset: 44060
+              line: 616
               column: 1
             end:
-              offset: 43785
-              line: 617
+              offset: 44082
+              line: 616
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1206,106 +1215,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 43858
-          line: 621
+          offset: 44155
+          line: 620
           column: 1
         end:
-          offset: 44106
-          line: 621
+          offset: 44403
+          line: 620
           column: 249
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 44107
-          line: 622
+          offset: 44404
+          line: 621
           column: 1
         end:
-          offset: 44508
-          line: 622
+          offset: 44805
+          line: 621
           column: 402
     - pointer: "/validation_rules/2"
       rule_id: "val_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 44509
-          line: 623
+          offset: 44806
+          line: 622
           column: 1
         end:
-          offset: 44675
-          line: 623
+          offset: 44972
+          line: 622
           column: 167
     - pointer: "/validation_rules/3"
       rule_id: "val_no_cross_subtype_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 44676
-          line: 624
+          offset: 44973
+          line: 623
           column: 1
         end:
-          offset: 44971
-          line: 624
+          offset: 45268
+          line: 623
           column: 296
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 44972
-          line: 625
+          offset: 45269
+          line: 624
           column: 1
         end:
-          offset: 45168
-          line: 625
+          offset: 45465
+          line: 624
           column: 197
     - pointer: "/validation_rules/5"
       rule_id: "val_energy_and_efficiency"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 45169
-          line: 626
+          offset: 45466
+          line: 625
           column: 1
         end:
-          offset: 45468
-          line: 626
+          offset: 45765
+          line: 625
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "val_upstream_and_recursive_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 45469
-          line: 627
+          offset: 45766
+          line: 626
           column: 1
         end:
-          offset: 45734
-          line: 627
+          offset: 46031
+          line: 626
           column: 266
     - pointer: "/validation_rules/7"
       rule_id: "val_sources_and_collection"
       identity_kind: "explicit"
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 45735
-          line: 628
+          offset: 46032
+          line: 627
           column: 1
         end:
-          offset: 46005
-          line: 628
+          offset: 46302
+          line: 627
           column: 271
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1346,15 +1355,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43763"
+      unit_id: "normative_44060"
       source_span:
         start:
-          offset: 43763
-          line: 617
+          offset: 44060
+          line: 616
           column: 1
         end:
-          offset: 43785
-          line: 617
+          offset: 44082
+          line: 616
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1363,5 +1372,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7087b58cd6dd5b77b3090c48bc82713be2984fc3e41c99558a45419190f386de"
-  generated_content_sha256: "sha256:67b1eee7ef4edfc9352074e1a0d80696edbffe2e0e7d133943d8e389bd891495"
+    sha256: "sha256:fc75a3232b591380f3367fc6e450b2166316af80e0155d4355e937a830481841"
+  generated_content_sha256: "sha256:1558a8f47203615496bab57148f7048edff9355022c05b2f667ae3e22d496334"

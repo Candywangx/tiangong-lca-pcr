@@ -157,6 +157,8 @@ Source basis — per 1 kg accepted coated optical fibre.
 
 ###### Accepted coated silica optical fibre (`fibre_saleable_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record only fibre passing declared optical, geometry, and proof-test acceptance criteria.
 
 Output measurement — measured accepted saleable output mass.
@@ -621,8 +623,6 @@ Source basis — per 1 kg accepted worked optical element.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -641,6 +641,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_length_mass` | fibre, bundle, and cable outputs | kg = measured length × same-lot measured mass per length; reconcile to scale totals | length; kg/m; scale total | accepted mass |  |
 | `calc_area_mass` | polarizing product | kg = accepted area × same-construction measured areal mass; reconcile to roll mass | accepted m2; kg/m2; roll mass | accepted mass |  |
 | `calc_count_mass` | worked optical elements | kg = accepted item count × representative accepted-item mass, unless full-lot mass is available | count; sampling plan; item mass or full-lot mass | accepted mass |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Choose fibre_saleable_product, fibre_bundle_saleable_product, cable_saleable_product, polarizer_saleable_product or optical_saleable_product by the delivered form. Fibre fed into bundles or cables remains an intermediate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

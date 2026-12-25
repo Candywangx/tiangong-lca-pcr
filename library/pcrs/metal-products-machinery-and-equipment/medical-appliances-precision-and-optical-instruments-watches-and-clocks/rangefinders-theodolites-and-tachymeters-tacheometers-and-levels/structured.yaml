@@ -350,6 +350,15 @@ dataset_production:
         - cp_finished_instrument_acceptance
       output: "kg box per Item(s) reference flow"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 Item(s) reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -419,7 +428,7 @@ data_sources:
     used_for: "verified Chinese term 电子经纬仪 and national-standard catalogue context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6dd4a24b3a2b5c2628a6b692ffa731659925866a286e5faf67dd29db5fd34a3e"
+  source_sha256: "sha256:b0e1d9ec98855bb63b88c00ee9b43b44091f10d86530da0b0952735a90e0170b"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_4759"
@@ -518,16 +527,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20321"
+    - unit_id: "normative_20621"
       family: "validation"
       span:
         start:
-          offset: 20321
-          line: 249
+          offset: 20621
+          line: 248
           column: 1
         end:
-          offset: 21754
-          line: 260
+          offset: 22054
+          line: 259
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_output` | reference flow and finished output | Exactly one accepted saleable instrument must be the normalized reference output; rejected, reworked or incomplete units must not be counted. |  |\n| `validate_uuid_identity` | UUID-bearing exchanges | Verify each UUID against the declared flow name, flow type, property and unit group; keep the reference-product UUID empty until an exact CPC 48212 instrument flow is confirmed. |  |\n| `validate_bom_completeness` | foreground inventory | Reconcile listed and additional atomic inputs to the approved model BOM, packaging BOM, issue/return records and accepted output population; disclose omitted exchanges and cut-off rationale. |  |\n| `validate_electricity` | purchased electricity | Reconcile attributable electricity to meter or invoice totals, preserve the allocation driver and verify the 3.6 MJ/kWh conversion. |  |\n| `validate_test_evidence` | finished surveying instrument | Confirm that the declared model-specific acceptance evidence exists, identifies the applied test procedure and covers the instrument functions represented by the declared product specification. |  |\n| `validate_range_status` | important flows | Do not substitute an external default range for missing foreground data while the manifest records an unresolved range-evidence need. |  |\n\n"
       headings:
@@ -546,12 +555,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20321
-              line: 249
+              offset: 20621
+              line: 248
               column: 1
             end:
-              offset: 20343
-              line: 249
+              offset: 20643
+              line: 248
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -661,80 +670,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 20416
-          line: 253
+          offset: 20716
+          line: 252
           column: 1
         end:
-          offset: 20631
-          line: 253
+          offset: 20931
+          line: 252
           column: 216
     - pointer: "/validation_rules/1"
       rule_id: "validate_uuid_identity"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 20632
-          line: 254
+          offset: 20932
+          line: 253
           column: 1
         end:
-          offset: 20868
-          line: 254
+          offset: 21168
+          line: 253
           column: 237
     - pointer: "/validation_rules/2"
       rule_id: "validate_bom_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 20869
-          line: 255
+          offset: 21169
+          line: 254
           column: 1
         end:
-          offset: 21119
-          line: 255
+          offset: 21419
+          line: 254
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 21120
-          line: 256
+          offset: 21420
+          line: 255
           column: 1
         end:
-          offset: 21307
-          line: 256
+          offset: 21607
+          line: 255
           column: 188
     - pointer: "/validation_rules/4"
       rule_id: "validate_test_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 21308
-          line: 257
+          offset: 21608
+          line: 256
           column: 1
         end:
-          offset: 21567
-          line: 257
+          offset: 21867
+          line: 256
           column: 260
     - pointer: "/validation_rules/5"
       rule_id: "validate_range_status"
       identity_kind: "explicit"
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 21568
-          line: 258
+          offset: 21868
+          line: 257
           column: 1
         end:
-          offset: 21752
-          line: 258
+          offset: 22052
+          line: 257
           column: 185
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -775,15 +784,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20321"
+      unit_id: "normative_20621"
       source_span:
         start:
-          offset: 20321
-          line: 249
+          offset: 20621
+          line: 248
           column: 1
         end:
-          offset: 20343
-          line: 249
+          offset: 20643
+          line: 248
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -792,5 +801,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6dd4a24b3a2b5c2628a6b692ffa731659925866a286e5faf67dd29db5fd34a3e"
-  generated_content_sha256: "sha256:449e5ae1f4d33003a4afe5235474ef7249cbb7221c270f3c818cd774b667595b"
+    sha256: "sha256:b0e1d9ec98855bb63b88c00ee9b43b44091f10d86530da0b0952735a90e0170b"
+  generated_content_sha256: "sha256:31c9d7732bd6e4cc8af46d2d30e71a315127829763559a496691645596997267"

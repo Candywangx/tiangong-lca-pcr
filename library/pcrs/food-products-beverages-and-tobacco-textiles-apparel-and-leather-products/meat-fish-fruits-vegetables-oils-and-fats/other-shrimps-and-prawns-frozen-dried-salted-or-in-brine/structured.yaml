@@ -691,6 +691,15 @@ dataset_production:
         - residence_time
       output: "kWh/kg"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_scope
       applies_to: "product identity"
@@ -773,7 +782,7 @@ data_sources:
     used_for: "Life-cycle inventory completeness, system-boundary disclosure, multifunctionality hierarchy, data quality, and update requirements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5d894cf02aec67bc69c42fe101b74e28dab37b25aaf693bb94b78e0ba4507458"
+  source_sha256: "sha256:9ac37526859a34fb2505310857192ad89fc1a0bf9b89cd6f9fb0d7a30d86ba07"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6944"
@@ -872,16 +881,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34605"
+    - unit_id: "normative_34902"
       family: "validation"
       span:
         start:
-          offset: 34605
-          line: 513
+          offset: 34902
+          line: 512
           column: 1
         end:
-          offset: 36462
-          line: 525
+          offset: 36759
+          line: 524
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_route` | product and route | The product shall be raw CPC 21256 shrimp or prawn preserved by exactly one of frozen, dried, salted, or brined routes; cooked and smoked products fail this PCR scope. | `unsd-cpc-3-0`; `codex-cxs-92-1981` |\n| `validate_flow_semantics` | reference flow UUID | Use `e7d7c254-044d-4a15-9d72-2e2a871bb67b` only for a product semantically consistent with processed South American white shrimp; the UUID alone never proves coverage of all CPC 21256 products. |  |\n| `validate_reference_mass` | reference flow | Confirm exactly 1 kg net saleable product, packaging excluded, with the applicable deglazed, drained, moisture, salt, presentation, and edible-fraction qualifiers recorded. | `codex-cxs-92-1981` |\n| `validate_route_inventory` | process inventory | Rows for non-selected preservation routes shall be zero or absent; all material and energy rows applicable to the selected route shall be present and linked to records. |  |\n| `validate_mass_balance` | batch and process outputs | Reconcile received mass to product, co-products, residues, retained packing medium, wastewater, and measured losses at each process; investigate and disclose unexplained imbalance. | `eu-pef-2021` |\n| `validate_reasoned_estimates` | provisional ranges | Identify every `reasoned_estimate` as provisional, record its applicability, and replace it when reviewed source evidence or at least three representative batches become available; it shall not become a publication-critical allowed range without review. |  |\n| `validate_allocation` | multifunctionality | Document subdivision, allocation basis, prices or physical causality, co-product status, and sensitivity when allocation materially changes the result. | `eu-pef-2021` |\n\n"
       headings:
@@ -900,12 +909,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34605
-              line: 513
+              offset: 34902
+              line: 512
               column: 1
             end:
-              offset: 34627
-              line: 513
+              offset: 34924
+              line: 512
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1028,93 +1037,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope_route"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 34700
-          line: 517
+          offset: 34997
+          line: 516
           column: 1
         end:
-          offset: 34954
-          line: 517
+          offset: 35251
+          line: 516
           column: 255
     - pointer: "/validation_rules/1"
       rule_id: "validate_flow_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 34955
-          line: 518
+          offset: 35252
+          line: 517
           column: 1
         end:
-          offset: 35205
-          line: 518
+          offset: 35502
+          line: 517
           column: 251
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 35206
-          line: 519
+          offset: 35503
+          line: 518
           column: 1
         end:
-          offset: 35449
-          line: 519
+          offset: 35746
+          line: 518
           column: 244
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 35450
-          line: 520
+          offset: 35747
+          line: 519
           column: 1
         end:
-          offset: 35674
-          line: 520
+          offset: 35971
+          line: 519
           column: 225
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 35675
-          line: 521
+          offset: 35972
+          line: 520
           column: 1
         end:
-          offset: 35929
-          line: 521
+          offset: 36226
+          line: 520
           column: 255
     - pointer: "/validation_rules/5"
       rule_id: "validate_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 35930
-          line: 522
+          offset: 36227
+          line: 521
           column: 1
         end:
-          offset: 36243
-          line: 522
+          offset: 36540
+          line: 521
           column: 314
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 36244
-          line: 523
+          offset: 36541
+          line: 522
           column: 1
         end:
-          offset: 36460
-          line: 523
+          offset: 36757
+          line: 522
           column: 217
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1155,15 +1164,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34605"
+      unit_id: "normative_34902"
       source_span:
         start:
-          offset: 34605
-          line: 513
+          offset: 34902
+          line: 512
           column: 1
         end:
-          offset: 34627
-          line: 513
+          offset: 34924
+          line: 512
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1172,5 +1181,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5d894cf02aec67bc69c42fe101b74e28dab37b25aaf693bb94b78e0ba4507458"
-  generated_content_sha256: "sha256:615df4461140737bbea92a60bcbf6d9c468a510a7596311b04fa0d1ca3991815"
+    sha256: "sha256:9ac37526859a34fb2505310857192ad89fc1a0bf9b89cd6f9fb0d7a30d86ba07"
+  generated_content_sha256: "sha256:4bd47b038028785e6aeae84e51abe66f96d2f4ec74353055c4faa45e35a0dd27"

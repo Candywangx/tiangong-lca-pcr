@@ -478,8 +478,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -500,6 +498,7 @@ sync_with: pcr.en-US.md
 | `calc_thermal_energy` | 燃料或蒸汽预处理 | 用文件化热值/焓和实测效率换算采集的载能体数量，并保留原始载能体记录 | 燃料/蒸汽数量；热值或焓；效率 | MJ 交付热能 | `mass-balance-identity` |
 | `calc_refrigerant_mass_balance` | 制冷剂空气排放 | 按化学物质由采购/补充、期初/期末物料和设备库存计算排放，扣除有记录回收和转移；在因果分配纳入设备前先计算场址值 | 期初/期末库存；采购；补充；回收；转移；设备充注变化；分配驱动量 | 每参考产品各制冷剂化学物质 kg 排放 | `ipcc-2006-v3-ch7` |
 | `calc_shared_cold_load` | 共享冻结或储存系统 | 优先分表；否则按包括产品质量、降温和储存时长的经验证热负荷或吨小时分配实测电力及计算制冷剂排放 | 公用工程计量；产品质量；进出口温度；储存吨小时；设备范围 | 产品归属冻结/储存清单 | `mass-balance-identity` |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

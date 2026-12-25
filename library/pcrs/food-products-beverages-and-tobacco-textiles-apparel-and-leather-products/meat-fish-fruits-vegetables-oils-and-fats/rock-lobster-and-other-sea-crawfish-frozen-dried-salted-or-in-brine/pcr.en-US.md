@@ -467,7 +467,7 @@ For dried, dry-salted, and brined routes this is the producer-gate reference pro
 
 Measurement basis — 1 kg net target product mass at the applicable gate.
 
-Use `packaged_preserved_product` when the gate is packaging. For frozen product dispatched from included cold storage use `frozen_product_at_dispatch`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Rock lobster and other sea crawfish, frozen, dried, salted or in brine `7b3eb43f-1808-43ec-963b-40e088052194`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -624,8 +624,6 @@ Source basis — per 1 kg net frozen reference product and declared storage dura
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -645,6 +643,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_mass_balance` | preparation, preservation, and packaging | reconcile measured inputs with product outputs, separately measured residues, wastewater or spent brine, retained water or salt, and documented stock change; investigate unexplained imbalance | protocol mass records by process and lot | route-specific yield and reconciliation result | `eu-pef-2021-2279` |
 | `calc_normalized_utilities` | all utilities | normalized utility = route-attributed utility quantity / conforming net reference-product output | meter or invoice quantity; allocation driver; net output | kWh or MJ per kg net reference product | `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | frozen storage | refrigerant loss by substance = opening inventory + additions - closing inventory - documented recovery; allocate only to included equipment and storage period | substance-specific inventory and service records; stored output | kg refrigerant emitted per kg net frozen product | `fao-fisheries-technical-paper-340` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `packaged_preserved_product` when the gate is packaging. For frozen product dispatched from included cold storage use `frozen_product_at_dispatch`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

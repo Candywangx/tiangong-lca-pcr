@@ -1222,6 +1222,15 @@ dataset_production:
         - "sampling period"
       output: "kg pollutant per 1 kg released net beverage"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and each product format"
@@ -1321,7 +1330,7 @@ data_sources:
     used_for: "Goal and scope, life-cycle inventory structure, allocation hierarchy, reporting, and interpretation requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d1a815ea30351ac295646c76f20d6dcd93c5487716b0bc418d5f979bc53dffa9"
+  source_sha256: "sha256:68f276aab39be137ae5bca706e6ac6a363d15a51057bb5b17f22510ad0e430e5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5750"
@@ -1420,16 +1429,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56393"
+    - unit_id: "normative_56690"
       family: "validation"
       span:
         start:
-          offset: 56393
-          line: 977
+          offset: 56690
+          line: 976
           column: 1
         end:
-          offset: 59134
-          line: 992
+          offset: 59431
+          line: 991
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require exactly 1 kg net beverage using the declared Tiangong product flow, Mass property, units-of-mass group, and kg unit. |  |\n| `validate_required_qualifiers` | dataset metadata | Fail completeness when any required qualifier is missing, including applicable alcohol threshold, measured alcohol content and method, formulation family, route, carbonation, stabilization, packaging, geography, period, and density basis where used. | ttb-malt-beverage-alcohol-content-2023 |\n| `validate_alcohol_claim` | released product | Require a measured alcohol result and compare it with the declared jurisdictional or market specification; do not assume one global threshold or infer compliance from the product name. | ttb-malt-beverage-alcohol-content-2023 |\n| `validate_process_coverage` | process inventory | Require brewhouse preparation, fermentation and conditioning, packaging and release, and site services; require the alcohol-control process whenever a distinct arrest, separation, dilution, or blending stage is declared. | us-epa-ap42-malt-beverages-1996 |\n| `validate_interprocess_transfers` | wort, conditioned beverage, and bulk beverage | Match each inter-process output and input on the same mass, density, lot, and inventory-change basis; explain any difference. |  |\n| `validate_mass_balance` | each process and reporting period | Flag unexplained stage or site mass-balance residuals and prohibit balancing by silently deleting losses, wastes, recovered outputs, or emissions. | iso-14044-lca-2006 |\n| `validate_no_double_counting` | water, energy, recovered carbon dioxide, packaging, wastewater, and shared services | Ensure formulation and cleaning water, direct and shared energy, purchased and recovered carbon dioxide, packaging mass and net beverage mass, and process-specific and site wastewater are not double counted. |  |\n| `validate_allocation` | co-products and shared services | Require documented subdivision or allocation driver, co-product criterion, and sensitivity when economic allocation is used. | iso-14044-lca-2006 |\n| `validate_range_use` | provisional reasoned estimates | Treat values outside provisional ranges as review flags rather than automatic errors when verified foreground evidence is present; reject substitution of a provisional midpoint for missing foreground data without disclosure. |  |\n| `validate_sources_and_background` | external evidence and purchased inputs | Require every cited source id to resolve and every material purchased input or treatment service to have an upstream dataset or a disclosed data gap. | iso-14044-lca-2006 |\n\n"
       headings:
@@ -1448,12 +1457,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56393
-              line: 977
+              offset: 56690
+              line: 976
               column: 1
             end:
-              offset: 56415
-              line: 977
+              offset: 56712
+              line: 976
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1589,132 +1598,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56488
-          line: 981
+          offset: 56785
+          line: 980
           column: 1
         end:
-          offset: 56668
-          line: 981
+          offset: 56965
+          line: 980
           column: 181
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56669
-          line: 982
+          offset: 56966
+          line: 981
           column: 1
         end:
-          offset: 57015
-          line: 982
+          offset: 57312
+          line: 981
           column: 347
     - pointer: "/validation_rules/2"
       rule_id: "validate_alcohol_claim"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57016
-          line: 983
+          offset: 57313
+          line: 982
           column: 1
         end:
-          offset: 57291
-          line: 983
+          offset: 57588
+          line: 982
           column: 276
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57292
-          line: 984
+          offset: 57589
+          line: 983
           column: 1
         end:
-          offset: 57600
-          line: 984
+          offset: 57897
+          line: 983
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_interprocess_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57601
-          line: 985
+          offset: 57898
+          line: 984
           column: 1
         end:
-          offset: 57817
-          line: 985
+          offset: 58114
+          line: 984
           column: 217
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57818
-          line: 986
+          offset: 58115
+          line: 985
           column: 1
         end:
-          offset: 58051
-          line: 986
+          offset: 58348
+          line: 985
           column: 234
     - pointer: "/validation_rules/6"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58052
-          line: 987
+          offset: 58349
+          line: 986
           column: 1
         end:
-          offset: 58384
-          line: 987
+          offset: 58681
+          line: 986
           column: 333
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58385
-          line: 988
+          offset: 58682
+          line: 987
           column: 1
         end:
-          offset: 58592
-          line: 988
+          offset: 58889
+          line: 987
           column: 208
     - pointer: "/validation_rules/8"
       rule_id: "validate_range_use"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58593
-          line: 989
+          offset: 58890
+          line: 988
           column: 1
         end:
-          offset: 58880
-          line: 989
+          offset: 59177
+          line: 988
           column: 288
     - pointer: "/validation_rules/9"
       rule_id: "validate_sources_and_background"
       identity_kind: "explicit"
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58881
-          line: 990
+          offset: 59178
+          line: 989
           column: 1
         end:
-          offset: 59132
-          line: 990
+          offset: 59429
+          line: 989
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1755,15 +1764,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56393"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56393
-          line: 977
+          offset: 56690
+          line: 976
           column: 1
         end:
-          offset: 56415
-          line: 977
+          offset: 56712
+          line: 976
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1772,5 +1781,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d1a815ea30351ac295646c76f20d6dcd93c5487716b0bc418d5f979bc53dffa9"
-  generated_content_sha256: "sha256:b901839bb84fb56074c8b2e74df43194172df76fc45983626ca95adff0b5ad88"
+    sha256: "sha256:68f276aab39be137ae5bca706e6ac6a363d15a51057bb5b17f22510ad0e430e5"
+  generated_content_sha256: "sha256:07df276118bd78237d65164a8212da2356fbe699ea292b09ff426bf08cac3451"

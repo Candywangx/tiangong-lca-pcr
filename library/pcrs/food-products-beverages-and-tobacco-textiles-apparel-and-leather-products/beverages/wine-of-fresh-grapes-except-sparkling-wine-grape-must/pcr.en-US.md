@@ -161,7 +161,7 @@ Sulfur dioxide is recorded when used to protect grapes or must; the pure active 
 
 ###### Grape must transferred or sold (`grape_must_output`)
 
-Must leaving preparation is weighed or converted from calibrated volume and density; it is an intermediate for wine or the saleable reference product for the must route.
+Weigh grape must or convert calibrated volume using matched density. For direct sale this is the saleable must. For further processing, fermentation or packaging record the actual transfer mass.
 
 - Selected flow: Grape must
 - Flow property / unit: Mass / kg
@@ -908,6 +908,8 @@ One-way or allocated reusable wooden pallet mass is recorded separately with reu
 
 ###### Market-ready packaged reference product (`packaged_reference_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Net saleable packaged wine or grape must is the reference output; product mass excludes packaging mass.
 
 Output measurement — 1,000 kg net saleable product, excluding packaging mass.
@@ -1145,6 +1147,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_refrigerant_loss` | Each refrigeration circuit | loss = opening_charge + additions - recovered_mass - closing_charge; report each refrigerant separately | Asset-level refrigerant inventory | Refrigerant emission to air | `oiv-ghg-2025` |
 | `calc_combustion_emissions` | Each direct combustion emission | emission_mass = fuel_activity × documented substance-specific emission_factor | Fuel quantity; heating-value basis; factor identity | Separate CO2, CH4, N2O, and NOx emissions | `oiv-ghg-2025` |
 | `calc_wastewater_load` | Each direct water-emission indicator | load_kg = matched_discharge_volume_m3 × concentration_mg_per_L / 1,000 | Discharge volume; matched concentration | Separate COD, BOD5, TSS, total-N, or total-P load | `oiv-viti-641-2020` |
+| `calc_route_output` | Reference quantity and route selection | For packaged grape must or wine use packaged_reference_product net of packaging. For bulk must use grape_must_output reconciled to dispatch after any treatment losses. For bulk wine use finished_bulk_wine after finishing, or reconcile young_wine to saleable dispatch mass if released directly after fermentation. Count only the released product. Account for filling losses only when filling occurs. | product form; bulk or packaged delivery; release mass; measured process losses | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -691,8 +691,6 @@ Rejected finished fabric is recorded separately from accepted reference product 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -726,6 +724,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `normalize_exchange_to_reference_mass` | every foreground exchange | measured exchange amount divided by accepted finished fabric mass for the same reconciled production lots | protocol-specific exchange record; `cp_finishing_output_records` | exchange amount per 1 kg finished fabric | `iso-14044-2006`; `jrc-ilcd-lca-detailed-2010` |
 | `convert_area_record_to_mass` | area-metered fabric | measured area multiplied by lot-specific measured areal mass; retain both measurements and the moisture basis | area record; areal-mass test; width record | kg fabric | `jrc-ilcd-flow-format-1-1` |
 | `reconcile_fabric_mass` | each production stage | opening work in progress plus measured inputs minus closing work in progress equals accepted output plus rejected output plus measured losses; disclose any residual | material issue; transfer; output; scrap; inventory records | stage mass-balance reconciliation | `jrc-ilcd-lca-detailed-2010` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

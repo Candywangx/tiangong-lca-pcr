@@ -1404,8 +1404,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1429,6 +1427,7 @@ sync_with: pcr.en-US.md
 | `calc_energy_attribution` | 共享电力或热力仪表 | 归属能源 = 同期计量能源 × 批次因果驱动量 / 同期总驱动量 | 仪表总量；机器时间、分表份额或处理质量 | 分配到过程和批次的 kWh 或 MJ | `eu-pef-2021` |
 | `calc_voc_mass_balance` | 每种含 VOC 配方产品 | 具名 VOC 排放 = 化学品输入 × 供应商质量分数 − 未用退回、产品保留、捕集、回收和废物中的具名 VOC；与直接测量核对 | 化学品领退；配方；保留、捕集、回收、废物和实测排放质量 | 每种具名 VOC 单独原子行的排空气 kg | `eu-ecolabel-footwear-2016`; `eu-sts-bref-2020` |
 | `calc_mass_balance` | 每过程和报告期间 | 输入质量 + 期初在制品 = 验收产品 + 退料 + 期末库存 + 各废物输出 + 各实测质量排放；发布前调查各材料差异 | 原子材料输入输出；库存；排放 | 核对差异和处理记录 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -5328,7 +5328,7 @@ process_inventory:
           name: "Common wheat groats"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission. Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch. Use final_common_wheat_groats only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+          description: "Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission. Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -8712,6 +8712,16 @@ dataset_production:
       source_ids:
         - un-cpc-3-2025
         - eu-pef-2021-2279
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use final_common_wheat_groats only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -8922,7 +8932,7 @@ data_sources:
     used_for: "Wheat and durum wheat identity, moisture and extraneous-matter records, cleaning and sorting, hygiene, lot identity, and packaging."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:52fd8f1bf42da0e836d670a525dad0ffd93bbfc2378d32d27562ed1f3fe0a73f"
+  source_sha256: "sha256:03d01ec97e2d834a87b9e532ea06ee3ef5d945a12a433477bab97cb1b43f2c79"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7301"
@@ -8973,15 +8983,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_495070"
+    - unit_id: "normative_494882"
       family: "allocation"
       span:
         start:
-          offset: 495070
+          offset: 494882
           line: 7109
           column: 1
         end:
-          offset: 497021
+          offset: 496833
           line: 7123
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `avoid_allocation` | all processes | Use product-specific recipes, batch mass records, submeters, production time, and equipment state to avoid allocation wherever possible. | `eu-pef-2021-2279` |\n| `no_species_average` | all outputs | Never allocate or average one cereal species to another species or one product form to another form. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `internal_transfer` | internal intermediates | Record an internal intermediate once as an output and once as the matching downstream input; do not add an upstream burden twice. | `eu-pef-2021-2279` |\n| `fines_rework` | pellet fines | Keep fines returned within the same locked batch inside its mass balance; record exported fines as a separate species-specific product output. | `us-epa-ap42-grain-2003`, `eu-pef-2021-2279` |\n| `co_product_identity` | bran, hulls, and germ | Keep every named species-specific bran, hull, and germ output separate with measured mass, destination, and economic or physical function. | `codex-cxs-155-1985`, `codex-cxs-178-1991`, `eu-pef-2021-2279` |\n| `physical_relation` | co-products | If allocation cannot be avoided, use a documented physical relationship only when it represents the causal production relationship. | `eu-pef-2021-2279` |\n| `economic_fallback` | co-products | Use economic allocation only when the study method requires it and a physical relation is not representative; retain prices, period, currency, and sensitivity. | `eu-pef-2021-2279` |\n| `waste_treatment` | wastes | Do not assign avoided burdens or credits without an explicit downstream treatment model and disclosed method. | `eu-pef-2021-2279` |\n| `allocation_disclosure` | published dataset | Disclose the allocation hierarchy, quantities, factors, co-product destinations, internal recycling, and unresolved choices. | `eu-pef-2021-2279` |\n\n"
@@ -9001,11 +9011,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 495070
+              offset: 494882
               line: 7109
               column: 1
             end:
-              offset: 495110
+              offset: 494922
               line: 7109
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -9021,16 +9031,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_520320"
+    - unit_id: "normative_520620"
       family: "validation"
       span:
         start:
-          offset: 520320
-          line: 7185
+          offset: 520620
+          line: 7186
           column: 1
         end:
-          offset: 524223
-          line: 7211
+          offset: 524523
+          line: 7212
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Reference flow shall match the verified CPC 23130 Product flow, Mass property, Units of mass group, and kg unit declared in section 3. | `un-cpc-3-2025` |\n| `val_reference_mass` | reference amount | Reference amount shall be 1 kg net conforming product and exclude packaging. | `eu-pef-2021-2279` |\n| `val_species` | product identity | Botanical cereal species shall be explicit; “other cereal” is not a valid species identity. | `un-cpc-3-2025` |\n| `val_form` | product identity | Exactly one of groats, meal, or pellets shall be declared for the reference product. | `un-cpc-3-2025` |\n| `val_one_final_row` | final product | Exactly one `final_<species>_<form>` row shall carry the normalized 1 kg reference amount. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `val_process_map` | process inventory | Every process section shall match one process-map id and every required process-map row shall have one process section. | `us-epa-ap42-grain-2003` |\n| `val_atomic_flow` | inventory cards | Every selected flow shall be one concrete exchange; plural categories, carrier lists, and selector instructions are invalid. | `eu-pef-2021-2279` |\n| `val_unlisted_flow` | valid unlisted exchange | Add an exact atomic row before validation when an in-scope species, input, package, co-product, waste, pollutant, or emission is absent. | `un-cpc-3-2025`, `eu-pef-2021-2279` |\n| `val_uuid_policy` | non-reference UUIDs | Keep a non-reference UUID blank unless exact atomic semantics are confirmed by flow-hybrid-search and public state-100 direct read. | `eu-pef-2021-2279` |\n| `val_modes` | inventory amounts | Use only `foreground_record` or `calculated_value`; no fixed default, modelled estimate, or reasoned range is permitted here. | `eu-pef-2021-2279` |\n| `val_protocols` | inventory cards | Every collected or calculated card shall link to an existing collection protocol. | `eu-pef-2021-2279` |\n| `val_mass_balance` | every process | Complete a species-specific and form-specific process mass balance and disclose the reconciliation difference. | `eu-pef-2021-2279` |\n| `val_conditioning` | conditioning | Conditioning water, steam, hot water, and holding shall appear only when physically used and measured. | `fao-grain-milling-quality-1995`, `us-epa-ap42-grain-2003` |\n| `val_pellet_route` | pellets | Pellet data shall include conditioning, die pressing, cooling, screening, fines, and off-spec pellet routing. | `us-epa-ap42-grain-2003` |\n| `val_packaging` | packaging | Each physical packaging material shall be separate and excluded from reference mass. | `codex-cxs-155-1985`, `codex-cxs-178-1991`, `eu-pef-2021-2279` |\n| `val_heat_double_count` | heat | Purchased heat and onsite fuel shall not represent the same heat quantity. | `ec-jrc-fdm-bref-2019`, `eu-pef-2021-2279` |\n| `val_dust` | dust | Record source-specific captured dust, control inputs, spent media, and residual PM releases without netting different species. | `us-epa-ap42-grain-2003`, `eu-fdm-bat-2019-2031` |\n| `val_wastewater` | wastewater | Keep each wastewater stream and each discharged pollutant separate; treatment inputs and sludge shall be explicit when onsite treatment applies. | `ec-jrc-fdm-bref-2019`, `eu-fdm-bat-2019-2031` |\n| `val_allocation` | co-products | Disclose allocation avoidance, internal recycling, co-product quantities, allocation basis, and sensitivity without a default factor. | `eu-pef-2021-2279` |\n| `val_bilingual` | bilingual PCR | English and Chinese process ids, row ids, controlled tokens, protocol ids, rule ids, source ids, UUIDs, and order shall match. | `eu-pef-2021-2279` |\n| `val_completeness` | published dataset | No applicable card, data source, calculation, uncertainty note, or destination evidence may be omitted. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -9049,12 +9059,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 520320
-              line: 7185
+              offset: 520620
+              line: 7186
               column: 1
             end:
-              offset: 520342
-              line: 7185
+              offset: 520642
+              line: 7186
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -9229,392 +9239,392 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "avoid_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495183
+          offset: 494995
           line: 7113
           column: 1
         end:
-          offset: 495381
+          offset: 495193
           line: 7113
           column: 199
     - pointer: "/allocation_rules/1"
       rule_id: "no_species_average"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495382
+          offset: 495194
           line: 7114
           column: 1
         end:
-          offset: 495561
+          offset: 495373
           line: 7114
           column: 180
     - pointer: "/allocation_rules/2"
       rule_id: "internal_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495562
+          offset: 495374
           line: 7115
           column: 1
         end:
-          offset: 495763
+          offset: 495575
           line: 7115
           column: 202
     - pointer: "/allocation_rules/3"
       rule_id: "fines_rework"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495764
+          offset: 495576
           line: 7116
           column: 1
         end:
-          offset: 495989
+          offset: 495801
           line: 7116
           column: 226
     - pointer: "/allocation_rules/4"
       rule_id: "co_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495990
+          offset: 495802
           line: 7117
           column: 1
         end:
-          offset: 496245
+          offset: 496057
           line: 7117
           column: 256
     - pointer: "/allocation_rules/5"
       rule_id: "physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 496246
+          offset: 496058
           line: 7118
           column: 1
         end:
-          offset: 496438
+          offset: 496250
           line: 7118
           column: 193
     - pointer: "/allocation_rules/6"
       rule_id: "economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 496439
+          offset: 496251
           line: 7119
           column: 1
         end:
-          offset: 496659
+          offset: 496471
           line: 7119
           column: 221
     - pointer: "/allocation_rules/7"
       rule_id: "waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 496660
+          offset: 496472
           line: 7120
           column: 1
         end:
-          offset: 496823
+          offset: 496635
           line: 7120
           column: 164
     - pointer: "/allocation_rules/8"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 496824
+          offset: 496636
           line: 7121
           column: 1
         end:
-          offset: 497019
+          offset: 496831
           line: 7121
           column: 196
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 520415
-          line: 7189
+          offset: 520715
+          line: 7190
           column: 1
         end:
-          offset: 520615
-          line: 7189
+          offset: 520915
+          line: 7190
           column: 201
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 520616
-          line: 7190
+          offset: 520916
+          line: 7191
           column: 1
         end:
-          offset: 520759
-          line: 7190
+          offset: 521059
+          line: 7191
           column: 144
     - pointer: "/validation_rules/2"
       rule_id: "val_species"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 520760
-          line: 7191
+          offset: 521060
+          line: 7192
           column: 1
         end:
-          offset: 520908
-          line: 7191
+          offset: 521208
+          line: 7192
           column: 149
     - pointer: "/validation_rules/3"
       rule_id: "val_form"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 520909
-          line: 7192
+          offset: 521209
+          line: 7193
           column: 1
         end:
-          offset: 521047
-          line: 7192
+          offset: 521347
+          line: 7193
           column: 139
     - pointer: "/validation_rules/4"
       rule_id: "val_one_final_row"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 521048
-          line: 7193
+          offset: 521348
+          line: 7194
           column: 1
         end:
-          offset: 521218
-          line: 7193
+          offset: 521518
+          line: 7194
           column: 171
     - pointer: "/validation_rules/5"
       rule_id: "val_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 521219
-          line: 7194
+          offset: 521519
+          line: 7195
           column: 1
         end:
-          offset: 521409
-          line: 7194
+          offset: 521709
+          line: 7195
           column: 191
     - pointer: "/validation_rules/6"
       rule_id: "val_atomic_flow"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 521410
-          line: 7195
+          offset: 521710
+          line: 7196
           column: 1
         end:
-          offset: 521597
-          line: 7195
+          offset: 521897
+          line: 7196
           column: 188
     - pointer: "/validation_rules/7"
       rule_id: "val_unlisted_flow"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 521598
-          line: 7196
+          offset: 521898
+          line: 7197
           column: 1
         end:
-          offset: 521824
-          line: 7196
+          offset: 522124
+          line: 7197
           column: 227
     - pointer: "/validation_rules/8"
       rule_id: "val_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 521825
-          line: 7197
+          offset: 522125
+          line: 7198
           column: 1
         end:
-          offset: 522023
-          line: 7197
+          offset: 522323
+          line: 7198
           column: 199
     - pointer: "/validation_rules/9"
       rule_id: "val_modes"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522024
-          line: 7198
+          offset: 522324
+          line: 7199
           column: 1
         end:
-          offset: 522208
-          line: 7198
+          offset: 522508
+          line: 7199
           column: 185
     - pointer: "/validation_rules/10"
       rule_id: "val_protocols"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522209
-          line: 7199
+          offset: 522509
+          line: 7200
           column: 1
         end:
-          offset: 522351
-          line: 7199
+          offset: 522651
+          line: 7200
           column: 143
     - pointer: "/validation_rules/11"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522352
-          line: 7200
+          offset: 522652
+          line: 7201
           column: 1
         end:
-          offset: 522524
-          line: 7200
+          offset: 522824
+          line: 7201
           column: 173
     - pointer: "/validation_rules/12"
       rule_id: "val_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522525
-          line: 7201
+          offset: 522825
+          line: 7202
           column: 1
         end:
-          offset: 522728
-          line: 7201
+          offset: 523028
+          line: 7202
           column: 204
     - pointer: "/validation_rules/13"
       rule_id: "val_pellet_route"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522729
-          line: 7202
+          offset: 523029
+          line: 7203
           column: 1
         end:
-          offset: 522900
-          line: 7202
+          offset: 523200
+          line: 7203
           column: 172
     - pointer: "/validation_rules/14"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 522901
-          line: 7203
+          offset: 523201
+          line: 7204
           column: 1
         end:
-          offset: 523084
-          line: 7203
+          offset: 523384
+          line: 7204
           column: 184
     - pointer: "/validation_rules/15"
       rule_id: "val_heat_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 523085
-          line: 7204
+          offset: 523385
+          line: 7205
           column: 1
         end:
-          offset: 523241
-          line: 7204
+          offset: 523541
+          line: 7205
           column: 157
     - pointer: "/validation_rules/16"
       rule_id: "val_dust"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 523242
-          line: 7205
+          offset: 523542
+          line: 7206
           column: 1
         end:
-          offset: 523443
-          line: 7205
+          offset: 523743
+          line: 7206
           column: 202
     - pointer: "/validation_rules/17"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 523444
-          line: 7206
+          offset: 523744
+          line: 7207
           column: 1
         end:
-          offset: 523673
-          line: 7206
+          offset: 523973
+          line: 7207
           column: 230
     - pointer: "/validation_rules/18"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 523674
-          line: 7207
+          offset: 523974
+          line: 7208
           column: 1
         end:
-          offset: 523865
-          line: 7207
+          offset: 524165
+          line: 7208
           column: 192
     - pointer: "/validation_rules/19"
       rule_id: "val_bilingual"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 523866
-          line: 7208
+          offset: 524166
+          line: 7209
           column: 1
         end:
-          offset: 524051
-          line: 7208
+          offset: 524351
+          line: 7209
           column: 186
     - pointer: "/validation_rules/20"
       rule_id: "val_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 524052
-          line: 7209
+          offset: 524352
+          line: 7210
           column: 1
         end:
-          offset: 524221
-          line: 7209
+          offset: 524521
+          line: 7210
           column: 170
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -9643,27 +9653,27 @@ normative_context:
           column: 203
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_495070"
+      unit_id: "normative_494882"
       source_span:
         start:
-          offset: 495070
+          offset: 494882
           line: 7109
           column: 1
         end:
-          offset: 495110
+          offset: 494922
           line: 7109
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_520320"
+      unit_id: "normative_520620"
       source_span:
         start:
-          offset: 520320
-          line: 7185
+          offset: 520620
+          line: 7186
           column: 1
         end:
-          offset: 520342
-          line: 7185
+          offset: 520642
+          line: 7186
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -9672,5 +9682,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:52fd8f1bf42da0e836d670a525dad0ffd93bbfc2378d32d27562ed1f3fe0a73f"
-  generated_content_sha256: "sha256:c42f93f263f05f15c3c5ae35be0671fc307e8416f45c51f7d9006a5fa71db1f7"
+    sha256: "sha256:03d01ec97e2d834a87b9e532ea06ee3ef5d945a12a433477bab97cb1b43f2c79"
+  generated_content_sha256: "sha256:117f25853a7f26f0a13bd6507b2782e2c56abe689b3d2cf8e0608ebc8a903445"

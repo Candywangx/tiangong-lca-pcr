@@ -2996,7 +2996,7 @@ process_inventory:
           flow_ref:
             uuid: "f072db26-a3e4-4979-b9ad-d883d280bfe6"
           property_unit: "Mass / kg"
-          description: "This card records only the atomic Meatless meat and meat substitutes exchange; its amount, state and destination must not be combined with another substance. Source basis — per 1 kg net edible product at the factory gate. Measurement basis — exactly 1 kg conforming net edible product. Use pack_reference_product at final release from storage. Reconcile finish_reference_product with the released edible mass after any preservation and storage losses. Count the released product once."
+          description: "This card records only the atomic Meatless meat and meat substitutes exchange; its amount, state and destination must not be combined with another substance. Source basis — per 1 kg net edible product at the factory gate. Measurement basis — exactly 1 kg conforming net edible product. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -4101,6 +4101,25 @@ dataset_production:
       output: "allocation factor and allocated inventory by output"
       source_ids:
         - eu-environmental-footprint-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use pack_reference_product at final release from storage. Reconcile finish_reference_product with the released edible mass after any preservation and storage losses. Count the released product once."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all route intermediates"
@@ -4225,7 +4244,7 @@ data_sources:
     used_for: "Plant-based product spectrum and process decomposition for dry/wet texturing, hydration, mixing, forming, coating, cooking, preservation, cooling, packaging and storage"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:beeb1f86aff97d6dadef7b209da4ca28cd40f2879c39f8ab399a59b338a86ba4"
+  source_sha256: "sha256:9a6c2b1e55535803fbd9d1c6af8c5e0215c0931b2ed551ac2869261c949d80f8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7942"
@@ -4276,15 +4295,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_188965"
+    - unit_id: "normative_188895"
       family: "allocation"
       span:
         start:
-          offset: 188965
+          offset: 188895
           line: 3354
           column: 1
         end:
-          offset: 191365
+          offset: 191295
           line: 3367
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply the following hierarchy and preserve the decision evidence:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate_routes` | Distinct products, routes, lines and campaigns | Keep plant/traditional and cultivated routes, different product formats and separately metered campaigns as distinct process records; do not average them merely because they use the same category-level reference flow. | `un-cpc-3-23998`; `eu-environmental-footprint-2021` |\n| `allocation_avoid` | Multi-output or shared processes | First avoid allocation by process subdivision using line, batch, time, meter or equipment records; use system expansion only when the added function and substituted product system are explicitly justified and consistently modelled. | `eu-environmental-footprint-2021` |\n| `allocation_physical_relation` | Multi-output process that cannot be subdivided or expanded | Allocate using a documented causal physical relationship, such as independently measured mass, dry matter, energy demand, equipment time or another parameter that explains resource use; do not select mass merely because it is convenient. | `eu-environmental-footprint-2021` |\n| `allocation_other_relation` | No defensible physical relationship | Use an explicitly justified other relationship, such as economic value, only after documenting why physical allocation is not meaningful; report the factor period, prices or other basis and a sensitivity result against at least one plausible alternative. | `eu-environmental-footprint-2021` |\n| `allocation_residue_status` | Residues, spent media, off-spec material, rework and saleable outputs | Closed-loop same-campaign rework is an internal transfer, not a co-product. An output sold or used beneficially outside the system shall be assessed as a co-product when it carries a function or value; otherwise record it as waste with its actual treatment and disclose the classification decision. | `eu-environmental-footprint-2021` |\n| `allocation_shared_support` | Cleaning, refrigeration and common utilities | Assign shared support consumption first by submetering or causal operating records; only the unresolved remainder may follow the selected allocation hierarchy, with the unallocated total and reconciliation disclosed. | `eu-environmental-footprint-2021`; `codex-cxc-1-1969-2022` |\n\n"
@@ -4304,11 +4323,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 188965
+              offset: 188895
               line: 3354
               column: 1
             end:
-              offset: 189005
+              offset: 188935
               line: 3354
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -4324,15 +4343,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_203871"
+    - unit_id: "normative_204468"
       family: "validation"
       span:
         start:
-          offset: 203871
+          offset: 204468
           line: 3407
           column: 1
         end:
-          offset: 207603
+          offset: 208200
           line: 3425
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms only when every applicable rule passes:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The output uses a Tiangong flow read back as a public Product flow; the category fallback UUID is `f072db26-a3e4-4979-b9ad-d883d280bfe6`, Mass is `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass is `93a60a57-a4c8-11da-a746-0800200c9a66`, and the normalized net edible output is exactly 1 kg excluding packaging. | `un-cpc-3-23998` |\n| `validate_specific_flow_preference` | Product identity | If a more specific public Tiangong product flow semantically matches the actual product, it replaces the category fallback only after CLI readback; otherwise all required qualifiers accompany the category flow and no single route is implied. | `un-cpc-3-23998` |\n| `validate_scope_and_route` | Product and process map | The actual product falls within the covered category, excluded meal or ingredient-only products are absent, and exactly the applicable plant/traditional or cultivated route operations are included without route averaging. | `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`; `fao-who-cell-based-food-2023` |\n| `validate_required_qualifiers` | Dataset metadata | All required qualifiers are present and consistent across product specification, reference-flow comment, process records and published metadata. | `un-cpc-3-23998` |\n| `validate_mass_reconciliation` | Each process and total foreground | Inputs, products, co-products, internal rework, wastes, wastewater, direct mass emissions and stock change are reconciled on consistent moisture or solids bases; the signed gap and explanation are reported without silently forcing balance. | `eu-environmental-footprint-2021` |\n| `validate_utility_completeness` | All foreground processes | Electricity, fuels, heating, cooling, water, refrigeration, cleaning and shared support are present where used, and facility totals reconcile to directly assigned plus allocated amounts. | `eu-environmental-footprint-2021`; `codex-cxc-1-1969-2022` |\n| `validate_residual_destinations` | Waste, spent media, residues and off-spec outputs | Every residual has a measured or calculated quantity, moisture state where relevant, internal rework status and external treatment or destination; waste and co-product classification is not chosen to manipulate allocation. | `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021` |\n| `validate_allocation` | Multi-output and shared processes | The dataset shows the allocation hierarchy, basis, factors and recipients; subdivision or expansion is considered first, causal physical allocation is preferred next, and any other relationship has an alternative-basis sensitivity result. | `eu-environmental-footprint-2021` |\n| `validate_collection_links` | Foreground inventory rows | Each foreground-record or calculated-from-collection row links to an applicable collection protocol, original records and any calculation rule; unsupported estimates are not presented as measured values. | `eu-environmental-footprint-2021` |\n| `validate_food_release_alignment` | Conforming reference product | Lot, sanitation, monitoring, corrective-action and release records demonstrate that the inventory denominator is conforming released product and that rejected product is recorded separately. | `codex-cxc-1-1969-2022` |\n| `validate_boundary_disclosure` | Published dataset | Purchased-versus-in-house intermediates, upstream datasets, proxies, exclusions, post-gate extensions, packaging convention and reference period are disclosed and consistent with the foreground model. | `eu-environmental-footprint-2021` |\n\n"
@@ -4352,11 +4371,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 203871
+              offset: 204468
               line: 3407
               column: 1
             end:
-              offset: 203893
+              offset: 204490
               line: 3407
               column: 23
           text: "## 9. Validation Rules"
@@ -4454,222 +4473,222 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate_routes"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 189145
+          offset: 189075
           line: 3360
           column: 1
         end:
-          offset: 189500
+          offset: 189430
           line: 3360
           column: 356
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 189501
+          offset: 189431
           line: 3361
           column: 1
         end:
-          offset: 189828
+          offset: 189758
           line: 3361
           column: 328
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 189829
+          offset: 189759
           line: 3362
           column: 1
         end:
-          offset: 190200
+          offset: 190130
           line: 3362
           column: 372
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 190201
+          offset: 190131
           line: 3363
           column: 1
         end:
-          offset: 190563
+          offset: 190493
           line: 3363
           column: 363
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 190564
+          offset: 190494
           line: 3364
           column: 1
         end:
-          offset: 191004
+          offset: 190934
           line: 3364
           column: 441
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_shared_support"
       identity_kind: "explicit"
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 191005
+          offset: 190935
           line: 3365
           column: 1
         end:
-          offset: 191363
+          offset: 191293
           line: 3365
           column: 359
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 204042
+          offset: 204639
           line: 3413
           column: 1
         end:
-          offset: 204430
+          offset: 205027
           line: 3413
           column: 389
     - pointer: "/validation_rules/1"
       rule_id: "validate_specific_flow_preference"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 204431
+          offset: 205028
           line: 3414
           column: 1
         end:
-          offset: 204752
+          offset: 205349
           line: 3414
           column: 322
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 204753
+          offset: 205350
           line: 3415
           column: 1
         end:
-          offset: 205121
+          offset: 205718
           line: 3415
           column: 369
     - pointer: "/validation_rules/3"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 205122
+          offset: 205719
           line: 3416
           column: 1
         end:
-          offset: 205341
+          offset: 205938
           line: 3416
           column: 220
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 205342
+          offset: 205939
           line: 3417
           column: 1
         end:
-          offset: 205690
+          offset: 206287
           line: 3417
           column: 349
     - pointer: "/validation_rules/5"
       rule_id: "validate_utility_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 205691
+          offset: 206288
           line: 3418
           column: 1
         end:
-          offset: 206003
+          offset: 206600
           line: 3418
           column: 313
     - pointer: "/validation_rules/6"
       rule_id: "validate_residual_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 206004
+          offset: 206601
           line: 3419
           column: 1
         end:
-          offset: 206378
+          offset: 206975
           line: 3419
           column: 375
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 206379
+          offset: 206976
           line: 3420
           column: 1
         end:
-          offset: 206717
+          offset: 207314
           line: 3420
           column: 339
     - pointer: "/validation_rules/8"
       rule_id: "validate_collection_links"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 206718
+          offset: 207315
           line: 3421
           column: 1
         end:
-          offset: 207019
+          offset: 207616
           line: 3421
           column: 302
     - pointer: "/validation_rules/9"
       rule_id: "validate_food_release_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 207020
+          offset: 207617
           line: 3422
           column: 1
         end:
-          offset: 207307
+          offset: 207904
           line: 3422
           column: 288
     - pointer: "/validation_rules/10"
       rule_id: "validate_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 207308
+          offset: 207905
           line: 3423
           column: 1
         end:
-          offset: 207601
+          offset: 208198
           line: 3423
           column: 294
   diagnostics:
@@ -4699,26 +4718,26 @@ normative_context:
           column: 319
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_188965"
+      unit_id: "normative_188895"
       source_span:
         start:
-          offset: 188965
+          offset: 188895
           line: 3354
           column: 1
         end:
-          offset: 189005
+          offset: 188935
           line: 3354
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_203871"
+      unit_id: "normative_204468"
       source_span:
         start:
-          offset: 203871
+          offset: 204468
           line: 3407
           column: 1
         end:
-          offset: 203893
+          offset: 204490
           line: 3407
           column: 23
 projection_metadata:
@@ -4728,5 +4747,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:beeb1f86aff97d6dadef7b209da4ca28cd40f2879c39f8ab399a59b338a86ba4"
-  generated_content_sha256: "sha256:29093b7b0871350d3abcff8a64754a4d0e1511934ca43eea7cff6dbb7b9a71d1"
+    sha256: "sha256:9a6c2b1e55535803fbd9d1c6af8c5e0215c0931b2ed551ac2869261c949d80f8"
+  generated_content_sha256: "sha256:eaeb7b4b7462b25c972517aa0fb2e315e465939960aef5fd3baeda3fceb135e3"

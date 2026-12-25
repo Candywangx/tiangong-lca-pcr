@@ -325,7 +325,7 @@ process_inventory:
           flow_ref:
             uuid: "73760e72-9a22-4226-a17f-a591a61d5170"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is the reference product only when the frozen route is selected. Measurement basis — 1 kg qualified product excluding packaging and on the declared glaze basis. For oysters select frozen_product for freezing, smoke_dry_product for smoking or drying, or salt_brine_product for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+          description: "The output is the reference product only when the frozen route is selected. Measurement basis — 1 kg qualified product excluding packaging and on the declared glaze basis. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -692,6 +692,25 @@ dataset_production:
       output: "flow unit per kg reference product"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For oysters select frozen_product for freezing, smoke_dry_product for smoking or drying, or salt_brine_product for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_route
       applies_to: "product and process identity"
@@ -764,7 +783,7 @@ data_sources:
     used_for: "Functional unit and reference flow, system boundary, inventory completeness, packaging, allocation hierarchy, primary data, and data-quality disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c50971ada961ec0e26d62ab9ed81ed15778bc030bb73cbeabfc6e24e486d7689"
+  source_sha256: "sha256:6b9041bfd5fe292fd9a1f6dbef34a6891624fa1aad0f5c2c87e8708dad5bd7bc"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6228"
@@ -815,15 +834,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26712"
+    - unit_id: "normative_26551"
       family: "allocation"
       span:
         start:
-          offset: 26712
+          offset: 26551
           line: 535
           column: 1
         end:
-          offset: 27505
+          offset: 27344
           line: 542
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_route_subdivision` | all route inventories | Subdivide preparation and each preservation route using batch, meter, and material-issue records wherever possible. Do not average non-selected preservation routes into one foreground inventory. | `eu-pef-2021-2279` |\n| `allocation_residue_outputs` | shells, edible offcuts, recovered salt/brine, or other valuable outputs | First apply subdivision or a directly measured physical relationship. If allocation remains necessary, document the chosen physical or economic driver, allocation factors, data period, and sensitivity; wastes without economic product status receive no product allocation. | `eu-pef-2021-2279` |\n\n"
@@ -843,11 +862,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26712
+              offset: 26551
               line: 535
               column: 1
             end:
-              offset: 26752
+              offset: 26591
               line: 535
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -863,15 +882,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34094"
+    - unit_id: "normative_34691"
       family: "validation"
       span:
         start:
-          offset: 34094
+          offset: 34691
           line: 573
           column: 1
         end:
-          offset: 35350
+          offset: 35947
           line: 582
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm exactly 1 kg qualified saleable product, packaging and free medium excluded, UUIDs and Mass/kg identity present, and all route-specific mass qualifiers complete. | `unsd-cpc-3-0-21262`; `eu-pef-2021-2279` |\n| `validate_route_exclusivity` | process map and inventory | Confirm exactly one terminal preservation route is selected and only its conditional inventory is instantiated; smoked and dried, and salted and brine, remain separate subroutes. | `unsd-cpc-3-0-21262`; `codex-cxs-311-2013` |\n| `validate_mass_balance` | each preparation and preservation lot | Reconcile measured input, qualified output, residues, wastewater or brine, moisture/glaze/free-medium changes, and stock change on compatible mass bases; document unexplained differences. | `codex-cxc-52-2003` |\n| `validate_data_quality` | published dataset candidate | Confirm collection protocol links, calibration and traceability evidence, representative temporal coverage, packaging and utility completeness, waste destinations, allocation disclosure, and explicit provisional-range status. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n\n"
@@ -891,11 +910,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34094
+              offset: 34691
               line: 573
               column: 1
             end:
-              offset: 34116
+              offset: 34713
               line: 573
               column: 23
           text: "## 9. Validation Rules"
@@ -954,79 +973,79 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_route_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_26712"
+      unit_id: "normative_26551"
       source_span:
         start:
-          offset: 26825
+          offset: 26664
           line: 539
           column: 1
         end:
-          offset: 27101
+          offset: 26940
           line: 539
           column: 277
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residue_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_26712"
+      unit_id: "normative_26551"
       source_span:
         start:
-          offset: 27102
+          offset: 26941
           line: 540
           column: 1
         end:
-          offset: 27503
+          offset: 27342
           line: 540
           column: 402
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_34094"
+      unit_id: "normative_34691"
       source_span:
         start:
-          offset: 34189
+          offset: 34786
           line: 577
           column: 1
         end:
-          offset: 34453
+          offset: 35050
           line: 577
           column: 265
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_34094"
+      unit_id: "normative_34691"
       source_span:
         start:
-          offset: 34454
+          offset: 35051
           line: 578
           column: 1
         end:
-          offset: 34740
+          offset: 35337
           line: 578
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34094"
+      unit_id: "normative_34691"
       source_span:
         start:
-          offset: 34741
+          offset: 35338
           line: 579
           column: 1
         end:
-          offset: 35020
+          offset: 35617
           line: 579
           column: 280
     - pointer: "/validation_rules/3"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_34094"
+      unit_id: "normative_34691"
       source_span:
         start:
-          offset: 35021
+          offset: 35618
           line: 580
           column: 1
         end:
-          offset: 35348
+          offset: 35945
           line: 580
           column: 328
   diagnostics:
@@ -1056,26 +1075,26 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26712"
+      unit_id: "normative_26551"
       source_span:
         start:
-          offset: 26712
+          offset: 26551
           line: 535
           column: 1
         end:
-          offset: 26752
+          offset: 26591
           line: 535
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34094"
+      unit_id: "normative_34691"
       source_span:
         start:
-          offset: 34094
+          offset: 34691
           line: 573
           column: 1
         end:
-          offset: 34116
+          offset: 34713
           line: 573
           column: 23
 projection_metadata:
@@ -1085,5 +1104,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c50971ada961ec0e26d62ab9ed81ed15778bc030bb73cbeabfc6e24e486d7689"
-  generated_content_sha256: "sha256:0521c7e233d67695dc90098504cdda7a4e8bf6d16845ca829eb752a652a7fdbb"
+    sha256: "sha256:6b9041bfd5fe292fd9a1f6dbef34a6891624fa1aad0f5c2c87e8708dad5bd7bc"
+  generated_content_sha256: "sha256:263b355b67abd2fce1601264aa81a7afcc1eb44eb4dcf0f26f0e60596a7d6afa"

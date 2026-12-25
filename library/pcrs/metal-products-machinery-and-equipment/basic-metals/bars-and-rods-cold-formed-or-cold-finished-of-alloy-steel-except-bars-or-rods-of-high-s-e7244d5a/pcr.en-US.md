@@ -718,8 +718,6 @@ Source basis — per 1,000 kg net conforming reference-product output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -738,6 +736,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_material_balance` | each process and total foreground | input steel = product + co-product + waste + internal transfers + measured stock change; investigate residual | input/output/stock masses | mass-balance residual | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | gas-fired annealing | use direct stack measurement or calculate from collected gas, reference-condition conversion, carbon content, and oxidation fraction | gas; conditions; carbon; oxidation or stack result | kg fossil CO2 | `worldsteel-lci-methodology-2017` |
 | `calc_multi_product_allocation` | inseparable campaigns | allocated exchange = shared exchange × reference-product conforming mass / total conforming mass of all campaign products | shared exchange; conforming masses | allocated exchange | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

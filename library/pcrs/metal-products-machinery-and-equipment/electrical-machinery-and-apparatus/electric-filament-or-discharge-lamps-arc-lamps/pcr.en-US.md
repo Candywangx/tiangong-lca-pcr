@@ -845,8 +845,6 @@ Record measured releases from lamp breakage, burn-in, ageing, test ventilation, 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -873,6 +871,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_route_mix` | mixed category dataset | Mixed amount = sum(route normalized amount × route net saleable mass) / sum(route net saleable mass). Publish route weights and separate route results with the aggregate. | Route-specific normalized results; route net saleable masses | Mass-weighted category production mix | pep-ecopassport-pcr-ed4-2021; welz-et-al-2011-lighting-lca |
 | `calc_transport_service` | inbound transport | Transport service = delivered mass in tonnes × route distance in km for each mode and shipment; sum by mode. | Shipment mass; distance; mode | tkm by transport mode | pep-ecopassport-pcr-ed4-2021 |
 | `calc_emission_from_monitoring` | monitored releases | Released mass = measured concentration × measured flow × duration, with unit conversions and below-detection treatment declared; incident quantities are added separately. | Concentration; flow; duration; detection limit; incident record | kg substance by compartment | us-epa-mercury-emissions-lamp-manufacture; us-epa-electrical-components-effluent-guidelines |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -1044,6 +1044,15 @@ dataset_production:
       output: "storage mass balance and loss quantity"
       source_ids:
         - cdc-niosh-ammonia
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1182,7 +1191,7 @@ data_sources:
     used_for: "Physical state, liquefied compressed storage, temperature and pressure disclosure, and release pathways"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a453a0212eb4fd5219a1e6e50e7e9b34bc29ceccea754917d7021606ed508d7a"
+  source_sha256: "sha256:8c213af383b7cf3e060886269154cccf5e0e9bb8325fb21220eddb374bee992a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5358"
@@ -1281,16 +1290,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49388"
+    - unit_id: "normative_49685"
       family: "validation"
       span:
         start:
-          offset: 49388
-          line: 682
+          offset: 49685
+          line: 681
           column: 1
         end:
-          offset: 52692
-          line: 698
+          offset: 52989
+          line: 697
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_not_aqueous` | foreground_dataset_conformance | Reject a data package that represents aqueous ammonia, ammonium hydroxide, or a solution merely normalized to NH3 content; the physical product must meet the declared anhydrous-ammonia specification. | `unsd-cpc-v3-2025`; `iso-7105-1985` |\n| `validate_reference_identity` | foreground_dataset_conformance | Require the selected product flow UUID, Mass flow-property UUID, Units of mass unit-group UUID, kg reference unit, and 1 kg NH3-equivalent amount to match this PCR. | `unsd-cpc-v3-2025` |\n| `validate_required_qualifiers` | foreground_dataset_conformance | Reject an incomplete reference flow when any required qualifier for purity, route, hydrogen source, energy, upstream methane, capture, allocation, or storage condition is missing. | `iea-ammonia-roadmap-2021`; `cdc-niosh-ammonia` |\n| `validate_route_consistency` | foreground_dataset_conformance | Require all included processes, inputs, emissions, and upstream datasets to agree with the declared route; unused alternative routes must not be blended into a generic result. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |\n| `validate_mass_energy_balance` | foreground_dataset_conformance | Require documented material, nitrogen, hydrogen, carbon, product-storage, and carrier-specific energy closure; internal recycle and energy export must not be double counted. | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |\n| `validate_crude_transfer` | foreground_dataset_conformance | Require the same intermediate identity and kg basis on both sides. Reconcile any difference with measured hold-up changes and documented losses. Investigate unexplained differences. Exclude this internal transfer from external purchases and count the quantity entering storage once. | `us-epa-ap42-ammonia` |\n| `validate_upstream_methane` | foreground_dataset_conformance | Hydrocarbon routes must include or link an upstream methane result with feedstock source, geography, period, method, and uncertainty. | `iea-ammonia-roadmap-2021` |\n| `validate_capture_disposition` | foreground_dataset_conformance | Require generated, separated, captured, vented, used, transported, injected, stored, leaked, and inventory-change CO2 fields to close; do not accept separation or sale alone as permanent storage. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |\n| `validate_allocation_closure` | foreground_dataset_conformance | Require pre-allocation totals, co-product quantities, allocation keys, recipients, sensitivity where material, and zero unexplained allocation difference. | `eu-cbam-2023-1773` |\n| `validate_storage_conditions` | foreground_dataset_conformance | Require storage temperature, pressure, pressure basis, inventory change, loading loss, recovery, and abnormal-event treatment to be present and mutually consistent. | `cdc-niosh-ammonia` |\n| `validate_low_carbon_claim` | foreground_dataset_conformance | Reject a low-carbon, renewable, blue, green, or equivalent claim unless the declared hydrogen, electricity, feedstock, methane, capture, allocation, and storage evidence supports the exact route represented. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |\n\n"
       headings:
@@ -1309,12 +1318,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49388
-              line: 682
+              offset: 49685
+              line: 681
               column: 1
             end:
-              offset: 49410
-              line: 682
+              offset: 49707
+              line: 681
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1476,145 +1485,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_not_aqueous"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 49483
-          line: 686
+          offset: 49780
+          line: 685
           column: 1
         end:
-          offset: 49790
-          line: 686
+          offset: 50087
+          line: 685
           column: 308
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 49791
-          line: 687
+          offset: 50088
+          line: 686
           column: 1
         end:
-          offset: 50045
-          line: 687
+          offset: 50342
+          line: 686
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 50046
-          line: 688
+          offset: 50343
+          line: 687
           column: 1
         end:
-          offset: 50345
-          line: 688
+          offset: 50642
+          line: 687
           column: 300
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 50346
-          line: 689
+          offset: 50643
+          line: 688
           column: 1
         end:
-          offset: 50639
-          line: 689
+          offset: 50936
+          line: 688
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_energy_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 50640
-          line: 690
+          offset: 50937
+          line: 689
           column: 1
         end:
-          offset: 50940
-          line: 690
+          offset: 51237
+          line: 689
           column: 301
     - pointer: "/validation_rules/5"
       rule_id: "validate_crude_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 50941
-          line: 691
+          offset: 51238
+          line: 690
           column: 1
         end:
-          offset: 51312
-          line: 691
+          offset: 51609
+          line: 690
           column: 372
     - pointer: "/validation_rules/6"
       rule_id: "validate_upstream_methane"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 51313
-          line: 692
+          offset: 51610
+          line: 691
           column: 1
         end:
-          offset: 51542
-          line: 692
+          offset: 51839
+          line: 691
           column: 230
     - pointer: "/validation_rules/7"
       rule_id: "validate_capture_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 51543
-          line: 693
+          offset: 51840
+          line: 692
           column: 1
         end:
-          offset: 51863
-          line: 693
+          offset: 52160
+          line: 692
           column: 321
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation_closure"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 51864
-          line: 694
+          offset: 52161
+          line: 693
           column: 1
         end:
-          offset: 52109
-          line: 694
+          offset: 52406
+          line: 693
           column: 246
     - pointer: "/validation_rules/9"
       rule_id: "validate_storage_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 52110
-          line: 695
+          offset: 52407
+          line: 694
           column: 1
         end:
-          offset: 52365
-          line: 695
+          offset: 52662
+          line: 694
           column: 256
     - pointer: "/validation_rules/10"
       rule_id: "validate_low_carbon_claim"
       identity_kind: "explicit"
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 52366
-          line: 696
+          offset: 52663
+          line: 695
           column: 1
         end:
-          offset: 52690
-          line: 696
+          offset: 52987
+          line: 695
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1655,15 +1664,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49388"
+      unit_id: "normative_49685"
       source_span:
         start:
-          offset: 49388
-          line: 682
+          offset: 49685
+          line: 681
           column: 1
         end:
-          offset: 49410
-          line: 682
+          offset: 49707
+          line: 681
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1672,5 +1681,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a453a0212eb4fd5219a1e6e50e7e9b34bc29ceccea754917d7021606ed508d7a"
-  generated_content_sha256: "sha256:aa929bcd6901b3ccf431a714971f34a192004427f8aa080d214544530faf020d"
+    sha256: "sha256:8c213af383b7cf3e060886269154cccf5e0e9bb8325fb21220eddb374bee992a"
+  generated_content_sha256: "sha256:fab7f6565a861e69755c3065f6b634e5f144b1622bdbd3a3b97255dde9a0aa13"

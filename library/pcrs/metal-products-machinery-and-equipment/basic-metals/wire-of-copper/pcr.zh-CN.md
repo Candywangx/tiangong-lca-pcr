@@ -554,8 +554,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -581,6 +579,7 @@ sync_with: pcr.en-US.md
 | `calculate_net_auxiliary_use` | 循环润滑剂、乳化液、槽液、气体和水系统 | 净用量 = 期初库存 + 收料 - 期末库存 - 转出的回收量；排放单独报告并记录平衡边界 | `cp_surface_preparation_records`; `cp_drawing_auxiliary_records`; `cp_annealing_auxiliary_records` | 净辅料投入和单独报告的排放 | `bechem-wire-drawing` |
 | `allocate_shared_energy` | 共用能源仪表 | 分配能源 = 公表净能源 × 产品分层的有文件物理驱动量 / 同一计量期驱动量总和 | `cp_drawing_energy_records`; `cp_annealing_energy_records` | 按产品分层分配的 kWh 或 MJ | `iso-14044-2006` |
 | `separate_internal_copper_return` | 内部铜废料回路 | 内部回用质量及相关场内再加工仅记录一次；从外部废物和外部原料总量中排除同一质量 | `cp_stage_mass_balance_records`; `cp_waste_and_recovery_records` | 内部回路披露和无重复计算的清单 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

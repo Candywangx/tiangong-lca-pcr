@@ -198,7 +198,7 @@ status: candidate
 
 计量依据　检验后接收为可销售产出的实测调湿质量。
 
-织造后放行取 `woven_silk_fabric_output`，经过边界内湿处理后放行取 `finished_woven_silk_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：丝或废丝机织织物 `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - 流属性/单位：Mass / kg
@@ -383,6 +383,7 @@ status: candidate
 | `calc_electricity_mj` | electricity rows | electricity_MJ = metered_electricity_kWh x 3.6 | 已核对的计量 kWh | MJ electricity |  |
 | `calc_process_mass_balance` | each foreground process | imbalance = mass inputs - saleable product - separately identified waste and other outputs - closing inventory change；保留带符号结果和解释。 | 调湿投入质量；产出质量；库存变化 | 过程质量平衡记录 | `eu-textiles-bat-2022` |
 | `calc_route_yield` | warp_weave and wet_processing | route_yield = saleable conditioned output mass / conditioned material input mass；按过程和已声明水分基准分别计算。 | 调湿材料投入；调湿可销售产出 | 过程收率 |  |
+| `calc_route_output` | 参考数量与路线选择 | 织造后放行取 `woven_silk_fabric_output`，经过边界内湿处理后放行取 `finished_woven_silk_fabric_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

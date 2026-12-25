@@ -1319,6 +1319,15 @@ dataset_production:
       output: "net external waste and transparent internal-loop record"
       source_ids:
         - ghg-protocol-product-standard-2011
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reference_identity
       applies_to: "reference flow"
@@ -1441,7 +1450,7 @@ data_sources:
     used_for: "LCA and LCI scope, inventory completeness, allocation, interpretation, reporting, and review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4025d1cba81dd0a47ca9d29ecb0b5340ad621dbd0e7a08986f08d6cbb58c8f3a"
+  source_sha256: "sha256:cb7719113c7324ae17885400295d936d62832e5557fb1af28db745623f66cd13"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6605"
@@ -1540,16 +1549,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62563"
+    - unit_id: "normative_62860"
       family: "validation"
       span:
         start:
-          offset: 62563
-          line: 1025
+          offset: 62860
+          line: 1024
           column: 1
         end:
-          offset: 65811
-          line: 1040
+          offset: 66108
+          line: 1039
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | foreground_dataset_conformance | The reference output shall be exactly 1 kg net product using Sandwich Cookie `80a32a82-0f7d-4112-a92e-5adcc89f1db3`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass shall be excluded. | `iso-14044-2006`; `environdec-pcr-2025-03` |\n| `validate_required_qualifiers` | foreground_dataset_conformance | Product subtype, shell formulation and geometry, filling type and fraction, moisture or water activity, count-to-mass basis, packaging, rework policy, technology, geography, period, and market state shall be declared. | `eu-jrc-fdm-bref-2019` |\n| `validate_representative_route` | foreground_dataset_conformance | The dataset shall demonstrate the ambient-stable cream-filled sandwich sweet-biscuit route; a materially different gingerbread, wafer, frozen, chilled, or unfilled route fails product-specific conformance. | `eu-jrc-fdm-bref-2019` |\n| `validate_process_coverage` | foreground_dataset_conformance | Every `required` process shall have foreground records or a documented, reviewable not-applicable finding; required material and energy flows shall not be silently omitted. | `eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012` |\n| `validate_mass_balance` | foreground_dataset_conformance | Ingredient, dough, shell, filling, packaged-product, rework, waste, sample, and documented evaporation records shall reconcile within a site-declared tolerance; exceptions shall be investigated and disclosed. | `iso-14044-2006`; `eu-jrc-fdm-bref-2019` |\n| `validate_energy_completeness` | foreground_dataset_conformance | Electricity and each thermal-energy carrier shall be reported separately; direct oven fuel use, process energy, and shared utilities shall reconcile to meters or purchases without double counting. | `us-epa-energy-star-baking-2012`; `eu-jrc-fdm-bref-2019` |\n| `validate_losses_and_treatment` | foreground_dataset_conformance | Internal rework, external food waste, packaging scrap, wastewater, and each destination shall be distinguished; no external credit may be assigned without a declared co-product or recycling method. | `ghg-protocol-product-standard-2011`; `eu-jrc-fdm-bref-2019` |\n| `validate_allocation` | foreground_dataset_conformance | Allocation shall first be avoided; any unavoidable physical or fallback allocation shall identify the driver, values, causal justification, and sensitivity or limitation. | `ghg-protocol-product-standard-2011`; `iso-14044-2006` |\n| `validate_upstream_links` | foreground_dataset_conformance | Every purchased material, energy, water, packaging, and treatment flow shall link to an upstream dataset or carry an explicit data gap; same-category inputs shall not be silently expanded or omitted. | `iso-14044-2006`; `environdec-pcr-2025-03` |\n| `validate_provisional_ranges` | foreground_dataset_conformance | A foreground value outside a screening range triggers review rather than automatic rejection; every `reasoned_estimate` remains provisional and cannot become publication-critical evidence without review. | `iso-14044-2006` |\n\n"
       headings:
@@ -1568,12 +1577,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62563
-              line: 1025
+              offset: 62860
+              line: 1024
               column: 1
             end:
-              offset: 62585
-              line: 1025
+              offset: 62882
+              line: 1024
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1774,132 +1783,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 62658
-          line: 1029
+          offset: 62955
+          line: 1028
           column: 1
         end:
-          offset: 63031
-          line: 1029
+          offset: 63328
+          line: 1028
           column: 374
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 63032
-          line: 1030
+          offset: 63329
+          line: 1029
           column: 1
         end:
-          offset: 63344
-          line: 1030
+          offset: 63641
+          line: 1029
           column: 313
     - pointer: "/validation_rules/2"
       rule_id: "validate_representative_route"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 63345
-          line: 1031
+          offset: 63642
+          line: 1030
           column: 1
         end:
-          offset: 63646
-          line: 1031
+          offset: 63943
+          line: 1030
           column: 302
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 63647
-          line: 1032
+          offset: 63944
+          line: 1031
           column: 1
         end:
-          offset: 63945
-          line: 1032
+          offset: 64242
+          line: 1031
           column: 299
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 63946
-          line: 1033
+          offset: 64243
+          line: 1032
           column: 1
         end:
-          offset: 64260
-          line: 1033
+          offset: 64557
+          line: 1032
           column: 315
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 64261
-          line: 1034
+          offset: 64558
+          line: 1033
           column: 1
         end:
-          offset: 64586
-          line: 1034
+          offset: 64883
+          line: 1033
           column: 326
     - pointer: "/validation_rules/6"
       rule_id: "validate_losses_and_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 64587
-          line: 1035
+          offset: 64884
+          line: 1034
           column: 1
         end:
-          offset: 64918
-          line: 1035
+          offset: 65215
+          line: 1034
           column: 332
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 64919
-          line: 1036
+          offset: 65216
+          line: 1035
           column: 1
         end:
-          offset: 65207
-          line: 1036
+          offset: 65504
+          line: 1035
           column: 289
     - pointer: "/validation_rules/8"
       rule_id: "validate_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 65208
-          line: 1037
+          offset: 65505
+          line: 1036
           column: 1
         end:
-          offset: 65517
-          line: 1037
+          offset: 65814
+          line: 1036
           column: 310
     - pointer: "/validation_rules/9"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 65518
-          line: 1038
+          offset: 65815
+          line: 1037
           column: 1
         end:
-          offset: 65809
-          line: 1038
+          offset: 66106
+          line: 1037
           column: 292
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1940,15 +1949,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62563"
+      unit_id: "normative_62860"
       source_span:
         start:
-          offset: 62563
-          line: 1025
+          offset: 62860
+          line: 1024
           column: 1
         end:
-          offset: 62585
-          line: 1025
+          offset: 62882
+          line: 1024
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1957,5 +1966,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4025d1cba81dd0a47ca9d29ecb0b5340ad621dbd0e7a08986f08d6cbb58c8f3a"
-  generated_content_sha256: "sha256:d6e4aecefb1c32f6c44c5ecd2468e7e7f630f73b87b97122af66150b30b73b64"
+    sha256: "sha256:cb7719113c7324ae17885400295d936d62832e5557fb1af28db745623f66cd13"
+  generated_content_sha256: "sha256:2df6b55515097c81cb86c7e5f469cdbd21936c25d6e3d9d32009e974f270dd39"

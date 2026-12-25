@@ -1003,6 +1003,15 @@ dataset_production:
       output: "mass-balance difference and reconciliation ratio"
       source_ids:
         - us-epa-fabricated-metal-sector-notebook-1995
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1096,7 +1105,7 @@ data_sources:
     used_for: "Functional unit, reference-flow normalization, system boundary, company-specific data, data quality and allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2014078f1f7d464c11daed65e650d8be8c3e4c94d2becee081c2aadba1c4a862"
+  source_sha256: "sha256:0d15157c2c7f12c5359a06512ea086306840deadf63e7b4c330ca45e58c55076"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7463"
@@ -1195,16 +1204,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47149"
+    - unit_id: "normative_47446"
       family: "validation"
       span:
         start:
-          offset: 47149
-          line: 710
+          offset: 47446
+          line: 709
           column: 1
         end:
-          offset: 49112
-          line: 723
+          offset: 49409
+          line: 722
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference product | Fail the data package if product family, principal metal, alloy, net mass, route, finish, component set, factory geography, packaging or service-life qualifier is missing. | `un-cpc-3-0-2025`; `ec-pef-method-2021` |\n| `validate_reference_amount` | reference flow | Confirm that the published reference output is exactly 1 kg net finished article and excludes all packaging mass. | `ec-pef-method-2021` |\n| `validate_inventory_identity` | every inventory row | Require one atomic selected flow with a confirmed UUID or an explicit unresolved identity finding; reject umbrella utilities, materials, wastes or emissions. |  |\n| `validate_process_coverage` | product route | Match every required process and each applicable conditional process to production records; record a justified not-applicable decision for omitted conditional stages. | `us-epa-fabricated-metal-sector-notebook-1995`; `ec-jrc-stm-bref-2006` |\n| `validate_metal_balance` | metal-bearing inventory | Investigate and disclose any unreconciled difference among input stock, net product, scrap, captured dust, direct release, stock change and retained intermediate mass. | `us-epa-fabricated-metal-sector-notebook-1995` |\n| `validate_utility_conversion` | electricity, gas and water | Recompute kWh-to-MJ, gas reference-condition and water volume-to-mass conversions from retained raw records. | `ec-pef-method-2021` |\n| `validate_waste_destination` | all waste outputs | Require measured mass, source process, composition qualifier and treatment or recycling destination for each concrete waste flow. | `ec-jrc-stm-bref-2006` |\n| `validate_ranges` | important quantitative flows | Treat the absence of two independent compatible sources as an unresolved range-evidence need; do not invent an acceptance range or use a single published case as a range. |  |\n\n"
       headings:
@@ -1223,12 +1232,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47149
-              line: 710
+              offset: 47446
+              line: 709
               column: 1
             end:
-              offset: 47171
-              line: 710
+              offset: 47468
+              line: 709
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1364,106 +1373,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 47244
-          line: 714
+          offset: 47541
+          line: 713
           column: 1
         end:
-          offset: 47503
-          line: 714
+          offset: 47800
+          line: 713
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 47504
-          line: 715
+          offset: 47801
+          line: 714
           column: 1
         end:
-          offset: 47691
-          line: 715
+          offset: 47988
+          line: 714
           column: 188
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 47692
-          line: 716
+          offset: 47989
+          line: 715
           column: 1
         end:
-          offset: 47910
-          line: 716
+          offset: 48207
+          line: 715
           column: 219
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 47911
-          line: 717
+          offset: 48208
+          line: 716
           column: 1
         end:
-          offset: 48200
-          line: 717
+          offset: 48497
+          line: 716
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validate_metal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 48201
-          line: 718
+          offset: 48498
+          line: 717
           column: 1
         end:
-          offset: 48474
-          line: 718
+          offset: 48771
+          line: 717
           column: 274
     - pointer: "/validation_rules/5"
       rule_id: "validate_utility_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 48475
-          line: 719
+          offset: 48772
+          line: 718
           column: 1
         end:
-          offset: 48671
-          line: 719
+          offset: 48968
+          line: 718
           column: 197
     - pointer: "/validation_rules/6"
       rule_id: "validate_waste_destination"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 48672
-          line: 720
+          offset: 48969
+          line: 719
           column: 1
         end:
-          offset: 48881
-          line: 720
+          offset: 49178
+          line: 719
           column: 210
     - pointer: "/validation_rules/7"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 48882
-          line: 721
+          offset: 49179
+          line: 720
           column: 1
         end:
-          offset: 49110
-          line: 721
+          offset: 49407
+          line: 720
           column: 229
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1504,15 +1513,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47149"
+      unit_id: "normative_47446"
       source_span:
         start:
-          offset: 47149
-          line: 710
+          offset: 47446
+          line: 709
           column: 1
         end:
-          offset: 47171
-          line: 710
+          offset: 47468
+          line: 709
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1521,5 +1530,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2014078f1f7d464c11daed65e650d8be8c3e4c94d2becee081c2aadba1c4a862"
-  generated_content_sha256: "sha256:eb82808aad6b532777590f003e135f76de92d49a0561a65730ab027192e1bbd9"
+    sha256: "sha256:0d15157c2c7f12c5359a06512ea086306840deadf63e7b4c330ca45e58c55076"
+  generated_content_sha256: "sha256:42692e20ef678cac4d477a1d67b6ba8f144da1e1dc37a67fb6a7e9a61382d1b5"

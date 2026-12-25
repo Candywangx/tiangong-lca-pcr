@@ -624,6 +624,15 @@ dataset_production:
       output: "Mass-balance gap and reconciliation statement"
       source_ids:
         - mpob-yung-2020-refining-lca
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference output"
@@ -718,7 +727,7 @@ data_sources:
     used_for: "Functional unit, physical-refining process decomposition, gate-to-gate boundary, inventory coverage, foreground collection practice, co-product allocation, quantitative benchmark context, data quality, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0243850e0759f5e8f32b39dc6708a98b68eaf47359846cdf76249410d13a5b06"
+  source_sha256: "sha256:7351bf39fbbaaab6ffc4cb5e108ea661e89e2712d167c083a451cbd5dbc7ade2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5600"
@@ -817,16 +826,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34115"
+    - unit_id: "normative_34399"
       family: "validation"
       span:
         start:
-          offset: 34115
-          line: 451
+          offset: 34399
+          line: 450
           column: 1
         end:
-          offset: 36535
-          line: 464
+          offset: 36819
+          line: 463
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference output must use Palm oil, refined `029b6008-a809-4d77-8612-47451f7c98fa`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and exactly 1,000 kg. | `codex-cxs-210-1999` |\n| `validate_required_qualifiers` | Dataset identity | All required qualifiers must be present and must identify the refining route, grade, specification, geography, time, bulk state, fractionation status, and allocation basis. | `codex-cxs-210-1999`; `mpob-yung-2020-refining-lca` |\n| `validate_route_inventory` | Process inventory | Physical refining must include degumming, bleaching, spent bleaching earth, deodorisation, PFAD, electricity, thermal energy, water, wastewater, and direct emissions; chemical refining must replace the FFA-removal and co-product rules with its documented caustic-neutralisation route. | `mpob-yung-2020-refining-lca` |\n| `validate_boundary_links` | System boundary | Upstream crude palm oil and every purchased input must have an upstream dataset or an explicit unresolved gap; fractionation and packaging must not be silently included in the reference process. | `mpob-yung-2020-refining-lca` |\n| `validate_mass_balance` | Material balance | The normalised material balance must include stock changes, rework, co-products, wastes, and documented measurement terms, and every unexplained gap must be reported as a finding. | `mpob-yung-2020-refining-lca` |\n| `validate_allocation` | Co-products | PFAD and any other marketable co-product must have documented status and allocation; economic allocation must use representative study-period evidence and must not copy a historical ratio without justification. | `mpob-yung-2020-refining-lca` |\n| `validate_foreground_evidence` | Data production | Every foreground-record or calculated value must link to its collection protocol and retained source evidence for the declared period. | `mpob-yung-2020-refining-lca` |\n| `validate_completeness` | Publication readiness | Validation must report accepted inputs, checks performed, checks skipped, findings, and completeness; missing identity, unresolved mass balance, missing required flow, unsupported allocation, or absent source record is an error or an inconclusive result. | `mpob-yung-2020-refining-lca` |\n\n"
       headings:
@@ -845,12 +854,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34115
-              line: 451
+              offset: 34399
+              line: 450
               column: 1
             end:
-              offset: 34137
-              line: 451
+              offset: 34421
+              line: 450
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1025,106 +1034,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34210
-          line: 455
+          offset: 34494
+          line: 454
           column: 1
         end:
-          offset: 34494
-          line: 455
+          offset: 34778
+          line: 454
           column: 285
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34495
-          line: 456
+          offset: 34779
+          line: 455
           column: 1
         end:
-          offset: 34777
-          line: 456
+          offset: 35061
+          line: 455
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34778
-          line: 457
+          offset: 35062
+          line: 456
           column: 1
         end:
-          offset: 35147
-          line: 457
+          offset: 35431
+          line: 456
           column: 370
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary_links"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 35148
-          line: 458
+          offset: 35432
+          line: 457
           column: 1
         end:
-          offset: 35424
-          line: 458
+          offset: 35708
+          line: 457
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 35425
-          line: 459
+          offset: 35709
+          line: 458
           column: 1
         end:
-          offset: 35685
-          line: 459
+          offset: 35969
+          line: 458
           column: 261
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 35686
-          line: 460
+          offset: 35970
+          line: 459
           column: 1
         end:
-          offset: 35970
-          line: 460
+          offset: 36254
+          line: 459
           column: 285
     - pointer: "/validation_rules/6"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 35971
-          line: 461
+          offset: 36255
+          line: 460
           column: 1
         end:
-          offset: 36192
-          line: 461
+          offset: 36476
+          line: 460
           column: 222
     - pointer: "/validation_rules/7"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 36193
-          line: 462
+          offset: 36477
+          line: 461
           column: 1
         end:
-          offset: 36533
-          line: 462
+          offset: 36817
+          line: 461
           column: 341
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1165,15 +1174,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34115"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34115
-          line: 451
+          offset: 34399
+          line: 450
           column: 1
         end:
-          offset: 34137
-          line: 451
+          offset: 34421
+          line: 450
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1182,5 +1191,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0243850e0759f5e8f32b39dc6708a98b68eaf47359846cdf76249410d13a5b06"
-  generated_content_sha256: "sha256:d151fd32131752720dba95c70853a2df64958418791050978d956ca228052809"
+    sha256: "sha256:7351bf39fbbaaab6ffc4cb5e108ea661e89e2712d167c083a451cbd5dbc7ade2"
+  generated_content_sha256: "sha256:7e5d1b7c8fa4c4da65f79150cc4f7041f0c6ba09e20d5b06b2381463cc4328b6"

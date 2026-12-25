@@ -616,8 +616,6 @@ Source basis — per 1 kg device entering end-of-life.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -643,6 +641,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_packaging_normalization` | Packaging | packaging kg per reference kg = packaging material mass / accepted device mass; reusable packaging mass is additionally divided by verified reuse count | packaging BOM and weights; device mass; reuse count | material-specific packaging kg per reference kg | epd-ies-pcr-2024-06 |
 | `calc_projector_replacements` | Projector use | replacement quantity = declared scenario count or observed maintenance count; retain rated and realized light-source life and do not derive replacements from rated life alone when observed records exist | service hours; rated and realized light-source life; maintenance records | replacement parts per reference kg and service life | cheung-projector-lca-2018; iec-62471-5-2015 |
 | `calc_family_average` | Product-family datasets | weighted amount = sum of model-specific amount multiplied by verified production share; aggregate only after monitor and projector strata remain separately reviewable | model results; production quantities; technology family | disclosed weighted family result | epd-ies-pcr-2024-06 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

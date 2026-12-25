@@ -473,7 +473,7 @@ process_inventory:
           flow_ref:
             uuid: "4125cc1c-d304-48b4-a701-f40a581df3c3"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output before optional packaging. Record net mass, moisture, milling degree, and broken-kernel fraction. Measurement basis — exactly 1 kg after normalization of the measured conforming output. Bulk rice uses bulk_milled_rice. For rice released after packaging use packaged_milled_rice on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "This is the quantitative reference output before optional packaging. Record net mass, moisture, milling degree, and broken-kernel fraction. Measurement basis — exactly 1 kg after normalization of the measured conforming output. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -932,6 +932,25 @@ dataset_production:
       source_ids:
         - iso-14044-lca-requirements
         - eu-2021-2279-environmental-footprint
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Bulk rice uses bulk_milled_rice. For rice released after packaging use packaged_milled_rice on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reference_identity
       applies_to: "Reference product"
@@ -1035,7 +1054,7 @@ data_sources:
     used_for: "Life-cycle data quality, verification, process subdivision, allocation disclosure, and downstream dataset use"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:69e0f40194c359bfbc29e163c9ef756716241da71fb246be0f6e1cf2ead9fcab"
+  source_sha256: "sha256:c076968edd3593da018863438ad9e4ae1e7a8a1dd20123c7d4e269b58d956302"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5503"
@@ -1086,15 +1105,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34277"
+    - unit_id: "normative_34082"
       family: "allocation"
       span:
         start:
-          offset: 34277
+          offset: 34082
           line: 649
           column: 1
         end:
-          offset: 36077
+          offset: 35882
           line: 659
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid_by_subdivision` | Milled rice, broken rice, bran or flour, husk, and other outputs | First avoid allocation by subdividing separately metered operations or by expanding the system only when the declared study method permits it; retain gross output quantities before any credit or allocation. | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |\n| `alloc_output_classification` | All non-reference outputs | Classify each output consistently as co-product, recovered material, waste, or elementary flow using its actual destination and market function; do not change classification only to obtain a preferred burden result. | `iso-14044-lca-requirements` |\n| `alloc_residual_hierarchy` | Multi-output milling when allocation cannot be avoided | Use a physical relationship that reflects the causal production relationship when justified; otherwise use economic allocation based on documented contemporaneous prices, and disclose method, period, geography, currency, moisture basis, and sensitivity. | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |\n| `alloc_waste_treatment` | Screenings, rejects, wastewater, captured dust, and packaging waste | Keep burdens of onsite handling and required treatment within the foreground system; any downstream recovery credit or burden shall follow the declared study method and shall not be double counted. | `iso-14044-lca-requirements` |\n| `alloc_balance_check` | Every allocated multi-output process | Allocation fractions shall sum to 1 within reported rounding precision, and unallocated gross mass and energy balances shall be retained for validation. | `iso-14044-lca-requirements` |\n\n"
@@ -1114,11 +1133,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34277
+              offset: 34082
               line: 649
               column: 1
             end:
-              offset: 34317
+              offset: 34122
               line: 649
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1134,15 +1153,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47246"
+    - unit_id: "normative_47843"
       family: "validation"
       span:
         start:
-          offset: 47246
+          offset: 47843
           line: 700
           column: 1
         end:
-          offset: 49816
+          offset: 50413
           line: 713
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Fail conformance if the reference product UUID, Mass UUID, unit-group UUID, reference unit, or reference amount differs from the declared reference-flow object without an approved PCR revision. | `iso-14044-lca-requirements` |\n| `val_required_qualifiers` | Dataset metadata | Fail conformance when any required qualifier is absent or when product and process records disagree on milling degree, moisture basis, broken-kernel treatment, parboiling route, or packaging state. | `fao-rice-human-nutrition-postharvest`; `fao-grain-postharvest-rice-milling` |\n| `val_process_coverage` | Process inventory | Require every `required` process and require an applicability decision for every `conditional` process; an included branch shall carry its inputs, outputs, utilities, wastes, and direct emissions. | `fao-prevention-postharvest-losses-rice-milling` |\n| `val_material_balance` | Each foreground process and aggregate facility balance | Calculate and report the mass-balance gap on consistent moisture bases; investigate unexplained gaps against a documented site tolerance and do not force the balance by altering the reference output. | `iso-14044-lca-requirements` |\n| `val_allocation` | Multi-output process | Verify output classification, avoidance rationale, allocation driver, source period, allocation fractions summing to 1 within reported rounding precision, and sensitivity when an alternative method could materially change results. | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |\n| `val_energy_water_reconciliation` | Electricity, fuel, water, steam, and wastewater | Reconcile meters, invoices, stocks, and production periods; disclose shared-utility allocation and prevent onsite husk use or recovered water from being netted invisibly. | `iso-14044-lca-requirements` |\n| `val_qa_guardrails` | Inventory ranges | A value outside a QA guardrail triggers documented review of measurement, normalization, route, moisture basis, and source applicability; it shall not be clipped to the guardrail or replaced automatically. | `fao-grain-postharvest-rice-milling` |\n| `val_source_and_estimate_status` | Evidence register | Verify that every cited source id resolves in Data Sources and every provisional numerical range is labelled `reasoned_estimate` with `qa_guardrail`; fail publication review if a publication-critical estimate remains unreviewed. | `eu-2021-2279-environmental-footprint` |\n\n"
@@ -1162,11 +1181,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47246
+              offset: 47843
               line: 700
               column: 1
             end:
-              offset: 47268
+              offset: 47865
               line: 700
               column: 23
           text: "## 9. Validation Rules"
@@ -1251,170 +1270,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 34390
+          offset: 34195
           line: 653
           column: 1
         end:
-          offset: 34769
+          offset: 34574
           line: 653
           column: 380
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_output_classification"
       identity_kind: "explicit"
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 34770
+          offset: 34575
           line: 654
           column: 1
         end:
-          offset: 35080
+          offset: 34885
           line: 654
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_residual_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 35081
+          offset: 34886
           line: 655
           column: 1
         end:
-          offset: 35495
+          offset: 35300
           line: 655
           column: 415
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 35496
+          offset: 35301
           line: 656
           column: 1
         end:
-          offset: 35824
+          offset: 35629
           line: 656
           column: 329
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_balance_check"
       identity_kind: "explicit"
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 35825
+          offset: 35630
           line: 657
           column: 1
         end:
-          offset: 36075
+          offset: 35880
           line: 657
           column: 251
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 47341
+          offset: 47938
           line: 704
           column: 1
         end:
-          offset: 47613
+          offset: 48210
           line: 704
           column: 273
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 47614
+          offset: 48211
           line: 705
           column: 1
         end:
-          offset: 47941
+          offset: 48538
           line: 705
           column: 328
     - pointer: "/validation_rules/2"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 47942
+          offset: 48539
           line: 706
           column: 1
         end:
-          offset: 48238
+          offset: 48835
           line: 706
           column: 297
     - pointer: "/validation_rules/3"
       rule_id: "val_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 48239
+          offset: 48836
           line: 707
           column: 1
         end:
-          offset: 48555
+          offset: 49152
           line: 707
           column: 317
     - pointer: "/validation_rules/4"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 48556
+          offset: 49153
           line: 708
           column: 1
         end:
-          offset: 48903
+          offset: 49500
           line: 708
           column: 348
     - pointer: "/validation_rules/5"
       rule_id: "val_energy_water_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 48904
+          offset: 49501
           line: 709
           column: 1
         end:
-          offset: 49195
+          offset: 49792
           line: 709
           column: 292
     - pointer: "/validation_rules/6"
       rule_id: "val_qa_guardrails"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 49196
+          offset: 49793
           line: 710
           column: 1
         end:
-          offset: 49485
+          offset: 50082
           line: 710
           column: 290
     - pointer: "/validation_rules/7"
       rule_id: "val_source_and_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 49486
+          offset: 50083
           line: 711
           column: 1
         end:
-          offset: 49814
+          offset: 50411
           line: 711
           column: 329
   diagnostics:
@@ -1444,26 +1463,26 @@ normative_context:
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34277"
+      unit_id: "normative_34082"
       source_span:
         start:
-          offset: 34277
+          offset: 34082
           line: 649
           column: 1
         end:
-          offset: 34317
+          offset: 34122
           line: 649
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47246"
+      unit_id: "normative_47843"
       source_span:
         start:
-          offset: 47246
+          offset: 47843
           line: 700
           column: 1
         end:
-          offset: 47268
+          offset: 47865
           line: 700
           column: 23
 projection_metadata:
@@ -1473,5 +1492,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:69e0f40194c359bfbc29e163c9ef756716241da71fb246be0f6e1cf2ead9fcab"
-  generated_content_sha256: "sha256:229ad784c69a3c15b332290283244cc282bc4f9317772b2951f1bd15df5414db"
+    sha256: "sha256:c076968edd3593da018863438ad9e4ae1e7a8a1dd20123c7d4e269b58d956302"
+  generated_content_sha256: "sha256:a0e95e6ead8c9e7212c676f298ab7db6d9eb7dc867e972a886d3200ec272c668"

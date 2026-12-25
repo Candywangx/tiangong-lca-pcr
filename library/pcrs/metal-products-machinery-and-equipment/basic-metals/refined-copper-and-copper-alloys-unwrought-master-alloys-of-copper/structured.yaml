@@ -1017,6 +1017,15 @@ dataset_production:
       output: "kg release per pollutant and discharge point"
       source_ids:
         - eu-jrc-nfm-bref-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all route outputs"
@@ -1119,7 +1128,7 @@ data_sources:
     used_for: "Copper cathode route coverage, cradle-to-gate boundary, 1,000 kg functional unit, primary and secondary data collection, co-product identities, and co-product treatment alternatives"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9025aaa7b848b3c5507bb71bee57c8cfff619206c60ee46b7fd9d08e57cef285"
+  source_sha256: "sha256:db09c82d5fe34d971672985d9ba101d5e501547b9eb78e68999f8fedb3d77db6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6598"
@@ -1218,16 +1227,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55957"
+    - unit_id: "normative_56241"
       family: "validation"
       span:
         start:
-          offset: 55957
-          line: 742
+          offset: 56241
+          line: 741
           column: 1
         end:
-          offset: 58295
-          line: 755
+          offset: 58579
+          line: 754
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail if the product is not a refined copper, unwrought copper alloy, or copper master alloy, or if grade/composition, unwrought form, route, producer gate, and reference period are missing. | `unsd-cpc-3-0`; `epd-pcr-2023-01-v2-0-1` |\n| `validate_reference_mass` | Reference amount | Fail unless the net conforming reference product is exactly 1,000 kg on the Mass property and packaging and internal returns are excluded from that mass. | `epd-pcr-2023-01-v2-0-1`; `ica-copper-environmental-profile-2018` |\n| `validate_route_processes` | Process map | Fail if a route-relevant recovery, refining, alloying, master-alloy, product-forming, abatement, or residue-management operation is omitted without an upstream dataset or explicit exclusion rationale. | `eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018` |\n| `validate_feed_status` | Primary and secondary feed | Fail if feed identity, mass basis, composition, product/waste status, origin, or internal-return treatment is missing or inconsistent across receipt and process transfer records. | `epd-pcr-2023-01-v2-0-1`; `eu-jrc-nfm-bref-2017` |\n| `validate_balance` | Material and element balances | Fail if material and copper or declared alloying-element balances are absent, use unmatched periods, or contain an unexplained closure difference hidden as an unspecified loss. | `eu-jrc-nfm-bref-2017` |\n| `validate_direct_releases` | Air and water inventory | Fail if controlled streams are counted both before and after treatment, or if a calculated release lacks matched concentration, flow, duration, units, and detection-limit treatment. | `eu-jrc-nfm-bref-2017` |\n| `validate_coproduct_allocation` | Co-products and shared operations | Fail if a co-product is omitted, an internal return is credited as a co-product, or an allocation/substitution method lacks a separation point, rationale, representative period, and reproducible calculation. | `ica-copper-environmental-profile-2018`; `epd-pcr-2023-01-v2-0-1` |\n| `validate_data_coverage` | Foreground period | Fail if temporal, facility, route, or product-grade coverage is not reported, or if missing data and proxies are not disclosed. | `epd-pcr-2023-01-v2-0-1` |\n\n"
       headings:
@@ -1246,12 +1255,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55957
-              line: 742
+              offset: 56241
+              line: 741
               column: 1
             end:
-              offset: 55979
-              line: 742
+              offset: 56263
+              line: 741
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1400,106 +1409,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 56052
-          line: 746
+          offset: 56336
+          line: 745
           column: 1
         end:
-          offset: 56337
-          line: 746
+          offset: 56621
+          line: 745
           column: 286
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 56338
-          line: 747
+          offset: 56622
+          line: 746
           column: 1
         end:
-          offset: 56610
-          line: 747
+          offset: 56894
+          line: 746
           column: 273
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 56611
-          line: 748
+          offset: 56895
+          line: 747
           column: 1
         end:
-          offset: 56924
-          line: 748
+          offset: 57208
+          line: 747
           column: 314
     - pointer: "/validation_rules/3"
       rule_id: "validate_feed_status"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 56925
-          line: 749
+          offset: 57209
+          line: 748
           column: 1
         end:
-          offset: 57212
-          line: 749
+          offset: 57496
+          line: 748
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 57213
-          line: 750
+          offset: 57497
+          line: 749
           column: 1
         end:
-          offset: 57471
-          line: 750
+          offset: 57755
+          line: 749
           column: 259
     - pointer: "/validation_rules/5"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 57472
-          line: 751
+          offset: 57756
+          line: 750
           column: 1
         end:
-          offset: 57737
-          line: 751
+          offset: 58021
+          line: 750
           column: 266
     - pointer: "/validation_rules/6"
       rule_id: "validate_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 57738
-          line: 752
+          offset: 58022
+          line: 751
           column: 1
         end:
-          offset: 58087
-          line: 752
+          offset: 58371
+          line: 751
           column: 350
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 58088
-          line: 753
+          offset: 58372
+          line: 752
           column: 1
         end:
-          offset: 58293
-          line: 753
+          offset: 58577
+          line: 752
           column: 206
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1540,15 +1549,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55957"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 55957
-          line: 742
+          offset: 56241
+          line: 741
           column: 1
         end:
-          offset: 55979
-          line: 742
+          offset: 56263
+          line: 741
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1557,5 +1566,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9025aaa7b848b3c5507bb71bee57c8cfff619206c60ee46b7fd9d08e57cef285"
-  generated_content_sha256: "sha256:5a5c47c92975e267bc98aeb1ad666bf41a37d0c2f3565926103ab502332c1440"
+    sha256: "sha256:db09c82d5fe34d971672985d9ba101d5e501547b9eb78e68999f8fedb3d77db6"
+  generated_content_sha256: "sha256:9002b6d6d60e3e1addcafbf38e8449f735a114257ae597bf3321b8326f48dcd8"

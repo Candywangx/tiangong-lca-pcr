@@ -427,8 +427,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -450,6 +448,7 @@ sync_with: pcr.en-US.md
 | `normalize_to_reference_mass` | 全部采集清单行 | 归一化数量 = 采集的过程或批次数量 / 合格最终织物质量 | 采集数量；合格最终织物质量 | 每 1 kg 合格最终织物的数量 | `iso-14044-2006` |
 | `fabric_mass_from_area` | 按面积或长度记录的批次 | 织物质量 = 合格长度 × 合格幅宽 × 批次特定单位面积质量 | 合格长度；合格幅宽；实测单位面积质量 | 合格织物质量 | `iso-14044-2006` |
 | `process_mass_reconciliation` | 纱线准备、织造和整理 | 将实测产品输入与合格产品输出、单独计量的废物、在制品和有记录的库存变化核对；调查未解释余量，不得强行闭合。 | 输入质量；输出质量；废物质量；在制品；库存变化 | 过程质量平衡发现 | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

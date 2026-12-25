@@ -816,8 +816,6 @@ Record particulate matter released by sole or upper buffing after subtracting du
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-Divide the attributable total by the number of accepted units of the same declared configuration. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -842,6 +840,7 @@ Divide the attributable total by the number of accepted units of the same declar
 | `calc_water_balance` | cooling-water systems | `balance difference = make-up water - discharge - evaporation - water retained in output`; recirculated water is memorandum information only. | make-up; discharge; evaporation estimate; retained water | water-balance closure | `eu-pef-method-2021` |
 | `calc_voc_mass_balance` | adhesive and primer use | `VOC to air = solvent-containing input - solvent in product - captured solvent waste - solvent sent to wastewater`; use direct measurement when available. | chemical consumption and solvent fraction; captured waste; wastewater | NMVOC emission by chemical route | `eu-ecolabel-footwear-2016` |
 | `calc_packaging_mass` | each sales-packaging component | `packaging mass = unit mass × net consumed count`; keep damaged items in consumption and waste records. | unit mass; issued, returned, and damaged counts | packaging input per conforming pair | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 Item(s) reference flow |  |
 
 ### Data Quality Requirements
 

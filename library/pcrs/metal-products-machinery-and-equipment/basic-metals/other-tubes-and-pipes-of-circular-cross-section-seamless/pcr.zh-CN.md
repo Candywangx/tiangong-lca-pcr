@@ -212,7 +212,7 @@ status: candidate
 
 计量依据　实测合格净输出质量。
 
-热加工后直接销售的管材取 `reference_product`。继续加工时按实际末道工序，单独热处理后取 `ht_finished_tube`，冷精整后取 `cf_finished_tube`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：其他圆形截面无缝钢管；UUID 未解决
 - 流属性/单位：Mass / kg
@@ -564,8 +564,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -594,6 +592,8 @@ status: candidate
 | `calc_oil_consumed` | 热轧油和冷轧油投入 | 耗油质量 = 发出油量 - 退回未用油量；同一过程中循环使用的油不得作为新投入 | 仓储发放；未用退回；批次输出 | 每过程输出基准的 kg 油 |  |
 | `calc_furnace_pollutant_mass` | 直接炉窑 CO2 和氮氧化物 | 使用场址批准的燃料碳平衡，或浓度 × 干烟气流量 × 运行时间方法；记录单位、含氧修正、湿度基准和过程分配 | 燃料和烟气记录 | 每过程输出基准的 kg 污染物 | `ec-jrc-fmp-bref-2022` |
 | `calc_process_mass_balance` | 每个过程 | 核对钢管或钢坯投入质量、合格钢管输出、分流废钢、适用时的氧化铁皮以及有记录的库存变化；调查无法解释的差额，不得强制闭合 | 材料称量记录；废物记录；库存变化 | 有记录的质量平衡闭合 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 热加工后直接销售的管材取 `reference_product`。继续加工时按实际末道工序，单独热处理后取 `ht_finished_tube`，冷精整后取 `cf_finished_tube`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

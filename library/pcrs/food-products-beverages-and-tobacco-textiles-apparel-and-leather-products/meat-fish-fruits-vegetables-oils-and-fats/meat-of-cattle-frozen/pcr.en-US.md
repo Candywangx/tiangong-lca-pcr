@@ -818,8 +818,6 @@ Source basis — per kg-month of frozen meat stored, then normalized to actual d
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -845,6 +843,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_storage_energy` | frozen storage | allocated storage electricity = interval electricity × documented lot allocation share; lot result = sum allocated electricity over entry-to-exit intervals | interval electricity; lot mass; occupied capacity; entry and exit time | kWh per stored lot and kWh/(kg·month) | `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991` |
 | `calc_revenue_share` | shared slaughter and preparation burdens | revenue share_i = quantity_i × representative net price_i / sum(quantity_j × representative net price_j) for all revenue-generating co-products j | product quantities; net prices; currency and period | allocation share by product | `fao-leap-large-ruminants-2016` |
 | `calc_mass_balance` | each process and full foreground | mass-balance gap = total measured inputs - total measured product outputs - total measured waste outputs - documented inventory change; investigate rather than force-close material gaps | inputs; outputs; wastes; inventory change | absolute and relative mass-balance gap | `fao-leap-large-ruminants-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

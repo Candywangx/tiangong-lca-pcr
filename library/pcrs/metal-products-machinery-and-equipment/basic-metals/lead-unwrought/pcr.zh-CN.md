@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How long or cycle | 一个生产批次或报告期产出；不表示使用阶段服务寿命 |
 | reference_flow_link | `primary_lead_product` |
 
-以精矿为主要原料时取 `primary_lead_product`，以废铅或铅碎料为主要原料时取 `secondary_lead_product`。保留声明的原料配比。
+单一路线以精矿为主要原料时取 `primary_lead_product`，以废铅或铅碎料为主要原料时取 `secondary_lead_product`。实测混合生产保留实际投料组成，按第 8 节 `calc_route_output` 核对放行批次。
 
 沿用所选产出的产品身份。
 
@@ -254,7 +254,7 @@ sync_with: pcr.en-US.md
 
 计量依据　按计量的净可销售产出归一化后为 1 kg。
 
-按第 3 节声明的主要原料确定产出。精矿冶炼取 `primary_lead_product`，再生冶炼取 `secondary_lead_product`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：粗铅 `063889a6-fcdf-48f8-a229-992a07bc2b0a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
@@ -719,6 +719,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_emission_mass` | 直接 SO2、铅和颗粒物 | 源释放量 = 浓度 × 干烟气流量 × 运行时间，仅按有文件支持的参考条件转换进行调整；汇总排气筒源和单独量化的无组织源 | 监测数据；烟气流量；持续时间；参考条件 | 污染物释放质量 | `us-epa-ap42-primary-lead-1995`; `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017` |
 | `calc_carbon_balance` | 无连续 CO2 质量监测时的直接化石源 CO2 | 采用有文件支持的碳平衡，将场址特定化石碳消耗及保留在产品/残余物中的实测碳转换为直接化石源 CO2；未经来源审查不得采用通用排放因子。 | 燃料和焦炭碳；保留碳；实测烟气信息 | 直接化石源 CO2 质量 |  |
 | `calc_mass_balance` | 每条路线 | 质量平衡闭合率 =（已识别外部输出 + 直接质量释放 + 库存变化）/ 已识别外部投入；报告未核算质量并调查重大差异，不得强行闭合。 | 物料投入；产品；废物；排放；期初和期末库存 | 路线质量平衡证据 |  |
+| `calc_route_output` | 参考数量与路线选择 | 原生生产取 primary_lead_product，再生生产取 secondary_lead_product。对有实测记录的混合生产场址，在记录允许时优先分开核算两条路线，共用负荷按第 7 节处理。汇总时将归属交换量与同期同批次的实测可售铅净质量对应，在 calc_reference_normalization 中仅用该质量归一化一次。每个放行批次只计一次，混合投料批次同样适用。不得用投料比例代替产出比例。 | 声明路线；分批实测产出；归属交换量；共用负荷记录 | 归一化采用的实测可售铅净质量 |  |
 
 ### 数据质量要求
 

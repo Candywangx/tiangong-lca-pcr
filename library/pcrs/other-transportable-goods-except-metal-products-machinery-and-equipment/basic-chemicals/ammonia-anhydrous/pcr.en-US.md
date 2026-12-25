@@ -633,8 +633,6 @@ Record uncaptured, bypassed, vented, transport-loss, and storage-loss CO2 as emi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -665,6 +663,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_capture_balance` | carbon dioxide handling | Generated CO2 = vented or emitted CO2 + CO2 exported for use + CO2 delivered to verified storage + inventory change + documented handling losses. Separation alone is not storage. | generated, separated, exported, used, injected, leaked, vented, and inventory records | carbon-capture balance and disposition shares | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_allocation_closure` | multi-output processes | Allocated burdens across ammonia and co-products must equal the unallocated process total for every inventory row after subdivision and internal-use reconciliation. | unallocated inventory; co-product quantities; allocation keys | allocated inventory and closure difference | `eu-cbam-2023-1773` |
 | `calc_storage_balance` | product conditioning and storage | Opening inventory + receipts + production = deliveries + closing inventory + recovered exports + measured releases + unexplained difference; investigate rather than silently allocate unexplained difference. | tank inventory; receipts; production; deliveries; recovery; release logs | storage mass balance and loss quantity | `cdc-niosh-ammonia` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

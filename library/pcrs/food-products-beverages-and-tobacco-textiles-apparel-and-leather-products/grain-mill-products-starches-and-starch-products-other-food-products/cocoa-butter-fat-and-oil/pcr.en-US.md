@@ -563,8 +563,6 @@ Record substance-specific releases from deodorization, refining, heated storage,
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -587,6 +585,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_liquor_fat_check` | cocoa mass or liquor feed | compare measured or supplier-declared cocoa-butter fraction with 0.47–0.60 kg/kg only when CXS 141-1983 conformity is applicable; do not use that interval as a default recovery yield | cocoa liquor mass; cocoa-butter fraction; product conformity claim | composition QA finding | `codex-cxs-141-1983` |
 | `calc_solvent_balance` | solvent extraction route | solvent loss = opening stock + purchases − closing stock − recovered solvent − solvent in products − solvent in wastes; negative or unexplained results require reconciliation | solvent inventory, purchase, recovery, product-test, waste, and release records | kg solvent loss per kg product and closure finding | `codex-cxs-86-1981` |
 | `calc_allocation_share` | shared preparation and recovery burdens | calculate the cocoa-butter share using the disclosed subdivision and allocation hierarchy; allocated shares across co-products shall sum to one | sub-process records; output quantities; physical parameter or prices | allocation share by output | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

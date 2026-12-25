@@ -969,8 +969,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -991,6 +989,7 @@ sync_with: pcr.en-US.md
 | calc_direct_combustion_emissions | 现场天然气燃烧 | 优先采用污染物特定监测；否则针对每种污染物计算 `排放 = 实测燃料能量 × 有记录的设施特定排放因子`。 | 燃料能量；污染物特定因子，或实测浓度和烟气流量 | 每种污染物对应一项直接基本流 | `jrc-textiles-bref-2023` |
 | calc_shared_utility_allocation | 共用电力、蒸汽和燃料 | 优先使用直接分表；否则应用第 7 节选定的物理分配，并记录驱动因子和分母。 | 共用公共设施总量；过程特定物理驱动因子 | 分配给一个过程的公共设施数量 | `eu-pef-recommendation-2021-2279`、`pef-apparel-footwear-v3-1-2025` |
 | calc_bom_coverage | 最终产品组成 | 将物料清单与产品净质量核对；报告的 BOM 应覆盖至少 95% 的产品质量，并 100% 覆盖存在的主面料、里料、填充物和金属组件。 | 组件质量；产品净质量 | BOM 覆盖率和披露的遗漏 | `pef-apparel-footwear-v3-1-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

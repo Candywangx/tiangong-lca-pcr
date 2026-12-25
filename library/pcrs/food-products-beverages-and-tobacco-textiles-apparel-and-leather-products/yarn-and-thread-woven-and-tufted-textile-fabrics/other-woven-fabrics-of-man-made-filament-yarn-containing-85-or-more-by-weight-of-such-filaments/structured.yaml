@@ -1400,6 +1400,15 @@ dataset_production:
       output: "mass-balance residual and reconciliation statement"
       source_ids:
         - eu-textiles-bat-2022-2508
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and material inputs"
@@ -1497,7 +1506,7 @@ data_sources:
     used_for: "Functional-unit structure; life-cycle boundary; multifunctionality hierarchy; representativeness, verification, and data-quality disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a8fad3abf1bcea8196c4fbfb319127570cb43005a8a3cad5a4cbf6bb13709604"
+  source_sha256: "sha256:3ebcfca65bd1a19cdb97a45932a40bdf8ad92c96217a095418d81b453845eef1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6742"
@@ -1596,16 +1605,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_71977"
+    - unit_id: "normative_72274"
       family: "validation"
       span:
         start:
-          offset: 71977
-          line: 1198
+          offset: 72274
+          line: 1197
           column: 1
         end:
-          offset: 74423
-          line: 1212
+          offset: 74720
+          line: 1211
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_category_identity` | product identity | Fail validation if the product is not woven fabric, the man-made filament share is below 85% of textile-fibre mass, or a more specific excluded category governs the product. | unsd-cpc-3-0-2025 |\n| `val_reference_flow` | quantitative reference | Require exactly 1 kg net conforming fabric linked to product flow `6604db91-24a3-43c8-aeec-8384210e643f`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg; packaging mass must not be included. |  |\n| `val_qualifiers` | reference-flow metadata | Require every listed qualifier, including polymer/composition, weave, mass per area, width, treatment state, finish, conditioning basis, geography, period, and packaging inclusion. | eu-pef-2021-2279 |\n| `val_route_boundary` | process coverage | Require yarn preparation, weaving, inspection, and packing; require every conditional wet or finishing process actually used and a reason for each omitted conditional process. | eu-textiles-bat-2022-2508 |\n| `val_input_output_inventory` | foreground inventory | Require process-level material, chemical, water, energy, product, wastewater, direct-emission, recovered-material, and waste records relevant to the declared route, with no double counting between waste flows and elementary releases. | eu-textiles-bat-2022-2508 |\n| `val_mass_balance` | material consistency | Require a reproducible process and full-system mass balance; flag unexplained residuals for review rather than silently adjusting an input or output. | eu-textiles-bat-2022-2508 |\n| `val_allocation` | shared and multi-output processes | Require evidence that subdivision was attempted first and validate the selected physical or last-resort other allocation relationship, factors, period, and sensitivity. | eu-pef-2021-2279 |\n| `val_data_quality` | dataset fitness | Require traceable raw records, calibration or equivalent quality evidence, temporal coverage, site and technology representativeness, upstream dataset references, and explicit gap disclosure. | eu-pef-2021-2279; eu-textiles-bat-2022-2508 |\n| `val_source_traceability` | evidence-bearing rules | Require every cited source id to resolve in Data Sources and prohibit search summaries, authoring logs, and Tiangong lookup traces from being treated as external evidence. |  |\n\n"
       headings:
@@ -1624,12 +1633,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 71977
-              line: 1198
+              offset: 72274
+              line: 1197
               column: 1
             end:
-              offset: 71999
-              line: 1198
+              offset: 72296
+              line: 1197
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1778,119 +1787,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_category_identity"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 72072
-          line: 1202
+          offset: 72369
+          line: 1201
           column: 1
         end:
-          offset: 72314
-          line: 1202
+          offset: 72611
+          line: 1201
           column: 243
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 72315
-          line: 1203
+          offset: 72612
+          line: 1202
           column: 1
         end:
-          offset: 72616
-          line: 1203
+          offset: 72913
+          line: 1202
           column: 302
     - pointer: "/validation_rules/2"
       rule_id: "val_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 72617
-          line: 1204
+          offset: 72914
+          line: 1203
           column: 1
         end:
-          offset: 72865
-          line: 1204
+          offset: 73162
+          line: 1203
           column: 249
     - pointer: "/validation_rules/3"
       rule_id: "val_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 72866
-          line: 1205
+          offset: 73163
+          line: 1204
           column: 1
         end:
-          offset: 73115
-          line: 1205
+          offset: 73412
+          line: 1204
           column: 250
     - pointer: "/validation_rules/4"
       rule_id: "val_input_output_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 73116
-          line: 1206
+          offset: 73413
+          line: 1205
           column: 1
         end:
-          offset: 73435
-          line: 1206
+          offset: 73732
+          line: 1205
           column: 320
     - pointer: "/validation_rules/5"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 73436
-          line: 1207
+          offset: 73733
+          line: 1206
           column: 1
         end:
-          offset: 73661
-          line: 1207
+          offset: 73958
+          line: 1206
           column: 226
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 73662
-          line: 1208
+          offset: 73959
+          line: 1207
           column: 1
         end:
-          offset: 73908
-          line: 1208
+          offset: 74205
+          line: 1207
           column: 247
     - pointer: "/validation_rules/7"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 73909
-          line: 1209
+          offset: 74206
+          line: 1208
           column: 1
         end:
-          offset: 74189
-          line: 1209
+          offset: 74486
+          line: 1208
           column: 281
     - pointer: "/validation_rules/8"
       rule_id: "val_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 74190
-          line: 1210
+          offset: 74487
+          line: 1209
           column: 1
         end:
-          offset: 74421
-          line: 1210
+          offset: 74718
+          line: 1209
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1931,15 +1940,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_71977"
+      unit_id: "normative_72274"
       source_span:
         start:
-          offset: 71977
-          line: 1198
+          offset: 72274
+          line: 1197
           column: 1
         end:
-          offset: 71999
-          line: 1198
+          offset: 72296
+          line: 1197
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1948,5 +1957,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a8fad3abf1bcea8196c4fbfb319127570cb43005a8a3cad5a4cbf6bb13709604"
-  generated_content_sha256: "sha256:9fbe3650095d0524c4898ead877d51fa3eaf8a4768416e05b1523152c609b574"
+    sha256: "sha256:3ebcfca65bd1a19cdb97a45932a40bdf8ad92c96217a095418d81b453845eef1"
+  generated_content_sha256: "sha256:6109f3217064adeaab93b628d2a1a5b40e03ca0294dde23a7345a2716ea252b4"

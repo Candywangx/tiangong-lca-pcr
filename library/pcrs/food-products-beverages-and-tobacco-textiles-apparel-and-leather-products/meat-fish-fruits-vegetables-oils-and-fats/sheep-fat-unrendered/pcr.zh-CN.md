@@ -551,8 +551,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -580,6 +578,7 @@ sync_with: pcr.en-US.md
 | `calc_cold_energy` | `cold_conditioning` | 冷阶段能耗 = 直接计量能耗，或设备功率 × 实测运行时间并以有文件负载数据修正且与相关仪表核对；除以状态调节后产出质量并披露储存时长 | 仪表/设备读数；运行时间；状态调节后产出质量；储存时长 | 按能源载体记录的每 kg 状态调节产品能耗及时长 | eu-2019-2031-fdm-bat |
 | `calc_refrigerant_loss` | `cold_conditioning` | 各制冷剂排放 = 期初充注量 + 补充量 - 回收量 - 期末充注量，仅对有文件记录的转移调整；负值或不完整平衡为不确定 | 制冷剂充注、补充、回收和期末记录 | 按身份和代表期间记录的制冷剂排放 kg | eu-2019-2031-fdm-bat |
 | `calc_packaging_mass` | `packaging_dispatch` | 非重复使用包装质量 = 领用质量 - 退回未用质量；计数记录采用经核实件数乘经核实单件质量；排除可重复使用器具并单独报告 | 包装领用/退回、件数、单件质量、重复使用标志 | 每 kg 参考产品净质量的包装 kg | eu-2021-2279-pef |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

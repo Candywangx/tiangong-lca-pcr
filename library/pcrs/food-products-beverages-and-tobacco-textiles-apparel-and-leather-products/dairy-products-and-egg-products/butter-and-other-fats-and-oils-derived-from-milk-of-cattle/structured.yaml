@@ -2764,6 +2764,15 @@ dataset_production:
       output: "allocated residual burden and sensitivity result"
       source_ids:
         - fao-idf-dairy-lca-2010
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference flow and incoming dairy material"
@@ -2882,7 +2891,7 @@ data_sources:
     used_for: "Product-loss prevention, segregation of butter and cream residues, wastewater and waste destination records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ee494b7ec5eb39d900dc025b103b528002db0c6dfbdd5fc0abc0cce736ec08e8"
+  source_sha256: "sha256:accb93ed138e0183ffde7dbe8efcaca641f4341ca9921504fb85c77a264eaca8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6245"
@@ -2981,16 +2990,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_115605"
+    - unit_id: "normative_115902"
       family: "validation"
       span:
         start:
-          offset: 115605
-          line: 2268
+          offset: 115902
+          line: 2267
           column: 1
         end:
-          offset: 119112
-          line: 2282
+          offset: 119409
+          line: 2281
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | The dataset shall declare one covered product form, cattle-milk origin and all required qualifiers. The UUID `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc` is accepted only for anhydrous-milkfat or explicitly equivalent concentrated forms; ordinary butter requires a form-specific resolved UUID. | `codex-cxs-279-1971`; `codex-cxs-280-1973` |\n| `validation_reference_amount` | Quantitative reference | The net reference output shall equal exactly 1 kg on Mass property `93a60a56-a3c8-11da-a746-0800200b9a66` in kg from unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, excluding packaging. |  |\n| `validation_product_composition` | Finished product | Butter shall have at least 80% m/m milkfat, no more than 16% m/m water and no more than 2% m/m milk solids-not-fat. Anhydrous milkfat or anhydrous butter oil shall have at least 99.8% m/m milkfat and no more than 0.1% m/m water; other CXS 280 forms shall satisfy their applicable declared limits. | `codex-cxs-279-1971`; `codex-cxs-280-1973` |\n| `validation_process_selection` | Process map | `reception_and_cream_preparation` and `product_packaging_and_storage` shall be included, and at least one of `butter_manufacture` or `concentrated_milkfat_manufacture` shall be included consistently with the declared product form. | `tetrapak-butter-handbook`; `tetrapak-amf-handbook` |\n| `validation_mass_and_fat_closure` | Foreground process records | Each included process shall report mass-balance and milkfat-balance residuals with measurement uncertainty and an explanation for material residuals; balance closure shall not be fabricated by inserting an unmeasured loss. | `fao-dairy-accounting` |\n| `validation_inventory_coverage` | Foreground inventory | Require one atomic exchange card for each used or generated identity: cattle milk, cattle-milk cream, cattle-milk butter, process water, each named ingredient or processing aid, each CIP chemical, electricity, purchased steam, purchased hot water, natural gas, diesel, LPG, R717 make-up, R134a make-up, each named product and co-product, wastewater, each solid or packaging waste, carbon dioxide, nitrogen oxides, sulfur dioxide, PM2.5, R717 emission and R134a emission. A selector or combined flow name shall fail validation; a genuinely absent exchange shall be documented as non-applicable rather than represented by an aggregate card. | `fao-idf-dairy-lca-2010`; `codex-cxc-57-2004`; `tetrapak-dairy-effluent` |\n| `validation_collection_links` | Collected and calculated inventory rows | Every row with `collected_record` or `calculated_from_collection` evidence shall reference an implemented collection protocol, and every calculated row shall identify its calculation rule or reproducible worksheet. |  |\n| `validation_allocation` | Co-products and shared operations | Direct burdens shall be subdivided before allocation; residual allocation factors shall sum to 1, use one disclosed basis across the reporting period and include a sensitivity result when the method materially affects the product result. | `fao-idf-dairy-lca-2010` |\n| `validation_no_double_counting` | Utilities, recycle and upstream processes | Verify that purchased steam and boiler fuel, recycled water and fresh water, rework and new input, refrigerant loss assignments, and upstream dairy production are each counted once. | `fao-idf-dairy-lca-2010`; `fao-dairy-accounting` |\n\n"
       headings:
@@ -3009,12 +3018,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 115605
-              line: 2268
+              offset: 115902
+              line: 2267
               column: 1
             end:
-              offset: 115627
-              line: 2268
+              offset: 115924
+              line: 2267
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3163,119 +3172,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 115700
-          line: 2272
+          offset: 115997
+          line: 2271
           column: 1
         end:
-          offset: 116087
-          line: 2272
+          offset: 116384
+          line: 2271
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 116088
-          line: 2273
+          offset: 116385
+          line: 2272
           column: 1
         end:
-          offset: 116340
-          line: 2273
+          offset: 116637
+          line: 2272
           column: 253
     - pointer: "/validation_rules/2"
       rule_id: "validation_product_composition"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 116341
-          line: 2274
+          offset: 116638
+          line: 2273
           column: 1
         end:
-          offset: 116740
-          line: 2274
+          offset: 117037
+          line: 2273
           column: 400
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_selection"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 116741
-          line: 2275
+          offset: 117038
+          line: 2274
           column: 1
         end:
-          offset: 117076
-          line: 2275
+          offset: 117373
+          line: 2274
           column: 336
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_and_fat_closure"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 117077
-          line: 2276
+          offset: 117374
+          line: 2275
           column: 1
         end:
-          offset: 117393
-          line: 2276
+          offset: 117690
+          line: 2275
           column: 317
     - pointer: "/validation_rules/5"
       rule_id: "validation_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 117394
-          line: 2277
+          offset: 117691
+          line: 2276
           column: 1
         end:
-          offset: 118168
-          line: 2277
+          offset: 118465
+          line: 2276
           column: 775
     - pointer: "/validation_rules/6"
       rule_id: "validation_collection_links"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 118169
-          line: 2278
+          offset: 118466
+          line: 2277
           column: 1
         end:
-          offset: 118464
-          line: 2278
+          offset: 118761
+          line: 2277
           column: 296
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 118465
-          line: 2279
+          offset: 118762
+          line: 2278
           column: 1
         end:
-          offset: 118795
-          line: 2279
+          offset: 119092
+          line: 2278
           column: 331
     - pointer: "/validation_rules/8"
       rule_id: "validation_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 118796
-          line: 2280
+          offset: 119093
+          line: 2279
           column: 1
         end:
-          offset: 119110
-          line: 2280
+          offset: 119407
+          line: 2279
           column: 315
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -3316,15 +3325,15 @@ normative_context:
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_115605"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 115605
-          line: 2268
+          offset: 115902
+          line: 2267
           column: 1
         end:
-          offset: 115627
-          line: 2268
+          offset: 115924
+          line: 2267
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3333,5 +3342,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ee494b7ec5eb39d900dc025b103b528002db0c6dfbdd5fc0abc0cce736ec08e8"
-  generated_content_sha256: "sha256:20137b5f0ebbcecb5e297836d378c66d8b0d535019abc23ab52ebf7c9991558e"
+    sha256: "sha256:accb93ed138e0183ffde7dbe8efcaca641f4341ca9921504fb85c77a264eaca8"
+  generated_content_sha256: "sha256:365770d02031193a3d847463d1276f5489fb35511cef999b87082fa4a80b35c9"

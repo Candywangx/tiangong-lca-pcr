@@ -472,8 +472,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -498,6 +496,7 @@ sync_with: pcr.en-US.md
 | calculate_net_process_water | 湿加工 | 供水减实测返回同一过程的内部回用水；其他回用转移单独报告 | cp_process_water_record | 每 1 kg 湿加工输出的 kg 或 m3 净工艺水 | `eu-textiles-bat-2022` |
 | calculate_steam_heat | 蒸汽记录 | 优先采用直接热量测量；否则由实测蒸汽质量和已记录供汽/凝结水焓状态计算 | cp_steam_heat_record | 每 1 kg 湿加工输出的 MJ 交付工艺热 | `eu-textiles-bat-2022` |
 | calculate_active_chemical | 配制化学品 | 供货态质量乘记录的有效质量分数；保留两者且不得覆盖供货态清单交换 | cp_chemical_issue_record | 作为伴随计算的 kg 有效物质 | `roos-textile-chemicals-2018` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

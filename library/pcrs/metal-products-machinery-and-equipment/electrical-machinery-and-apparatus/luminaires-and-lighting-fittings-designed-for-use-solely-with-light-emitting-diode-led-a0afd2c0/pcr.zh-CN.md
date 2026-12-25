@@ -614,8 +614,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -645,6 +643,7 @@ sync_with: pcr.en-US.md
 | `calculate_use_electricity` | 下游使用情景 | 使用电力 = 各运行模式下完整灯具功率（kW）x 该模式记录或声明小时数之和；纳入必需驱动器、控制装置和控制部件，并声明参考控制设置 | `cp_test_performance`; `cp_use_maintenance` | 每声明配置或服务参考的 kWh | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |
 | `calculate_replacements` | 下游维护情景 | 根据有文件记录的部件寿命、可更换性和情景时长计算更换数量；把实际更换次数取整为完整事件；完整产品先报废时不计后续更换 | `cp_test_performance`; `cp_use_maintenance` | 更换部件数量、质量及相关清单 | `pep-ecopassport-psr-0014-2023` |
 | `reconcile_end_of_life` | 报废过程 | 收集投入质量 = 回收产品输出 + 处理残余物 + 实测直接质量排放，仅按有文件记录的库存变化调整 | `cp_end_of_life` | 质量平衡的处理清单 | `pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

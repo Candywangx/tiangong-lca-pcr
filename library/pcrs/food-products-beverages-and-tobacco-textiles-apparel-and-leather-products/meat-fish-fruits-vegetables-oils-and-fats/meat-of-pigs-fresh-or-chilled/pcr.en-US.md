@@ -237,7 +237,7 @@ This is the representative reference product from slaughter and dressing. Measur
 
 Measurement basis — normalize measured qualifying output to exactly 1,000 kg.
 
-Use `chilled_carcass` for chilled carcasses. When cutting or deboning determines the saleable form, use `fresh_chilled_pork_output` with its own bone and temperature specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Pig carcass, chilled `452e40cd-9178-4f2e-b248-18c81dd83f43`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -574,8 +574,6 @@ Record refrigerant loss and any direct emissions from the cutting and cold-stora
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -601,6 +599,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_refrigerant_loss` | refrigerant loss | annual loss = opening stock + purchases - closing stock - recovered quantity - documented disposal; allocate only the share serving included refrigeration | inventory and service-event fields | kg refrigerant loss per 1,000 kg product | `eu-bat-sa-2023` |
 | `calc_mass_balance` | slaughter and cutting batches | compare measured animal or meat inputs with reference product, co-products, wastes, wastewater-borne solids when measured, stock change and documented losses; investigate unexplained imbalance rather than forcing closure | all measured mass inputs and outputs; stock change | mass-balance residual and explanation | `mass-balance-identity` |
 | `calc_allocation_factors` | shared burdens | derive factors only after applying the allocation hierarchy; factors across included products must sum to 1 for each shared burden pool | subdivision data; physical relationship data; quantities; prices and price period where used | allocation factor by output and burden pool | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `chilled_carcass` for chilled carcasses. When cutting or deboning determines the saleable form, use `fresh_chilled_pork_output` with its own bone and temperature specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

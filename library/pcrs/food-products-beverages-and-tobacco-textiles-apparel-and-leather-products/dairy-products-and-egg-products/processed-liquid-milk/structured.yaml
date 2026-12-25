@@ -679,6 +679,15 @@ dataset_production:
       output: "kg refrigerant emitted by species"
       source_ids:
         - ifc-dairy-ehs-2007
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -797,7 +806,7 @@ data_sources:
     used_for: "Dairy life-cycle stages, primary and secondary data roles, data quality, and downstream boundary disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1391ddf60dfd1a1e692a5470a4921491d25a0c155fc5f3e56cfc6ed6fed86919"
+  source_sha256: "sha256:6e2bb15e318adae9ead2ac3bb334112f4a94ec28b41af64f8df9a3cf019b30f7"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6566"
@@ -896,16 +905,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38168"
+    - unit_id: "normative_38465"
       family: "validation"
       span:
         start:
-          offset: 38168
-          line: 497
+          offset: 38465
+          line: 496
           column: 1
         end:
-          offset: 41218
-          line: 513
+          offset: 41515
+          line: 512
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The reference output UUID, Mass flow-property UUID, Units of mass unit-group UUID, reference unit kg, and fixed amount 1 kg must exactly match section 3 and the output row. |  |\n| `validate_required_qualifiers` | dataset metadata | Reject an incomplete package when any required qualifier is absent, ambiguous, or inconsistent with the selected product flow and process route. | `unsd-cpc-22110` |\n| `validate_scope_exclusions` | product category | Reject raw milk, cream, concentrated or dried milk, sweetened, fermented, acidified, flavoured milk, and non-dairy alternatives from this PCR. | `unsd-cpc-22110` |\n| `validate_heat_treatment` | heat-treatment route | Require treatment route, time-temperature or equivalent validation, exception handling, applicable jurisdictional criterion, and lot release linkage; if EU criteria are claimed, verify them against Regulation (EC) No 853/2004. | `eu-reg-853-2004` |\n| `validate_mass_and_solids_closure` | milk processing | Flag unexplained imbalance in total milk mass or fat, protein, and total solids; the package must state closure, measurement uncertainty, stock change, and corrective action rather than forcing the balance. | `ifc-dairy-ehs-2007` |\n| `validate_energy_qa` | facility-level energy | For a facility where market milk is at least 80 percent of production, compare yearly specific delivered energy with 0.1 to 0.6 MWh per tonne of raw materials; values outside the indicative range require explanation, not automatic replacement. | `eu-fdm-bat-2019` |\n| `validate_wastewater_qa` | facility-level wastewater | For a facility where market milk is at least 80 percent of production, compare yearly specific process-wastewater discharge with 0.3 to 3.0 m3 per tonne of raw materials; values outside the indicative range require boundary and meter review. | `eu-fdm-bat-2019` |\n| `validate_coproduct_allocation` | standardisation and shared operations | Require co-product classification, direct assignment, allocation driver, factor totals, and sensitivity disclosure; allocation factors across outputs must sum to one for each shared burden. | `iso-14044-2006` |\n| `validate_waste_destinations` | waste and effluent | Every reject, residue, packaging scrap, wastewater, sludge, and recovered stream must have a quantity, classification, and destination without double counting recovery and disposal. | `ifc-dairy-ehs-2007` |\n| `validate_no_double_counting` | foreground and upstream datasets | Verify that dairy reception and processing are not simultaneously embedded in the upstream milk dataset and repeated in the foreground, and that rework is not recursively expanded twice. |  |\n| `validate_refrigerant_species` | refrigeration emissions | When refrigeration applies, require substance-specific inventory and elementary-flow identity; reject a generic refrigerant emission that obscures the actual species. | `ifc-dairy-ehs-2007` |\n\n"
       headings:
@@ -924,12 +933,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38168
-              line: 497
+              offset: 38465
+              line: 496
               column: 1
             end:
-              offset: 38190
-              line: 497
+              offset: 38487
+              line: 496
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1078,145 +1087,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 38263
-          line: 501
+          offset: 38560
+          line: 500
           column: 1
         end:
-          offset: 38491
-          line: 501
+          offset: 38788
+          line: 500
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 38492
-          line: 502
+          offset: 38789
+          line: 501
           column: 1
         end:
-          offset: 38711
-          line: 502
+          offset: 39008
+          line: 501
           column: 220
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 38712
-          line: 503
+          offset: 39009
+          line: 502
           column: 1
         end:
-          offset: 38926
-          line: 503
+          offset: 39223
+          line: 502
           column: 215
     - pointer: "/validation_rules/3"
       rule_id: "validate_heat_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 38927
-          line: 504
+          offset: 39224
+          line: 503
           column: 1
         end:
-          offset: 39228
-          line: 504
+          offset: 39525
+          line: 503
           column: 302
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_solids_closure"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 39229
-          line: 505
+          offset: 39526
+          line: 504
           column: 1
         end:
-          offset: 39517
-          line: 505
+          offset: 39814
+          line: 504
           column: 289
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_qa"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 39518
-          line: 506
+          offset: 39815
+          line: 505
           column: 1
         end:
-          offset: 39832
-          line: 506
+          offset: 40129
+          line: 505
           column: 315
     - pointer: "/validation_rules/6"
       rule_id: "validate_wastewater_qa"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 39833
-          line: 507
+          offset: 40130
+          line: 506
           column: 1
         end:
-          offset: 40153
-          line: 507
+          offset: 40450
+          line: 506
           column: 321
     - pointer: "/validation_rules/7"
       rule_id: "validate_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 40154
-          line: 508
+          offset: 40451
+          line: 507
           column: 1
         end:
-          offset: 40440
-          line: 508
+          offset: 40737
+          line: 507
           column: 287
     - pointer: "/validation_rules/8"
       rule_id: "validate_waste_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 40441
-          line: 509
+          offset: 40738
+          line: 508
           column: 1
         end:
-          offset: 40702
-          line: 509
+          offset: 40999
+          line: 508
           column: 262
     - pointer: "/validation_rules/9"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 40703
-          line: 510
+          offset: 41000
+          line: 509
           column: 1
         end:
-          offset: 40963
-          line: 510
+          offset: 41260
+          line: 509
           column: 261
     - pointer: "/validation_rules/10"
       rule_id: "validate_refrigerant_species"
       identity_kind: "explicit"
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 40964
-          line: 511
+          offset: 41261
+          line: 510
           column: 1
         end:
-          offset: 41216
-          line: 511
+          offset: 41513
+          line: 510
           column: 253
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1257,15 +1266,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38168"
+      unit_id: "normative_38465"
       source_span:
         start:
-          offset: 38168
-          line: 497
+          offset: 38465
+          line: 496
           column: 1
         end:
-          offset: 38190
-          line: 497
+          offset: 38487
+          line: 496
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1274,5 +1283,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1391ddf60dfd1a1e692a5470a4921491d25a0c155fc5f3e56cfc6ed6fed86919"
-  generated_content_sha256: "sha256:daf3a86041bb8766f14396eb798c8d3b306e1041668e002b198eae2b421a8599"
+    sha256: "sha256:6e2bb15e318adae9ead2ac3bb334112f4a94ec28b41af64f8df9a3cf019b30f7"
+  generated_content_sha256: "sha256:fe58bb0bceb9ec66db9c3941d932ffeea88fb481a49fb238daff2c852f4af72c"

@@ -467,8 +467,6 @@ Record the exact unrecovered substance released during decommissioning or treatm
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -490,6 +488,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calculate_use_energy` | each use mode | lifetime energy = power in kW multiplied by annual operating hours multiplied by service years; sum modes and state load assumptions | measured or declared power; annual hours; years | kWh per declared service life | `pep-psr-0005-2023` |
 | `calculate_replacements` | replacement apparatus and service materials | lifetime quantity = event quantity multiplied by declared event count; include replaced item treatment separately | event quantity; count; treatment | lifetime input and waste quantities | `pep-psr-0005-2023` |
 | `reconcile_end_of_life` | end-of-life scenario | retired input mass = recovered product + residual treatment + exact-substance release + disclosed stock or unclassified remainder | dismantling and recovery records | scenario mass balance | `pep-psr-0005-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

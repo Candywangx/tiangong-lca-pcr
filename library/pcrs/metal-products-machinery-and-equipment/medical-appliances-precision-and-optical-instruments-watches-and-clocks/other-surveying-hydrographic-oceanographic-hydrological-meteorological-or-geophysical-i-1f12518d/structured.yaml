@@ -701,6 +701,15 @@ dataset_production:
       output: "allocated product-specific amount"
       source_ids:
         - eu-pef-2021-annex-i
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -798,7 +807,7 @@ data_sources:
     used_for: "Conditional scope and downstream collection, reuse, recycling, recovery and treatment requirements for electrical and electronic monitoring and control instruments"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:aaab91dd7401e3a265aa896dafd325fb029b3642ad4c1bd6aeb219ce4d8f91e0"
+  source_sha256: "sha256:a956532aeb536adc0f3f30b8f1433bf233735ddfa715fab94b012eff59c22f15"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7020"
@@ -897,16 +906,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40865"
+    - unit_id: "normative_41162"
       family: "validation"
       span:
         start:
-          offset: 40865
-          line: 547
+          offset: 41162
+          line: 546
           column: 1
         end:
-          offset: 43329
-          line: 561
+          offset: 43626
+          line: 560
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference product | Verify that the selected reference product flow UUID, Mass flow property UUID, Units of mass unit-group UUID and kg unit match Section 3, and that the output amount is exactly 1 kg net instrument mass. |  |\n| `val_required_qualifiers` | dataset metadata | Fail validation when instrument function, model or product code, configuration, net mass, production geography or period, BOM revision, test or calibration status, or packaging exclusion is missing. | `unsd-cpc-3-0-48219` |\n| `val_process_coverage` | process map and inventory | Require assembly, calibration or functional testing, and packaging. Require in-house component processing whenever the reporting site performs fabrication, machining, moulding, coating, cleaning or electronic-component processing. | `eu-pef-2021-annex-i` |\n| `val_bom_reconciliation` | materials and components | Require the collected component and material inventory to reconcile with the controlled BOM and production issue/return records for the declared revision; disclose and justify every aggregation or gap. | `eu-pef-2021-annex-i` |\n| `val_mass_and_waste_balance` | each foreground process | Check that recorded inputs, accepted transfers, stock changes, rework and waste are arithmetically consistent within the declared measurement uncertainty; do not force a false zero balance for evaporation or direct releases. | `eu-pef-2021-annex-i` |\n| `val_allocation` | shared processes | Require the allocation hierarchy and supporting driver records. Fail validation when economic allocation is used without showing why subdivision and physical allocation were infeasible. | `eu-pef-2021-annex-i` |\n| `val_packaging_separation` | reference and packaging | Verify that packaging is inventoried but excluded from the 1 kg net reference-product mass. | `eu-pef-2021-annex-i` |\n| `val_electronic_end_of_life` | electrical or electronic instruments | Require downstream lifecycle-model metadata to identify the applicable collection and treatment jurisdiction and to avoid an undocumented municipal-waste assumption. | `eu-weee-2012-19-consolidated` |\n| `val_data_quality` | foreground data package | Require evidence for temporal coverage, site and technology representativeness, measurement controls, calculations, data gaps and upstream dataset selection. | `eu-pef-2021-annex-i` |\n\n"
       headings:
@@ -925,12 +934,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40865
-              line: 547
+              offset: 41162
+              line: 546
               column: 1
             end:
-              offset: 40887
-              line: 547
+              offset: 41184
+              line: 546
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1053,119 +1062,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 40960
-          line: 551
+          offset: 41257
+          line: 550
           column: 1
         end:
-          offset: 41215
-          line: 551
+          offset: 41512
+          line: 550
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 41216
-          line: 552
+          offset: 41513
+          line: 551
           column: 1
         end:
-          offset: 41488
-          line: 552
+          offset: 41785
+          line: 551
           column: 273
     - pointer: "/validation_rules/2"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 41489
-          line: 553
+          offset: 41786
+          line: 552
           column: 1
         end:
-          offset: 41800
-          line: 553
+          offset: 42097
+          line: 552
           column: 312
     - pointer: "/validation_rules/3"
       rule_id: "val_bom_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 41801
-          line: 554
+          offset: 42098
+          line: 553
           column: 1
         end:
-          offset: 42084
-          line: 554
+          offset: 42381
+          line: 553
           column: 284
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_and_waste_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 42085
-          line: 555
+          offset: 42382
+          line: 554
           column: 1
         end:
-          offset: 42394
-          line: 555
+          offset: 42691
+          line: 554
           column: 310
     - pointer: "/validation_rules/5"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 42395
-          line: 556
+          offset: 42692
+          line: 555
           column: 1
         end:
-          offset: 42646
-          line: 556
+          offset: 42943
+          line: 555
           column: 252
     - pointer: "/validation_rules/6"
       rule_id: "val_packaging_separation"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 42647
-          line: 557
+          offset: 42944
+          line: 556
           column: 1
         end:
-          offset: 42821
-          line: 557
+          offset: 43118
+          line: 556
           column: 175
     - pointer: "/validation_rules/7"
       rule_id: "val_electronic_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 42822
-          line: 558
+          offset: 43119
+          line: 557
           column: 1
         end:
-          offset: 43094
-          line: 558
+          offset: 43391
+          line: 557
           column: 273
     - pointer: "/validation_rules/8"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 43095
-          line: 559
+          offset: 43392
+          line: 558
           column: 1
         end:
-          offset: 43327
-          line: 559
+          offset: 43624
+          line: 558
           column: 233
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1206,15 +1215,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40865"
+      unit_id: "normative_41162"
       source_span:
         start:
-          offset: 40865
-          line: 547
+          offset: 41162
+          line: 546
           column: 1
         end:
-          offset: 40887
-          line: 547
+          offset: 41184
+          line: 546
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1223,5 +1232,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:aaab91dd7401e3a265aa896dafd325fb029b3642ad4c1bd6aeb219ce4d8f91e0"
-  generated_content_sha256: "sha256:409612c46915e77e07ef581256c842e9d121bea7816e2d6a0e0eef5e183f467f"
+    sha256: "sha256:a956532aeb536adc0f3f30b8f1433bf233735ddfa715fab94b012eff59c22f15"
+  generated_content_sha256: "sha256:f0ebd1d5da39b9a751c4a8fe962f30fefa91ca61218c20bfbdb24c6558e809f2"

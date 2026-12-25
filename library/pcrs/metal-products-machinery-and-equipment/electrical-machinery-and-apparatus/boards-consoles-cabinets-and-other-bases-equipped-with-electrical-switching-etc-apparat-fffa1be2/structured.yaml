@@ -713,6 +713,15 @@ dataset_production:
       output: "scenario mass balance"
       source_ids:
         - pep-psr-0005-2023
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_ratings
       applies_to: "reference product"
@@ -830,7 +839,7 @@ data_sources:
     used_for: "EU-specific containment, leak-check, monitoring, recovery, service and commissioning disclosures for fluorinated-gas switchgear"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fcac05d5edcfaf4748da9582490fe8c4d71f03327469791d9549c1b16475247c"
+  source_sha256: "sha256:a12a07ba30aadf3a6ed808a715863dff24e666b37abf027ed232dce0d668ad24"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7772"
@@ -929,16 +938,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38247"
+    - unit_id: "normative_38544"
       family: "validation"
       span:
         start:
-          offset: 38247
-          line: 505
+          offset: 38544
+          line: 504
           column: 1
         end:
-          offset: 41290
-          line: 521
+          offset: 41587
+          line: 520
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | product identity | Confirm the product is an equipped electric-control or distribution assembly with rated voltage exceeding 1,000 V; reject low-voltage assemblies, empty cabinets, single apparatus and parts. | `unsd-cpc-3-2025` |\n| `validate_reference` | reference flow | Confirm the selected product flow UUID, Mass property UUID, Units of mass UUID, 1 kg reference amount and net finished mass basis. |  |\n| `validate_ratings` | required qualifiers | Require rated voltage, rated current, current type and frequency, insulation level, short-circuit withstand and duration, making or breaking capability where applicable, protection configuration and factory-test status. | `iec-62271-1-2021`; `iec-62271-200-2021` |\n| `validate_materials` | composition | Require busbar and enclosure material and coating, installed medium and charge, installed apparatus families, net mass and separately reported packaging and installation accessories. | `pep-psr-0005-2023` |\n| `validate_medium` | gas, fluid or vacuum boundary | Require exact medium identity and charge plus charge-recovery-release balance and integrity-test method for gas or fluid equipment; require purchased-interrupter identity and vacuum-boundary test evidence for vacuum equipment. | `iec-62271-1-2021`; `iec-62271-200-2021` |\n| `validate_mass_balance` | foreground and end-of-life inventories | Reconcile material and exact-substance inputs, product, return, stock, waste, recovery and release; report every unresolved difference without inserting an assumed balancing flow. | `pep-psr-0005-2023` |\n| `validate_processes` | process completeness | Include final assembly, applicable medium management, factory testing and packaging; include on-site fabrication and each lifecycle process when its inclusion condition is met. | `pep-psr-0005-2023` |\n| `validate_use` | lifecycle modules | When use or maintenance is reported, require declared service life, operating modes, loading, hours, losses, auxiliary power, replacements, maintenance and medium-loss scenario; otherwise mark those modules excluded. | `pep-psr-0005-2023` |\n| `validate_eu_fgas` | EU fluorinated-gas equipment | For an EU scenario containing regulated fluorinated gas, record the applicable containment, leak-check or monitoring basis, recovery and service restrictions, and commissioning prohibition or derogation status without treating the regulation as a universal product-performance threshold. | `eu-2024-573-fgas` |\n| `validate_allocation` | shared operations and recycling | Confirm allocation was avoided where possible, any causal driver or mass fallback is documented, and recycling benefits are not double counted. | `pep-psr-0005-2023` |\n| `validate_quality` | dataset release | Confirm source traceability, temporal and geographic representativeness, configuration-specific completeness and disclosure of every proxy, exclusion and scenario assumption. | `pep-psr-0005-2023` |\n\n"
       headings:
@@ -957,12 +966,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38247
-              line: 505
+              offset: 38544
+              line: 504
               column: 1
             end:
-              offset: 38269
-              line: 505
+              offset: 38566
+              line: 504
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1098,145 +1107,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 38342
-          line: 509
+          offset: 38639
+          line: 508
           column: 1
         end:
-          offset: 38593
-          line: 509
+          offset: 38890
+          line: 508
           column: 252
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 38594
-          line: 510
+          offset: 38891
+          line: 509
           column: 1
         end:
-          offset: 38771
-          line: 510
+          offset: 39068
+          line: 509
           column: 178
     - pointer: "/validation_rules/2"
       rule_id: "validate_ratings"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 38772
-          line: 511
+          offset: 39069
+          line: 510
           column: 1
         end:
-          offset: 39081
-          line: 511
+          offset: 39378
+          line: 510
           column: 310
     - pointer: "/validation_rules/3"
       rule_id: "validate_materials"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 39082
-          line: 512
+          offset: 39379
+          line: 511
           column: 1
         end:
-          offset: 39327
-          line: 512
+          offset: 39624
+          line: 511
           column: 246
     - pointer: "/validation_rules/4"
       rule_id: "validate_medium"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 39328
-          line: 513
+          offset: 39625
+          line: 512
           column: 1
         end:
-          offset: 39653
-          line: 513
+          offset: 39950
+          line: 512
           column: 326
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 39654
-          line: 514
+          offset: 39951
+          line: 513
           column: 1
         end:
-          offset: 39926
-          line: 514
+          offset: 40223
+          line: 513
           column: 273
     - pointer: "/validation_rules/6"
       rule_id: "validate_processes"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 39927
-          line: 515
+          offset: 40224
+          line: 514
           column: 1
         end:
-          offset: 40175
-          line: 515
+          offset: 40472
+          line: 514
           column: 249
     - pointer: "/validation_rules/7"
       rule_id: "validate_use"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 40176
-          line: 516
+          offset: 40473
+          line: 515
           column: 1
         end:
-          offset: 40455
-          line: 516
+          offset: 40752
+          line: 515
           column: 280
     - pointer: "/validation_rules/8"
       rule_id: "validate_eu_fgas"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 40456
-          line: 517
+          offset: 40753
+          line: 516
           column: 1
         end:
-          offset: 40820
-          line: 517
+          offset: 41117
+          line: 516
           column: 365
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 40821
-          line: 518
+          offset: 41118
+          line: 517
           column: 1
         end:
-          offset: 41048
-          line: 518
+          offset: 41345
+          line: 517
           column: 228
     - pointer: "/validation_rules/10"
       rule_id: "validate_quality"
       identity_kind: "explicit"
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 41049
-          line: 519
+          offset: 41346
+          line: 518
           column: 1
         end:
-          offset: 41288
-          line: 519
+          offset: 41585
+          line: 518
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1277,15 +1286,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38247"
+      unit_id: "normative_38544"
       source_span:
         start:
-          offset: 38247
-          line: 505
+          offset: 38544
+          line: 504
           column: 1
         end:
-          offset: 38269
-          line: 505
+          offset: 38566
+          line: 504
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1294,5 +1303,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fcac05d5edcfaf4748da9582490fe8c4d71f03327469791d9549c1b16475247c"
-  generated_content_sha256: "sha256:21ee42437832e26555e63587f92f27ee7866173b0f504792fa725e47396aa408"
+    sha256: "sha256:a12a07ba30aadf3a6ed808a715863dff24e666b37abf027ed232dce0d668ad24"
+  generated_content_sha256: "sha256:9f806c5b381f054f2057db8e8ee900ae462c5f1b181458ef126733b382044faa"

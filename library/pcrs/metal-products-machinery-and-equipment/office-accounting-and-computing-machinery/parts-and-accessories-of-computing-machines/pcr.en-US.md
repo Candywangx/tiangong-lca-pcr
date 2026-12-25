@@ -143,6 +143,8 @@ Meter chassis mechanical completion electricity and its attributable support dem
 
 ###### Accepted chassis output (`chassis_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Chassis route only; weigh accepted net chassis and record count. This is the representative reference output, excluding packaging and complete-computer subassemblies.
 
 Output measurement — Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
@@ -322,6 +324,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `batch_normalization` | Each atomic exchange | q_i = Q_i / M_a; M_a is accepted net mass of the same model; reject zero or unknown denominators | Measured batch exchange Q_i and accepted mass M_a | Exchange per kg accepted part | |
 | `count_conversion` | Item-count receipts | M = N times measured mean item mass for the same model and lot; retain sampling and variability | Count N and measured item mass | kg | |
 | `material_check` | Part material | Issued material minus unused returns equals accepted retained material plus discarded material plus net work-in-progress change; investigate residuals against documented measurement uncertainty | Material ledger, output and waste records | Reconciliation residual | |
+| `calc_route_output` | Reference quantity and route selection | Use chassis_product for an assembled chassis or motherboard_product for a motherboard. Apply the matching acceptance record. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

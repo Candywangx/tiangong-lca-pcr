@@ -323,7 +323,7 @@ process_inventory:
           flow_ref:
             uuid: "f762700e-8463-40fa-a164-0ecd28c744d6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded. Measurement basis — exactly 1 kg net conforming reference product after normalization. Use husked_rice_output at dehusking, conditioned_husked_rice_output after conditioning or storage, or packaged_husked_rice_output after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded. Measurement basis — exactly 1 kg net conforming reference product after normalization. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -883,6 +883,25 @@ dataset_production:
       output: "burden assigned to husked rice and each co-product"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use husked_rice_output at dehusking, conditioned_husked_rice_output after conditioning or storage, or packaged_husked_rice_output after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -978,7 +997,7 @@ data_sources:
     used_for: "Process reconciliation, stock adjustment, internal transfers, normalization, and co-product share checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17cad1d2d978ecd103f009d59414ca2938ac695adde1320114b6ec4a49cacd16"
+  source_sha256: "sha256:e740d21a6245d09af21ff34a523d66d21df0c2ba64a6cb55d35910fe7e937d0d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6521"
@@ -1029,15 +1048,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31305"
+    - unit_id: "normative_31096"
       family: "allocation"
       span:
         start:
-          offset: 31305
+          offset: 31096
           line: 603
           column: 1
         end:
-          offset: 32797
+          offset: 32588
           line: 613
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all multifunctional foreground operations | First avoid allocation through process subdivision, separate metering, and physical tracking of husked rice, husk, recovered kernels, and waste destinations. | `iso-14044-2006` |\n| `allocation_husk` | rice husk and any other co-product leaving the system | When subdivision cannot resolve shared burdens, use a documented physical relationship that reflects the underlying process. Mass allocation may be used only when justified for the declared goal and scope; record wet/dry basis and moisture. | `iso-14044-2006` |\n| `allocation_waste` | outputs classified as waste | Do not assign co-product credit solely because a waste is transferred. Model treatment and any accepted recycling, recovery, or substitution convention consistently with the governing study method and disclose it. | `iso-14044-2006` |\n| `allocation_internal_use` | husk or fines used on-site | Keep internal use visible: record the material output and its receiving process input, then prevent double counting of avoided purchased energy or material. | `mass-balance-identity` |\n| `allocation_sensitivity` | material allocation choices | Report allocation method, allocated shares, co-product status and destination, and a sensitivity case when a plausible alternative materially changes the reference-product result. | `iso-14044-2006` |\n\n"
@@ -1057,11 +1076,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31305
+              offset: 31096
               line: 603
               column: 1
             end:
-              offset: 31345
+              offset: 31136
               line: 603
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1077,15 +1096,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44711"
+    - unit_id: "normative_45308"
       family: "validation"
       span:
         start:
-          offset: 44711
+          offset: 45308
           line: 655
           column: 1
         end:
-          offset: 47185
+          offset: 47782
           line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product identity and scope | Confirm the product is husked rice with the husk removed and bran normally retained. Reject paddy rice, intentionally milled/whitened rice, parboiled rice, and further-processed rice products. | `codex-cxs-198-1995-rice` |\n| `validation_reference_flow` | quantitative reference | Require exactly 1 kg net husked rice using product-flow UUID `f762700e-8463-40fa-a164-0ecd28c744d6`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validation_qualifiers` | reference product metadata | Require every reference-flow qualifier, including dehusking state, gate, moisture basis, origin, technology, conditioning/packaging status, grade/specification, and production period. | `codex-cxs-198-1995-rice` |\n| `validation_process_completeness` | process inventory | Require `paddy_receipt_and_cleaning` and `dehusking_and_separation`; require conditional process sections when those operations occur before the declared gate. |  |\n| `validation_mass_balance` | each foreground process and reporting period | Require a documented mass balance including inputs, products, husk, wastes, moisture change, and stock change; unresolved imbalance must be quantified and disclosed. | `mass-balance-identity` |\n| `validation_moisture_and_quality` | direct-human-consumption product claiming Codex conformity | Verify moisture is no more than 15% m/m and check applicable extraneous-matter limits for husked rice; otherwise verify and disclose the controlling market specification. | `codex-cxs-198-1995-rice` |\n| `validation_allocation` | multifunctional operations | Require subdivision evidence or a justified allocation method, same-basis shares summing to 1, co-product destinations, and sensitivity disclosure when material. | `iso-14044-2006` |\n| `validation_provisional_ranges` | provisional QA screens | Flag values outside a `reasoned_estimate` QA guardrail for review, but do not replace measured data or fail conformance solely because a provisional unsourced range is exceeded. |  |\n| `validation_source_traceability` | non-foreground factors and datasets | Require stable identity, version/date, geography, technology, unit basis, and calculation linkage for each external dataset or factor used by the completed data package. | `iso-14044-2006` |\n\n"
@@ -1105,11 +1124,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44711
+              offset: 45308
               line: 655
               column: 1
             end:
-              offset: 44733
+              offset: 45330
               line: 655
               column: 23
           text: "## 9. Validation Rules"
@@ -1207,183 +1226,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31418
+          offset: 31209
           line: 607
           column: 1
         end:
-          offset: 31663
+          offset: 31454
           line: 607
           column: 246
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_husk"
       identity_kind: "explicit"
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31664
+          offset: 31455
           line: 608
           column: 1
         end:
-          offset: 32003
+          offset: 31794
           line: 608
           column: 340
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 32004
+          offset: 31795
           line: 609
           column: 1
         end:
-          offset: 32291
+          offset: 32082
           line: 609
           column: 288
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_use"
       identity_kind: "explicit"
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 32292
+          offset: 32083
           line: 610
           column: 1
         end:
-          offset: 32535
+          offset: 32326
           line: 610
           column: 244
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 32536
+          offset: 32327
           line: 611
           column: 1
         end:
-          offset: 32795
+          offset: 32586
           line: 611
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44806
+          offset: 45403
           line: 659
           column: 1
         end:
-          offset: 45083
+          offset: 45680
           line: 659
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45084
+          offset: 45681
           line: 660
           column: 1
         end:
-          offset: 45368
+          offset: 45965
           line: 660
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45369
+          offset: 45966
           line: 661
           column: 1
         end:
-          offset: 45639
+          offset: 46236
           line: 661
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45640
+          offset: 46237
           line: 662
           column: 1
         end:
-          offset: 45862
+          offset: 46459
           line: 662
           column: 223
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45863
+          offset: 46460
           line: 663
           column: 1
         end:
-          offset: 46133
+          offset: 46730
           line: 663
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "validation_moisture_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 46134
+          offset: 46731
           line: 664
           column: 1
         end:
-          offset: 46433
+          offset: 47030
           line: 664
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 46434
+          offset: 47031
           line: 665
           column: 1
         end:
-          offset: 46673
+          offset: 47270
           line: 665
           column: 240
     - pointer: "/validation_rules/7"
       rule_id: "validation_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 46674
+          offset: 47271
           line: 666
           column: 1
         end:
-          offset: 46917
+          offset: 47514
           line: 666
           column: 244
     - pointer: "/validation_rules/8"
       rule_id: "validation_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 46918
+          offset: 47515
           line: 667
           column: 1
         end:
-          offset: 47183
+          offset: 47780
           line: 667
           column: 266
   diagnostics:
@@ -1413,26 +1432,26 @@ normative_context:
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31305"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31305
+          offset: 31096
           line: 603
           column: 1
         end:
-          offset: 31345
+          offset: 31136
           line: 603
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44711"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44711
+          offset: 45308
           line: 655
           column: 1
         end:
-          offset: 44733
+          offset: 45330
           line: 655
           column: 23
 projection_metadata:
@@ -1442,5 +1461,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17cad1d2d978ecd103f009d59414ca2938ac695adde1320114b6ec4a49cacd16"
-  generated_content_sha256: "sha256:6fdb5d87b5c77d313fb5f9ec035b76456701dde00c19f8b24780b288e1eb29f3"
+    sha256: "sha256:e740d21a6245d09af21ff34a523d66d21df0c2ba64a6cb55d35910fe7e937d0d"
+  generated_content_sha256: "sha256:c048111df42641b45aad3fc1dfca933ad2ba8529df6fc176513588efe8b12245"

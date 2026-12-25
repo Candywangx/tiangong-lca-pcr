@@ -278,7 +278,7 @@ process_inventory:
           flow_ref:
             uuid: "f32fc628-252f-40fe-8f8d-fd0efb955e92"
           property_unit: "Mass / kg"
-          description: "Record only plate that passes the declared product acceptance criteria. This output is the representative reference flow. Measurement basis — measured net conforming product mass; normalize the reported inventory to exactly 1 kg. Select mf_titanium_plate for conforming titanium plate and mp_magnesium_powder for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+          description: "Record only plate that passes the declared product acceptance criteria. This output is the representative reference flow. Measurement basis — measured net conforming product mass; normalize the reported inventory to exactly 1 kg. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -670,6 +670,16 @@ dataset_production:
         - "and control records"
       output: "kg of exact elementary flow"
       source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select mf_titanium_plate for conforming titanium plate and mp_magnesium_powder for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and all metal-bearing flows"
@@ -746,7 +756,7 @@ data_sources:
     used_for: "Cutting-fluid input, machining and grinding roles, chips, swarf, fluid aerosols, and spent-fluid management"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e9592f640f081b1aaa4e129f5410f3f27af3bd69ec07dfeeaa1f7943df5a22a9"
+  source_sha256: "sha256:118b137b6f07950b11749bb9fa3e04614d118acd4b24b357a68bcf9ea6a7067d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6241"
@@ -797,15 +807,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26904"
+    - unit_id: "normative_26719"
       family: "allocation"
       span:
         start:
-          offset: 26904
+          offset: 26719
           line: 433
           column: 1
         end:
-          offset: 28171
+          offset: 27986
           line: 442
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Shared lines and utilities | Subdivide by separately metered process, campaign, line, or product before considering allocation. A data package that cannot establish a causal allocation basis shall disclose the gap and shall not claim full PCR conformance. |  |\n| `allocation_internal_recycle` | Internal metal scrap, powder, water, and fluid loops | Keep internal recycle within the foreground system; record gross circulation for process control but count only make-up input and boundary-crossing outputs in the inventory. |  |\n| `allocation_recovered_scrap` | Scrap or off-spec product leaving the boundary | Record the measured boundary flow and treatment destination. Do not subtract an avoided-production credit inside the foreground inventory unless the downstream modelling convention is separately declared. |  |\n| `allocation_joint_outputs` | Unavoidable joint production | Use direct physical causality where documented. If no defensible causal relationship exists, retain all burdens on the declared reference product pending a reviewed allocation rule rather than silently applying economic allocation. |  |\n\n"
@@ -825,11 +835,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26904
+              offset: 26719
               line: 433
               column: 1
             end:
-              offset: 26944
+              offset: 26759
               line: 433
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -845,16 +855,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36189"
+    - unit_id: "normative_36489"
       family: "validation"
       span:
         start:
-          offset: 36189
-          line: 477
+          offset: 36489
+          line: 478
           column: 1
         end:
-          offset: 37721
-          line: 488
+          offset: 38021
+          line: 489
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference product | Confirm one covered metal or magnesium powder, exact product state, mass property, and every required qualifier; reject semantic reuse of the titanium-plate UUID for another product. | `un-cpc-3-structure-2025` |\n| `validate_route_boundary` | Process map | Confirm that exactly the applicable wrought or magnesium-powder route is active and that co-located casting, surface treatment, and powder operations follow the declared boundary. | `us-epa-nfmf-471`; `us-epa-nfmf-guidance-1989` |\n| `validate_atomic_inventory` | Inventory | Confirm that each row is one atomic exchange, every actual technology-specific flow is present, and generic utilities, fuels, metals, wastes, wastewater, or emissions are not substituted for exact identities. |  |\n| `validate_mass_balance` | Metal and product mass | Require a documented feed, product, scrap, residue, and in-process inventory reconciliation; investigate material residuals and disclose unresolved losses. |  |\n| `validate_energy_emissions` | Energy and direct emissions | Reconcile electricity and fuel to the production period; exclude upstream electricity emissions from direct rows; verify chemical form and compartment for each elementary flow. |  |\n| `validate_foreground_quality` | Data package | Confirm temporal, site, technology, geography, measurement, uncertainty, allocation, and missing-data disclosures before publication. |  |\n\n"
       headings:
@@ -873,12 +883,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36189
-              line: 477
+              offset: 36489
+              line: 478
               column: 1
             end:
-              offset: 36211
-              line: 477
+              offset: 36511
+              line: 478
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -962,132 +972,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_26904"
+      unit_id: "normative_26719"
       source_span:
         start:
-          offset: 27017
+          offset: 26832
           line: 437
           column: 1
         end:
-          offset: 27310
+          offset: 27125
           line: 437
           column: 294
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_26904"
+      unit_id: "normative_26719"
       source_span:
         start:
-          offset: 27311
+          offset: 27126
           line: 438
           column: 1
         end:
-          offset: 27578
+          offset: 27393
           line: 438
           column: 268
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_26904"
+      unit_id: "normative_26719"
       source_span:
         start:
-          offset: 27579
+          offset: 27394
           line: 439
           column: 1
         end:
-          offset: 27870
+          offset: 27685
           line: 439
           column: 292
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_joint_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_26904"
+      unit_id: "normative_26719"
       source_span:
         start:
-          offset: 27871
+          offset: 27686
           line: 440
           column: 1
         end:
-          offset: 28169
+          offset: 27984
           line: 440
           column: 299
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 36284
-          line: 481
+          offset: 36584
+          line: 482
           column: 1
         end:
-          offset: 36540
-          line: 481
+          offset: 36840
+          line: 482
           column: 257
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 36541
-          line: 482
+          offset: 36841
+          line: 483
           column: 1
         end:
-          offset: 36815
-          line: 482
+          offset: 37115
+          line: 483
           column: 275
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 36816
-          line: 483
+          offset: 37116
+          line: 484
           column: 1
         end:
-          offset: 37073
-          line: 483
+          offset: 37373
+          line: 484
           column: 258
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 37074
-          line: 484
+          offset: 37374
+          line: 485
           column: 1
         end:
-          offset: 37287
-          line: 484
+          offset: 37587
+          line: 485
           column: 214
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 37288
-          line: 485
+          offset: 37588
+          line: 486
           column: 1
         end:
-          offset: 37531
-          line: 485
+          offset: 37831
+          line: 486
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_quality"
       identity_kind: "explicit"
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 37532
-          line: 486
+          offset: 37832
+          line: 487
           column: 1
         end:
-          offset: 37719
-          line: 486
+          offset: 38019
+          line: 487
           column: 188
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1116,27 +1126,27 @@ normative_context:
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26904"
+      unit_id: "normative_26719"
       source_span:
         start:
-          offset: 26904
+          offset: 26719
           line: 433
           column: 1
         end:
-          offset: 26944
+          offset: 26759
           line: 433
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36189"
+      unit_id: "normative_36489"
       source_span:
         start:
-          offset: 36189
-          line: 477
+          offset: 36489
+          line: 478
           column: 1
         end:
-          offset: 36211
-          line: 477
+          offset: 36511
+          line: 478
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1145,5 +1155,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e9592f640f081b1aaa4e129f5410f3f27af3bd69ec07dfeeaa1f7943df5a22a9"
-  generated_content_sha256: "sha256:6848b9dbffa9033bb3ce187201b09d1ce3c9387177900634337dd5d9b9c7c58c"
+    sha256: "sha256:118b137b6f07950b11749bb9fa3e04614d118acd4b24b357a68bcf9ea6a7067d"
+  generated_content_sha256: "sha256:4444c102d003942e1e8620ab59cc14f65983d1c7d70701d7566049bc7818511b"

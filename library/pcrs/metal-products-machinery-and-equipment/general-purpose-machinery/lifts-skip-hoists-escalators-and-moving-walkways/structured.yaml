@@ -917,6 +917,15 @@ dataset_production:
       output: "Mass released to the declared environmental compartment"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and scenario"
@@ -1035,7 +1044,7 @@ data_sources:
     used_for: "Product-specific BOM and company data, system boundary, exclusion disclosure, allocation hierarchy, foreground collection, mass balance, and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4d447bedad2a77d559963444b0531d2c63592cd94146bc3bfd157f73eabeb29a"
+  source_sha256: "sha256:e942cd10cb96a8012973f18f9b5beae84b91da6db6418558819214438838b12e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8007"
@@ -1134,16 +1143,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49810"
+    - unit_id: "normative_50107"
       family: "validation"
       span:
         start:
-          offset: 49810
-          line: 613
+          offset: 50107
+          line: 612
           column: 1
         end:
-          offset: 52398
-          line: 627
+          offset: 52695
+          line: 626
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_and_scope` | Reference product | Fail when canonical PCR id, equipment subtype, complete-versus-subsystem scope, CPC context, or required reference qualifiers are missing or contradictory. | `unsd-cpc-3-2025`; `epd-intl-cpcr-008-lifts-v2-0-0` |\n| `val_reference_uuid_and_mass` | Reference flow | Require product flow `71c9140f-5a21-4ba8-ac40-c272cdf45654`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, reference output 1 kg, and a positive whole-unit dry mass. |  |\n| `val_bom_and_mass_balance` | Manufacturing inventory | Require a product-specific BOM, separate equipment and packaging mass, process waste by route, and documented investigation of material mass-balance residuals. | `eu-pef-method-2021` |\n| `val_required_processes` | Process coverage | Require final assembly and integration, factory testing and acceptance, and packaging and factory-gate release. Require component preparation whenever the manufacturer controls a listed component operation. | `eu-pef-method-2021` |\n| `val_allocation_evidence` | Shared processes | Fail shared-resource allocation without a reconciled total, causal driver, denominator population, data period, and explanation of why direct measurement or subdivision was not used. | `eu-pef-method-2021` |\n| `val_operational_subtype_method` | Conditional use-stage energy | Require the declared subtype-specific method. Reject lift c-PCR or ISO 25745-2 extrapolation to skip hoists, escalators, or moving walks; reject ISO 25745-3 extrapolation to lifts or skip hoists. | `epd-intl-cpcr-008-lifts-v2-0-0`; `iso-25745-2-2015`; `iso-25745-3-2015` |\n| `val_operational_boundary` | Conditional use-stage energy | Require a single-unit equipment meter or model boundary, declared included and excluded ancillary loads, period, geometry, duty or usage category, and service life. | `iso-25745-1-2023`; `iso-25745-2-2015`; `iso-25745-3-2015` |\n| `val_source_and_estimate_status` | External evidence and estimates | Fail an external-source value without a listed source id. Flag any `reasoned_estimate` as provisional and incomplete for activation until the review record explicitly accepts or replaces it. | `eu-pef-method-2021` |\n| `val_completeness_and_exclusions` | Dataset completeness | Fail silent omissions, missing upstream dataset links, missing treatment routes, or exclusions without reason and potential-significance disclosure. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1162,12 +1171,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49810
-              line: 613
+              offset: 50107
+              line: 612
               column: 1
             end:
-              offset: 49832
-              line: 613
+              offset: 50129
+              line: 612
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1329,119 +1338,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 49905
-          line: 617
+          offset: 50202
+          line: 616
           column: 1
         end:
-          offset: 50165
-          line: 617
+          offset: 50462
+          line: 616
           column: 261
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_uuid_and_mass"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 50166
-          line: 618
+          offset: 50463
+          line: 617
           column: 1
         end:
-          offset: 50464
-          line: 618
+          offset: 50761
+          line: 617
           column: 299
     - pointer: "/validation_rules/2"
       rule_id: "val_bom_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 50465
-          line: 619
+          offset: 50762
+          line: 618
           column: 1
         end:
-          offset: 50706
-          line: 619
+          offset: 51003
+          line: 618
           column: 242
     - pointer: "/validation_rules/3"
       rule_id: "val_required_processes"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 50707
-          line: 620
+          offset: 51004
+          line: 619
           column: 1
         end:
-          offset: 50986
-          line: 620
+          offset: 51283
+          line: 619
           column: 280
     - pointer: "/validation_rules/4"
       rule_id: "val_allocation_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 50987
-          line: 621
+          offset: 51284
+          line: 620
           column: 1
         end:
-          offset: 51243
-          line: 621
+          offset: 51540
+          line: 620
           column: 257
     - pointer: "/validation_rules/5"
       rule_id: "val_operational_subtype_method"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 51244
-          line: 622
+          offset: 51541
+          line: 621
           column: 1
         end:
-          offset: 51584
-          line: 622
+          offset: 51881
+          line: 621
           column: 341
     - pointer: "/validation_rules/6"
       rule_id: "val_operational_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 51585
-          line: 623
+          offset: 51882
+          line: 622
           column: 1
         end:
-          offset: 51874
-          line: 623
+          offset: 52171
+          line: 622
           column: 290
     - pointer: "/validation_rules/7"
       rule_id: "val_source_and_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 51875
-          line: 624
+          offset: 52172
+          line: 623
           column: 1
         end:
-          offset: 52161
-          line: 624
+          offset: 52458
+          line: 623
           column: 287
     - pointer: "/validation_rules/8"
       rule_id: "val_completeness_and_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 52162
-          line: 625
+          offset: 52459
+          line: 624
           column: 1
         end:
-          offset: 52396
-          line: 625
+          offset: 52693
+          line: 624
           column: 235
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1482,15 +1491,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49810"
+      unit_id: "normative_50107"
       source_span:
         start:
-          offset: 49810
-          line: 613
+          offset: 50107
+          line: 612
           column: 1
         end:
-          offset: 49832
-          line: 613
+          offset: 50129
+          line: 612
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1499,5 +1508,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4d447bedad2a77d559963444b0531d2c63592cd94146bc3bfd157f73eabeb29a"
-  generated_content_sha256: "sha256:ca0c6068e734f7564a98cf846fc9f6d1905029a78ad3aa9ee22bccc98c59996f"
+    sha256: "sha256:e942cd10cb96a8012973f18f9b5beae84b91da6db6418558819214438838b12e"
+  generated_content_sha256: "sha256:5442a495c29a55cd927f0607988960c0efcbb420172f2daa14990e1ce7edccd3"

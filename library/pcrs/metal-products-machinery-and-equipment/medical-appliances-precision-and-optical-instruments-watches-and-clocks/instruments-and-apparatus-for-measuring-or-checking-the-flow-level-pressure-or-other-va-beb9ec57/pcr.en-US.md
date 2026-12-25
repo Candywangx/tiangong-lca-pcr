@@ -653,8 +653,6 @@ Record offcuts, damaged packaging and rejected labels or manuals separately by m
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -680,6 +678,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_item_to_mass` | Item-based production records | amount per kg = total item-based amount / measured net released mass for the same model, lot, site and period | item-based amount; released item count; net released mass | amount per kg net released instrument |  |
 | `calc_transport_service` | Inbound transport | tonne-kilometres = shipment mass in tonnes × actual route distance in kilometres; sum by mode and prevent duplication with embedded supplier transport | shipment mass; route distance; transport mode; embedded-transport flag | tkm by mode per kg net released instrument | `abb-pgs300-epd-2024` |
 | `calc_configuration_mix` | Multi-configuration dataset | mixed inventory = sum of each configuration inventory × its share of verified net production mass; do not use sales value or unweighted model count | configuration-specific inventory; configuration net production mass | production-mass-weighted mixed inventory | `abb-pgs300-epd-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

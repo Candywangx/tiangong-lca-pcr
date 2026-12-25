@@ -668,8 +668,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -694,6 +692,7 @@ sync_with: pcr.en-US.md
 | `calc_active_content_disclosure` | 配制型化学品 | 活性物质质量 = 净供应制剂质量 × 供应商申报活性比例；除非选定流明确代表活性物质，否则仍以供应产品质量作为清单交换 | 制剂质量; 活性比例 | 补充披露的 kg 活性物质 | `eu-textiles-bat-2022` |
 | `calc_air_emission_mass` | 实测有组织空气排放 | 排放质量 = 实测浓度 × 干标气流量 × 运行时间，并记录单位和湿度修正 | 浓度; 气流量; 时间; 修正因子 | 排至申报空气区室的 kg 污染物 | `eu-textiles-bat-2022` |
 | `calc_mass_balance_check` | 每批次和过程 | 输入 + 期初在制品 = 合格输出 + 废物 + 期末在制品 + 有凭证质量变化；调查无法解释残差，不得静默分配 | 材料领用; 退料; 输出; 废物; 在制品; 水分变化 | 披露的质量平衡残差 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

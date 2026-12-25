@@ -560,8 +560,6 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -581,6 +579,7 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 | `calc_mass_balance` | 各前景过程和完整前景路线 | 质量平衡差额 = 对齐基准后的投入质量 - 产品、共产品、废物、实测排放及有记录库存变化质量之和；调查并披露差额，不应用虚构容差 | 全部投入和产出质量；库存变化；水分换算 | 已核对质量平衡和已披露残差 |  |
 | `calc_resource_intensity` | 能源、水、过程助剂和包装 | 资源强度 = 已核对资源数量 / 适用过程输出或净重参考产品质量，并使用有记录的单位换算 | 仪表、发票、领料和产出记录 | 每声明基准的资源用量 | `eu-recommendation-2021-2279-pef` |
 | `calc_allocation_factors` | 多功能过程 | 依次应用 `alloc_avoid`、`alloc_physical`、`alloc_economic`；纳入共产品的因子必须合计为完整分配份额，并与源数据一并保留 | 细分证据；物理驱动因子；或价格与市场记录 | 有记录的分配因子和已分配清单 | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

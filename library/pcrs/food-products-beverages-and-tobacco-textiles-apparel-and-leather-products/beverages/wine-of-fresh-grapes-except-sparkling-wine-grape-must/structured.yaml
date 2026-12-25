@@ -227,7 +227,7 @@ process_inventory:
           name: "Grape must"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Must leaving preparation is weighed or converted from calibrated volume and density; it is an intermediate for wine or the saleable reference product for the must route."
+          description: "Weigh grape must or convert calibrated volume using matched density. For direct sale this is the saleable must. For further processing, fermentation or packaging record the actual transfer mass."
           amount:
             expression: "Measured transfer or dispatch mass net of retained solids and documented losses"
             value_mode: "calculated_value"
@@ -1174,7 +1174,7 @@ process_inventory:
           flow_ref:
             uuid: "267f0e7f-b77b-4baf-8e0a-a4e4f180e3ec"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Net saleable packaged wine or grape must is the reference output; product mass excludes packaging mass. Output measurement — 1,000 kg net saleable product, excluding packaging mass."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Net saleable packaged wine or grape must is the reference output; product mass excludes packaging mass. Output measurement — 1,000 kg net saleable product, excluding packaging mass."
           amount:
             expression: "1000 kg"
             value_mode: "fixed_value"
@@ -1623,6 +1623,16 @@ dataset_production:
       output: "Separate COD, BOD5, TSS, total-N, or total-P load"
       source_ids:
         - oiv-viti-641-2020
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For packaged grape must or wine use packaged_reference_product net of packaging. For bulk must use grape_must_output reconciled to dispatch after any treatment losses. For bulk wine use finished_bulk_wine after finishing, or reconcile young_wine to saleable dispatch mass if released directly after fermentation. Count only the released product. Account for filling losses only when filling occurs."
+      inputs:
+        - "product form"
+        - "bulk or packaged delivery"
+        - "release mass"
+        - "measured process losses"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and every exchange"
@@ -1728,7 +1738,7 @@ data_sources:
     used_for: "Independent peer-reviewed support for system-boundary variability, site-specific inventory need, winery wastes, and separate packaging-component significance"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:99bd84ccbf6f40d2f4819a3e72d429a1e27ee39152c17a51a3b2a32a334998a8"
+  source_sha256: "sha256:738d12e29963516c8bafa46b7149b130384d92aaf2d4006d4620ac6607a88e69"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5432"
@@ -1779,16 +1789,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51980"
+    - unit_id: "normative_52097"
       family: "allocation"
       span:
         start:
-          offset: 51980
-          line: 1109
+          offset: 52097
+          line: 1111
           column: 1
         end:
-          offset: 53268
-          line: 1118
+          offset: 53385
+          line: 1120
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Multi-output winery processes | Avoid allocation first by subdividing metered operations or expanding the system with separately modelled recovery processes where this is justified and consistently applied. | `oiv-ghg-2025` |\n| `allocation_physical` | Wine, grape must, pomace, lees, and other valuable co-products | Where subdivision is not possible and a physical causal relationship exists, allocate the remaining shared inputs and outputs using that documented physical relationship; do not allocate solely because a residue has mass. | `oiv-ghg-2025` |\n| `allocation_economic_fallback` | Joint valuable outputs without a defensible physical relationship | Use economic allocation only as a disclosed fallback based on contemporaneous values at the point where co-products leave the shared process; test sensitivity when the choice is material. | `oiv-ghg-2025`; `eu-pef-2021` |\n| `waste_no_credit` | Outputs managed as waste | Assign no avoided-product credit unless a documented consequential or substitution scenario is explicitly in scope; record transport and treatment in the selected waste route. | `oiv-viti-641-2020`; `eu-pef-2021` |\n\n"
       headings:
@@ -1807,12 +1817,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51980
-              line: 1109
+              offset: 52097
+              line: 1111
               column: 1
             end:
-              offset: 52020
-              line: 1109
+              offset: 52137
+              line: 1111
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1827,16 +1837,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63661"
+    - unit_id: "normative_64367"
       family: "validation"
       span:
         start:
-          offset: 63661
-          line: 1160
+          offset: 64367
+          line: 1163
           column: 1
         end:
-          offset: 65681
-          line: 1172
+          offset: 66387
+          line: 1175
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm UUID, Product flow type, Mass reference property, kg unit, product_form qualifier, and explicit non-sparkling status. | `eu-regulation-1308-2013`; `oiv-code-2025` |\n| `validate_route` | Process map | Require must preparation for every dataset; prohibit fermentation for unfermented grape must unless the declared preservation route includes partial fermentation; require fermentation for wine and disclose every conditional finishing and packaging process. | `oiv-code-2025`; `lbnl-best-winery-2005` |\n| `validate_atomic_inventory` | Inventory rows | Reject any row that combines electricity with steam or fuel, multiple fuels, multiple refrigerants, multiple chemicals, multiple packaging components, multiple wastes, wastewater indicators, or air emissions. | `oiv-ghg-2025`; `oiv-viti-641-2020` |\n| `validate_mass_balance` | Each process and campaign | Check opening stocks plus inputs against outputs, closing stocks, measured emissions, moisture changes, and documented losses; investigate material imbalance before publication. | `oiv-ghg-2025` |\n| `validate_wastewater` | Wastewater treatment and discharge | Require source-process volumes and destinations; when discharge is under foreground control, calculate COD, BOD5, TSS, total nitrogen, and total phosphorus separately where monitored or required. | `oiv-viti-641-2020` |\n| `validate_packaging` | Packaged product | Reconcile fill count and net product mass; require separate masses for every component actually used and disclose reusable-component allocation. | `ferrara-de-feo-2018`; `oiv-viti-641-2020` |\n| `validate_sources_and_quality` | Foreground package | Require source ids for externally constrained rules, site-specific records for controlled processes, documented secondary data where primary data are impracticable, and complete data-quality disclosure. | `oiv-ghg-2025`; `eu-pef-2021` |\n\n"
       headings:
@@ -1855,12 +1865,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63661
-              line: 1160
+              offset: 64367
+              line: 1163
               column: 1
             end:
-              offset: 63683
-              line: 1160
+              offset: 64389
+              line: 1163
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1918,145 +1928,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_51980"
+      unit_id: "normative_52097"
       source_span:
         start:
-          offset: 52093
-          line: 1113
+          offset: 52210
+          line: 1115
           column: 1
         end:
-          offset: 52345
-          line: 1113
+          offset: 52462
+          line: 1115
           column: 253
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_51980"
+      unit_id: "normative_52097"
       source_span:
         start:
-          offset: 52346
-          line: 1114
+          offset: 52463
+          line: 1116
           column: 1
         end:
-          offset: 52677
-          line: 1114
+          offset: 52794
+          line: 1116
           column: 332
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_51980"
+      unit_id: "normative_52097"
       source_span:
         start:
-          offset: 52678
-          line: 1115
+          offset: 52795
+          line: 1117
           column: 1
         end:
-          offset: 53002
-          line: 1115
+          offset: 53119
+          line: 1117
           column: 325
     - pointer: "/allocation_rules/3"
       rule_id: "waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_51980"
+      unit_id: "normative_52097"
       source_span:
         start:
-          offset: 53003
-          line: 1116
+          offset: 53120
+          line: 1118
           column: 1
         end:
-          offset: 53266
-          line: 1116
+          offset: 53383
+          line: 1118
           column: 264
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 63756
-          line: 1164
+          offset: 64462
+          line: 1167
           column: 1
         end:
-          offset: 63979
-          line: 1164
+          offset: 64685
+          line: 1167
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 63980
-          line: 1165
+          offset: 64686
+          line: 1168
           column: 1
         end:
-          offset: 64316
-          line: 1165
+          offset: 65022
+          line: 1168
           column: 337
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 64317
-          line: 1166
+          offset: 65023
+          line: 1169
           column: 1
         end:
-          offset: 64614
-          line: 1166
+          offset: 65320
+          line: 1169
           column: 298
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 64615
-          line: 1167
+          offset: 65321
+          line: 1170
           column: 1
         end:
-          offset: 64867
-          line: 1167
+          offset: 65573
+          line: 1170
           column: 253
     - pointer: "/validation_rules/4"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 64868
-          line: 1168
+          offset: 65574
+          line: 1171
           column: 1
         end:
-          offset: 65150
-          line: 1168
+          offset: 65856
+          line: 1171
           column: 283
     - pointer: "/validation_rules/5"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 65151
-          line: 1169
+          offset: 65857
+          line: 1172
           column: 1
         end:
-          offset: 65386
-          line: 1169
+          offset: 66092
+          line: 1172
           column: 236
     - pointer: "/validation_rules/6"
       rule_id: "validate_sources_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 65387
-          line: 1170
+          offset: 66093
+          line: 1173
           column: 1
         end:
-          offset: 65679
-          line: 1170
+          offset: 66385
+          line: 1173
           column: 293
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2085,27 +2095,27 @@ normative_context:
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51980"
+      unit_id: "normative_52097"
       source_span:
         start:
-          offset: 51980
-          line: 1109
+          offset: 52097
+          line: 1111
           column: 1
         end:
-          offset: 52020
-          line: 1109
+          offset: 52137
+          line: 1111
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63661"
+      unit_id: "normative_64367"
       source_span:
         start:
-          offset: 63661
-          line: 1160
+          offset: 64367
+          line: 1163
           column: 1
         end:
-          offset: 63683
-          line: 1160
+          offset: 64389
+          line: 1163
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2114,5 +2124,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:99bd84ccbf6f40d2f4819a3e72d429a1e27ee39152c17a51a3b2a32a334998a8"
-  generated_content_sha256: "sha256:7f378c816e2dc178837dade84b77cab1b45ec2dc2f908760315b55fbd3ebf5e9"
+    sha256: "sha256:738d12e29963516c8bafa46b7149b130384d92aaf2d4006d4620ac6607a88e69"
+  generated_content_sha256: "sha256:b53ed0f86eb6544ddd2596d2629d8584ce11b54a4e08f8b623e35381ec4dae19"

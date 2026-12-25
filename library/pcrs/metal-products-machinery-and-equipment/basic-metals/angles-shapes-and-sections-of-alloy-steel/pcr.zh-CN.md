@@ -216,7 +216,7 @@ sync_with: pcr.en-US.md
 
 计量依据　合格输出计量值；作为最终产品时归一化为 1,000 kg。
 
-热成形后交付的型钢取 `hot_formed_alloy_steel_section_output`。冷精整后交付取 `reference_product_cold_route`，并按冷加工损耗核对热成形投料。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：合金钢制角材、型材及异型材
 - 流属性/单位：Mass / kg
@@ -489,6 +489,7 @@ sync_with: pcr.en-US.md
 | `steel_mass_reconciliation` | 每条路线 | 原料 + 期初在制品 = 产品 + 废钢 + 氧化铁皮 + 其他已声明含钢输出 + 期末在制品；调查残差 | 钢材质量和库存变化 | 残差和完整性证据 | |
 | `electricity_unit_conversion` | 电力 | MJ = kWh × 3.6 | kWh | MJ | |
 | `route_linking` | 连接路线 | 核对热工序输出和冷工序输入及库存变化，上游负荷只计一次。 | 热输出；冷输入；库存变化 | 连接量和残差 | |
+| `calc_route_output` | 参考数量与路线选择 | 热成形后交付的型钢取 `hot_formed_alloy_steel_section_output`。冷精整后交付取 `reference_product_cold_route`，并按冷加工损耗核对热成形投料。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

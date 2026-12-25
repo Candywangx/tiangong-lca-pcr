@@ -666,8 +666,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -695,6 +693,7 @@ sync_with: pcr.en-US.md
 | `calc_cutting_fluid_consumption` | 切削液 | 消耗质量 = 期初库存 + 购入或领用 - 期末库存 - 未改变退回 - 洁净回收液 | 库存、领用、退回和回收记录 | 切削液净消耗 | `us-epa-fabricated-metal-sector-notebook-1995` |
 | `calc_direct_fossil_co2` | 天然气燃烧 | 优先采用直接实测 CO2；否则对采集燃气应用有文件依据的场址特定燃料碳和氧化计算 | 直接监测，或燃气体积、碳含量和氧化方法 | kg 直接化石 CO2 | `ec-pef-method-2021` |
 | `calc_metal_balance` | 含金属流 | 金属投入质量 = 产品净金属 + 外送废料 + 捕集含金属粉尘 + 直接金属排放 + 有文件依据的库存变化和留存中间体 | 原料、产品、废料、粉尘、排放和库存记录 | 质量平衡差及核对比率 | `us-epa-fabricated-metal-sector-notebook-1995` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

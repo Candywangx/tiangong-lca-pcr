@@ -1073,6 +1073,15 @@ dataset_production:
       output: "kg emitted species"
       source_ids:
         - ec-jrc-fmp-bref-2022
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and intermediates"
@@ -1154,7 +1163,7 @@ data_sources:
     used_for: "Factory-gate declared unit, cradle-to-gate boundary linkage, steel product process chain, data quality, mass balance, co-product allocation, scrap and no-double-counting rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60b7e795a775776af685ddc8845d2c3a1412243f39e875e1139d18b89c164ba1"
+  source_sha256: "sha256:f8c1f57e4af9a6f4548b3efbd43368c5d6768165707477f67900c30aad25699f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5709"
@@ -1253,16 +1262,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51429"
+    - unit_id: "normative_51713"
       family: "validation"
       span:
         start:
-          offset: 51429
-          line: 791
+          offset: 51713
+          line: 790
           column: 1
         end:
-          offset: 53304
-          line: 802
+          offset: 53588
+          line: 801
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm net output equals 1,000 kg and all required qualifiers establish alloy grade, non-silicon-electrical status, width at least 600 mm, cold-rolled state, absence of further working, and factory-gate state. | `un-cpc-3-0-2025`; `worldsteel-lci-methodology-2017` |\n| `validate_process_alignment` | process map and inventory | Confirm required process sections exist, conditional operations are explicitly present or absent, and every inventory card is one atomic exchange linked to the stated process, direction, and flow type. | `ec-jrc-fmp-bref-2022` |\n| `validate_mass_balance` | each process and total foreground chain | Perform steel and total-mass balance checks on aligned periods; investigate and disclose residuals rather than forcing the reference output to close. | `worldsteel-lci-methodology-2017` |\n| `validate_energy_and_gas_units` | electricity and natural gas | Confirm kWh-to-MJ conversion, meter coverage, shared-meter allocation, and natural-gas reference volume conditions; reject unitless energy or gas values. | `worldsteel-lci-methodology-2017` |\n| `validate_waste_and_emission_boundaries` | wastes and elementary emissions | Confirm wastes are recorded before linked treatment or recovery, direct onsite emissions are not duplicated in upstream fuel datasets, and monitoring basis and abatement outlet are declared. | `ec-jrc-fmp-bref-2022`; `worldsteel-lci-methodology-2017` |\n| `validate_no_double_counting` | upstream, scrap, recovery, and recycling models | Confirm hot-rolled feed burdens, internal scrap, exported scrap, recovered chemicals, waste treatment, and any recycling credit are each represented once with the selected allocation model disclosed. | `worldsteel-lci-methodology-2017` |\n\n"
       headings:
@@ -1281,12 +1290,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51429
-              line: 791
+              offset: 51713
+              line: 790
               column: 1
             end:
-              offset: 51451
-              line: 791
+              offset: 51735
+              line: 790
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1422,80 +1431,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 51524
-          line: 795
+          offset: 51808
+          line: 794
           column: 1
         end:
-          offset: 51842
-          line: 795
+          offset: 52126
+          line: 794
           column: 319
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 51843
-          line: 796
+          offset: 52127
+          line: 795
           column: 1
         end:
-          offset: 52132
-          line: 796
+          offset: 52416
+          line: 795
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 52133
-          line: 797
+          offset: 52417
+          line: 796
           column: 1
         end:
-          offset: 52390
-          line: 797
+          offset: 52674
+          line: 796
           column: 258
     - pointer: "/validation_rules/3"
       rule_id: "validate_energy_and_gas_units"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 52391
-          line: 798
+          offset: 52675
+          line: 797
           column: 1
         end:
-          offset: 52648
-          line: 798
+          offset: 52932
+          line: 797
           column: 258
     - pointer: "/validation_rules/4"
       rule_id: "validate_waste_and_emission_boundaries"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 52649
-          line: 799
+          offset: 52933
+          line: 798
           column: 1
         end:
-          offset: 52980
-          line: 799
+          offset: 53264
+          line: 798
           column: 332
     - pointer: "/validation_rules/5"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 52981
-          line: 800
+          offset: 53265
+          line: 799
           column: 1
         end:
-          offset: 53302
-          line: 800
+          offset: 53586
+          line: 799
           column: 322
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1596,15 +1605,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51429"
+      unit_id: "normative_51713"
       source_span:
         start:
-          offset: 51429
-          line: 791
+          offset: 51713
+          line: 790
           column: 1
         end:
-          offset: 51451
-          line: 791
+          offset: 51735
+          line: 790
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1613,5 +1622,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60b7e795a775776af685ddc8845d2c3a1412243f39e875e1139d18b89c164ba1"
-  generated_content_sha256: "sha256:b3127b155f724a8ecedde382763dfdbcd3e28460f42e80bfa1717a83f680ca34"
+    sha256: "sha256:f8c1f57e4af9a6f4548b3efbd43368c5d6768165707477f67900c30aad25699f"
+  generated_content_sha256: "sha256:5d2d79954283f87a9c82212b2c909378779c3ac7ddcbe0d1dffdf590c70af6f1"

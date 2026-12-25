@@ -1008,8 +1008,6 @@ Source basis — per m3 wastewater treated.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1039,6 +1037,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_material_balance` | tobacco preparation and assembly | opening inventory + receipts - closing inventory = conforming transfer + rework + each waste + measured loss; investigate unreconciled loss above the site's approved threshold | inventory, receipt, transfer, product, rework and waste records | reconciled material balance | `us-epa-tobacco-processing-2006` |
 | `calc_wastewater_load` | each pollutant to water | load kg = matched discharge volume m3 × concentration mg/L × 0.001 | flow and pollutant concentration | kg pollutant to water | `us-epa-tobacco-processing-2006` |
 | `calc_refrigerant_loss` | R-410A | emitted mass = opening inventory + purchases - closing inventory - recovered mass - transferred mass | annual refrigerant inventory and service records | kg R-410A to air |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

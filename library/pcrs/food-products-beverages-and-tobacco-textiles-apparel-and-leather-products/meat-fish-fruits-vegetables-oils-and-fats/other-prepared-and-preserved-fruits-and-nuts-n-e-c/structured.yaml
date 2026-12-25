@@ -787,6 +787,15 @@ dataset_production:
       output: "allocation share summing to 1"
       source_ids:
         - eu-pef-recommendation-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_gate
       applies_to: "product and reference flow"
@@ -897,7 +906,7 @@ data_sources:
     used_for: "Process mass balance, normalized amounts, and residual validation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:896c4ef4fe2d6448f208345b44d354c4ff486dafd2014c3dcd62fd492a0eac2c"
+  source_sha256: "sha256:d236fd19d5c744e11b357b7f8b2a9c30e64f5eca0f7aa8abf42df604efbb07b9"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7488"
@@ -996,16 +1005,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42979"
+    - unit_id: "normative_43276"
       family: "validation"
       span:
         start:
-          offset: 42979
-          line: 598
+          offset: 43276
+          line: 597
           column: 1
         end:
-          offset: 45474
-          line: 612
+          offset: 45771
+          line: 611
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | Require product flow UUID `661926c0-3215-431a-934f-ea41ced73059`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and a reference amount of 1. |  |\n| `validation_scope_gate` | product eligibility | Fail when the signed gate is missing, any exclusion in section 1 applies, or evidence does not distinguish the product from CPC 21491-21496 and other expressly excluded classes. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `validation_required_qualifiers` | dataset metadata | Fail when any section 3 required qualifier is absent or when net/drained/edible mass conventions are inconsistent. | `eu-pef-recommendation-2021-2279` |\n| `validation_route_trace` | process map and inventory | Require every performed preservation, packaging, stabilization, cleaning, and storage operation to appear once; reject unused route-specific operations presented as actual data. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `validation_mass_balance` | each process and batch aggregation | Calculate the section 8 mass-balance residual, disclose its value and treatment, and fail any unexplained residual outside the producer's documented measurement-uncertainty criterion. | `mass-balance-identity` |\n| `validation_inventory_completeness` | foreground system | Require records or explicit justified data gaps for major ingredients, water, electricity, thermal energy, packaging, product output, residues, wastewater, direct emissions, and on-site storage when applicable. | `eu-pef-recommendation-2021-2279` |\n| `validation_allocation` | multifunctional processes | Require the PEF decision hierarchy, shares summing to 1, source data for the selected driver, and justification/sensitivity for any non-physical relationship. | `eu-pef-recommendation-2021-2279` |\n| `validation_standard_scope` | route/product standards | Reject a Codex or UNECE requirement used beyond the exact product, preservation route, and edition scope; CXS 242-2003 cannot be used here to admit or model peaches. | `codex-cxc-2-1969`; `codex-cxs-242-2003`; `unece-ddp-standards-2025` |\n| `validation_estimate_status` | provisional ranges | Require every `reasoned_estimate` to remain labelled as a non-binding QA screen with its replacement trigger; it shall not be treated as an observed typical or allowed range. |  |\n\n"
       headings:
@@ -1024,12 +1033,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42979
-              line: 598
+              offset: 43276
+              line: 597
               column: 1
             end:
-              offset: 43001
-              line: 598
+              offset: 43298
+              line: 597
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1165,119 +1174,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 43074
-          line: 602
+          offset: 43371
+          line: 601
           column: 1
         end:
-          offset: 43344
-          line: 602
+          offset: 43641
+          line: 601
           column: 271
     - pointer: "/validation_rules/1"
       rule_id: "validation_scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 43345
-          line: 603
+          offset: 43642
+          line: 602
           column: 1
         end:
-          offset: 43614
-          line: 603
+          offset: 43911
+          line: 602
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 43615
-          line: 604
+          offset: 43912
+          line: 603
           column: 1
         end:
-          offset: 43823
-          line: 604
+          offset: 44120
+          line: 603
           column: 209
     - pointer: "/validation_rules/3"
       rule_id: "validation_route_trace"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 43824
-          line: 605
+          offset: 44121
+          line: 604
           column: 1
         end:
-          offset: 44100
-          line: 605
+          offset: 44397
+          line: 604
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 44101
-          line: 606
+          offset: 44398
+          line: 605
           column: 1
         end:
-          offset: 44379
-          line: 606
+          offset: 44676
+          line: 605
           column: 279
     - pointer: "/validation_rules/5"
       rule_id: "validation_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 44380
-          line: 607
+          offset: 44677
+          line: 606
           column: 1
         end:
-          offset: 44688
-          line: 607
+          offset: 44985
+          line: 606
           column: 309
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 44689
-          line: 608
+          offset: 44986
+          line: 607
           column: 1
         end:
-          offset: 44941
-          line: 608
+          offset: 45238
+          line: 607
           column: 253
     - pointer: "/validation_rules/7"
       rule_id: "validation_standard_scope"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 44942
-          line: 609
+          offset: 45239
+          line: 608
           column: 1
         end:
-          offset: 45238
-          line: 609
+          offset: 45535
+          line: 608
           column: 297
     - pointer: "/validation_rules/8"
       rule_id: "validation_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 45239
-          line: 610
+          offset: 45536
+          line: 609
           column: 1
         end:
-          offset: 45472
-          line: 610
+          offset: 45769
+          line: 609
           column: 234
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1318,15 +1327,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42979"
+      unit_id: "normative_43276"
       source_span:
         start:
-          offset: 42979
-          line: 598
+          offset: 43276
+          line: 597
           column: 1
         end:
-          offset: 43001
-          line: 598
+          offset: 43298
+          line: 597
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1335,5 +1344,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:896c4ef4fe2d6448f208345b44d354c4ff486dafd2014c3dcd62fd492a0eac2c"
-  generated_content_sha256: "sha256:fd6b6cd3b6d23f231a263abd4b90fa4ef775af2016e7c375af5eabd15d4f4a0d"
+    sha256: "sha256:d236fd19d5c744e11b357b7f8b2a9c30e64f5eca0f7aa8abf42df604efbb07b9"
+  generated_content_sha256: "sha256:a728fa9eb6a0ccbb89b9269c14690a3c526a8b0cf9c333e4bd88692512f2ef79"

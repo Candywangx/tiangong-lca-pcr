@@ -5930,7 +5930,7 @@ Pork fresh sausage, chilled is recorded as one atomic output exchange in this pr
 
 Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
 
-Only chilled fresh pork sausage uses `final_product_pork_fresh_chilled`. Match exactly one final_product_ row at packaging_cold_storage_release to the declared species, tissue, processing and storage state. Never assign the pork flow to another product. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Pork fresh sausage, chilled
 - Flow property / unit: Mass / kg
@@ -8172,8 +8172,6 @@ Ammonia to air is recorded as one atomic output exchange in this process; it is 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -8214,6 +8212,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `fuel_reconciliation` | each fuel | fuel_use = opening_stock + receipts - closing_stock - verified_transfers | stock and meter records for one fuel | fuel mass attributable to the campaign | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |
 | `heat_reconciliation` | steam and hot water | heat_difference = measured_generator_output + purchased_heat - measured_process_heat_use - measured_distribution_loss | carrier-specific generator, purchase, use, and loss records | carrier-specific heat reconciliation | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |
 | `yield` | final product | conforming_yield = net_conforming_product_mass / total_locked_recipe_input_mass | net conforming output; locked recipe input mass | route-specific conforming yield | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Only chilled fresh pork sausage uses `final_product_pork_fresh_chilled`. Match exactly one final_product_ row at packaging_cold_storage_release to the declared species, tissue, processing and storage state. Never assign the pork flow to another product. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

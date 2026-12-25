@@ -611,8 +611,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -635,6 +633,7 @@ sync_with: pcr.en-US.md
 | `calc_material_consumption` | 清洁剂、包装、燃料和制冷剂 | 消耗量 = 采购 + 期初库存 - 期末库存 - 退货或有记录转移；保留化学物或载能体身份 | 采购和库存记录 | 按材料分类的消耗质量或能量 | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_wastewater_load` | 废水污染物行 | 污染负荷 = 代表性排放体积 × 浓度，并明确换算浓度和体积单位；数据支持时使用流量加权平均 | 排放体积；浓度；采样口径 | 每期间和每 kg 参考产品的 kg 污染物 | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_joint_economic_allocation` | 剩余不可细分联合负荷 | 产品组 i 的分配比例 = 产品组 i 净收入 / 同一设施和期间全部被分配产品组正净收入总和 | 产品数量；同期价格或收入；可分离负荷 | 按产品组分配的前景负荷 | `fao-leap-poultry-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

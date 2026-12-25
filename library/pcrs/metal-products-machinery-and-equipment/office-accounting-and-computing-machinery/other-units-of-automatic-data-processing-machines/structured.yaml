@@ -829,6 +829,15 @@ dataset_production:
       output: "tonne-km by mode and route"
       source_ids:
         - etsi-es-203-199-v1-3-1
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product identity"
@@ -922,7 +931,7 @@ data_sources:
     used_for: "Functional-unit qualifiers; product composition and BOM coverage; assembly, warehousing, and packaging boundary; power modes; cooling and support goods; data collection; allocation; reporting and quality rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9b7c657a4bab28d4896b9ed69c6f54d520f3f4eb52f5d51d48926f8e6e7ee56b"
+  source_sha256: "sha256:3430c2ff176546c47dd916a9b6e7ef7d5a23020695a0b758414e2aef83c812e0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7522"
@@ -1021,16 +1030,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43772"
+    - unit_id: "normative_44069"
       family: "validation"
       span:
         start:
-          offset: 43772
-          line: 625
+          offset: 44069
+          line: 624
           column: 1
         end:
-          offset: 46654
-          line: 639
+          offset: 46951
+          line: 638
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | classification and product name | The product shall match one listed CPC 45289 equipment family and shall not be represented only by the residual title \"other unit\". | `unstats-cpc-3-0-45289` |\n| `validate_reference_flow` | quantitative reference | The reference output shall use product flow `b3854d4e-54f5-4fad-9457-2f899c4a1653`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, normalized to accepted net product mass. |  |\n| `validate_required_qualifiers` | dataset metadata | Equipment family, function, native capacity and test, power states, chassis or board form, PCB and subassembly configuration, incidental storage, interfaces, integrated cooling, power supply, firmware state, net mass, packaging, delivery boundary, geography, period, lot, yield, and allocation shall be present or explicitly not applicable. | `etsi-es-203-199-v1-3-1` |\n| `validate_no_overlap` | category exclusion | Reject server or complete-computer datasets, complete systems, separate storage units, input or output peripherals, graphics, video, sound, or network cards, integrated circuits, network communications equipment, and passive parts or accessories. | `unstats-cpc-3-0-45289` |\n| `validate_bom_and_mass_balance` | inventory completeness | The BOM categories and process mass balance shall reconcile accepted net product, packaging, returns, rejects, scrap, wastes, and inventory change; exclusions and residual imbalance shall be disclosed. | `etsi-es-203-199-v1-3-1` |\n| `validate_power_and_cooling` | energy and thermal boundary | Power shall be tied to operating state, workload or capacity, duration, and instrument method. Integrated cooling shipped with the unit shall be in the BOM; manufacturing-facility and downstream data-centre cooling shall remain separately identified. | `etsi-es-203-199-v1-3-1` |\n| `validate_delivery_boundary` | factory-gate and delivered results | Packaging shall be separate from net reference mass, and outbound delivery shall be absent from the default result or reported as a separable route-specific extension. | `etsi-es-203-199-v1-3-1` |\n| `validate_allocation` | shared processes | The dataset shall state each shared process, allocation hierarchy, physical driver, and fallback sensitivity; unexplained economic or generic mass allocation fails validation. | `etsi-es-203-199-v1-3-1` |\n| `validate_manual_review` | broad-leaf ambiguity | If the equipment family, principal function, or boundary against excluded server, complete-machine, storage, peripheral, expansion-card, integrated-circuit, communications, or passive-part identities cannot be resolved, validation is inconclusive and the record shall be routed to `manual_review`. | `unstats-cpc-3-0-45289` |\n\n"
       headings:
@@ -1049,12 +1058,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43772
-              line: 625
+              offset: 44069
+              line: 624
               column: 1
             end:
-              offset: 43794
-              line: 625
+              offset: 44091
+              line: 624
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1229,119 +1238,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 43867
-          line: 629
+          offset: 44164
+          line: 628
           column: 1
         end:
-          offset: 44084
-          line: 629
+          offset: 44381
+          line: 628
           column: 218
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 44085
-          line: 630
+          offset: 44382
+          line: 629
           column: 1
         end:
-          offset: 44376
-          line: 630
+          offset: 44673
+          line: 629
           column: 292
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 44377
-          line: 631
+          offset: 44674
+          line: 630
           column: 1
         end:
-          offset: 44800
-          line: 631
+          offset: 45097
+          line: 630
           column: 424
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 44801
-          line: 632
+          offset: 45098
+          line: 631
           column: 1
         end:
-          offset: 45122
-          line: 632
+          offset: 45419
+          line: 631
           column: 322
     - pointer: "/validation_rules/4"
       rule_id: "validate_bom_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 45123
-          line: 633
+          offset: 45420
+          line: 632
           column: 1
         end:
-          offset: 45414
-          line: 633
+          offset: 45711
+          line: 632
           column: 292
     - pointer: "/validation_rules/5"
       rule_id: "validate_power_and_cooling"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 45415
-          line: 634
+          offset: 45712
+          line: 633
           column: 1
         end:
-          offset: 45757
-          line: 634
+          offset: 46054
+          line: 633
           column: 343
     - pointer: "/validation_rules/6"
       rule_id: "validate_delivery_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 45758
-          line: 635
+          offset: 46055
+          line: 634
           column: 1
         end:
-          offset: 46024
-          line: 635
+          offset: 46321
+          line: 634
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 46025
-          line: 636
+          offset: 46322
+          line: 635
           column: 1
         end:
-          offset: 46274
-          line: 636
+          offset: 46571
+          line: 635
           column: 250
     - pointer: "/validation_rules/8"
       rule_id: "validate_manual_review"
       identity_kind: "explicit"
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 46275
-          line: 637
+          offset: 46572
+          line: 636
           column: 1
         end:
-          offset: 46652
-          line: 637
+          offset: 46949
+          line: 636
           column: 378
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1382,15 +1391,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43772"
+      unit_id: "normative_44069"
       source_span:
         start:
-          offset: 43772
-          line: 625
+          offset: 44069
+          line: 624
           column: 1
         end:
-          offset: 43794
-          line: 625
+          offset: 44091
+          line: 624
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1399,5 +1408,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9b7c657a4bab28d4896b9ed69c6f54d520f3f4eb52f5d51d48926f8e6e7ee56b"
-  generated_content_sha256: "sha256:5ee8bc6486cc75fb09b6a3e5efa7b49da5b7108c4a3c75db7bd59dde9b5ae666"
+    sha256: "sha256:3430c2ff176546c47dd916a9b6e7ef7d5a23020695a0b758414e2aef83c812e0"
+  generated_content_sha256: "sha256:fc8806c57713c4d164add3909afbe56613c673c1626e32dc6610a0e0bd4a04ba"

@@ -194,8 +194,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -213,6 +211,7 @@ sync_with: pcr.en-US.md
 | `calc_normalize_inventory` | 每条前景清单行 | 将匹配期间的净流量除以相同回潮基准的合格净纱质量；保留原始数量和期间链接。 | net flow quantity; accepted yarn mass | flow quantity per kg accepted yarn | `eu-textiles-bat-2022` |
 | `calc_material_reconciliation` | 材料投入和输出 | 将净纤维条加净润滑剂与合格纱线加捕集纤维废物进行比较。披露未核对差额；记录显示存在其他材料输出时，增加单独识别的原子流。 | sliver mass; lubricant mass; yarn mass; captured fibre waste mass | material reconciliation and disclosed difference | `eu-textiles-bat-2022` |
 | `calc_synthetic_fraction` | 产品组成 | 使用一个一致基准，将合成短纤维干质量或等效调湿质量除以总纤维质量。 | synthetic staple-fibre mass; total fibre mass | synthetic staple-fibre mass fraction | `unsd-cpc-3-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

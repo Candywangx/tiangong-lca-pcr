@@ -1188,8 +1188,6 @@ Output measurement — 1 kg calibrated net finished garment output at factory ga
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1210,6 +1208,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_batch_normalization` | all inventory rows | Divide the atomic batch exchange by the linked accepted net finished garment mass; preserve the unnormalised batch record. | atomic exchange amount; batch genealogy; accepted net garment mass | exchange per 1 kg reference product | `ec-pef-method-2021-2279` |
 | `calc_mass_balance` | knitting, wet processing, assembly and finishing | Reconcile input mass with accepted output, returned material, work in progress, measured waste, wastewater-borne material where quantified, and stock change; investigate rather than silently allocate unexplained loss. | input/output/waste/return/stock-change masses and moisture states | process mass-balance discrepancy | `eu-textiles-bat-2022-2508`; `ec-pef-method-2021-2279` |
 | `calc_shared_resource` | shared meters | Allocate only after documenting why subdivision is unavailable, using the physical driver specified in section 7. | shared meter amount; machine time, batch mass, heat demand or area-time driver | allocated atomic utility amount | `ec-pef-method-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

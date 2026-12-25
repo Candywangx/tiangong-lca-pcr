@@ -277,7 +277,7 @@ process_inventory:
           flow_ref:
             uuid: "452e40cd-9178-4f2e-b248-18c81dd83f43"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the representative reference product from slaughter and dressing. Measure dispatch or cold-carcass mass and retain the declared carcass definition and temperature state. Measurement basis — normalize measured qualifying output to exactly 1,000 kg. Use chilled_carcass for chilled carcasses. When cutting or deboning determines the saleable form, use fresh_chilled_pork_output with its own bone and temperature specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "This is the representative reference product from slaughter and dressing. Measure dispatch or cold-carcass mass and retain the declared carcass definition and temperature state. Measurement basis — normalize measured qualifying output to exactly 1,000 kg. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1000 kg"
             value_mode: "calculated_value"
@@ -832,6 +832,25 @@ dataset_production:
       output: "allocation factor by output and burden pool"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use chilled_carcass for chilled carcasses. When cutting or deboning determines the saleable form, use fresh_chilled_pork_output with its own bone and temperature specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and same-category inputs"
@@ -947,7 +966,7 @@ data_sources:
     used_for: "1,000 kg normalization, product-output identity and mass-balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4edfcb09ddd5f43f7ab4f631375132801e50bb53f3f7063b550888548c80385"
+  source_sha256: "sha256:82eb7724df106e16cd2ff64b03fc06839de68c8dd87ce8ad7cf4c7bbef289f65"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5782"
@@ -998,15 +1017,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30118"
+    - unit_id: "normative_29913"
       family: "allocation"
       span:
         start:
-          offset: 30118
+          offset: 29913
           line: 565
           column: 1
         end:
-          offset: 31852
+          offset: 31647
           line: 575
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | all_multifunctional_operations | First avoid allocation by separately metering and subdividing independently operated activities; use system expansion only when a direct, demonstrable substitution can be represented consistently with the study goal. | `eu-pef-2021-2279` |\n| `alloc_physical` | inseparable_slaughter_and_cutting_burdens | When subdivision or justified system expansion is not possible, allocate shared burdens using a documented relevant physical relationship that reflects how the process burdens relate to the co-products; do not assume that mass is automatically the relevant relationship. | `eu-pef-2021-2279` |\n| `alloc_other_relationship` | residual_multifunctionality | If no relevant physical relationship can be demonstrated, use another documented relationship, such as economic value, and retain product quantities, prices, price period, currency and calculation factors for review. | `eu-pef-2021-2279`; `fao-leap-pig-2018` |\n| `alloc_waste_boundary` | wastes_and_coproducts | Assign no co-product credit to a material classified as waste unless a documented downstream use and the chosen allocation or substitution method justify it; record treatment burdens through the declared waste boundary. | `eu-pef-2021-2279`; `eu-bat-sa-2023` |\n| `alloc_disclosure` | dataset_reporting | Report the hierarchy step used, factors for every product and co-product, excluded outputs, price or physical data periods, treatment of edible and inedible outputs, and a sensitivity result when the choice materially affects the reference product. | `eu-pef-2021-2279`; `fao-leap-pig-2018` |\n\n"
@@ -1026,11 +1045,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30118
+              offset: 29913
               line: 565
               column: 1
             end:
-              offset: 30158
+              offset: 29953
               line: 565
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1046,15 +1065,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42943"
+    - unit_id: "normative_43527"
       family: "validation"
       span:
         start:
-          offset: 42943
+          offset: 43527
           line: 617
           column: 1
         end:
-          offset: 44984
+          offset: 45568
           line: 630
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Fail if the product UUID, mass property, unit group, reference unit or required product qualifiers are missing or inconsistent with fresh or chilled pig meat. | `unstats-cpc-3-0-2025`; `unece-porcine-meat-2018` |\n| `val_boundary` | process coverage | Fail if slaughter/dressing/chilling is omitted for a live-pig starting condition, or if cutting/packaging burdens are omitted when the declared product form requires them. | `codex-cxc-58-2005`; `eu-853-2004` |\n| `val_upstream` | upstream supply | Fail if live-pig or purchased same-category input burdens are neither linked to a representative upstream dataset nor explicitly reported as an unresolved coverage gap. | `fao-leap-pig-2018` |\n| `val_temperature` | market state | Fail if a chilled product lacks its temperature specification and measurement evidence; flag values outside the applicable specification for review. | `eu-853-2004` |\n| `val_mass_balance` | slaughter and cutting inventory | Fail if reference output, co-products and wastes are not separately quantified; flag an unexplained material imbalance for correction. | `mass-balance-identity`; `fao-leap-pig-2018` |\n| `val_energy_water` | utility QA | Compare annualized net energy and wastewater discharge with the source-backed pig-slaughter BAT-AEPL ranges only on a comparable exclusive-slaughtering basis; an outlier is a review finding, not automatic replacement by a default. | `eu-bat-sa-2023` |\n| `val_allocation` | co-product handling | Fail if shared burdens are allocated without the hierarchy step, factor basis and factors being disclosed, or if factors for a burden pool do not sum to 1. | `eu-pef-2021-2279` |\n| `val_reasoned_estimates` | provisional ranges | Treat every `reasoned_estimate` range as a temporary, replaceable QA screen; fail publication readiness if it is used as a mandatory allowed range or as a substitute for collected foreground data. |  |\n\n"
@@ -1074,11 +1093,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42943
+              offset: 43527
               line: 617
               column: 1
             end:
-              offset: 42965
+              offset: 43549
               line: 617
               column: 23
           text: "## 9. Validation Rules"
@@ -1176,170 +1195,170 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30231
+          offset: 30026
           line: 569
           column: 1
         end:
-          offset: 30521
+          offset: 30316
           line: 569
           column: 291
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30522
+          offset: 30317
           line: 570
           column: 1
         end:
-          offset: 30880
+          offset: 30675
           line: 570
           column: 359
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30881
+          offset: 30676
           line: 571
           column: 1
         end:
-          offset: 31202
+          offset: 30997
           line: 571
           column: 322
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 31203
+          offset: 30998
           line: 572
           column: 1
         end:
-          offset: 31514
+          offset: 31309
           line: 572
           column: 312
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 31515
+          offset: 31310
           line: 573
           column: 1
         end:
-          offset: 31850
+          offset: 31645
           line: 573
           column: 336
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 43038
+          offset: 43622
           line: 621
           column: 1
         end:
-          offset: 43296
+          offset: 43880
           line: 621
           column: 259
     - pointer: "/validation_rules/1"
       rule_id: "val_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 43297
+          offset: 43881
           line: 622
           column: 1
         end:
-          offset: 43545
+          offset: 44129
           line: 622
           column: 249
     - pointer: "/validation_rules/2"
       rule_id: "val_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 43546
+          offset: 44130
           line: 623
           column: 1
         end:
-          offset: 43775
+          offset: 44359
           line: 623
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "val_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 43776
+          offset: 44360
           line: 624
           column: 1
         end:
-          offset: 43979
+          offset: 44563
           line: 624
           column: 204
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 43980
+          offset: 44564
           line: 625
           column: 1
         end:
-          offset: 44220
+          offset: 44804
           line: 625
           column: 241
     - pointer: "/validation_rules/5"
       rule_id: "val_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 44221
+          offset: 44805
           line: 626
           column: 1
         end:
-          offset: 44508
+          offset: 45092
           line: 626
           column: 288
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 44509
+          offset: 45093
           line: 627
           column: 1
         end:
-          offset: 44730
+          offset: 45314
           line: 627
           column: 222
     - pointer: "/validation_rules/7"
       rule_id: "val_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 44731
+          offset: 45315
           line: 628
           column: 1
         end:
-          offset: 44982
+          offset: 45566
           line: 628
           column: 252
   diagnostics:
@@ -1369,26 +1388,26 @@ normative_context:
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30118"
+      unit_id: "normative_29913"
       source_span:
         start:
-          offset: 30118
+          offset: 29913
           line: 565
           column: 1
         end:
-          offset: 30158
+          offset: 29953
           line: 565
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42943"
+      unit_id: "normative_43527"
       source_span:
         start:
-          offset: 42943
+          offset: 43527
           line: 617
           column: 1
         end:
-          offset: 42965
+          offset: 43549
           line: 617
           column: 23
 projection_metadata:
@@ -1398,5 +1417,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4edfcb09ddd5f43f7ab4f631375132801e50bb53f3f7063b550888548c80385"
-  generated_content_sha256: "sha256:32e0c757df65ee26345ced7966494b7e807bc687b3258e3631ffa0b2e646af72"
+    sha256: "sha256:82eb7724df106e16cd2ff64b03fc06839de68c8dd87ce8ad7cf4c7bbef289f65"
+  generated_content_sha256: "sha256:02de5c66d81510fe536048eb2cd34b3fac4aba9afe45dce742c5f26ea10bec56"

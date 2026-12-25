@@ -990,8 +990,6 @@ Any actual other fibre within the permitted remainder, fuel, refrigerant, chemic
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1014,6 +1012,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_mass_balance` | each process and full foreground | input textile mass = accepted textile output + named textile wastes + measured stock change + documented moisture or sampling adjustment | yarn/fabric input; output; waste; stock; moisture basis | mass-balance residual and reconciliation | `iwto-wool-lca-guidelines-2016` |
 | `calc_wastewater_load` | each wastewater substance | load (kg) = concentration (mg/L) × discharge volume (m3) × 10^-3, with flow-weighted averaging when multiple samples represent the period | concentration; volume; sampling coverage | kg of one named substance | `ec-jrc-textiles-bref-2023` |
 | `calc_combustion_emissions` | onsite natural-gas combustion | emission (kg) = measured fuel energy × documented applicable emission factor; keep NO and NO2 separate or document the measured NOx split | fuel energy; substance-specific factor or stack result | kg of one named air substance | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

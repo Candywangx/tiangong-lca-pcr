@@ -521,8 +521,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -544,6 +542,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 各过程和前景总计 | 不平衡量 = 投入 + 期初库存 - 产出 - 期末库存；必须调查，不得将无解释残差强制归入参考产品 | 实测产品/废物质量；库存；重要时的实测排放 | 有符号不平衡量及占总实测投入百分比 | `mass-balance-identity` |
 | `calc_net_solvent_makeup` | 溶剂萃取路线 | 净外部溶剂补充 = 采购 + 外部接收 - 外部返还 - 库存增加；与产品、废物和释放中溶剂核对，内部回收另行记录 | 采购/返还记录；期初/期末库存；产品/废物检测；实测排放 | kg 净补充和溶剂平衡闭合 | `epa-ap42-vegetable-oil-1995`; `mass-balance-identity` |
 | `calc_economic_allocation` | 物理分配无可辩护依据时的共享提取负荷 | 产品 i 收入份额 = 可销售质量 i x 代表价格 i / 共同分离点所有共产品“可销售质量 x 价格”之和 | 共产品质量；同期可比价格；水分基准 | 各可销售共产品分配因子 | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

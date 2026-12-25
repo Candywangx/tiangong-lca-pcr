@@ -478,8 +478,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -504,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_co2` | `out_carbon_dioxide_fossil` | 优先采用直接 CO2 实测；否则对消耗的化石燃料及还原剂碳采用有文件依据的碳平衡，并扣除产品或废物中的实测留存碳。 | 燃料和焦炭碳；留存碳；实测 CO2 | kg 直接化石源 CO2 | `eu-jrc-nfm-bref-2017` |
 | `calc_nickel_water` | `out_nickel_water` | 镍排放量 = 各区间排水体积 × 该区间流量加权镍浓度之和；低于检出限的值按已声明实验室规则处理。 | 排水体积；镍浓度；检出限 | kg 排水镍 | `eu-jrc-nfm-bref-2017` |
 | `calc_mass_balance` | Ni、S、Co 和 Cu 平衡 | 核对实测投入、产品、共产品、废物、排放和库存变化；发布前调查物料不平衡。 | 全部相关交换的化验与质量 | 元素平衡及闭合说明 | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

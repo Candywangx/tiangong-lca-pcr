@@ -1648,6 +1648,15 @@ dataset_production:
       output: "exchange per 1 kg reference product"
       source_ids:
         - af-pefcr-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -1786,7 +1795,7 @@ data_sources:
     used_for: "Operation-specific solvent use and direct footwear-manufacturing emissions, including acetone and ethyl acetate"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:77ec131ef8c056a68f775fc0753d9114b17ef33b8c8d939b91ef485efa96442f"
+  source_sha256: "sha256:a2d6074c08cbdfd8abb6654397f15183b6aa9e7487837b23b57d63f63639d78c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6074"
@@ -1885,16 +1894,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65638"
+    - unit_id: "normative_65935"
       family: "validation"
       span:
         start:
-          offset: 65638
-          line: 1209
+          offset: 65935
+          line: 1208
           column: 1
         end:
-          offset: 68054
-          line: 1224
+          offset: 68351
+          line: 1223
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | PCR and reference flow | CPC code must be 29490; reference flow UUID must be `a372c679-9693-4957-aad9-98b6d6b5e435`; flow property must be Mass and reference unit kg. | `un-cpc-v3-2025`; `epd-footwear-2024` |\n| `validate_scope` | product dataset | Reject skating boots and products classified to CPC 2941 or 2942, and reject datasets whose product construction or market state is not declared. | `un-cpc-v3-2025` |\n| `validate_route` | process inventory | Require upper preparation, lasting/assembly and packaging; require sole forming only when performed on site and otherwise require linked purchased sole components. | `af-pefcr-2025`; `krug-2021-footwear-manufacturing` |\n| `validate_atomic_inventory` | all exchanges | Reject aggregate utilities, energy-carrier, materials, packaging, emissions or waste rows; each exchange must name one resolvable physical or chemical flow. | `eu-pef-2021`; `af-pefcr-2025` |\n| `validate_mass_balance` | materials and outputs | Require route-level reconciliation of each named material to product, returned stock, internal recirculation, waste and emissions, and reconcile accepted output to the 1 kg reference. | `eu-pef-2021`; `af-pefcr-2025` |\n| `validate_energy` | electricity, steam, hot water and fuels | Require separate measured or calculated quantities and factors for each carrier; reject combined energy rows. | `eu-pef-2021` |\n| `validate_solvents` | acetone and ethyl acetate | Require separate input, waste, recovery and air-emission accounting for each used solvent. | `simoes-2024-footwear-adhesive`; `unido-footwear-environment` |\n| `validate_refrigerants` | on-site cooling | If refrigerant make-up or leakage occurs, require a separate chemical-specific input and elementary emission card with a closed mass balance; a generic refrigerant row fails. | `eu-pef-2021` |\n| `validate_packaging` | final packaging | Require each actual packaging component and each packaging waste separately, while excluding packaging mass from the reference product. | `af-pefcr-2025`; `ccote-2024-footwear-lca` |\n| `validate_evidence` | foreground records | Require linked collection protocols, raw-record retention, source IDs for externally supported methods, and explicit disclosure of unresolved UUIDs and data gaps. | `eu-pef-2021`; `af-pefcr-2025` |\n\n"
       headings:
@@ -1913,12 +1922,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65638
-              line: 1209
+              offset: 65935
+              line: 1208
               column: 1
             end:
-              offset: 65660
-              line: 1209
+              offset: 65957
+              line: 1208
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2067,132 +2076,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 65733
-          line: 1213
+          offset: 66030
+          line: 1212
           column: 1
         end:
-          offset: 65965
-          line: 1213
+          offset: 66262
+          line: 1212
           column: 233
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 65966
-          line: 1214
+          offset: 66263
+          line: 1213
           column: 1
         end:
-          offset: 66171
-          line: 1214
+          offset: 66468
+          line: 1213
           column: 206
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 66172
-          line: 1215
+          offset: 66469
+          line: 1214
           column: 1
         end:
-          offset: 66432
-          line: 1215
+          offset: 66729
+          line: 1214
           column: 261
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 66433
-          line: 1216
+          offset: 66730
+          line: 1215
           column: 1
         end:
-          offset: 66672
-          line: 1216
+          offset: 66969
+          line: 1215
           column: 240
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 66673
-          line: 1217
+          offset: 66970
+          line: 1216
           column: 1
         end:
-          offset: 66943
-          line: 1217
+          offset: 67240
+          line: 1216
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 66944
-          line: 1218
+          offset: 67241
+          line: 1217
           column: 1
         end:
-          offset: 67135
-          line: 1218
+          offset: 67432
+          line: 1217
           column: 192
     - pointer: "/validation_rules/6"
       rule_id: "validate_solvents"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 67136
-          line: 1219
+          offset: 67433
+          line: 1218
           column: 1
         end:
-          offset: 67344
-          line: 1219
+          offset: 67641
+          line: 1218
           column: 209
     - pointer: "/validation_rules/7"
       rule_id: "validate_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 67345
-          line: 1220
+          offset: 67642
+          line: 1219
           column: 1
         end:
-          offset: 67583
-          line: 1220
+          offset: 67880
+          line: 1219
           column: 239
     - pointer: "/validation_rules/8"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 67584
-          line: 1221
+          offset: 67881
+          line: 1220
           column: 1
         end:
-          offset: 67809
-          line: 1221
+          offset: 68106
+          line: 1220
           column: 226
     - pointer: "/validation_rules/9"
       rule_id: "validate_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 67810
-          line: 1222
+          offset: 68107
+          line: 1221
           column: 1
         end:
-          offset: 68052
-          line: 1222
+          offset: 68349
+          line: 1221
           column: 243
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2293,15 +2302,15 @@ normative_context:
           column: 190
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65638"
+      unit_id: "normative_65935"
       source_span:
         start:
-          offset: 65638
-          line: 1209
+          offset: 65935
+          line: 1208
           column: 1
         end:
-          offset: 65660
-          line: 1209
+          offset: 65957
+          line: 1208
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2310,5 +2319,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:77ec131ef8c056a68f775fc0753d9114b17ef33b8c8d939b91ef485efa96442f"
-  generated_content_sha256: "sha256:335c351cbfb273daf3cfc7b9267f0359f1bfc8f340b4c31ea3117f9f441e4b0b"
+    sha256: "sha256:a2d6074c08cbdfd8abb6654397f15183b6aa9e7487837b23b57d63f63639d78c"
+  generated_content_sha256: "sha256:9f27d09ac59a3330d99f140ee61d967e78997d8f7181be389b476c6ba94b2d74"

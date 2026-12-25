@@ -1201,8 +1201,6 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 The machine-field values in this table are locale-independent and must be retained unchanged in bilingual renderings.
@@ -1233,6 +1231,7 @@ The machine-field values in this table are locale-independent and must be retain
 | `calculate_direct_water_emission` | each direct-to-water elementary flow | `emission_kg = post_treatment_concentration_mg_l * direct_discharge_volume_m3 / 1000` | `substance_specific_concentration_mg_l; direct_discharge_volume_m3` | `kg_substance_per_1_kg_reference_product` | `us-epa-egg-processing-waste-1971` |
 | `calculate_ldpe_liner_mass` | LDPE liner input | `liner_mass_kg = liner_count * verified_liner_tare_kg` | `liner_count; verified_liner_tare_kg` | `kg_LDPE_per_1_kg_reference_product` | `mass-balance-identity` |
 | `calculate_tote_service` | reusable stainless-steel tote | `allocated_tote_item_use = filled_tote_count / verified_lifetime_trip_count` | `filled_tote_count; verified_lifetime_trip_count` | `item_use_per_1_kg_reference_product` | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -570,6 +570,8 @@ sync_with: pcr.en-US.md
 
 ###### 工厂门参考奶酪（`reference_cheese_output`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 此为按奶酪净质量基准在工厂门放行的声明鲜/未成熟、成熟或加工水牛乳奶酪。
 
 产出计量　实测净放行产品质量；全部清单归一化至 1 kg。
@@ -664,8 +666,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -699,6 +699,8 @@ sync_with: pcr.en-US.md
 | `calc_utility_allocation` | 公用设施 | 可归属公用量 = 实测过程用量；对未计量的剩余量，须在同一期间采用披露的因果驱动因素，并保留设施总量和分配分母 | 仪表；发票；运行驱动因素；产品输出 | 按过程和产品分配的公用量 | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_refrigerant_loss` | 制冷系统 | 各制冷剂损失 = 期初库存 + 补加 + 转入 - 期末库存 - 回收量 - 转出，并与维护事件核对 | 制冷剂库存和维护记录 | 各制冷剂直接排放 kg | `eu-pef-2021` |
 | `calc_wastewater_load` | 废水 | 污染物负荷须依据时间匹配的排放流量和实测浓度，使用成文采样及汇总方法计算；不得用奶酪质量或设施基准替代 | 流量；浓度；采样区间 | 报告期污染物 kg | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 包装或贮存后放行取 reference_cheese_output。提前放行时，取最后适用工序的可售净质量，按实际工艺选择 primary_cheese_output、ripened_brined_cheese 或 processed_cheese_output。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

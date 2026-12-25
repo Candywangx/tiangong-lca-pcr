@@ -448,8 +448,6 @@ Output measurement — Net measured mass of accepted saleable products, excludin
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -471,6 +469,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_sodium_hydroxide_dry_mass` | Sodium-hydroxide row | Dry sodium-hydroxide mass = delivered solution mass multiplied by measured or supplier-declared sodium-hydroxide mass fraction. | Solution mass; sodium-hydroxide mass fraction | kg sodium hydroxide | `us-epa-metal-finishing-1992` |
 | `calc_direct_fossil_co2` | Direct fossil carbon dioxide | Calculate only when direct measurement is unavailable: fossil CO2 = collected fuel quantity multiplied by documented site or supplier carbon content and oxidation term, with all unit conversions retained. | Natural-gas quantity; reference conditions; supplier composition or site carbon content; oxidation record | kg direct fossil CO2 |  |
 | `calc_steel_mass_balance` | Blade-stock transformation | On a consistent dry-metal basis, reconcile external steel input with accepted product metal, steel scrap, captured steel-bearing dust, rejected work in progress, and stock change; investigate rather than force-close unexplained differences. | Steel inputs; product metal mass; steel scrap; captured dust; rejected work in progress; stock change | Steel mass-balance residual | `us-epa-metal-finishing-1992` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

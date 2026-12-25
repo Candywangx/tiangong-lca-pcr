@@ -747,6 +747,15 @@ dataset_production:
       source_ids:
         - etsi-es-203-199-v1-4-1-2025
         - eu-regulation-2023-1670-consolidated
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and product mix"
@@ -862,7 +871,7 @@ data_sources:
     used_for: "Distinguishing mobile and smartphone products from cordless line phones, and official terminology for batteries, displays, cameras, audio parts, ports, and accessories; not used to narrow CPC 47222 to EU-regulated products"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2f6db0edbceb845013b2c6c61cf3f147f90962d29294f85b3d4aea20fe96e90e"
+  source_sha256: "sha256:880c51813244383c2e9b7642efc9be1cbd2cd87a22f9c42ba4a13189866a3ee5"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6421"
@@ -961,16 +970,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45968"
+    - unit_id: "normative_46265"
       family: "validation"
       span:
         start:
-          offset: 45968
-          line: 575
+          offset: 46265
+          line: 574
           column: 1
         end:
-          offset: 49177
-          line: 590
+          offset: 49474
+          line: 589
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_exact_reference_identity` | reference flow | The reference product flow shall be `1fdb2343-534a-4818-814d-5dc99b291ac1`, a complete CPC 47222 Product flow with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`; reject component, named-model, fixed-telephone, wired-apparatus, or network-equipment proxies. | `unsd-cpc-3-0`; `eu-regulation-2023-1670-consolidated` |\n| `validate_reference_normalization` | reference amount | The dataset shall normalize to exactly 1 kg net conforming finished telephone output after final testing and shall disclose device count per kg and product-mix weighting. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_required_qualifiers` | dataset identity | Every required qualifier in section 3 shall be present and internally consistent across product description, process records, and flow comments. | `iec-63366-2025`; `etsi-es-203-199-v1-4-1-2025` |\n| `validate_bom_and_part_coverage` | purchased inputs | The actual BOM and applicable battery, electronic, display, electromechanical, enclosure, cable, camera, audio, and remaining part categories shall be quantified or explicitly declared absent; upstream datasets and substitutions shall be listed. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n| `validate_process_coverage` | production stage | Parts production links, PCBA or module assembly, final assembly, configuration and test, packaging, warehousing, and dispatch shall be represented; outsourcing changes data source, not inclusion. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_foreground_records` | controlled production quantities | Required energy, material, utility, yield, rework, reject, packaging, waste, and direct-release quantities shall come from declared foreground records or calculations linked to collection protocols; no generic named-model quantity may substitute for them. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_mass_and_yield_reconciliation` | each production period | Purchased and issued mass, internal transfers, net good output, stock change, returns, rework, and waste shall reconcile; unexplained differences shall be reported and investigated. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_allocation_and_cutoff` | shared burdens and exclusions | Allocation shall follow section 7, allocated totals shall reconcile, and every cut-off shall pass mass, energy, environmental, cumulative, and sensitivity checks. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_packaging_accessory_separation` | reference mass and inventory | Sales packaging and separately bundled accessories shall be inventoried and disclosed separately and shall not be counted in the 1 kg net telephone reference mass. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n| `validate_inventory_flow_identity` | concrete foreground package | Each concrete product, waste, and elementary flow shall have a semantically exact Tiangong identity and flow-appropriate property and unit before publication; unresolved role descriptions in this candidate PCR are not permission to invent UUIDs. | `iec-63366-2025` |\n\n"
       headings:
@@ -989,12 +998,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45968
-              line: 575
+              offset: 46265
+              line: 574
               column: 1
             end:
-              offset: 45990
-              line: 575
+              offset: 46287
+              line: 574
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1156,132 +1165,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_exact_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46063
-          line: 579
+          offset: 46360
+          line: 578
           column: 1
         end:
-          offset: 46442
-          line: 579
+          offset: 46739
+          line: 578
           column: 380
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46443
-          line: 580
+          offset: 46740
+          line: 579
           column: 1
         end:
-          offset: 46705
-          line: 580
+          offset: 47002
+          line: 579
           column: 263
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46706
-          line: 581
+          offset: 47003
+          line: 580
           column: 1
         end:
-          offset: 46956
-          line: 581
+          offset: 47253
+          line: 580
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_and_part_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46957
-          line: 582
+          offset: 47254
+          line: 581
           column: 1
         end:
-          offset: 47332
-          line: 582
+          offset: 47629
+          line: 581
           column: 376
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47333
-          line: 583
+          offset: 47630
+          line: 582
           column: 1
         end:
-          offset: 47613
-          line: 583
+          offset: 47910
+          line: 582
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_records"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47614
-          line: 584
+          offset: 47911
+          line: 583
           column: 1
         end:
-          offset: 47972
-          line: 584
+          offset: 48269
+          line: 583
           column: 359
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_and_yield_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47973
-          line: 585
+          offset: 48270
+          line: 584
           column: 1
         end:
-          offset: 48258
-          line: 585
+          offset: 48555
+          line: 584
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 48259
-          line: 586
+          offset: 48556
+          line: 585
           column: 1
         end:
-          offset: 48524
-          line: 586
+          offset: 48821
+          line: 585
           column: 266
     - pointer: "/validation_rules/8"
       rule_id: "validate_packaging_accessory_separation"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 48525
-          line: 587
+          offset: 48822
+          line: 586
           column: 1
         end:
-          offset: 48839
-          line: 587
+          offset: 49136
+          line: 586
           column: 315
     - pointer: "/validation_rules/9"
       rule_id: "validate_inventory_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 48840
-          line: 588
+          offset: 49137
+          line: 587
           column: 1
         end:
-          offset: 49175
-          line: 588
+          offset: 49472
+          line: 587
           column: 336
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1322,15 +1331,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45968"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 45968
-          line: 575
+          offset: 46265
+          line: 574
           column: 1
         end:
-          offset: 45990
-          line: 575
+          offset: 46287
+          line: 574
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1339,5 +1348,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2f6db0edbceb845013b2c6c61cf3f147f90962d29294f85b3d4aea20fe96e90e"
-  generated_content_sha256: "sha256:1301bcd002dd4e58d377487d138d0248b8fcca2172cc84312f551c7921889b9e"
+    sha256: "sha256:880c51813244383c2e9b7642efc9be1cbd2cd87a22f9c42ba4a13189866a3ee5"
+  generated_content_sha256: "sha256:0a6e7541b0e88e41f839de713af0723a4b584db2ed13a429d84e59e1d2e85a93"

@@ -475,8 +475,6 @@ Record packaging scrap by material and destination.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -499,6 +497,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_mass_balance` | each process and foreground system | reconcile flatfish, removed material, product, glaze, wastewater-associated material, waste, and inventory change; investigate unexplained residuals | input, output, waste, water, glaze, and inventory-change records | balance residual and explanation |  |
 | `calc_shared_energy` | shared utilities | allocate shared energy using a documented physical driver such as runtime, throughput, refrigeration load, occupied capacity, and storage duration | shared meter; driver quantities; included output | energy per process output or reference product | `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | refrigeration systems | attributable loss = added refrigerant - recovered refrigerant - documented charge increase, by named substance and disclosed allocation driver | service and charge records; operating driver | kg refrigerant attributable to included operations |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

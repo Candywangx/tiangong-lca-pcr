@@ -1227,8 +1227,6 @@ Tiangong 直读流将精馏乙醇识别为变性前的未变性乙醇，并归�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1258,6 +1256,7 @@ Tiangong 直读流将精馏乙醇识别为变性前的未变性乙醇，并归�
 | `calc_wastewater_load` | COD、总氮和总磷 | 污染物负荷 = 各代表性时段体积 × 配对浓度之和，并记录单位换算 | 出水体积；配对浓度 | kg 排入水体的污染物 | `nrel-ethanol-design-2011` |
 | `calc_refrigerant_loss` | 氨制冷 | 损失 = 采购 + 期初充注 - 回收 - 期末充注，并调整有记录的转移 | 采购；期初期末库存；回收；转移 | kg 氨排入空气 | `nrel-ethanol-design-2011` |
 | `calc_mass_balance` | 各过程及全场 | 在兼容的湿基、干基、碳或乙醇基准上核对投入、产品、内部转移、回收共产品、废物、排放和库存变化；调查重大闭合差 | 采集流记录；组成；库存变化 | 平衡和未解释差值 | `eu-environmental-footprint-2021`; `nrel-ethanol-design-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

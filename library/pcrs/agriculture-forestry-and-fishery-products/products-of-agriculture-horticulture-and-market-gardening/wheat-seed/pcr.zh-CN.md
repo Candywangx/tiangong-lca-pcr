@@ -675,7 +675,7 @@ Harvested seed crop input作为输入产品流记录。数量规则：1,000-1,25
 
 将清选后用于播种的小麦种子作为产品流产出，按实测清选种子质量归一至参考产出。
 
-种子经精选、处理后放行时取 `cleaned_wheat_seed_for_sowing`。交付到货时取扣除储运损耗的 `declared_delivered_product`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - 流属性/单位：Mass / kg
@@ -958,8 +958,6 @@ Marketable straw or residue owned by seed plant作为输出产品流记录。数
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -994,6 +992,9 @@ Marketable straw or residue owned by seed plant作为输出产品流记录。数
 | calculate_field_energy_co2 | 田间能源化石 CO2 | 燃料数量 * 声明燃料排放因子，并按收获种子输出归一化 | cp_field_fuel_records; cp_harvested_seed_mass | 每参考输出的田间能源化石 CO2 kg |  |
 | calculate_conditioning_energy_co2 | 加工能源化石 CO2 | 加工能源数量 * 声明能源排放因子，并按清选种子输出归一化 | cp_conditioning_energy_records; cp_cleaned_seed_mass | 每参考输出的加工能源化石 CO2 kg |  |
 | calculate_storage_delivery_energy_co2 | 储存和交付化石 CO2 | 储存能源和交付运输能源 * 声明排放因子，并按交付或储存种子归一化 | cp_storage_energy_records; cp_delivery_transport_records | 每参考输出的储存和交付能源化石 CO2 kg |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 种子经精选、处理后放行时取 `cleaned_wheat_seed_for_sowing`。交付到货时取扣除储运损耗的 `declared_delivered_product`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

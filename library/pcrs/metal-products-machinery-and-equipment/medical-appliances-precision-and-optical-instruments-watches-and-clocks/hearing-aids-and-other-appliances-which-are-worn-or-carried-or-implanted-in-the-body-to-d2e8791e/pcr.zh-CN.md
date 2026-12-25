@@ -463,8 +463,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。按每千克记录的强度乘一次 M。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -487,6 +485,8 @@ status: candidate
 | `calc_ethylene_oxide_release` | 环氧乙烷直接排放至空气 | released_mass = integrated post-abatement concentration × dry gas volume + documented fugitive release；温度和压力参考条件必须一致 | 浓度、烟气流量或体积、监测时段、无组织释放估算 | 每无菌过程产出的环氧乙烷排放（kg） | `eu-mdr-2017-745` |
 | `calc_use_electricity` | 可充电器具使用 | lifetime_electricity_MJ = measured_charge_energy_kWh × charge_cycles × appliance_count × 3.6 | 每次充电实测能量、周期数、件数、使用寿命 | 每声明寿命功能单位的电力（MJ） | `selhorst-et-al-2025-hearing-aid-lca` |
 | `calc_replacement_cells` | 使用一次锌空气电池 | supplied_or_spent_mass_kg = documented_cell_count × product-specific_measured_unit_mass_kg | 电池件数、单件质量、器具件数、使用寿命 | 每声明寿命功能单位的电池质量（kg） | `selhorst-et-al-2025-hearing-aid-lca` |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的同一配置的合格数量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 M kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

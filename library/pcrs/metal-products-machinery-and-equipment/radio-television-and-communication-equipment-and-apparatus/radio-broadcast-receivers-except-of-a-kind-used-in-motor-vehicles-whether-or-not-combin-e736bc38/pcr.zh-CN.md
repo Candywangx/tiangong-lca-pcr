@@ -592,8 +592,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -619,6 +617,7 @@ sync_with: pcr.en-US.md
 | `calc_battery_replacements` | 使用阶段电池 | 以电池质量和上游数据集乘以初装和寿命内有文件依据的电池数量；原装电池在生产投入和末期废物中各计一次，每次替换电池作为投入和废电池各计一次。 | 化学体系；电池质量；原装电池；更换次数；使用寿命 | kg 电池投入和废物/kg 接收机/声明寿命 | `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |
 | `calc_production_mix` | 一个数据集表示的多个型号 | 先计算各型号特定清单，再按报告期合格接收机净生产质量加权；频段、电源结构或集成功能实质不同的配置不得无披露地平均。 | 型号清单；各型号合格质量；配置限定信息 | 产量加权清单/kg 接收机 | `eu-recommendation-2021-2279` |
 | `calc_end_of_life` | 接收机、电池和包装处理 | 将各项单独声明废弃质量乘以和为一的路径份额，再应用选定处理数据集和第 7 节生命末期分配方法。 | 质量；收集和处理份额；处理数据集 | 每 kg 接收机的处理投入、回收产出、残余废物、负荷及已披露抵扣 | `eu-directive-2012-19-weee`; `eu-regulation-2023-1542-batteries`; `eu-recommendation-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

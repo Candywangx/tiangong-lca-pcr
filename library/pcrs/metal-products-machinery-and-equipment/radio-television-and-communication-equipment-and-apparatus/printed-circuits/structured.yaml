@@ -1213,6 +1213,15 @@ dataset_production:
         - "accepted net product mass"
       output: "Inventory quantity per 1 kg accepted finished printed circuits"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Product and reference flow"
@@ -1338,7 +1347,7 @@ data_sources:
     used_for: "Goal and scope, life-cycle inventory, allocation, reporting, review, completeness, and data-quality framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fc89f57b784f7386df77c05216e248c143c2ccc6d2f64c21485ef52530e40a5c"
+  source_sha256: "sha256:8dedd4162d13ddcbc41d0140e1f3b15fc97e6aa1c83666712636bb4135a7785d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8294"
@@ -1437,16 +1446,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_63825"
+    - unit_id: "normative_64122"
       family: "validation"
       span:
         start:
-          offset: 63825
-          line: 819
+          offset: 64122
+          line: 818
           column: 1
         end:
-          offset: 67262
-          line: 835
+          offset: 67559
+          line: 834
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail unless the product is an unpopulated printed circuit and the required construction, material, layer, route, finish, quality, geography, period, and boundary qualifiers are declared; reject PCBA, component, laminate-only, equipment, and waste-board substitutions. | `ifc-electronics-ehs-2007`; `us-epa-pwb-surface-finishes` |\n| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg accepted net output using Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging and production residues shall be separate. |  |\n| `validate_route_boundary` | Process map and boundary | Require every applicable operation in `boundary_required_manufacturing`, an explicit not-applicable declaration for route steps not used, and separate exclusion of PCBA and downstream equipment stages. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_intermediate_links` | Foreground stage transfers | Require prepared, conditioned, and patterned panel transfers to reconcile between adjacent foreground stages without duplicate upstream burdens. |  |\n| `validate_material_and_yield` | Material balance and output | Require accepted product mass, stage yields, material inputs, rejects, residues, recoveries, and unresolved mass-balance difference on one reporting period and declared normalization basis. | `us-epa-pwb-surface-finishes` |\n| `validate_chemicals_and_metals` | Wet-process inventory | Require formulation, concentration, bath make-up, additions, bail-out or disposal, metal incorporation, recovery, and treatment records for every applicable imaging, plating, etching, and finishing line. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes` |\n| `validate_water_and_wastewater` | Water and effluent | Require source-separated make-up water, internal recirculation disclosure, contact and non-contact separation, wastewater volume, relevant constituent loads, treatment route, effluent, and sludge reconciliation. | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_energy` | Energy and utilities | Require carrier-separated electricity, heat, fuel, and material utility records and a documented allocation driver for shared systems. | `ifc-electronics-ehs-2007` |\n| `validate_waste_recovery_emissions` | Residuals and releases | Require wastes by composition and destination, verified recovered outputs, sludge and spent-bath records, and substance- and compartment-specific air, water, and soil releases where applicable. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_allocation` | Multi-product and shared operations | Require allocation avoidance where feasible, a causal driver for every shared operation, inclusion of normal reject burdens in accepted output, and no simultaneous allocation and substitution credit for the same recovered amount. | `iso-14044-2006` |\n| `validate_data_quality` | Dataset package | Require protocol coverage, temporal and site coverage, calibration and laboratory evidence, upstream dataset and proxy disclosure, allocation documentation, and a list of unresolved completeness items. | `iso-14044-2006` |\n\n"
       headings:
@@ -1465,12 +1474,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 63825
-              line: 819
+              offset: 64122
+              line: 818
               column: 1
             end:
-              offset: 63847
-              line: 819
+              offset: 64144
+              line: 818
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1658,145 +1667,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 63920
-          line: 823
+          offset: 64217
+          line: 822
           column: 1
         end:
-          offset: 64298
-          line: 823
+          offset: 64595
+          line: 822
           column: 379
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64299
-          line: 824
+          offset: 64596
+          line: 823
           column: 1
         end:
-          offset: 64627
-          line: 824
+          offset: 64924
+          line: 823
           column: 329
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64628
-          line: 825
+          offset: 64925
+          line: 824
           column: 1
         end:
-          offset: 64970
-          line: 825
+          offset: 65267
+          line: 824
           column: 343
     - pointer: "/validation_rules/3"
       rule_id: "validate_intermediate_links"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64971
-          line: 826
+          offset: 65268
+          line: 825
           column: 1
         end:
-          offset: 65183
-          line: 826
+          offset: 65480
+          line: 825
           column: 213
     - pointer: "/validation_rules/4"
       rule_id: "validate_material_and_yield"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65184
-          line: 827
+          offset: 65481
+          line: 826
           column: 1
         end:
-          offset: 65471
-          line: 827
+          offset: 65768
+          line: 826
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "validate_chemicals_and_metals"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65472
-          line: 828
+          offset: 65769
+          line: 827
           column: 1
         end:
-          offset: 65791
-          line: 828
+          offset: 66088
+          line: 827
           column: 320
     - pointer: "/validation_rules/6"
       rule_id: "validate_water_and_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65792
-          line: 829
+          offset: 66089
+          line: 828
           column: 1
         end:
-          offset: 66122
-          line: 829
+          offset: 66419
+          line: 828
           column: 331
     - pointer: "/validation_rules/7"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 66123
-          line: 830
+          offset: 66420
+          line: 829
           column: 1
         end:
-          offset: 66333
-          line: 830
+          offset: 66630
+          line: 829
           column: 211
     - pointer: "/validation_rules/8"
       rule_id: "validate_waste_recovery_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 66334
-          line: 831
+          offset: 66631
+          line: 830
           column: 1
         end:
-          offset: 66676
-          line: 831
+          offset: 66973
+          line: 830
           column: 343
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 66677
-          line: 832
+          offset: 66974
+          line: 831
           column: 1
         end:
-          offset: 66991
-          line: 832
+          offset: 67288
+          line: 831
           column: 315
     - pointer: "/validation_rules/10"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 66992
-          line: 833
+          offset: 67289
+          line: 832
           column: 1
         end:
-          offset: 67260
-          line: 833
+          offset: 67557
+          line: 832
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1837,15 +1846,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_63825"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 63825
-          line: 819
+          offset: 64122
+          line: 818
           column: 1
         end:
-          offset: 63847
-          line: 819
+          offset: 64144
+          line: 818
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1854,5 +1863,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fc89f57b784f7386df77c05216e248c143c2ccc6d2f64c21485ef52530e40a5c"
-  generated_content_sha256: "sha256:40dfaf019c8feea3f46e39e1f7403f0757debee398916eed3aa9fe5feef2c3c3"
+    sha256: "sha256:8dedd4162d13ddcbc41d0140e1f3b15fc97e6aa1c83666712636bb4135a7785d"
+  generated_content_sha256: "sha256:a84b8b6aa7462dffb776ead9e06c6e5bcb73b9f530b5e53e44e58f8c5d46762a"

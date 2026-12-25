@@ -338,7 +338,7 @@ process_inventory:
           flow_ref:
             uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net dry saleable output after final mechanical dewatering and drying, before carding or combing. Source basis — 1 kg net dry saleable scoured-wool process output. Measurement basis — fixed reference output after dry-mass normalization. Use scoured_wool_output for degreased wool and carbonized_wool_output after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record the net dry saleable output after final mechanical dewatering and drying, before carding or combing. Source basis — 1 kg net dry saleable scoured-wool process output. Measurement basis — fixed reference output after dry-mass normalization. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -1575,6 +1575,25 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - eu-txt-bref-2023
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use scoured_wool_output for degreased wool and carbonized_wool_output after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_route_identity
       applies_to: "Dataset identity"
@@ -1693,7 +1712,7 @@ data_sources:
     used_for: "LCI consistency, transparent allocation, normalization, documentation and data-quality framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0e522e652874d030d95a5979b4aa4019d387c8f20cc944165f113c31172b427c"
+  source_sha256: "sha256:90f51e57663230211b2eef0ab41fa5e5514f1f965edc2ec736d40a4966ea5655"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7887"
@@ -1744,15 +1763,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_85736"
+    - unit_id: "normative_85543"
       family: "allocation"
       span:
         start:
-          offset: 85736
+          offset: 85543
           line: 1464
           column: 1
         end:
-          offset: 87404
+          offset: 87211
           line: 1473
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | integrated_and_shared_operations | Avoid allocation first by submetering and subdividing scouring, recovery, carbonizing, wastewater treatment and shared utilities. If subdivision is not feasible, document whether system expansion is appropriate before applying allocation. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `allocation_recovered_grease` | recovered_wool_grease | Treat saleable recovered wool grease as a co-product, not as negative waste. Prefer direct measurement and subdivision of recovery operations. If residual shared burdens require allocation, use a documented physical relationship that reflects the operation; use economic allocation only when no defensible physical relationship exists and report a sensitivity case. | `eu-txt-bref-2023`; `eu-pef-2021-2279` |\n| `allocation_residues` | dirt_sludge_dust_and_wastewater | Assign handling and treatment burdens to the wool route that generated each residue. Do not give avoided-burden credit for composting, recycling, grease sale or other recovery unless the study applies an explicit, consistently documented system-expansion or substitution method. | `eu-txt-bat-2022-2508`; `eu-pef-2021-2279` |\n| `allocation_route_separation` | multiple_wool_routes_and_fineness_classes | Use production records to separate degreased and carbonized routes and wool-fineness classes. When a disclosed production-weighted mix is required, calculate from route-specific dry outputs and inventories; do not use an unweighted category average. | `eu-txt-bref-2023` |\n\n"
@@ -1772,11 +1791,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 85736
+              offset: 85543
               line: 1464
               column: 1
             end:
-              offset: 85776
+              offset: 85583
               line: 1464
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1792,15 +1811,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_99912"
+    - unit_id: "normative_100509"
       family: "validation"
       span:
         start:
-          offset: 99912
+          offset: 100509
           line: 1515
           column: 1
         end:
-          offset: 103117
+          offset: 103714
           line: 1530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Fail when the reference product UUID, mass-property UUID, unit-group UUID or kg unit differs from this PCR. For `carbonized_route`, also fail when the narrower-identity limitation is absent. | `un-cpc-30-2025` |\n| `validate_route_process_set` | process_map_and_inventory | Fail when the declared route and included modules conflict: degreased requires scouring; integrated carbonized requires scouring plus carbonizing; carbonizing-only requires carbonizing and one upstream scoured-wool dataset. | `eu-txt-bref-2023` |\n| `validate_scope_qualifiers` | product_identity | Fail when route, sheep-wool fineness class, pure-wool status, incoming state, output moisture basis, residual grease/vegetable-matter specification or not-carded-or-combed state is missing; reject blends and downstream forms from this PCR. | `un-cpc-30-2025`; `eu-txt-bref-2023` |\n| `validate_no_unconditional_average` | aggregation | Fail when degreased and carbonized routes, different carbonizing chemistries, pure wool and blends, or coarse/fine wool are averaged without route-specific records, production weights and an explicit mixed-product scope. | `eu-txt-bref-2023` |\n| `validate_grease_recovery_conditioning` | recovered_wool_grease | Apply the 10-15 kg/t raw wool screen only to coarse wool typically above 35 µm and 50-60 kg/t only to extra-/super-fine wool typically below 20 µm. For other or mixed classes, report foreground rate without either screen. Flag outliers for explanation; do not replace observations. | `eu-txt-bat-2022-2508` |\n| `validate_carbonising_conditions` | sulphuric_acid_carbonising | Require measured bath/retained-acid conditions, drying and baking temperatures, neutralizing agent and final pH. Flag departures from the BREF typical condition ranges for route evidence and product-quality review; do not automatically fail a documented alternative technology. | `eu-txt-bref-2023` |\n| `validate_recovery_and_water_disclosure` | aqueous_scouring | Require gross water, recycle, discharge, recovered grease, dirt/sludge and wastewater destination. Flag absent grease recovery or water recycle for BAT applicability review rather than silently assuming zero. | `eu-txt-bat-2022-2508` |\n| `validate_foreground_completeness` | all_foreground_rows | Fail when a collected/calculated row lacks a collection protocol, matched temporal coverage, normalization basis or supporting record. Treat missing values as incomplete; never fill them from a `reasoned_estimate` range. | `eu-txt-bat-2022-2508`; `iso-14044-2006` |\n| `validate_mass_balance` | each_route | Fail when wet and dry bases are mixed. Flag material dry-mass imbalance for investigation and require an explanation for unresolved difference; prohibit undisclosed balancing flows. | `iso-14044-2006` |\n| `validate_allocation` | multifunctional_operations | Fail when co-product or shared-treatment allocation is undisclosed or when economic allocation is used without first documenting subdivision/system-expansion and physical-relationship assessment. | `eu-pef-2021-2279`; `iso-14044-2006` |\n\n"
@@ -1820,11 +1839,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 99912
+              offset: 100509
               line: 1515
               column: 1
             end:
-              offset: 99934
+              offset: 100531
               line: 1515
               column: 23
           text: "## 9. Validation Rules"
@@ -1896,183 +1915,183 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_85736"
+      unit_id: "normative_85543"
       source_span:
         start:
-          offset: 85849
+          offset: 85656
           line: 1468
           column: 1
         end:
-          offset: 86198
+          offset: 86005
           line: 1468
           column: 350
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovered_grease"
       identity_kind: "explicit"
-      unit_id: "normative_85736"
+      unit_id: "normative_85543"
       source_span:
         start:
-          offset: 86199
+          offset: 86006
           line: 1469
           column: 1
         end:
-          offset: 86665
+          offset: 86472
           line: 1469
           column: 467
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residues"
       identity_kind: "explicit"
-      unit_id: "normative_85736"
+      unit_id: "normative_85543"
       source_span:
         start:
-          offset: 86666
+          offset: 86473
           line: 1470
           column: 1
         end:
-          offset: 87051
+          offset: 86858
           line: 1470
           column: 386
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_85736"
+      unit_id: "normative_85543"
       source_span:
         start:
-          offset: 87052
+          offset: 86859
           line: 1471
           column: 1
         end:
-          offset: 87402
+          offset: 87209
           line: 1471
           column: 351
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 100007
+          offset: 100604
           line: 1519
           column: 1
         end:
-          offset: 100269
+          offset: 100866
           line: 1519
           column: 263
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_process_set"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 100270
+          offset: 100867
           line: 1520
           column: 1
         end:
-          offset: 100577
+          offset: 101174
           line: 1520
           column: 308
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 100578
+          offset: 101175
           line: 1521
           column: 1
         end:
-          offset: 100909
+          offset: 101506
           line: 1521
           column: 332
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_unconditional_average"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 100910
+          offset: 101507
           line: 1522
           column: 1
         end:
-          offset: 101207
+          offset: 101804
           line: 1522
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_grease_recovery_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 101208
+          offset: 101805
           line: 1523
           column: 1
         end:
-          offset: 101584
+          offset: 102181
           line: 1523
           column: 377
     - pointer: "/validation_rules/5"
       rule_id: "validate_carbonising_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 101585
+          offset: 102182
           line: 1524
           column: 1
         end:
-          offset: 101952
+          offset: 102549
           line: 1524
           column: 368
     - pointer: "/validation_rules/6"
       rule_id: "validate_recovery_and_water_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 101953
+          offset: 102550
           line: 1525
           column: 1
         end:
-          offset: 102252
+          offset: 102849
           line: 1525
           column: 300
     - pointer: "/validation_rules/7"
       rule_id: "validate_foreground_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 102253
+          offset: 102850
           line: 1526
           column: 1
         end:
-          offset: 102579
+          offset: 103176
           line: 1526
           column: 327
     - pointer: "/validation_rules/8"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 102580
+          offset: 103177
           line: 1527
           column: 1
         end:
-          offset: 102823
+          offset: 103420
           line: 1527
           column: 244
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 102824
+          offset: 103421
           line: 1528
           column: 1
         end:
-          offset: 103115
+          offset: 103712
           line: 1528
           column: 292
   diagnostics:
@@ -2102,26 +2121,26 @@ normative_context:
           column: 349
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_85736"
+      unit_id: "normative_85543"
       source_span:
         start:
-          offset: 85736
+          offset: 85543
           line: 1464
           column: 1
         end:
-          offset: 85776
+          offset: 85583
           line: 1464
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_99912"
+      unit_id: "normative_100509"
       source_span:
         start:
-          offset: 99912
+          offset: 100509
           line: 1515
           column: 1
         end:
-          offset: 99934
+          offset: 100531
           line: 1515
           column: 23
 projection_metadata:
@@ -2131,5 +2150,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0e522e652874d030d95a5979b4aa4019d387c8f20cc944165f113c31172b427c"
-  generated_content_sha256: "sha256:03c8a89a4006016ea1f2b8e86398e960e27acfa7491c2e959e21c2a08e9ba336"
+    sha256: "sha256:90f51e57663230211b2eef0ab41fa5e5514f1f965edc2ec736d40a4966ea5655"
+  generated_content_sha256: "sha256:717a3b759b0cb3ce443f5060b74e1faca5d3b04edc2cdfd87bb49463d0c680e5"

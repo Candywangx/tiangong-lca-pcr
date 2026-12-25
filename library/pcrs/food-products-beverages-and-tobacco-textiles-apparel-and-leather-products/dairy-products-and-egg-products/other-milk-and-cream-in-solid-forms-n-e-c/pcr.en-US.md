@@ -775,8 +775,6 @@ Record relevant direct air, water, or soil emissions from on-site fuel combustio
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -800,6 +798,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_utility_assignment` | shared electricity, heat, water, cleaning, storage, and treatment | Assign directly measured use first; otherwise multiply the matched facility total by the documented physical driver share. Report unassigned use and avoid double counting recovered energy or internal loops. | facility total; process meter; equipment time or another causal driver; recovery record | attributable utility amount per process and batch | `eu-pef-2021`; `eu-fdm-bat-2019` |
 | `calc_emission_mass` | stack and wastewater emissions | emitted mass = matched flow or discharged volume multiplied by measured concentration, with unit conversion and treatment point stated; alternatively use collected activity multiplied by a documented source factor. | flow or volume; concentration; activity; factor; time alignment | kg pollutant per represented period and per kg product | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_allocation_reconciliation` | multifunctional processes | Sum directly assigned and allocated burdens across all outputs and compare with the unallocated process total for the same period; disclose allocation driver, residual, and sensitivity where another relationship is used. | process totals; direct assignments; output quantities; allocation drivers | reconciled burden by output | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

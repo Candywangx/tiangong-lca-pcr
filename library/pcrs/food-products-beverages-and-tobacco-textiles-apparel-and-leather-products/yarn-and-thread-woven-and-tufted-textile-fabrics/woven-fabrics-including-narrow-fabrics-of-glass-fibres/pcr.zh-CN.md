@@ -576,8 +576,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -603,6 +601,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 各物料加工阶段 | 核对期初库存加投入与输出、期末库存、内部退料和废物；调查无法解释的差异，不得强行闭合。 | 期初库存；投入；产品和中间产品输出；退料；废物；期末库存 | 有记录的质量平衡差异 | `iso-14044-2006`, `techfab-pwc-glass-fabric-2025` |
 | `calc_dry_size` | 上浆配方和排放 | 上浆剂干质量等于供应产品质量乘以供应商或实测干固含量；水质量单独保留。 | 供应产品质量；干固含量 | 上浆剂干质量 kg | `ec-jrc-textiles-bref-2023` |
 | `calc_measured_dust` | 玻璃纤维粉尘直接排放 | 释放质量等于实测浓度乘以对齐的干气体积或流量时间积分，并记录单位换算。 | 实测浓度；气体流量或体积；对齐运行时间 | 颗粒物释放质量 kg | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

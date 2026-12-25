@@ -663,15 +663,15 @@ dataset_production:
     - protocol_id: cp_accepted_unit_mass
       process_id: "robot_manufacturing"
       flow_role: "accepted net reference mass"
-      record_type: "acceptance and weighing records"
-      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
-      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
       unit: "kg"
       frequency: "each acceptance lot by configuration"
       temporal_coverage: "same period as product release"
       site_scope: "acceptance site of the declared unit"
       aggregation_rule: "accepted net mass per unit"
-      quality_evidence: "weighing evidence matched to acceptance and configuration"
+      quality_evidence: "Verify the accepted mass against weighing records or controlled specifications for the exact sales configuration. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_reference_normalization
       applies_to: "Every inventory row"
@@ -731,6 +731,15 @@ dataset_production:
         - "waste mass"
         - "stock changes"
       output: "disclosed mass-balance check"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -819,7 +828,7 @@ data_sources:
     used_for: "Verified representative material and component composition, arm/end-effector boundary, packaging material examples, and manufacturing-versus-downstream stage separation; no empirical PCR range is inferred from this single product."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:724bc4f6c2d1b89a6366a682444d07069ec82a567cefebe272bcebbc22867e81"
+  source_sha256: "sha256:70e79971dfd4a06f0bc9b7f9924ae1f7fa8529d6d806477dc0532c09abbf5950"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7233"
@@ -918,16 +927,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43337"
+    - unit_id: "normative_43768"
       family: "validation"
       span:
         start:
-          offset: 43337
-          line: 541
+          offset: 43768
+          line: 540
           column: 1
         end:
-          offset: 45758
-          line: 553
+          offset: 46189
+          line: 552
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Dataset identity | Fail the dataset if it does not describe an automatically controlled, reprogrammable multipurpose manipulator with at least three programmable axes for industrial automation, or if the canonical PCR id and product-flow identity disagree. | `ifr-world-robotics-2025-sources-methods`; `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_reference_flow` | Functional unit and reference flow | Require exactly one robot and its measured net mass in kg for the same configuration. Packaging must be separate; controller, teach device, accessories, end-effector, and mobile-platform scope must be explicit. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_boundary` | Factory-gate scope | Require the declared starting condition, included factory operations, upstream dataset links, downstream exclusions, factory geography, reporting period, and cut-offs. Reject double counting of upstream electricity or fuel emissions as direct foreground emissions. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_inventory_atomicity` | Inventory exchanges | Each row must describe one concrete material, component, energy, fuel, chemical, waste, or elementary emission. Conditional rows must state applicability; absent exchanges use `not_applicable` only with route evidence. |  |\n| `validation_mass_energy` | Quantitative inventory | Reconcile product count and mass to production records, purchased electricity to meter or invoice totals, fuels to stock or meter records, and material inputs to product, packaging, stock change, and segregated waste. Investigate unexplained differences. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_allocation` | Shared operations | Require subdivision or submetering where feasible. Every remaining allocation must disclose driver, numerator, denominator, period, co-products, and physical or economic rationale. | `t-cesa-1450-2025-robot-carbon-footprint` |\n| `validation_evidence` | UUIDs, sources, and ranges | UUID-bearing flows must retain verified identity, property, and unit support. UUID-empty rows remain unresolved. External empirical ranges require at least two independent, original-text-verified, boundary-compatible sources; otherwise retain foreground collection and the unresolved range need. |  |\n\n"
       headings:
@@ -946,12 +955,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43337
-              line: 541
+              offset: 43768
+              line: 540
               column: 1
             end:
-              offset: 43359
-              line: 541
+              offset: 43790
+              line: 540
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1100,93 +1109,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 43432
-          line: 545
+          offset: 43863
+          line: 544
           column: 1
         end:
-          offset: 43803
-          line: 545
+          offset: 44234
+          line: 544
           column: 372
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 43804
-          line: 546
+          offset: 44235
+          line: 545
           column: 1
         end:
-          offset: 44129
-          line: 546
+          offset: 44560
+          line: 545
           column: 326
     - pointer: "/validation_rules/2"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 44130
-          line: 547
+          offset: 44561
+          line: 546
           column: 1
         end:
-          offset: 44487
-          line: 547
+          offset: 44918
+          line: 546
           column: 358
     - pointer: "/validation_rules/3"
       rule_id: "validation_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 44488
-          line: 548
+          offset: 44919
+          line: 547
           column: 1
         end:
-          offset: 44770
-          line: 548
+          offset: 45201
+          line: 547
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_energy"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 44771
-          line: 549
+          offset: 45202
+          line: 548
           column: 1
         end:
-          offset: 45125
-          line: 549
+          offset: 45556
+          line: 548
           column: 355
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 45126
-          line: 550
+          offset: 45557
+          line: 549
           column: 1
         end:
-          offset: 45400
-          line: 550
+          offset: 45831
+          line: 549
           column: 275
     - pointer: "/validation_rules/6"
       rule_id: "validation_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 45401
-          line: 551
+          offset: 45832
+          line: 550
           column: 1
         end:
-          offset: 45756
-          line: 551
+          offset: 46187
+          line: 550
           column: 356
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1227,15 +1236,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43337"
+      unit_id: "normative_43768"
       source_span:
         start:
-          offset: 43337
-          line: 541
+          offset: 43768
+          line: 540
           column: 1
         end:
-          offset: 43359
-          line: 541
+          offset: 43790
+          line: 540
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1244,5 +1253,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:724bc4f6c2d1b89a6366a682444d07069ec82a567cefebe272bcebbc22867e81"
-  generated_content_sha256: "sha256:4c04dca1cfd4f9b22b723d0147c4fa6960c86b4a9d7003b7d8e6049854254632"
+    sha256: "sha256:70e79971dfd4a06f0bc9b7f9924ae1f7fa8529d6d806477dc0532c09abbf5950"
+  generated_content_sha256: "sha256:d11a1adc2c1a8af89ea9fb8da94ab556c570111263c47792b1c4c51efcedbe4f"

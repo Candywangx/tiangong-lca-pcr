@@ -664,6 +664,15 @@ dataset_production:
       output: "kWh and replacement inventory per declared assembly life"
       source_ids:
         - pep-psr-0005-ed3-1
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_configuration
       applies_to: "product identity"
@@ -781,7 +790,7 @@ data_sources:
     used_for: "non-default evidence for material/process decomposition and product-specific scenario variability"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f4f9a7cf407c1980649c0004bb5dfa97cd47dd42287d0505a4331339a5bd6fad"
+  source_sha256: "sha256:52b827f9c7621d38951e5a59f58ceb8d74771ce2bce7286ef7113922e4e7de32"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6497"
@@ -880,16 +889,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35037"
+    - unit_id: "normative_35334"
       family: "validation"
       span:
         start:
-          offset: 35037
-          line: 436
+          offset: 35334
+          line: 435
           column: 1
         end:
-          offset: 37664
-          line: 451
+          offset: 37961
+          line: 450
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_voltage` | product identity | Confirm the dataset is a complete equipped assembly in CPC 46213 and its declared rated voltage does not exceed 1,000 V; reject an empty enclosure, individual apparatus, part or higher-voltage assembly. | `un-cpc-v3-46213`; `iec-62208-2023` |\n| `validate_reference_identity` | reference flow | Confirm product flow `961bc3fa-a52f-47fe-afc0-0abac92f5fd1`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg, without embedding dataset versions. |  |\n| `validate_qualifiers` | reference flow | Confirm every required qualifier is present and consistent with the controlled design, nameplate, BOM and test record. | `iec-61439-1-2020`; `iec-61439-2-2020` |\n| `validate_mass_balance` | material inventory | Confirm installed material groups reconcile to measured net product mass; flag and disclose every unexplained residual rather than inserting an unspecified default. | `pep-psr-0005-ed3-1` |\n| `validate_process_boundary` | foreground processes | Confirm all site-controlled fabrication, assembly, testing, rework, waste handling and packaging are included and purchased processes are disclosed and linked upstream. | `pep-psr-0005-ed3-1` |\n| `validate_energy_allocation` | factory energy | Confirm meter/invoice reconciliation, excluded unrelated loads and the documented physical allocation driver for the declared model and period. | `pep-psr-0005-ed3-1` |\n| `validate_waste_destinations` | waste | Confirm production waste mass, type and actual destination are recorded without netting recycling credits from inputs. | `pep-psr-0005-ed3-1` |\n| `validate_use_scenario` | optional use stage | When use is reported, confirm losses, auxiliary/control and cooling energy, load/time profile, service life, maintenance, replacements and grid geography are configuration-specific and separately disclosed. | `pep-psr-0005-ed3-1` |\n| `validate_no_proxy_extrapolation` | representativeness | Reject a claim that an empty cabinet, one switching device, one residential distribution board or one photovoltaic/energy-storage model represents the full category without a declared and weighted product mix. | `iec-62208-2023`; `iec-61439-3-2024`; `abb-enviline-ess750-epd-2023` |\n| `validate_source_lineage` | all reported values | Confirm every foreground value and calculation is linked to its collection record, unit, period, site and transformation; sources support rules only and are not used as unreviewed default quantities. |  |\n\n"
       headings:
@@ -908,12 +917,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35037
-              line: 436
+              offset: 35334
+              line: 435
               column: 1
             end:
-              offset: 35059
-              line: 436
+              offset: 35356
+              line: 435
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1062,132 +1071,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_voltage"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 35132
-          line: 440
+          offset: 35429
+          line: 439
           column: 1
         end:
-          offset: 35425
-          line: 440
+          offset: 35722
+          line: 439
           column: 294
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 35426
-          line: 441
+          offset: 35723
+          line: 440
           column: 1
         end:
-          offset: 35684
-          line: 441
+          offset: 35981
+          line: 440
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 35685
-          line: 442
+          offset: 35982
+          line: 441
           column: 1
         end:
-          offset: 35889
-          line: 442
+          offset: 36186
+          line: 441
           column: 205
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 35890
-          line: 443
+          offset: 36187
+          line: 442
           column: 1
         end:
-          offset: 36128
-          line: 443
+          offset: 36425
+          line: 442
           column: 239
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 36129
-          line: 444
+          offset: 36426
+          line: 443
           column: 1
         end:
-          offset: 36377
-          line: 444
+          offset: 36674
+          line: 443
           column: 249
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 36378
-          line: 445
+          offset: 36675
+          line: 444
           column: 1
         end:
-          offset: 36596
-          line: 445
+          offset: 36893
+          line: 444
           column: 219
     - pointer: "/validation_rules/6"
       rule_id: "validate_waste_destinations"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 36597
-          line: 446
+          offset: 36894
+          line: 445
           column: 1
         end:
-          offset: 36782
-          line: 446
+          offset: 37079
+          line: 445
           column: 186
     - pointer: "/validation_rules/7"
       rule_id: "validate_use_scenario"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 36783
-          line: 447
+          offset: 37080
+          line: 446
           column: 1
         end:
-          offset: 37063
-          line: 447
+          offset: 37360
+          line: 446
           column: 281
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_proxy_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 37064
-          line: 448
+          offset: 37361
+          line: 447
           column: 1
         end:
-          offset: 37405
-          line: 448
+          offset: 37702
+          line: 447
           column: 342
     - pointer: "/validation_rules/9"
       rule_id: "validate_source_lineage"
       identity_kind: "explicit"
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 37406
-          line: 449
+          offset: 37703
+          line: 448
           column: 1
         end:
-          offset: 37662
-          line: 449
+          offset: 37959
+          line: 448
           column: 257
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1300,15 +1309,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35037"
+      unit_id: "normative_35334"
       source_span:
         start:
-          offset: 35037
-          line: 436
+          offset: 35334
+          line: 435
           column: 1
         end:
-          offset: 35059
-          line: 436
+          offset: 35356
+          line: 435
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1317,5 +1326,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f4f9a7cf407c1980649c0004bb5dfa97cd47dd42287d0505a4331339a5bd6fad"
-  generated_content_sha256: "sha256:aaf4b06180f67beb98af130cc1f06d57caaab28cfb7cffa9c554530b00eaab7c"
+    sha256: "sha256:52b827f9c7621d38951e5a59f58ceb8d74771ce2bce7286ef7113922e4e7de32"
+  generated_content_sha256: "sha256:94fb87606564774a8fa04162de76fef05ae3a80841157e808d9a550947a4ae0b"

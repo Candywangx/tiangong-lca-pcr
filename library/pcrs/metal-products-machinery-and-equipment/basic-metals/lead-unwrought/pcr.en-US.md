@@ -35,7 +35,7 @@ The boundary ends at the producer gate after refining, alloy adjustment when app
 | How long or cycle | One production batch or reporting-period output; no use-stage service life is represented |
 | reference_flow_link | `primary_lead_product` |
 
-Choose `primary_lead_product` when concentrate is the principal feed and `secondary_lead_product` when lead waste or scrap is the principal feed. Retain the declared feed mix.
+For a single route select `primary_lead_product` for concentrate-based production or `secondary_lead_product` for scrap-based production. For measured mixed production retain the actual feed mix and reconcile released lots under `calc_route_output` in Section 8.
 
 Keep the flow identity of the selected output.
 
@@ -254,7 +254,7 @@ This is the quantitative-reference output for a primary-route data package.
 
 Measurement basis — 1 kg after normalization of measured net saleable output.
 
-Select `primary_lead_product` for concentrate-based production or `secondary_lead_product` for secondary smelting, according to the principal input specified in Section 3. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Crude lead `063889a6-fcdf-48f8-a229-992a07bc2b0a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
@@ -719,6 +719,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_direct_emission_mass` | Direct SO2, lead, and particulate | source release = concentration × dry gas flow × operating duration, adjusted only by documented reference-condition conversions; sum stack and separately quantified diffuse sources | Monitoring data; gas flow; duration; reference conditions | Pollutant mass released | `us-epa-ap42-primary-lead-1995`; `us-epa-ap42-secondary-lead-2010`; `eu-jrc-nfm-bref-2017` |
 | `calc_carbon_balance` | Direct fossil CO2 when continuous CO2 mass is unavailable | Convert site-specific fossil-carbon consumption and measured carbon retained in products/residues to direct fossil CO2 using a documented carbon balance; do not use a generic emission factor without source review. | Fuel and coke carbon; retained carbon; measured off-gas information | Direct fossil CO2 mass |  |
 | `calc_mass_balance` | Each route | mass balance closure = identified external outputs plus direct mass releases and inventory change divided by identified external inputs; report the unaccounted mass and investigate material discrepancies without forcing closure. | Material inputs; products; wastes; emissions; opening and closing stocks | Route mass-balance evidence |  |
+| `calc_route_output` | Reference quantity and route selection | Use primary_lead_product for primary production and secondary_lead_product for secondary production. For measured mixed production, subdivide routes wherever records permit and apply Section 7 to shared burdens. For a combined result match the attributable exchanges to measured net saleable lead from the same lots and period. Use that mass once in calc_reference_normalization. Count each released lot once, including lots made with mixed feed. Do not use feed shares as output shares. | declared route; measured outputs by lot; attributable exchanges; shared burden records | measured net saleable lead mass for normalization |  |
 
 ### Data Quality Requirements
 

@@ -620,8 +620,6 @@ No category-specific elementary output is prescribed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -644,6 +642,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_reconciliation` | BOM, prepared parts, assembly, product, waste, and stock | reconcile gross input = contained product mass + external outputs + documented internal returns + stock change + investigated residual; report scope and residual | BOM/issue mass; product mass; wastes; returns; stock changes | reconciled material-family balance and residual | `iso-14044-2006` |
 | `calc_medium_release` | Each insulating or interruption medium | release = opening stock + acquisitions + returned/recovered receipts - delivered-in-product - supplier/recycling/destruction transfers - closing stock, adjusted only for documented measurement corrections; report measured and residual components separately | substance-specific stock, acquisition, charge, shipment, recovery, transfer, and measurement records | kg released by substance and process attribution | `us-epa-40-cfr-98-subpart-ss` |
 | `calc_service_conversion` | Optional downstream item or service-life result | production result per item = result per kg × measured net item mass; any service-life result additionally applies the disclosed life, endurance, operating, loss, maintenance, replacement, leakage, and recovery scenario without changing the cradle-to-gate reference result | mass-normalized result; item mass; service and maintenance profile | separately labelled item or service-life scenario result | `iec-ts-62271-320-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

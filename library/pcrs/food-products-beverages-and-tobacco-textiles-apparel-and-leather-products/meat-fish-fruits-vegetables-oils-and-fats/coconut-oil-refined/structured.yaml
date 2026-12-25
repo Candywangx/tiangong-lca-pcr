@@ -821,6 +821,15 @@ dataset_production:
       output: "disclosed allocation factors and allocated inventory"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and upstream crude oil"
@@ -921,7 +930,7 @@ data_sources:
     used_for: "Multifunctionality hierarchy, allocation disclosure, life-cycle data quality, representativeness, precision, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b1411ae85d9d4cd5df3311bdca3d10495f9b2a77e3aacc9934050c60b79af6c6"
+  source_sha256: "sha256:4c77c141860dea1b86cce5919e128dc790327dde536266b066ede63541dd70ca"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5314"
@@ -1020,16 +1029,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41060"
+    - unit_id: "normative_41357"
       family: "validation"
       span:
         start:
-          offset: 41060
-          line: 640
+          offset: 41357
+          line: 639
           column: 1
         end:
-          offset: 43886
-          line: 654
+          offset: 44183
+          line: 653
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The dataset shall contain exactly one quantitative-reference output using Coconut oil, refined `570397b9-62ae-4576-b584-56691c7fed08`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and 1 kg after normalization. | `codex-cxs-210-1999` |\n| `validate_required_qualifiers` | Dataset metadata | All required qualifiers shall be present and mutually consistent; crude, virgin, cold-pressed, hydrogenated, interesterified, fractionated, blended, or isolated MCT products fail category identity. | `codex-cxs-210-1999` |\n| `validate_route_processes` | Process map and inventory | Receipt/pretreatment, bleaching/filtration, and deodorization/finishing shall be represented; degumming and neutralization shall match the declared route, and all exclusions or combined operations shall be justified. | `codex-cxc-79-2019` |\n| `validate_inventory_coverage` | Foreground exchanges | The dataset shall account for crude oil, route-specific processing materials, electricity and thermal utilities, water, refined oil, intermediate transfers, residues/co-products, wastewater, direct emissions, and treatment destinations, or explicitly justify a non-applicable stream. | `eu-fdm-bat-2019` |\n| `validate_mass_balance` | Oil-bearing streams | Oil mass balances shall close within the declared measurement uncertainty; residual imbalance shall be quantified, investigated, and not hidden by allocation or normalization. | `eu-fdm-bat-2019` |\n| `validate_water_range` | Net refinery wastewater | Compare net discharge with the 0.00015-0.0009 m3/kg indicative stand-alone refining range; values outside it trigger review but do not automatically invalidate a site-specific dataset. | `eu-fdm-bat-2019` |\n| `validate_contaminant_controls` | Refining conditions and product release | Record route-specific precursor assessment and deodorization conditions relevant to 3-MCPDE and GE control, and retain evidence that mitigation remains compatible with the declared product quality. | `codex-cxc-79-2019`; `codex-cxs-210-1999` |\n| `validate_allocation` | Multi-output operations | Confirm the hierarchy of subdivision/system expansion, relevant physical relationship, then other relationship; all factors, values, destinations, and sensitivities shall be reproducible and internally recovered oil shall not receive duplicate credit. | `eu-pef-method-2021` |\n| `validate_data_quality` | Foreground and linked background data | Confirm temporal, technological, geographical, and precision evidence, source traceability, calibration, batch/product conformance, and disclosure of gaps and provisional ranges. | `eu-pef-method-2021`; `eu-fdm-bat-2019` |\n\n"
       headings:
@@ -1048,12 +1057,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41060
-              line: 640
+              offset: 41357
+              line: 639
               column: 1
             end:
-              offset: 41082
-              line: 640
+              offset: 41379
+              line: 639
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1176,119 +1185,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 41155
-          line: 644
+          offset: 41452
+          line: 643
           column: 1
         end:
-          offset: 41494
-          line: 644
+          offset: 41791
+          line: 643
           column: 340
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 41495
-          line: 645
+          offset: 41792
+          line: 644
           column: 1
         end:
-          offset: 41771
-          line: 645
+          offset: 42068
+          line: 644
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 41772
-          line: 646
+          offset: 42069
+          line: 645
           column: 1
         end:
-          offset: 42071
-          line: 646
+          offset: 42368
+          line: 645
           column: 300
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 42072
-          line: 647
+          offset: 42369
+          line: 646
           column: 1
         end:
-          offset: 42434
-          line: 647
+          offset: 42731
+          line: 646
           column: 363
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 42435
-          line: 648
+          offset: 42732
+          line: 647
           column: 1
         end:
-          offset: 42682
-          line: 648
+          offset: 42979
+          line: 647
           column: 248
     - pointer: "/validation_rules/5"
       rule_id: "validate_water_range"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 42683
-          line: 649
+          offset: 42980
+          line: 648
           column: 1
         end:
-          offset: 42942
-          line: 649
+          offset: 43239
+          line: 648
           column: 260
     - pointer: "/validation_rules/6"
       rule_id: "validate_contaminant_controls"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 42943
-          line: 650
+          offset: 43240
+          line: 649
           column: 1
         end:
-          offset: 43264
-          line: 650
+          offset: 43561
+          line: 649
           column: 322
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 43265
-          line: 651
+          offset: 43562
+          line: 650
           column: 1
         end:
-          offset: 43593
-          line: 651
+          offset: 43890
+          line: 650
           column: 329
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 43594
-          line: 652
+          offset: 43891
+          line: 651
           column: 1
         end:
-          offset: 43884
-          line: 652
+          offset: 44181
+          line: 651
           column: 291
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1329,15 +1338,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41060"
+      unit_id: "normative_41357"
       source_span:
         start:
-          offset: 41060
-          line: 640
+          offset: 41357
+          line: 639
           column: 1
         end:
-          offset: 41082
-          line: 640
+          offset: 41379
+          line: 639
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1346,5 +1355,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b1411ae85d9d4cd5df3311bdca3d10495f9b2a77e3aacc9934050c60b79af6c6"
-  generated_content_sha256: "sha256:e8ec37aad09275569b1a50a4516f48dfd88f8ba1b410b00adf9bee617308263e"
+    sha256: "sha256:4c77c141860dea1b86cce5919e128dc790327dde536266b066ede63541dd70ca"
+  generated_content_sha256: "sha256:1eea45d46be36a1ad9f286d3bf7c5f23e4d927bbc9c750f317e1a39211759000"

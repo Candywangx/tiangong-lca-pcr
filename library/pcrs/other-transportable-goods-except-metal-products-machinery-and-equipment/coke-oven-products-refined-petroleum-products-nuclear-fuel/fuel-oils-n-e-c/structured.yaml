@@ -876,6 +876,15 @@ dataset_production:
       output: "balanced mass and disclosed residual"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive transferred fuel energy in MJ on the declared calorific basis for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 MJ reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_technological
       applies_to: "route and equipment"
@@ -984,7 +993,7 @@ data_sources:
     used_for: "Mass reconciliation, liquid mass conversion control, saleable energy, reference normalization, and internal rework treatment."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ecb208003e2ab5a5df474a744aed124b3122a5da74d78cddf315f86e5658cc7d"
+  source_sha256: "sha256:ca62d65a26a96c649967c9d5bd790089e64258b90b050900f80ad5d22236fd8d"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6259"
@@ -1083,16 +1092,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44814"
+    - unit_id: "normative_45385"
       family: "validation"
       span:
         start:
-          offset: 44814
-          line: 687
+          offset: 45385
+          line: 688
           column: 1
         end:
-          offset: 47256
-          line: 701
+          offset: 47827
+          line: 702
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_identity` | product and reference flow | Fail if the dataset lacks CPC 33370 identity and all Required qualifiers, or if the product is an unfinished stream or belongs to a more specific fuel category. | `unsd-cpc-33370`; `astm-d396-21`; `iso-8217-2024` |\n| `validate_reference_identity` | Tiangong reference flow | Require product flow `6908344a-d905-4a65-a5e6-9511198fde88`, NCV property `93a60a56-a3c8-11da-a746-0800200c9a66`, energy unit group `93a60a57-a3c8-11da-a746-0800200c9a66`, and reference unit MJ without embedded dataset version. |  |\n| `validate_route_completeness` | process map | Require both required processes and every conditional process triggered by the declared route; fail if a route unit, direct emission point, waste, or attributable utility is omitted without quantified justification. | `us-epa-ap42-petroleum-refining` |\n| `validate_energy_normalization` | reference output | Recalculate saleable MJ from passing-batch mass and NCV and confirm every inventory row uses the same allocated denominator. | `mass-balance-identity` |\n| `validate_mass_balance` | unit, blend, and storage balances | Recalculate the mass reconciliation; report the signed residual and fail when it exceeds the facility's reviewed measurement uncertainty without investigation and approval. | `mass-balance-identity` |\n| `validate_allocation` | co-products and shared systems | Confirm the allocation hierarchy, reproduce assigned shares, and require sensitivity when an economic or non-physical fallback is used. | `eu-recommendation-2021-2279` |\n| `validate_emission_resolution` | direct air and water releases | Require substance-specific flows, source or calculation method, control status, and no double counting between process units and on-site utilities. | `us-epa-ap42-petroleum-refining` |\n| `validate_market_requirements` | declared regulated grade | Apply the declared market specification and sulfur limit only to the relevant product; for marine fuel, verify declared MARPOL area and applicable sulfur requirement. | `iso-8217-2024`; `imo-sulphur-2020` |\n| `validate_data_quality` | foreground package | Report checks performed, checks skipped, findings, completeness, temporal and geographic fit, technological representativeness, precision, and unresolved evidence gaps. | `eu-recommendation-2021-2279` |\n\n"
       headings:
@@ -1111,12 +1120,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44814
-              line: 687
+              offset: 45385
+              line: 688
               column: 1
             end:
-              offset: 44836
-              line: 687
+              offset: 45407
+              line: 688
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1265,119 +1274,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44909
-          line: 691
+          offset: 45480
+          line: 692
           column: 1
         end:
-          offset: 45185
-          line: 691
+          offset: 45756
+          line: 692
           column: 277
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45186
-          line: 692
+          offset: 45757
+          line: 693
           column: 1
         end:
-          offset: 45478
-          line: 692
+          offset: 46049
+          line: 693
           column: 293
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45479
-          line: 693
+          offset: 46050
+          line: 694
           column: 1
         end:
-          offset: 45779
-          line: 693
+          offset: 46350
+          line: 694
           column: 301
     - pointer: "/validation_rules/3"
       rule_id: "validate_energy_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45780
-          line: 694
+          offset: 46351
+          line: 695
           column: 1
         end:
-          offset: 45987
-          line: 694
+          offset: 46558
+          line: 695
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 45988
-          line: 695
+          offset: 46559
+          line: 696
           column: 1
         end:
-          offset: 46252
-          line: 695
+          offset: 46823
+          line: 696
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 46253
-          line: 696
+          offset: 46824
+          line: 697
           column: 1
         end:
-          offset: 46481
-          line: 696
+          offset: 47052
+          line: 697
           column: 229
     - pointer: "/validation_rules/6"
       rule_id: "validate_emission_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 46482
-          line: 697
+          offset: 47053
+          line: 698
           column: 1
         end:
-          offset: 46733
-          line: 697
+          offset: 47304
+          line: 698
           column: 252
     - pointer: "/validation_rules/7"
       rule_id: "validate_market_requirements"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 46734
-          line: 698
+          offset: 47305
+          line: 699
           column: 1
         end:
-          offset: 47002
-          line: 698
+          offset: 47573
+          line: 699
           column: 269
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 47003
-          line: 699
+          offset: 47574
+          line: 700
           column: 1
         end:
-          offset: 47254
-          line: 699
+          offset: 47825
+          line: 700
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1418,15 +1427,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44814"
+      unit_id: "normative_45385"
       source_span:
         start:
-          offset: 44814
-          line: 687
+          offset: 45385
+          line: 688
           column: 1
         end:
-          offset: 44836
-          line: 687
+          offset: 45407
+          line: 688
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1435,5 +1444,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ecb208003e2ab5a5df474a744aed124b3122a5da74d78cddf315f86e5658cc7d"
-  generated_content_sha256: "sha256:a81d2760ceee3c19351993a4d5516b37d24bc95c569a5087c0a97419f483127a"
+    sha256: "sha256:ca62d65a26a96c649967c9d5bd790089e64258b90b050900f80ad5d22236fd8d"
+  generated_content_sha256: "sha256:103c4e577882ff1161525106ea813308f4a429a3ba19284bc18e648e47cac7e9"

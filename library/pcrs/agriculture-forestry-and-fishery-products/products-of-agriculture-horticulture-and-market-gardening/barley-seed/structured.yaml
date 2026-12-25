@@ -689,7 +689,7 @@ process_inventory:
           flow_ref:
             uuid: "c0da91a0-5054-4e3c-954f-80ceb0f6dac5"
           property_unit: "Mass / kg"
-          description: "This is the final reference product after all operations included before the gate. Its treatment, packaging, storage, certification, and test states must match the declared qualifiers. Measurement basis — calibrated net lot mass released at the declared gate. Use reference_barley_seed_output after the last treatment, packing or storage operation. If released directly after conditioning, use accepted_barley_seed. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "This is the final reference product after all operations included before the gate. Its treatment, packaging, storage, certification, and test states must match the declared qualifiers. Measurement basis — calibrated net lot mass released at the declared gate. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -963,6 +963,25 @@ dataset_production:
         - fao-seeds-toolkit-module-3
         - ista-rules-seed-testing
         - eu-cereal-seed-directive-66-402
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_barley_seed_output after the last treatment, packing or storage operation. If released directly after conditioning, use accepted_barley_seed. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "all foreground records"
@@ -1105,7 +1124,7 @@ data_sources:
     used_for: "Contextual yield and production plausibility review by matched geography and year; not a default inventory or threshold"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:77824955b7f30f47cee1a9adb5b1728a644d090dc8221c9e10f4a5da4e1fc268"
+  source_sha256: "sha256:2d7b459dd238fcebf2d72ed9a7e8b09e78b646498f529ff53a5fdc67aa8178da"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6710"
@@ -1156,15 +1175,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36688"
+    - unit_id: "normative_36505"
       family: "allocation"
       span:
         start:
-          offset: 36688
+          offset: 36505
           line: 605
           column: 1
         end:
-          offset: 38466
+          offset: 38283
           line: 616
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | all multifunctional foreground processes | First avoid allocation by subdividing separately measured operations or, where consistent with goal and scope, by system expansion. Document the decision and the affected flows. | `ec-pef-2021-2279` |\n| `allocation_physical_relation` | unavoidable multifunctionality | If subdivision or system expansion is not applicable, use a causal physical relationship that reflects how burdens change with the co-products. State the relation, formula, quantities, and sensitivity. | `ec-pef-2021-2279` |\n| `allocation_other_relation` | no defensible physical relation | Only when no defensible physical relation exists, use another justified relation such as economic value. Use matched geography and period, disclose price sources and volatility, and report sensitivity. | `ec-pef-2021-2279` |\n| `allocation_output_classification` | straw, off-specification seed, cleaning rejects, and packaging returns | Determine destination and economic or functional role before allocation. A sold feed stream or useful material is not automatically waste; a waste label does not by itself justify zero burden. | `fao-seeds-toolkit-module-2`; `ec-pef-2021-2279` |\n| `allocation_parent_seed` | parent barley seed input | Carry the upstream parent-seed dataset as an input burden. Do not allocate the current campaign backward to its own parent-seed input. | `ec-pef-2021-2279` |\n| `allocation_reusable_packaging` | reusable bags, bins, and pallets | Allocate production and end-of-life burdens over documented expected uses and include loss, cleaning, and return transport where within scope. | `ec-pef-2021-2279` |\n\n"
@@ -1184,11 +1203,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36688
+              offset: 36505
               line: 605
               column: 1
             end:
-              offset: 36728
+              offset: 36545
               line: 605
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1204,15 +1223,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53033"
+    - unit_id: "normative_53630"
       family: "validation"
       span:
         start:
-          offset: 53033
+          offset: 53630
           line: 662
           column: 1
         end:
-          offset: 56242
+          offset: 56839
           line: 678
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | product category and reference flow | Confirm that the product is barley grown specifically for seed purposes and that the selected Tiangong reference flow, Mass property, Units of mass group, and kg unit exactly match the identifiers in section 3. |  |\n| `validate_required_qualifiers` | every reference-product lot | Fail completeness when any required qualifier is absent or when treatment, certification, quality-test, packaging, storage, geography, or gate statements conflict. | `fao-seeds-toolkit-module-3`; `ista-rules-seed-testing`; `eu-cereal-seed-directive-66-402` |\n| `validate_process_coverage` | foreground system | Confirm that all required processes and every conditional operation actually performed before the gate are represented; verify parent-seed and purchased-input upstream links or explicit data gaps. | `environdec-pcr-2020-07`; `fao-seeds-toolkit-module-2`; `ec-pef-2021-2279` |\n| `validate_lot_mass_balance` | each process and lot | Recalculate the mass balance on consistent moisture bases, identify rework and inventory change, and investigate unexplained differences. | `fao-seeds-toolkit-module-2` |\n| `validate_field_emissions` | managed-soil and crop-protection emissions | Check activity-data lineage, method applicability, factor edition, species conversions, receiving compartments, and normalization. Do not accept applied product mass as emitted mass. | `ipcc-2019-managed-soils-n2o` |\n| `validate_allocation` | multifunctional processes | Verify the allocation hierarchy, output classification, formula, factor sum, matched price or physical data, and sensitivity disclosure. | `ec-pef-2021-2279` |\n| `validate_flow_identity` | every UUID-bearing row | Re-query Tiangong without a dataset version and confirm flow name, flow type, classification or compartment, reference property, and modelling role. A semantically similar but mismatched row is not a default. |  |\n| `validate_data_quality` | foreground and upstream evidence | Check completeness, temporal, geographical, technological, measurement, and precision evidence and disclose proxy or missing-data limitations. | `ec-pef-2021-2279` |\n| `validate_quality_release` | accepted reference product | Confirm lot-specific representative sampling, laboratory method, measured results, release decision, and the applicable scheme or jurisdiction. This PCR supplies no universal germination, purity, or moisture threshold. | `fao-seeds-toolkit-module-3`; `ista-rules-seed-testing`; `eu-cereal-seed-directive-66-402` |\n| `validate_reasoned_estimates` | any future provisional quantitative range | A `reasoned_estimate` may be used only as a replaceable QA screening range, never as a default inventory amount, legal limit, acceptance threshold, or proof of conformance; identify it explicitly and replace it when reviewed evidence becomes available. |  |\n| `validate_sources` | all source-backed rules | Confirm that every cited source id exists in section 11 and that web-hosted sources record the retrieval date; source discovery snippets and Tiangong query traces are not evidence records. |  |\n\n"
@@ -1232,11 +1251,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53033
+              offset: 53630
               line: 662
               column: 1
             end:
-              offset: 53055
+              offset: 53652
               line: 662
               column: 23
           text: "## 9. Validation Rules"
@@ -1334,222 +1353,222 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 36801
+          offset: 36618
           line: 609
           column: 1
         end:
-          offset: 37071
+          offset: 36888
           line: 609
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 37072
+          offset: 36889
           line: 610
           column: 1
         end:
-          offset: 37364
+          offset: 37181
           line: 610
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 37365
+          offset: 37182
           line: 611
           column: 1
         end:
-          offset: 37655
+          offset: 37472
           line: 611
           column: 291
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_output_classification"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 37656
+          offset: 37473
           line: 612
           column: 1
         end:
-          offset: 38013
+          offset: 37830
           line: 612
           column: 358
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_parent_seed"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 38014
+          offset: 37831
           line: 613
           column: 1
         end:
-          offset: 38227
+          offset: 38044
           line: 613
           column: 214
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_reusable_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 38228
+          offset: 38045
           line: 614
           column: 1
         end:
-          offset: 38464
+          offset: 38281
           line: 614
           column: 237
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 53128
+          offset: 53725
           line: 666
           column: 1
         end:
-          offset: 53405
+          offset: 54002
           line: 666
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 53406
+          offset: 54003
           line: 667
           column: 1
         end:
-          offset: 53729
+          offset: 54326
           line: 667
           column: 324
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 53730
+          offset: 54327
           line: 668
           column: 1
         end:
-          offset: 54057
+          offset: 54654
           line: 668
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "validate_lot_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 54058
+          offset: 54655
           line: 669
           column: 1
         end:
-          offset: 54283
+          offset: 54880
           line: 669
           column: 226
     - pointer: "/validation_rules/4"
       rule_id: "validate_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 54284
+          offset: 54881
           line: 670
           column: 1
         end:
-          offset: 54576
+          offset: 55173
           line: 670
           column: 293
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 54577
+          offset: 55174
           line: 671
           column: 1
         end:
-          offset: 54790
+          offset: 55387
           line: 671
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validate_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 54791
+          offset: 55388
           line: 672
           column: 1
         end:
-          offset: 55058
+          offset: 55655
           line: 672
           column: 268
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 55059
+          offset: 55656
           line: 673
           column: 1
         end:
-          offset: 55287
+          offset: 55884
           line: 673
           column: 229
     - pointer: "/validation_rules/8"
       rule_id: "validate_quality_release"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 55288
+          offset: 55885
           line: 674
           column: 1
         end:
-          offset: 55661
+          offset: 56258
           line: 674
           column: 374
     - pointer: "/validation_rules/9"
       rule_id: "validate_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 55662
+          offset: 56259
           line: 675
           column: 1
         end:
-          offset: 55997
+          offset: 56594
           line: 675
           column: 336
     - pointer: "/validation_rules/10"
       rule_id: "validate_sources"
       identity_kind: "explicit"
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 55998
+          offset: 56595
           line: 676
           column: 1
         end:
-          offset: 56240
+          offset: 56837
           line: 676
           column: 243
   diagnostics:
@@ -1579,26 +1598,26 @@ normative_context:
           column: 300
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36688"
+      unit_id: "normative_36505"
       source_span:
         start:
-          offset: 36688
+          offset: 36505
           line: 605
           column: 1
         end:
-          offset: 36728
+          offset: 36545
           line: 605
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53033"
+      unit_id: "normative_53630"
       source_span:
         start:
-          offset: 53033
+          offset: 53630
           line: 662
           column: 1
         end:
-          offset: 53055
+          offset: 53652
           line: 662
           column: 23
 projection_metadata:
@@ -1608,5 +1627,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:77824955b7f30f47cee1a9adb5b1728a644d090dc8221c9e10f4a5da4e1fc268"
-  generated_content_sha256: "sha256:dffd4c89ee7f4cca7966383d8282edd12ccb039cd9f40493775ef5cb4accaa4f"
+    sha256: "sha256:2d7b459dd238fcebf2d72ed9a7e8b09e78b646498f529ff53a5fdc67aa8178da"
+  generated_content_sha256: "sha256:7fe371194a74242a8442ac5d554bab1568321014c9aa13c7061bf0d8bfb80416"

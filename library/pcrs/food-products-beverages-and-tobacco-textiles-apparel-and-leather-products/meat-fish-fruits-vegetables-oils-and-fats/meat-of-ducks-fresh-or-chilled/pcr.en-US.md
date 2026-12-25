@@ -611,8 +611,6 @@ Record discharged volume and measured pollutant loads after on-site treatment; u
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -635,6 +633,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_consumption` | Cleaning agents, packaging, fuels, and refrigerants | Consumption = purchases + opening stock - closing stock - returns or documented transfers; preserve chemical or carrier identity | Purchase and stock records | Consumed mass or energy by material | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_wastewater_load` | Wastewater pollutant rows | Pollutant load = representative discharge volume × concentration, with concentration and volume units converted explicitly; use flow-weighted averaging where data support it | Discharge volume; concentration; sampling basis | kg pollutant per period and per kg reference product | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_joint_economic_allocation` | Remaining indivisible joint burdens | Allocation fraction for product group i = net revenue of group i / sum of positive net revenues of all allocated product groups for the same facility and period | Product quantities; contemporaneous prices or revenues; separable burdens | Allocated foreground burden by product group | `fao-leap-poultry-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

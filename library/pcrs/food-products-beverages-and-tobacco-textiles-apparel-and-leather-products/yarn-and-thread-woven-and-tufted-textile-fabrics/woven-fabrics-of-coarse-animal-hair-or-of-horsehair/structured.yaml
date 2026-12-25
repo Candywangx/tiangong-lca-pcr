@@ -967,6 +967,15 @@ dataset_production:
         - condition
       output: "kg per kg process output"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference fabric and intermediate fabric"
@@ -1073,7 +1082,7 @@ data_sources:
     used_for: "Goal-and-scope consistency, inventory documentation, upstream dataset boundary, and allocation framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5b5eac36cc144f8a1251c651400d30d2ad66b40038d0202a45c68ad1ed5be128"
+  source_sha256: "sha256:d6def78eb68d5f2f9a0e2f00e07a124fdfbfea9e9a51f7851e2b0cdd068e6aef"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5602"
@@ -1172,16 +1181,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47787"
+    - unit_id: "normative_48084"
       family: "validation"
       span:
         start:
-          offset: 47787
-          line: 712
+          offset: 48084
+          line: 711
           column: 1
         end:
-          offset: 50099
-          line: 726
+          offset: 50396
+          line: 725
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require the confirmed product UUID, Mass property UUID, 1 kg reference amount, and all required product qualifiers; fail when the product is a yarn, wool/fine-hair fabric, nonwoven, knitted, tufted, pile, felt, carpet, made-up article, or apparel. | `unsd-cpc-3-0-explanatory-notes-2025` |\n| `validate_reference_mass` | reference fabric | Verify that reference mass is net conditioned fabric mass and excludes every packaging component; reconcile mass, area, and mass-per-area records. |  |\n| `validate_process_route` | process map | Require yarn preparation and weaving plus inspection and packaging; require each wet, thermal, dyeing, printing, coating, or finishing operation when production records show it occurred. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `validate_atomic_flows` | process inventory | Require one concrete product, chemical, energy carrier, packaging component, waste, or elementary emission per row; reject plural collections, alternatives, selectors, and placeholder flows. |  |\n| `validate_direction_and_type` | every inventory row | Verify that process, direction, flow type, row id, selected UUID when present, property, unit, and route condition are mutually consistent. |  |\n| `validate_foreground_evidence` | every amount | Require a real foreground record and the linked collection protocol; reject AI-derived amounts and undocumented default ranges. |  |\n| `validate_wet_processing` | wet processing | Reconcile process water, wastewater, each recipe chemical, electricity, steam, natural gas, direct emissions, and accepted output for the actual route, without double counting transferred wastewater and direct releases. | `eu-textiles-bat-2022` |\n| `validate_allocation` | shared operations and joint outputs | Require allocation avoidance where practicable; otherwise require the selected relationship, rationale, inputs, outputs, and alternative-method sensitivity disclosure. | `iso-14044-2006` |\n| `validate_source_traceability` | external rules and non-default evidence | Require every cited source id to resolve to the Data Sources table and every foreground record to retain its auditable site evidence. |  |\n\n"
       headings:
@@ -1200,12 +1209,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47787
-              line: 712
+              offset: 48084
+              line: 711
               column: 1
             end:
-              offset: 47809
-              line: 712
+              offset: 48106
+              line: 711
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1328,119 +1337,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 47882
-          line: 716
+          offset: 48179
+          line: 715
           column: 1
         end:
-          offset: 48222
-          line: 716
+          offset: 48519
+          line: 715
           column: 341
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 48223
-          line: 717
+          offset: 48520
+          line: 716
           column: 1
         end:
-          offset: 48423
-          line: 717
+          offset: 48720
+          line: 716
           column: 201
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 48424
-          line: 718
+          offset: 48721
+          line: 717
           column: 1
         end:
-          offset: 48706
-          line: 718
+          offset: 49003
+          line: 717
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 48707
-          line: 719
+          offset: 49004
+          line: 718
           column: 1
         end:
-          offset: 48950
-          line: 719
+          offset: 49247
+          line: 718
           column: 244
     - pointer: "/validation_rules/4"
       rule_id: "validate_direction_and_type"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 48951
-          line: 720
+          offset: 49248
+          line: 719
           column: 1
         end:
-          offset: 49151
-          line: 720
+          offset: 49448
+          line: 719
           column: 201
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 49152
-          line: 721
+          offset: 49449
+          line: 720
           column: 1
         end:
-          offset: 49334
-          line: 721
+          offset: 49631
+          line: 720
           column: 183
     - pointer: "/validation_rules/6"
       rule_id: "validate_wet_processing"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 49335
-          line: 722
+          offset: 49632
+          line: 721
           column: 1
         end:
-          offset: 49628
-          line: 722
+          offset: 49925
+          line: 721
           column: 294
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 49629
-          line: 723
+          offset: 49926
+          line: 722
           column: 1
         end:
-          offset: 49881
-          line: 723
+          offset: 50178
+          line: 722
           column: 253
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 49882
-          line: 724
+          offset: 50179
+          line: 723
           column: 1
         end:
-          offset: 50097
-          line: 724
+          offset: 50394
+          line: 723
           column: 216
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1481,15 +1490,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47787"
+      unit_id: "normative_48084"
       source_span:
         start:
-          offset: 47787
-          line: 712
+          offset: 48084
+          line: 711
           column: 1
         end:
-          offset: 47809
-          line: 712
+          offset: 48106
+          line: 711
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1498,5 +1507,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5b5eac36cc144f8a1251c651400d30d2ad66b40038d0202a45c68ad1ed5be128"
-  generated_content_sha256: "sha256:f62149ae6e180f23f0937e05429d3c05a9469391bc7e3140440bf60e47e6711b"
+    sha256: "sha256:d6def78eb68d5f2f9a0e2f00e07a124fdfbfea9e9a51f7851e2b0cdd068e6aef"
+  generated_content_sha256: "sha256:51cedf577970142ac3846ef4b42f5a36aea41c69434b9cf4949c337deee71eb5"

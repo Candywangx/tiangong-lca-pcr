@@ -1913,6 +1913,8 @@ sync_with: pcr.en-US.md
 
 ###### 3C 锂电池 (`reference_product_output`)
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 已核实的 CPC 46420 Product/Mass 参考产出，仅适用于申报的 3C 锂电池路线。
 
 产出计量　对通过放行测试的 CPC 46420 代表性锂电池路线精确设为 1 kg；其他化学体系在核实精确的 Product/Mass、CPC 46420 state100 流前保持未解析。原始记录基准　1 kg 合格蓄电池成品。
@@ -2378,8 +2380,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2404,6 +2404,8 @@ sync_with: pcr.en-US.md
 | `calc_substance_release` | 每项空气或水排放物质 | 浓度 × 实测流量，或有文件支撑的投入产出物质平衡，并保留换算。 | 物质浓度；流量；需要时的密度 | 按物质与介质的 kg | `us-epa-battery-effluent-guidelines` |
 | `calc_energy_register` | 电力 | 进口电力减去单独计量的内部返还量；外送电力保持独立产出。 | 进口；内部返还；外送 | 净投入及独立外送 | `ec-pef-method-2021` |
 | `calc_mass_balance` | 每个过程与数据包 | 将投入和期初库存与产品、每项废物、每项排放及期末库存核对；调查残差。 | 原子行与库存 | 残差及说明 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅匹配的放行锂电池取 reference_product_output。若以经检测的电芯出售，按对应电芯放行质量核对，不另计电池包装配。其他化学体系或形态须核实产品身份后才能绑定。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

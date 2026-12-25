@@ -1189,6 +1189,15 @@ dataset_production:
       output: "kg R-134a to air"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1271,7 +1280,7 @@ data_sources:
     used_for: "Footwear manufacturing BOM, loss, packaging, process-data structure, and company-specific manufacturing requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ed57d1ddefe27571cfdf4923fecfa8bd08e1cff6bae84d2a0a4b6162f4aa00f8"
+  source_sha256: "sha256:237a3f57432a515192d9b5279f0571207e168211fd612319994950d5d5f9aa38"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5250"
@@ -1370,16 +1379,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51497"
+    - unit_id: "normative_51794"
       family: "validation"
       span:
         start:
-          offset: 51497
-          line: 982
+          offset: 51794
+          line: 981
           column: 1
         end:
-          offset: 52949
-          line: 994
+          offset: 53246
+          line: 993
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require UUID `7c000468-f61e-4e05-8509-52da9fd77874`, Product flow type, CPC 29510 identity, Mass property, and explicit exclusion from CPC 29320. | `un-cpc-3-2025` |\n| `validate_reference_amount` | reference flow | Require exactly 1 kg net conforming finished footwear and separate packaging exchanges. | `eu-pef-2021`; `af-pefcr-3-1` |\n| `validate_qualifiers` | dataset metadata | Require every listed qualifier or an explicit, technically justified not-applicable declaration. | `af-pefcr-3-1` |\n| `validate_atomic_inventory` | inventory | Reject combined materials, parts, energy carriers, fuels, chemicals, packaging, waste streams, refrigerants, or emissions. | `eu-pef-2021` |\n| `validate_bom_and_loss` | manufacturing inventory | Require a product-specific BOM, stage yields or losses derived from records, and reconciliation of material waste by type. | `af-pefcr-3-1` |\n| `validate_company_specific_data` | foreground manufacturing | Require company-specific manufacturing data for every included or subcontracted production stage. | `eu-pef-2021`; `af-pefcr-3-1` |\n| `validate_completeness_transparency` | full data package | Require all environmentally relevant raw materials, energy, products, waste, and air, water, and soil emissions, with transparent gaps and exclusions. | `eu-pef-2021` |\n\n"
       headings:
@@ -1398,12 +1407,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51497
-              line: 982
+              offset: 51794
+              line: 981
               column: 1
             end:
-              offset: 51519
-              line: 982
+              offset: 51816
+              line: 981
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1526,93 +1535,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 51592
-          line: 986
+          offset: 51889
+          line: 985
           column: 1
         end:
-          offset: 51808
-          line: 986
+          offset: 52105
+          line: 985
           column: 217
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 51809
-          line: 987
+          offset: 52106
+          line: 986
           column: 1
         end:
-          offset: 51979
-          line: 987
+          offset: 52276
+          line: 986
           column: 171
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 51980
-          line: 988
+          offset: 52277
+          line: 987
           column: 1
         end:
-          offset: 52140
-          line: 988
+          offset: 52437
+          line: 987
           column: 161
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 52141
-          line: 989
+          offset: 52438
+          line: 988
           column: 1
         end:
-          offset: 52325
-          line: 989
+          offset: 52622
+          line: 988
           column: 185
     - pointer: "/validation_rules/4"
       rule_id: "validate_bom_and_loss"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 52326
-          line: 990
+          offset: 52623
+          line: 989
           column: 1
         end:
-          offset: 52521
-          line: 990
+          offset: 52818
+          line: 989
           column: 196
     - pointer: "/validation_rules/5"
       rule_id: "validate_company_specific_data"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 52522
-          line: 991
+          offset: 52819
+          line: 990
           column: 1
         end:
-          offset: 52717
-          line: 991
+          offset: 53014
+          line: 990
           column: 196
     - pointer: "/validation_rules/6"
       rule_id: "validate_completeness_transparency"
       identity_kind: "explicit"
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 52718
-          line: 992
+          offset: 53015
+          line: 991
           column: 1
         end:
-          offset: 52947
-          line: 992
+          offset: 53244
+          line: 991
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1653,15 +1662,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51497"
+      unit_id: "normative_51794"
       source_span:
         start:
-          offset: 51497
-          line: 982
+          offset: 51794
+          line: 981
           column: 1
         end:
-          offset: 51519
-          line: 982
+          offset: 51816
+          line: 981
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1670,5 +1679,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ed57d1ddefe27571cfdf4923fecfa8bd08e1cff6bae84d2a0a4b6162f4aa00f8"
-  generated_content_sha256: "sha256:960d35ac7a7e4b5d4a0d45e3c63f1f6c66c68b35a38248de912725b5c1ff14ef"
+    sha256: "sha256:237a3f57432a515192d9b5279f0571207e168211fd612319994950d5d5f9aa38"
+  generated_content_sha256: "sha256:79466c6d915618a78f5bb89ee85c3e50b6478d490711f2ce49d5cabd56f2323d"

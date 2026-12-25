@@ -755,6 +755,15 @@ dataset_production:
       output: "kg/m2 by coating constituent"
       source_ids:
         - ipc-4562b-toc
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_temporal
       applies_to: "all foreground data"
@@ -861,7 +870,7 @@ data_sources:
     used_for: "Rolled-route repeated rolling and annealing, multi-pass thickness control, roughening/plating, anti-oxidation treatment, and separation of foil from bonded composites"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3a4cb9020a62f2e842865664f51ec6fd36a2f5f57b3f716b34a63113560a891a"
+  source_sha256: "sha256:99c4d3369dab6962f31b7318e0ceaec820f63b9a50b2757e82f520b7a3cebf0a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6556"
@@ -960,16 +969,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40288"
+    - unit_id: "normative_40572"
       family: "validation"
       span:
         start:
-          offset: 40288
-          line: 538
+          offset: 40572
+          line: 537
           column: 1
         end:
-          offset: 42634
-          line: 551
+          offset: 42918
+          line: 550
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference product | Confirm CPC 3.0 `41515`, measured thickness ≤150 µm, unsupported foil state, and exclusion of composite foil, copper-clad laminate, laminate, board, and electrode laminate. | `unsd-cpc-3-0-explanatory-notes` |\n| `validate_route_scope` | process map and dataset metadata | Confirm that ED and rolled routes are identified and separately inventoried, or that a declared mixed-route product reports route shares and preserves route-specific energy, yield, and treatment data. | `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `validate_reference_flow` | reference flow | Confirm exactly 1,000 kg net accepted foil, excluding packaging and detachable carrier, and verify that all required qualifiers are populated. | `ipc-4562b-toc` |\n| `validate_mass_balance` | each route and final conversion | Verify the copper-bearing mass balance, work-in-progress change, accepted output, all scrap and residue destinations, and any unexplained difference before normalization. | `eu-jrc-nfm-bref` |\n| `validate_energy_yield` | each included process | Confirm that electricity and each thermal-energy carrier are foreground records for the same period as output, and that route yield and final slitting yield are reported without netting scrap-recycling credits. | `eu-jrc-nfm-bref`; `ec-pef-method-2021` |\n| `validate_surface_state` | treated, annealed, or coated foil | Confirm side-specific treatment/roughness, annealing or temper, coating chemistry and retained mass; confirm explicit `uncoated` when no coating is present. | `ipc-4562b-toc`; `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `validate_release_coverage` | site inventory | Confirm substance-specific direct air and water releases, wastes sent to external treatment, and copper-bearing residues are assigned to the correct flow type and destination. | `eu-jrc-nfm-bref` |\n| `validate_no_category_extrapolation` | published claims and downstream use | Reject any claim that extrapolates a single battery-grade, printed-circuit-grade, ED-only, rolled-only, coated, or uncoated dataset to the full copper-foil category without a supported production-weighted aggregation. | `ipc-4562b-toc`; `ec-pef-method-2021` |\n\n"
       headings:
@@ -988,12 +997,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40288
-              line: 538
+              offset: 40572
+              line: 537
               column: 1
             end:
-              offset: 40310
-              line: 538
+              offset: 40594
+              line: 537
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1142,106 +1151,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40383
-          line: 542
+          offset: 40667
+          line: 541
           column: 1
         end:
-          offset: 40636
-          line: 542
+          offset: 40920
+          line: 541
           column: 254
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_scope"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40637
-          line: 543
+          offset: 40921
+          line: 542
           column: 1
         end:
-          offset: 40967
-          line: 543
+          offset: 41251
+          line: 542
           column: 331
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40968
-          line: 544
+          offset: 41252
+          line: 543
           column: 1
         end:
-          offset: 41177
-          line: 544
+          offset: 41461
+          line: 543
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 41178
-          line: 545
+          offset: 41462
+          line: 544
           column: 1
         end:
-          offset: 41432
-          line: 545
+          offset: 41716
+          line: 544
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_yield"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 41433
-          line: 546
+          offset: 41717
+          line: 545
           column: 1
         end:
-          offset: 41739
-          line: 546
+          offset: 42023
+          line: 545
           column: 307
     - pointer: "/validation_rules/5"
       rule_id: "validate_surface_state"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 41740
-          line: 547
+          offset: 42024
+          line: 546
           column: 1
         end:
-          offset: 42046
-          line: 547
+          offset: 42330
+          line: 546
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validate_release_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 42047
-          line: 548
+          offset: 42331
+          line: 547
           column: 1
         end:
-          offset: 42293
-          line: 548
+          offset: 42577
+          line: 547
           column: 247
     - pointer: "/validation_rules/7"
       rule_id: "validate_no_category_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 42294
-          line: 549
+          offset: 42578
+          line: 548
           column: 1
         end:
-          offset: 42632
-          line: 549
+          offset: 42916
+          line: 548
           column: 339
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1282,15 +1291,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40288"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40288
-          line: 538
+          offset: 40572
+          line: 537
           column: 1
         end:
-          offset: 40310
-          line: 538
+          offset: 40594
+          line: 537
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1299,5 +1308,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3a4cb9020a62f2e842865664f51ec6fd36a2f5f57b3f716b34a63113560a891a"
-  generated_content_sha256: "sha256:4f44c22720404b57757588fe0a84598e395d5472b8d2676a87c45b2844bb9306"
+    sha256: "sha256:99c4d3369dab6962f31b7318e0ceaec820f63b9a50b2757e82f520b7a3cebf0a"
+  generated_content_sha256: "sha256:f5b1d62124e6d6b58a8bb43143a178246b31f2eacc029d835097058f60646e03"

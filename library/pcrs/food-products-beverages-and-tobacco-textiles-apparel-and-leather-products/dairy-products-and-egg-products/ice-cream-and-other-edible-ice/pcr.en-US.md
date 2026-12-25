@@ -547,8 +547,6 @@ When treated water is discharged directly to the environment within the foregrou
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -570,6 +568,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_mass_balance` | Each production process | Inputs = product outputs + controlled rework + measured waste and samples + inventory change + disclosed unexplained difference. | Batch material inputs; outputs; rework; waste; samples; opening and closing work in progress | Reconciled process mass balance and unexplained difference | `mass-balance-identity` |
 | `calc_refrigerant_loss` | Refrigeration systems | Loss = opening stock + purchases + transfers in - closing stock - recovered quantity - transfers out - documented non-emission use; allocate only the share serving the product system. | Refrigerant ledger fields; equipment service allocation | kg refrigerant loss by substance and process | `konstantas-et-al-2019` |
 | `calc_direct_effluent` | Direct discharge | Release mass = discharge volume × representative concentration, with unit conversion, sampling representativeness, and non-detect treatment documented. | Discharge volume; concentration; sampling metadata; unit factors | kg substance to named receiving compartment | `ec-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

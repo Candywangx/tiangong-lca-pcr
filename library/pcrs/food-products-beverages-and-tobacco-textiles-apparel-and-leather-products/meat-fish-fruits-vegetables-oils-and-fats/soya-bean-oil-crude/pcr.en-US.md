@@ -537,8 +537,6 @@ Record measured direct solvent or other emissions from tanks and loadout that ar
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -561,6 +559,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_hexane_temporary_screen` | Solvent route with missing plant-specific balance | The AP-42 3.3 L/Mg raw-soybean factor is a D-rated temporary screening default only. Convert it using documented density and measured soybean throughput, label the result as temporary, and replace it before comparative or publication-grade use. | Raw-soybean throughput; 3.3 L/Mg screening factor; representative density | Explicitly flagged temporary total-loss screen | `us-epa-ap42-9-11-1-1995` |
 | `calc_process_mass_balance` | Each process and full foreground system | reconcile measured inputs = products + co-products + wastes + releases + stock change + documented measurement difference on consistent moisture and solvent bases | All mass flows, stocks, moisture, and residual-solvent records | Balance closure and unexplained difference | `iso-14044-2006`; `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | Shared process burdens | allocation factor for output i = declared allocation quantity or value for i / sum of the same basis over all co-products; factors must sum to 1 within rounding tolerance | Measured co-product quantities, chosen physical relation or values, and declared period | Allocation factors and sensitivity case | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

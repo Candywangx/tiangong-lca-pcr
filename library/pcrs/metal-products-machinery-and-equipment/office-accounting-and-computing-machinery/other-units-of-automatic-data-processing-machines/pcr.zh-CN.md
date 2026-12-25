@@ -588,8 +588,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -609,6 +607,7 @@ sync_with: pcr.en-US.md
 | `calc_process_energy` | 装配、测试、仓储与包装 | 归一化能量 =（实测专用能量 + 物理分配的共享能量）/ 合格过程输出质量 | 起止表数；共享负荷总量；分配因子；合格输出质量 | 每 kg 过程输出的 kWh | `etsi-es-203-199-v1-3-1` |
 | `calc_power_profile` | 设备功率限定信息和可选使用阶段扩展 | 使用能量 = 各状态特定功率乘以该状态时间之和；保留工作负载、容量、冷却和接口设置 | 各状态 W；各状态小时；工作负载与配置 | 已声明特征的 kWh | `etsi-es-203-199-v1-3-1` |
 | `calc_delivery` | 条件性出厂交付 | 运输服务 = 各路线区段发运吨数乘以区段公里数之和 | 发运质量；距离；方式；路线区段 | 按方式和路线统计的 tonne-km | `etsi-es-203-199-v1-3-1` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

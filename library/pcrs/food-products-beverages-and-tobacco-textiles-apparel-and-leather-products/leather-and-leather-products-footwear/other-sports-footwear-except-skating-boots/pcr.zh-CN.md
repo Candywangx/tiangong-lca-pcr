@@ -1155,8 +1155,6 @@ LPG 与天然气、电力和外购热载体分开记录。
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1191,6 +1189,7 @@ LPG 与天然气、电力和外购热载体分开记录。
 | `calc_fuel_energy` | 天然气和 LPG | 实测数量 × 供应商申报期低位热值 | 燃料数量和 LHV | MJ LHV | `eu-pef-2021` |
 | `calc_solvent_emission` | 每种具名溶剂 | 期初库存 + 采购 - 期末库存 - 回收质量 - 外运废物质量 - 留存质量 = 排放；经校准直接测量可替代平衡 | 化学品特定库存、回收、废物和留存 | kg 具名溶剂排放至空气 | `simoes-2024-footwear-adhesive`; `unido-footwear-environment` |
 | `calc_reference_normalization` | 完整前景系统 | 每项核对交换除以验收鞋净质量并缩放至 1 kg | 核对交换和验收净质量 | 每 1 kg 参考产品的交换 | `af-pefcr-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

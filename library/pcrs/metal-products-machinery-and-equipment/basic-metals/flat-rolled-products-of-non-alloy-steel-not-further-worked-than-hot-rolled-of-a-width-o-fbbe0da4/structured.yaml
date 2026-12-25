@@ -858,6 +858,15 @@ dataset_production:
       output: "kg substance released"
       source_ids:
         - eu-jrc-fmp-bref-2022
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "final product and all production lots"
@@ -971,7 +980,7 @@ data_sources:
     used_for: "Mill-product boundary for unfabricated plate and coil, distinction from manufacturing/fabrication, declared tonne, modules, and recycling disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3406ddc4f6362aef060abc8bd3dd98dc5f31be426daf6a9d654a71ff1a117fef"
+  source_sha256: "sha256:054777ab71924742d9daeef253dec3b19f64f3296f8f484a0d66706fb35e0b65"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7370"
@@ -1070,16 +1079,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46781"
+    - unit_id: "normative_47065"
       family: "validation"
       span:
         start:
-          offset: 46781
-          line: 627
+          offset: 47065
+          line: 626
           column: 1
         end:
-          offset: 49495
-          line: 640
+          offset: 49779
+          line: 639
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_identity` | reference product | Fail conformance if the grade is stainless or other alloy steel, width is below 600 mm, the product is cold-rolled or further fabricated, or any cladding, plating, galvanizing, paint, polymer, metallic, or other coating is present. | `unsd-cpc-3-2025`; `unsd-hs-7208` |\n| `validate_reference_flow` | reference flow and output | Require exactly 1,000 kg net qualifying product per reference flow, Mass as the quantitative property, packaging outside net product mass, and all required qualifiers; coil may use the selected UUID, while plate or sheet requires a verified state-matching flow. | `worldsteel-hrc-eco-profile-2022` |\n| `validate_route_and_scrap` | route disclosure | Require a declared steelmaking and casting route, external pre-consumer and post-consumer scrap values, separately reported home scrap, route shares for a mix, and the recycled-content method and denominator. | `worldsteel-lci-methodology-2017` |\n| `validate_process_coverage` | process map | Require `p_hot_rolling` and `p_finishing_dispatch`; require either foreground `p_slab_supply` or a linked representative upstream slab dataset; require `p_pickling` exactly when dispatched product state is pickled or pickled-and-oiled. | `eu-jrc-fmp-bref-2022`; `worldsteel-lci-methodology-2017` |\n| `validate_surface_boundary` | surface state | Reject a dataset that declares pickled product but omits pickling burdens, or as-rolled product but includes unassigned pickling; reject coating burdens and downstream fabrication within this PCR result. | `unsd-hs-7208`; `eu-jrc-fmp-bref-2022` |\n| `validate_balances` | mass, energy, and water | Require reconciled product and process mass balances, one-time accounting of internal energy and material loops, and separate water withdrawal, recirculation, and discharge; investigate and disclose unexplained imbalance. | `worldsteel-lci-methodology-2017` |\n| `validate_allocation` | shared burdens, co-products, and recovery | Require subdivision before allocation, a documented physical driver for residual shared burdens, disclosed co-product treatment, net internal-recycling accounting, and no double counting of scrap or future recycling credits. | `worldsteel-lci-methodology-2017`; `aisc-steel-construction-pcr-2025` |\n| `validate_data_quality` | foreground package | Require the declared period, site and supplier coverage, calibration and laboratory evidence, upstream dataset metadata, proxy register, and reproducible calculation trail; report deviations rather than silently filling missing values. | `worldsteel-lci-methodology-2017` |\n\n"
       headings:
@@ -1098,12 +1107,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46781
-              line: 627
+              offset: 47065
+              line: 626
               column: 1
             end:
-              offset: 46803
-              line: 627
+              offset: 47087
+              line: 626
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1265,106 +1274,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 46876
-          line: 631
+          offset: 47160
+          line: 630
           column: 1
         end:
-          offset: 47197
-          line: 631
+          offset: 47481
+          line: 630
           column: 322
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 47198
-          line: 632
+          offset: 47482
+          line: 631
           column: 1
         end:
-          offset: 47555
-          line: 632
+          offset: 47839
+          line: 631
           column: 358
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_and_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 47556
-          line: 633
+          offset: 47840
+          line: 632
           column: 1
         end:
-          offset: 47852
-          line: 633
+          offset: 48136
+          line: 632
           column: 297
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 47853
-          line: 634
+          offset: 48137
+          line: 633
           column: 1
         end:
-          offset: 48196
-          line: 634
+          offset: 48480
+          line: 633
           column: 344
     - pointer: "/validation_rules/4"
       rule_id: "validate_surface_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 48197
-          line: 635
+          offset: 48481
+          line: 634
           column: 1
         end:
-          offset: 48491
-          line: 635
+          offset: 48775
+          line: 634
           column: 295
     - pointer: "/validation_rules/5"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 48492
-          line: 636
+          offset: 48776
+          line: 635
           column: 1
         end:
-          offset: 48801
-          line: 636
+          offset: 49085
+          line: 635
           column: 310
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 48802
-          line: 637
+          offset: 49086
+          line: 636
           column: 1
         end:
-          offset: 49170
-          line: 637
+          offset: 49454
+          line: 636
           column: 369
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 49171
-          line: 638
+          offset: 49455
+          line: 637
           column: 1
         end:
-          offset: 49493
-          line: 638
+          offset: 49777
+          line: 637
           column: 323
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1405,15 +1414,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46781"
+      unit_id: "normative_47065"
       source_span:
         start:
-          offset: 46781
-          line: 627
+          offset: 47065
+          line: 626
           column: 1
         end:
-          offset: 46803
-          line: 627
+          offset: 47087
+          line: 626
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1422,5 +1431,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3406ddc4f6362aef060abc8bd3dd98dc5f31be426daf6a9d654a71ff1a117fef"
-  generated_content_sha256: "sha256:7923355d2e7a64a1e86ba945726b0a5ccba52d02a83e08fa09ad27f9e993f493"
+    sha256: "sha256:054777ab71924742d9daeef253dec3b19f64f3296f8f484a0d66706fb35e0b65"
+  generated_content_sha256: "sha256:c52dc6eeea7a5488a13d0df5b1aa10698825b2895c7074fe6e23638d177a19df"

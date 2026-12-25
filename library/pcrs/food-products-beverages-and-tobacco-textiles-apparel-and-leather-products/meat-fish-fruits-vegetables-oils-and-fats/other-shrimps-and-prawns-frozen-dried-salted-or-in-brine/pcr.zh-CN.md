@@ -479,8 +479,6 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -499,6 +497,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 | `calc_route_yield` | 每个声明路线 | 路线产率 = 路线条件化可销售产品质量 / 接收未熟虾质量；结果保留产品形态、含水率、盐度、冰衣和沥干限定信息。 | product_mass; received_mass; qualifiers | kg/kg 及限定信息集合 |  |
 | `calc_wastewater` | 水和盐水平衡 | 废水或废盐水 = 投入水/盐水 − 产品保留水 − 实测蒸发量 − 有记录回用量 − 另行回收流；存在估算项时报告不确定性。 | supplied_water; supplied_brine; retained_water; evaporation; reuse; recovered_streams | kg 排放 |  |
 | `calc_storage_energy` | 设施储存 | 每 kg 储存电力 = 分配的储存电力 / 可销售产品质量，并保留温度、占用基准和停留时间。 | storage_electricity; product_mass; storage_temperature; occupancy; residence_time | kWh/kg |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

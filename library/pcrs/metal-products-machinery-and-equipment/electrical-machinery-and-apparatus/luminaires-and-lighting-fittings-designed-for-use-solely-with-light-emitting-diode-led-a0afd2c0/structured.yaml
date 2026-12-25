@@ -1009,6 +1009,15 @@ dataset_production:
       source_ids:
         - pep-ecopassport-pcr-ed4-2021
         - eu-2012-19-weee
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1128,7 +1137,7 @@ data_sources:
     used_for: "separate collection, recovery, recycling, treatment and evidence requirements for lighting-equipment end-of-life scenarios"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38cee6a5b1b0d0696aa45c09d9758f0a179a251e0c663a20e7447272462e89c1"
+  source_sha256: "sha256:72f4c1095b7b63f704b032496e59572d7cb73f31259572a63e1bcac8ac79594f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7600"
@@ -1227,16 +1236,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53404"
+    - unit_id: "normative_53701"
       family: "validation"
       span:
         start:
-          offset: 53404
-          line: 662
+          offset: 53701
+          line: 661
           column: 1
         end:
-          offset: 56537
-          line: 677
+          offset: 56834
+          line: 676
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | The reference product flow UUID must be `3253c9d6-cf81-41e6-8997-f59f437c3f2d`, flow type Product flow, CPC 46533, state code 100, with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `val_complete_luminaire` | product identity and BOM | Reject datasets for a single LED die, package, module, lamp, driver, power supply, optical part, housing, generic lamp part, non-LED fitting, or an incomplete configuration. | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |\n| `val_reference_amount` | reference output | The normalized output must equal 1 kg net complete luminaire excluding packaging, and the corresponding product count must be declared. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_required_qualifiers` | dataset metadata | All required qualifiers in the reference-flow table must be present and traceable to the declared product configuration and production period. | `pep-ecopassport-psr-0014-2023` |\n| `val_process_coverage` | manufacturer-gate dataset | Component and subassembly supply or fabrication, assembly and finishing, testing and rework, final packaging, production wastes, direct releases and upstream datasets must be covered or explicitly documented as not applicable without hiding a supplied component. | `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023` |\n| `val_performance_evidence` | outgoing flux, power and lifetime | Outgoing flux and power must be for the complete luminaire at recorded reference control settings; lifetime and replaceability must be supported and must distinguish luminaire, LED source and control gear. | `pep-ecopassport-psr-0014-2023`; `iec-60598-1-2024`; `eu-2019-2020-light-sources` |\n| `val_mass_balance` | product, component, packaging and waste records | Product and packaging mass balances must reconcile for aligned periods. Packaging must not be included in the product reference mass, and supplier returns or rework must not be double counted. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_allocation` | shared facilities and co-products | Every allocated flow must identify the unallocated total, allocation driver and receiving outputs. Residual co-product allocation must use output mass unless a reviewed direct assignment or subdivision is documented. | `pep-ecopassport-psr-0014-2023` |\n| `val_lifecycle_claim` | lifecyclemodel or lighting-service result | A claim covering the lighting service or cradle-to-grave result must include distribution, installation, use electricity, maintenance and replacements, and end-of-life; it must not present the 1 kg manufacturer-gate dataset alone as a full lifecycle result. | `pep-ecopassport-psr-0014-2023`; `eu-2012-19-weee` |\n| `val_evidence_and_estimates` | quantitative and source records | Reject unsupported fixed values, unlabelled estimates, missing source references for external rules, or reasoned estimates presented as final evidence. | `pep-ecopassport-pcr-ed4-2021` |\n\n"
       headings:
@@ -1255,12 +1264,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53404
-              line: 662
+              offset: 53701
+              line: 661
               column: 1
             end:
-              offset: 53426
-              line: 662
+              offset: 53723
+              line: 661
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1396,132 +1405,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53499
-          line: 666
+          offset: 53796
+          line: 665
           column: 1
         end:
-          offset: 53801
-          line: 666
+          offset: 54098
+          line: 665
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "val_complete_luminaire"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53802
-          line: 667
+          offset: 54099
+          line: 666
           column: 1
         end:
-          offset: 54097
-          line: 667
+          offset: 54394
+          line: 666
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "val_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54098
-          line: 668
+          offset: 54395
+          line: 667
           column: 1
         end:
-          offset: 54314
-          line: 668
+          offset: 54611
+          line: 667
           column: 217
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54315
-          line: 669
+          offset: 54612
+          line: 668
           column: 1
         end:
-          offset: 54542
-          line: 669
+          offset: 54839
+          line: 668
           column: 228
     - pointer: "/validation_rules/4"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54543
-          line: 670
+          offset: 54840
+          line: 669
           column: 1
         end:
-          offset: 54928
-          line: 670
+          offset: 55225
+          line: 669
           column: 386
     - pointer: "/validation_rules/5"
       rule_id: "val_performance_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54929
-          line: 671
+          offset: 55226
+          line: 670
           column: 1
         end:
-          offset: 55287
-          line: 671
+          offset: 55584
+          line: 670
           column: 359
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 55288
-          line: 672
+          offset: 55585
+          line: 671
           column: 1
         end:
-          offset: 55588
-          line: 672
+          offset: 55885
+          line: 671
           column: 301
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 55589
-          line: 673
+          offset: 55886
+          line: 672
           column: 1
         end:
-          offset: 55898
-          line: 673
+          offset: 56195
+          line: 672
           column: 310
     - pointer: "/validation_rules/8"
       rule_id: "val_lifecycle_claim"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 55899
-          line: 674
+          offset: 56196
+          line: 673
           column: 1
         end:
-          offset: 56281
-          line: 674
+          offset: 56578
+          line: 673
           column: 383
     - pointer: "/validation_rules/9"
       rule_id: "val_evidence_and_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 56282
-          line: 675
+          offset: 56579
+          line: 674
           column: 1
         end:
-          offset: 56535
-          line: 675
+          offset: 56832
+          line: 674
           column: 254
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1562,15 +1571,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53404"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53404
-          line: 662
+          offset: 53701
+          line: 661
           column: 1
         end:
-          offset: 53426
-          line: 662
+          offset: 53723
+          line: 661
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1579,5 +1588,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38cee6a5b1b0d0696aa45c09d9758f0a179a251e0c663a20e7447272462e89c1"
-  generated_content_sha256: "sha256:4f4b6ae6120ad5dbf6a79849653f7191878b61eb059415b61323dc17bf46ff85"
+    sha256: "sha256:72f4c1095b7b63f704b032496e59572d7cb73f31259572a63e1bcac8ac79594f"
+  generated_content_sha256: "sha256:8639536567b53ff6317812b2bd1d12e5b9e921e7e02ed7f8c8e882ed04719628"

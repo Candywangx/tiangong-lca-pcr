@@ -572,7 +572,7 @@ This is the final reference product after all operations included before the gat
 
 Measurement basis — calibrated net lot mass released at the declared gate.
 
-Use `reference_barley_seed_output` after the last treatment, packing or storage operation. If released directly after conditioning, use `accepted_barley_seed`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Barley, seed `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
 - Flow property / unit: Mass / kg
@@ -615,8 +615,6 @@ Record unused treatment residues, contaminated packaging, damaged bags, and othe
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -644,6 +642,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_energy_conversion` | fuels and energy | converted energy = recorded carrier quantity × declared conversion factor; do not apply a calorific value to electricity | invoices or meters; carrier; net calorific value or other conversion factor and source | carrier-specific quantity and optional MJ for comparison |  |
 | `calc_allocation` | multifunctional foreground process | apply the selected allocation rule only after subdivision and system-expansion screening; allocated amount = unallocated amount × documented allocation factor | unallocated inventory; co-product quantities; physical relation or matched economic data | allocated inventory and sensitivity result | `ec-pef-2021-2279` |
 | `calc_seed_quality_status` | reference-product lot | compare lot-specific test results with the explicitly declared scheme, jurisdiction, contract, and seed class; report measured values and decision separately | laboratory results; method edition; declared limits; lot identity | accepted, held, reworked, or rejected status with evidence | `fao-seeds-toolkit-module-3`; `ista-rules-seed-testing`; `eu-cereal-seed-directive-66-402` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_barley_seed_output` after the last treatment, packing or storage operation. If released directly after conditioning, use `accepted_barley_seed`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

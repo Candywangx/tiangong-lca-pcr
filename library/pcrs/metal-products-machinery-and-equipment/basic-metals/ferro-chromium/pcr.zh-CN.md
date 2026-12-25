@@ -890,8 +890,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -916,6 +914,7 @@ sync_with: pcr.en-US.md
 | `calc_internal_transfer` | internal intermediates | 成对核对供应过程输出和接收过程输入；匹配内部转移在汇总边界上的数量为零，损失仍须显式记录 | 成对转移质量；库存变动；损失记录 | 已核对内部转移及未解释差异 | `eu-jrc-nfm-bref-2017` |
 | `calc_furnace_gas_energy` | cleaned furnace gas | 回收炉气能量 = 实测干气体积 × 实测低位热值 | 干气体积；低位热值 | MJ 回收炉气 | `eu-jrc-nfm-bref-2017` |
 | `calc_monitored_release` | monitored air emission | 排放质量 = 污染物浓度与干气体流量的时间积分，并实施单位和参考状态换算 | 浓度；气体流量；时间；参考状态 | kg 污染物排放 | `us-epa-ap42-ferroalloy-1986` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

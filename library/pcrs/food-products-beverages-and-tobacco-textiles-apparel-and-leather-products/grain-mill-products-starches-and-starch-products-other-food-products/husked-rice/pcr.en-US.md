@@ -272,7 +272,7 @@ Record net conforming husked rice after separation. The product has only the hus
 
 Measurement basis — exactly 1 kg net conforming reference product after normalization.
 
-Use `husked_rice_output` at dehusking, `conditioned_husked_rice_output` after conditioning or storage, or `packaged_husked_rice_output` after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -612,8 +612,6 @@ Source basis — per 1 kg net packaged husked rice.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -639,6 +637,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_mass_balance` | cleaning, dehusking, conditioning, and packaging | reconcile measured mass inputs with products, co-products, wastes, moisture change, and stock change; investigate and disclose unexplained imbalance rather than forcing closure | measured inputs; outputs; moisture; stocks | mass-balance statement and unexplained difference | `mass-balance-identity` |
 | `calc_energy_normalization` | purchased electricity and thermal energy | energy per reference flow = attributable metered energy / net conforming output mass; retain original carrier and conversion basis | meter/invoice values; allocation driver; output mass | kWh or MJ per kg reference flow | `mass-balance-identity` |
 | `calc_allocation_share` | unavoidable shared burdens | allocated burden = shared burden × documented allocation share; shares across all co-products must sum to 1 on the same physical and moisture basis | shared burden; co-product quantities; selected physical relation | burden assigned to husked rice and each co-product | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `husked_rice_output` at dehusking, `conditioned_husked_rice_output` after conditioning or storage, or `packaged_husked_rice_output` after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

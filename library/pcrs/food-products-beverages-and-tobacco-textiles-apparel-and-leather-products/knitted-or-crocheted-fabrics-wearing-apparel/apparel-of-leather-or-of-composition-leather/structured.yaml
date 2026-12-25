@@ -1647,6 +1647,15 @@ dataset_production:
       output: "MJ delivered steam"
       source_ids:
         - ec-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and shell inputs"
@@ -1767,7 +1776,7 @@ data_sources:
     used_for: "Boundary between purchased finished leather and upstream tanning; upstream material, water, energy, emission, and waste dataset matching"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a26c683a399c2ff414897980a1507cb258bbb06afdb9c3d52ebc14a64fb44d20"
+  source_sha256: "sha256:9bfafa644079afce31d29f607f07c00ecca615b4e5ddec8cd7a3a432ded14cd2"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6541"
@@ -1866,16 +1875,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_75392"
+    - unit_id: "normative_75689"
       family: "validation"
       span:
         start:
-          offset: 75392
-          line: 1256
+          offset: 75689
+          line: 1255
           column: 1
         end:
-          offset: 78151
-          line: 1271
+          offset: 78448
+          line: 1270
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_identity` | reference flow | The reference product UUID shall be `971103ee-8ef5-4165-853c-6a3e98a692d8`, exact CPC shall be 28241, flow type shall be Product, flow property shall be Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group shall be Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit shall be kg. | `un-cpc3-2023` |\n| `vr_reference_amount` | reference product | The released product output shall equal exactly 1 kg net conforming apparel mass after normalization, with separately supplied packaging excluded and reconciled. | `ec-pef-method-2021` |\n| `vr_scope` | product applicability | The dataset shall document that the defining shell is leather or composition leather and that the product belongs to exact CPC 28241; excluded apparel or accessories shall fail conformance. | `un-cpc3-2023` |\n| `vr_process_coverage` | foreground process map | Every required process shall have a declared applicable route and records; conditional finishing, fuel, steam, chemical, refrigerant, and packaging rows shall be either populated or supported by explicit non-applicability evidence. | `unido-leather-garment-15189`; `unido-leather-garment-08631`; `ec-pef-method-2021` |\n| `vr_atomic_flows` | inventory rows | Each row shall contain one specific product, waste, or elementary exchange; electricity, steam, each fuel, R-410A, each chemical, each packaging component, each waste, and each emission shall remain separate. | `ec-pef-method-2021` |\n| `vr_uuid_policy` | Tiangong flow identities | The reference flow UUID is mandatory; any non-reference UUID shall remain empty unless both hybrid search and state-code-100 direct read confirm the exact flow, property, and unit identity. |  |\n| `vr_mass_balance` | process inventories | Each process mass balance shall reconcile within the site's documented measurement uncertainty; unexplained imbalance shall be a finding rather than an unnamed exchange. | `ec-pef-method-2021` |\n| `vr_allocation` | shared operations and wastes | Allocation shall follow the declared hierarchy, use auditable physical drivers, and disclose all fallback mass allocations and waste-credit conventions. | `ec-pef-method-2021` |\n| `vr_source_traceability` | collected and calculated amounts | Every foreground or calculated amount shall link to its collection protocol and retained raw evidence; no unsupported reasoned-estimate range is permitted by this candidate PCR. | `afw-pefcr-2025`; `ec-pef-method-2021` |\n| `vr_translation_alignment` | bilingual PCR | English and Chinese process ids, row ids, flow names, UUIDs, controlled values, rule ids, source ids, and order shall match exactly. |  |\n\n"
       headings:
@@ -1894,12 +1903,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 75392
-              line: 1256
+              offset: 75689
+              line: 1255
               column: 1
             end:
-              offset: 75414
-              line: 1256
+              offset: 75711
+              line: 1255
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2061,132 +2070,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 75487
-          line: 1260
+          offset: 75784
+          line: 1259
           column: 1
         end:
-          offset: 75844
-          line: 1260
+          offset: 76141
+          line: 1259
           column: 358
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 75845
-          line: 1261
+          offset: 76142
+          line: 1260
           column: 1
         end:
-          offset: 76077
-          line: 1261
+          offset: 76374
+          line: 1260
           column: 233
     - pointer: "/validation_rules/2"
       rule_id: "vr_scope"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 76078
-          line: 1262
+          offset: 76375
+          line: 1261
           column: 1
         end:
-          offset: 76325
-          line: 1262
+          offset: 76622
+          line: 1261
           column: 248
     - pointer: "/validation_rules/3"
       rule_id: "vr_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 76326
-          line: 1263
+          offset: 76623
+          line: 1262
           column: 1
         end:
-          offset: 76695
-          line: 1263
+          offset: 76992
+          line: 1262
           column: 370
     - pointer: "/validation_rules/4"
       rule_id: "vr_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 76696
-          line: 1264
+          offset: 76993
+          line: 1263
           column: 1
         end:
-          offset: 76968
-          line: 1264
+          offset: 77265
+          line: 1263
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "vr_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 76969
-          line: 1265
+          offset: 77266
+          line: 1264
           column: 1
         end:
-          offset: 77211
-          line: 1265
+          offset: 77508
+          line: 1264
           column: 243
     - pointer: "/validation_rules/6"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 77212
-          line: 1266
+          offset: 77509
+          line: 1265
           column: 1
         end:
-          offset: 77450
-          line: 1266
+          offset: 77747
+          line: 1265
           column: 239
     - pointer: "/validation_rules/7"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 77451
-          line: 1267
+          offset: 77748
+          line: 1266
           column: 1
         end:
-          offset: 77679
-          line: 1267
+          offset: 77976
+          line: 1266
           column: 229
     - pointer: "/validation_rules/8"
       rule_id: "vr_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 77680
-          line: 1268
+          offset: 77977
+          line: 1267
           column: 1
         end:
-          offset: 77964
-          line: 1268
+          offset: 78261
+          line: 1267
           column: 285
     - pointer: "/validation_rules/9"
       rule_id: "vr_translation_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 77965
-          line: 1269
+          offset: 78262
+          line: 1268
           column: 1
         end:
-          offset: 78149
-          line: 1269
+          offset: 78446
+          line: 1268
           column: 185
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2227,15 +2236,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_75392"
+      unit_id: "normative_75689"
       source_span:
         start:
-          offset: 75392
-          line: 1256
+          offset: 75689
+          line: 1255
           column: 1
         end:
-          offset: 75414
-          line: 1256
+          offset: 75711
+          line: 1255
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2244,5 +2253,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a26c683a399c2ff414897980a1507cb258bbb06afdb9c3d52ebc14a64fb44d20"
-  generated_content_sha256: "sha256:b90cf180bf0a611a6c680e7c34a7e577632500e811cd591f815d489079580a5b"
+    sha256: "sha256:9bfafa644079afce31d29f607f07c00ecca615b4e5ddec8cd7a3a432ded14cd2"
+  generated_content_sha256: "sha256:954628fe0c1ad8377d3dd21733ee880c59809828e4c72f7eb61a272bca1f5e40"

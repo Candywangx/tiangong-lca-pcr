@@ -538,8 +538,6 @@ Record woven-fabric offcuts rejected during final inspection or trimming separat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -561,6 +559,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_internal_transfer_check` | Woven-fabric process links | Compare upstream woven-fabric output with downstream input on the same moisture basis; explain measured storage change, sampling or loss before normalization | upstream output mass; downstream input mass; moisture basis; documented change | reconciled internal transfer | `iso-14044-2006` |
 | `calc_water_balance` | Sizing and wet treatment | supplied water + transferred-in water = product-retained water + wastewater + recovered/reused water + measured evaporation or documented balance difference | supplied water; wastewater; reuse; product moisture; evaporation | process water balance and completeness flag | `eu-2022-2508-textiles-bat` |
 | `calc_mass_reconciliation` | Each production period | yarn and other material inputs shall be reconciled to conforming product, wastes, internal inventory change and documented process losses on consistent moisture bases | material inputs; outputs; wastes; stock change; moisture corrections | mass reconciliation and unexplained difference | `eu-2022-2508-textiles-bat` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

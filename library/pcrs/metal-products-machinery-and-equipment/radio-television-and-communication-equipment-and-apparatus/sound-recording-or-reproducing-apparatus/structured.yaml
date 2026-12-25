@@ -940,6 +940,15 @@ dataset_production:
       output: "Production-weighted family result plus variant spread"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_completeness
       applies_to: "BOM, energy, output, waste, direct releases, use and end-of-life modules"
@@ -1057,7 +1066,7 @@ data_sources:
     used_for: "BOM, process, yield, and treatment reconciliation. It supplies no category-average amount or QA threshold."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4a285f74822b95638add0a03c1371dcb9af2b1e282da106db46c42eb7c7cf62e"
+  source_sha256: "sha256:b77f79075982366d50b2e32d3a5316039f054ca0603f0b8bd4c2118596ad9d26"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7587"
@@ -1156,16 +1165,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50896"
+    - unit_id: "normative_51193"
       family: "validation"
       span:
         start:
-          offset: 50896
-          line: 648
+          offset: 51193
+          line: 647
           column: 1
         end:
-          offset: 53500
-          line: 662
+          offset: 53797
+          line: 661
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference product | Confirm UUID `cf3287f1-47c4-472c-86ab-a9e5ac93a858`, state code 100, Product flow type, CPC 3.0 code 47321 semantics, Mass property UUID, Units of mass UUID, and kg reference unit. | `unsd-cpc-3` |\n| `val_subtype_matrix` | Product metadata | Require recording/playback/both, portable/fixed, analog/digital/hybrid, internal/removable/both/external-or-streamed media configuration, consumer/professional use, and power architecture; reject undisclosed subtype values. | `unsd-cpc-3` |\n| `val_component_groups` | BOM and inventory | Require separate audio electronics, drive/media, storage, display/control, battery, power supply, enclosure, and other component masses with evidence, explicit zero/not applicable, and included-accessory treatment. | `iec-62474-2018`; `eu-batteries-2023` |\n| `val_mass_balance` | Each manufacturing and treatment stage | Reconcile mass inputs, product outputs, waste, measured direct releases, and stock change. Flag unexplained residuals; do not repair them with invented component amounts or category averages. | `mass-balance-identity` |\n| `val_power_profile` | Use-sensitive dataset | Require exact tested variant, firmware, input conditions, mode definitions, signal/media/load, external-power boundary, measured W, mode hours, lifetime, and non-overlapping energy calculation. Rated input alone is insufficient. | `iec-62087-6`; `itu-l-1410-2024` |\n| `val_functional_output` | Final product | Confirm the declared recording and/or playback functions and applicable storage/media, control, power, acoustic/electrical, and safety acceptance tests passed for the output denominator. | `iec-62087-6` |\n| `val_no_category_proxy` | Dataset selection and family averaging | Reject standalone speakers, amplifiers, phones, general computers, video equipment, intermediate audio units, parts, or a narrow player model as an unqualified proxy for CPC 47321. | `unsd-cpc-3` |\n| `val_allocation_and_recycling` | Shared operations, scrap, and end of life | Verify subdivision attempts, causal allocation drivers, yield attribution, and explicit recycling approach. Reject credits based solely on theoretical recyclability. | `eu-pef-2021`; `eu-weee-2012` |\n| `val_source_quality` | All external and secondary evidence | Verify authoritative full-text source, stable reference, applicability, time/geography/technology fit, and explicit transformations. Treat unsupported quantities and search snippets as unavailable. | `eu-pef-2021` |\n\n"
       headings:
@@ -1184,12 +1193,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50896
-              line: 648
+              offset: 51193
+              line: 647
               column: 1
             end:
-              offset: 50918
-              line: 648
+              offset: 51215
+              line: 647
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1364,119 +1373,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 50991
-          line: 652
+          offset: 51288
+          line: 651
           column: 1
         end:
-          offset: 51237
-          line: 652
+          offset: 51534
+          line: 651
           column: 247
     - pointer: "/validation_rules/1"
       rule_id: "val_subtype_matrix"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51238
-          line: 653
+          offset: 51535
+          line: 652
           column: 1
         end:
-          offset: 51522
-          line: 653
+          offset: 51819
+          line: 652
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "val_component_groups"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51523
-          line: 654
+          offset: 51820
+          line: 653
           column: 1
         end:
-          offset: 51826
-          line: 654
+          offset: 52123
+          line: 653
           column: 304
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51827
-          line: 655
+          offset: 52124
+          line: 654
           column: 1
         end:
-          offset: 52110
-          line: 655
+          offset: 52407
+          line: 654
           column: 284
     - pointer: "/validation_rules/4"
       rule_id: "val_power_profile"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52111
-          line: 656
+          offset: 52408
+          line: 655
           column: 1
         end:
-          offset: 52424
-          line: 656
+          offset: 52721
+          line: 655
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "val_functional_output"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52425
-          line: 657
+          offset: 52722
+          line: 656
           column: 1
         end:
-          offset: 52673
-          line: 657
+          offset: 52970
+          line: 656
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "val_no_category_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52674
-          line: 658
+          offset: 52971
+          line: 657
           column: 1
         end:
-          offset: 52940
-          line: 658
+          offset: 53237
+          line: 657
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation_and_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52941
-          line: 659
+          offset: 53238
+          line: 658
           column: 1
         end:
-          offset: 53219
-          line: 659
+          offset: 53516
+          line: 658
           column: 279
     - pointer: "/validation_rules/8"
       rule_id: "val_source_quality"
       identity_kind: "explicit"
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 53220
-          line: 660
+          offset: 53517
+          line: 659
           column: 1
         end:
-          offset: 53498
-          line: 660
+          offset: 53795
+          line: 659
           column: 279
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1517,15 +1526,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50896"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 50896
-          line: 648
+          offset: 51193
+          line: 647
           column: 1
         end:
-          offset: 50918
-          line: 648
+          offset: 51215
+          line: 647
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1534,5 +1543,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4a285f74822b95638add0a03c1371dcb9af2b1e282da106db46c42eb7c7cf62e"
-  generated_content_sha256: "sha256:b380919120cbfa85799121e7f4f9721ca95b4b700f545160fbfcc6eb40ea34be"
+    sha256: "sha256:b77f79075982366d50b2e32d3a5316039f054ca0603f0b8bd4c2118596ad9d26"
+  generated_content_sha256: "sha256:cdf0eb3916d1979e96cf554e8c970218626f11a9ebbfe77ff208bcadc3818c6b"

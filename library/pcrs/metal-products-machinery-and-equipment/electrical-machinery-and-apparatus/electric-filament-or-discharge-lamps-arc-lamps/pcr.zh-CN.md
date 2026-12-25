@@ -845,8 +845,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -873,6 +871,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mix` | 混合类别数据集 | 混合数量 = sum（路线归一化数量 × 路线可销售净质量）/ sum（路线可销售净质量）。与汇总值一并发布路线权重及分路线结果。 | 路线特定归一化结果；路线可销售净质量 | 质量加权类别生产组合 | pep-ecopassport-pcr-ed4-2021; welz-et-al-2011-lighting-lca |
 | `calc_transport_service` | 入厂运输 | 每种方式、每批运输服务 = 交付质量（吨）× 路线距离（km）；按方式求和。 | 批次质量；距离；方式 | 各运输方式的 tkm | pep-ecopassport-pcr-ed4-2021 |
 | `calc_emission_from_monitoring` | 监测排放 | 排放质量 = 实测浓度 × 实测流量 × 持续时间，并进行单位换算和声明低于检出限的处理；事故数量另行相加。 | 浓度；流量；持续时间；检出限；事故记录 | 按区室的 kg 物质 | us-epa-mercury-emissions-lamp-manufacture; us-epa-electrical-components-effluent-guidelines |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

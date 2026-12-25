@@ -2693,8 +2693,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2719,6 +2717,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | R-717 和 R-134a 系统 | 未回收损失 = 期初库存 + 采购 + 补充转入 - 回收量 - 期末库存 - 有记录转出；按物质分别计算 | 制冷剂库存和维修记录 | 按物质记录的 kg 补充和 kg 未回收排放 | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_wastewater_load` | 场内处理排放 | 污染物负荷 = 匹配的处理后废水体积 × 实测浓度；分别计算 COD、总氮、总磷和悬浮固体 | 排放体积；匹配浓度；采样期间 | 每项具名水体排放的 kg | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_coproduct_allocation` | 剩余共享负荷 | 输出 i 的分配负荷 = 剩余共享负荷 × 输出 i 的已披露分配因子；所分配输出的因子之和应为一 | 剩余负荷；产品数量；物理关系或经济价值；参考期 | 分配后的剩余负荷和敏感性结果 | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

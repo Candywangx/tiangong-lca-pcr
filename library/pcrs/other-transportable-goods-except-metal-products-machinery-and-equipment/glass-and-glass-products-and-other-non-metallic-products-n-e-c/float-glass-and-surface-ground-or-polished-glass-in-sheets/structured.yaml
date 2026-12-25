@@ -862,6 +862,15 @@ dataset_production:
       output: "reconciled mass balance and residual"
       source_ids:
         - eu-jrc-glass-bref-2013
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_representativeness
       applies_to: "foreground period and product mix"
@@ -980,7 +989,7 @@ data_sources:
     used_for: "manufacturer-specific corroboration of clear, low-iron and tinted variants and process sequence; no category-wide default values"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fd08634535f1376ebd371f1e9e907743353d1a589c12aace11a1f3b9c5f802bd"
+  source_sha256: "sha256:571ee8e5b0a96b1a12bc1d624066cd5605e54920c49b8ae861c29afba9dace52"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7025"
@@ -1079,16 +1088,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38862"
+    - unit_id: "normative_39146"
       family: "validation"
       span:
         start:
-          offset: 38862
-          line: 552
+          offset: 39146
+          line: 551
           column: 1
         end:
-          offset: 41279
-          line: 566
+          offset: 41563
+          line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference product | The product resolves to CPC 3.0 37113 and declares glass kind, applicable surface state, thickness, dimensions, delivery state and online-coating status. | `unsd-cpc-3-0-explanatory-notes-2025`; `unsd-hs-7005` |\n| `validate_reference_flow` | reference flow | Net accepted unpacked output equals 1,000 kg and uses product flow `1b43024e-16ea-42d2-830d-329c4a2abc3d`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `validate_area_mass` | geometry conversion | Every area-to-mass conversion identifies area, thickness and density; use of 2,500 kg/m3 is limited to the disclosed EN 572-1 conventional soda-lime-silicate calculation value. | `en-572-1-2012` |\n| `validate_optical_iron` | product qualifier | Iron content or applicable light-transmittance evidence is product-group specific and identifies the test/specification method; no category-wide value is inferred. | `en-572-1-2012` |\n| `validate_cullet` | cullet statement | Internal, pre-consumer external and post-consumer cullet masses and fractions are separately reported and reconcile to total dry batch input. | `nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013` |\n| `validate_processes` | process map | Melting/fuels/electricity, tin bath, annealing and inspection/cutting are present; surface finishing and online coating are included only when applicable and remain separately visible. | `eu-jrc-glass-bref-2013` |\n| `validate_yield` | cutting and mass balance | Ribbon input, accepted output, internal return, external waste and stock change reconcile, and cutting yield is reported; a value outside the reasoned-estimate screen triggers review but not automatic nonconformance. |  |\n| `validate_exclusions` | scope protection | Tempering, laminating, insulating-unit assembly, mirrors, offline coating and downstream fabrication are excluded or modelled as explicitly separate downstream processes; photovoltaic cover glass is not generalized to the whole category. | `unsd-hs-7005`; `nga-flat-glass-pcr-2020` |\n| `validate_sources` | evidence and estimates | Every source ID resolves in the data-source register, site measurements retain quality evidence, and any reasoned estimate is labelled provisional and replaceable. |  |\n\n"
       headings:
@@ -1107,12 +1116,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38862
-              line: 552
+              offset: 39146
+              line: 551
               column: 1
             end:
-              offset: 38884
-              line: 552
+              offset: 39168
+              line: 551
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1274,119 +1283,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38957
-          line: 556
+          offset: 39241
+          line: 555
           column: 1
         end:
-          offset: 39212
-          line: 556
+          offset: 39496
+          line: 555
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39213
-          line: 557
+          offset: 39497
+          line: 556
           column: 1
         end:
-          offset: 39493
-          line: 557
+          offset: 39777
+          line: 556
           column: 281
     - pointer: "/validation_rules/2"
       rule_id: "validate_area_mass"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39494
-          line: 558
+          offset: 39778
+          line: 557
           column: 1
         end:
-          offset: 39737
-          line: 558
+          offset: 40021
+          line: 557
           column: 244
     - pointer: "/validation_rules/3"
       rule_id: "validate_optical_iron"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39738
-          line: 559
+          offset: 40022
+          line: 558
           column: 1
         end:
-          offset: 39969
-          line: 559
+          offset: 40253
+          line: 558
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validate_cullet"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39970
-          line: 560
+          offset: 40254
+          line: 559
           column: 1
         end:
-          offset: 40208
-          line: 560
+          offset: 40492
+          line: 559
           column: 239
     - pointer: "/validation_rules/5"
       rule_id: "validate_processes"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40209
-          line: 561
+          offset: 40493
+          line: 560
           column: 1
         end:
-          offset: 40461
-          line: 561
+          offset: 40745
+          line: 560
           column: 253
     - pointer: "/validation_rules/6"
       rule_id: "validate_yield"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40462
-          line: 562
+          offset: 40746
+          line: 561
           column: 1
         end:
-          offset: 40731
-          line: 562
+          offset: 41015
+          line: 561
           column: 270
     - pointer: "/validation_rules/7"
       rule_id: "validate_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 40732
-          line: 563
+          offset: 41016
+          line: 562
           column: 1
         end:
-          offset: 41060
-          line: 563
+          offset: 41344
+          line: 562
           column: 329
     - pointer: "/validation_rules/8"
       rule_id: "validate_sources"
       identity_kind: "explicit"
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 41061
-          line: 564
+          offset: 41345
+          line: 563
           column: 1
         end:
-          offset: 41277
-          line: 564
+          offset: 41561
+          line: 563
           column: 217
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1427,15 +1436,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38862"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38862
-          line: 552
+          offset: 39146
+          line: 551
           column: 1
         end:
-          offset: 38884
-          line: 552
+          offset: 39168
+          line: 551
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1444,5 +1453,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fd08634535f1376ebd371f1e9e907743353d1a589c12aace11a1f3b9c5f802bd"
-  generated_content_sha256: "sha256:4fb36a91e1dd05afba8334043b7af9f6db298767825de9292b912ae98f62c537"
+    sha256: "sha256:571ee8e5b0a96b1a12bc1d624066cd5605e54920c49b8ae861c29afba9dace52"
+  generated_content_sha256: "sha256:d08f64d7eb5e0e2d0a48466c81b46addb9cfd7f1f8318bddfe43cd2e3fe05961"

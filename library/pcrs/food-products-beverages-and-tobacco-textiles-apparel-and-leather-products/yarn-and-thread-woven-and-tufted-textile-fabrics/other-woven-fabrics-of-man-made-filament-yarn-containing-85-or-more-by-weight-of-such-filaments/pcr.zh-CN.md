@@ -1155,8 +1155,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1182,6 +1180,7 @@ sync_with: pcr.en-US.md
 | `calc_water_net_use` | 湿法过程 | 净外部用水 = 总外部取水 - 在前景系统内回用的计量水量；总取水和回用量应与净用量同时报告 | 取水量；内部再用量；处理纺织品质量 | 每 kg 过程输出的水 m3 | eu-textiles-bat-2022-2508 |
 | `calc_emission_mass` | 直接空气或水体排放 | 污染物质量 = 代表性浓度 x 实测排放或排气体积，并进行单位换算且匹配运行期间 | 浓度；流量或排放体积；运行时间 | 每 kg 过程输出的污染物 kg | eu-textiles-bat-2022-2508 |
 | `calc_mass_balance` | 每个过程及完整前景系统 | 用产品输出、外运废物、直接质量排放和有记录的库存变化核对调湿材料投入；解释残差，不得强行配平 | 投入质量；产品质量；废物质量；排放质量；库存变化 | 质量平衡残差和核对说明 | eu-textiles-bat-2022-2508 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

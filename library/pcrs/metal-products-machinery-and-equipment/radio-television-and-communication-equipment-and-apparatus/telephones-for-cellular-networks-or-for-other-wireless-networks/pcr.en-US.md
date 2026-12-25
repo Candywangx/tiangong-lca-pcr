@@ -536,8 +536,6 @@ No default elementary-flow output is prescribed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -558,6 +556,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `reconcile_component_mass` | BOM parts, intermediate outputs, rejects, and stock | Reconcile accepted input mass with conforming output, documented stock change, returned material, rework inventory, and waste; investigate rather than force-close unexplained differences | BOM and receiving mass; issue and return; output mass; stock change; reject and waste mass | Mass-balance reconciliation and unexplained difference | `etsi-es-203-199-v1-4-1-2025` |
 | `allocate_shared_facility_data` | shared energy, utilities, and facility burdens | Subdivide first; otherwise allocate by relevant physical driver. Use economic allocation only when physical data are insufficient and perform a sensitivity check. | Shared total; product-system driver values; output identities; price data only for fallback | Attributable shared amount by product system | `etsi-es-203-199-v1-4-1-2025` |
 | `separate_packaging_and_accessories` | packed sales configurations | Report device net mass, packaging mass, and bundled-accessory mass separately; normalize packaging and accessory amounts by net device kg without adding them to reference mass | Packaging BOM; accessory BOM; net device mass; packed count | Separate kg packaging/kg device and kg accessory/kg device | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

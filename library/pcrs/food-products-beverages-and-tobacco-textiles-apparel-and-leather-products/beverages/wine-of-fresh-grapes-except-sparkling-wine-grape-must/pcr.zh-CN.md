@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 
 ###### 转移或销售的葡萄汁（`grape_must_output`）
 
-制备过程产出的葡萄汁通过称量，或由校准体积和密度换算；它可作为酿酒中间品，也可作为葡萄汁路线的可销售参考产品。
+葡萄汁采用称量，或由校准体积和对应密度换算。直接销售时本行为可售葡萄汁。继续处理、发酵或包装时记录实际转移量。
 
 - 选定流：葡萄汁
 - 流属性/单位：质量 / kg
@@ -908,6 +908,8 @@ sync_with: pcr.en-US.md
 
 ###### 可供市场使用的包装参考产品（`packaged_reference_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 可销售净包装葡萄酒或葡萄汁是参考产出；产品质量不含包装质量。
 
 产出计量　1,000 kg 可销售产品净质量，不含包装质量。
@@ -1145,6 +1147,7 @@ BOD5 负荷与 COD 分开报告。
 | `calc_refrigerant_loss` | 每个制冷回路 | loss = opening_charge + additions - recovered_mass - closing_charge；分别报告每种制冷剂 | 资产级制冷剂库存 | 排放到空气的制冷剂 | `oiv-ghg-2025` |
 | `calc_combustion_emissions` | 每种直接燃烧排放 | emission_mass = fuel_activity × documented substance-specific emission_factor | 燃料数量；热值基准；因子身份 | 分开的 CO2、CH4、N2O 和 NOx 排放 | `oiv-ghg-2025` |
 | `calc_wastewater_load` | 每个直接水体排放指标 | load_kg = matched_discharge_volume_m3 × concentration_mg_per_L / 1,000 | 排放体积；匹配浓度 | 分开的 COD、BOD5、TSS、总氮或总磷负荷 | `oiv-viti-641-2020` |
+| `calc_route_output` | 参考数量与路线选择 | 包装葡萄汁或包装葡萄酒取 packaged_reference_product 的净质量，扣除包装。散装葡萄汁用 grape_must_output 核对发运净量，扣除实际处理损耗。散装葡萄酒经后处理放行时取 finished_bulk_wine，发酵后直接放行时用 young_wine 核对可售发运净量。仅计放行成品，实际灌装时才计灌装损耗。 | 产品形态；散装或包装交付；放行质量；实测过程损耗 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

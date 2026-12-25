@@ -455,8 +455,6 @@ Output measurement — measured net accepted yarn mass at the declared condition
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -483,6 +481,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | calc_net_packing_mass | final reference yarn | Net accepted yarn mass equals measured gross packed mass minus the separately measured mass of every packing component. | gross packed mass, paper-core mass, box mass, other individually recorded packing masses | net accepted yarn mass | `iso-2060-1994` |
 | calc_pm10_mass | channelled PM10 rows | Calculate emitted mass from measured concentration, measured dry-gas flow, and operating time using compatible units; preserve sampling and averaging metadata. | PM10 concentration, airflow, operating time | PM10 emitted mass | `eu-textiles-bat-2022` |
 | calc_route_weighting | aggregated multi-route dataset | Weight route-specific normalized inventories by accepted production mass and disclose every route share; retain route-specific results. | route inventories, accepted mass by route | production-weighted aggregate inventory | `bianco-et-al-2023-wool-lca` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

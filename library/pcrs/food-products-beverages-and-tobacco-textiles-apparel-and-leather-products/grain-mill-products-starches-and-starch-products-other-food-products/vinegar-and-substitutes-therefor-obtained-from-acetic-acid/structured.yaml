@@ -3086,7 +3086,7 @@ process_inventory:
           flow_ref:
             uuid: "20393649-bcc3-43f0-a2df-1a99c0005e29"
           property_unit: "Mass / kg"
-          description: "Record Vinegar and substitutes therefor obtained from acetic acid as one independently quantified exchange. Measurement basis — Measured net released mass at the declared plant gate. For bulk release select finished_bulk_vinegar or finished_bulk_acetic_acid_substitute. For filled units use the net contents of packaged_finished_vinegar or packaged_finished_substitute respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record Vinegar and substitutes therefor obtained from acetic acid as one independently quantified exchange. Measurement basis — Measured net released mass at the declared plant gate. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -4556,6 +4556,25 @@ dataset_production:
       output: "allocated inventory by product"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For bulk release select finished_bulk_vinegar or finished_bulk_acetic_acid_substitute. For filled units use the net contents of packaged_finished_vinegar or packaged_finished_substitute respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and material flows"
@@ -4657,7 +4676,7 @@ data_sources:
     used_for: "System boundary, multifunctionality, subdivision, physical allocation, and fallback allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:929148fdd8c75c8e9a2d7b3208c24360ac6dcfea4ac0111ac8bb14ca4ffc1fad"
+  source_sha256: "sha256:13392127028c988f401c7d6479485c97c89be11390fe1a0e5bb89c9481d7387e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6917"
@@ -4708,15 +4727,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_207537"
+    - unit_id: "normative_207306"
       family: "allocation"
       span:
         start:
-          offset: 207537
+          offset: 207306
           line: 3730
           column: 1
         end:
-          offset: 209037
+          offset: 208806
           line: 3739
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all multifunctional processes | First avoid allocation by subdividing meters, batch records, equipment time, and material records so inputs and outputs are directly assigned to the declared product. Use system expansion only when it is justified and the expanded function is reported. | `eu-pef-2021-2279` |\n| `allocation_physical` | inseparable co-products | If subdivision or justified system expansion is not possible, use a documented causal physical relationship relevant to the shared process, such as measured mass, dry matter, acid content, or processing time. Explain why the selected relationship represents resource use; do not choose mass by default when it is not causal. | `eu-pef-2021-2279` |\n| `allocation_other` | no defensible physical relationship | Use another relationship such as economic value only when no relevant physical relationship can be established. Record price basis, geography, time period, currency, co-product quantities, and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_waste_rework` | wastes, residues, and rework | Internal rework carries its already-recorded burdens and is not counted as a new external input or co-product. Classify outputs as waste or co-product from documented destination and economic function before allocation; disclose any burden or credit assigned. | `eu-pef-2021-2279`; `jrc-fdm-bref-2019` |\n\n"
@@ -4736,11 +4755,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 207537
+              offset: 207306
               line: 3730
               column: 1
             end:
-              offset: 207577
+              offset: 207346
               line: 3730
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -4756,15 +4775,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_218220"
+    - unit_id: "normative_218817"
       family: "validation"
       span:
         start:
-          offset: 218220
+          offset: 218817
           line: 3775
           column: 1
         end:
-          offset: 220377
+          offset: 220974
           line: 3787
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_and_route` | product identity | Confirm that the product belongs to CPC 3.0 code 23994 and that exactly one product route is declared. A formulated acetic-acid substitute shall not be labelled or modelled as fermentation vinegar. | `unsd-cpc-v3-2025`; `eu-commission-2016-263`; `us-fda-cpg-562-100` |\n| `validate_reference_identity` | reference flow | Confirm 1 kg net mass, Mass UUID, Units of mass UUID, kg, required qualifiers, and selected product-flow UUID. Fail if the representative UUID is used for a substitute or materially different form without a documented proxy and no more specific real flow search. |  |\n| `validate_route_processes` | process map | Fermentation-vinegar packages shall include acetification and shall include feedstock preparation or alcoholic fermentation when performed on site. Substitute packages shall include food-grade acetic acid formulation. All packages shall include finishing and conditional packaging. | `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar` |\n| `validate_boundary_completeness` | foreground inventory | Check applicable material, energy, water, cleaning, internal transfer, waste, wastewater, direct-emission, and product rows against source records and investigate unexplained mass-balance residuals. | `jrc-fdm-bref-2019` |\n| `validate_allocation` | shared processes | Verify direct assignment was attempted first, the selected allocation relationship is relevant and documented, and economic allocation is used only after the earlier hierarchy steps are shown infeasible. | `eu-pef-2021-2279` |\n| `validate_temporal_coverage` | reporting period | Verify the production, material, utility, waste, emission, and product-output records cover the same declared period and sites, with gaps disclosed. | `jrc-fdm-bref-2019` |\n| `validate_packaging_state` | plant-gate output | Confirm that packaging inventory is present when the output is packaged and absent or separately excluded when the declared output is bulk; product mass shall remain net of packaging. |  |\n\n"
@@ -4784,11 +4803,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 218220
+              offset: 218817
               line: 3775
               column: 1
             end:
-              offset: 218242
+              offset: 218839
               line: 3775
               column: 23
           text: "## 9. Validation Rules"
@@ -4873,144 +4892,144 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_207537"
+      unit_id: "normative_207306"
       source_span:
         start:
-          offset: 207650
+          offset: 207419
           line: 3734
           column: 1
         end:
-          offset: 207980
+          offset: 207749
           line: 3734
           column: 331
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_207537"
+      unit_id: "normative_207306"
       source_span:
         start:
-          offset: 207981
+          offset: 207750
           line: 3735
           column: 1
         end:
-          offset: 208380
+          offset: 208149
           line: 3735
           column: 400
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other"
       identity_kind: "explicit"
-      unit_id: "normative_207537"
+      unit_id: "normative_207306"
       source_span:
         start:
-          offset: 208381
+          offset: 208150
           line: 3736
           column: 1
         end:
-          offset: 208670
+          offset: 208439
           line: 3736
           column: 290
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_rework"
       identity_kind: "explicit"
-      unit_id: "normative_207537"
+      unit_id: "normative_207306"
       source_span:
         start:
-          offset: 208671
+          offset: 208440
           line: 3737
           column: 1
         end:
-          offset: 209035
+          offset: 208804
           line: 3737
           column: 365
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 218315
+          offset: 218912
           line: 3779
           column: 1
         end:
-          offset: 218636
+          offset: 219233
           line: 3779
           column: 322
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 218637
+          offset: 219234
           line: 3780
           column: 1
         end:
-          offset: 218955
+          offset: 219552
           line: 3780
           column: 319
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 218956
+          offset: 219553
           line: 3781
           column: 1
         end:
-          offset: 219355
+          offset: 219952
           line: 3781
           column: 400
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 219356
+          offset: 219953
           line: 3782
           column: 1
         end:
-          offset: 219638
+          offset: 220235
           line: 3782
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 219639
+          offset: 220236
           line: 3783
           column: 1
         end:
-          offset: 219910
+          offset: 220507
           line: 3783
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_temporal_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 219911
+          offset: 220508
           line: 3784
           column: 1
         end:
-          offset: 220135
+          offset: 220732
           line: 3784
           column: 225
     - pointer: "/validation_rules/6"
       rule_id: "validate_packaging_state"
       identity_kind: "explicit"
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 220136
+          offset: 220733
           line: 3785
           column: 1
         end:
-          offset: 220375
+          offset: 220972
           line: 3785
           column: 240
   diagnostics:
@@ -5040,26 +5059,26 @@ normative_context:
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_207537"
+      unit_id: "normative_207306"
       source_span:
         start:
-          offset: 207537
+          offset: 207306
           line: 3730
           column: 1
         end:
-          offset: 207577
+          offset: 207346
           line: 3730
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_218220"
+      unit_id: "normative_218817"
       source_span:
         start:
-          offset: 218220
+          offset: 218817
           line: 3775
           column: 1
         end:
-          offset: 218242
+          offset: 218839
           line: 3775
           column: 23
 projection_metadata:
@@ -5069,5 +5088,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:929148fdd8c75c8e9a2d7b3208c24360ac6dcfea4ac0111ac8bb14ca4ffc1fad"
-  generated_content_sha256: "sha256:e04235cb22936e4acac98f789fa7d646c8f3f92bd6ed6bacbe23493457815195"
+    sha256: "sha256:13392127028c988f401c7d6479485c97c89be11390fe1a0e5bb89c9481d7387e"
+  generated_content_sha256: "sha256:b731463e98e6ebb4bd80be9e0cf694f5e472fa438ee2de4062599a8bd017c7d8"

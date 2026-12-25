@@ -2184,8 +2184,6 @@ PCR 仅包括在接收声明的输入纤维批次和发送梳理或精梳产品�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。下列按 1,000 kg 计算的过程结果和核对范围保留原基准。同一最终产品每 1,000 kg 的结果除以 1,000 后申报。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | 单位 | 频率 | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2210,6 +2208,8 @@ PCR 仅包括在接收声明的输入纤维批次和发送梳理或精梳产品�
 | `calc_net_water_consumption` | 湿法加工 | net_water_consumption = gross_water_intake - water_reused_or_recycled_to_the_same_process | gross_water_intake； recycled_water_volume | 净工艺用水量 | `eu-2022-2508-textiles-bat`； `mass-balance-identity` |
 | `calc_pollutant_load` | 废水和直接排放 | pollutant_load = matched_flow_volume * pollutant_concentration 带单位转换；使用时间加权积分进行可变连续放电 | discharge_volume；专注; sampling_period； unit_conversion | 接收室的污染物特定质量 | `eu-2022-2508-textiles-bat` |
 | `calc_production_mix` | 有意代表多个测量活动的数据集 | production_mix_value = sum(campaign_value * conforming_output_mass) / sum(conforming_output_mass)，仅在活动级纤维、路线和治疗限定符保持可用后 | campaign_value； conforming_output_mass； route_id； fibre_type； treatment_flags | 披露的产量加权组合 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

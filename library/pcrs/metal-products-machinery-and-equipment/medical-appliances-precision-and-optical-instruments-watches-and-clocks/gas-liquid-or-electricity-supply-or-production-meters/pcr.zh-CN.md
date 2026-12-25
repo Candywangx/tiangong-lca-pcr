@@ -540,8 +540,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -565,6 +563,7 @@ sync_with: pcr.en-US.md
 | `calc_process_normalization` | 每个过程清单行 | 归一化数量等于归属过程数量除以合格过程输出质量，再乘以 1 kg | attributable_amount; accepted_output_mass | amount per kg accepted output |  |
 | `calc_test_media_balance` | 校准气体或液体 | 净消耗或排放介质等于总供给减实测回收或再循环返回；体积-质量换算仅在温度、压力及密度或换算方法有记录时进行 | gross_supply; recovered_return; recirculated_quantity; discharge; temperature; pressure; density_or_factor | net medium amount per kg accepted meter | `oiml-r49-2024`; `oiml-r117-2019`; `oiml-r137-2012` |
 | `calc_variant_site_weighting` | 多变型或多场址数据集 | 加权结果等于各分层场址-变型结果乘其成品净生产质量之和，再除以成品净生产总质量 | site_variant_result; site_variant_production_mass; qualifier_stratum | production-mass-weighted result with retained qualifier distribution | `pep-ecopassport-pcr-ed4` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

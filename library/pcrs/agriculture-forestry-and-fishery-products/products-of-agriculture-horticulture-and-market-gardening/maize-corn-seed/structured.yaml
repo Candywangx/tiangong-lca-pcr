@@ -1044,6 +1044,15 @@ dataset_production:
       output: "allocation factors summing to 1 for allocated products"
       source_ids:
         - eu-environmental-footprint-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_lot_traceability
       applies_to: "all seed flows"
@@ -1166,7 +1175,7 @@ data_sources:
     used_for: "Boundary completeness, upstream and secondary-data disclosure, allocation hierarchy, representativeness, data quality, exclusions, and sensitivity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:94219a97a407e8e27679d65c58fffbc0954a78146ee95229f82dc446db008b72"
+  source_sha256: "sha256:55402810acd3978728a4600be964872a4e6626016f07c19308f21153b7277cd1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7332"
@@ -1265,16 +1274,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58865"
+    - unit_id: "normative_59149"
       family: "validation"
       span:
         start:
-          offset: 58865
-          line: 762
+          offset: 59149
+          line: 761
           column: 1
         end:
-          offset: 62397
-          line: 777
+          offset: 62681
+          line: 776
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | product_identity | Confirm *Zea mays* seed intended for sowing, CPC classification context, variety or hybrid, seed class or generation, scheme and jurisdiction, treatment status, lot, geography, production year, and conditioning site; reject food, feed, industrial, forage, silage, sweet-corn, or rejected seed scope. | `oecd-seed-schemes-2026`; `eu-cereal-seed-directive-66-402` |\n| `validate_reference_flow` | reference_product | Confirm exactly 1,000 kg net saleable `Corn Seeds` flow `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6` using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, at declared dispatch moisture. |  |\n| `validate_process_coverage` | foreground_system | Confirm every required process is present, each conditional operation is declared as included or not applicable with evidence, and downstream crop cultivation is excluded. | `fao-seeds-toolkit-processing-2018` |\n| `validate_recursion_boundary` | source_seed_input | Confirm same-category source seed remains a non-zero product input linked to a representative upstream dataset or disclosed proxy, with no recursive deletion or double counting. | `eu-environmental-footprint-2021` |\n| `validate_mass_balance` | field_conditioning_and_final_preparation | Confirm moisture conventions are consistent and each lot or campaign mass balance closes within combined measurement uncertainty; investigate unexplained residuals and prohibit negative wastes or stock changes used to force closure. | `fao-seeds-toolkit-processing-2018`; `fao-seeds-toolkit-quality-2018` |\n| `validate_field_emissions` | managed_soil_and_field_emissions | Confirm N inputs, residue fate, volatilisation and leaching conditions, applicable factors, 44/28 conversion, compartments, and selected IPCC or national tier are recorded; confirm lime and urea CO2 applicability and no upstream double counting. | `ipcc-2019-managed-soils` |\n| `validate_seed_quality` | saleable_lot | Confirm representative sampling and lot-specific identity, purity, germination, moisture, health, treatment, sealing, and labelling evidence satisfy the declared applicable scheme; do not apply EU or OECD thresholds outside their declared jurisdiction without justification. | `fao-seeds-toolkit-quality-2018`; `oecd-seed-schemes-2026`; `eu-cereal-seed-directive-66-402` |\n| `validate_treatment_and_packaging` | final_preparation | Confirm treatment products, active ingredients, loading, treated mass, packaging materials, storage duration, and sample or off-specification fate reconcile to stock and lot records; untreated seed must have explicit evidence. | `fao-seeds-toolkit-processing-2018` |\n| `validate_allocation` | multifunctional_processes | Confirm subdivision was attempted first, every co-product has an evidenced function and destination, allocation factors sum to 1 at each separation point, waste is not credited, and physical or economic fallback and sensitivity are disclosed. | `eu-environmental-footprint-2021` |\n| `validate_data_quality_and_estimates` | dataset_readiness | Confirm full temporal coverage, calibration, geography and technology representativeness, data-gap treatment, and uncertainty disclosure. `reasoned_estimate` ranges may screen records but may not replace required foreground amounts or become publication-critical allowed ranges without review. | `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -1293,12 +1302,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58865
-              line: 762
+              offset: 59149
+              line: 761
               column: 1
             end:
-              offset: 58887
-              line: 762
+              offset: 59171
+              line: 761
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1473,132 +1482,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 58960
-          line: 766
+          offset: 59244
+          line: 765
           column: 1
         end:
-          offset: 59376
-          line: 766
+          offset: 59660
+          line: 765
           column: 417
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59377
-          line: 767
+          offset: 59661
+          line: 766
           column: 1
         end:
-          offset: 59670
-          line: 767
+          offset: 59954
+          line: 766
           column: 294
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59671
-          line: 768
+          offset: 59955
+          line: 767
           column: 1
         end:
-          offset: 59934
-          line: 768
+          offset: 60218
+          line: 767
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_recursion_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59935
-          line: 769
+          offset: 60219
+          line: 768
           column: 1
         end:
-          offset: 60204
-          line: 769
+          offset: 60488
+          line: 768
           column: 270
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 60205
-          line: 770
+          offset: 60489
+          line: 769
           column: 1
         end:
-          offset: 60582
-          line: 770
+          offset: 60866
+          line: 769
           column: 378
     - pointer: "/validation_rules/5"
       rule_id: "validate_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 60583
-          line: 771
+          offset: 60867
+          line: 770
           column: 1
         end:
-          offset: 60924
-          line: 771
+          offset: 61208
+          line: 770
           column: 342
     - pointer: "/validation_rules/6"
       rule_id: "validate_seed_quality"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 60925
-          line: 772
+          offset: 61209
+          line: 771
           column: 1
         end:
-          offset: 61340
-          line: 772
+          offset: 61624
+          line: 771
           column: 416
     - pointer: "/validation_rules/7"
       rule_id: "validate_treatment_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 61341
-          line: 773
+          offset: 61625
+          line: 772
           column: 1
         end:
-          offset: 61666
-          line: 773
+          offset: 61950
+          line: 772
           column: 326
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 61667
-          line: 774
+          offset: 61951
+          line: 773
           column: 1
         end:
-          offset: 62001
-          line: 774
+          offset: 62285
+          line: 773
           column: 335
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality_and_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 62002
-          line: 775
+          offset: 62286
+          line: 774
           column: 1
         end:
-          offset: 62395
-          line: 775
+          offset: 62679
+          line: 774
           column: 394
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1639,15 +1648,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58865"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 58865
-          line: 762
+          offset: 59149
+          line: 761
           column: 1
         end:
-          offset: 58887
-          line: 762
+          offset: 59171
+          line: 761
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1656,5 +1665,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:94219a97a407e8e27679d65c58fffbc0954a78146ee95229f82dc446db008b72"
-  generated_content_sha256: "sha256:908fbb8d454631507245d99dea86e8eb1dd1881d4beb5f8371ebbd0040b52b64"
+    sha256: "sha256:55402810acd3978728a4600be964872a4e6626016f07c19308f21153b7277cd1"
+  generated_content_sha256: "sha256:1d203c15b3aa30ea0fa92dfcbb951e3961396520eb225690e6d9e8ee68ad39a5"

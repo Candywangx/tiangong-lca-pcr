@@ -974,6 +974,15 @@ dataset_production:
       source_ids:
         - us-epa-ap42-phosphoric-acid
         - eu-jrc-lvic-aaf-bref-2007
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive contained H3PO4 in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product"
@@ -1068,7 +1077,7 @@ data_sources:
     used_for: "Functional-unit and intermediate-product framing; multifunctionality hierarchy; subdivision, physical and economic allocation; data quality and representativeness"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e8e4914aa42927084b09b719f037c3a85c40fe0df95a8cf93dce37c9d8b66f79"
+  source_sha256: "sha256:304ddea895701660d122fa17e1d6e5ee1a5fcab9caeb59afd1ad9c81d49fc582"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5553"
@@ -1167,16 +1176,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47038"
+    - unit_id: "normative_47569"
       family: "validation"
       span:
         start:
-          offset: 47038
-          line: 797
+          offset: 47569
+          line: 798
           column: 1
         end:
-          offset: 49455
-          line: 810
+          offset: 49986
+          line: 811
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail if the product flow UUID, Mass property UUID, Units of mass UUID, CPC 34232 context, or reference unit kg is missing or inconsistent. |  |\n| `validate_required_qualifiers` | Dataset metadata | Fail if delivered H3PO4 mass fraction, analytical basis, product grade, route, purification status, physical state, producer-gate condition, geography, or reporting period is missing. | `us-epa-phosphoric-acid-supply-chain-2023` |\n| `validate_route_structure` | Process map and inventory | Require either the complete applicable wet-process chain or thermal-process chain, plus applicable purification and required storage/loading; fail a production mix that does not disclose route weights. | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `validate_h3po4_balance` | Product normalization | Recalculate contained H3PO4 from product mass and assay and require agreement with the 1 kg reference basis within the declared measurement uncertainty; fail an undocumented P2O5-to-H3PO4 conversion. |  |\n| `validate_wet_streams` | Wet process | Require phosphate rock, sulfuric acid, process water, weak acid, phosphogypsum disposition, fluoride-bearing air emissions, wastewater, energy, and concentration utilities when applicable; any omission requires a documented zero or exclusion rationale. | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `validate_thermal_streams` | Thermal process | Require elemental phosphorus, oxidant, hydration water, utilities, product assay, particulate/phosphorus-bearing air emissions, and net wastewater/residues; any omission requires a documented zero or exclusion rationale. | `us-epa-ap42-phosphoric-acid`; `us-epa-phosphoric-acid-supply-chain-2023` |\n| `validate_allocation` | Co-products and wastes | Fail if phosphogypsum, recovered fluosilicic acid, or another output is credited as a co-product without market/use evidence and a disclosed allocation hierarchy, or if internal recycle is double counted. | `eu-jrc-lvic-aaf-bref-2007`; `eu-environmental-footprint-recommendation-2021` |\n| `validate_source_and_estimate_status` | Ranges and rules | Require source ids for external ranges and method rules; require provisional labelling and an unresolved evidence note for every `reasoned_estimate`. |  |\n\n"
       headings:
@@ -1195,12 +1204,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47038
-              line: 797
+              offset: 47569
+              line: 798
               column: 1
             end:
-              offset: 47060
-              line: 797
+              offset: 47591
+              line: 798
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1323,106 +1332,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47133
-          line: 801
+          offset: 47664
+          line: 802
           column: 1
         end:
-          offset: 47327
-          line: 801
+          offset: 47858
+          line: 802
           column: 195
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47328
-          line: 802
+          offset: 47859
+          line: 803
           column: 1
         end:
-          offset: 47612
-          line: 802
+          offset: 48143
+          line: 803
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_structure"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47613
-          line: 803
+          offset: 48144
+          line: 804
           column: 1
         end:
-          offset: 47936
-          line: 803
+          offset: 48467
+          line: 804
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "validate_h3po4_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47937
-          line: 804
+          offset: 48468
+          line: 805
           column: 1
         end:
-          offset: 48194
-          line: 804
+          offset: 48725
+          line: 805
           column: 258
     - pointer: "/validation_rules/4"
       rule_id: "validate_wet_streams"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 48195
-          line: 805
+          offset: 48726
+          line: 806
           column: 1
         end:
-          offset: 48551
-          line: 805
+          offset: 49082
+          line: 806
           column: 357
     - pointer: "/validation_rules/5"
       rule_id: "validate_thermal_streams"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 48552
-          line: 806
+          offset: 49083
+          line: 807
           column: 1
         end:
-          offset: 48899
-          line: 806
+          offset: 49430
+          line: 807
           column: 348
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 48900
-          line: 807
+          offset: 49431
+          line: 808
           column: 1
         end:
-          offset: 49237
-          line: 807
+          offset: 49768
+          line: 808
           column: 338
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_and_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 49238
-          line: 808
+          offset: 49769
+          line: 809
           column: 1
         end:
-          offset: 49453
-          line: 808
+          offset: 49984
+          line: 809
           column: 216
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1463,15 +1472,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47038"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47038
-          line: 797
+          offset: 47569
+          line: 798
           column: 1
         end:
-          offset: 47060
-          line: 797
+          offset: 47591
+          line: 798
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1480,5 +1489,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e8e4914aa42927084b09b719f037c3a85c40fe0df95a8cf93dce37c9d8b66f79"
-  generated_content_sha256: "sha256:72f7905eb80580c2d03cdd7bcc37e2851bcac367b1b8572f5df04af0db740889"
+    sha256: "sha256:304ddea895701660d122fa17e1d6e5ee1a5fcab9caeb59afd1ad9c81d49fc582"
+  generated_content_sha256: "sha256:5864cb4c3b23b29ff411936d497ce8bb65939c31e5f267881516219fc0f1347a"

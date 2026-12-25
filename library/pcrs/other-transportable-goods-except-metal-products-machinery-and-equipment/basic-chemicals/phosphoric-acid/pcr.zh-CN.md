@@ -782,6 +782,7 @@ sync_with: pcr.en-US.md
 | `calc_reference_normalization` | 全部前景行 | 归一化数量 = 报告期净数量 / 报告期合格厂门产品中所含 H3PO4 | net_flow_amount; qualified_product_mass; H3PO4_fraction | amount per 1 kg contained H3PO4 |  |
 | `calc_route_mix` | 生产组合数据集 | 各路线先归一化后聚合；路线权重 = 路线所含 H3PO4 产出 / 全部所含 H3PO4 产出 | route outputs and normalized inventories | disclosed contained-H3PO4-weighted production mix | `eu-environmental-footprint-recommendation-2021` |
 | `calc_emission_mass` | 烟气和废水物种 | 排放质量 = 实测浓度 × 实测载气或水量，并说明温度、压力、水分、单位换算、未检出处理和运行时间 | concentration; carrier_flow; conditions; operating_time | kg species per reporting period | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的所含 H3PO4 的质量（kg），分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

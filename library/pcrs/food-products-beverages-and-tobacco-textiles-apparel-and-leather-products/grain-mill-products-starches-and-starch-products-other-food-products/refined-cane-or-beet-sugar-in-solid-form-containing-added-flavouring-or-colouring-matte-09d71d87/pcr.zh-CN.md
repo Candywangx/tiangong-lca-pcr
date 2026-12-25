@@ -1208,7 +1208,7 @@ sync_with: pcr.en-US.md
 
 计量依据　计量净放行产品；仅适用于产品族 B 糖浆。
 
-B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。仅计量放行产品的净含量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：枫糖浆
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -1419,8 +1419,6 @@ B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1442,6 +1440,8 @@ B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_
 | `calc_combustion_emissions` | CO2、CH4 和 N2O | 各气体各燃料排放 = 燃料能量 × 适用燃料/技术排放因子；保留燃料分项后才汇总 | 各燃料 MJ、各气体各燃料排放因子 | kg 化石 CO2、kg 生物源 CO2、kg CH4、kg N2O | `ipcc-2006-stationary-combustion` |
 | `calc_mass_balance` | 各选定路线 | 质量平衡差 = 总计量质量投入 - 产品 - 分别计量废物 - 废水 - 已计蒸发水或留存水；调查未解释差值 | 配料或树汁、水、产品、废物、废水、水蒸气 | 路线质量平衡残差 |  |
 | `calc_packaging_mass` | 各包装组件 | 组件质量 = 核验单件质量 × 使用件数，适用时按有记录复用次数调整 | 单件质量、使用件数、复用次数、放行产品 | 每 1 kg 产品的组件 kg | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。仅计量放行产品的净含量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

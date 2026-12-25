@@ -401,8 +401,6 @@ Source basis — per 1,000 kg net reference product.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. The 1,000 kg calculations and screening ranges below retain their original basis. Divide a result for 1,000 kg of the same final product by 1,000 for reporting. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -429,6 +427,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_refrigerant_loss` | Refrigeration systems | refrigerant loss = opening charge + additions − recovered refrigerant − closing charge, adjusted for documented transfers | charge and service records | kg refrigerant emitted by identity | `ec-bat-slaughterhouses-2023` |
 | `calc_mass_balance` | Slaughter route | compare accepted live mass and other material inputs with reference meat, co-products, wastes, retained water change, and documented stock changes; explain the residual rather than forcing closure | all material inputs and outputs; stock changes; moisture or uptake | mass-balance residual and relative closure | `mass-balance-identity`; `ifc-poultry-processing-ehs-2007` |
 | `calc_allocation_fractions` | Shared burdens | allocation fraction for each co-product = selected allocation quantity for that co-product / sum of selected allocation quantities for all product outputs; fractions must sum to 1 within rounding tolerance | direct assignments; product masses or other physical driver; or documented market values | allocation fraction and allocated burden by output | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

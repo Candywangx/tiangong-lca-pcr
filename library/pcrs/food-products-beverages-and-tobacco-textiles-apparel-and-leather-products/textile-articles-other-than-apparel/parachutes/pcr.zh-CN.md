@@ -419,8 +419,6 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -439,6 +437,7 @@ status: candidate
 | `calc_shared_electricity` | `low_voltage_electricity_input` | 归属电量 = 纳入电表总用电量乘以所声明因果驱动份额；记录排除负荷和驱动因素分母 | 电表读数；运行日志；因果驱动总量 | 参考归一化前的归属 kWh | `iso-14044-2006` |
 | `calc_material_balance` | 材料和固体废物交换 | 对每个材料族核对领用质量、未用退料、合格产品纳入量、内部复用和外排废物；调查并披露残差 | `cp_material_bom`; `cp_output_release`; `cp_waste_records` | 材料族平衡与残差 | `eu-environmental-footprint-2021` |
 | `calc_packaging_normalization` | `corrugated_board_box_input`; `polyethylene_film_input` | 包装数量 = 随产品转移的包装质量除以合格的不含包装输出净质量 | `cp_packaging_records`; `cp_output_release` | 每 kg 参考输出的包装 kg 数 | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -2320,6 +2320,23 @@ dataset_production:
       output: "Disclosed production-weighted mix"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "All fibre inputs and reference outputs"
@@ -2430,7 +2447,7 @@ data_sources:
     used_for: "Net mass, dry-mass conversion, route yield, process closure and allocation conservation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f00d311ac44f6983648ef7eccff5ba87f28e8482ed7eb4d4f8cd2795c7bfd38b"
+  source_sha256: "sha256:44ea3ca757db6b5d5fd2761f17c3017d44b3048ca6ba912690a72ca4c727d4c1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7689"
@@ -2529,15 +2546,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_129209"
+    - unit_id: "normative_129677"
       family: "validation"
       span:
         start:
-          offset: 129209
+          offset: 129677
           line: 2214
           column: 1
         end:
-          offset: 131936
+          offset: 132404
           line: 2227
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | Require exact product-flow UUID `7919afd2-a0eb-41f6-a192-705e27597637`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and all required qualifiers. |  |\n| `validation_scope_and_route` | Product identity and process map | Confirm the output is carded or combed natural animal fibre ready for spinning; reject raw, merely scoured, garnetted, yarn, fabric, finished-product and mineral-wool records. Confirm every included process matches the declared received state, fibre type and route. | `eu-1007-2011-textile-fibre-names`; `iwto-wool-lca-guidelines-2016` |\n| `validation_no_unconditional_average` | Aggregation | Reject a dataset that averages materially different animal species, carded and combed routes, greasy and already-scoured inputs, or optional-treatment states without retained campaign-level results, output-mass weighting and explicit production-mix scope. |  |\n| `validation_mass_basis_and_closure` | Fibre mass and yield | Confirm net mass excludes packaging, input and output use a compatible moisture basis, route yields are calculated separately, and every included process reports mass-balance closure and unaccounted difference. | `iso-6741-1-1989`; `mass-balance-identity` |\n| `validation_wet_processing` | Scouring and optional wet treatments | When a wet process is included, require gross and recycled water, named chemicals, carrier-specific energy, wastewater volume and handling, measured residues and applicable pollutant-specific records. | `eu-2022-2508-textiles-bat`; `iwto-wool-lca-guidelines-2016` |\n| `validation_wool_grease_range_applicability` | Recovered wool grease | Apply the 10-15 kg/t coarse-wool and 50-60 kg/t extra- or super-fine-wool BAT-AEPL screens only when raw wool scouring and the stated fibre-diameter condition apply; do not apply them to other animal fibres or treat them as universal yields. | `eu-2022-2508-textiles-bat` |\n| `validation_allocation` | Co-products and wastes | Require subdivision first, a documented allocation basis where co-products remain, conservation of allocated totals, destinations for all waste fractions, and separate disclosure of any downstream substitution credit. | `iwto-wool-lca-guidelines-2016`; `mass-balance-identity` |\n| `validation_candidate_ranges` | Provisional screening ranges | Do not use `reasoned_estimate` ranges as collected foreground values, conformance limits or publication-critical defaults. Require a replacement source or representative foreground distribution before review or publication. |  |\n\n"
@@ -2557,11 +2574,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 129209
+              offset: 129677
               line: 2214
               column: 1
             end:
-              offset: 129231
+              offset: 129699
               line: 2214
               column: 23
           text: "## 9. Validation Rules"
@@ -2711,105 +2728,105 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 129304
+          offset: 129772
           line: 2218
           column: 1
         end:
-          offset: 129580
+          offset: 130048
           line: 2218
           column: 277
     - pointer: "/validation_rules/1"
       rule_id: "validation_scope_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 129581
+          offset: 130049
           line: 2219
           column: 1
         end:
-          offset: 129986
+          offset: 130454
           line: 2219
           column: 406
     - pointer: "/validation_rules/2"
       rule_id: "validation_no_unconditional_average"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 129987
+          offset: 130455
           line: 2220
           column: 1
         end:
-          offset: 130303
+          offset: 130771
           line: 2220
           column: 317
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_basis_and_closure"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 130304
+          offset: 130772
           line: 2221
           column: 1
         end:
-          offset: 130624
+          offset: 131092
           line: 2221
           column: 321
     - pointer: "/validation_rules/4"
       rule_id: "validation_wet_processing"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 130625
+          offset: 131093
           line: 2222
           column: 1
         end:
-          offset: 130961
+          offset: 131429
           line: 2222
           column: 337
     - pointer: "/validation_rules/5"
       rule_id: "validation_wool_grease_range_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 130962
+          offset: 131430
           line: 2223
           column: 1
         end:
-          offset: 131308
+          offset: 131776
           line: 2223
           column: 347
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 131309
+          offset: 131777
           line: 2224
           column: 1
         end:
-          offset: 131640
+          offset: 132108
           line: 2224
           column: 332
     - pointer: "/validation_rules/7"
       rule_id: "validation_candidate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 131641
+          offset: 132109
           line: 2225
           column: 1
         end:
-          offset: 131934
+          offset: 132402
           line: 2225
           column: 294
   diagnostics:
@@ -2851,14 +2868,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_129209"
+      unit_id: "normative_129677"
       source_span:
         start:
-          offset: 129209
+          offset: 129677
           line: 2214
           column: 1
         end:
-          offset: 129231
+          offset: 129699
           line: 2214
           column: 23
 projection_metadata:
@@ -2868,5 +2885,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f00d311ac44f6983648ef7eccff5ba87f28e8482ed7eb4d4f8cd2795c7bfd38b"
-  generated_content_sha256: "sha256:d290ecdff1a8d290d656cff7cb430f390807c94fe422d2566f101a2cb836e0c5"
+    sha256: "sha256:44ea3ca757db6b5d5fd2761f17c3017d44b3048ca6ba912690a72ca4c727d4c1"
+  generated_content_sha256: "sha256:c94c3efefffff5723451fc40659d135889083b6be83140f4704d5cedb6aeb57f"

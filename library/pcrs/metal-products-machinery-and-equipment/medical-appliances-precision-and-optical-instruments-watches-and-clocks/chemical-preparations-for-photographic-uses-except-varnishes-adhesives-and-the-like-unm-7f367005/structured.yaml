@@ -791,6 +791,15 @@ dataset_production:
       output: "kg/kg reference product"
       source_ids:
         - us-epa-chemical-preparations-neshap-2009
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and all covered product outputs"
@@ -872,7 +881,7 @@ data_sources:
     used_for: "Photographic-fixer solution identity, liquid physical state and ammonium-thiosulfate composition"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:445579f0c7df9ea2e7383db377bd6ce59b56f3053d2dd2009ecb51ca864e3c09"
+  source_sha256: "sha256:65a3f5a8e377dd2129dcca89496c005929f95ab877a57efa1de7de6dc72053ed"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6334"
@@ -971,16 +980,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37901"
+    - unit_id: "normative_38198"
       family: "validation"
       span:
         start:
-          offset: 37901
-          line: 585
+          offset: 38198
+          line: 584
           column: 1
         end:
-          offset: 39677
-          line: 597
+          offset: 39974
+          line: 596
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | completed foreground data package | Confirm that the reference output is one kg net saleable product, packaging is separate, and all required qualifiers are declared. | un-cpc-3-0-structure-2025 |\n| `validate_atomic_rows` | process inventory | Confirm that every selected flow is one atomic exchange and that each conditional ingredient appears only when supported by the declared recipe. | us-epa-photographic-processing-1981 |\n| `validate_mass_reconciliation` | each production batch | Reconcile as-supplied ingredient inputs with released product, retained inventory, verified rework, off-specification material, samples and measured losses; explain unresolved imbalance. |  |\n| `validate_emulsion_route` | sensitizing-emulsion products | When onsite emulsion preparation applies, confirm precursor identity, released emulsion mass and process records; otherwise document a purchased upstream sensitizing-emulsion dataset. | us-epa-photographic-processing-1981 |\n| `validate_air_pathway` | dry charging, blending or milling | Evaluate fine-particle releases and control-device performance whenever dry operations occur; do not report zero solely because the route is intermittent. | us-epa-chemical-preparations-neshap-2009 |\n| `validate_wastewater` | equipment cleaning | Reconcile fresh and recycled cleaning water with transferred wastewater and retained product, and disclose treatment destination and relevant constituents. |  |\n| `validate_boundary` | dataset scope | Confirm that customer photographic processing, post-use silver recovery and downstream end of life are excluded unless added as separately reported downstream modules. |  |\n\n"
       headings:
@@ -999,12 +1008,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37901
-              line: 585
+              offset: 38198
+              line: 584
               column: 1
             end:
-              offset: 37923
-              line: 585
+              offset: 38220
+              line: 584
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1127,93 +1136,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 37996
-          line: 589
+          offset: 38293
+          line: 588
           column: 1
         end:
-          offset: 38222
-          line: 589
+          offset: 38519
+          line: 588
           column: 227
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 38223
-          line: 590
+          offset: 38520
+          line: 589
           column: 1
         end:
-          offset: 38454
-          line: 590
+          offset: 38751
+          line: 589
           column: 232
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 38455
-          line: 591
+          offset: 38752
+          line: 590
           column: 1
         end:
-          offset: 38705
-          line: 591
+          offset: 39002
+          line: 590
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_emulsion_route"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 38706
-          line: 592
+          offset: 39003
+          line: 591
           column: 1
         end:
-          offset: 38991
-          line: 592
+          offset: 39288
+          line: 591
           column: 286
     - pointer: "/validation_rules/4"
       rule_id: "validate_air_pathway"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 38992
-          line: 593
+          offset: 39289
+          line: 592
           column: 1
         end:
-          offset: 39254
-          line: 593
+          offset: 39551
+          line: 592
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 39255
-          line: 594
+          offset: 39552
+          line: 593
           column: 1
         end:
-          offset: 39462
-          line: 594
+          offset: 39759
+          line: 593
           column: 208
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 39463
-          line: 595
+          offset: 39760
+          line: 594
           column: 1
         end:
-          offset: 39675
-          line: 595
+          offset: 39972
+          line: 594
           column: 213
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1254,15 +1263,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37901"
+      unit_id: "normative_38198"
       source_span:
         start:
-          offset: 37901
-          line: 585
+          offset: 38198
+          line: 584
           column: 1
         end:
-          offset: 37923
-          line: 585
+          offset: 38220
+          line: 584
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1271,5 +1280,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:445579f0c7df9ea2e7383db377bd6ce59b56f3053d2dd2009ecb51ca864e3c09"
-  generated_content_sha256: "sha256:05a6c905244b8f2ae734a5609a7fdcc6c0b196a5c6f14477e0ec6044b9633c69"
+    sha256: "sha256:65a3f5a8e377dd2129dcca89496c005929f95ab877a57efa1de7de6dc72053ed"
+  generated_content_sha256: "sha256:6613ca70916c46eb41f692f8c36d77059e845ca838884b5e59b754379df88ca6"

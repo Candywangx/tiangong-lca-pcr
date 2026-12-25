@@ -813,6 +813,15 @@ dataset_production:
       source_ids:
         - chalmers-active-safety-radar-2023
         - pep-ecopassport-pcr-ed4-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and all configuration-dependent records"
@@ -911,7 +920,7 @@ data_sources:
     used_for: "Large radar-system configuration breadth, bill-of-materials and supplier-data collection, temporal and completeness limitations, and restricted or incomplete component disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:be517b2f72c66f9fc8182b3e8c74f27c8d8d13401aaae7ce2068a8aa68749fd6"
+  source_sha256: "sha256:fc326cf8bb2d8a6872b9fc3c4f3ff2394e2c9024643320be349b766d74116f74"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7493"
@@ -1010,16 +1019,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49279"
+    - unit_id: "normative_49576"
       family: "validation"
       span:
         start:
-          offset: 49279
-          line: 538
+          offset: 49576
+          line: 537
           column: 1
         end:
-          offset: 51891
-          line: 550
+          offset: 52188
+          line: 549
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm that the selected reference product flow is `1423adf5-00aa-48ab-a228-5935b58a21ed`, its type is Product flow, its CPC classification is 48220, its reference property is Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and the reference unit group and unit are Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg. |  |\n| `validate_required_qualifiers` | foreground data package | Fail conformance when apparatus subtype, model/configuration, manufacturing geography and period, net mass, assembly route, acceptance protocol, or applicable electronic, radio-frequency, power, cooling, battery, packaging, service-life, and operating-profile qualifiers are missing. | `iec-63366-2025`; `international-epd-pcr-2024-06` |\n| `validate_reference_mass` | normalized inventory | Confirm that the reference output equals 1 kg accepted net apparatus, packaging is reported separately, and all attributable input and output records use the same accepted-output denominator. | `international-epd-pcr-2024-06`; `pep-ecopassport-pcr-ed4-2021` |\n| `validate_process_coverage` | system boundary and process map | Confirm that supplier inputs and inbound logistics, applicable electronic and radio-frequency assembly, final assembly/testing/calibration, packaging, production losses, rejects, rework, waste treatment, and direct emissions are included or explicitly justified as not applicable. | `pep-ecopassport-pcr-ed4-2021`; `chalmers-active-safety-radar-2023` |\n| `validate_exact_flow_selection` | non-reference inventory identities | Treat site-specific component, energy, transport, waste, and elementary-flow rows without exact reviewed Tiangong identities as unresolved; do not silently substitute a semantically approximate hybrid-search candidate. |  |\n| `validate_allocation_and_reconciliation` | shared burdens, mass balance, yield, and rework | Confirm that direct metering or subdivision was attempted first, every remaining allocation is reproducible, and input-output-rework-waste-inventory reconciliation has a disclosed residual. | `pep-ecopassport-pcr-ed4-2021` |\n| `validate_data_quality_disclosure` | publication readiness | Confirm temporal, geographical, technological, completeness, precision, consistency, supplier-data coverage, exclusions, unresolved composition, and downstream-stage exclusions are documented; an inconclusive or materially incomplete check fails by default. | `pep-ecopassport-pcr-ed4-2021`; `chalmers-surface-radar-2023` |\n\n"
       headings:
@@ -1038,12 +1047,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49279
-              line: 538
+              offset: 49576
+              line: 537
               column: 1
             end:
-              offset: 49301
-              line: 538
+              offset: 49598
+              line: 537
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1205,93 +1214,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 49374
-          line: 542
+          offset: 49671
+          line: 541
           column: 1
         end:
-          offset: 49754
-          line: 542
+          offset: 50051
+          line: 541
           column: 381
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 49755
-          line: 543
+          offset: 50052
+          line: 542
           column: 1
         end:
-          offset: 50153
-          line: 543
+          offset: 50450
+          line: 542
           column: 399
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 50154
-          line: 544
+          offset: 50451
+          line: 543
           column: 1
         end:
-          offset: 50466
-          line: 544
+          offset: 50763
+          line: 543
           column: 313
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 50467
-          line: 545
+          offset: 50764
+          line: 544
           column: 1
         end:
-          offset: 50885
-          line: 545
+          offset: 51182
+          line: 544
           column: 419
     - pointer: "/validation_rules/4"
       rule_id: "validate_exact_flow_selection"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 50886
-          line: 546
+          offset: 51183
+          line: 545
           column: 1
         end:
-          offset: 51182
-          line: 546
+          offset: 51479
+          line: 545
           column: 297
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation_and_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 51183
-          line: 547
+          offset: 51480
+          line: 546
           column: 1
         end:
-          offset: 51502
-          line: 547
+          offset: 51799
+          line: 546
           column: 320
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_quality_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 51503
-          line: 548
+          offset: 51800
+          line: 547
           column: 1
         end:
-          offset: 51889
-          line: 548
+          offset: 52186
+          line: 547
           column: 387
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1332,15 +1341,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49279"
+      unit_id: "normative_49576"
       source_span:
         start:
-          offset: 49279
-          line: 538
+          offset: 49576
+          line: 537
           column: 1
         end:
-          offset: 49301
-          line: 538
+          offset: 49598
+          line: 537
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1349,5 +1358,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:be517b2f72c66f9fc8182b3e8c74f27c8d8d13401aaae7ce2068a8aa68749fd6"
-  generated_content_sha256: "sha256:8ecbc34262abe5bbbb8aa649e90803ad40aa0710a0810c6040bf9b561339e028"
+    sha256: "sha256:fc326cf8bb2d8a6872b9fc3c4f3ff2394e2c9024643320be349b766d74116f74"
+  generated_content_sha256: "sha256:b7906e1ada997d7441b24ccab2217a255573982e05adb5d89d715f774adda506"

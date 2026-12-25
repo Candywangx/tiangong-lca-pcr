@@ -610,8 +610,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -637,6 +635,7 @@ sync_with: pcr.en-US.md
 | `calculate_sulphur_balance` | 蒸馏、处理、调合与成品 | 使用实测含量和质量，协调进料及组分中的硫与产品、回收硫、废物、水体和大气排放中的硫 | `cp_distillation_streams`; `cp_treatment_operation`; `cp_blending_and_quality`; `cp_direct_emissions`; `cp_waste_and_water_records` | 硫平衡与未解释残差 | `eu-refining-bat-2014-738` |
 | `apply_allocation` | 多功能炼厂操作 | 分配负荷 = 直接分配后未分配共享负荷乘以有文件依据的分配因子；已声明共产品集合的因子之和必须为一 | `cp_refinery_yield_balance`; `cp_unit_utilities`; `cp_direct_emissions` | 每项产品的分配清单和敏感性结果 | `eu-pef-2021-2279`, `jrc-refinery-allocation-2017` |
 | `calculate_net_loaded_output` | 储存与终端交付 | 净装载质量 = 交接计量装载量减去有文件记录的退货，并协调同一时期的储罐库存变化、返工、废物和损失 | `cp_storage_and_delivery` | 已声明交付点的 kg 参考产品 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

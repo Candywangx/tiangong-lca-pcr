@@ -959,6 +959,15 @@ dataset_production:
       output: "disclosed weighted family result"
       source_ids:
         - epd-ies-pcr-2024-06
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all model averages"
@@ -1068,7 +1077,7 @@ data_sources:
     used_for: "Projector component importance, printed wiring boards and integrated circuits, use-stage electricity, service-life extension, replacement and reuse scenarios"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:17ee2698754146454479e8ccd5355d115eec3fad119ee71e38f4d9cdd66118a4"
+  source_sha256: "sha256:73423a85001b0ed4a5efdd4869fc6fc4e952a53861f52eb2c1b9da2883f7b58e"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_9654"
@@ -1167,16 +1176,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53767"
+    - unit_id: "normative_54064"
       family: "validation"
       span:
         start:
-          offset: 53767
-          line: 658
+          offset: 54064
+          line: 657
           column: 1
         end:
-          offset: 56162
-          line: 670
+          offset: 56459
+          line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product flow `0f14f2f1-768f-44cd-b5d7-b81ecbe1a9b8`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg finished-device output excluding packaging. |  |\n| `validate_adp_scope` | Product identity | Require documentary evidence that ADP visual output is the principal intended purpose. Reject television receivers, non-ADP-principal-use displays or projectors, component-only products, and the narrower CPC 47314 product flow. | epd-ies-pcr-2024-06 |\n| `validate_technology_fields` | Required qualifiers | Require monitor or projector family and the matching size, resolution, luminance or light output, panel or imaging technology, light source, electronics, enclosure, stand or mount, power, lifetime, and packaging fields. Reject cross-family units such as projector lumen used as monitor cd/m2. | energy-star-displays-v8-2021; iec-61947-1-2002 |\n| `validate_bom_mass_balance` | Manufacturing inventory | Require a component and material BOM, measured accepted device mass, packaging separated from product mass, and a reconciled record of returns, work-in-progress, scrap, and unexplained residual. | epa-desktop-display-lca-2001; epd-ies-pcr-2024-06 |\n| `validate_power_test` | Power testing and use model | Require declared test method, voltage, frequency, signal, picture or brightness settings, ABC and network state, stabilization, raw readings, and measured power for every applicable state. Do not use monitor regulation values as projector test results. | energy-star-displays-v8-2021; eu-electronic-displays-2019-2021; iec-61947-1-2002 |\n| `validate_lifetime_replacement` | Lifecycle models | Require service years, operating hours by power state, repair and replacement scenario, and projector light-source life and replacement count where applicable. Flag any unsupported shared lifetime across monitors and projectors. | cheung-projector-lca-2018; ec-pef-2021 |\n| `validate_sources_proxies` | All rules and rows | Require every external source id to resolve in Data Sources and every proxy, missing UUID, omission, allocation, and scenario assumption to be disclosed with its effect on completeness. | ec-pef-2021; epd-ies-pcr-2024-06 |\n\n"
       headings:
@@ -1195,12 +1204,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53767
-              line: 658
+              offset: 54064
+              line: 657
               column: 1
             end:
-              offset: 53789
-              line: 658
+              offset: 54086
+              line: 657
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1375,93 +1384,93 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 53862
-          line: 662
+          offset: 54159
+          line: 661
           column: 1
         end:
-          offset: 54162
-          line: 662
+          offset: 54459
+          line: 661
           column: 301
     - pointer: "/validation_rules/1"
       rule_id: "validate_adp_scope"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 54163
-          line: 663
+          offset: 54460
+          line: 662
           column: 1
         end:
-          offset: 54458
-          line: 663
+          offset: 54755
+          line: 662
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "validate_technology_fields"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 54459
-          line: 664
+          offset: 54756
+          line: 663
           column: 1
         end:
-          offset: 54857
-          line: 664
+          offset: 55154
+          line: 663
           column: 399
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 54858
-          line: 665
+          offset: 55155
+          line: 664
           column: 1
         end:
-          offset: 55164
-          line: 665
+          offset: 55461
+          line: 664
           column: 307
     - pointer: "/validation_rules/4"
       rule_id: "validate_power_test"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 55165
-          line: 666
+          offset: 55462
+          line: 665
           column: 1
         end:
-          offset: 55558
-          line: 666
+          offset: 55855
+          line: 665
           column: 394
     - pointer: "/validation_rules/5"
       rule_id: "validate_lifetime_replacement"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 55559
-          line: 667
+          offset: 55856
+          line: 666
           column: 1
         end:
-          offset: 55885
-          line: 667
+          offset: 56182
+          line: 666
           column: 327
     - pointer: "/validation_rules/6"
       rule_id: "validate_sources_proxies"
       identity_kind: "explicit"
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 55886
-          line: 668
+          offset: 56183
+          line: 667
           column: 1
         end:
-          offset: 56160
-          line: 668
+          offset: 56457
+          line: 667
           column: 275
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1502,15 +1511,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53767"
+      unit_id: "normative_54064"
       source_span:
         start:
-          offset: 53767
-          line: 658
+          offset: 54064
+          line: 657
           column: 1
         end:
-          offset: 53789
-          line: 658
+          offset: 54086
+          line: 657
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1519,5 +1528,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:17ee2698754146454479e8ccd5355d115eec3fad119ee71e38f4d9cdd66118a4"
-  generated_content_sha256: "sha256:d940743ca59b10bf2a4c18c6f6bf6154d6dea8e896bc84c37f1f386dff51f1f9"
+    sha256: "sha256:73423a85001b0ed4a5efdd4869fc6fc4e952a53861f52eb2c1b9da2883f7b58e"
+  generated_content_sha256: "sha256:06219ff36f6110655ee8fd38c03fb66076a6a59eaa8bbd1beff5f9720e734a09"

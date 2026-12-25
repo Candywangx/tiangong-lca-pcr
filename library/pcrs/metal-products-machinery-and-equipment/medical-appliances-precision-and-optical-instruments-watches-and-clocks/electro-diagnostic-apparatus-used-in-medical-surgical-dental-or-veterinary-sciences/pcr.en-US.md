@@ -689,8 +689,6 @@ Record hazardous, infectious, mixed, incinerated, and landfilled residuals witho
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -716,6 +714,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_consumables_and_disinfection` | consumables and reprocessing | Lifetime quantity = measured or purchase-reconciled quantity per cycle multiplied by verified cycle count; do not apply one modality's cycle to another | per-cycle quantity; examinations or monitoring events; contact class; reuse count | kg, L, kWh, or items per service denominator and kg apparatus | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |
 | `calc_replacement_parts` | maintenance and batteries | Lifetime replacement inventory = sum of actual replacement events; projections shall use documented survival or service assumptions and be labelled as projections | service records; part mass; battery chemistry; service life | replacement mass and count per service life and kg apparatus | `eu-batteries-regulation-2023-1542` |
 | `calc_end_of_life_mass_balance` | end-of-life treatment | Retired input mass = recovered product output + residual waste output + measured direct releases, within documented stock change and moisture corrections | retired mass; recovered mass; residual mass; direct releases | route-specific mass balance | `eu-weee-directive-2012-19`; `eu-batteries-regulation-2023-1542` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

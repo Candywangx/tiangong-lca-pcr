@@ -890,6 +890,15 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and recipe"
@@ -1002,7 +1011,7 @@ data_sources:
     used_for: "Transfer reconciliation, dry-matter conversion, packaging calculation, mass balance, and allocation-fraction QA"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:27f60b769c8cffb5eed29c5202962ffc3b7e30d05d19aec56a4dd5d7f92c307c"
+  source_sha256: "sha256:384c48915779ce3e6752c2e3242f45f172eda706688de77bd004168a153381b0"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5948"
@@ -1101,16 +1110,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47012"
+    - unit_id: "normative_47309"
       family: "validation"
       span:
         start:
-          offset: 47012
-          line: 680
+          offset: 47309
+          line: 679
           column: 1
         end:
-          offset: 49615
-          line: 694
+          offset: 49912
+          line: 693
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `va_product_identity` | Product metadata | Fail identity validation when the product is not predominantly oat-based, contains dairy milk as a blended base, is not a finished liquid beverage, or lacks the required product and route qualifiers. | `cpc-3-24425`; `eu-jrc-fdm-bref-2019` |\n| `va_reference_flow` | Quantitative reference | Require exactly one reference output using Oat milk `ad17fd2f-4977-4a51-b80b-f52061c153ec`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and 1 kg after normalisation. |  |\n| `va_process_coverage` | Process map and inventory | Require all four `required` processes or an explicit disclosed aggregation that preserves their inputs, outputs, yields, cleaning, and utility burdens without double counting. | `eu-jrc-fdm-bref-2019` |\n| `va_transfer_reconciliation` | Internal intermediates | Require `prepared_oat_slurry_output` to match `prepared_oat_slurry_input` and `formulated_oat_base_output` to match `formulated_oat_base_input` for the same period after documented stock changes and losses. | `mass-balance-identity` |\n| `va_mass_balance` | Each foreground process | Calculate and report `cr_mass_balance`; investigate material residuals and do not close the balance by adding an unsupported emission, waste, or water flow. | `mass-balance-identity` |\n| `va_residue_exclusivity` | Separated oat solids | Reject simultaneous reporting of the same separated-solids mass as both `oat_solids_coproduct_output` and `oat_solids_waste_output`; require destination, status, wet mass, and dry-matter evidence. | `iso-14044-2006`; `mass-balance-identity` |\n| `va_allocation` | Multi-output and shared processes | Require documented avoidance effort, selected allocation rule, causal or physical basis, formulas, source records, and fractions summing to one; require sensitivity disclosure for economic allocation. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `va_range_use` | Provisional ranges | Flag every `reasoned_estimate` as provisional and fail publication-critical validation if it has been used as a final foreground value without an accepted scenario or replacement evidence. |  |\n| `va_completeness` | Dataset package | Require raw-record links or documented gaps for oat ingredients, formulation materials, process and cleaning water, electricity, thermal energy, packaging, product yield, residues, waste, wastewater, and direct refrigerant emissions where applicable. | `eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1129,12 +1138,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47012
-              line: 680
+              offset: 47309
+              line: 679
               column: 1
             end:
-              offset: 47034
-              line: 680
+              offset: 47331
+              line: 679
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1270,119 +1279,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "va_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47107
-          line: 684
+          offset: 47404
+          line: 683
           column: 1
         end:
-          offset: 47393
-          line: 684
+          offset: 47690
+          line: 683
           column: 287
     - pointer: "/validation_rules/1"
       rule_id: "va_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47394
-          line: 685
+          offset: 47691
+          line: 684
           column: 1
         end:
-          offset: 47665
-          line: 685
+          offset: 47962
+          line: 684
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "va_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47666
-          line: 686
+          offset: 47963
+          line: 685
           column: 1
         end:
-          offset: 47922
-          line: 686
+          offset: 48219
+          line: 685
           column: 257
     - pointer: "/validation_rules/3"
       rule_id: "va_transfer_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47923
-          line: 687
+          offset: 48220
+          line: 686
           column: 1
         end:
-          offset: 48215
-          line: 687
+          offset: 48512
+          line: 686
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "va_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48216
-          line: 688
+          offset: 48513
+          line: 687
           column: 1
         end:
-          offset: 48448
-          line: 688
+          offset: 48745
+          line: 687
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "va_residue_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48449
-          line: 689
+          offset: 48746
+          line: 688
           column: 1
         end:
-          offset: 48743
-          line: 689
+          offset: 49040
+          line: 688
           column: 295
     - pointer: "/validation_rules/6"
       rule_id: "va_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48744
-          line: 690
+          offset: 49041
+          line: 689
           column: 1
         end:
-          offset: 49041
-          line: 690
+          offset: 49338
+          line: 689
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "va_range_use"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 49042
-          line: 691
+          offset: 49339
+          line: 690
           column: 1
         end:
-          offset: 49275
-          line: 691
+          offset: 49572
+          line: 690
           column: 234
     - pointer: "/validation_rules/8"
       rule_id: "va_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 49276
-          line: 692
+          offset: 49573
+          line: 691
           column: 1
         end:
-          offset: 49613
-          line: 692
+          offset: 49910
+          line: 691
           column: 338
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1423,15 +1432,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47012"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47012
-          line: 680
+          offset: 47309
+          line: 679
           column: 1
         end:
-          offset: 47034
-          line: 680
+          offset: 47331
+          line: 679
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1440,5 +1449,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:27f60b769c8cffb5eed29c5202962ffc3b7e30d05d19aec56a4dd5d7f92c307c"
-  generated_content_sha256: "sha256:68eabe8403f015cb44439797851aaff8f9a078e302d4a19027c72f7cb644bf45"
+    sha256: "sha256:384c48915779ce3e6752c2e3242f45f172eda706688de77bd004168a153381b0"
+  generated_content_sha256: "sha256:cfecb5163974a7544274572f458b545a8025527e16d0ef636f68dbb9ba988a72"

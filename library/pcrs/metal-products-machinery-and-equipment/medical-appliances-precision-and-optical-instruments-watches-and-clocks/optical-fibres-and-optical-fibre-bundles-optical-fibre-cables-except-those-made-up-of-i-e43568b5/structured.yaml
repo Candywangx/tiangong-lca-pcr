@@ -224,7 +224,7 @@ process_inventory:
           name: "Coated silica optical fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only fibre passing declared optical, geometry, and proof-test acceptance criteria. Output measurement — measured accepted saleable output mass."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record only fibre passing declared optical, geometry, and proof-test acceptance criteria. Output measurement — measured accepted saleable output mass."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -868,6 +868,25 @@ dataset_production:
         - "item mass or full-lot mass"
       output: "accepted mass"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Choose fibre_saleable_product, fibre_bundle_saleable_product, cable_saleable_product, polarizer_saleable_product or optical_saleable_product by the delivered form. Fibre fed into bundles or cables remains an intermediate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and inputs"
@@ -955,7 +974,7 @@ data_sources:
     used_for: "Optical-element blank shaping, generating, grinding, polishing, edging, cleaning, bonding, and coating preparation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3226a8b284f0cd3ef27f84e49632f1cb523a0d7fbcd6999a43c0e1eeff94d3d7"
+  source_sha256: "sha256:99bb8963e75b18b7582a0c8ac862350bab50fb055c504f8ac98e6a89c07d2c58"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5598"
@@ -1006,16 +1025,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30718"
+    - unit_id: "normative_30810"
       family: "allocation"
       span:
         start:
-          offset: 30718
-          line: 613
+          offset: 30810
+          line: 615
           column: 1
         end:
-          offset: 31708
-          line: 622
+          offset: 31800
+          line: 624
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | all routes | Subdivide route lines and directly meter material, electricity, water, output, and waste before applying allocation. |  |\n| `allocation_shared_utilities` | shared utilities and equipment | Allocate residual shared quantities using a documented causal driver such as metered machine energy, operating time at comparable load, or processed mass; disclose driver values. |  |\n| `allocation_multiple_products` | multiple saleable products from one campaign | Prefer separate measured output records; when inseparable, allocate by a documented physical relationship that reflects the causal process and report each product mass. |  |\n| `allocation_waste_treatment` | waste and recycling | Report waste leaving the foreground and any on-site treatment separately; do not embed avoided-burden credits in the foreground exchange amount. |  |\n\n"
       headings:
@@ -1034,12 +1053,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30718
-              line: 613
+              offset: 30810
+              line: 615
               column: 1
             end:
-              offset: 30758
-              line: 613
+              offset: 30850
+              line: 615
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1054,16 +1073,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37937"
+    - unit_id: "normative_38845"
       family: "validation"
       span:
         start:
-          offset: 37937
-          line: 656
+          offset: 38845
+          line: 658
           column: 1
         end:
-          offset: 39369
-          line: 667
+          offset: 40277
+          line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope_identity` | reference product | Reject a dataset that does not identify one covered product-family route or that includes an explicitly excluded product. | `un-cpc-3-0-structure-2025` |\n| `validation_reference_mass` | reference flow | Confirm 1 kg accepted net saleable mass and verify any length-, area-, or count-to-mass conversion against retained lot evidence. |  |\n| `validation_inventory_accounting` | selected route | Require a value, documented zero, or justified inapplicability for every applicable atomic row and reconcile outputs, rejects, and inventory changes. |  |\n| `validation_uuid_and_unit` | UUID-bearing rows | Confirm UUID, public state, English and Chinese baseName, flow type, property, unit group, and unit; unresolved rows shall remain without a proxy UUID. |  |\n| `validation_recursive_input` | fibre bundling or cabling | Confirm that covered fibre input is linked once to an upstream dataset and is not recursively reproduced or omitted. | `foa-fiber-optic-cables` |\n| `validation_source_use` | quantitative interpretation | Treat the listed sources as identity and process-decomposition evidence only; do not infer numeric defaults or ranges from them. | `foa-optical-fiber-manufacturing`, `foa-fiber-optic-cables`, `yan-et-al-2026-pva-dye-films`, `anderson-burge-optical-fabrication` |\n\n"
       headings:
@@ -1082,12 +1101,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37937
-              line: 656
+              offset: 38845
+              line: 658
               column: 1
             end:
-              offset: 37959
-              line: 656
+              offset: 38867
+              line: 658
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1184,132 +1203,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_30718"
+      unit_id: "normative_30810"
       source_span:
         start:
-          offset: 30831
-          line: 617
+          offset: 30923
+          line: 619
           column: 1
         end:
-          offset: 30994
-          line: 617
+          offset: 31086
+          line: 619
           column: 164
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_30718"
+      unit_id: "normative_30810"
       source_span:
         start:
-          offset: 30995
-          line: 618
+          offset: 31087
+          line: 620
           column: 1
         end:
-          offset: 31245
-          line: 618
+          offset: 31337
+          line: 620
           column: 251
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multiple_products"
       identity_kind: "explicit"
-      unit_id: "normative_30718"
+      unit_id: "normative_30810"
       source_span:
         start:
-          offset: 31246
-          line: 619
+          offset: 31338
+          line: 621
           column: 1
         end:
-          offset: 31501
-          line: 619
+          offset: 31593
+          line: 621
           column: 256
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_30718"
+      unit_id: "normative_30810"
       source_span:
         start:
-          offset: 31502
-          line: 620
+          offset: 31594
+          line: 622
           column: 1
         end:
-          offset: 31706
-          line: 620
+          offset: 31798
+          line: 622
           column: 205
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 38032
-          line: 660
+          offset: 38940
+          line: 662
           column: 1
         end:
-          offset: 38237
-          line: 660
+          offset: 39145
+          line: 662
           column: 206
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 38238
-          line: 661
+          offset: 39146
+          line: 663
           column: 1
         end:
-          offset: 38421
-          line: 661
+          offset: 39329
+          line: 663
           column: 184
     - pointer: "/validation_rules/2"
       rule_id: "validation_inventory_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 38422
-          line: 662
+          offset: 39330
+          line: 664
           column: 1
         end:
-          offset: 38631
-          line: 662
+          offset: 39539
+          line: 664
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validation_uuid_and_unit"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 38632
-          line: 663
+          offset: 39540
+          line: 665
           column: 1
         end:
-          offset: 38839
-          line: 663
+          offset: 39747
+          line: 665
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 38840
-          line: 664
+          offset: 39748
+          line: 666
           column: 1
         end:
-          offset: 39046
-          line: 664
+          offset: 39954
+          line: 666
           column: 207
     - pointer: "/validation_rules/5"
       rule_id: "validation_source_use"
       identity_kind: "explicit"
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 39047
-          line: 665
+          offset: 39955
+          line: 667
           column: 1
         end:
-          offset: 39367
-          line: 665
+          offset: 40275
+          line: 667
           column: 321
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1338,27 +1357,27 @@ normative_context:
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30718"
+      unit_id: "normative_30810"
       source_span:
         start:
-          offset: 30718
-          line: 613
+          offset: 30810
+          line: 615
           column: 1
         end:
-          offset: 30758
-          line: 613
+          offset: 30850
+          line: 615
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37937"
+      unit_id: "normative_38845"
       source_span:
         start:
-          offset: 37937
-          line: 656
+          offset: 38845
+          line: 658
           column: 1
         end:
-          offset: 37959
-          line: 656
+          offset: 38867
+          line: 658
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1367,5 +1386,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3226a8b284f0cd3ef27f84e49632f1cb523a0d7fbcd6999a43c0e1eeff94d3d7"
-  generated_content_sha256: "sha256:904515d86f2e10b4980957d154aa4553cd017f4ff6f0bbe9f42323e3cb01611e"
+    sha256: "sha256:99bb8963e75b18b7582a0c8ac862350bab50fb055c504f8ac98e6a89c07d2c58"
+  generated_content_sha256: "sha256:d4daaae17bfa4cae644ca0928d9a3043cbcfc30146307b95b301c0c8959ab0b0"

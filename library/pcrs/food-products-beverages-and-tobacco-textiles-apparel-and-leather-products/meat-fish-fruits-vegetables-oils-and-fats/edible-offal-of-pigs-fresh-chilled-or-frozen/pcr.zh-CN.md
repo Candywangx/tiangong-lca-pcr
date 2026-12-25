@@ -6932,8 +6932,6 @@ _本方向与流类型未定义原子交换。_
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -7020,6 +7018,7 @@ _本方向与流类型未定义原子交换。_
 | `calc_refrigerant_mass_balance` | chilled_state_conditioning; frozen_state_conditioning; packaging_storage_and_release | 对每种确切制冷剂物质，释放量等于期初充注量加补充量减回收量和期末充注量，仅按有记录的转移调整；R-404A 组分排放采用供应商组成。 | opening charge; make-up; recovered mass; closing charge; documented transfers; supplier composition | mass released for one refrigerant substance | `eu-jrc-sa-bref`；`eu-pef-2021-2279` |
 | `calc_wastewater_pollutant_load` | sanitation_and_wastewater_management | 对每种具名污染物和排放隔室，负荷等于匹配浓度乘排放出水体积并换算单位；仅在存在匹配进出水记录时才可扣除处理去除量。 | pollutant concentration; matched effluent volume; unit conversion; discharge compartment | mass of one pollutant discharged to water | `eu-jrc-sa-bref`；`eu-pef-2021-2279` |
 | `calc_reference_product_normalization` | reference product release | 核验一种声明器官及鲜、冷藏或冷冻中恰好一条分支，从放行毛质量中扣除包装质量，再将所有已分配前景交换除以合格产品净质量，报告恰好 1 kg。 | exact organ identity; declared state; gross release mass; packaging mass; allocated foreground exchanges | inventory normalized to 1 kg net conforming reference product | `unsd-cpc-21153`；`eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

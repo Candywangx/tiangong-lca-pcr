@@ -222,7 +222,7 @@ Record only plate that passes the declared product acceptance criteria. This out
 
 Measurement basis — measured net conforming product mass; normalize the reported inventory to exactly 1 kg.
 
-Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Titanium Plate `f32fc628-252f-40fe-8f8d-fd0efb955e92`
 - Flow property / unit: Mass / kg
@@ -463,6 +463,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_material_balance` | Metal or magnesium mass | Reconcile accepted feed = conforming product + boundary scrap or residue + closing in-process inventory - opening in-process inventory + documented unmeasured loss; investigate rather than hide a material residual | Feed, product, scrap, residue, and in-process inventory records | Batch and period mass-balance residual |  |
 | `calc_energy_conversion` | Electricity | MJ = metered kWh × 3.6 | Metered kWh | Electricity in MJ |  |
 | `calc_direct_emissions` | Direct fossil CO2 and particulate | Apply only the documented facility measurement or calculation method to collected source records; report method, factors, uncertainty, and compartment | Fuel, CEMS, stack-test, flow, concentration, and control records | kg of exact elementary flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

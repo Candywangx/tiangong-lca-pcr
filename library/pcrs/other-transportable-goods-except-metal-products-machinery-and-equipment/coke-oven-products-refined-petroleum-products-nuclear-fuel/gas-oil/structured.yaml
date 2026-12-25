@@ -884,6 +884,15 @@ dataset_production:
         - cp_storage_and_delivery
       output: "kg reference product at declared gate"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and blend components"
@@ -989,7 +998,7 @@ data_sources:
     used_for: "refinery-product allocation alternatives, transparency, and sensitivity requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9706aba3bc32cbfa9a04fa2cd4ffc7fa6b06249158adbaede4bef4c520f5d435"
+  source_sha256: "sha256:97fe51e57b7b7c3198168a26fa9145f4ae7e0fc3438e7d4a2c64f14542651396"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6480"
@@ -1088,16 +1097,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44964"
+    - unit_id: "normative_45261"
       family: "validation"
       span:
         start:
-          offset: 44964
-          line: 652
+          offset: 45261
+          line: 651
           column: 1
         end:
-          offset: 47549
-          line: 666
+          offset: 47846
+          line: 665
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm the selected flow UUID, Mass property UUID, Units of mass UUID, 1 kg reference amount, and all required qualifiers are present. | `unsd-cpc-3-33360` |\n| `validate_category_scope` | dataset applicability | Reject use as a category-wide dataset when the package represents only one regional diesel grade, marine grade, supplier formulation, or neat biodiesel without an explicit narrower scope. | `unsd-cpc-3-33360`, `eu-fuel-quality-98-70-consolidated-2023` |\n| `validate_route_and_boundary` | process coverage | Confirm feed origin, refinery configuration, atmospheric and vacuum contribution, conversion and hydrotreating status, blending, storage, and loaded gate; every omitted conditional unit shall have a documented non-applicability reason. | `eu-refining-bat-2014-738` |\n| `validate_quality_measurements` | finished product and contributing streams | Confirm sulphur and density values have sample or record identifiers, methods, units, reference temperature where relevant, and the same product-period basis as the inventory. | `eu-fuel-quality-98-70-consolidated-2023` |\n| `validate_biogenic_content` | blended gas oil | Confirm component identity, renewable feedstock route, measured quantity, mass-or-volume basis, density conversion where used, and separate upstream provider; prohibit an undeclared zero assumption. | `unsd-cpc-3-33360`, `eu-fuel-quality-98-70-consolidated-2023` |\n| `validate_mass_and_sulphur_balance` | unit and refinery balances | Require reconciled mass and sulphur balances, documented residuals, and consistent stock changes before normalization. | `eu-refining-bat-2014-738` |\n| `validate_allocation` | multi-output burdens | Confirm direct assignment precedes allocation, the co-product set and factors reconcile, the chosen relationship is justified, and materially influential allocation choices have a sensitivity result. | `eu-pef-2021-2279`, `jrc-refinery-allocation-2017` |\n| `validate_releases_and_wastes` | foreground inventory completeness | Confirm direct air and water releases, internal treatment transfers, final discharges, spent catalysts, sludges, and terminal losses are covered without double counting. | `eu-refining-bat-2014-738` |\n| `validate_upstream_providers` | purchased inputs | Confirm crude, secondary feed, hydrogen, utilities, additives, and biogenic components have matching provider datasets or an explicit documented data gap. | `eu-refining-bat-2014-738` |\n\n"
       headings:
@@ -1116,12 +1125,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44964
-              line: 652
+              offset: 45261
+              line: 651
               column: 1
             end:
-              offset: 44986
-              line: 652
+              offset: 45283
+              line: 651
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1270,119 +1279,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 45059
-          line: 656
+          offset: 45356
+          line: 655
           column: 1
         end:
-          offset: 45268
-          line: 656
+          offset: 45565
+          line: 655
           column: 210
     - pointer: "/validation_rules/1"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 45269
-          line: 657
+          offset: 45566
+          line: 656
           column: 1
         end:
-          offset: 45576
-          line: 657
+          offset: 45873
+          line: 656
           column: 308
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_and_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 45577
-          line: 658
+          offset: 45874
+          line: 657
           column: 1
         end:
-          offset: 45896
-          line: 658
+          offset: 46193
+          line: 657
           column: 320
     - pointer: "/validation_rules/3"
       rule_id: "validate_quality_measurements"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 45897
-          line: 659
+          offset: 46194
+          line: 658
           column: 1
         end:
-          offset: 46198
-          line: 659
+          offset: 46495
+          line: 658
           column: 302
     - pointer: "/validation_rules/4"
       rule_id: "validate_biogenic_content"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 46199
-          line: 660
+          offset: 46496
+          line: 659
           column: 1
         end:
-          offset: 46513
-          line: 660
+          offset: 46810
+          line: 659
           column: 315
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_sulphur_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 46514
-          line: 661
+          offset: 46811
+          line: 660
           column: 1
         end:
-          offset: 46732
-          line: 661
+          offset: 47029
+          line: 660
           column: 219
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 46733
-          line: 662
+          offset: 47030
+          line: 661
           column: 1
         end:
-          offset: 47036
-          line: 662
+          offset: 47333
+          line: 661
           column: 304
     - pointer: "/validation_rules/7"
       rule_id: "validate_releases_and_wastes"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 47037
-          line: 663
+          offset: 47334
+          line: 662
           column: 1
         end:
-          offset: 47308
-          line: 663
+          offset: 47605
+          line: 662
           column: 272
     - pointer: "/validation_rules/8"
       rule_id: "validate_upstream_providers"
       identity_kind: "explicit"
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 47309
-          line: 664
+          offset: 47606
+          line: 663
           column: 1
         end:
-          offset: 47547
-          line: 664
+          offset: 47844
+          line: 663
           column: 239
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1423,15 +1432,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44964"
+      unit_id: "normative_45261"
       source_span:
         start:
-          offset: 44964
-          line: 652
+          offset: 45261
+          line: 651
           column: 1
         end:
-          offset: 44986
-          line: 652
+          offset: 45283
+          line: 651
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1440,5 +1449,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9706aba3bc32cbfa9a04fa2cd4ffc7fa6b06249158adbaede4bef4c520f5d435"
-  generated_content_sha256: "sha256:3c8683cd2a7081dae030bc20ff506bf0d851a1399ba33b9a6ff71223bdf95156"
+    sha256: "sha256:97fe51e57b7b7c3198168a26fa9145f4ae7e0fc3438e7d4a2c64f14542651396"
+  generated_content_sha256: "sha256:841e0de605516d66fa224c593dd611ab1555db6a8fb355f4c4b20cd66507a5b7"

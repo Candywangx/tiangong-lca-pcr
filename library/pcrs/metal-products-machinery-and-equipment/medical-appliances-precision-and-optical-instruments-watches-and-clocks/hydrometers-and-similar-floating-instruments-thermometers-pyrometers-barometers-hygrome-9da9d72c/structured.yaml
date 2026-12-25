@@ -675,6 +675,15 @@ dataset_production:
       output: "allocated foreground quantities and allocation residual"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and product-family mix"
@@ -779,7 +788,7 @@ data_sources:
     used_for: "Conditional BOM, restricted-substance, and exemption declarations for electrical/electronic monitoring and control instrument variants"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c16c000bbb3737beb1db9c4abfb73c90ce4725ff034fa027c422cd7c891f7d92"
+  source_sha256: "sha256:321825f463214fa0d05273ae6aa4f99ee91d3b52b16e05f0d753e8163ac328ee"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6472"
@@ -878,16 +887,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39419"
+    - unit_id: "normative_39716"
       family: "validation"
       span:
         start:
-          offset: 39419
-          line: 529
+          offset: 39716
+          line: 528
           column: 1
         end:
-          offset: 41939
-          line: 542
+          offset: 42236
+          line: 541
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The product flow UUID shall be `7d4fdf4e-5846-4fc5-b373-e360c312974b`, the reference flow property UUID shall be `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit group UUID shall be `93a60a57-a4c8-11da-a746-0800200c9a66`, and the reference unit shall be kg. |  |\n| `validate_required_qualifiers` | foreground data package | Reject as incomplete any package that omits instrument family, sensing principle, measuring interval, accuracy or error declaration, calibration or verification status, mercury-added status, net mass basis, geography, reporting period, or packaging inclusion status. | `wmo-no-8` |\n| `validate_scope` | product-category identity | Confirm that each included finished product is within the named instrument families. Flag flow/level/general pressure instruments, physical or chemical analysis instruments, medical sphygmomanometers, controllers, and separate parts for manual scope review. | `un-cpc-3-0` |\n| `validate_process_coverage` | process inventory | Require assembly, calibration/testing, and packaging records; require component fabrication/finishing records when those operations occur on site; require upstream datasets for purchased components. | `eu-pef-2021` |\n| `validate_inventory_reconciliation` | foreground totals | Confirm output mass, material balances, energy totals, waste transfers, and allocation totals reconcile to source records. Report unexplained residuals and data gaps; do not force them to zero. | `eu-pef-2021` |\n| `validate_calibration_traceability` | calibration and performance testing | Confirm that claimed metrological traceability is supported by a documented unbroken calibration chain with stated uncertainties and a suitable reference service or documented accepted alternative. | `ilac-p10-2020` |\n| `validate_mercury_status` | mercury-relevant products | Require an explicit mercury-added declaration. If mercury is present, require separate input, contained output, loss, waste, treatment, and jurisdiction/date applicability records; do not interpret this PCR as regulatory authorization. | `minamata-mercury-2024` |\n| `validate_electronic_variant` | electrical or electronic products | Require the electrical/electronic applicability decision, material or supplier declaration, and any relied-on exemption identifier; do not convert substance limits into foreground quantities. | `eu-rohs-2011-65` |\n\n"
       headings:
@@ -906,12 +915,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39419
-              line: 529
+              offset: 39716
+              line: 528
               column: 1
             end:
-              offset: 39441
-              line: 529
+              offset: 39738
+              line: 528
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1047,106 +1056,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 39514
-          line: 533
+          offset: 39811
+          line: 532
           column: 1
         end:
-          offset: 39827
-          line: 533
+          offset: 40124
+          line: 532
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 39828
-          line: 534
+          offset: 40125
+          line: 533
           column: 1
         end:
-          offset: 40170
-          line: 534
+          offset: 40467
+          line: 533
           column: 343
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 40171
-          line: 535
+          offset: 40468
+          line: 534
           column: 1
         end:
-          offset: 40494
-          line: 535
+          offset: 40791
+          line: 534
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 40495
-          line: 536
+          offset: 40792
+          line: 535
           column: 1
         end:
-          offset: 40763
-          line: 536
+          offset: 41060
+          line: 535
           column: 269
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 40764
-          line: 537
+          offset: 41061
+          line: 536
           column: 1
         end:
-          offset: 41035
-          line: 537
+          offset: 41332
+          line: 536
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_calibration_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 41036
-          line: 538
+          offset: 41333
+          line: 537
           column: 1
         end:
-          offset: 41331
-          line: 538
+          offset: 41628
+          line: 537
           column: 296
     - pointer: "/validation_rules/6"
       rule_id: "validate_mercury_status"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 41332
-          line: 539
+          offset: 41629
+          line: 538
           column: 1
         end:
-          offset: 41653
-          line: 539
+          offset: 41950
+          line: 538
           column: 322
     - pointer: "/validation_rules/7"
       rule_id: "validate_electronic_variant"
       identity_kind: "explicit"
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 41654
-          line: 540
+          offset: 41951
+          line: 539
           column: 1
         end:
-          offset: 41937
-          line: 540
+          offset: 42234
+          line: 539
           column: 284
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1187,15 +1196,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39419"
+      unit_id: "normative_39716"
       source_span:
         start:
-          offset: 39419
-          line: 529
+          offset: 39716
+          line: 528
           column: 1
         end:
-          offset: 39441
-          line: 529
+          offset: 39738
+          line: 528
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1204,5 +1213,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c16c000bbb3737beb1db9c4abfb73c90ce4725ff034fa027c422cd7c891f7d92"
-  generated_content_sha256: "sha256:f1084518fa5a0791ec28967b42d8215b806af1d53141c64ed617a81016de69bd"
+    sha256: "sha256:321825f463214fa0d05273ae6aa4f99ee91d3b52b16e05f0d753e8163ac328ee"
+  generated_content_sha256: "sha256:378c176d4a6c712c8858ee4ec0bafadd1ae4a1bc19d4343805c8b063737481b6"

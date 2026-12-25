@@ -571,8 +571,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-将归属总量除以相同申报配置的合格单元数。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -595,6 +593,7 @@ sync_with: pcr.en-US.md
 | `calc_transport_service` | 公路及海运 | 运输毛质量（kg）×路线距离（km）/交付装置数量 | 运输质量；分段距离；交付数量 | 每台交付装置的 kg*km | `eu-pef-2021-2279` |
 | `calc_lifetime_use` | 使用电力和清洁用水 | 声明参考使用寿命内各模式或事件数量×事件次数之和 | 各运行模式功率和小时；待机功率和小时；清洁用水和次数 | 每个参考使用寿命的 MJ 电力及 kg 工艺用水 | `eu-mdr-2017-745`; `eu-pef-2021-2279` |
 | `calc_replacement_balance` | 替换发射器和废灯行 | 按紫外线和红外线技术分别汇总安装替换件质量及拆除废灯质量 | 维修记录；安装零件质量；拆除零件质量 | 每个参考使用寿命的 kg 替换产品及 kg 废灯 | `eu-mdr-2017-745` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 Item(s) 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 Item(s) 参考流的交换量 |  |
 
 ### 数据质量要求
 

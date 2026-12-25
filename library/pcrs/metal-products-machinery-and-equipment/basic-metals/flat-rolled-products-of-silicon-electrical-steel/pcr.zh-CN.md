@@ -485,8 +485,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -504,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calc_production_weighted_mix` | 多路线、多场址或多牌号族数据集 | 组合数量 = sum(amount_i × saleable_mass_i) / sum(saleable_mass_i)；保留每个组成及权重 | 路线/场址/产品族结果和可销售净质量 | 披露覆盖度的产量加权结果 | `worldsteel-lci-methodology` |
 | `calc_process_mass_balance` | 每个前景过程和关联链 | 协调已识别质量输入 = 产品 + 共产品 + 废物 + 排放输出 + 有文件依据的库存变化；调查而非强制闭合物料差异 | 实测材料输入/输出、排放和期初/期末库存 | 过程物料平衡说明和未解决差异 | `worldsteel-lci-methodology` |
 | `calc_coating_mass` | 涂层产品 | 整体涂层质量应实测，或根据经核实的涂覆面积和单位面积涂层质量计算；结果应采用与参考产品质量相同的约定 | 涂覆面积；单位面积涂层质量或直接质量测量；可销售产品质量 | 涂层质量和涂层质量分数 | `iec-60404-8-4-2022`; `iec-60404-8-7-2020` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

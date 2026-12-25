@@ -586,7 +586,7 @@ process_inventory:
           flow_ref:
             uuid: "4a6625c6-2c26-4618-aaab-4ea8949e5635"
           property_unit: "Mass / kg"
-          description: "Harvested live clams are landed and transferred to landing-site handling. The quantity is obtained from landing weighing records. Source basis — per production cycle output."
+          description: "Weigh landed live clams before transfer to handling or direct release. For direct release reconcile the landing weight with the saleable dispatch weight. Source basis — per production cycle output."
           amount:
             expression: "landed live weight per production cycle from calibrated weighing"
             value_mode: "foreground_record"
@@ -763,7 +763,7 @@ process_inventory:
           flow_ref:
             uuid: "4a6625c6-2c26-4618-aaab-4ea8949e5635"
           property_unit: "Mass / kg"
-          description: "The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package. Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow. Use reference_product_output for the lot dispatched at the landing site. For direct release at landing reconcile harvested_clams with the dispatched drained, in-shell weight, recording any rejects or losses. Count the released product once."
+          description: "The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package. Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "foreground_record"
@@ -1120,6 +1120,25 @@ dataset_production:
         - "reject records"
       output: "reconciled harvest-to-dispatch mass closure"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "When landing_site_handling applies, use the dispatched mass of reference_product_output. Chilled or depurated lots require this step. For direct release at landing, use the saleable drained in-shell live weight from harvested_clams after reconciling rejects and losses. Count each released lot once."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference flow and UUID-bearing rows"
@@ -1189,18 +1208,18 @@ data_sources:
     used_for: "allocation hierarchy for shared inputs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c52f289294c92b41056f0a0a77836c90a1fd452bddd67341ca832b446341aacd"
+  source_sha256: "sha256:0bddeadaec1545671a7b649e9187753e244530d59652bd6a2348922d10d22e00"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5633"
+    - unit_id: "normative_5721"
       family: "system_boundary"
       span:
         start:
-          offset: 5633
+          offset: 5721
           line: 65
           column: 1
         end:
-          offset: 7707
+          offset: 7795
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Clam seed (spat) at the grow-out farm gate, ready for stocking; hatchery, nursery or natural seed collection that produced the seed is upstream of the foreground boundary |\n| starting_condition_role | boundary_start |\n| product_classification_scope | CPC 3.0 code 04452, farmed clams, cockles and ark shells, live, fresh or chilled |\n| recursive_input_rule | Clam seed or live clams of the same product category received from another farm are recorded as product inputs carrying an upstream dataset produced under this PCR; the receiving data package does not recurse into the earlier production cycle |\n| upstream_dataset_requirement | Seed supply, fertilizers, lime, electricity, diesel, gear materials, process water and ice are supplied by supplier-specific foreground datasets or by secondary background datasets |\n| disclosure | The data package declares culture system, site and water body, stocking density and cycle length, fertilization and pond preparation practice, harvesting method, depuration practice, survival rate, allocation keys and cut-off choices |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_starting_condition` | foreground system boundary | The foreground boundary starts at clam seed delivered to the grow-out farm; seed production burdens enter only through the upstream dataset of the seed input flow. | `fao-cultured-aquatic-species-ruditapes-philippinarum` |\n| `sb_recursive_input` | same-category inputs | Live clams or seed of this category moved between farms are modelled as product inputs with an upstream dataset under this PCR, never as a recursive expansion of the receiving dataset. |  |\n| `sb_cut_off` | foreground inputs | An input may be cut off only when its mass share is below 1% of total product inputs and the cumulative cut-off stays below 5%; capital gear with multi-cycle service life is annualized instead of cut off, and every cut-off is disclosed. |  |\n\n"
@@ -1220,11 +1239,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5633
+              offset: 5721
               line: 65
               column: 1
             end:
-              offset: 5654
+              offset: 5742
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -1288,15 +1307,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50120"
+    - unit_id: "normative_50884"
       family: "validation"
       span:
         start:
-          offset: 50120
+          offset: 50884
           line: 857
           column: 1
         end:
-          offset: 51228
+          offset: 51992
           line: 867
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_flow_identity` | reference flow definition | The data package reference flow carries the product flow, flow property and unit group UUIDs declared in section 3, with reference amount 1 and unit kg. |  |\n| `vr_required_qualifiers` | dataset metadata and reference flow comment | Every required qualifier in section 3 is declared; a data package with a missing qualifier fails validation. |  |\n| `vr_mass_closure` | harvest and handling mass balance | Harvested mass reconciles with dispatched mass plus rejects and handling mortality within 10 percent, and the closure calculation is documented. |  |\n| `vr_unit_consistency` | inventory rows | Amounts use the units declared in the flow rows and section 4; electricity is stored consistently in kWh or MJ with the conversion documented. |  |\n| `vr_range_conformance` | collected foreground amounts | Collected amounts outside a QA guardrail range are flagged with an explanation or corrected before the data package is treated as conforming. |  |\n\n"
@@ -1316,11 +1335,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50120
+              offset: 50884
               line: 857
               column: 1
             end:
-              offset: 50142
+              offset: 50906
               line: 857
               column: 23
           text: "## 9. Validation Rules"
@@ -1340,40 +1359,40 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 6909
+          offset: 6997
           line: 82
           column: 1
         end:
-          offset: 7188
+          offset: 7276
           line: 82
           column: 280
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 7189
+          offset: 7277
           line: 83
           column: 1
         end:
-          offset: 7426
+          offset: 7514
           line: 83
           column: 238
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_cut_off"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 7427
+          offset: 7515
           line: 84
           column: 1
         end:
-          offset: 7705
+          offset: 7793
           line: 84
           column: 279
     - pointer: "/allocation_rules/0"
@@ -1418,91 +1437,91 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 50215
+          offset: 50979
           line: 861
           column: 1
         end:
-          offset: 50433
+          offset: 51197
           line: 861
           column: 219
     - pointer: "/validation_rules/1"
       rule_id: "vr_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 50434
+          offset: 51198
           line: 862
           column: 1
         end:
-          offset: 50622
+          offset: 51386
           line: 862
           column: 189
     - pointer: "/validation_rules/2"
       rule_id: "vr_mass_closure"
       identity_kind: "explicit"
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 50623
+          offset: 51387
           line: 863
           column: 1
         end:
-          offset: 50830
+          offset: 51594
           line: 863
           column: 208
     - pointer: "/validation_rules/3"
       rule_id: "vr_unit_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 50831
+          offset: 51595
           line: 864
           column: 1
         end:
-          offset: 51021
+          offset: 51785
           line: 864
           column: 191
     - pointer: "/validation_rules/4"
       rule_id: "vr_range_conformance"
       identity_kind: "explicit"
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 51022
+          offset: 51786
           line: 865
           column: 1
         end:
-          offset: 51226
+          offset: 51990
           line: 865
           column: 205
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5633"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 5633
+          offset: 5721
           line: 65
           column: 1
         end:
-          offset: 5654
+          offset: 5742
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5633"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 5682
+          offset: 5770
           line: 69
           column: 1
         end:
-          offset: 6816
+          offset: 6904
           line: 76
           column: 251
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1519,14 +1538,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50120"
+      unit_id: "normative_50884"
       source_span:
         start:
-          offset: 50120
+          offset: 50884
           line: 857
           column: 1
         end:
-          offset: 50142
+          offset: 50906
           line: 857
           column: 23
 projection_metadata:
@@ -1536,5 +1555,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c52f289294c92b41056f0a0a77836c90a1fd452bddd67341ca832b446341aacd"
-  generated_content_sha256: "sha256:8f6d04c2be48aaa60a34977ef42f5ba9ba933f407b8e3d38605f104ef48fb234"
+    sha256: "sha256:0bddeadaec1545671a7b649e9187753e244530d59652bd6a2348922d10d22e00"
+  generated_content_sha256: "sha256:217a247234e5edc585040593eff8b079d719d1537dbfc230b96b0dad91ee45c2"

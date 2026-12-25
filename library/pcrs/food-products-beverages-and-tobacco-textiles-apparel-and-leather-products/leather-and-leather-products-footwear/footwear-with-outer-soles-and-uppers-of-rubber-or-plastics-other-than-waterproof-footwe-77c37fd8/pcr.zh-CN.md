@@ -816,8 +816,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-将归属总量除以相同申报配置的合格单元数。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -842,6 +840,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 冷却水系统 | `balance difference = make-up water - discharge - evaporation - water retained in output`；循环水仅作备忘信息。 | 补水；排水；蒸发估算；产品带出水 | 水量平衡闭合 | `eu-pef-method-2021` |
 | `calc_voc_mass_balance` | 胶粘剂和底涂剂使用 | `VOC to air = solvent-containing input - solvent in product - captured solvent waste - solvent sent to wastewater`；可用时采用直接测量。 | 化学品消耗及溶剂比例；捕集废物；废水 | 按化学品路线的 NMVOC 排放 | `eu-ecolabel-footwear-2016` |
 | `calc_packaging_mass` | 每种销售包装组件 | `packaging mass = unit mass × net consumed count`；损坏项目同时纳入消耗和废物记录。 | 单位质量；领用、退回和损坏数量 | 每双合格鞋的包装投入 | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 Item(s) 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 Item(s) 参考流的交换量 |  |
 
 ### 数据质量要求
 

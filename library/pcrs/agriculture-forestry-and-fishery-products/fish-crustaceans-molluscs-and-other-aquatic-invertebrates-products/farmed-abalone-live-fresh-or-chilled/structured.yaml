@@ -1015,6 +1015,23 @@ dataset_production:
       output: "tonne-kilometres"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: identity_and_scope
       applies_to: "all datasets"
@@ -1108,7 +1125,7 @@ data_sources:
     used_for: "QA guardrails, survival, yield, pack-out reconciliation, and normalization rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5f1a16fc4d9bf9ff621e445f8fa27e7bd78723fd2e5e7ee295c6f2ef31fe2a5c"
+  source_sha256: "sha256:3e3261700360b0c086994e83ac0cc5bdbe2c894bc5bdd75c2d837143e6111615"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6611"
@@ -1207,15 +1224,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50442"
+    - unit_id: "normative_50910"
       family: "validation"
       span:
         start:
-          offset: 50442
+          offset: 50910
           line: 785
           column: 1
         end:
-          offset: 51549
+          offset: 52017
           line: 798
           column: 1
       markdown: "## 9. Validation Rules\n\nA foreground data package conforms to this PCR only when:\n\n- the reference product is normalized to 1 kg farmed abalone in a declared live, fresh, or chilled product form;\n- species or hybrid, culture system, seed or juvenile source, product state, product form, size grade, geography, declared gate, holding duration, and feed regime are declared;\n- seed or juvenile input, feed, water, energy, fuel, mortality or residue, harvest, pack-out, and packaging records are either present or explicitly marked not applicable with a reason;\n- count records include mean individual mass or another transparent conversion to kg;\n- feed records distinguish macroalgae, formulated feed, and mixed feed, and keep wet, dry, and as-fed bases separate;\n- water rows distinguish pumped or supplied water from ambient open-water exchange;\n- pack-out mass balance reconciles harvested input, reference product, saleable off-grade product, rejects, and holding losses;\n- same-site multi-species or multi-grade allocation is documented before the dataset is used as a background or secondary dataset.\n\n"
@@ -1235,11 +1252,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50442
+              offset: 50910
               line: 785
               column: 1
             end:
-              offset: 50464
+              offset: 50932
               line: 785
               column: 23
           text: "## 9. Validation Rules"
@@ -1363,105 +1380,105 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 50525
+          offset: 50993
           line: 789
           column: 1
         end:
-          offset: 50637
+          offset: 51105
           line: 789
           column: 113
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 50638
+          offset: 51106
           line: 790
           column: 1
         end:
-          offset: 50814
+          offset: 51282
           line: 790
           column: 177
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 50815
+          offset: 51283
           line: 791
           column: 1
         end:
-          offset: 51000
+          offset: 51468
           line: 791
           column: 186
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 51001
+          offset: 51469
           line: 792
           column: 1
         end:
-          offset: 51086
+          offset: 51554
           line: 792
           column: 86
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 51087
+          offset: 51555
           line: 793
           column: 1
         end:
-          offset: 51204
+          offset: 51672
           line: 793
           column: 118
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 51205
+          offset: 51673
           line: 794
           column: 1
         end:
-          offset: 51288
+          offset: 51756
           line: 794
           column: 84
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 51289
+          offset: 51757
           line: 795
           column: 1
         end:
-          offset: 51416
+          offset: 51884
           line: 795
           column: 128
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 51417
+          offset: 51885
           line: 796
           column: 1
         end:
-          offset: 51547
+          offset: 52015
           line: 796
           column: 131
   diagnostics:
@@ -1503,14 +1520,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50442"
+      unit_id: "normative_50910"
       source_span:
         start:
-          offset: 50442
+          offset: 50910
           line: 785
           column: 1
         end:
-          offset: 50464
+          offset: 50932
           line: 785
           column: 23
 projection_metadata:
@@ -1520,5 +1537,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5f1a16fc4d9bf9ff621e445f8fa27e7bd78723fd2e5e7ee295c6f2ef31fe2a5c"
-  generated_content_sha256: "sha256:d45267aa9fc04876ea799268faf136b098edefe1c5bd98c8e7925557ddcf143c"
+    sha256: "sha256:3e3261700360b0c086994e83ac0cc5bdbe2c894bc5bdd75c2d837143e6111615"
+  generated_content_sha256: "sha256:ef177d85957f22248ed4184f45b64829bbc12602ffafebe485d0e21cd9a0b775"

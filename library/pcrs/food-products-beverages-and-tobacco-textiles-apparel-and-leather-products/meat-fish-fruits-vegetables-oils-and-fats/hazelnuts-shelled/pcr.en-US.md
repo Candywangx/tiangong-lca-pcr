@@ -607,8 +607,6 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -630,6 +628,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_process_mass_balance` | Each foreground process | reconciled input = products + co-products + wastes + net inventory change + separately quantified moisture loss or gain; investigate and disclose unresolved residuals rather than forcing closure | input masses; output masses; waste masses; inventory change; moisture measurements | process balance and unresolved residual | eu-pef-2021-2279 |
 | `calc_utility_intensity` | Each utility row | normalized utility = reconciled process utility divided by the compatible process output mass; keep carrier and route separate | metered_or_allocated_utility; compatible_output_mass; carrier; route | utility per process output or reference flow | eu-pef-2021-2279 |
 | `calc_wet_route_water_balance` | `wet_route` | wastewater = measured discharge when available; otherwise wash-water input - separately measured retained water - separately measured evaporation or other documented output | wash_water_quantity; measured_discharge; retained_water; evaporation_or_other_output | wet-route wastewater quantity with method flag |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

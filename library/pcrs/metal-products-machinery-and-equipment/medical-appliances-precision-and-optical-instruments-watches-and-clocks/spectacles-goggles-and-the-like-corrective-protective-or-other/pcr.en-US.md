@@ -575,8 +575,6 @@ Output measurement — Measured mass of one conforming saleable eyewear unit exc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -604,6 +602,8 @@ M is measured for the accepted configuration specified in Section 3. Match the s
 | `calc_neat_isopropanol` | isopropanol input | Neat isopropanol mass = solution mass × measured mass fraction | solution mass; concentration certificate or measurement | kg isopropanol |  |
 | `calc_solvent_release` | isopropanol to air | Release = neat input − recovered solvent − wastewater load − solid-waste load − product retention − stock increase; use only when all terms are reconciled | collected solvent-balance fields | kg released to air | `eu-pef-method-2021` |
 | `calc_process_mass_balance` | integrated frame and lens routes | Mass-balance residual = gross atomic material inputs − conforming internal output − exported atomic wastes − measured recovery − inventory increase | matched-period material, output, waste, recovery, and stock records | kg residual and percent of gross input | `eu-pef-method-2021` |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

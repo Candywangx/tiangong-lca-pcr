@@ -623,6 +623,15 @@ dataset_production:
         - "wastes and stocks"
       output: "Reconciled zinc balance and unexplained difference"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -705,7 +714,7 @@ data_sources:
     used_for: "Zinc-wire route from liquid zinc through continuous casting and drawing"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f810031f1d752257120cfd6ed7edda91637a754544cbf8b10de777b1c6b1bfcd"
+  source_sha256: "sha256:0db8a565e01d9d9dcdfd52784efa757a023214688c95a2abdd1c3798a7a4fb89"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5456"
@@ -804,16 +813,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32880"
+    - unit_id: "normative_33177"
       family: "validation"
       span:
         start:
-          offset: 32880
-          line: 444
+          offset: 33177
+          line: 443
           column: 1
         end:
-          offset: 34440
-          line: 455
+          offset: 34737
+          line: 454
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm that exactly 1 kg net conforming bare product is the reference output and that every required qualifier is present. | `un-cpc-3-0-structure-2025` |\n| `validate_route_boundary` | Process map and inventory | Confirm that included processes match the declared form and route, purchased intermediates are disclosed, and no omitted onsite operation is hidden in an upstream dataset. | `iza-zinc-sheet-environmental-profile`; `nist-circular-395-zinc-and-alloys`; `unido-techmart-91-zinc-wire` |\n| `validate_atomic_flows` | Process inventory | Confirm that each row is one physical, chemical, waste, energy or elementary exchange and that internal transfers, dross and clean scrap are not combined. |  |\n| `validate_zinc_balance` | Zinc-bearing flows | Run `calc_zinc_mass_balance`; any unexplained difference above the facility's documented measurement uncertainty requires correction or explicit disclosure. |  |\n| `validate_energy_emissions` | Energy and direct emissions | Reconcile electricity and natural gas to meters and invoices; ensure direct fossil carbon dioxide includes only onsite combustion and excludes upstream electricity emissions. | `iza-zinc-sheet-environmental-profile` |\n| `validate_allocation` | Shared operations and exported materials | Confirm subdivision was attempted first and that every remaining causal allocation or external recycling credit is documented and reproducible. |  |\n\n"
       headings:
@@ -832,12 +841,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32880
-              line: 444
+              offset: 33177
+              line: 443
               column: 1
             end:
-              offset: 32902
-              line: 444
+              offset: 33199
+              line: 443
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -960,80 +969,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 32975
-          line: 448
+          offset: 33272
+          line: 447
           column: 1
         end:
-          offset: 33180
-          line: 448
+          offset: 33477
+          line: 447
           column: 206
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 33181
-          line: 449
+          offset: 33478
+          line: 448
           column: 1
         end:
-          offset: 33521
-          line: 449
+          offset: 33818
+          line: 448
           column: 341
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 33522
-          line: 450
+          offset: 33819
+          line: 449
           column: 1
         end:
-          offset: 33729
-          line: 450
+          offset: 34026
+          line: 449
           column: 208
     - pointer: "/validation_rules/3"
       rule_id: "validate_zinc_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 33730
-          line: 451
+          offset: 34027
+          line: 450
           column: 1
         end:
-          offset: 33940
-          line: 451
+          offset: 34237
+          line: 450
           column: 211
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 33941
-          line: 452
+          offset: 34238
+          line: 451
           column: 1
         end:
-          offset: 34220
-          line: 452
+          offset: 34517
+          line: 451
           column: 280
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 34221
-          line: 453
+          offset: 34518
+          line: 452
           column: 1
         end:
-          offset: 34438
-          line: 453
+          offset: 34735
+          line: 452
           column: 218
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1074,15 +1083,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32880"
+      unit_id: "normative_33177"
       source_span:
         start:
-          offset: 32880
-          line: 444
+          offset: 33177
+          line: 443
           column: 1
         end:
-          offset: 32902
-          line: 444
+          offset: 33199
+          line: 443
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1091,5 +1100,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f810031f1d752257120cfd6ed7edda91637a754544cbf8b10de777b1c6b1bfcd"
-  generated_content_sha256: "sha256:76e3f6a279eb36e2458dfb384079ed4a2b92ed3e0fba2f44a8a278ffc97d9753"
+    sha256: "sha256:0db8a565e01d9d9dcdfd52784efa757a023214688c95a2abdd1c3798a7a4fb89"
+  generated_content_sha256: "sha256:a3e9a0d6467494f64987fa53e761826c851770f5d74d5e242160e27ff576ecd9"

@@ -631,8 +631,6 @@ No direct elementary output is prescribed for this process.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -652,6 +650,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_direct_combustion_emissions` | heat-treatment fossil CO2, nitrogen oxides, and carbon monoxide | Prefer directly integrated monitored mass. Otherwise concentration-based mass = dry-normal concentration × dry-normal gas volume with unit conversion; fossil CO2 may alternatively use a documented fuel-carbon balance corrected for non-CO2 carbon. | concentration; gas flow; time; reference conditions; fuel carbon where applicable; treated output mass | kg pollutant per 1,000 kg treated conforming product | eu-2022-2110-fmp-bat |
 | `calc_shipment_component_mass` | thread protectors and softwood dunnage | supplied mass = item count × verified mean unit mass; reweigh when component design or material changes | item count; sampled unit mass; returned items | kg supplied material per 1,000 kg reference product | api-5ct-11 |
 | `calc_mass_reconciliation` | principal steel and ferrous outputs | Reconcile opening stock + purchased coil + other included steel components with closing stock + conforming product steel mass + exported steel scrap + documented inventory change. Explain unresolved imbalance without forcing closure. | coil and coupling inputs; stock changes; conforming product; steel scrap; internal transfers | documented steel mass-balance residual | cbsa-octg3-2021, jfe-speciality-pipe-tube |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

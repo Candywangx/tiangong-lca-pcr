@@ -607,8 +607,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -633,6 +631,7 @@ sync_with: pcr.en-US.md
 | `calc_use_energy` | 可选使用画像 | E = sum(P_mode × h_mode) / 1,000，其中 P 单位为 W、h 单位为小时；仅当模式测量尚未包含时，另加实测充电或外置电源损耗。 | 各受支持模式实测功率、各模式小时数、基准期、寿命 | 每基准期和寿命的 kWh | `iec-62087-6`; `itu-l-1410-2024` |
 | `calc_mass_reconciliation` | 制造与报废过程 | 残差 = 质量投入总量 - 产品产出 - 废物产出 - 实测基本流质量产出 - 有记录库存变化。调查残差，不得强制归零。 | 所有质量投入/产出及库存变化 | 质量平衡绝对残差和百分比残差 | `mass-balance-identity` |
 | `calc_variant_weighting` | 产品族数据集 | 加权结果 = sum(产量份额_v × 结果_v)；份额之和为 1，且每个变体均满足类别和限定要求。不得混合不同市场状态。 | 变体特定清单和实际产量份额 | 按产量加权的产品族结果及变体离散程度 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

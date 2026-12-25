@@ -554,8 +554,6 @@ Rules:
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -581,6 +579,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calculate_net_auxiliary_use` | Circulating lubricant, emulsion, bath, gas, and water systems | net use = opening inventory + receipts - closing inventory - recovered amount transferred out; report discharge separately and document the balance boundary | `cp_surface_preparation_records`; `cp_drawing_auxiliary_records`; `cp_annealing_auxiliary_records` | net auxiliary input and separately reported discharge | `bechem-wire-drawing` |
 | `allocate_shared_energy` | Shared energy meter | allocated energy = shared-meter net energy × documented physical driver for the product stratum / total driver over the same meter period | `cp_drawing_energy_records`; `cp_annealing_energy_records` | allocated kWh or MJ by product stratum | `iso-14044-2006` |
 | `separate_internal_copper_return` | Internal copper scrap loop | record the internal-return mass and associated onsite reprocessing once; exclude the same mass from external waste and external raw-material totals | `cp_stage_mass_balance_records`; `cp_waste_and_recovery_records` | internal-loop disclosure and non-double-counted inventory | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

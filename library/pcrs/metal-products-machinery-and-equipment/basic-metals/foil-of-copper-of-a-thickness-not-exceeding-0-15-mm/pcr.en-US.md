@@ -499,8 +499,6 @@ Source basis — per 1,000 kg accepted foil output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -523,6 +521,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_areal_mass` | reference product | areal mass = net foil mass / measured delivered foil area; report the area and mass measurement basis and do not substitute nominal thickness | net foil mass; delivered foil area | kg/m2 | `ipc-4562b-toc` |
 | `calc_net_yield` | each formation route and final conversion | net yield = accepted output mass / accountable copper-bearing input mass; also report each copper-bearing loss and inventory change so the ratio is auditable | accepted output; copper-bearing inputs; work-in-progress change; scrap; residues | kg/kg and mass-balance table | `eu-jrc-nfm-bref` |
 | `calc_coating_mass` | coated foil | coating mass per area = net coating material retained on product / coated delivered area; distinguish input, recovered material, and waste | coating input; recovered material; waste; coated area | kg/m2 by coating constituent | `ipc-4562b-toc` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

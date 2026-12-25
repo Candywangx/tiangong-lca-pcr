@@ -479,8 +479,6 @@ Output measurement — exactly 1 kg conforming saleable product under the declar
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -499,6 +497,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_route_yield` | each declared route | Route yield = route-conditioned saleable product mass / received raw shrimp mass; retain presentation, moisture, salt, glaze, and draining qualifiers with the result. | product_mass; received_mass; qualifiers | kg/kg and qualifier set |  |
 | `calc_wastewater` | water and brine balance | Wastewater or spent brine = supplied water/brine − water retained in product − measured evaporation − documented reuse − separately recovered streams; report uncertainty when terms are estimated. | supplied_water; supplied_brine; retained_water; evaporation; reuse; recovered_streams | kg discharge |  |
 | `calc_storage_energy` | facility storage | Storage electricity per kg = allocated storage electricity / saleable product mass, with temperature, occupancy basis, and residence time retained. | storage_electricity; product_mass; storage_temperature; occupancy; residence_time | kWh/kg |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

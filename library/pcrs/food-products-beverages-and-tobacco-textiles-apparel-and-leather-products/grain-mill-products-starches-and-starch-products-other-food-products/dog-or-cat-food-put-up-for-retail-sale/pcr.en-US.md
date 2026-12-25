@@ -2451,8 +2451,6 @@ Record Total phosphorus to water as one elementary exchange when it crosses the 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2477,6 +2475,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_shared_allocation` | shared-site inputs and emissions | allocated amount = reconciled shared total × selected physical allocation share; conforming production mass is the default share unless another causal parameter is justified | shared total; product outputs; allocation parameter | allocated amount per product family | `fediaf-pet-food-pefcr-2025`; `fao-leap-feed-2016` |
 | `calc_mass_balance` | each process and overall manufacturing system | mass-balance residual = total material inputs + internal transfers in − conforming outputs − internal transfers out − measured rework stock change − measured wastes − measured direct mass emissions | ingredient, water, packaging, transfer, output, rework, waste, and emission records | disclosed residual and reconciliation status | `eu-recommendation-2021-2279` |
 | `calc_daily_ration_equivalence` | downstream complete pet-food PEF use | daily-ration mass = declared daily metabolizable-energy requirement / measured or substantiated product metabolizable-energy density | daily energy requirement; kcal ME/kg; target species and body-weight basis | kg product per declared daily ration | `fediaf-pet-food-pefcr-2025`; `fediaf-nutritional-guidelines-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

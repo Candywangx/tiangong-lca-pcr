@@ -948,8 +948,6 @@ R-134a 直接损失依据制冷剂库存和维修记录计算，不与其他制�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -968,6 +966,7 @@ R-134a 直接损失依据制冷剂库存和维修记录计算，不与其他制�
 | `calc_material_balance` | 各准备和装配阶段 | 输入 + 期初库存 = 产出 + 退回 + 废物 + 期末库存 + 有记录残差；调查而非强制抹平未解释残差 | stage-specific mass records | 质量平衡残差 | `eu-pef-2021`; `af-pefcr-3-1` |
 | `calc_hot_water_energy` | 工艺热水 | 能量 = 实测水质量 × 有记录比热 × 温升 | water mass; inlet and outlet temperature; heat capacity | 热水能量 MJ | `eu-pef-2021` |
 | `calc_refrigerant_loss` | R-134a 冷却系统 | 损失 = 期初库存 + 采购 − 期末库存 − 回收制冷剂 − 场外转移 | refrigerant inventory and service records | 排放到空气的 R-134a kg | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

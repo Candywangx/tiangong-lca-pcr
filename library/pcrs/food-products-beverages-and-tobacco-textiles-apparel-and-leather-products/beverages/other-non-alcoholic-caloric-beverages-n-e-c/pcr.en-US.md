@@ -2882,8 +2882,6 @@ Record suspended solids to water as one separate exchange.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -2906,6 +2904,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_carbon_dioxide_vent` | carbonation direct emission | CO2 vent = CO2 supplied + opening stock - closing stock - CO2 retained in conforming product - recovered CO2 - CO2 in separately measured product loss; do not report a negative vent. | supplier and stock records; retained/recovered CO2; product loss | kg CO2 vented per 1 kg net beverage | `eu-fdm-bat-2019` |
 | `calc_wastewater_load` | direct water emissions | Pollutant load = time-matched concentration × discharge volume, with unit and density conversion documented; subtract an influent load only when the study method explicitly requires net treatment removal and both values are measured. | discharge flow; pollutant concentration; sampling interval | kg pollutant to the receiving compartment per 1 kg net beverage | `eu-fdm-bat-2019` |
 | `calc_mass_balance` | each process and facility total | Balance difference = total material inputs - product outputs - waste outputs - measured direct material emissions - stock increase. Report the difference and investigate its direction and materiality; do not force it to zero by adding an unidentified flow. | all mass records and stock changes on a consistent wet-mass basis | disclosed mass-balance result | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

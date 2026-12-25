@@ -1352,8 +1352,6 @@ Output:
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1376,6 +1374,7 @@ Output:
 | `calc_effluent_load` | 每种废水排放 | 排放质量 = 匹配浓度 × 出水体积，并记录单位换算 | 浓度；体积；采样代表性 | 一种指定水排放的 kg | `jrc-sa-bref-2024` |
 | `calc_combustion_emission` | 每种直接燃料排放 | 排放质量 = 一种燃料记录量 × 一个披露的适用因子；直接测量时除外 | 燃料量和性质；因子或测量 | 一种指定空气排放的 kg | `ec-pef-method-2021` |
 | `calc_packaging_mass` | 每个包装组件 | 使用质量 = 领用数量 × 实测空单件质量 - 退回未用质量；成组纸箱按所装净产品质量分配 | 领退数量；皮重；所装净肉质量 | 每 kg 产品的一种包装组件 kg | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

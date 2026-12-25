@@ -886,8 +886,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -912,6 +910,7 @@ sync_with: pcr.en-US.md
 | `calc_route_weighted_result` | 多路线数据集 | 总归一化清单 = sum（路线归一化清单 × 路线放行质量份额） | 路线清单；各路线放行产品质量 | 生产加权数据集清单 | `iso-14044-2006` |
 | `calc_packaging_mass` | 包装 | 包装质量 = 已验证部件质量 × 合格包装件数，并与领用及报废包装核对 | 部件质量；合格件数；领用物料；废料 | 每 kg 葡萄汁净质量的包装质量 |  |
 | `calc_storage_energy` | 范围内储存 | 分配给产品的储存能耗 = 区域计量能耗 × 已记录产品质量-时间份额 | 区域仪表；产品质量；停留时间；总占用质量-时间 | 每 kg 发运产品的储存用电 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

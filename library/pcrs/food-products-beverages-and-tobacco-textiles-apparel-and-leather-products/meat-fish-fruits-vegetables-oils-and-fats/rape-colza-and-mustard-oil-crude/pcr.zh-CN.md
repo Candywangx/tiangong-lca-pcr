@@ -414,8 +414,6 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -435,6 +433,7 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 | `calc_stock_change` | 储存的种子、溶剂、粗油、共产品和废物 | consumed_or_produced = 实测转移量并按统一截点的期初库存减期末库存调整 | purchases/transfers; opening stock; closing stock; measurement basis | 闭合期间物料量 | eu-pef-2021-2279 |
 | `calc_solvent_loss` | 溶剂路线 | residual solvent loss = solvent inputs + opening stock - closing stock - recovered/offsite solvent - 油、粕、废水和其他去向的量化夹带；与实测空气排放比较并披露不平衡 | 所有 `cp_solvent_balance` 字段 | 每 kg 粗油的溶剂损失和核对差额 | us-epa-ap42-9-11-1-vegetable-oil-processing |
 | `calc_allocation_fraction` | 多输出过程 | allocation_fraction_i = 共产品 i 的所选分配基准 / 全部共产品相同基准之和 | co-product outputs; physical relationship data or representative values/prices | 每个共产品的分配比例；总计 = 1.000 | eu-pef-2021-2279; ilcd-format-1-1-process |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

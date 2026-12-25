@@ -847,8 +847,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -871,6 +869,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mix` | 采用多种炼钢路线的产品 | 路线组合数量 = 各路线归一化数量 × 实测路线产出比例之和；比例之和必须为一；有工厂记录时不得使用国家平均值估算 | 各路线清单；各路线实测合格铸坯质量 | 实测路线组合清单 | `worldsteel-lci-methodology-2017` |
 | `calc_mass_balance` | 炼钢、浇铸与热轧 | 将含铁及总质量投入与产品、内部转移、炉渣、除尘灰、氧化铁皮、废钢、其他残余物和实测排放核对；发布前调查重大未解释差异 | 材料记录；产品记录；内部转移；残余物；排放 | 有记录的质量平衡闭合 | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | 直接化石源CO2行 | 完整时采用有效烟气监测；否则依据经核对的化石碳投入和含碳产出计算，记录氧化和碳酸盐假设，并避免与监测排放重叠 | 烟气记录；燃料、还原剂、电极、炉料碳和碳酸盐记录；外供过程煤气；产品与残余物中的碳 | 直接化石源CO2质量 | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

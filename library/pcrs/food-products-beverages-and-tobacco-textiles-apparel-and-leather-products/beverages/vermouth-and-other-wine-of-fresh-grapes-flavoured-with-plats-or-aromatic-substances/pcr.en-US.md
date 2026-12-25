@@ -417,7 +417,7 @@ Source basis — per 1,000 kg conforming bulk beverage.
 
 ###### Conforming bulk aromatised wine (`bulk_aromatised_wine`)
 
-Conforming bulk beverage is transferred to filling or released for declared bulk delivery after recipe and quality checks.
+After recipe and quality checks, record bulk release or transfer to filling. For bulk release match the lot to the finished beverage in Section 3 using the release records.
 
 Source basis — per formulation batch.
 
@@ -792,6 +792,8 @@ Source basis — per 1,000 kg net packaged beverage.
 
 ###### Packaged reference product (`packaged_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 The output is the conforming net beverage mass; packaging components remain separate inventory inputs.
 
 Output measurement — Set to 1,000 kg net released beverage after reconciling filler output, line losses, and rejects.
@@ -975,8 +977,6 @@ Source basis — per 1,000 kg net packaged beverage.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1004,6 +1004,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `packaging_component_mass` | each packaging component | component mass = (issued count − returned unused count) × verified unit mass; reusable pallet mass is divided by documented trip count | component counts; unit mass; reuse trips | kg component per 1,000 kg beverage |  |
 | `wastewater_pollutant_load` | each wastewater indicator | load = discharged volume × flow-weighted concentration with unit conversion; calculate COD, BOD5, total nitrogen, and total phosphorus independently | m3 wastewater; mg/L indicator | kg indicator per 1,000 kg beverage | `monteiro-2022-wine-lca` |
 | `batch_mass_balance` | formulation and packaging | mass-balance closure = accounted product, waste, emissions, and inventory change divided by measured material inputs; investigate and disclose unexplained residuals | all measured inputs; products; wastes; emissions; opening and closing inventories | closure ratio and residual mass |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For packaged delivery use packaged_product. For bulk delivery use the released net mass from bulk_aromatised_wine and omit filling_and_packaging and its losses. Verify the finished beverage against the Section 3 product identity and UUID before reporting. A tank measurement alone does not establish identity. Count the saleable beverage once, excluding packaging. | delivery form; lot release records; net beverage mass; finished product identity | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -572,7 +572,7 @@ Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop
 
 计量依据　在声明边界放行的校准种子批净质量。
 
-处理、包装或储存结束后放行取 `reference_barley_seed_output`。精选后直接放行取 `accepted_barley_seed`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：大麦，种子 `c0da91a0-5054-4e3c-954f-80ceb0f6dac5`
 - 流属性/单位：Mass / kg
@@ -615,8 +615,6 @@ Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -644,6 +642,8 @@ Tiangong 过程检索确认 `e2def1f7-e0e3-4946-8ee4-46bec2bf3c58`（Barley crop
 | `calc_energy_conversion` | 燃料和能源 | 换算能量 = 记录的载能体数量 × 声明换算因子；不得对电力应用热值 | 发票或仪表；载能体；低位热值或其他换算因子及来源 | 载能体特定数量及可选比较用 MJ |  |
 | `calc_allocation` | 多功能前景过程 | 仅在筛查细分和系统扩展后使用所选分配规则；已分配数量 = 未分配数量 × 有记录分配因子 | 未分配清单；共产品数量；物理关系或匹配经济数据 | 已分配清单及敏感性结果 | `ec-pef-2021-2279` |
 | `calc_seed_quality_status` | 参考产品种子批 | 将种子批特定检测结果与明确声明的方案、司法辖区、合同和种子级别比较；分别报告实测值和决定 | 实验室结果；方法版本；声明限值；种子批身份 | 有证据的接受、扣留、返工或拒收状态 | `fao-seeds-toolkit-module-3`; `ista-rules-seed-testing`; `eu-cereal-seed-directive-66-402` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 处理、包装或储存结束后放行取 `reference_barley_seed_output`。精选后直接放行取 `accepted_barley_seed`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

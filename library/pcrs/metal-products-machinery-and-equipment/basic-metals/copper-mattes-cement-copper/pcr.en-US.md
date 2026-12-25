@@ -193,6 +193,8 @@ Source basis — kWh per 1,000 kg dry copper matte output.
 
 ###### Reference copper matte product (`reference_product_copper_matte`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data.
 
 Output measurement — calculate dry copper matte released from measured product mass and representative moisture determination. Source basis — 1,000 kg dry copper matte output.
@@ -450,6 +452,7 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_matte_sulfur_balance` | Matte branch | Reconcile sulfur in concentrate and other inputs with sulfur in matte, slag, recovered acid, direct sulfur emissions, and other measured sulfur outputs; investigate and disclose the residual. | dry masses; sulfur assays; acid concentration; monitored emissions | sulfur-balance closure and normalized sulfur-bearing outputs | `us-epa-ap42-primary-copper-smelting-1995` |
 | `calc_cementation_balance` | Cement copper branch | Reconcile copper and iron across pregnant solution, steel scrap, cement copper, unreacted steel, spent solution, residues, and releases using the reaction Fe + CuSO4 → Cu + FeSO4 as a stoichiometric QA relationship, not as a substitute for foreground measurements. | solution flows and assays; scrap and product masses and assays; spent-solution composition | copper-balance closure; iron-balance closure; QA residual | `us-bureau-mines-copper-materials-survey-1965` |
 | `calc_stack_release` | Direct stack emissions | pollutant mass = validated post-control pollutant concentration × compatible dry or wet gas volume, with moisture, oxygen-reference, temperature, and pressure corrections documented as applicable | concentration; stack gas flow; operating time; correction parameters | kg pollutant released | `us-epa-ap42-primary-copper-smelting-1995` |
+| `calc_route_output` | Reference quantity and route selection | Select reference_product_copper_matte for copper matte or cement_copper_product for cement copper on the declared mass basis. Keep their composition corrections separate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

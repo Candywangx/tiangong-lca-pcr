@@ -536,8 +536,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -558,6 +556,7 @@ sync_with: pcr.en-US.md
 | `reconcile_component_mass` | BOM 部件、中间输出、不合格品与库存 | 核对接收投入质量与合格输出、已记录库存变化、退料、返工库存和废物；调查差异，不得强制配平 | BOM 与收货质量；领退料；输出质量；库存变化；不合格品与废物质量 | 质量平衡核对与未解释差异 | `etsi-es-203-199-v1-4-1-2025` |
 | `allocate_shared_facility_data` | 共享能源、公用工程和设施负荷 | 优先细分；否则按相关物理驱动因子分配。只有物理数据不足时才采用经济分配，并进行敏感性检查。 | 共享总量；产品系统驱动因子值；输出身份；仅用于后备方法的价格数据 | 按产品系统归属的共享数量 | `etsi-es-203-199-v1-4-1-2025` |
 | `separate_packaging_and_accessories` | 包装销售配置 | 分别报告设备净质量、包装质量和捆绑附件质量；按设备净 kg 归一化包装和附件数量，但不将其加入参考质量 | 包装 BOM；附件 BOM；设备净质量；包装台数 | 分开的 kg 包装/kg 设备和 kg 附件/kg 设备 | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

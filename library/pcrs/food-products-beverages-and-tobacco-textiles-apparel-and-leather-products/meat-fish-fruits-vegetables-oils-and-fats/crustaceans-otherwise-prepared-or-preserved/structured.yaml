@@ -1167,6 +1167,15 @@ dataset_production:
       output: "allocated inventory by output with factor sum equal to 1"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_traceability
       applies_to: "reference product and raw material"
@@ -1287,7 +1296,7 @@ data_sources:
     used_for: "Water, energy, raw-material, wastewater, waste-gas and residue inventories; monitoring; resource efficiency; fish and shellfish process emissions and water management"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:51f181123532fbc4b59610689e579910ec76e64bb739ed098a092ef852794354"
+  source_sha256: "sha256:ebc9365d07a6bf1ca9b7d4b5724d3048f29dbfcdaeba14774ec01e66f3861f0f"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6780"
@@ -1386,16 +1395,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_61841"
+    - unit_id: "normative_62138"
       family: "validation"
       span:
         start:
-          offset: 61841
-          line: 871
+          offset: 62138
+          line: 870
           column: 1
         end:
-          offset: 65044
-          line: 888
+          offset: 65341
+          line: 887
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference_flow | The reference product UUID, Mass flow-property UUID, Units of mass UUID, 1 kg amount, and net-product basis must match Section 3. |  |\n| `val_required_qualifiers` | dataset_metadata | Every required qualifier must be present and consistent across reference flow, product description, process records, packaging, and release data. | `unsd-cpc-3-0-21270`; `codex-cxc-52-2003` |\n| `val_scope_exclusions` | product_scope | Reject complete prepared meals, simple frozen/salted/dried/brined crustaceans, extracts, and juices from this PCR unless a separately justified broader study uses this dataset only for the qualifying prepared-crustacean component. | `unsd-cpc-3-0-21270` |\n| `val_process_route` | process_map | Every operation actually used by the declared route must appear in the process-flow diagram and inventory; unused alternatives must not contribute inventory. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `val_mass_balance` | material_inventory | Raw materials and ingredients must reconcile with product, co-products, residues, wastewater, retained water, evaporation, and other outputs on consistent bases; residuals require explanation and uncertainty disclosure. | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |\n| `val_water_energy_coverage` | utility_inventory | Water, ice, electricity, fuel, steam, refrigeration, cleaning, and storage must be measured or explicitly shown not applicable; shared quantities require an allocation audit. | `eu-fdm-bat-2019-2031` |\n| `val_waste_emission_coverage` | waste_and_emissions | Each solid residue, wastewater stream, waste gas, refrigerant loss, and direct emission must have an identity, amount method, destination or compartment, and double-counting check. | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |\n| `val_packaging` | packaging_inventory | Packaging components must reconcile issued, returned, scrapped, and released quantities; reference product mass must exclude transport packaging not sold with the product. | `eu-pef-2021-2279` |\n| `val_allocation_hierarchy` | allocation | Subdivision or expansion must be considered before physical allocation, and another relationship may be used only with the required rejection rationale and sensitivity; factors must sum to 1. | `eu-pef-2021-2279` |\n| `val_upstream_links` | background_datasets | Material raw crustacean, ingredient, additive, packaging, energy, water, refrigerant, and external-treatment exchanges must link to representative datasets or disclose a validated data gap. | `eu-pef-2021-2279` |\n| `val_temporal_representativeness` | reporting_period | Activity data must cover the declared representative period and include startup, shutdown, cleaning, storage, rejected production, and all included shifts or document each exclusion. | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |\n| `val_reasoned_estimates` | provisional_ranges | A `reasoned_estimate` range is a candidate-stage screening aid only; it may not replace foreground collection and must be replaced or explicitly accepted during methodology review before activation. |  |\n\n"
       headings:
@@ -1414,12 +1423,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 61841
-              line: 871
+              offset: 62138
+              line: 870
               column: 1
             end:
-              offset: 61863
-              line: 871
+              offset: 62160
+              line: 870
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1581,158 +1590,158 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 61936
-          line: 875
+          offset: 62233
+          line: 874
           column: 1
         end:
-          offset: 62116
-          line: 875
+          offset: 62413
+          line: 874
           column: 181
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 62117
-          line: 876
+          offset: 62414
+          line: 875
           column: 1
         end:
-          offset: 62357
-          line: 876
+          offset: 62654
+          line: 875
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "val_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 62358
-          line: 877
+          offset: 62655
+          line: 876
           column: 1
         end:
-          offset: 62656
-          line: 877
+          offset: 62953
+          line: 876
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "val_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 62657
-          line: 878
+          offset: 62954
+          line: 877
           column: 1
         end:
-          offset: 62896
-          line: 878
+          offset: 63193
+          line: 877
           column: 240
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 62897
-          line: 879
+          offset: 63194
+          line: 878
           column: 1
         end:
-          offset: 63207
-          line: 879
+          offset: 63504
+          line: 878
           column: 311
     - pointer: "/validation_rules/5"
       rule_id: "val_water_energy_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 63208
-          line: 880
+          offset: 63505
+          line: 879
           column: 1
         end:
-          offset: 63461
-          line: 880
+          offset: 63758
+          line: 879
           column: 254
     - pointer: "/validation_rules/6"
       rule_id: "val_waste_emission_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 63462
-          line: 881
+          offset: 63759
+          line: 880
           column: 1
         end:
-          offset: 63745
-          line: 881
+          offset: 64042
+          line: 880
           column: 284
     - pointer: "/validation_rules/7"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 63746
-          line: 882
+          offset: 64043
+          line: 881
           column: 1
         end:
-          offset: 63982
-          line: 882
+          offset: 64279
+          line: 881
           column: 237
     - pointer: "/validation_rules/8"
       rule_id: "val_allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 63983
-          line: 883
+          offset: 64280
+          line: 882
           column: 1
         end:
-          offset: 64241
-          line: 883
+          offset: 64538
+          line: 882
           column: 259
     - pointer: "/validation_rules/9"
       rule_id: "val_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 64242
-          line: 884
+          offset: 64539
+          line: 883
           column: 1
         end:
-          offset: 64501
-          line: 884
+          offset: 64798
+          line: 883
           column: 260
     - pointer: "/validation_rules/10"
       rule_id: "val_temporal_representativeness"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 64502
-          line: 885
+          offset: 64799
+          line: 884
           column: 1
         end:
-          offset: 64788
-          line: 885
+          offset: 65085
+          line: 884
           column: 287
     - pointer: "/validation_rules/11"
       rule_id: "val_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 64789
-          line: 886
+          offset: 65086
+          line: 885
           column: 1
         end:
-          offset: 65042
-          line: 886
+          offset: 65339
+          line: 885
           column: 254
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1773,15 +1782,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_61841"
+      unit_id: "normative_62138"
       source_span:
         start:
-          offset: 61841
-          line: 871
+          offset: 62138
+          line: 870
           column: 1
         end:
-          offset: 61863
-          line: 871
+          offset: 62160
+          line: 870
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1790,5 +1799,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:51f181123532fbc4b59610689e579910ec76e64bb739ed098a092ef852794354"
-  generated_content_sha256: "sha256:805df9979664d1aa563dca44c1e8e44822b9f5afdecd49f21ccccd00743fd5a2"
+    sha256: "sha256:ebc9365d07a6bf1ca9b7d4b5724d3048f29dbfcdaeba14774ec01e66f3861f0f"
+  generated_content_sha256: "sha256:a5883fee5a91100e5ac8d220d152d331a1a538f48ec233b9ddf09c154e8efc78"

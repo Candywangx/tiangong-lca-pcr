@@ -1038,6 +1038,15 @@ dataset_production:
         - "inventory changes"
       output: "documented route mass-balance residual"
       source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1127,7 +1136,7 @@ data_sources:
     used_for: "Verification of professional Chinese ferro-alloy terminology, including “其他铁合金” and names of representative alloy families"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:38e4848eb1888f6a3403660eb977cff5e999087dbfa267f98fbf63129b719f66"
+  source_sha256: "sha256:415c12939eb7ba33306b07e259aae38b15373a9ddae4d0ee20e84a7a506d6f2c"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5432"
@@ -1226,16 +1235,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46840"
+    - unit_id: "normative_47137"
       family: "validation"
       span:
         start:
-          offset: 46840
-          line: 734
+          offset: 47137
+          line: 733
           column: 1
         end:
-          offset: 48943
-          line: 748
+          offset: 49240
+          line: 747
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product category | Reject a data package that omits the alloy grade, composition, carbon content, route, physical form, or factory-gate state. | `unstats-cpc-3-2025` |\n| `validation_exclusions` | product category | Reject use of this PCR for ferro-manganese, ferro-chromium, ferro-nickel, pig iron, directly reduced iron, iron or steel powder, crude steel, or a pure alloying metal. | `unstats-cpc-3-2025` |\n| `validation_reference_mass` | reference flow | Confirm that normalized output equals 1 kg net accepted product and excludes packaging tare. |  |\n| `validation_route_processes` | process map | Require the applicable production route plus product conditioning; explain every omitted normally associated operation. | `us-epa-ap42-ferroalloy-1995` |\n| `validation_atomic_inventory` | inventory | Reject combined utilities, fuels, raw materials, wastes, or emissions; each row must identify one physical or chemical exchange. |  |\n| `validation_internal_transfers` | route and conditioning links | Confirm that grade-specific upstream route output equals conditioning input after documented inventory change and loss. |  |\n| `validation_offgas_residues` | direct emissions and wastes | Confirm that carbon monoxide, carbon dioxide, slag, captured dust, PM10, and off-spec product are reported when applicable and their actual recovery, reuse, sale, or disposal fate is declared. | `us-epa-ap42-ferroalloy-1995` |\n| `validation_uuid_status` | all UUID-bearing rows | Accept only directly audited public Tiangong state-code-100 identities whose names, flow type, classification, property, unit group, product state, geography, technology, and comments match the row. |  |\n| `validation_range_evidence` | quantitative QA ranges | Do not infer an external range from fewer than two independent original-text sources with compatible boundary, functional unit, and product state; omit the range and preserve the foreground collection requirement when evidence is insufficient. |  |\n\n"
       headings:
@@ -1254,12 +1263,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46840
-              line: 734
+              offset: 47137
+              line: 733
               column: 1
             end:
-              offset: 46862
-              line: 734
+              offset: 47159
+              line: 733
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1382,119 +1391,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 46935
-          line: 738
+          offset: 47232
+          line: 737
           column: 1
         end:
-          offset: 47128
-          line: 738
+          offset: 47425
+          line: 737
           column: 194
     - pointer: "/validation_rules/1"
       rule_id: "validation_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 47129
-          line: 739
+          offset: 47426
+          line: 738
           column: 1
         end:
-          offset: 47368
-          line: 739
+          offset: 47665
+          line: 738
           column: 240
     - pointer: "/validation_rules/2"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 47369
-          line: 740
+          offset: 47666
+          line: 739
           column: 1
         end:
-          offset: 47515
-          line: 740
+          offset: 47812
+          line: 739
           column: 147
     - pointer: "/validation_rules/3"
       rule_id: "validation_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 47516
-          line: 741
+          offset: 47813
+          line: 740
           column: 1
         end:
-          offset: 47716
-          line: 741
+          offset: 48013
+          line: 740
           column: 201
     - pointer: "/validation_rules/4"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 47717
-          line: 742
+          offset: 48014
+          line: 741
           column: 1
         end:
-          offset: 47896
-          line: 742
+          offset: 48193
+          line: 741
           column: 180
     - pointer: "/validation_rules/5"
       rule_id: "validation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 47897
-          line: 743
+          offset: 48194
+          line: 742
           column: 1
         end:
-          offset: 48088
-          line: 743
+          offset: 48385
+          line: 742
           column: 192
     - pointer: "/validation_rules/6"
       rule_id: "validation_offgas_residues"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 48089
-          line: 744
+          offset: 48386
+          line: 743
           column: 1
         end:
-          offset: 48378
-          line: 744
+          offset: 48675
+          line: 743
           column: 290
     - pointer: "/validation_rules/7"
       rule_id: "validation_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 48379
-          line: 745
+          offset: 48676
+          line: 744
           column: 1
         end:
-          offset: 48635
-          line: 745
+          offset: 48932
+          line: 744
           column: 257
     - pointer: "/validation_rules/8"
       rule_id: "validation_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 48636
-          line: 746
+          offset: 48933
+          line: 745
           column: 1
         end:
-          offset: 48941
-          line: 746
+          offset: 49238
+          line: 745
           column: 306
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1535,15 +1544,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46840"
+      unit_id: "normative_47137"
       source_span:
         start:
-          offset: 46840
-          line: 734
+          offset: 47137
+          line: 733
           column: 1
         end:
-          offset: 46862
-          line: 734
+          offset: 47159
+          line: 733
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1552,5 +1561,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:38e4848eb1888f6a3403660eb977cff5e999087dbfa267f98fbf63129b719f66"
-  generated_content_sha256: "sha256:c67b107df7cce4fc3b186bdc98c179e5883e47d66f2ffcca9e6344c29ac891ff"
+    sha256: "sha256:415c12939eb7ba33306b07e259aae38b15373a9ddae4d0ee20e84a7a506d6f2c"
+  generated_content_sha256: "sha256:a44a24659ee561daae6c6a2bad78848db44e7983b7dec3d88566a89d571583ca"

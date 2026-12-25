@@ -375,8 +375,6 @@ Record fossil carbon dioxide emitted directly to air from natural gas or another
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -397,6 +395,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_normalize_process_rows` | every inventory row | Normalized amount = verified period or batch exchange divided by the matching process output; final-process rows are then expressed per 1 kg saleable product. | exchange record; process output; stock change; conversion factor where applicable | amount in the row's declared unit per process output or reference flow | `worldsteel-lci-methodology-2017`; `worldsteel-lci-study-2021` |
 | `calc_intermediate_reconciliation` | `hf_hot_formed_profile_output`; `fd_hot_formed_profile_input` | Finishing input = hot-forming output + opening intermediate stock - closing intermediate stock - separately documented loss before finishing. | both process transfer records; intermediate stock records; documented loss | reconciled intermediate transfer mass | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | `hf_fossil_co2`; `fd_fossil_co2` | Prefer verified stack mass; otherwise calculate direct fossil CO2 from metered fossil fuel, documented carbon content, and oxidation basis, keeping biogenic carbon and upstream emissions separate. | stack measurement or fuel amount; carbon content; oxidation basis; output mass | kg fossil CO2 per process output | `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

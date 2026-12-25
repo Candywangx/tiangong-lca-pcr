@@ -713,8 +713,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -739,6 +737,7 @@ sync_with: pcr.en-US.md
 | `calc_constituent_fraction` | 转换后箔 | 组成分数 = 各铝、涂层、油墨、清漆、胶黏剂、复合层或衬背的干质量 / 销售产品总干质量；各分数在声明舍入误差内合计为 1。 | 配方、涂布量、衬背、基箔和输出记录 | kg 组成/kg 销售产品 | `eafa-alufoil-production` |
 | `calc_weighted_aggregation` | 多产品、生产线或场址 | 以可销售箔净质量为权重汇总各归一化清单流；不得脱离产量权重直接平均比值。 | 场址/生产线/牌号数量和净输出 | 产量加权清单 | `iso-14044-2006` |
 | `calc_direct_emission` | 计算得到的直接排放 | 排放量 = 采集活动量 × 有文件支持的排放因子 × 适用控制装置修正；保留因子身份、单位、时期和控制效率证据。 | 活动记录；因子；控制记录 | 物质特定直接排放 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

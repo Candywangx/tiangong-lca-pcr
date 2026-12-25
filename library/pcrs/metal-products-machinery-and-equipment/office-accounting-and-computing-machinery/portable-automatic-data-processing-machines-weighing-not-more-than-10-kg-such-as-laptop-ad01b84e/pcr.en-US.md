@@ -251,7 +251,7 @@ This is the only reference product output. It is a complete, tested and market-r
 
 Measurement basis — 1 kg net conforming finished equipment after assembly rejects.
 
-Use `finished_portable_computer` for the complete tested equipment. Track the same equipment in `delivered_portable_computer` through distribution and retain the downstream use and end-of-life stages. Count the released product once.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Portable automatic data processing machines weighing not more than 10 kg, such as laptops, notebooks and sub-notebooks `c4cb6070-944d-41be-a231-a0a2b9477174`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -587,8 +587,6 @@ Source basis — per 1 kg WEEE entering treatment.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -610,6 +608,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_lifetime_energy` | operational electricity | lifetime kWh = sum of measured mode power in kW multiplied by annual hours in that mode, multiplied by RSL; the annual mode hours shall be internally consistent and charging or external-power-supply losses shall follow the test boundary | measured mode power; mode hours; RSL; configuration and market weights | lifetime operational electricity per 1 kg reference flow | `environdec-pcr-2024-06`; `iec-62623-2022`; `energy-star-computers-9-0`; `eu-reg-617-2013` |
 | `calc_mass_balance` | BOM, assembly, packaging and end-of-life treatment | inputs plus opening stock = products plus wastes plus direct releases plus closing stock; investigate and disclose any residual rather than silently scaling critical components | material and component inputs; product output; waste; releases; stock | reconciled mass balance and unexplained residual | `environdec-pcr-2024-06` |
 | `calc_eol_scenario_weighting` | end-of-life geography mix | Weight collection and treatment routes by documented sales, installed-base or take-back shares; assign uncollected and unknown fractions conservatively and keep substitution benefits separate | market weights; collection fraction; treatment inputs and outputs; substitution evidence | WEEE route inventory per 1 kg discarded equipment | `environdec-pcr-2024-06`; `eu-weee-2012-19` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `finished_portable_computer` for the complete tested equipment. Track the same equipment in `delivered_portable_computer` through distribution and retain the downstream use and end-of-life stages. Count the released product once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -898,6 +898,15 @@ dataset_production:
       output: "kg substance per reference product"
       source_ids:
         - eu-fdm-bat-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and reference flow"
@@ -1000,7 +1009,7 @@ data_sources:
     used_for: "LCA and LCI goal and scope, inventory, reporting, review, allocation hierarchy, and interpretation framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:49e8dacea21ee5bd9413c9e4d0701f5231e3dfccc8d8890c645637ed6112a4fd"
+  source_sha256: "sha256:05c7f9b8e0039ea0bfd413c0a628878dc3cfe1b148069607c54d31e38cc0510a"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7057"
@@ -1099,16 +1108,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46051"
+    - unit_id: "normative_46348"
       family: "validation"
       span:
         start:
-          offset: 46051
-          line: 643
+          offset: 46348
+          line: 642
           column: 1
         end:
-          offset: 48759
-          line: 656
+          offset: 49056
+          line: 655
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product | The quantitative reference must be exactly 1 kg net conforming other vegetable juice using product flow `641392fd-b293-4355-affa-b1b8c936698c`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; packaging mass must not be included. |  |\n| `validate_product_scope` | Product identity | Reject the dataset when vegetable species or blend, juice route, composition or soluble-solids basis, stabilization method, storage class, or packaging scope is missing, or when the product is tomato juice, fruit juice, or a non-juice beverage. | `ecfr-21-cfr-120` |\n| `validate_process_coverage` | Foreground boundary | Every required process must have activity data, and each conditional process must be included or explicitly marked not applicable with evidence that it occurred outside the reporting site's control. | `eu-fdm-bat-2019`; `codex-cxc-1-1969` |\n| `validate_mass_balance` | Batch and period inventory | Require a documented mass-balance closure. Investigate and disclose the residual; do not force closure by changing the fixed reference output or hiding losses. | `iso-14044-2006` |\n| `validate_water_energy` | Water, wastewater, and energy | Require stream-specific water and wastewater records and carrier-specific energy records. Calculate the cited contextual energy and wastewater indicators when comparable, and explain results outside those ranges without automatically rejecting valid non-comparable routes. | `eu-fdm-bat-2019` |\n| `validate_safety_controls` | Stabilization and sanitation | Require the applicable hazard-control regime, validation evidence, critical limits, actual monitored values, deviations, and corrective actions. Where 21 CFR Part 120 applies, the pathogen-control process must meet the applicable validated reduction requirement; do not transplant a time-temperature schedule from another juice without product-specific validation. | `ecfr-21-cfr-120`; `fda-juice-haccp-guidance`; `codex-cxc-1-1969` |\n| `validate_allocation` | Co-products, residues, and shared utilities | Require subdivision or a documented causal allocation method, complete residue destinations, and separate disclosure of any downstream recycling or recovery credit. | `iso-14044-2006` |\n| `validate_uuid_resolution` | Tiangong references | The reference product, mass property, and unit-group UUIDs must match the selected Tiangong records. All additional inventory UUIDs must be selected and verified before publication; unresolved semantic flow labels remain review blockers. |  |\n\n"
       headings:
@@ -1127,12 +1136,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46051
-              line: 643
+              offset: 46348
+              line: 642
               column: 1
             end:
-              offset: 46073
-              line: 643
+              offset: 46370
+              line: 642
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1281,106 +1290,106 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 46146
-          line: 647
+          offset: 46443
+          line: 646
           column: 1
         end:
-          offset: 46503
-          line: 647
+          offset: 46800
+          line: 646
           column: 358
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 46504
-          line: 648
+          offset: 46801
+          line: 647
           column: 1
         end:
-          offset: 46818
-          line: 648
+          offset: 47115
+          line: 647
           column: 315
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 46819
-          line: 649
+          offset: 47116
+          line: 648
           column: 1
         end:
-          offset: 47113
-          line: 649
+          offset: 47410
+          line: 648
           column: 295
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 47114
-          line: 650
+          offset: 47411
+          line: 649
           column: 1
         end:
-          offset: 47351
-          line: 650
+          offset: 47648
+          line: 649
           column: 238
     - pointer: "/validation_rules/4"
       rule_id: "validate_water_energy"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 47352
-          line: 651
+          offset: 47649
+          line: 650
           column: 1
         end:
-          offset: 47706
-          line: 651
+          offset: 48003
+          line: 650
           column: 355
     - pointer: "/validation_rules/5"
       rule_id: "validate_safety_controls"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 47707
-          line: 652
+          offset: 48004
+          line: 651
           column: 1
         end:
-          offset: 48203
-          line: 652
+          offset: 48500
+          line: 651
           column: 497
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 48204
-          line: 653
+          offset: 48501
+          line: 652
           column: 1
         end:
-          offset: 48461
-          line: 653
+          offset: 48758
+          line: 652
           column: 258
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 48462
-          line: 654
+          offset: 48759
+          line: 653
           column: 1
         end:
-          offset: 48757
-          line: 654
+          offset: 49054
+          line: 653
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1421,15 +1430,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46051"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 46051
-          line: 643
+          offset: 46348
+          line: 642
           column: 1
         end:
-          offset: 46073
-          line: 643
+          offset: 46370
+          line: 642
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1438,5 +1447,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:49e8dacea21ee5bd9413c9e4d0701f5231e3dfccc8d8890c645637ed6112a4fd"
-  generated_content_sha256: "sha256:6fee6a8c629776813a54791975b64da348cb764c4d07da727952f456380b8e61"
+    sha256: "sha256:05c7f9b8e0039ea0bfd413c0a628878dc3cfe1b148069607c54d31e38cc0510a"
+  generated_content_sha256: "sha256:6efcb53464d01d937702c82c51503975803c739c6302d40714f0404a87a3fc8b"

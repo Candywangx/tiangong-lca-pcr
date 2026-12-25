@@ -513,8 +513,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -538,6 +536,7 @@ sync_with: pcr.en-US.md
 | `convert_electricity_to_mj` | 电力行 | 电力 MJ = 计量 kWh × 3.6 MJ/kWh；保留原始 kWh 读数 | 计量 kWh | 以 MJ 表示的电力 |  |
 | `reconcile_nickel_mass` | 各过程物料平衡 | 含镍投入 = 中间品或产品产出 + 分类收集废料 + 其他实测含镍产出 + 期末在制品 − 期初在制品 + 已调查的平衡差 | 投入、产出、废料、其他含镍产出、在制品变化 | 经核对的质量平衡及披露差值 |  |
 | `convert_water_volume_to_mass` | 工艺用水及废水行 | 质量 = 实测体积 × 记录温度下的实测密度；当浓度显著影响密度时不得假定密度 | 体积、密度、温度 | 以 kg 表示的水或废水质量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

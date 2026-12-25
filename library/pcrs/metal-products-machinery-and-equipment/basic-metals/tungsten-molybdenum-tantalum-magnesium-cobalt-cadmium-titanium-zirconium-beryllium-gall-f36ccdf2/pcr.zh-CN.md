@@ -316,6 +316,8 @@ sync_with: pcr.en-US.md
 
 ###### 可销售钨粉（`tungsten_powder_output`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 依据声明的批次规格验收合格的干燥可销售钨粉为参考产出。
 
 产出计量　实测验收批次质量并换算至干基；归一化后固定为 1 kg。
@@ -360,8 +362,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -378,6 +378,8 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | 电力记录 | MJ = 计量 kWh × 3.6 | 计量 kWh | MJ 电力 |  |
 | `calc_gas_reference_volume` | 氢气、天然气和氧气记录 | 将实测气体体积换算到数据集声明的温度、绝对压力和干湿基准，并保留换算输入 | 实测体积；温度；绝对压力；水分基准；压缩因子方法 | 声明参考状态下的 m3 |  |
 | `calc_direct_fossil_co2` | 现场天然气燃烧 | 根据计量燃料和经核实的场址燃料碳平衡计算化石 CO2；核对燃料碳、输出物流中的碳和未氧化残余碳 | 天然气数量；燃料碳数据；输出碳；残余碳 | kg 化石 CO2 | `jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅声明的钨粉路线取 tungsten_powder_output。其他适用产品须先核实各自的过程图和产品流再核算。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

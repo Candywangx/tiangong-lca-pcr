@@ -1100,6 +1100,15 @@ dataset_production:
       output: "absolute and relative mass-balance gap"
       source_ids:
         - fao-leap-large-ruminants-2016
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "cattle, meat, co-products, and reference product"
@@ -1209,7 +1218,7 @@ data_sources:
     used_for: "Meat chilling and freezing process decomposition, packaging and frozen-storage mechanisms, cold-room operation, product losses, and temperature-history requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:58091d7443a539fc6197a6d635dbd856e98231bb990c3a3bf4a765a55a65bd11"
+  source_sha256: "sha256:1f30c72c80a5d1fe14673b7259ce54c2aaaf29160138b994f8785dba8f86a901"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5942"
@@ -1308,16 +1317,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54867"
+    - unit_id: "normative_55164"
       family: "validation"
       span:
         start:
-          offset: 54867
-          line: 862
+          offset: 55164
+          line: 861
           column: 1
         end:
-          offset: 57983
-          line: 877
+          offset: 58280
+          line: 876
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require exactly 1 kg net Meat of cattle, frozen with product UUID `16e6d353-2acd-4dc3-99b3-fce9d27fbbd7`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; reject substitution by fresh/chilled meat or edible offal. |  |\n| `validate_required_qualifiers` | reference product metadata | Fail conformance when cattle class, product presentation, bone state, net mass basis, packaging form, freezing technology, release temperature, storage duration, geography, period, or gate is missing. |  |\n| `validate_route_completeness` | process map and upstream links | Require quick freezing and frozen storage records. When live cattle enter the foreground require slaughter and dressing; when purchased chilled meat enters require a linked upstream dataset covering omitted stages. | `fao-leap-large-ruminants-2016`; `codex-cxc-58-2005` |\n| `validate_frozen_state` | quick freezing release and cold storage | Require evidence that the thermal centre reached -18 °C or colder after stabilization and that storage maintained -18 °C or colder subject only to documented applicable tolerances; treat missing temperature evidence as inconclusive. | `codex-cxc-8-1976-2008` |\n| `validate_mass_balance` | every included process and full foreground | Calculate and report mass-balance gaps; any unexplained gap outside the reviewed tolerance is an error and shall not be hidden by adjusting the reference product. | `fao-leap-large-ruminants-2016` |\n| `validate_allocation` | shared foreground burdens | Require subdivision evidence or complete revenue allocation across all revenue-generating co-products, with no allocation share assigned to non-revenue residuals and no saleable product misclassified as waste. | `fao-leap-large-ruminants-2016` |\n| `validate_refrigerants` | freezing and storage refrigeration | Require refrigerant species, equipment scope, inventory balance, and substance-specific elementary emissions; reject an unidentified aggregate refrigerant emission as final inventory. | `fao-leap-large-ruminants-2016` |\n| `validate_data_coverage` | foreground records | Report accepted inputs, checks performed, checks skipped, findings, and completeness; missing required process, utility, wastewater, temperature, allocation, or loss evidence makes validation inconclusive. | `fao-leap-large-ruminants-2016`; `codex-cxc-8-1976-2008` |\n| `validate_reasoned_estimates` | all reasoned_estimate ranges | Treat candidate-stage ranges only as QA guardrails, never as collected values or publication-critical allowed ranges; require replacement or explicit methodology-review acceptance before publication. |  |\n| `validate_unresolved_uuids` | non-reference inventory identities | Before publication, resolve every used product, waste, and elementary flow to the correct Tiangong identity or document an approved identity exception; never reuse the reference-product UUID for another inventory role. |  |\n\n"
       headings:
@@ -1336,12 +1345,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54867
-              line: 862
+              offset: 55164
+              line: 861
               column: 1
             end:
-              offset: 54889
-              line: 862
+              offset: 55186
+              line: 861
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1477,132 +1486,132 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 54962
-          line: 866
+          offset: 55259
+          line: 865
           column: 1
         end:
-          offset: 55304
-          line: 866
+          offset: 55601
+          line: 865
           column: 343
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 55305
-          line: 867
+          offset: 55602
+          line: 866
           column: 1
         end:
-          offset: 55574
-          line: 867
+          offset: 55871
+          line: 866
           column: 270
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 55575
-          line: 868
+          offset: 55872
+          line: 867
           column: 1
         end:
-          offset: 55913
-          line: 868
+          offset: 56210
+          line: 867
           column: 339
     - pointer: "/validation_rules/3"
       rule_id: "validate_frozen_state"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 55914
-          line: 869
+          offset: 56211
+          line: 868
           column: 1
         end:
-          offset: 56244
-          line: 869
+          offset: 56541
+          line: 868
           column: 331
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 56245
-          line: 870
+          offset: 56542
+          line: 869
           column: 1
         end:
-          offset: 56516
-          line: 870
+          offset: 56813
+          line: 869
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 56517
-          line: 871
+          offset: 56814
+          line: 870
           column: 1
         end:
-          offset: 56816
-          line: 871
+          offset: 57113
+          line: 870
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "validate_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 56817
-          line: 872
+          offset: 57114
+          line: 871
           column: 1
         end:
-          offset: 57101
-          line: 872
+          offset: 57398
+          line: 871
           column: 285
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 57102
-          line: 873
+          offset: 57399
+          line: 872
           column: 1
         end:
-          offset: 57418
-          line: 873
+          offset: 57715
+          line: 872
           column: 317
     - pointer: "/validation_rules/8"
       rule_id: "validate_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 57419
-          line: 874
+          offset: 57716
+          line: 873
           column: 1
         end:
-          offset: 57688
-          line: 874
+          offset: 57985
+          line: 873
           column: 270
     - pointer: "/validation_rules/9"
       rule_id: "validate_unresolved_uuids"
       identity_kind: "explicit"
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 57689
-          line: 875
+          offset: 57986
+          line: 874
           column: 1
         end:
-          offset: 57981
-          line: 875
+          offset: 58278
+          line: 874
           column: 293
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1643,15 +1652,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54867"
+      unit_id: "normative_55164"
       source_span:
         start:
-          offset: 54867
-          line: 862
+          offset: 55164
+          line: 861
           column: 1
         end:
-          offset: 54889
-          line: 862
+          offset: 55186
+          line: 861
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1660,5 +1669,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:58091d7443a539fc6197a6d635dbd856e98231bb990c3a3bf4a765a55a65bd11"
-  generated_content_sha256: "sha256:84eb6754edebf55dfeacf32820f9e208f9f425c64d885cb13d7f6c8ef07271d3"
+    sha256: "sha256:1f30c72c80a5d1fe14673b7259ce54c2aaaf29160138b994f8785dba8f86a901"
+  generated_content_sha256: "sha256:3c947c045bddd5c9435627fb9e9bdd9e787eb097512ace16cbb560879b2012a3"

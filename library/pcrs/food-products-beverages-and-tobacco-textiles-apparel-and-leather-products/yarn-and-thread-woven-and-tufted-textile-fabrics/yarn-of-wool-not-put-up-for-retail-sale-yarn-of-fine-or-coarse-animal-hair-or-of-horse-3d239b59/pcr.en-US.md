@@ -381,7 +381,7 @@ The output is the net yarn mass that satisfies the reference-flow qualifiers at 
 
 Measurement basis — measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output.
 
-Use `saleable_yarn_output` at spinning and winding release. If yarn is wet-finished before sale use `finished_yarn_output` at the declared moisture condition. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale `e4318719-55db-447b-8b6d-08a745a3dfb5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -557,8 +557,6 @@ Record each measured direct emission not carried in wastewater as a separate ele
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -576,6 +574,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `convert_volume_to_mass` | process water or wastewater recorded by volume | measured volume × documented batch temperature density; retain the original volume record and density source | measured volume; density; temperature when material | kg water or wastewater |  |
 | `net_reference_yarn_mass` | yarn on winding supports | gross wound package mass − measured winding-support mass − other non-yarn tare | gross package mass; winding-support mass; tare mass | kg net reference yarn |  |
 | `foreground_mass_reconciliation` | each included process | reconcile all measured product inputs and outputs, separately measured wastes, stock changes, and moisture changes; investigate and disclose every unexplained imbalance rather than forcing closure | verified batch masses; stock change; measured moisture basis | signed mass-reconciliation record | `eu-pef-recommendation-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `saleable_yarn_output` at spinning and winding release. If yarn is wet-finished before sale use `finished_yarn_output` at the declared moisture condition. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

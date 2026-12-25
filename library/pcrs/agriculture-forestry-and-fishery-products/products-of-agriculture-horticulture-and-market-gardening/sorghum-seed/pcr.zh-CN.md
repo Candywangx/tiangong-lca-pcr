@@ -522,7 +522,7 @@ sync_with: pcr.en-US.md
 
 计量依据　固定参考数量 1 kg 可销售净种子。
 
-经种子处理、包装或储存后放行取 `final_sorghum_seed`。精选后直接放行且符合播种要求的批次取 `conditioned_seed_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：高粱，种子 `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -564,8 +564,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -583,6 +581,8 @@ sync_with: pcr.en-US.md
 | `calc_drying_water_balance` | `drying_water_vapour` | 干物质 = 湿质量 ×（1 − 湿基水分分数）；移除水分 = 投入水质量 − 输出水质量。调查无法解释的不平衡，不得强制闭合。 | 投入/输出质量和水分 | kg 移除水分及质量平衡差异 | `mass-balance-identity` |
 | `calc_managed_soil_n2o` | 田间直接和间接 N2O | 对合成氮、有机氮、作物残体、挥发以及淋失/径流采用适用的 IPCC 2019 第 11 章 Tier 1、Tier 2 或文件化高层级公式；一致地将 N2O-N 转为 N2O 并防止重复计算。 | 各来源 kg N；残体 N；适用因子；气候/土壤/管理情境 | 每参考流 kg 直接和间接 N2O | `ipcc-2019-managed-soils` |
 | `calc_coproduct_allocation` | 可销售残体和筛下物 | 执行所声明层级，并按记录的物理关系或同期经济价值计算份额；所有被分配输出的份额合计必须为 1。 | 输出数量、水分、功能、价格、分配选择 | 每输出的已分配清单 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 经种子处理、包装或储存后放行取 `final_sorghum_seed`。精选后直接放行且符合播种要求的批次取 `conditioned_seed_output`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

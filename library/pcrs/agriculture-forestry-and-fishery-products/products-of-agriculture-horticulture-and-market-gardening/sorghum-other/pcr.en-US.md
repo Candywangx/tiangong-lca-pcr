@@ -398,7 +398,7 @@ Source basis — 1,000 kg final reference product.
 
 Measurement basis — Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade.
 
-With postharvest handling use `farm_gate_sorghum`. When the boundary ends at harvest use `harvested_sorghum` on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - Flow property / unit: Mass / kg
@@ -465,8 +465,6 @@ Source basis — per 1,000 kg conditioned sorghum output.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -486,6 +484,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calculate_lime_urea_co2` | lime and urea application | Apply the declared IPCC or reviewed regional method separately by lime material and urea mass; do not merge this pathway with upstream manufacture | lime mass and type; urea mass; method factors | field CO2 from lime and urea application | `ipcc-2019-managed-soils` |
 | `calculate_allocation_shares` | inseparable co-products | Derive shares from the declared causal or economic basis and divide each product basis by the sum across the complete co-product set | complete co-product quantities; causal parameter or representative prices | allocation shares summing to 1 | `fao-leap-feed-2016` |
 | `screen_yield_context` | reported field yield | Compare foreground yield only with matching geography, crop definition, and period in an official dataset; a difference is a review flag, not a replacement value or conformance failure | foreground yield; geography; year; official comparator | documented plausibility review | `faostat-crops-livestock` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | With postharvest handling use `farm_gate_sorghum`. When the boundary ends at harvest use `harvested_sorghum` on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

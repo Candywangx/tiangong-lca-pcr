@@ -744,8 +744,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -763,6 +761,7 @@ sync_with: pcr.en-US.md
 | `calc_process_loss` | 每个材料过程 | 损耗率 =（合格投入 - 退料 - 合格转移产出）/ 合格投入；用单独实测废物和库存变化核对结果质量 | 合格投入；退料；产出；废物；期初和期末库存 | 过程特定损耗率和质量平衡结论 | `af-pefcr-3-1-2025` |
 | `calc_item_mass` | 按件记录的部件和包装 | 质量 = 件数乘相同规格、有记录样本的实测平均质量 | 件数；样本质量；规格和尺码组合 | 部件或包装组件 kg | `af-pefcr-3-1-2025` |
 | `calc_shared_electricity` | 共用电气设备 | 分配 kWh = 计量 kWh 乘以与第 7 节一致、由机器时间、加工质量或加工件数确定的有记录分配份额 | 计量 kWh；机器时间；加工质量或件数 | 所声明产品的过程用电 | `af-pefcr-3-1-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

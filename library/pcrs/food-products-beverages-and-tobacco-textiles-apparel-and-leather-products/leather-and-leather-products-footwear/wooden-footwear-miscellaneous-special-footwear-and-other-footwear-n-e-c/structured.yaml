@@ -1819,6 +1819,15 @@ dataset_production:
       output: "reconciliation difference and documented resolution"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -1948,7 +1957,7 @@ data_sources:
     used_for: "peer-reviewed full-text support for material preparation, component processing, assembly, electricity, thermal energy, water, air emissions, wastewater, production waste, and packaging process decomposition; not used for amount ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1f7bc7346fda3ce6a55f2a9bbb9b612a06cbc86bb81cb9f4dd8126ab515dfcc8"
+  source_sha256: "sha256:350c3429d59800cd338f0b6626194e3ff375fc8ee1a4a9116a853a485666fcd8"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6911"
@@ -2047,16 +2056,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_80442"
+    - unit_id: "normative_80739"
       family: "validation"
       span:
         start:
-          offset: 80442
-          line: 1444
+          offset: 80739
+          line: 1443
           column: 1
         end:
-          offset: 83551
-          line: 1460
+          offset: 83848
+          line: 1459
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Reject unless the output is exactly 1 kg net finished footwear excluding packaging and uses product flow `e377f482-0635-4972-8954-9279707bfd7e`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `un-cpc-v3-2025` |\n| `validate_classification` | product identity | Reject unless the dataset documents why the model belongs in CPC 29520 and records exclusion checks against CPC 293, 294, 29510, and 29600 and the parent-category exclusions. | `un-cpc-v3-2025` |\n| `validate_route_completeness` | process map | Reject if an applicable wooden, flexible-component, non-wood-bottom, assembly, finishing, inspection, rework, or packaging operation is omitted or if a conditional process is marked not applicable without route evidence. | `af-pefcr-v3-1-2025`; `fao-forest-handicrafts-clogs` |\n| `validate_atomic_flows` | process inventory | Reject any selected flow that combines materials, electricity with thermal carriers, alternative fuels, packaging components, waste streams, or elementary emissions; each row must remain one physically or chemically specific exchange. |  |\n| `validate_bom_coverage` | bill of materials | Reject if BOM coverage is below 95% by product mass, a principal part is omitted, or unclassified residual mass is represented as a plural or generic inventory flow. | `af-pefcr-v3-1-2025` |\n| `validate_mass_balance` | material conversion | Reject unexplained material-specific imbalance after accounting for returned inputs, accepted output, stock change, every waste stream, and measured mass emissions on consistent moisture and formulation bases. | `eu-pef-2021` |\n| `validate_energy_separation` | energy inventory | Reject if electricity, steam, or purchased heat is combined or if conversions cannot be traced to original meters, invoices, and conversion factors. | `eu-pef-2021`; `rusu-et-al-footwear-lca-2024` |\n| `validate_voc_accounting` | adhesives, cleaners, varnishes, and air emissions | Reject generic VOC or NMVOC emission rows and double counting among acetone, ethyl acetate, and other named VOCs; require input, return, retention, capture, recovery, waste, and emission reconciliation for each chemical. | `eu-ecolabel-footwear-2016`; `eu-sts-bref-2020` |\n| `validate_packaging` | packaging | Reject if footwear net mass includes packaging or if corrugated cardboard, tissue paper, LDPE film, paper labels, and additional actual packaging components are combined. | `af-pefcr-v3-1-2025` |\n| `validate_ranges` | amount ranges | Reject any lower-equals-upper pseudo-range or empirical range copied from a single case; require the declared evidence tier and source synthesis for every authored range. |  |\n| `validate_allocation` | shared operations and recovery | Reject undocumented allocation, arbitrary mass allocation without a causal basis, and foreground recycling credits that are inconsistent with the declared downstream convention. | `eu-pef-2021` |\n\n"
       headings:
@@ -2075,12 +2084,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 80442
-              line: 1444
+              offset: 80739
+              line: 1443
               column: 1
             end:
-              offset: 80464
-              line: 1444
+              offset: 80761
+              line: 1443
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2229,145 +2238,145 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 80537
-          line: 1448
+          offset: 80834
+          line: 1447
           column: 1
         end:
-          offset: 80865
-          line: 1448
+          offset: 81162
+          line: 1447
           column: 329
     - pointer: "/validation_rules/1"
       rule_id: "validate_classification"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 80866
-          line: 1449
+          offset: 81163
+          line: 1448
           column: 1
         end:
-          offset: 81110
-          line: 1449
+          offset: 81407
+          line: 1448
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 81111
-          line: 1450
+          offset: 81408
+          line: 1449
           column: 1
         end:
-          offset: 81436
-          line: 1450
+          offset: 81733
+          line: 1449
           column: 326
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 81437
-          line: 1451
+          offset: 81734
+          line: 1450
           column: 1
         end:
-          offset: 81724
-          line: 1451
+          offset: 82021
+          line: 1450
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_bom_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 81725
-          line: 1452
+          offset: 82022
+          line: 1451
           column: 1
         end:
-          offset: 81963
-          line: 1452
+          offset: 82260
+          line: 1451
           column: 239
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 81964
-          line: 1453
+          offset: 82261
+          line: 1452
           column: 1
         end:
-          offset: 82241
-          line: 1453
+          offset: 82538
+          line: 1452
           column: 278
     - pointer: "/validation_rules/6"
       rule_id: "validate_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 82242
-          line: 1454
+          offset: 82539
+          line: 1453
           column: 1
         end:
-          offset: 82492
-          line: 1454
+          offset: 82789
+          line: 1453
           column: 251
     - pointer: "/validation_rules/7"
       rule_id: "validate_voc_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 82493
-          line: 1455
+          offset: 82790
+          line: 1454
           column: 1
         end:
-          offset: 82847
-          line: 1455
+          offset: 83144
+          line: 1454
           column: 355
     - pointer: "/validation_rules/8"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 82848
-          line: 1456
+          offset: 83145
+          line: 1455
           column: 1
         end:
-          offset: 83080
-          line: 1456
+          offset: 83377
+          line: 1455
           column: 233
     - pointer: "/validation_rules/9"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 83081
-          line: 1457
+          offset: 83378
+          line: 1456
           column: 1
         end:
-          offset: 83294
-          line: 1457
+          offset: 83591
+          line: 1456
           column: 214
     - pointer: "/validation_rules/10"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 83295
-          line: 1458
+          offset: 83592
+          line: 1457
           column: 1
         end:
-          offset: 83549
-          line: 1458
+          offset: 83846
+          line: 1457
           column: 255
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -2408,15 +2417,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_80442"
+      unit_id: "normative_80739"
       source_span:
         start:
-          offset: 80442
-          line: 1444
+          offset: 80739
+          line: 1443
           column: 1
         end:
-          offset: 80464
-          line: 1444
+          offset: 80761
+          line: 1443
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2425,5 +2434,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1f7bc7346fda3ce6a55f2a9bbb9b612a06cbc86bb81cb9f4dd8126ab515dfcc8"
-  generated_content_sha256: "sha256:1eb3fc75ddcadf5c2e674527097d05405fc16e2fe39cfd5058328790b9a90ae5"
+    sha256: "sha256:350c3429d59800cd338f0b6626194e3ff375fc8ee1a4a9116a853a485666fcd8"
+  generated_content_sha256: "sha256:a33748a7e8032949af2d04c7655508600e3961dccf6bcd95e972c8b48024cd03"

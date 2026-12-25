@@ -58,7 +58,7 @@ Quantity basis — `m_pair` kg, the measured mass of one conforming finished pai
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `reference_pair_mass` | conforming finished pair | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the complete left-and-right pair after finishing and conditioning, exclude detachable sales packaging, record the reference size and scale resolution, and use the arithmetic mean of conforming measured pairs for `m_pair`. |
+| `reference_pair_mass` | conforming finished pair | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the complete left-and-right pair after finishing and conditioning, exclude detachable sales packaging, record the reference size and scale resolution, and use the arithmetic mean of conforming measured pairs for `m_pair`. One complete unit is one pair of the declared size. Use m_pair as the accepted unit mass. |
 | `pair_mass_conversion` | conversion between pair and mass reporting | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg/pair | Convert a per-pair inventory to a per-kg inventory by dividing every exchange by `m_pair`; retain `m_pair`, sample count, and reference size so the conversion is reversible. |
 | `component_mass_basis` | BOM materials, components, finished product, and solid waste | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record gross input, conforming incorporated mass, recoverable offcut, reject, and disposed mass without mixing wet and dry bases; document moisture or conditioning state when material mass can change materially. |
 | `energy_unit_preservation` | electricity and fuel inputs | Energy | kWh for electricity; MJ for fuel | Preserve metered units and conversion factors. Do not combine electricity, purchased heat, steam, or fuel into one inventory exchange. |
@@ -669,8 +669,6 @@ Record direct NMVOC emissions from solvent-bearing adhesive, primer, cleaner, or
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For the declared size, M is m_pair, the measured mean net mass of one conforming pair. Retain the pair count and the weighing records. Divide the attributable period total by the accepted count of that configuration. Multiply amounts per kg by M once.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -694,6 +692,8 @@ For the declared size, M is m_pair, the measured mean net mass of one conforming
 | `calc_stock_balance` | thread, adhesive, and other stock-managed inputs | `consumption = opening stock + receipts - closing stock - documented returns - recovered material`; unexplained imbalance is reported. | opening stock; receipts; closing stock; returns; recovered material | consumed input mass | `iso-14044-2006` |
 | `calc_step_loss` | each material at each manufacturing step | `step loss rate = (material input - conforming material output - measured recoverable stock transfer) / material input`; report the mass and fate, not only the percentage. | atomic material input; conforming output; recoverable transfer; waste mass | step-specific material loss rate and mass balance | `afw-pefcr-v3-1-2025` |
 | `calc_energy_allocation` | shared metered energy | Allocate each carrier using the declared process driver; for machine-time allocation use `allocated energy = shared metered energy × product machine-load-hours / total machine-load-hours`. | meter reading; machine time; measured or rated load; product order | allocated kWh or MJ | `afw-pefcr-v3-1-2025` |
+| `calc_accepted_unit` | Declared functional unit | For the declared size, M is m_pair, the measured mean net mass of one conforming pair. Retain the pair count and the weighing records. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -183,7 +183,7 @@ sync_with: pcr.en-US.md
 
 计量依据　记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
 
-纺织纱线包覆的橡胶线或绳取 `covered_thread_reference_output`。浸渍或涂覆的纺织纱线或扁条取 `coated_yarn_strip_reference_output`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：橡胶线和绳，已涂面的纺织品，已用橡胶或塑料浸渍或涂覆的线和纱条 `45e76d26-21e8-40f1-af58-1cc181d6832f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -516,8 +516,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -538,6 +536,8 @@ sync_with: pcr.en-US.md
 | `calc_coating_pickup` | 浸渍或涂层路线 | 干涂层上浆量等于处理后产品净干质量减去基材净干质量；具备测量值时，也报告其占处理后产品净干质量的比例。 | 产品干质量；基材干质量 | 干涂层质量和质量分数 | `eu-textiles-bat-2022` |
 | `calc_energy_normalization` | 电力和天然气 | 将记录的公用工程数量换算为声明单位，不得合并电力和燃料；燃料能量等于交付量乘以有文件证明的热值。 | 电表；燃料交付；热值；产品质量 | 每 kg 的 kWh 电力和 MJ 燃料 | `eu-textiles-bat-2022` |
 | `calc_allocation` | 共用前景总量 | 分配量等于经核对的共用总量乘以所选产品因果驱动量，再除以共享该总量的所有产品同一驱动量之和。 | 共用总量；产品驱动量；驱动量总和 | 分配后的前景数量 | `iso-14044-2006`; `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 纺织纱线包覆的橡胶线或绳取 `covered_thread_reference_output`。浸渍或涂覆的纺织纱线或扁条取 `coated_yarn_strip_reference_output`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

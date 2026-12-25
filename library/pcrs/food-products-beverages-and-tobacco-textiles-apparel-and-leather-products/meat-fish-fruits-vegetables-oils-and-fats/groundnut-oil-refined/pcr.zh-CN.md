@@ -595,8 +595,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -622,6 +620,7 @@ sync_with: pcr.en-US.md
 | `calculation_rule_4` | 过程和场址质量平衡 | 质量平衡差等于投入加库存减少，减产品、共产品、废物、排放和库存增加；报告闭合率和经调查的残差 | 所有实测质量物流及库存变化 | 质量平衡残差和闭合率 | `mass-balance-identity` |
 | `calculation_rule_5` | 经济分配 | 共产品份额等于代表期内该共产品净销售价值除以全部分配输出的总净销售价值；价格基准须一致并报告质量敏感性 | 输出质量、净价格、期间 | 分配份额 | `iso-14044-2006` |
 | `calculation_rule_6` | 直接空气排放 | 排放质量等于实测浓度乘标准化干烟气流量和运行时间，并记录单位及低于检出限的处理 | 烟气浓度、气体流量、时间 | 每 kg 产品的 kg 物质 | `jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

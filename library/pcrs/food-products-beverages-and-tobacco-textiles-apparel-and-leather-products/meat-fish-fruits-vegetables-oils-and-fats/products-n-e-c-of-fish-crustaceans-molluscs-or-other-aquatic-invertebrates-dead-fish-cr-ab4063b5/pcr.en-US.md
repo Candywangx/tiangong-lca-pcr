@@ -437,8 +437,6 @@ Apply the following hierarchy:
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -455,6 +453,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_reference_net_mass` | Final dispatch lot | reference net mass = gross dispatch mass - tare and packaging mass - separately removable glaze or ice - free packing liquid; use documented drained mass when liquid-packed | gross_mass; tare_mass; packaging_mass; glaze_or_ice_mass; free_liquid_mass; drained_mass | qualified_net_product_mass | `codex-cxc-52-2003`, `mass-balance-identity` |
 | `calc_route_mass_balance` | Each receipt or conditioning batch | unresolved mass difference = measured inputs + opening inventory - measured products - measured wastes - closing inventory; disclose evaporation or retained water separately when material | input_masses; opening_inventory; product_masses; waste_masses; closing_inventory; moisture_or_water_change | unresolved_mass_difference | `mass-balance-identity`, `eu-pef-2021-2279` |
 | `calc_normalized_inventory` | All inventory rows | normalized amount = reporting-period attributable amount / qualified net reference-product mass from the same route and period | attributable_amount; qualified_net_product_mass | amount per kg reference product | `eu-pef-2021-2279`, `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

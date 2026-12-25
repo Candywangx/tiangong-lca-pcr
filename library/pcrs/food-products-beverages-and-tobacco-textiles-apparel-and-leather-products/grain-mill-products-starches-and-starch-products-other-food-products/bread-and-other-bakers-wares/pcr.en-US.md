@@ -514,7 +514,7 @@ This is the quantitative reference output. Record conforming net product mass af
 
 Measurement basis — Exactly 1 kg net finished product; packaging mass excluded.
 
-Use `reference_product_output` after finishing, packing or controlled storage. For products sold directly after baking and cooling use `cooled_bakers_ware`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Bread `82f5df4a-9ada-46d2-8686-b3b1265a8188`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -811,6 +811,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_direct_emissions` | direct air and water emissions | substance mass = measured concentration × measured flow integrated over the period, or collected activity × documented factor when direct measurement is unavailable | Concentration; flow; runtime; fuel or activity; factor | kg emitted substance per 1 kg finished product | `eu-bat-food-drink-milk-2019` |
 | `calc_shared_utility_allocation` | shared utilities and cleaning | Prefer direct metering; otherwise multiply shared total by a causal driver share such as equipment time, cleaned area, line throughput or measured demand, then reconcile allocated totals to the shared total | Shared total; product-specific driver; total driver | Product-attributable shared input | `iso-14044-2006`; `eu-bat-food-drink-milk-2019` |
 | `calc_co_product_allocation` | unavoidable multifunctionality | Apply documented physical allocation; if no defensible physical relation exists, economic share = co-product revenue / total revenue over a representative period and report sensitivity | Co-product masses; physical driver; prices; reporting period | Allocated burdens and sensitivity result | `iso-14044-2006`; `international-epd-gpi-5-0-1` |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product_output` after finishing, packing or controlled storage. For products sold directly after baking and cooling use `cooled_bakers_ware`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

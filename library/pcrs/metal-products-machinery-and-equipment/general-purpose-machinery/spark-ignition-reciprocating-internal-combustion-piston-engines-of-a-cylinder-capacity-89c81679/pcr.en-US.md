@@ -257,7 +257,7 @@ Record net output mass after final acceptance in the declared dry or fluid-fille
 
 Measurement basis — measured accepted output mass normalized to exactly 1 kg reference product.
 
-Choose `reference_engine_output` for engines accepted at manufacture. If production-line testing is the last included acceptance step use `reference_engine_test_output`, excluding units still awaiting rework. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity not exceeding 1000 cc `68b3d069-e54c-4940-bf73-0ecce68d5cef`
 - Flow property / unit: Mass / kg
@@ -489,6 +489,7 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_gas_reference_volume` | natural gas | convert actual or billed gas volume to the declared reference condition without mixing volume bases | metered volume; temperature; pressure; compressibility or billing basis | m3 at declared condition |  |
 | `calc_emitted_mass` | measured test emissions | emitted mass = integral of constituent mass flow over the test interval; use the applicable continuous or batch sampling calculation | constituent concentration; exhaust flow; test interval | kg emitted constituent | `us-ecfr-40-cfr-1065-15` |
 | `calc_test_fraction` | production-line test | When only a per-tested-engine mean is available, multiply it once by the tested-engine count before normalizing to accepted output; when the meter already totals all production tests, normalize that total directly and do not reapply the tested fraction. | measured test exchange; tested engines; accepted engine output mass | test exchange attributable to saleable output | `us-epa-engine-test-cells`, `us-ecfr-40-cfr-1065-15` |
+| `calc_route_output` | Reference quantity and route selection | Choose `reference_engine_output` for engines accepted at manufacture. If production-line testing is the last included acceptance step use `reference_engine_test_output`, excluding units still awaiting rework. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

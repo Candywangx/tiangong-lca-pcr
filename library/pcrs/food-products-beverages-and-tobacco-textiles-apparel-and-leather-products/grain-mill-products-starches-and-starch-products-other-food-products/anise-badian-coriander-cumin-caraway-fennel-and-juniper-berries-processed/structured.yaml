@@ -4079,6 +4079,15 @@ dataset_production:
       source_ids:
         - codex-cxc-78-2017
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_species_identity
       applies_to: "Botanical input and reference output"
@@ -4204,7 +4213,7 @@ data_sources:
     used_for: "Product-specific BOM, company-specific manufacturing data, complete LCI of energy/water/material/product/co-product/waste and air/water/soil emissions, allocation, data quality, transparency, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:010c0999641053e011f6c9eb0e0ecbe79b799d782dea10e9a6d4836c96943b84"
+  source_sha256: "sha256:64bb493871cc219b06d6b5e65edea5c92d34b9f3f842192358eb02fc84321dfd"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7324"
@@ -4303,16 +4312,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_162313"
+    - unit_id: "normative_162610"
       family: "validation"
       span:
         start:
-          offset: 162313
-          line: 3148
+          offset: 162610
+          line: 3147
           column: 1
         end:
-          offset: 164952
-          line: 3165
+          offset: 165249
+          line: 3164
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| `validate_reference_identity` | The reference flow UUID, Mass property UUID, Units-of-mass UUID, 1 kg amount, CPC 23924 identity, and required qualifiers shall all be present and consistent. |\n| `validate_one_species_style` | Exactly one of the seven named species and one final style shall be active; reject a dataset that averages species or whole/cut/broken/cracked/ground/powdered styles. |\n| `validate_atomic_exchange` | Every inventory card shall contain one concrete material, carrier, fuel, refrigerant, packaging component, waste stream, pollutant, or emission; reject category labels and selection instructions. |\n| `validate_route_closure` | Washing, controlled drying, microbial reduction, milling, refrigerated storage, liquid sanitation, and on-site wastewater treatment shall each have an applicability decision supported by records. |\n| `validate_uuid_gate` | The reference product UUID is the only populated Selected-flow UUID in this candidate; every other UUID shall remain blank until hybrid search and public state-100 direct read both confirm exact semantics. |\n| `validate_quantity_provenance` | Every applicable quantity shall be `foreground_record` or `calculated_value` from collected records, except the fixed 1 kg reference output; reject uncited defaults, ranges, and undocumented estimates. |\n| `validate_mass_balance` | Species-specific input, moisture change, additives, product, rework, screenings, captured dust, rejected material, and work in progress shall close within the facility's documented measurement uncertainty; explain and correct material residuals. |\n| `validate_energy_separation` | Electricity, purchased steam, purchased hot water, natural gas, diesel, LPG, and kerosene shall remain separate stage records; reject a combined energy or fuel total. |\n| `validate_refrigerant_balance` | For every active R717, R744, or R290 system, makeup and direct air loss shall reconcile to opening, closing, and recovered charge records without mixing refrigerants. |\n| `validate_wastewater_loads` | Each reported COD, BOD5, TOC, total nitrogen, total phosphorus, TSS, and chloride load shall use time-matched flow and concentration records and shall remain a separate emission. |\n| `validate_packaging_exclusion` | Packaging inputs and scrap shall be complete by material, but no packaging mass may be included in the 1 kg net reference product. |\n| `validate_bilingual_alignment` | English and Chinese process IDs, row IDs, ordered machine tokens, selected-flow identities, UUIDs, protocols, rule IDs, and source IDs shall match exactly. |\n\n"
       headings:
@@ -4331,12 +4340,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 162313
-              line: 3148
+              offset: 162610
+              line: 3147
               column: 1
             end:
-              offset: 162335
-              line: 3148
+              offset: 162632
+              line: 3147
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4472,158 +4481,158 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 162370
-          line: 3152
+          offset: 162667
+          line: 3151
           column: 1
         end:
-          offset: 162564
-          line: 3152
+          offset: 162861
+          line: 3151
           column: 195
     - pointer: "/validation_rules/1"
       rule_id: "validate_one_species_style"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 162565
-          line: 3153
+          offset: 162862
+          line: 3152
           column: 1
         end:
-          offset: 162766
-          line: 3153
+          offset: 163063
+          line: 3152
           column: 202
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_exchange"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 162767
-          line: 3154
+          offset: 163064
+          line: 3153
           column: 1
         end:
-          offset: 162995
-          line: 3154
+          offset: 163292
+          line: 3153
           column: 229
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_closure"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 162996
-          line: 3155
+          offset: 163293
+          line: 3154
           column: 1
         end:
-          offset: 163222
-          line: 3155
+          offset: 163519
+          line: 3154
           column: 227
     - pointer: "/validation_rules/4"
       rule_id: "validate_uuid_gate"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 163223
-          line: 3156
+          offset: 163520
+          line: 3155
           column: 1
         end:
-          offset: 163455
-          line: 3156
+          offset: 163752
+          line: 3155
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validate_quantity_provenance"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 163456
-          line: 3157
+          offset: 163753
+          line: 3156
           column: 1
         end:
-          offset: 163694
-          line: 3157
+          offset: 163991
+          line: 3156
           column: 239
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 163695
-          line: 3158
+          offset: 163992
+          line: 3157
           column: 1
         end:
-          offset: 163970
-          line: 3158
+          offset: 164267
+          line: 3157
           column: 276
     - pointer: "/validation_rules/7"
       rule_id: "validate_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 163971
-          line: 3159
+          offset: 164268
+          line: 3158
           column: 1
         end:
-          offset: 164172
-          line: 3159
+          offset: 164469
+          line: 3158
           column: 202
     - pointer: "/validation_rules/8"
       rule_id: "validate_refrigerant_balance"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 164173
-          line: 3160
+          offset: 164470
+          line: 3159
           column: 1
         end:
-          offset: 164376
-          line: 3160
+          offset: 164673
+          line: 3159
           column: 204
     - pointer: "/validation_rules/9"
       rule_id: "validate_wastewater_loads"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 164377
-          line: 3161
+          offset: 164674
+          line: 3160
           column: 1
         end:
-          offset: 164589
-          line: 3161
+          offset: 164886
+          line: 3160
           column: 213
     - pointer: "/validation_rules/10"
       rule_id: "validate_packaging_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 164590
-          line: 3162
+          offset: 164887
+          line: 3161
           column: 1
         end:
-          offset: 164757
-          line: 3162
+          offset: 165054
+          line: 3161
           column: 168
     - pointer: "/validation_rules/11"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 164758
-          line: 3163
+          offset: 165055
+          line: 3162
           column: 1
         end:
-          offset: 164950
-          line: 3163
+          offset: 165247
+          line: 3162
           column: 193
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -4664,15 +4673,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_162313"
+      unit_id: "normative_162610"
       source_span:
         start:
-          offset: 162313
-          line: 3148
+          offset: 162610
+          line: 3147
           column: 1
         end:
-          offset: 162335
-          line: 3148
+          offset: 162632
+          line: 3147
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4681,5 +4690,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:010c0999641053e011f6c9eb0e0ecbe79b799d782dea10e9a6d4836c96943b84"
-  generated_content_sha256: "sha256:c36ee6e4079b198429557d1fcaf23b9d696b5b9c6140e3cda15c9d8c9e4d032b"
+    sha256: "sha256:64bb493871cc219b06d6b5e65edea5c92d34b9f3f842192358eb02fc84321dfd"
+  generated_content_sha256: "sha256:3c1336e5d17bc308692aaf7e59836533f1e70e70edb864cc755f84a387bda60f"

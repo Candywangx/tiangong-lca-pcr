@@ -662,7 +662,7 @@ Source basis — per carding lot and per 1 kg final product of the declared rout
 
 Measurement basis — measured good carded output; final reference amount is fixed to 1 kg only when this is the delivered product.
 
-Use `carded_cotton_output` only for saleable carded cotton. For combed cotton use `combed_cotton_output` after final drawing or conditioning and account for removed short fibres. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Flow name: Cotton, carded or combed
 - Direction: Outputs (`outputs`)
@@ -1435,8 +1435,6 @@ Report discarded steel bale straps/ties separately by actual recycling or treatm
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1460,6 +1458,8 @@ For 1 kg, use the attributable total divided by the corresponding qualifying out
 | `calc_noils_allocation` | recovered noils product | after subdivision, allocated burden follows the documented physical causal relationship; if none is defensible, use consistent-period economic values and report sensitivity | process burdens; good output/noils masses; causal parameter or representative prices | allocated burden by product output | `eu-pef-2021-2279` |
 | `calc_particulate_release` | direct cotton particulate to air | released mass = measured concentration × dry or actual airflow × operating time with method-consistent unit and condition corrections; alternatively use validated collector inlet/outlet mass balance | environmental concentration; airflow; duration; condition corrections; capture records | kg particulate released | `osha-1910-1043-cotton-dust`; `eu-jrc-txt-bref-2023` |
 | `calc_weighted_additional_view` | optional portfolio result | additional weighted result = sum(disaggregated stratum inventory × stratum delivered mass) / total delivered mass for the stated period | separate carded/combed and fibre-type datasets; delivered masses; period | optional production-weighted view | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `carded_cotton_output` only for saleable carded cotton. For combed cotton use `combed_cotton_output` after final drawing or conditioning and account for removed short fibres. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

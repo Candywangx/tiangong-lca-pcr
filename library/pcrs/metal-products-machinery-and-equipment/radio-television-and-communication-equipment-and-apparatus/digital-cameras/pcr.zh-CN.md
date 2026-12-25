@@ -492,8 +492,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -516,6 +514,7 @@ sync_with: pcr.en-US.md
 | `calc_transfer` | 装配至包装连接 | 包装对合格相机的需求量 = 配对接收净质量 / 放行净质量。按该需求缩放装配过程，汇总时抵消所连接中间交换 | cp_camera_transfer；cp_release；在制品及不合格品记录 | 内部一致的制造连接模型 | |
 | `calc_count` | 下游台数换算 | 每台相机清单 = 每 kg 清单乘以相同配置的实测净 kg/台 | cp_release；归一化清单 | 标明质量基准的每台数据集 | |
 | `calc_yield` | 装配验收 | 闭合批群的验收合格率 = 合格相机台数 / 投产相机台数；保留在制品及返工记录解释分母 | cp_camera_transfer；投产日志 | 实测批群合格率，不预设类别值 | |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

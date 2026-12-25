@@ -926,6 +926,24 @@ dataset_production:
       output: "kg residual and percent of gross input"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per M kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and components"
@@ -1042,7 +1060,7 @@ data_sources:
     used_for: "Life-cycle boundary, data quality, allocation, electricity, transport, packaging, waste, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:de36bbe900213ffac6ca3d595764de37d459cbd7360ed4efb9ed35cdffd42099"
+  source_sha256: "sha256:e550562f6bdab7e1a2c3fe1355c228db6a032996d26f2234640e45a5ae85fcef"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6737"
@@ -1141,15 +1159,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43557"
+    - unit_id: "normative_44355"
       family: "validation"
       span:
         start:
-          offset: 43557
+          offset: 44355
           line: 620
           column: 1
         end:
-          offset: 45575
+          offset: 46373
           line: 632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Confirm the output is complete wearable eyewear, not an unassembled frame, lens, unworked glass, case, or electronic service, and that UUID, mass property, and required qualifiers agree. | `un-cpc-3-0-structure-2025` |\n| `validate_unit_and_count` | normalization | Confirm the reported kg reference amount equals measured unpackaged mass of the declared saleable unit and that pair or item count is retained. | `ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023` |\n| `validate_route_consistency` | process_map | Require final assembly and packaging; require each integrated process only when performed and reject double counting between its internal output and a purchased component dataset. | `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing` |\n| `validate_atomic_inventory` | process_inventory | Confirm every Selected flow is one atomic exchange with one direction and flow type; require separate rows for each actual polymer, metal, coating substance, chemical, packaging component, waste, and elementary emission. | `eu-pef-method-2021` |\n| `validate_mass_balance` | integrated_processes | Investigate every unexplained material route mass-balance residual that is significant for the declared data-quality objective and prohibit adjustment of waste or product values solely to force closure. | `eu-pef-method-2021` |\n| `validate_optical_conformity` | finished_product_quality | Confirm the declared prescription/order or protective/filter performance class and applicable standard; exclude nonconforming outputs from the reference flow. | `iso-21987-2017`; `iso-12312-1-2022`; `iso-16321-1-2021`; `eu-ppe-regulation-2016-425` |\n| `validate_unresolved_evidence` | readiness | Keep UUID-empty rows and range-evidence needs explicitly unresolved; do not promote a proxy UUID or a single published case value to final identity or range evidence. |  |\n\n"
@@ -1169,11 +1187,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43557
+              offset: 44355
               line: 620
               column: 1
             end:
-              offset: 43579
+              offset: 44377
               line: 620
               column: 23
           text: "## 9. Validation Rules"
@@ -1297,92 +1315,92 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 43652
+          offset: 44450
           line: 624
           column: 1
         end:
-          offset: 43921
+          offset: 44719
           line: 624
           column: 270
     - pointer: "/validation_rules/1"
       rule_id: "validate_unit_and_count"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 43922
+          offset: 44720
           line: 625
           column: 1
         end:
-          offset: 44169
+          offset: 44967
           line: 625
           column: 248
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 44170
+          offset: 44968
           line: 626
           column: 1
         end:
-          offset: 44466
+          offset: 45264
           line: 626
           column: 297
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 44467
+          offset: 45265
           line: 627
           column: 1
         end:
-          offset: 44764
+          offset: 45562
           line: 627
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 44765
+          offset: 45563
           line: 628
           column: 1
         end:
-          offset: 45043
+          offset: 45841
           line: 628
           column: 279
     - pointer: "/validation_rules/5"
       rule_id: "validate_optical_conformity"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 45044
+          offset: 45842
           line: 629
           column: 1
         end:
-          offset: 45354
+          offset: 46152
           line: 629
           column: 311
     - pointer: "/validation_rules/6"
       rule_id: "validate_unresolved_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 45355
+          offset: 46153
           line: 630
           column: 1
         end:
-          offset: 45573
+          offset: 46371
           line: 630
           column: 219
   diagnostics:
@@ -1424,14 +1442,14 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43557"
+      unit_id: "normative_44355"
       source_span:
         start:
-          offset: 43557
+          offset: 44355
           line: 620
           column: 1
         end:
-          offset: 43579
+          offset: 44377
           line: 620
           column: 23
 projection_metadata:
@@ -1441,5 +1459,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:de36bbe900213ffac6ca3d595764de37d459cbd7360ed4efb9ed35cdffd42099"
-  generated_content_sha256: "sha256:7ae44d222caf15e5339437a46077d7ec08fde7b132d99e70f52841c48d2b3f34"
+    sha256: "sha256:e550562f6bdab7e1a2c3fe1355c228db6a032996d26f2234640e45a5ae85fcef"
+  generated_content_sha256: "sha256:20a471758b840728f95f624542e381b3e8c1f307517f48255546eea81e44ee4e"

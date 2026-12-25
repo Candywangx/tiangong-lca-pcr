@@ -601,8 +601,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -627,6 +625,7 @@ sync_with: pcr.en-US.md
 | `calc_total_energy_intensity` | 场址电力和热能 | 采用有记录因子将各载能体换算为 MWh，汇总交付电力和热能，再除以以 hl 表示的成品体积。仅当设施和路线可比于引用的软饮料及加工果蔬果肉饮料或果蔬汁范围时才比较 0.01 至 0.035 MWh/hl；否则披露不可比性。 | 载能体数量；换算因子；成品汁体积 | MWh/hl 成品汁 | `eu-fdm-bat-2019` |
 | `calc_specific_wastewater` | 离开前景制造的废水 | 废水体积除以以 hl 表示的成品体积，不含单独排放的冷却水和雨水 | 各流废水体积；成品汁体积 | m3/hl 成品汁 | `eu-fdm-bat-2019` |
 | `calc_pollutant_load` | 场内处理后出水 | 各物质负荷等于流量比例浓度乘排放体积并进行单位换算 | 分析物浓度；出水体积 | 每参考产品的 kg 物质 | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

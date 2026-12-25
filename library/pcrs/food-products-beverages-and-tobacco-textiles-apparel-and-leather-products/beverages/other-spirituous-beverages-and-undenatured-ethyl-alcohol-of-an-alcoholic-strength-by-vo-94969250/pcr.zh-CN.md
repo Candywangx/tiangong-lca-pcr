@@ -1856,8 +1856,6 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。工序强度先按实际工序产量还原为总量，再折算至最终参考流。已按此基准计量的交换量不再折算。
-
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -1896,6 +1894,7 @@ sync_with: pcr.en-US.md
 | `packaging_component_mass` | 每个包装组件 | 组件质量 =（领用件数 − 未用退回件数）× 核实单件质量 | 件数；单件质量 | 每 1,000 kg 产品的组件 kg |  |
 | `maturation_alcohol_loss` | 熟成含酒精液体 | 乙醇损失 = 期初纯酒精质量 + 加入量 − 期末纯酒精质量 − 转移或取样纯酒精质量 | 质量、密度、ABV、转移、取样 | 排放到空气的乙醇 kg 及余量不确定性 | `eu-reg-2019-787` |
 | `batch_mass_balance` | 每个过程和总前景 | 闭合量 = 已核算产品 + 废物 + 基本流释放 + 期末库存 − 期初库存，并与实测投入比较；调查余量 | 全部投入、产出和库存记录 | 闭合率和无法解释的余量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

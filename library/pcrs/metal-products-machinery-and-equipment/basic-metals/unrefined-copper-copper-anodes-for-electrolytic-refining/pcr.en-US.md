@@ -401,7 +401,7 @@ Source basis — 1,000 kg net conforming anode copper.
 
 Measurement basis — measured net conforming anode mass leaving casting.
 
-For accepted cast anodes use `ac_anode_copper`. For fire-refined copper sold before anode casting use `fr_unrefined_copper_output`. Exclude internally returned rejects. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives.
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
 
 - Selected flow: Anode copper `23b431ee-f7a0-4788-b2e2-7361cd48d4ad`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
@@ -463,8 +463,6 @@ Source basis — per 1,000 kg net conforming anode copper.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
-For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Convert stage intensities to totals with actual stage output before scaling to the final reference. Do not rescale an exchange already on this basis.
-
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
@@ -487,6 +485,8 @@ For 1000 kg, use the attributable total divided by the corresponding qualifying 
 | `calc_casting_output` | `ac_anode_copper` | net conforming mass = gross cast mass - off-spec mass - closing work-in-process increase + opening work-in-process decrease | gross cast; rejected mass; inventory change | net conforming anode mass |  |
 | `calc_copper_reconciliation` | both processes | input copper = output copper + copper in residues + inventory change + quantified unaccounted difference | masses; assays; inventory | closure and unaccounted difference | `ec-jrc-nfm-bref-2017` |
 | `calc_water_balance` | casting cooling | boundary input = wastewater + evaporation + carry-out + inventory change + quantified unaccounted difference | make-up; discharge; evaporation; carry-out; inventory | water-balance closure |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For accepted cast anodes use `ac_anode_copper`. For fire-refined copper sold before anode casting use `fr_unrefined_copper_output`. Exclude internally returned rejects. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

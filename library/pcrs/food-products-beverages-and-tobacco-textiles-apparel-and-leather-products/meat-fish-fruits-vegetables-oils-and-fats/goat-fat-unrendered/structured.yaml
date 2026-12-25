@@ -932,6 +932,15 @@ dataset_production:
       output: "allocated burden by output plus reconciliation and sensitivity"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_species_and_tissue_identity
       applies_to: "All lots"
@@ -1042,7 +1051,7 @@ data_sources:
     used_for: "Completeness prompt for inventories of water, energy, raw materials, waste-water/waste-gas streams, wastes, and relevant process monitoring. Limitation: used only where applicable for process-inventory and monitoring completeness; legal scope thresholds, BAT-AELs, and performance values are not generalized or used as PCR defaults."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a1f2f055f2e97c3e0c1e29227dd34f570d07cb8868ba058b996f2605fe8bc638"
+  source_sha256: "sha256:51cf518be88a0a5e872647f1a1e1a5a2c18df1be49ce8d739c4097083c94dae4"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_7137"
@@ -1141,16 +1150,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49573"
+    - unit_id: "normative_49870"
       family: "validation"
       span:
         start:
-          offset: 49573
-          line: 666
+          offset: 49870
+          line: 665
           column: 1
         end:
-          offset: 52426
-          line: 680
+          offset: 52723
+          line: 679
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | The product-flow UUID shall be `40180a73-975d-407f-aa3e-63588b6bf076`, reference property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, reference unit kg, and reference amount 1 kg net product. |  |\n| `val_product_scope` | Product identity | Reject a data package when species is not goat or is mixed/unknown, anatomical tissue and attached non-fat material are undisclosed, or rendering/refining occurred before handover. | `unsd-cpc-3-0-structure-2025`; `codex-cxs-211-1999` |\n| `val_boundary_and_handover` | System boundary | Require the separation/start gate, post-mortem inspection/disposition, included cooling/freezing, packaging, storage, dispatch, contractual handover, and transport inclusion/exclusion to be explicit. | `codex-cxc-58-2005`; `eu-pef-2021-2279` |\n| `val_temperature_state` | Chilled or frozen lots | Require time-stamped temperature/state and storage/transit duration records at relevant gates. This validation checks record completeness against the declared specification and does not invent a universal temperature threshold. | `codex-cxc-58-2005` |\n| `val_mass_balance` | Each lot and reporting period | Require mass-balance reconciliation across product, co-products, waste, samples, drip/loss, and inventory change; flag unexplained residuals rather than forcing them into the reference product. |  |\n| `val_allocation` | Shared multi-output processes | Require direct attribution before allocation, complete output/disposition records, disclosed method/factors/period/geography, reconciliation, and sensitivity. Reject silent use of sheep or cattle parameters as generic goat-fat defaults. | `eu-pef-2021-2279` |\n| `val_inventory_completeness` | Foreground inventory | Require coverage or an explicit exclusion for water, energy, cleaning materials, packaging, waste water, wastes, refrigerants/direct emissions, storage, and included transport. FDM BAT values or legal thresholds are not conformance criteria for this PCR. | `eu-fdm-bat-2019-2031` |\n| `val_no_double_count` | Linked upstream and downstream datasets | When separated fat enters a later foreground process, require one upstream separation dataset and prevent recreation of its burdens; when rendering is modelled downstream, require a separate rendered-fat process and prevent merging it into this reference product. | `eu-pef-2021-2279`; `codex-cxs-211-1999` |\n| `val_quantitative_evidence` | Defaults, ranges, and proxies | Require each non-foreground quantitative constraint to have an applicable source and declared tissue/state/technology/geography basis. No goat-specific default range is supplied by this candidate; site records take precedence. |  |\n\n"
       headings:
@@ -1169,12 +1178,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49573
-              line: 666
+              offset: 49870
+              line: 665
               column: 1
             end:
-              offset: 49595
-              line: 666
+              offset: 49892
+              line: 665
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1336,119 +1345,119 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 49668
-          line: 670
+          offset: 49965
+          line: 669
           column: 1
         end:
-          offset: 49967
-          line: 670
+          offset: 50264
+          line: 669
           column: 300
     - pointer: "/validation_rules/1"
       rule_id: "val_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 49968
-          line: 671
+          offset: 50265
+          line: 670
           column: 1
         end:
-          offset: 50247
-          line: 671
+          offset: 50544
+          line: 670
           column: 280
     - pointer: "/validation_rules/2"
       rule_id: "val_boundary_and_handover"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 50248
-          line: 672
+          offset: 50545
+          line: 671
           column: 1
         end:
-          offset: 50541
-          line: 672
+          offset: 50838
+          line: 671
           column: 294
     - pointer: "/validation_rules/3"
       rule_id: "val_temperature_state"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 50542
-          line: 673
+          offset: 50839
+          line: 672
           column: 1
         end:
-          offset: 50846
-          line: 673
+          offset: 51143
+          line: 672
           column: 305
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 50847
-          line: 674
+          offset: 51144
+          line: 673
           column: 1
         end:
-          offset: 51100
-          line: 674
+          offset: 51397
+          line: 673
           column: 254
     - pointer: "/validation_rules/5"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 51101
-          line: 675
+          offset: 51398
+          line: 674
           column: 1
         end:
-          offset: 51413
-          line: 675
+          offset: 51710
+          line: 674
           column: 313
     - pointer: "/validation_rules/6"
       rule_id: "val_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 51414
-          line: 676
+          offset: 51711
+          line: 675
           column: 1
         end:
-          offset: 51751
-          line: 676
+          offset: 52048
+          line: 675
           column: 338
     - pointer: "/validation_rules/7"
       rule_id: "val_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 51752
-          line: 677
+          offset: 52049
+          line: 676
           column: 1
         end:
-          offset: 52128
-          line: 677
+          offset: 52425
+          line: 676
           column: 377
     - pointer: "/validation_rules/8"
       rule_id: "val_quantitative_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 52129
-          line: 678
+          offset: 52426
+          line: 677
           column: 1
         end:
-          offset: 52424
-          line: 678
+          offset: 52721
+          line: 677
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1489,15 +1498,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49573"
+      unit_id: "normative_49870"
       source_span:
         start:
-          offset: 49573
-          line: 666
+          offset: 49870
+          line: 665
           column: 1
         end:
-          offset: 49595
-          line: 666
+          offset: 49892
+          line: 665
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1506,5 +1515,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a1f2f055f2e97c3e0c1e29227dd34f570d07cb8868ba058b996f2605fe8bc638"
-  generated_content_sha256: "sha256:eacb08764278aa5a1cb62293e226ef598d39e19f6d0fac5a83a933498093e349"
+    sha256: "sha256:51cf518be88a0a5e872647f1a1e1a5a2c18df1be49ce8d739c4097083c94dae4"
+  generated_content_sha256: "sha256:ab6456a515648d9633fc7b52b40aba9452d8d1551a178db03cbd69944cefdcdb"

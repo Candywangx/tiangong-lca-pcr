@@ -750,6 +750,15 @@ dataset_production:
       output: "naphtha allocation factor"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and intermediate naphtha streams"
@@ -848,7 +857,7 @@ data_sources:
     used_for: "Functional unit and reference flow, completeness, multifunctionality hierarchy, allocation disclosure, data collection, representativeness, precision, and quality requirements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cd3f445e171753739ca45ff42ce09e995d0aa6bf079345f73932ae7717fbd773"
+  source_sha256: "sha256:6cb2fb57819ad4bf0779fa8cd204467da6499dd6e79d907f6bf024c99d70f8f1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6347"
@@ -947,16 +956,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44317"
+    - unit_id: "normative_44601"
       family: "validation"
       span:
         start:
-          offset: 44317
-          line: 520
+          offset: 44601
+          line: 519
           column: 1
         end:
-          offset: 46341
-          line: 531
+          offset: 46625
+          line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | The product flow UUID, Mass property UUID, Units of mass UUID, 1,000 kg reference amount, CPC boundary, grade, distillation range, treatment route, and custody-transfer point shall all be present and mutually consistent. | `unsd-cpc-3-2025` |\n| `validate_process_coverage` | foreground process map | Separation and final storage/loading shall be present; treatment shall be present whenever the declared product route includes stabilization, hydrotreating, sweetening, fraction adjustment, or specification blending. | `us-epa-ap42-refining-2015`; `eu-refinery-bat-2014` |\n| `validate_mass_balance` | each process and reporting period | Hydrocarbon inputs, outputs, recycle, inventory change, off-spec diversion, wastes, and unexplained imbalance shall be reconciled before normalization; unresolved material imbalance is an error. | `eu-pef-2021` |\n| `validate_allocation` | multifunctional refinery operations and shared utilities | The selected allocation hierarchy, driver, factor, co-product set, price period if applicable, and sensitivity result shall be disclosed and applied consistently; double counting recovered energy or internal transfers is an error. | `eu-pef-2021` |\n| `validate_direct_releases` | air, water, and waste inventory | Direct combustion and process emissions, flares, vents, fugitive leaks, storage/loading losses, final water releases, and treatment wastes shall be included by substance and destination or have a documented non-applicability determination. | `us-epa-ap42-refining-2015`; `us-epa-refinery-effluent-guidelines`; `eu-refinery-bat-2014` |\n| `validate_period_and_quality` | completed foreground dataset | All foreground records shall cover a consistent declared period; calibration, sampling, calculation, representativeness, completeness, and uncertainty evidence shall be retained and material gaps disclosed. | `eu-pef-2021` |\n\n"
       headings:
@@ -975,12 +984,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44317
-              line: 520
+              offset: 44601
+              line: 519
               column: 1
             end:
-              offset: 44339
-              line: 520
+              offset: 44623
+              line: 519
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1116,80 +1125,80 @@ normative_context:
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 44412
-          line: 524
+          offset: 44696
+          line: 523
           column: 1
         end:
-          offset: 44708
-          line: 524
+          offset: 44992
+          line: 523
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 44709
-          line: 525
+          offset: 44993
+          line: 524
           column: 1
         end:
-          offset: 45038
-          line: 525
+          offset: 45322
+          line: 524
           column: 330
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 45039
-          line: 526
+          offset: 45323
+          line: 525
           column: 1
         end:
-          offset: 45315
-          line: 526
+          offset: 45599
+          line: 525
           column: 277
     - pointer: "/validation_rules/3"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 45316
-          line: 527
+          offset: 45600
+          line: 526
           column: 1
         end:
-          offset: 45649
-          line: 527
+          offset: 45933
+          line: 526
           column: 334
     - pointer: "/validation_rules/4"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 45650
-          line: 528
+          offset: 45934
+          line: 527
           column: 1
         end:
-          offset: 46049
-          line: 528
+          offset: 46333
+          line: 527
           column: 400
     - pointer: "/validation_rules/5"
       rule_id: "validate_period_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 46050
-          line: 529
+          offset: 46334
+          line: 528
           column: 1
         end:
-          offset: 46339
-          line: 529
+          offset: 46623
+          line: 528
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1230,15 +1239,15 @@ normative_context:
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44317"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 44317
-          line: 520
+          offset: 44601
+          line: 519
           column: 1
         end:
-          offset: 44339
-          line: 520
+          offset: 44623
+          line: 519
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1247,5 +1256,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cd3f445e171753739ca45ff42ce09e995d0aa6bf079345f73932ae7717fbd773"
-  generated_content_sha256: "sha256:91e79330b70a17c399cfe23ac9a8626621b12e042397995c2953988ec298ef09"
+    sha256: "sha256:6cb2fb57819ad4bf0779fa8cd204467da6499dd6e79d907f6bf024c99d70f8f1"
+  generated_content_sha256: "sha256:49ab96f9a086b9e48f045e71a38bfcd1bc7c32521a54291b1c405d16fb3e689e"

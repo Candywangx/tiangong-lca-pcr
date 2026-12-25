@@ -320,7 +320,7 @@ process_inventory:
           flow_ref:
             uuid: "68b3d069-e54c-4940-bf73-0ecce68d5cef"
           property_unit: "Mass / kg"
-          description: "Record net output mass after final acceptance in the declared dry or fluid-filled shipping state. Measurement basis — measured accepted output mass normalized to exactly 1 kg reference product. Choose reference_engine_output for engines accepted at manufacture. If production-line testing is the last included acceptance step use reference_engine_test_output, excluding units still awaiting rework. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+          description: "Record net output mass after final acceptance in the declared dry or fluid-filled shipping state. Measurement basis — measured accepted output mass normalized to exactly 1 kg reference product. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
             expression: "1 kg"
             value_mode: "calculated_value"
@@ -702,6 +702,16 @@ dataset_production:
       source_ids:
         - us-epa-engine-test-cells
         - us-ecfr-40-cfr-1065-15
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Choose reference_engine_output for engines accepted at manufacture. If production-line testing is the last included acceptance step use reference_engine_test_output, excluding units still awaiting rework. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -779,7 +789,7 @@ data_sources:
     used_for: "Test fuel/work records, exhaust constituent list, emitted-mass measurement, and dynamometer test context"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7c1fc5c91ad0a70aca875fd3ee8dd8e20890252a4855fbd9690cdd49ee76b374"
+  source_sha256: "sha256:89cebea0a5f3a646f5d49b79de44b8331b3762dcf95dcf7ec40784e424b0f360"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5437"
@@ -830,15 +840,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25944"
+    - unit_id: "normative_25712"
       family: "allocation"
       span:
         start:
-          offset: 25944
+          offset: 25712
           line: 460
           column: 1
         end:
-          offset: 26905
+          offset: 26673
           line: 468
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | engine-family foreground operations | Avoid allocation by separately metering or recording engine-family material issues, machine energy, cleaning campaigns, assembly lines, test cells, rejects, and wastes. |  |\n| `allocation_rule_2` | shared utilities and support operations | When subdivision is impracticable, allocate shared burdens using a documented causal physical driver such as machine-hours, metered energy, cleaning-bath throughput, tested-engine hours, or accepted engine mass; economic allocation requires explicit justification. |  |\n| `allocation_rule_3` | scrap and rejected engines | Report scrap and treatment flows at the foreground boundary without an avoided-burden credit; model recycling or recovery consistently in the downstream treatment dataset and disclose any recycled-content convention. |  |\n\n"
@@ -858,11 +868,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25944
+              offset: 25712
               line: 460
               column: 1
             end:
-              offset: 25984
+              offset: 25752
               line: 460
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -878,16 +888,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34161"
+    - unit_id: "normative_34461"
       family: "validation"
       span:
         start:
-          offset: 34161
-          line: 503
+          offset: 34461
+          line: 504
           column: 1
         end:
-          offset: 35556
-          line: 513
+          offset: 35856
+          line: 514
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | product identity | Reject a data package unless the engine is spark-ignition, reciprocating piston, of a kind used for motor vehicles, and its declared total cylinder capacity is not greater than 1000 cm3. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_2` | reference flow | Require the exact reference-flow UUID, Mass property, kg unit, and every required qualifier; verify that net engine mass excludes undeclared transport packaging. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_3` | inventory accounting | Require each exchange to be atomic, tied to a process and direction, normalized to 1 kg accepted engine output, and reconciled against production, stock, return, and waste records. |  |\n| `validation_rule_4` | production-line test | If testing occurs, require tested-engine input/output identity, tested fraction, fuel and electricity records, and separately reported direct exhaust constituents without double counting aggregate and speciated hydrocarbons. | `us-epa-engine-test-cells`, `us-ecfr-40-cfr-1065-15` |\n| `validation_rule_5` | upstream representativeness | Require supplier/product state, geography, technology, time, and allocation disclosures for upstream datasets; unresolved UUID or range evidence remains an explicit review finding. |  |\n\n"
       headings:
@@ -906,12 +916,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34161
-              line: 503
+              offset: 34461
+              line: 504
               column: 1
             end:
-              offset: 34183
-              line: 503
+              offset: 34483
+              line: 504
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -969,106 +979,106 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_25944"
+      unit_id: "normative_25712"
       source_span:
         start:
-          offset: 26057
+          offset: 25825
           line: 464
           column: 1
         end:
-          offset: 26292
+          offset: 26060
           line: 464
           column: 236
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_25944"
+      unit_id: "normative_25712"
       source_span:
         start:
-          offset: 26293
+          offset: 26061
           line: 465
           column: 1
         end:
-          offset: 26628
+          offset: 26396
           line: 465
           column: 336
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_25944"
+      unit_id: "normative_25712"
       source_span:
         start:
-          offset: 26629
+          offset: 26397
           line: 466
           column: 1
         end:
-          offset: 26903
+          offset: 26671
           line: 466
           column: 275
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 34256
-          line: 507
+          offset: 34556
+          line: 508
           column: 1
         end:
-          offset: 34517
-          line: 507
+          offset: 34817
+          line: 508
           column: 262
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 34518
-          line: 508
+          offset: 34818
+          line: 509
           column: 1
         end:
-          offset: 34752
-          line: 508
+          offset: 35052
+          line: 509
           column: 235
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 34753
-          line: 509
+          offset: 35053
+          line: 510
           column: 1
         end:
-          offset: 34985
-          line: 509
+          offset: 35285
+          line: 510
           column: 233
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 34986
-          line: 510
+          offset: 35286
+          line: 511
           column: 1
         end:
-          offset: 35314
-          line: 510
+          offset: 35614
+          line: 511
           column: 329
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 35315
-          line: 511
+          offset: 35615
+          line: 512
           column: 1
         end:
-          offset: 35554
-          line: 511
+          offset: 35854
+          line: 512
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1097,27 +1107,27 @@ normative_context:
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25944"
+      unit_id: "normative_25712"
       source_span:
         start:
-          offset: 25944
+          offset: 25712
           line: 460
           column: 1
         end:
-          offset: 25984
+          offset: 25752
           line: 460
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34161"
+      unit_id: "normative_34461"
       source_span:
         start:
-          offset: 34161
-          line: 503
+          offset: 34461
+          line: 504
           column: 1
         end:
-          offset: 34183
-          line: 503
+          offset: 34483
+          line: 504
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1126,5 +1136,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7c1fc5c91ad0a70aca875fd3ee8dd8e20890252a4855fbd9690cdd49ee76b374"
-  generated_content_sha256: "sha256:3c7201e4238863d72ad5bbdb8e2d6513466d8681be449c1a4e13fc17ad9d4c4e"
+    sha256: "sha256:89cebea0a5f3a646f5d49b79de44b8331b3762dcf95dcf7ec40784e424b0f360"
+  generated_content_sha256: "sha256:df85cb1ae99032510f3593fc92a4d46d059d480aa6b05b89512780cd3e64352e"
