@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 活蜂质量 |
 | How well | 声明物种、生命阶段、蜂群角色组成、蜂群或蜂包单元、蜂王状态、群势、健康状态，以及活蜂质量或数量换算 |
 | How long or cycle | 一个声明的蜂群生产、分群、蜂王生产、蜂包生产或发运周期 |
-| reference_flow_link | `declared_transferred_live_bees` |
+| reference_flow_link | `healthy_live_bee_unit_for_dispatch` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -602,17 +602,21 @@ sync_with: pcr.en-US.md
 
 ###### 待发运健康活蜂单元（`healthy_live_bee_unit_for_dispatch`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+
+交接点计量依据为检查或处理后的实测质量或有文件支持的数量到质量换算。
 待发运健康活蜂单元是经过处理或检查的活蜂产品输出。
 
 - 选定流：蜜蜂 `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- 流属性/单位：Mass / kg live bee mass
-- 数量规则：检查或处理后的实测质量或有文件支持的数量到质量换算
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 原始采集或过程口径：health treatment process output
 
-- 归一化基准：每声明的参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_health_inspection_and_certification_records`
 - 数量范围：健康活蜂输出身份
@@ -621,7 +625,7 @@ sync_with: pcr.en-US.md
   - 上限：1
   - 单位：kg/kg health treatment process output
   - 基准：处理或检查后活蜂过程输出
-  - 基准类型：过程输出（`process_output`）
+  - 基准类型：参考流（`reference_flow`）
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
 
@@ -941,6 +945,7 @@ sync_with: pcr.en-US.md
 | calculate_dispatch_energy_co2 | dispatch energy fossil CO2 | 仅核算前景直接运营设备的化石燃料燃烧 CO2，再按合格产出归一化；外购电力及委外运输排放由相应上游数据承担，不得重复 | cp_dispatch_energy_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_colony_coproducts | co-products | 当前景边界内计入蜂蜜、蜂蜡、授粉服务、育王服务或其他共产品时，进行过程细分或分配 | cp_live_bee_colony_management_records; co-product records | allocation factors or subdivision rule | `fao-leap-guidelines` |
 | calculate_water_boundary | `water_for_feeding_and_handling`; `water_withdrawal_for_live_bee_management` | 按外购供水、直接建模取水、已链接现场供水及内部回用划分记录。环境取水归属实际节点一次；供方已覆盖取水不得再次作为前景资源投入。使用分水源原始取水记录并计入有记录的供水损失，不采用交付用水总量；回用单独记录。水源/供方覆盖不明须保留为证据缺口，不推定零取水。体积仅按有记录基准换算为质量，可归属数量归一化一次。 | `cp_feed_and_water_records`; 供方覆盖及水源记录 | 分开的供水产品、归属基本流取水及回用台账 | `ecoinvent-water-supply-2023` |
+| `calc_route_output` | 参考数量与路线选择 | 直接放行取 healthy_live_bee_unit_for_dispatch。含包装或交付时取交接点的 declared_transferred_live_bees。按称量或有记录的数量换算核对活蜂质量，扣除包装。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

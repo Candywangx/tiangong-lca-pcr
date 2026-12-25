@@ -33,7 +33,7 @@ Excluded products are natural honey, beeswax, propolis, royal jelly, venom, poll
 | How much | 1 kg live bee mass |
 | How well | declared species, life stage, caste mix, colony or package unit, queen status, colony strength, health status, and live-bee mass or count conversion |
 | How long or cycle | one declared colony production, split, queen production, package production, or dispatch cycle |
-| reference_flow_link | `declared_transferred_live_bees` |
+| reference_flow_link | `healthy_live_bee_unit_for_dispatch` |
 
 | Field | Value |
 | --- | --- |
@@ -602,17 +602,21 @@ Include direct emissions from treatment application only when the declared metho
 
 ###### Healthy live bee unit for dispatch (`healthy_live_bee_unit_for_dispatch`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+
+Gate measurement — measured mass or documented count-to-mass conversion after inspection or treatment.
 Healthy live bee unit for dispatch is the treated or inspected live-bee product output.
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- Flow property / unit: Mass / kg live bee mass
-- Amount rule: measured mass or documented count-to-mass conversion after inspection or treatment
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 Raw collection or process basis: health treatment process output
 
-- Normalization basis: per declared reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_health_inspection_and_certification_records`
 - Range: Healthy live-bee output identity
@@ -621,7 +625,7 @@ Raw collection or process basis: health treatment process output
   - Upper: 1
   - Unit: kg/kg health treatment process output
   - Basis: treated or inspected live-bee process output
-  - Basis kind: Process output (`process_output`)
+  - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `mass-balance-identity`
 
@@ -941,6 +945,7 @@ Preferred hierarchy:
 | calculate_dispatch_energy_co2 | dispatch energy fossil CO2 | Calculate fossil fuel combustion CO2 only for directly operated foreground equipment, then normalize to accepted output; purchased electricity and outsourced transport emissions belong to their linked upstream datasets and must not be duplicated | cp_dispatch_energy_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_colony_coproducts | co-products | subdivide or allocate burdens when honey, wax, pollination service, queen breeding service, or other co-products are credited inside the foreground boundary | cp_live_bee_colony_management_records; co-product records | allocation factors or subdivision rule | `fao-leap-guidelines` |
 | calculate_water_boundary | `water_for_feeding_and_handling`; `water_withdrawal_for_live_bee_management` | Partition water records by purchased supply, directly modelled abstraction, linked on-site supply and internal reuse. Assign environmental abstraction once to its actual node; supplier-covered extraction is not another foreground resource input. Use source-specific raw extraction records including documented supply losses, not total delivered use; keep reuse separate. Retain any missing source/provider coverage as an evidence gap, not zero abstraction. Convert volume to mass only on a documented basis and normalize attributable quantities once. | `cp_feed_and_water_records`; supplier coverage and source records | separate supplied product, assigned elementary abstraction and reuse ledgers | `ecoinvent-water-supply-2023` |
+| `calc_route_output` | Reference quantity and route selection | For direct release use healthy_live_bee_unit_for_dispatch. If packing or delivery is included use declared_transferred_live_bees at transfer. Reconcile live bee mass using weighing or the documented count conversion, excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

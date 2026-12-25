@@ -33,7 +33,7 @@ Excluded products are live horses, mules and hinnies, meat of equines, hides and
 | How much | 1 kg live weight |
 | How well | declared age class, sex, breed or type, intended use, health status, live-weight measurement basis, and production system |
 | How long or cycle | one animal rearing cycle from declared starting condition to transfer gate; herd maintenance period declared when breeding herd burdens are included |
-| reference_flow_link | `declared_transferred_live_ass` |
+| reference_flow_link | `marketable_live_ass_at_farm_gate` |
 
 | Field | Value |
 | --- | --- |
@@ -392,11 +392,15 @@ Raw collection or process basis: per kg live-weight output
 
 ###### Marketable live ass at farm gate (`marketable_live_ass_at_farm_gate`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+
+Gate measurement — measured live weight at declared gate.
 Marketable live ass at farm gate is the reference product output.
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- Flow property / unit: Mass / kg live weight
-- Amount rule: measured live weight at declared gate
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 Raw collection or process basis: PCR reference output
@@ -830,6 +834,7 @@ Preferred hierarchy:
 | calculate_energy_co2 | farm energy fossil CO2 | Calculate fossil fuel combustion CO2 only for directly operated foreground equipment, then normalize to accepted output; purchased electricity and outsourced transport emissions belong to their linked upstream datasets and must not be duplicated | cp_energy_records; cp_gate_handling_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_breeding_basis | breeding herd burdens | allocate breeding herd maintenance burdens to marketable live-ass output using documented herd output basis when breeding herd is inside scope | cp_stock_entry_records; cp_feed_and_forage_records; cp_live_weight_records | breeding-basis burden per kg live-weight output |  |
 | calculate_water_boundary | `drinking_and_husbandry_water`; `water_withdrawal_for_animal_production` | Partition water records by purchased supply, directly modelled abstraction, linked on-site supply and internal reuse. Assign environmental abstraction once to its actual node; supplier-covered extraction is not another foreground resource input. Use source-specific raw extraction records including documented supply losses, not total delivered use; keep reuse separate. Retain any missing source/provider coverage as an evidence gap, not zero abstraction. Convert volume to mass only on a documented basis and normalize attributable quantities once. | `cp_water_records`; supplier coverage and source records | separate supplied product, assigned elementary abstraction and reuse ledgers | `ecoinvent-water-supply-2023` |
+| `calc_route_output` | Reference quantity and route selection | Use marketable_live_ass_at_farm_gate for farm release. For included handling or delivery use declared_transferred_live_ass at transfer. Reconcile actual live weights at both gates. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

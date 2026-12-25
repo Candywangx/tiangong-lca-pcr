@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 活重 |
 | How well | 声明年龄组、性别、品种或类型、预期用途、健康状态、活重测量基础和生产系统 |
 | How long or cycle | 从声明起始条件到转移门的一个动物饲养周期；纳入繁育群负荷时单独声明群体维持期 |
-| reference_flow_link | `declared_transferred_live_ass` |
+| reference_flow_link | `marketable_live_ass_at_farm_gate` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -392,11 +392,15 @@ sync_with: pcr.en-US.md
 
 ###### 农场门商品活驴（`marketable_live_ass_at_farm_gate`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+
+交接点计量依据为声明门的实测活重。
 农场门商品活驴是参考产品输出。
 
 - 选定流：驴 `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- 流属性/单位：Mass / kg live weight
-- 数量规则：声明门的实测活重
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 原始采集或过程口径：PCR reference output
@@ -830,6 +834,7 @@ sync_with: pcr.en-US.md
 | calculate_energy_co2 | farm energy fossil CO2 | 仅核算前景直接运营设备的化石燃料燃烧 CO2，再按合格产出归一化；外购电力及委外运输排放由相应上游数据承担，不得重复 | cp_energy_records; cp_gate_handling_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_breeding_basis | breeding herd burdens | 当繁育群在范围内时，使用有文件支持的群体输出基础将繁育群维持负荷分配到商品活驴输出 | cp_stock_entry_records; cp_feed_and_forage_records; cp_live_weight_records | breeding-basis burden per kg live-weight output |  |
 | calculate_water_boundary | `drinking_and_husbandry_water`; `water_withdrawal_for_animal_production` | 按外购供水、直接建模取水、已链接现场供水及内部回用划分记录。环境取水归属实际节点一次；供方已覆盖取水不得再次作为前景资源投入。使用分水源原始取水记录并计入有记录的供水损失，不采用交付用水总量；回用单独记录。水源/供方覆盖不明须保留为证据缺口，不推定零取水。体积仅按有记录基准换算为质量，可归属数量归一化一次。 | `cp_water_records`; 供方覆盖及水源记录 | 分开的供水产品、归属基本流取水及回用台账 | `ecoinvent-water-supply-2023` |
+| `calc_route_output` | 参考数量与路线选择 | 农场门放行取 marketable_live_ass_at_farm_gate。含场内交接处理或交付时取交接点的 declared_transferred_live_ass，并核对两端实测活重。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 
