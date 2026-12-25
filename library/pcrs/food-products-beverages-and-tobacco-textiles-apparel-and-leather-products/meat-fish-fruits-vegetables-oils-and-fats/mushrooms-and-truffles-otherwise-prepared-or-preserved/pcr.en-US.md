@@ -35,7 +35,7 @@ Products preserved by vinegar or acetic acid, simply frozen or simply boiled or 
 | How much | 1 kg net product, including edible packing medium or formulation sold as part of the product and excluding primary packaging |
 | How well | Meets the declared species, style, formulation, preservation route, storage regime, food-safety release criteria, and applicable quality specification |
 | How long or cycle | Maintains the declared product specification from factory release through the producer-declared shelf-life period under the declared storage conditions |
-| reference_flow_link | `reference_product_output` |
+| reference_flow_link | `thermal_reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -88,7 +88,6 @@ When constructing a foreground data package, every required qualifier shall be d
 | `thermal_container` | Filling, hermetic sealing, and thermal stabilization | conditional | Include only when route code is `thermal_container` | Mutually exclusive preservation route | kg net saleable reference product |
 | `fermented_non_acetic` | Non-acetic fermentation and finishing | conditional | Include only when route code is `fermented_non_acetic` | Mutually exclusive preservation route | kg net saleable reference product |
 | `other_prepared` | Other substantive cooking or formulation and packing | conditional | Include only when route code is `other_prepared` and neither preceding route definition applies | Mutually exclusive preparation route | kg net saleable reference product |
-| `reference_release` | Factory-gate reporting for the selected route | required | Only the selected route supplies accepted product | Accounting only, no additional operation | 1 kg net saleable product |
 
 ### Process: Receiving, sorting, cleaning, and size preparation (`preprocessing`)
 
@@ -268,11 +267,13 @@ Electricity and thermal carriers for filling, sealing, retorting or equivalent h
 
 ###### Saleable thermal-route product (`thermal_reference_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 The route output uses the exact generic CPC-classified flow and is counted only for accepted saleable units.
 
 - Selected flow: Mushrooms and truffles, otherwise prepared or preserved `a73856a4-8862-40be-b505-65863a6cfb66`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net product mass excluding packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -391,7 +392,7 @@ The route output uses the exact generic CPC-classified flow and is counted only 
 
 - Selected flow: Mushrooms and truffles, otherwise prepared or preserved `a73856a4-8862-40be-b505-65863a6cfb66`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net product mass excluding packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -509,7 +510,7 @@ The route output uses the exact generic CPC-classified flow and is counted only 
 
 - Selected flow: Mushrooms and truffles, otherwise prepared or preserved `a73856a4-8862-40be-b505-65863a6cfb66`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net product mass excluding packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -550,44 +551,6 @@ Direct combustion and refrigerant emissions are reported substance by substance 
 - Collection protocol: `cp_other_energy`
 - Sources: `eu-pef-2021`
 
-### Process: Factory-gate reporting for the selected route (`reference_release`)
-
-This accounting step adds no processing, packaging, energy use or loss.
-
-#### Inputs
-
-##### Product flows
-
-###### Internal transfer from the selected route (`selected_route_transfer`)
-
-Transfer only the measured net saleable output of the selected route after normalization. Omit the other two routes. Cancel the route output against this input on aggregation.
-
-- Selected flow: Mushrooms and truffles, otherwise prepared or preserved `a73856a4-8862-40be-b505-65863a6cfb66`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
-#### Outputs
-
-##### Product flows
-
-###### Net product at factory gate (`reference_product_output`)
-
-Report the same product once at the gate using the net mass defined in Section 4.
-
-- Selected flow: Mushrooms and truffles, otherwise prepared or preserved `a73856a4-8862-40be-b505-65863a6cfb66`
-- Flow property / unit: Mass / kg
-- Amount rule: 1 kg
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg reference flow
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-
 ## 7. Allocation and Co-product Handling
 
 | rule_id | Applies to | Rule | source_ids |
@@ -620,6 +583,7 @@ Report the same product once at the gate using the net mass defined in Section 4
 | `calc_preprocessing_transfer` | Common preprocessing | route-attributed preprocessing amount = total preprocessing amount × measured intermediate mass transferred to selected route / total prepared intermediate mass; use a more causal measured driver when documented | common preprocessing records; route transfer masses | preprocessing inventory assigned to selected route | `eu-pef-2021` |
 | `calc_route_mass_balance` | Each selected route | mass balance difference = total measured mass inputs − saleable net product − separately measured co-products − separately measured wastes; investigate rather than silently allocate an unexplained material difference | batch material, product, co-product, and waste masses on consistent wet-mass basis | disclosed reconciliation difference and completeness flag | `eu-pef-2021` |
 | `calc_direct_emissions` | Onsite fuel and refrigerant use | emission by substance = collected activity × documented applicable factor, with oxidation, density, and unit conversions retained; use direct measurements where available | fuel by carrier; refrigerant makeup; measured emission; factor and conversion records | kg substance-specific elementary flow per kg reference product | `eu-pef-2021` |
+| `calc_route_output` | Reference quantity and route selection | Select thermal_reference_product for thermal_container, fermentation_reference_product for fermented_non_acetic or other_reference_product for other_prepared. Use the measured net mass including edible packing medium and excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

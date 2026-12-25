@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product, including edible packing medium or formulation sold as part of the product and excluding primary packaging"
   how_well: "Meets the declared species, style, formulation, preservation route, storage regime, food-safety release criteria, and applicable quality specification"
   how_long_or_cycle: "Maintains the declared product specification from factory release through the producer-declared shelf-life period under the declared storage conditions"
-  reference_flow_link: "reference_product_output"
+  reference_flow_link: "thermal_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -132,12 +132,6 @@ process_map:
     inclusion_condition: "Include only when route code is other_prepared and neither preceding route definition applies"
     role: "Mutually exclusive preparation route"
     quantitative_reference: "kg net saleable reference product"
-  - id: reference_release
-    name: "Factory-gate reporting for the selected route"
-    inclusion: "required"
-    inclusion_condition: "Only the selected route supplies accepted product"
-    role: "Accounting only, no additional operation"
-    quantitative_reference: "1 kg net saleable product"
 process_inventory:
   - id: preprocessing
     label: "Receiving, sorting, cleaning, and size preparation"
@@ -355,9 +349,9 @@ process_inventory:
           flow_ref:
             uuid: "a73856a4-8862-40be-b505-65863a6cfb66"
           property_unit: "Mass / kg"
-          description: "The route output uses the exact generic CPC-classified flow and is counted only for accepted saleable units."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. The route output uses the exact generic CPC-classified flow and is counted only for accepted saleable units."
           amount:
-            expression: "measured net product mass excluding packaging"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -500,7 +494,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The route output uses the exact generic CPC-classified flow and is counted only for accepted saleable units."
           amount:
-            expression: "measured net product mass excluding packaging"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -642,7 +636,7 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The route output uses the exact generic CPC-classified flow and is counted only for accepted saleable units."
           amount:
-            expression: "measured net product mass excluding packaging"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -692,58 +686,6 @@ process_inventory:
               source_ids:
                 - eu-pef-2021
             ranges: []
-  - id: reference_release
-    label: "Factory-gate reporting for the selected route"
-    inputs:
-      product:
-        - row_id: selected_route_transfer
-          role: "Internal transfer from the selected route"
-          name: "Mushrooms and truffles, otherwise prepared or preserved"
-          flow_type: "product"
-          flow_ref:
-            uuid: "a73856a4-8862-40be-b505-65863a6cfb66"
-          property_unit: "Mass / kg"
-          description: "Transfer only the measured net saleable output of the selected route after normalization. Omit the other two routes. Cancel the route output against this input on aggregation."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
-    outputs:
-      product:
-        - row_id: reference_product_output
-          role: "Net product at factory gate"
-          name: "Mushrooms and truffles, otherwise prepared or preserved"
-          flow_type: "product"
-          flow_ref:
-            uuid: "a73856a4-8862-40be-b505-65863a6cfb66"
-          property_unit: "Mass / kg"
-          description: "Report the same product once at the gate using the net mass defined in Section 4."
-          amount:
-            expression: "1 kg"
-            value_mode: "fixed_value"
-            specificity: "not_applicable"
-            basis:
-              text: "per 1 kg reference flow"
-              kind: "reference_flow"
-            evidence:
-              kind: "identity_reference"
-              source_ids: []
-            ranges: []
-      waste:
-        []
-      elementary:
-        []
 allocation_rules:
   - rule_id: allocation_avoid
     applies_to: "Shared and multifunctional foreground operations"
@@ -907,6 +849,16 @@ dataset_production:
       output: "kg substance-specific elementary flow per kg reference product"
       source_ids:
         - eu-pef-2021
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select thermal_reference_product for thermal_container, fermentation_reference_product for fermented_non_acetic or other_reference_product for other_prepared. Use the measured net mass including edible packing medium and excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and route"
@@ -996,18 +948,18 @@ data_sources:
     used_for: "Functional unit, system boundary, company-specific inventory, allocation hierarchy, data quality, modelling, and disclosure rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c106b4c296faffc1d7d02622baa1da5f0a10686f5d50820ab3b43a67c1590c0f"
+  source_sha256: "sha256:ccccbe7a52219d285bbe60d13ba066aec61d0e91222b0910494d3141e65e328e"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6672"
+    - unit_id: "normative_6673"
       family: "system_boundary"
       span:
         start:
-          offset: 6672
+          offset: 6673
           line: 61
           column: 1
         end:
-          offset: 9639
+          offset: 9640
           line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Edible mushrooms or truffles received at the processing facility, with species, origin type, incoming preservation state, moisture or solids basis when available, supplier, geography, and transport hand-off declared |\n| starting_condition_role | `processing_gate_input` |\n| product_classification_scope | CPC 3.0 subclass 21397 as a classification reference; canonical PCR scope remains the semantic product boundary stated in Sections 1 and 2 |\n| recursive_input_rule | If an input is already a product in this same PCR category, record it once as a direct technosphere input with its upstream dataset and declared preparation state; do not recursively re-expand its production inside this foreground package |\n| upstream_dataset_requirement | Use representative upstream datasets for mushrooms or truffles, ingredients, packing media, packaging materials, electricity, fuels, water supply, and inbound transport, preserving geography, technology, temporal period, and supplier specificity where available |\n| disclosure | Declare route code and precedence decision; species and origin; incoming material state; processing and preservation mechanism; edible packing medium; container; storage regime; shelf life; excluded stages; data gaps; proxies; co-products; and allocation decisions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground production | Include receiving, sorting, cleaning, trimming, route-specific preparation or preservation, filling or formulation, container handling, stabilization, cooling where applicable, and treatment or transfer of foreground wastes through the processing facility gate. Represent cultivation, ingredients, utilities, packaging production, and inbound transport as upstream inputs. | `eu-pef-2021`; `codex-cxs-38-1981`; `codex-cxs-297-2009` |\n| `boundary_route_exclusivity` | Route selection | Select exactly one route process. Never model the three route processes as consecutive or simultaneous steps for one reference flow. A batch using lactic fermentation remains `fermented_non_acetic` even when it receives declared post-fermentation stabilization; hermetically sealed heat-stable non-fermented product is `thermal_container`. | `codex-cxs-38-1981`; `codex-cxs-297-2009` |\n| `boundary_classification_exclusions` | Product eligibility | Exclude vinegar- or acetic-acid-preserved mushrooms, simple frozen or dried products, provisional preserves, extracts or concentrates, homogenized vegetable preparations, and complete dishes or meals. | `unsd-cpc-3-0`; `codex-cxs-38-1981` |\n| `boundary_capital_goods` | Equipment and infrastructure | Exclude capital goods from the foreground inventory unless required by the goal and scope or shown material in screening; disclose the decision consistently for all compared scenarios. | `eu-pef-2021` |\n\n"
@@ -1027,11 +979,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6672
+              offset: 6673
               line: 61
               column: 1
             end:
-              offset: 6693
+              offset: 6694
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -1047,16 +999,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32249"
+    - unit_id: "normative_30562"
       family: "allocation"
       span:
         start:
-          offset: 32249
-          line: 591
+          offset: 30562
+          line: 554
           column: 1
         end:
-          offset: 33623
-          line: 600
+          offset: 31936
+          line: 563
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared and multifunctional foreground operations | First avoid allocation through batch, line, time, meter, or recipe subdivision. Keep route-specific operations separate and assign common preprocessing to the selected route using measured batch transfers. | `eu-pef-2021` |\n| `allocation_co_products` | Saleable co-products other than the reference product | Where subdivision is not possible, apply a documented physical relationship that reflects the causal use of the process. If no defensible physical relationship exists, use economic allocation with contemporaneous factory-gate prices and test sensitivity. | `eu-pef-2021` |\n| `allocation_wastes` | Residues and waste treatment | Do not assign avoided burdens to residues merely because they leave the site. Record their treatment or recovery route and apply any substitution or recycling model only in the downstream study with the method, quality, and displaced product disclosed. | `eu-pef-2021` |\n| `allocation_packing_medium` | Edible packing medium and recipe ingredients | Treat edible medium sold with the product as part of the reference product mass, not as a co-product. Packaging remains a separate input and is excluded from reference mass. | `codex-cxs-297-2009` |\n\n"
       headings:
@@ -1075,12 +1027,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32249
-              line: 591
+              offset: 30562
+              line: 554
               column: 1
             end:
-              offset: 32289
-              line: 591
+              offset: 30602
+              line: 554
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1095,16 +1047,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44696"
+    - unit_id: "normative_43548"
       family: "validation"
       span:
         start:
-          offset: 44696
-          line: 635
+          offset: 43548
+          line: 599
           column: 1
         end:
-          offset: 46651
-          line: 647
+          offset: 45503
+          line: 611
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require the product-flow UUID `a73856a4-8862-40be-b505-65863a6cfb66`, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and reference unit kg. |  |\n| `validate_scope` | Product eligibility | Reject fresh, simply frozen, dried, vinegar- or acetic-acid-preserved, provisionally preserved, extract or concentrate, homogenized, or complete-meal products. | `unsd-cpc-3-0`; `codex-cxs-38-1981` |\n| `validate_route` | Route processes | Require exactly one of `thermal_container`, `fermented_non_acetic`, or `other_prepared` to produce the reference flow. Reject a dataset that sums alternative routes or lacks the route precedence decision. | `codex-cxs-38-1981`; `codex-cxs-297-2009` |\n| `validate_reference_mass` | Quantitative reference | Require 1 kg accepted net product excluding packaging and including edible medium or formulation sold as product; require the edible-medium share and net-content basis. | `codex-cxs-297-2009` |\n| `validate_inventory` | Foreground completeness | Require incoming fungi or truffles, ingredients and media, packaging, water where used, carrier-specific energy, saleable output, residues, wastewater where generated, rejects, and applicable direct emissions; require consistent period and mass basis. | `eu-pef-2021` |\n| `validate_mass_balance` | Material inventory | Require a documented route mass balance and investigation of unexplained difference; do not accept silent balancing through an unspecified waste flow. | `eu-pef-2021` |\n| `validate_data_quality` | Dataset production | Require temporal coverage, site and technology representation, calibration or reconciliation evidence, upstream dataset metadata, proxy disclosure, and replacement triggers for every `reasoned_estimate`. | `eu-pef-2021` |\n\n"
       headings:
@@ -1123,12 +1075,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44696
-              line: 635
+              offset: 43548
+              line: 599
               column: 1
             end:
-              offset: 44718
-              line: 635
+              offset: 43570
+              line: 599
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1147,246 +1099,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 8148
+          offset: 8149
           line: 76
           column: 1
         end:
-          offset: 8633
+          offset: 8634
           line: 76
           column: 486
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 8634
+          offset: 8635
           line: 77
           column: 1
         end:
-          offset: 9070
+          offset: 9071
           line: 77
           column: 437
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_classification_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 9071
+          offset: 9072
           line: 78
           column: 1
         end:
-          offset: 9374
+          offset: 9375
           line: 78
           column: 304
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 9375
+          offset: 9376
           line: 79
           column: 1
         end:
-          offset: 9637
+          offset: 9638
           line: 79
           column: 263
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32249"
+      unit_id: "normative_30562"
       source_span:
         start:
-          offset: 32362
-          line: 595
+          offset: 30675
+          line: 558
           column: 1
         end:
-          offset: 32659
-          line: 595
+          offset: 30972
+          line: 558
           column: 298
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_co_products"
       identity_kind: "explicit"
-      unit_id: "normative_32249"
+      unit_id: "normative_30562"
       source_span:
         start:
-          offset: 32660
-          line: 596
+          offset: 30973
+          line: 559
           column: 1
         end:
-          offset: 33017
-          line: 596
+          offset: 31330
+          line: 559
           column: 358
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_wastes"
       identity_kind: "explicit"
-      unit_id: "normative_32249"
+      unit_id: "normative_30562"
       source_span:
         start:
-          offset: 33018
-          line: 597
+          offset: 31331
+          line: 560
           column: 1
         end:
-          offset: 33343
-          line: 597
+          offset: 31656
+          line: 560
           column: 326
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_packing_medium"
       identity_kind: "explicit"
-      unit_id: "normative_32249"
+      unit_id: "normative_30562"
       source_span:
         start:
-          offset: 33344
-          line: 598
+          offset: 31657
+          line: 561
           column: 1
         end:
-          offset: 33621
-          line: 598
+          offset: 31934
+          line: 561
           column: 278
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 44791
-          line: 639
+          offset: 43643
+          line: 603
           column: 1
         end:
-          offset: 45057
-          line: 639
+          offset: 43909
+          line: 603
           column: 267
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 45058
-          line: 640
+          offset: 43910
+          line: 604
           column: 1
         end:
-          offset: 45300
-          line: 640
+          offset: 44152
+          line: 604
           column: 243
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 45301
-          line: 641
+          offset: 44153
+          line: 605
           column: 1
         end:
-          offset: 45590
-          line: 641
+          offset: 44442
+          line: 605
           column: 290
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 45591
-          line: 642
+          offset: 44443
+          line: 606
           column: 1
         end:
-          offset: 45839
-          line: 642
+          offset: 44691
+          line: 606
           column: 249
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 45840
-          line: 643
+          offset: 44692
+          line: 607
           column: 1
         end:
-          offset: 46160
-          line: 643
+          offset: 45012
+          line: 607
           column: 321
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 46161
-          line: 644
+          offset: 45013
+          line: 608
           column: 1
         end:
-          offset: 46378
-          line: 644
+          offset: 45230
+          line: 608
           column: 218
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 46379
-          line: 645
+          offset: 45231
+          line: 609
           column: 1
         end:
-          offset: 46649
-          line: 645
+          offset: 45501
+          line: 609
           column: 271
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 6672
+          offset: 6673
           line: 61
           column: 1
         end:
-          offset: 6693
+          offset: 6694
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6672"
+      unit_id: "normative_6673"
       source_span:
         start:
-          offset: 6721
+          offset: 6722
           line: 65
           column: 1
         end:
-          offset: 8075
+          offset: 8076
           line: 72
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32249"
+      unit_id: "normative_30562"
       source_span:
         start:
-          offset: 32249
-          line: 591
+          offset: 30562
+          line: 554
           column: 1
         end:
-          offset: 32289
-          line: 591
+          offset: 30602
+          line: 554
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44696"
+      unit_id: "normative_43548"
       source_span:
         start:
-          offset: 44696
-          line: 635
+          offset: 43548
+          line: 599
           column: 1
         end:
-          offset: 44718
-          line: 635
+          offset: 43570
+          line: 599
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1395,5 +1347,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c106b4c296faffc1d7d02622baa1da5f0a10686f5d50820ab3b43a67c1590c0f"
-  generated_content_sha256: "sha256:ab01b06d442957ab2dbe6c7a4bb6375f14add2e242e6947fc1af26f0fbb1ad44"
+    sha256: "sha256:ccccbe7a52219d285bbe60d13ba066aec61d0e91222b0910494d3141e65e328e"
+  generated_content_sha256: "sha256:e44ad7780c7b3d1b400803681854ab9513fab783e0ec708d33c07baf82929d7b"
