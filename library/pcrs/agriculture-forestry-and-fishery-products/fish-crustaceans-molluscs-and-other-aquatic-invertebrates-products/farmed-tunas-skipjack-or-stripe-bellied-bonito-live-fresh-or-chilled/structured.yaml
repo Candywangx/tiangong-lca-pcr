@@ -1006,7 +1006,25 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Track each material by lot, quantity, reason and destination. Include only waste leaving this process. Exclude internal reuse and separately marketed products. Final handling residue QA guardrail (QA guardrail (qa_guardrail)) applies to the group only. Check 0 to 1 kg residue/kg marketable product on the following basis — broad reject, bleed-water solids, packaging waste, and residue check (Reference flow (reference_flow)). Evidence comes from Reasoned estimate (reasoned_estimate). Keep unlike units separate and do not assign the group range to each exchange. Source basis — per 1,000 kg marketable reference product."
           amount:
-            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and shell residues separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            expression: "Weigh discarded biomass by fraction. Keep rejects, mortalities, trimmings and viscera separate where applicable. Retain counts and reconcile handling losses without counting marketed by-products."
+            value_mode: "foreground_record"
+            specificity: "site_specific"
+            basis:
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
+            evidence:
+              kind: "collected_record"
+              collection_protocol_id: cp_mortality_residue_and_escape_records
+              source_ids: []
+            ranges: []
+        - row_id: packout_wastewater_transfer
+          role: "Packout wastewater sent for treatment"
+          name: "Packout wastewater sent for treatment"
+          flow_type: "waste"
+          property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
+          description: "Include collected bleed water and wash water only when transferred to treatment. Record the receiving route and date. Count a combined transfer once. Do not count retained solids again as discarded biomass. Source basis — per 1,000 kg marketable reference product."
+          amount:
+            expression: "Meter the liquid volume delivered by lot, excluding reuse. Record direct releases separately by substance and receiving compartment. Convert m3 to kg only with measured density of the same stream at handover."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -1282,7 +1300,7 @@ dataset_production:
       process_id: "stock_capture_hatchery_transfer_and_stocking_growout_fattening_and_husbandry_harvest_live_holding_chilling_and_packout"
       flow_role: "mortalities, rejected stock, residue, uneaten feed, sludge, escapes, wastewater"
       record_type: "mortality log, escape report, residue log, wastewater record, disposal note"
-      raw_fields: "date, species, count, mass, cause, cage or tank, fate, disposal route, recovery route, escape count, corrective action, receiving environment"
+      raw_fields: "date, species, count, mass, cause, cage or tank, fate, disposal route, recovery route, escape count, corrective action, receiving environment, lot, handover point, transferred wastewater volume, recipient, density if converted"
       collection_method: "daily husbandry records, incident reports, waste tickets, and treatment records. sum and classify by fate; reconcile stock balance and product mass; normalize to reference output"
       unit: "kg, item, m3, date"
       frequency: "each event and monthly reconciliation"
@@ -1507,7 +1525,7 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fa8159d39ec3797bd21fa668e77b36937c1296f910ca6b8b9f6756726c552fe4"
+  source_sha256: "sha256:ebf6b43c6b20e287a89fff9550d8b98f577971fba2245bcd8dddb2f2d37558d6"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_11136"
@@ -1558,16 +1576,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62382"
+    - unit_id: "normative_63391"
       family: "allocation"
       span:
         start:
-          offset: 62382
-          line: 906
+          offset: 63391
+          line: 922
           column: 1
         end:
-          offset: 64262
-          line: 915
+          offset: 65271
+          line: 931
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled farmed tuna output | Treat the declared reference product as the single reference product unless roe, offal, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `capture_based_stock_boundary` | capture-based aquaculture routes | Do not allocate away wild stock capture, transfer losses, or mortality by excluding them from the foreground package. Assign them to the aquaculture product unless a reviewed upstream wild-stock dataset and allocation rule are declared. | stock capture or purchase records, transfer loss, accepted stocked biomass, discarded or dead stock, and permit evidence | `fao-capture-based-aquaculture-guidelines-2011` |\n| `shared_site_and_cage_allocation` | multi-species, multi-lot, or shared-service farms | Allocate shared electricity, vessel fuel, oxygen, site service, net cleaning, and holding infrastructure by measured meter, batch log, biomass-time, cage-time, or another declared physical driver before economic allocation. | meters, service logs, cage or tank occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n| `packaging_and_delivery_allocation` | mixed-product packing or delivery | Allocate packaging, ice, live-holding, refrigeration, and delivery loads by measured product mass, package count, pallet, trip, temperature-control zone, or tonne-km as applicable. | dispatch records, package counts, load mass, distance, temperature condition, and return logistics | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -1586,12 +1604,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62382
-              line: 906
+              offset: 63391
+              line: 922
               column: 1
             end:
-              offset: 62422
-              line: 906
+              offset: 63431
+              line: 922
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1606,16 +1624,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_77468"
+    - unit_id: "normative_78562"
       family: "validation"
       span:
         start:
-          offset: 77468
-          line: 953
+          offset: 78562
+          line: 969
           column: 1
         end:
-          offset: 79146
-          line: 965
+          offset: 80240
+          line: 981
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `2d170776-6886-4a54-9341-ee064d0f182a` unless a more specific Tiangong farmed tuna-category product flow is documented. | error | Reference flow must use the farmed tunas, skipjack, or stripe-bellied bonito product identity or document a reviewed replacement. |\n| `val_not_wild_only` | Dataset has controlled aquaculture, ranching, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under the wild tuna PCR, not this farmed product PCR. |\n| `val_capture_based_stock_trace` | Capture-based routes include capture or supplier origin, permit or legal evidence, transfer, stocking, mortality, and harvest reconciliation. | error | Capture-based aquaculture route is missing required stock traceability evidence. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, gutted, bled, drained, ice-excluded, or another stated product basis. | error | Product mass basis is missing or ambiguous. |\n| `val_feed_bait_basis` | Feed or bait rows distinguish dry, wet, fresh, frozen, live, thawed, medicated, or declared feed basis. | warning | Feed or bait basis should be declared before comparing or normalizing inputs. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -1634,12 +1652,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 77468
-              line: 953
+              offset: 78562
+              line: 969
               column: 1
             end:
-              offset: 77490
-              line: 953
+              offset: 78584
+              line: 969
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1723,145 +1741,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62382"
+      unit_id: "normative_63391"
       source_span:
         start:
-          offset: 62519
-          line: 910
+          offset: 63528
+          line: 926
           column: 1
         end:
-          offset: 62955
-          line: 910
+          offset: 63964
+          line: 926
           column: 437
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62382"
+      unit_id: "normative_63391"
       source_span:
         start:
-          offset: 62956
-          line: 911
+          offset: 63965
+          line: 927
           column: 1
         end:
-          offset: 63437
-          line: 911
+          offset: 64446
+          line: 927
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62382"
+      unit_id: "normative_63391"
       source_span:
         start:
-          offset: 63438
-          line: 912
+          offset: 64447
+          line: 928
           column: 1
         end:
-          offset: 63878
-          line: 912
+          offset: 64887
+          line: 928
           column: 441
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62382"
+      unit_id: "normative_63391"
       source_span:
         start:
-          offset: 63879
-          line: 913
+          offset: 64888
+          line: 929
           column: 1
         end:
-          offset: 64260
-          line: 913
+          offset: 65269
+          line: 929
           column: 382
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 77566
-          line: 957
+          offset: 78660
+          line: 973
           column: 1
         end:
-          offset: 77892
-          line: 957
+          offset: 78986
+          line: 973
           column: 327
     - pointer: "/validation_rules/1"
       rule_id: "val_not_wild_only"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 77893
-          line: 958
+          offset: 78987
+          line: 974
           column: 1
         end:
-          offset: 78123
-          line: 958
+          offset: 79217
+          line: 974
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_capture_based_stock_trace"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 78124
-          line: 959
+          offset: 79218
+          line: 975
           column: 1
         end:
-          offset: 78394
-          line: 959
+          offset: 79488
+          line: 975
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 78395
-          line: 960
+          offset: 79489
+          line: 976
           column: 1
         end:
-          offset: 78597
-          line: 960
+          offset: 79691
+          line: 976
           column: 203
     - pointer: "/validation_rules/4"
       rule_id: "val_feed_bait_basis"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 78598
-          line: 961
+          offset: 79692
+          line: 977
           column: 1
         end:
-          offset: 78819
-          line: 961
+          offset: 79913
+          line: 977
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 78820
-          line: 962
+          offset: 79914
+          line: 978
           column: 1
         end:
-          offset: 78967
-          line: 962
+          offset: 80061
+          line: 978
           column: 148
     - pointer: "/validation_rules/6"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 78968
-          line: 963
+          offset: 80062
+          line: 979
           column: 1
         end:
-          offset: 79144
-          line: 963
+          offset: 80238
+          line: 979
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1890,27 +1908,27 @@ normative_context:
           column: 619
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62382"
+      unit_id: "normative_63391"
       source_span:
         start:
-          offset: 62382
-          line: 906
+          offset: 63391
+          line: 922
           column: 1
         end:
-          offset: 62422
-          line: 906
+          offset: 63431
+          line: 922
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_77468"
+      unit_id: "normative_78562"
       source_span:
         start:
-          offset: 77468
-          line: 953
+          offset: 78562
+          line: 969
           column: 1
         end:
-          offset: 77490
-          line: 953
+          offset: 78584
+          line: 969
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1919,5 +1937,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fa8159d39ec3797bd21fa668e77b36937c1296f910ca6b8b9f6756726c552fe4"
-  generated_content_sha256: "sha256:c4e4605a4652acab4af7cb4a8f428360e8ee5513122cb146d1a9e745fda39a9e"
+    sha256: "sha256:ebf6b43c6b20e287a89fff9550d8b98f577971fba2245bcd8dddb2f2d37558d6"
+  generated_content_sha256: "sha256:e58113ce00f71209baa85cec478f9d3358f18e1a1de3541f92ae926b489453a5"

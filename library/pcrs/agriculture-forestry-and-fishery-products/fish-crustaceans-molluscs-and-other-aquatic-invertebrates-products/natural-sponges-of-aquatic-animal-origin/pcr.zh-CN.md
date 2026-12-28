@@ -243,6 +243,22 @@ sync_with: pcr.en-US.md
   - 基准类型：过程输出（`process_output`）
   - 证据类型：推理估算（`reasoned_estimate`）
 
+###### 上岸环节送处理废水（`landing_wastewater_transfer`）
+
+仅计上岸时收集并独立交接处理的废水，排除自然沥水。若留至初加工环节合并送处理，仅在 `packout_wastewater_transfer` 记录交接量。
+
+原始记录基准　每 1,000 kg 可销售参考产品。
+
+- 选定流：上岸环节送处理废水
+- 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
+- 数量规则：按批次计量实际移交的液体体积，扣除回用量。直接排放按物质和受纳区室另列。仅可用交接时同一股废水的实测密度将 m3 换算为 kg。
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_reject_residue_and_discharge_records`
+
 ### Process: 初级整理、干燥和包装出货 (`primary_preparation_drying_and_packout`)
 
 #### Inputs
@@ -419,7 +435,7 @@ sync_with: pcr.en-US.md
 
 - 选定流：转交处理的废水
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。放血水、融冰水及沥水仅在收集时计入。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
+- 数量规则：按计量体积或有凭证的水平衡计量，扣除回流、留存和已分流部分。合流移交的洗涤水及废浴液仅计一次，排除已在上岸环节交接的废水。直接排放按物质和受纳区室另列。衔接质量流须有交接时的实测密度。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -556,7 +572,7 @@ sync_with: pcr.en-US.md
 | `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs、交流用电 | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit、电表记录 | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、分任务潜水工时表、合同供气及用船范围、船舶作业合同、各航次结算船时及内含燃油、呼吸空气规格、压力、温度及结算体积 | 航次记录、上岸记录、称重单、潜水日志和许可或可追溯文件。采集质量加采购量减剔除和损失，与已接受上岸海绵核对；归一化到可销售产出 | kg, L, kWh, MJ, item, h, date, area, m3 | 每个航次或上岸批次 | 完整报告期或声明季节 | diver, vessel, collector, harvest area, landing site, or supplier | 每 1 kg 参考流 | 上岸票据、称重记录、航次日志、潜水日志、许可、发票和操作员签字 |
 | `cp_preparation_product_state_and_mass_records` | `primary_preparation_drying_and_packout` | cleaning, drying, trimming, product state, marketable output | wash log, drying log, trimming record, grade sheet, packout record, sales note | accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination | 校准秤、处理日志、干燥记录、包装记录和销售核对。已接受上岸质量减剔除、修剪、水分损失和处理损失，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, %, item, h, date | 每个整理或包装批次 | 完整处理和发运期间 | landing site, drying yard, packhouse, dispatch gate | 每 1 kg 参考流 | 秤校准、干燥日志、包装单、销售记录和主管复核 |
 | `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、箱体材质及结构、权属、空箱质量和周转次数、托盘结构、皮重、周转次数及批次占比、袋体材质、结构、皮重及数量 | 发票、计量表、干燥日志和发运记录。按实测 lot、产品质量、干质量产出、干燥时间或包装件数分配到产品批次 | kg, L, m3, kWh, MJ, %, item, h | 每个整理批次和每月核对 | 处理、储存和发运期间 | preparation site, drying yard, storage room, dispatch gate | 每 1 kg 参考流 | 发票、计量读数、干燥日志、发运单和操作员复核 |
-| `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | 上岸记录、处理记录、废物票据和排放记录。按物料和去向汇总；与采集质量、接受质量、可销售输出和处置路线核对 | kg, L, m3, item, date | 每次事件和每月核对 | 完整报告期或季节 | vessel, landing site, preparation site, discharge route, or waste route | 每 1 kg 参考流 | 剔除日志、废物转运单、排放记录和主管复核 |
+| `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment，批次、交接点、废水交接体积、接收方、换算时的实测密度 | 上岸记录、处理记录、废物票据和排放记录。按物料和去向汇总；与采集质量、接受质量、可销售输出和处置路线核对 | kg, L, m3, item, date | 每次事件和每月核对 | 完整报告期或季节 | vessel, landing site, preparation site, discharge route, or waste route | 每 1 kg 参考流 | 剔除日志、废物转运单、排放记录和主管复核 |
 | `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log、电表记录 | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics、分项投入标识、原始数量及单位、电表起止读数、分摊依据、外包服务包含项、外包区段、实载吨数、载货里程（km）、温控方式及合同内含投入、周转合同、发出与返还记录、清洗范围 | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、储存条件和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, use | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、储存日志和发运签字 |
 
 ### Calculation Rules
