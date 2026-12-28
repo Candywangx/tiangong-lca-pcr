@@ -2292,6 +2292,10 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
   - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Calculated from collection (`calculated_from_collection`)
 
+##### Waste flows
+
+##### Elementary flows
+
 #### Outputs
 
 ##### Product flows

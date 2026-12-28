@@ -152,13 +152,17 @@ Actual below1kV grid-user cutting/forming/drilling/joining/jigging demand; compr
 - Collection protocol: `cp_airframe`
 - Sources:
 
+##### Waste flows
+
+##### Elementary flows
+
 #### Outputs
 
 ##### Product flows
 
-###### Loose new aluminium offcuts for recovery (`al_scrap`)
+###### Aluminium scrap, new, loose (`al_scrap`)
 
-Separate destinations at handover. Count each fraction once. Measure uncompacted bulk m3 including voids by calibrated container fill per accepted unit only for offcuts transferred as a product. Weigh kg independently for the metal balance. Never assume 100 kg/m3.
+Separate destinations at handover. Count each fraction once. Measure uncompacted bulk m3 including voids by calibrated container fill per accepted unit only for offcuts transferred as a product for recovery. Weigh kg independently for the metal balance. Never assume 100 kg/m3.
 
 - Selected flow: Aluminium scrap, new, loose `0f5a6a98-22cc-4549-af43-6ed44014e5de`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3

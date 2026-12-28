@@ -2292,6 +2292,10 @@ sync_with: pcr.en-US.md
   - 基准类型：参考流（`reference_flow`）
   - 证据类型：根据采集计算（`calculated_from_collection`）
 
+##### 废物流
+
+##### 基本流
+
 #### 输出
 
 ##### 产品流
