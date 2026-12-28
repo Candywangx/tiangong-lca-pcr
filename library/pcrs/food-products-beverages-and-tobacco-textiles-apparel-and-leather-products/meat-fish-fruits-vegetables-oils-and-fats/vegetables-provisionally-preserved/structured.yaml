@@ -6,7 +6,7 @@ product_category_identity:
   classification_refs: "CPC 3.0: 21330, Vegetables provisionally preserved"
   covered_products: "vegetables provisionally preserved in a declared preservative solution or by a declared non-solution treatment; intermediate products unsuitable in that state for immediate consumption"
   excluded_products: "fresh, frozen, dried, ready-to-eat, canned or otherwise finally preserved vegetables; vegetables preserved by vinegar or acetic acid as the defining finished-product route; fruit, nuts, pulses and potatoes outside the declared CPC scope"
-  representative_product: "provisionally preserved tomato; Tomato is a narrower representative and is not a generic flow for other vegetables"
+  representative_product: "Provisionally preserved tomato is an example. Select the species and preservation route for each dataset."
   production_route: "receipt and preparation; exactly one of solution preservation or gas/non-solution preservation; storage and factory-gate dispatch"
   market_state: "bulk or non-retail intermediate product requiring further processing, with preservation medium, temperature and packaging state declared"
 functional_unit:
@@ -46,8 +46,8 @@ boundary_abstraction:
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Tomato"
-    uuid: "4dc258f9-c5fc-47d7-821e-12526fe6b5d7"
+    name: "Provisionally preserved vegetable for further processing"
+    uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -55,7 +55,7 @@ reference_flow_definition:
   reference_unit: "kg"
   required_qualifiers:
     - "vegetable species and cultivar"
-    - "tomato-only applicability of the selected UUID or verified replacement flow"
+    - "verified match to the preserved product"
     - "vegetable form and preparation state"
     - "preservation route"
     - "preservative agent and formulation"
@@ -619,12 +619,10 @@ process_inventory:
       product:
         - row_id: reference_product_output
           role: "Provisionally preserved vegetable at factory gate"
-          name: "Tomato"
+          name: "Provisionally preserved vegetable for further processing"
           flow_type: "product"
-          flow_ref:
-            uuid: "4dc258f9-c5fc-47d7-821e-12526fe6b5d7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. For the representative tomato dataset use the selected Tiangong flow; another vegetable requires a semantically appropriate flow before publication. Output measurement — exactly 1 kg on the declared product-mass basis."
+          description: "This quantitative reference output covers the preserved lot. Verify the species, preservation method, medium and mass basis before linking a product flow. Output measurement — exactly 1 kg on the declared product-mass basis."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -907,7 +905,7 @@ dataset_production:
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference and intermediate product flows"
-      requirement: "Demonstrate semantic match between vegetable identity and selected Tiangong flow. UUID 4dc258f9-c5fc-47d7-821e-12526fe6b5d7 is acceptable only for tomato datasets; another vegetable needs an appropriate flow before publication."
+      requirement: "Verify species, treatment state and mass basis at each handover. The output must be provisionally preserved and unsuitable for immediate consumption."
       evidence: "product specification; flow review; batch genealogy"
     - id: dq_completeness
       applies_to: "foreground inventory"
@@ -932,7 +930,7 @@ dataset_production:
 validation_rules:
   - rule_id: validate_reference_flow_semantics
     applies_to: "reference product flow"
-    rule: "Fail if the dataset product is not tomato while the reference product UUID remains 4dc258f9-c5fc-47d7-821e-12526fe6b5d7; require a verified semantically appropriate flow before publication."
+    rule: "Reject fresh produce flows for preserved outputs. Require a verified product flow matching the actual species and preservation state before publication."
     source_ids: []
   - rule_id: validate_route_exclusivity
     applies_to: "process selection"
@@ -969,7 +967,7 @@ published_dataset_profile:
   dataset_role: "foreground unit-process data package for a provisionally preserved vegetable intermediate"
   downstream_use: "secondary_dataset; background_dataset"
   allowed_use: "factory-gate datasets within CPC 21330 that match the declared vegetable, route, formulation, product-mass basis, storage conditions, geography and unsuitable-for-immediate-consumption state"
-  excluded_use: "fresh, frozen, dried, ready-to-eat or finally preserved vegetables; undeclared combined preservation routes; non-tomato datasets using the Tomato UUID; comparative assertions across unlike products, mass bases or routes without further review"
+  excluded_use: "fresh, frozen, dried, ready-to-eat or finally preserved vegetables; undeclared combined preservation routes; fresh produce flows for preserved outputs; comparative assertions across unlike products, mass bases or routes without further review"
   required_metadata: "vegetable species and cultivar; Tiangong flow and semantic review; CPC reference; route; formulation; vegetable and medium mass; reference-mass basis; batch and site; geography; storage temperature and duration; packaging; factory gate; further-processing requirement; temporal coverage; protocol coverage; allocation; exclusions"
   required_quality_disclosure: "foreground-data coverage; calibration and reconciliation evidence; technological, geographical and temporal representativeness; precision; mass-balance residuals; food-control records; reasoned estimates and replacement status"
   update_trigger: "change in vegetable or Tiangong flow; route, agent, formulation, equipment, storage, packaging, geography or allocation; representative-batch evidence replacing an estimate; revised CPC, Codex or PEF evidence; review finding affecting scope or controls"
@@ -988,18 +986,18 @@ data_sources:
     used_for: "functional unit, system boundary, inventory completeness, multifunctionality hierarchy and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
+  source_sha256: "sha256:76a921015dd429532d8379c0b69a754bfa3945940f667ff08e51d4743950920b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5595"
+    - unit_id: "normative_5390"
       family: "system_boundary"
       span:
         start:
-          offset: 5595
+          offset: 5390
           line: 60
           column: 1
         end:
-          offset: 8040
+          offset: 7835
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | foreground production | Include receipt, preparation, the one selected provisional-preservation route, storage and dispatch, together with all known material, water, energy, product, waste and direct elementary flows crossing those process boundaries. | `eu-pef-2021-2279` |\n| `boundary_route_exclusivity` | preservation route | Select exactly one route for each modelled lot: `solution_preservation` or `gas_non_solution_preservation`. Do not model both as simultaneously occurring. A genuinely combined treatment is outside this candidate PCR until reviewed route-specific evidence expands the scope. |  |\n| `boundary_upstream_links` | purchased inputs | Link representative upstream datasets for the incoming vegetable, water, preservative agents, energy, packaging and other purchased inputs; do not recreate those upstream processes inside the foreground. | `eu-pef-2021-2279` |\n| `boundary_food_safety_controls` | food-contact operations | Include the activity records needed to describe and verify applicable GHP/HACCP controls, including water suitability, sanitation, formulation, time, temperature, pH or other facility-identified control parameters. | `codex-cxc-1-1969` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | accepted fresh or otherwise declared pre-processed vegetable lot at the preserving facility gate |\n| starting_condition_role | purchased product input with identity, condition, mass basis and upstream dataset declared |\n| product_classification_scope | CPC 3.0 subclass 21330 intermediate vegetables provisionally preserved and unsuitable in that state for immediate consumption |\n| recursive_input_rule | if an input is already a provisionally preserved vegetable in this same category, record it as a purchased starting-condition input and link a separate upstream dataset; do not repeat its earlier preservation operations in this foreground |\n| upstream_dataset_requirement | representative datasets are required for all purchased vegetables, preservative agents, water, energy, packaging and waste-treatment services |\n| disclosure | declare vegetable identity, incoming condition, route, formulation, reference-mass basis, accompanying medium, storage conditions, factory gate, exclusions and all data gaps or temporary estimates |\n\n"
@@ -1019,11 +1017,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5595
+              offset: 5390
               line: 60
               column: 1
             end:
-              offset: 5616
+              offset: 5411
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -1049,15 +1047,15 @@ normative_context:
               line: 10
               column: 1
           markdown: "# Vegetables provisionally preserved\nfood-products-beverages-and-tobacco-textiles-apparel-and-leather-products\n"
-    - unit_id: "normative_32643"
+    - unit_id: "normative_32412"
       family: "allocation"
       span:
         start:
-          offset: 32643
+          offset: 32412
           line: 580
           column: 1
         end:
-          offset: 33950
+          offset: 33719
           line: 589
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | route and process-specific burdens | Avoid allocation by separately recording preparation, the selected preservation route, storage and dispatch, and by submetering or subdividing shared operations where feasible. | `eu-pef-2021-2279` |\n| `allocation_physical` | inseparable shared operations | If subdivision is not feasible, allocate by a documented relevant physical relationship that reflects causality, such as metered operating time, treated mass or occupied storage capacity and duration. Report the factor and all quantities used. | `eu-pef-2021-2279` |\n| `allocation_other_relationship` | remaining multifunctionality | Use another relationship, including economic allocation, only after documenting why subdivision/system expansion and a relevant physical relationship are not feasible; disclose prices, period and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_rejects` | vegetable rejects, spent solution and treatment residues | Treat a stream as waste and assign its treatment burden to the foreground unless a demonstrated product function and destination support co-product treatment; do not claim an avoided burden by default. | `eu-pef-2021-2279` |\n\n"
@@ -1077,11 +1075,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32643
+              offset: 32412
               line: 580
               column: 1
             end:
-              offset: 32683
+              offset: 32452
               line: 580
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1107,18 +1105,18 @@ normative_context:
               line: 10
               column: 1
           markdown: "# Vegetables provisionally preserved\nfood-products-beverages-and-tobacco-textiles-apparel-and-leather-products\n"
-    - unit_id: "normative_46380"
+    - unit_id: "normative_46069"
       family: "validation"
       span:
         start:
-          offset: 46380
+          offset: 46069
           line: 633
           column: 1
         end:
-          offset: 48349
+          offset: 47999
           line: 646
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow_semantics` | reference product flow | Fail if the dataset product is not tomato while the reference product UUID remains `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`; require a verified semantically appropriate flow before publication. |  |\n| `validate_route_exclusivity` | process selection | Require exactly one of `solution_preservation` and `gas_non_solution_preservation` for each lot; fail on neither, both, or an undeclared combined route. |  |\n| `validate_product_state` | category applicability | Require evidence that the output is provisionally preserved, unsuitable in that state for immediate consumption and intended for further processing; otherwise reject CPC-21330 applicability. | `unsd-cpc-v3-21330` |\n| `validate_reference_mass_basis` | reference and normalized amounts | Require one declared gross, net or drained mass basis, separate vegetable and medium masses, and consistent use of that basis in every normalization. |  |\n| `validate_inventory_coverage` | foreground processes | Require all known material, water, energy, product, waste and direct elementary flows, with every exclusion and data gap disclosed. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | each batch and process | Require non-negative amounts and a documented mass-balance residual within the facility's declared acceptance criterion; investigate and disclose failures. |  |\n| `validate_food_control_evidence` | applicable preservation controls | Require product description, intended use and applicable monitoring/verification records defined by the facility's GHP/HACCP system. | `codex-cxc-1-1969` |\n| `validate_reasoned_estimate` | temporary unmetered energy row | Require declared equipment, operating hours, load-factor rationale, scenario bounds, temporary status and replacement trigger; fail publication if the estimate remains unreviewed. |  |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow_semantics` | reference product flow | Reject fresh produce flows for preserved outputs. Require a verified product flow matching the actual species and preservation state before publication. |  |\n| `validate_route_exclusivity` | process selection | Require exactly one of `solution_preservation` and `gas_non_solution_preservation` for each lot; fail on neither, both, or an undeclared combined route. |  |\n| `validate_product_state` | category applicability | Require evidence that the output is provisionally preserved, unsuitable in that state for immediate consumption and intended for further processing; otherwise reject CPC-21330 applicability. | `unsd-cpc-v3-21330` |\n| `validate_reference_mass_basis` | reference and normalized amounts | Require one declared gross, net or drained mass basis, separate vegetable and medium masses, and consistent use of that basis in every normalization. |  |\n| `validate_inventory_coverage` | foreground processes | Require all known material, water, energy, product, waste and direct elementary flows, with every exclusion and data gap disclosed. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | each batch and process | Require non-negative amounts and a documented mass-balance residual within the facility's declared acceptance criterion; investigate and disclose failures. |  |\n| `validate_food_control_evidence` | applicable preservation controls | Require product description, intended use and applicable monitoring/verification records defined by the facility's GHP/HACCP system. | `codex-cxc-1-1969` |\n| `validate_reasoned_estimate` | temporary unmetered energy row | Require declared equipment, operating hours, load-factor rationale, scenario bounds, temporary status and replacement trigger; fail publication if the estimate remains unreviewed. |  |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1135,11 +1133,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46380
+              offset: 46069
               line: 633
               column: 1
             end:
-              offset: 46402
+              offset: 46091
               line: 633
               column: 23
           text: "## 9. Validation Rules"
@@ -1169,258 +1167,258 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 5689
+          offset: 5484
           line: 64
           column: 1
         end:
-          offset: 6000
+          offset: 5795
           line: 64
           column: 312
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 6001
+          offset: 5796
           line: 65
           column: 1
         end:
-          offset: 6333
+          offset: 6128
           line: 65
           column: 333
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 6334
+          offset: 6129
           line: 66
           column: 1
         end:
-          offset: 6609
+          offset: 6404
           line: 66
           column: 276
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_food_safety_controls"
       identity_kind: "explicit"
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 6610
+          offset: 6405
           line: 67
           column: 1
         end:
-          offset: 6909
+          offset: 6704
           line: 67
           column: 300
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32643"
+      unit_id: "normative_32412"
       source_span:
         start:
-          offset: 32756
+          offset: 32525
           line: 584
           column: 1
         end:
-          offset: 33015
+          offset: 32784
           line: 584
           column: 260
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_32643"
+      unit_id: "normative_32412"
       source_span:
         start:
-          offset: 33016
+          offset: 32785
           line: 585
           column: 1
         end:
-          offset: 33340
+          offset: 33109
           line: 585
           column: 325
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_32643"
+      unit_id: "normative_32412"
       source_span:
         start:
-          offset: 33341
+          offset: 33110
           line: 586
           column: 1
         end:
-          offset: 33639
+          offset: 33408
           line: 586
           column: 299
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_32643"
+      unit_id: "normative_32412"
       source_span:
         start:
-          offset: 33640
+          offset: 33409
           line: 587
           column: 1
         end:
-          offset: 33948
+          offset: 33717
           line: 587
           column: 309
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 46475
+          offset: 46164
           line: 637
           column: 1
         end:
-          offset: 46736
+          offset: 46386
           line: 637
-          column: 262
+          column: 223
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 46737
+          offset: 46387
           line: 638
           column: 1
         end:
-          offset: 46947
+          offset: 46597
           line: 638
           column: 211
     - pointer: "/validation_rules/2"
       rule_id: "validate_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 46948
+          offset: 46598
           line: 639
           column: 1
         end:
-          offset: 47216
+          offset: 46866
           line: 639
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 47217
+          offset: 46867
           line: 640
           column: 1
         end:
-          offset: 47442
+          offset: 47092
           line: 640
           column: 226
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 47443
+          offset: 47093
           line: 641
           column: 1
         end:
-          offset: 47654
+          offset: 47304
           line: 641
           column: 212
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 47655
+          offset: 47305
           line: 642
           column: 1
         end:
-          offset: 47868
+          offset: 47518
           line: 642
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validate_food_control_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 47869
+          offset: 47519
           line: 643
           column: 1
         end:
-          offset: 48096
+          offset: 47746
           line: 643
           column: 228
     - pointer: "/validation_rules/7"
       rule_id: "validate_reasoned_estimate"
       identity_kind: "explicit"
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 48097
+          offset: 47747
           line: 644
           column: 1
         end:
-          offset: 48347
+          offset: 47997
           line: 644
           column: 251
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 5595
+          offset: 5390
           line: 60
           column: 1
         end:
-          offset: 5616
+          offset: 5411
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5595"
+      unit_id: "normative_5390"
       source_span:
         start:
-          offset: 6937
+          offset: 6732
           line: 71
           column: 1
         end:
-          offset: 8038
+          offset: 7833
           line: 78
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32643"
+      unit_id: "normative_32412"
       source_span:
         start:
-          offset: 32643
+          offset: 32412
           line: 580
           column: 1
         end:
-          offset: 32683
+          offset: 32452
           line: 580
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46380"
+      unit_id: "normative_46069"
       source_span:
         start:
-          offset: 46380
+          offset: 46069
           line: 633
           column: 1
         end:
-          offset: 46402
+          offset: 46091
           line: 633
           column: 23
 projection_metadata:
@@ -1430,5 +1428,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
-  generated_content_sha256: "sha256:37ee936e8302f6fde5018b9aad26838755c465ad04f994a392ac87f0cee5ecdf"
+    sha256: "sha256:76a921015dd429532d8379c0b69a754bfa3945940f667ff08e51d4743950920b"
+  generated_content_sha256: "sha256:5539bdd9ce57b84e39d81be0d626516ce8be0efc945d284e826087e619bc8542"

@@ -6,7 +6,7 @@ product_category_identity:
   classification_refs: "CPC 3.0: 21493 - Fruits and nuts, uncooked or cooked, frozen"
   covered_products: "Uncooked or cooked frozen fruits; uncooked or cooked frozen nuts; declared mixtures whose primary identity remains frozen fruit or frozen nuts; quick-frozen products only where the declared product and process meet the applicable product-specific standard"
   excluded_products: "Fresh, dried, canned, fermented, juiced, pureed, pasted, jammed, provisionally preserved, roasted, salted, or otherwise prepared products outside the frozen-fruit-or-nut identity; frozen vegetables; products intended to be represented by a different principal food category"
-  representative_product: "Frozen banana for the supplied Tiangong product-flow UUID only; this representative is narrower than the category and is not a default identity for other species"
+  representative_product: "Frozen banana is one example. Match each lot to the declared frozen product."
   production_route: "Receipt and preparation of identified fruit or nut material; conditional cooking or blanching; freezing; conditional packaging; on-site frozen storage and factory-gate dispatch"
   market_state: "Frozen product at factory gate, with species, composition, presentation, thermal condition, packaging condition, and intended market use declared"
 functional_unit:
@@ -24,7 +24,7 @@ system_boundary:
         - eu-pef-2021-2279
     - rule_id: boundary_upstream_links
       applies_to: "Upstream product inputs"
-      rule: "Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; do not substitute the Banana reference flow for another species."
+      rule: "Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; keep the raw input and frozen output distinct."
       source_ids:
         - eu-pef-2021-2279
     - rule_id: boundary_exclusions
@@ -42,15 +42,15 @@ system_boundary:
 boundary_abstraction:
   declared_starting_condition: "Identified fruit or nut raw material received at the processing facility, with species or mixture, supplier, origin, preparation state, mass, and temperature or preservation condition recorded"
   starting_condition_role: "Foreground entry point for converting received fruit or nut material into conforming frozen product"
-  product_classification_scope: "Frozen fruits and nuts within the semantic scope of CPC 3.0 subclass 21493; classification does not authorize use of the Banana UUID for non-banana products"
+  product_classification_scope: "Frozen fruits and nuts within CPC 3.0 subclass 21493. Verify the frozen state independently of classification."
   recursive_input_rule: "A purchased frozen fruit or nut input in the same category shall be recorded as an upstream product input with its own supplier dataset and shall not be recursively reprocessed through this PCR unless the foreground facility actually performs the represented operation"
   upstream_dataset_requirement: "Use product-, geography-, technology-, and time-representative datasets for agricultural production, ingredient production, packaging production, energy supply, water supply, refrigerant production, waste treatment, and inbound transport when those processes fall within the study boundary"
-  disclosure: "Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and whether the reference UUID is retained for frozen banana or replaced/manual-reviewed"
+  disclosure: "Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and evidence of frozen-product identity at release"
 reference_flow_definition:
   reference_amount: "1"
   product_flow_ref:
-    name: "Banana"
-    uuid: "ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0"
+    name: "Frozen fruit or nut product at the facility gate"
+    uuid: ""
   flow_property_ref:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
@@ -79,7 +79,7 @@ reference_flow_definition:
     - "on-site frozen-storage temperature and duration"
     - "intended direct-consumption or industrial use"
     - "applicable product-specific standard"
-    - "confirmation that the Banana UUID is used only for frozen banana or evidence of replacement/manual identity review"
+    - "verified frozen-product identity"
 reference_flows:
   []
 measurement_rules:
@@ -397,10 +397,8 @@ process_inventory:
       product:
         - row_id: frozen_material
           role: "Conforming frozen fruit or nut material"
-          name: "Product-appropriate frozen fruit or nut flow; Banana only for frozen banana"
+          name: "Conforming frozen fruit or nut material before packaging"
           flow_type: "product"
-          flow_ref:
-            uuid: "ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record frozen output mass, core-temperature result, freezing route, conformity status, and any non-conforming frozen mass separately. Source basis — per freezing batch."
           amount:
@@ -461,7 +459,7 @@ process_inventory:
       product:
         - row_id: frozen_material_to_packaging
           role: "Frozen material entering packaging"
-          name: "Product-appropriate frozen fruit or nut flow; Banana UUID only for frozen banana"
+          name: "Conforming frozen fruit or nut material before packaging"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record the measured frozen material transferred to packaging or repacking. Source basis — per kg net packed frozen product."
@@ -503,10 +501,8 @@ process_inventory:
       product:
         - row_id: packed_frozen_product
           role: "Packed frozen product"
-          name: "Product-appropriate frozen fruit or nut flow; Banana only for frozen banana"
+          name: "Packed frozen fruit or nut product before storage"
           flow_type: "product"
-          flow_ref:
-            uuid: "ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record net product mass separately from packaging mass and retain lot-to-package traceability. Source basis — per packaging batch."
           amount:
@@ -548,7 +544,7 @@ process_inventory:
       product:
         - row_id: product_to_storage
           role: "Frozen product entering on-site storage"
-          name: "Product-appropriate frozen fruit or nut flow; Banana UUID only for frozen banana"
+          name: "Packed frozen fruit or nut product before storage"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Record lot mass, entry time, entry temperature, storage zone, and packaging condition. Source basis — per kg net frozen product dispatched."
@@ -590,12 +586,10 @@ process_inventory:
       product:
         - row_id: reference_product
           role: "Factory-gate frozen product"
-          name: "Banana"
+          name: "Frozen fruit or nut product at the facility gate"
           flow_type: "product"
-          flow_ref:
-            uuid: "ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. Retain the selected Banana UUID only for a frozen-banana dataset; replace it or complete manual identity review for every other product. Output measurement — Fixed reference amount of 1 kg net conforming frozen product after normalization."
+          description: "This quantitative reference output is the released frozen lot. Verify species, preparation, frozen condition and net edible mass excluding packaging. Output measurement — Fixed reference amount of 1 kg net conforming frozen product after normalization."
           amount:
             expression: "1 kg"
             value_mode: "fixed_value"
@@ -829,7 +823,7 @@ dataset_production:
   data_quality_requirements:
     - id: dqr_product_identity
       applies_to: "Reference flow and all product intermediates"
-      requirement: "Species or mixture, preparation state, composition, presentation, freezing route, release condition, and intended use shall be traceable to each represented lot. The Banana UUID shall appear only for frozen banana unless a documented manual review accepts the exact use."
+      requirement: "Trace species or mixture, preparation, composition, presentation, freezing route, release condition and intended use to each lot. Verify each flow against its actual stage."
       evidence: "Product specification; lot records; Tiangong flow selection; identity-review record where applicable"
     - id: dqr_temporal
       applies_to: "Foreground activity data"
@@ -858,7 +852,7 @@ dataset_production:
 validation_rules:
   - rule_id: validate_reference_identity
     applies_to: "Reference product flow"
-    rule: "Fail validation when Banana UUID ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0 is used for a non-banana product, an undeclared mixture, or a materially different identity without documented manual review; require a replacement Tiangong product flow otherwise."
+    rule: "Reject a fresh produce flow at any frozen stage or an undeclared mixture. Require a verified product identity matching the actual frozen lot before publication."
     source_ids: []
   - rule_id: validate_reference_mass
     applies_to: "Reference flow"
@@ -899,10 +893,10 @@ published_dataset_profile:
   dataset_role: "Factory-gate foreground dataset for an identified frozen fruit or nut product"
   downstream_use: "secondary_dataset; background_dataset"
   allowed_use: "Use in process or lifecycle models whose product identity, composition, preparation state, freezing route, geography, time, packaging condition, storage profile, and system boundary are compatible with the published dataset"
-  excluded_use: "Automatic representation of all CPC 21493 products by the Banana UUID; use for a non-banana species without flow replacement or manual review; use as a fresh, dried, canned, pureed, jammed, roasted, salted, or frozen-vegetable dataset; extrapolation of product-specific Codex requirements beyond covered products; undisclosed cradle-to-grave claims from this factory-gate profile"
-  required_metadata: "PCR id and status; actual product-flow name and UUID; explicit Banana-UUID applicability decision; species or mixture and variety where material; ingredient composition; raw-material state and origin; uncooked/cooked/blanched state; presentation and freezing route; release-temperature specification and result; facility geography and technology; reference period; packaging; on-site storage temperature and duration; applicable standards; boundary; allocation; upstream datasets; data-quality and uncertainty disclosures"
+  excluded_use: "Using fresh produce flows for frozen products; use as a fresh, dried, canned, pureed, jammed, roasted, salted, or frozen-vegetable dataset; extrapolation of product-specific Codex requirements beyond covered products; undisclosed cradle-to-grave claims from this factory-gate profile"
+  required_metadata: "PCR id and status; actual product-flow name and UUID; verification of species and frozen state; species or mixture and variety where material; ingredient composition; raw-material state and origin; uncooked/cooked/blanched state; presentation and freezing route; release-temperature specification and result; facility geography and technology; reference period; packaging; on-site storage temperature and duration; applicable standards; boundary; allocation; upstream datasets; data-quality and uncertainty disclosures"
   required_quality_disclosure: "Primary-data coverage; meter, scale, probe, and refrigerant-record evidence; process and mass reconciliation; allocation drivers; data gaps and exclusions; temporal, geographic, and technological representativeness; standard-scope checks; deviations and sensitivity results"
-  update_trigger: "New or corrected Tiangong product-flow identity; use for any non-banana product; changed species, composition, cooking state, freezing technology, release specification, packaging, storage system, refrigerant, facility, material supplier region, allocation relationship, product-specific standard, or material foreground data; evidence that a cited source has been revised or superseded"
+  update_trigger: "New or corrected Tiangong product-flow identity; changed species, composition, cooking state, freezing technology, release specification, packaging, storage system, refrigerant, facility, material supplier region, allocation relationship, product-specific standard, or material foreground data; evidence that a cited source has been revised or superseded"
 data_sources:
   - id: "unsd-cpc-3-0-21493"
     type: "official_guidance"
@@ -926,21 +920,21 @@ data_sources:
     used_for: "Scope-limitation evidence only: this vegetable standard is not applied as fruit-or-nut process or quantitative evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:aea2fb04de4daffd67ee8eff6a3ff0baab62ab3b3caab50236aa61853dc0716a"
+  source_sha256: "sha256:9095d5ca9cc1d0d0ca6777da6893484689d52d8813cbaa0eb958c191893561d7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7642"
+    - unit_id: "normative_7170"
       family: "system_boundary"
       span:
         start:
-          offset: 7642
+          offset: 7170
           line: 68
           column: 1
         end:
-          offset: 10592
+          offset: 10018
           line: 88
           column: 1
-      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified fruit or nut raw material received at the processing facility, with species or mixture, supplier, origin, preparation state, mass, and temperature or preservation condition recorded |\n| starting_condition_role | Foreground entry point for converting received fruit or nut material into conforming frozen product |\n| product_classification_scope | Frozen fruits and nuts within the semantic scope of CPC 3.0 subclass 21493; classification does not authorize use of the Banana UUID for non-banana products |\n| recursive_input_rule | A purchased frozen fruit or nut input in the same category shall be recorded as an upstream product input with its own supplier dataset and shall not be recursively reprocessed through this PCR unless the foreground facility actually performs the represented operation |\n| upstream_dataset_requirement | Use product-, geography-, technology-, and time-representative datasets for agricultural production, ingredient production, packaging production, energy supply, water supply, refrigerant production, waste treatment, and inbound transport when those processes fall within the study boundary |\n| disclosure | Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and whether the reference UUID is retained for frozen banana or replaced/manual-reviewed |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | Foreground production | Include receiving and preparation, all performed cooking or blanching, freezing, all performed packaging, on-site frozen storage, cleaning attributable to the represented production, process waste and wastewater, utility use, and direct refrigerant losses through factory-gate release. | `eu-pef-2021-2279` |\n| `boundary_upstream_links` | Upstream product inputs | Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; do not substitute the Banana reference flow for another species. | `eu-pef-2021-2279` |\n| `boundary_exclusions` | Excluded stages | Document and justify excluded processes. Downstream distribution, retail, use, and end of life are outside this factory-gate foreground profile unless the declared study adds them explicitly. | `eu-pef-2021-2279` |\n| `boundary_standard_specificity` | Product-standard claims | Apply CXS 52-1981 only to its specified quick-frozen strawberries and CXS 69-1981 only to its specified quick-frozen raspberries. CXS 320-2015 covers quick-frozen vegetables and shall not be used as evidence for category-wide fruit or nut requirements. | `codex-cxs-52-1981`; `codex-cxs-69-1981`; `codex-cxs-320-2015` |\n\n"
+      markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified fruit or nut raw material received at the processing facility, with species or mixture, supplier, origin, preparation state, mass, and temperature or preservation condition recorded |\n| starting_condition_role | Foreground entry point for converting received fruit or nut material into conforming frozen product |\n| product_classification_scope | Frozen fruits and nuts within CPC 3.0 subclass 21493. Verify the frozen state independently of classification. |\n| recursive_input_rule | A purchased frozen fruit or nut input in the same category shall be recorded as an upstream product input with its own supplier dataset and shall not be recursively reprocessed through this PCR unless the foreground facility actually performs the represented operation |\n| upstream_dataset_requirement | Use product-, geography-, technology-, and time-representative datasets for agricultural production, ingredient production, packaging production, energy supply, water supply, refrigerant production, waste treatment, and inbound transport when those processes fall within the study boundary |\n| disclosure | Declare raw-material entry condition, included facility processes, excluded life-cycle stages, product-specific standard claims, cold-chain hand-off point, allocation choices, data gaps, and evidence of frozen-product identity at release |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | Foreground production | Include receiving and preparation, all performed cooking or blanching, freezing, all performed packaging, on-site frozen storage, cleaning attributable to the represented production, process waste and wastewater, utility use, and direct refrigerant losses through factory-gate release. | `eu-pef-2021-2279` |\n| `boundary_upstream_links` | Upstream product inputs | Link every material, ingredient, packaging, energy carrier, water supply, refrigerant, and waste-treatment service to an appropriate upstream dataset when included in the study; keep the raw input and frozen output distinct. | `eu-pef-2021-2279` |\n| `boundary_exclusions` | Excluded stages | Document and justify excluded processes. Downstream distribution, retail, use, and end of life are outside this factory-gate foreground profile unless the declared study adds them explicitly. | `eu-pef-2021-2279` |\n| `boundary_standard_specificity` | Product-standard claims | Apply CXS 52-1981 only to its specified quick-frozen strawberries and CXS 69-1981 only to its specified quick-frozen raspberries. CXS 320-2015 covers quick-frozen vegetables and shall not be used as evidence for category-wide fruit or nut requirements. | `codex-cxs-52-1981`; `codex-cxs-69-1981`; `codex-cxs-320-2015` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -957,11 +951,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7642
+              offset: 7170
               line: 68
               column: 1
             end:
-              offset: 7663
+              offset: 7191
               line: 68
               column: 22
           text: "## 5. System Boundary"
@@ -977,15 +971,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32585"
+    - unit_id: "normative_31806"
       family: "allocation"
       span:
         start:
-          offset: 32585
+          offset: 31806
           line: 574
           column: 1
         end:
-          offset: 34240
+          offset: 33461
           line: 584
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-output and shared processes | First avoid allocation by subdivision or by using directly metered batch, line, equipment, or storage-zone data. | `eu-pef-2021-2279` |\n| `allocation_physical_relation` | Unavoidable multi-output process | Where subdivision is not possible, allocate inputs and emissions using an established physical relationship that reflects how changing output quantities changes burdens; disclose the parameter, data period, and calculation. | `eu-pef-2021-2279` |\n| `allocation_other_relation` | No defensible physical relationship | If no defensible physical relationship exists, use another justified relationship, including economic allocation where appropriate, and report prices, reference period, sensitivity, and why physical allocation was not applicable. | `eu-pef-2021-2279` |\n| `allocation_residue_status` | Peels, shells, trimmings, rejected food, recovered material, and other outputs | Classify each output as product, co-product, material for recovery, animal feed, wastewater constituent, or waste before allocation. Record destination and do not assign avoided burdens without an explicit downstream substitution model. | `eu-pef-2021-2279` |\n| `allocation_shared_cold_store` | Shared frozen storage | Prefer dedicated metering. Otherwise allocate storage electricity and attributable refrigerant loss using recorded product mass multiplied by recorded dwell time, unless a validated engineering model better represents zone or temperature differences. | `eu-pef-2021-2279` |\n\n"
@@ -1005,11 +999,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32585
+              offset: 31806
               line: 574
               column: 1
             end:
-              offset: 32625
+              offset: 31846
               line: 574
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -1025,18 +1019,18 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46110"
+    - unit_id: "normative_45233"
       family: "validation"
       span:
         start:
-          offset: 46110
+          offset: 45233
           line: 622
           column: 1
         end:
-          offset: 48660
+          offset: 47691
           line: 635
           column: 1
-      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product flow | Fail validation when Banana UUID `ce6b2d04-9b60-4b60-a4e7-553d7ae67ce0` is used for a non-banana product, an undeclared mixture, or a materially different identity without documented manual review; require a replacement Tiangong product flow otherwise. |  |\n| `validate_reference_mass` | Reference flow | Confirm that the quantitative reference is exactly 1 kg net conforming frozen product using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, with packaging excluded. | `eu-pef-2021-2279` |\n| `validate_process_coverage` | Foreground system | Confirm receiving and preparation, freezing, and on-site frozen storage/dispatch are represented; include cooking or blanching and packaging when performed; account for cleaning, waste, wastewater, energy, and direct refrigerant loss where applicable. | `eu-pef-2021-2279` |\n| `validate_temperature_claim` | Quick-frozen strawberry or raspberry conformity claim | For a CXS 52-1981 strawberry or CXS 69-1981 raspberry claim, verify recorded thermal-centre temperature reached -18 °C after thermal stabilization and that handling, packaging, and product scope match the cited standard. Do not run this criterion for banana, nuts, or other non-covered products. | `codex-cxs-52-1981`; `codex-cxs-69-1981` |\n| `validate_mass_reconciliation` | Material-transforming processes | Confirm measured inputs and outputs are reconciled and that rejects, residues, co-products, wastewater solids where measured, samples, and losses are not hidden in product yield. Investigate and disclose unexplained imbalance. |  |\n| `validate_allocation` | Multi-output and shared processes | Confirm allocation was first avoided where practical; otherwise verify the selected relationship, driver, reference period, and sensitivity are documented and consistently applied. | `eu-pef-2021-2279` |\n| `validate_source_scope` | All external-source rules | Reject a standard-derived rule when the represented product or process is outside the source scope. In particular, CXS 320-2015 shall not be treated as a frozen-fruit-or-nut standard. | `codex-cxs-320-2015` |\n| `validate_data_quality` | Foreground package | Confirm traceability, temporal and technological representativeness, instrument evidence, completeness, missing-data disclosure, and calculation records meet Section 8 requirements. | `eu-pef-2021-2279` |\n\n"
+      markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product flow | Reject a fresh produce flow at any frozen stage or an undeclared mixture. Require a verified product identity matching the actual frozen lot before publication. |  |\n| `validate_reference_mass` | Reference flow | Confirm that the quantitative reference is exactly 1 kg net conforming frozen product using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, with packaging excluded. | `eu-pef-2021-2279` |\n| `validate_process_coverage` | Foreground system | Confirm receiving and preparation, freezing, and on-site frozen storage/dispatch are represented; include cooking or blanching and packaging when performed; account for cleaning, waste, wastewater, energy, and direct refrigerant loss where applicable. | `eu-pef-2021-2279` |\n| `validate_temperature_claim` | Quick-frozen strawberry or raspberry conformity claim | For a CXS 52-1981 strawberry or CXS 69-1981 raspberry claim, verify recorded thermal-centre temperature reached -18 °C after thermal stabilization and that handling, packaging, and product scope match the cited standard. Do not run this criterion for banana, nuts, or other non-covered products. | `codex-cxs-52-1981`; `codex-cxs-69-1981` |\n| `validate_mass_reconciliation` | Material-transforming processes | Confirm measured inputs and outputs are reconciled and that rejects, residues, co-products, wastewater solids where measured, samples, and losses are not hidden in product yield. Investigate and disclose unexplained imbalance. |  |\n| `validate_allocation` | Multi-output and shared processes | Confirm allocation was first avoided where practical; otherwise verify the selected relationship, driver, reference period, and sensitivity are documented and consistently applied. | `eu-pef-2021-2279` |\n| `validate_source_scope` | All external-source rules | Reject a standard-derived rule when the represented product or process is outside the source scope. In particular, CXS 320-2015 shall not be treated as a frozen-fruit-or-nut standard. | `codex-cxs-320-2015` |\n| `validate_data_quality` | Foreground package | Confirm traceability, temporal and technological representativeness, instrument evidence, completeness, missing-data disclosure, and calculation records meet Section 8 requirements. | `eu-pef-2021-2279` |\n\n"
       headings:
         - kind: "heading"
           span:
@@ -1053,11 +1047,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46110
+              offset: 45233
               line: 622
               column: 1
             end:
-              offset: 46132
+              offset: 45255
               line: 622
               column: 23
           text: "## 9. Validation Rules"
@@ -1077,271 +1071,271 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 9258
+          offset: 8702
           line: 83
           column: 1
         end:
-          offset: 9627
+          offset: 9071
           line: 83
           column: 370
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 9628
+          offset: 9072
           line: 84
           column: 1
         end:
-          offset: 9949
+          offset: 9375
           line: 84
-          column: 322
+          column: 304
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 9950
+          offset: 9376
           line: 85
           column: 1
         end:
-          offset: 10208
+          offset: 9634
           line: 85
           column: 259
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_standard_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 10209
+          offset: 9635
           line: 86
           column: 1
         end:
-          offset: 10590
+          offset: 10016
           line: 86
           column: 382
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 32698
+          offset: 31919
           line: 578
           column: 1
         end:
-          offset: 32892
+          offset: 32113
           line: 578
           column: 195
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 32893
+          offset: 32114
           line: 579
           column: 1
         end:
-          offset: 33209
+          offset: 32430
           line: 579
           column: 317
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 33210
+          offset: 32431
           line: 580
           column: 1
         end:
-          offset: 33532
+          offset: 32753
           line: 580
           column: 323
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 33533
+          offset: 32754
           line: 581
           column: 1
         end:
-          offset: 33905
+          offset: 33126
           line: 581
           column: 373
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_shared_cold_store"
       identity_kind: "explicit"
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 33906
+          offset: 33127
           line: 582
           column: 1
         end:
-          offset: 34238
+          offset: 33459
           line: 582
           column: 333
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 46205
+          offset: 45328
           line: 626
           column: 1
         end:
-          offset: 46521
+          offset: 45552
           line: 626
-          column: 317
+          column: 225
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 46522
+          offset: 45553
           line: 627
           column: 1
         end:
-          offset: 46815
+          offset: 45846
           line: 627
           column: 294
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 46816
+          offset: 45847
           line: 628
           column: 1
         end:
-          offset: 47142
+          offset: 46173
           line: 628
           column: 327
     - pointer: "/validation_rules/3"
       rule_id: "validate_temperature_claim"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 47143
+          offset: 46174
           line: 629
           column: 1
         end:
-          offset: 47572
+          offset: 46603
           line: 629
           column: 430
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 47573
+          offset: 46604
           line: 630
           column: 1
         end:
-          offset: 47873
+          offset: 46904
           line: 630
           column: 301
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 47874
+          offset: 46905
           line: 631
           column: 1
         end:
-          offset: 48139
+          offset: 47170
           line: 631
           column: 266
     - pointer: "/validation_rules/6"
       rule_id: "validate_source_scope"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 48140
+          offset: 47171
           line: 632
           column: 1
         end:
-          offset: 48404
+          offset: 47435
           line: 632
           column: 265
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 48405
+          offset: 47436
           line: 633
           column: 1
         end:
-          offset: 48658
+          offset: 47689
           line: 633
           column: 254
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 7642
+          offset: 7170
           line: 68
           column: 1
         end:
-          offset: 7663
+          offset: 7191
           line: 68
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7642"
+      unit_id: "normative_7170"
       source_span:
         start:
-          offset: 7691
+          offset: 7219
           line: 72
           column: 1
         end:
-          offset: 9185
+          offset: 8629
           line: 79
-          column: 293
+          column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32585"
+      unit_id: "normative_31806"
       source_span:
         start:
-          offset: 32585
+          offset: 31806
           line: 574
           column: 1
         end:
-          offset: 32625
+          offset: 31846
           line: 574
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46110"
+      unit_id: "normative_45233"
       source_span:
         start:
-          offset: 46110
+          offset: 45233
           line: 622
           column: 1
         end:
-          offset: 46132
+          offset: 45255
           line: 622
           column: 23
 projection_metadata:
@@ -1351,5 +1345,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:aea2fb04de4daffd67ee8eff6a3ff0baab62ab3b3caab50236aa61853dc0716a"
-  generated_content_sha256: "sha256:e610015e2c5b75cff8cf6ca4f0c8811bd2c1633cf8feee6918a2e0a6f206eac1"
+    sha256: "sha256:9095d5ca9cc1d0d0ca6777da6893484689d52d8813cbaa0eb958c191893561d7"
+  generated_content_sha256: "sha256:7e09ea3b8aa53abf2f00beb575c76794ce691687a88eee0ea826bb7412682d61"

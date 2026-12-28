@@ -11,7 +11,7 @@ food-products-beverages-and-tobacco-textiles-apparel-and-leather-products
 
 This PCR covers factory-gate production of vegetables that are provisionally preserved as an intermediate product, remain unsuitable in that state for immediate consumption, and require further processing before consumption. It covers receipt and preparation of the vegetable, exactly one declared provisional-preservation route, and storage and dispatch. It excludes fresh, frozen, dried, ready-to-eat, canned or otherwise finally preserved vegetables and vegetables whose defining preservation route is vinegar or acetic acid.
 
-The canonical category follows CPC 3.0 subclass 21330. The Tiangong flow `Tomato` is a narrower CPC-21330 representative: UUID `4dc258f9-c5fc-47d7-821e-12526fe6b5d7` may identify only tomato datasets. A dataset for another vegetable requires a semantically appropriate Tiangong product flow before publication; the Tomato UUID shall not be reused for that dataset.
+CPC 3.0 subclass 21330 covers vegetables preserved temporarily for further processing. Match the output to the actual species and preservation state. Fresh produce may enter as raw material only.
 
 ## 2. Product Category Identity
 
@@ -21,7 +21,7 @@ The canonical category follows CPC 3.0 subclass 21330. The Tiangong flow `Tomato
 | classification_refs | CPC 3.0: 21330, Vegetables provisionally preserved |
 | covered_products | vegetables provisionally preserved in a declared preservative solution or by a declared non-solution treatment; intermediate products unsuitable in that state for immediate consumption |
 | excluded_products | fresh, frozen, dried, ready-to-eat, canned or otherwise finally preserved vegetables; vegetables preserved by vinegar or acetic acid as the defining finished-product route; fruit, nuts, pulses and potatoes outside the declared CPC scope |
-| representative_product | provisionally preserved tomato; `Tomato` is a narrower representative and is not a generic flow for other vegetables |
+| representative_product | Provisionally preserved tomato is an example. Select the species and preservation route for each dataset. |
 | production_route | receipt and preparation; exactly one of solution preservation or gas/non-solution preservation; storage and factory-gate dispatch |
 | market_state | bulk or non-retail intermediate product requiring further processing, with preservation medium, temperature and packaging state declared |
 
@@ -38,11 +38,11 @@ The canonical category follows CPC 3.0 subclass 21330. The Tiangong flow `Tomato
 | Field | Value |
 | --- | --- |
 | Reference amount | 1 |
-| Reference product flow | Tomato `4dc258f9-c5fc-47d7-821e-12526fe6b5d7` |
+| Reference product flow | Provisionally preserved vegetable for further processing |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | vegetable species and cultivar; tomato-only applicability of the selected UUID or verified replacement flow; vegetable form and preparation state; preservation route; preservative agent and formulation; gross, net or drained mass basis; accompanying medium included or excluded; storage temperature and duration; packaging state; factory-gate location; unsuitable-for-immediate-consumption status; required further processing |
+| Required qualifiers | vegetable species and cultivar; verified match to the preserved product; vegetable form and preparation state; preservation route; preservative agent and formulation; gross, net or drained mass basis; accompanying medium included or excluded; storage temperature and duration; packaging state; factory-gate location; unsuitable-for-immediate-consumption status; required further processing |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent data-package field. The reference amount includes preservation medium only when the declared product mass basis does so; vegetable mass and accompanying-medium mass shall be recorded separately.
 
@@ -554,11 +554,11 @@ Use only for candidate screening when the same equipment and time interval are n
 
 ###### Provisionally preserved vegetable at factory gate (`reference_product_output`)
 
-This is the quantitative reference output. For the representative tomato dataset use the selected Tiangong flow; another vegetable requires a semantically appropriate flow before publication.
+This quantitative reference output covers the preserved lot. Verify the species, preservation method, medium and mass basis before linking a product flow.
 
 Output measurement — exactly 1 kg on the declared product-mass basis.
 
-- Selected flow: Tomato `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`
+- Selected flow: Provisionally preserved vegetable for further processing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
@@ -623,7 +623,7 @@ Output measurement — exactly 1 kg on the declared product-mass basis.
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| dq_product_identity | reference and intermediate product flows | Demonstrate semantic match between vegetable identity and selected Tiangong flow. UUID `4dc258f9-c5fc-47d7-821e-12526fe6b5d7` is acceptable only for tomato datasets; another vegetable needs an appropriate flow before publication. | product specification; flow review; batch genealogy |
+| dq_product_identity | reference and intermediate product flows | Verify species, treatment state and mass basis at each handover. The output must be provisionally preserved and unsuitable for immediate consumption. | product specification; flow review; batch genealogy |
 | dq_completeness | foreground inventory | Include all known inputs and outputs, with exclusions and residual mass-balance terms documented. | protocol coverage matrix; mass balance; `eu-pef-2021-2279` |
 | dq_representativeness | activity data | State technological, geographical and time-related representativeness and precision; representative batches shall span declared operating modes, route, formulation and storage conditions. | sampling rationale; batch list; DQR record; `eu-pef-2021-2279` |
 | dq_measurement | mass, water, agents, energy and releases | Retain calibration status, measurement method, unit conversions and batch linkage; do not mix gross, net and drained mass bases. | calibration certificates; raw records; reconciliation sheets |
@@ -634,7 +634,7 @@ Output measurement — exactly 1 kg on the declared product-mass basis.
 
 | rule_id | Applies to | Rule | source_ids |
 | --- | --- | --- | --- |
-| `validate_reference_flow_semantics` | reference product flow | Fail if the dataset product is not tomato while the reference product UUID remains `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`; require a verified semantically appropriate flow before publication. |  |
+| `validate_reference_flow_semantics` | reference product flow | Reject fresh produce flows for preserved outputs. Require a verified product flow matching the actual species and preservation state before publication. |  |
 | `validate_route_exclusivity` | process selection | Require exactly one of `solution_preservation` and `gas_non_solution_preservation` for each lot; fail on neither, both, or an undeclared combined route. |  |
 | `validate_product_state` | category applicability | Require evidence that the output is provisionally preserved, unsuitable in that state for immediate consumption and intended for further processing; otherwise reject CPC-21330 applicability. | `unsd-cpc-v3-21330` |
 | `validate_reference_mass_basis` | reference and normalized amounts | Require one declared gross, net or drained mass basis, separate vegetable and medium masses, and consistent use of that basis in every normalization. |  |
@@ -650,7 +650,7 @@ Output measurement — exactly 1 kg on the declared product-mass basis.
 | dataset_role | foreground unit-process data package for a provisionally preserved vegetable intermediate |
 | downstream_use | secondary_dataset; background_dataset |
 | allowed_use | factory-gate datasets within CPC 21330 that match the declared vegetable, route, formulation, product-mass basis, storage conditions, geography and unsuitable-for-immediate-consumption state |
-| excluded_use | fresh, frozen, dried, ready-to-eat or finally preserved vegetables; undeclared combined preservation routes; non-tomato datasets using the Tomato UUID; comparative assertions across unlike products, mass bases or routes without further review |
+| excluded_use | fresh, frozen, dried, ready-to-eat or finally preserved vegetables; undeclared combined preservation routes; fresh produce flows for preserved outputs; comparative assertions across unlike products, mass bases or routes without further review |
 | required_metadata | vegetable species and cultivar; Tiangong flow and semantic review; CPC reference; route; formulation; vegetable and medium mass; reference-mass basis; batch and site; geography; storage temperature and duration; packaging; factory gate; further-processing requirement; temporal coverage; protocol coverage; allocation; exclusions |
 | required_quality_disclosure | foreground-data coverage; calibration and reconciliation evidence; technological, geographical and temporal representativeness; precision; mass-balance residuals; food-control records; reasoned estimates and replacement status |
 | update_trigger | change in vegetable or Tiangong flow; route, agent, formulation, equipment, storage, packaging, geography or allocation; representative-batch evidence replacing an estimate; revised CPC, Codex or PEF evidence; review finding affecting scope or controls |
