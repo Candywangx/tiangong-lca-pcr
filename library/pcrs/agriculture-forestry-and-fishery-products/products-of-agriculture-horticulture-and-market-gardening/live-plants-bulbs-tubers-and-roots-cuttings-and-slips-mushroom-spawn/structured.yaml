@@ -226,12 +226,10 @@ process_inventory:
             ranges: []
         - row_id: setup_water
           role: "Setup and sanitation water"
-          name: "water"
+          name: "Supplied process water"
           flow_type: "product"
-          flow_ref:
-            uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Volume / m3"
-          description: "Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is consumed within this process. Source basis — per established propagation batch."
+          description: "Use a volume-based product flow matching the actual supplier and treatment. Record direct abstraction separately as a resource input and count each intake once. Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is consumed within this process. Source basis — per established propagation batch."
           amount:
             expression: "Metered process volume or allocated supplier volume; separate water incorporated in product from cleaning discharge"
             value_mode: "foreground_record"
@@ -321,14 +319,12 @@ process_inventory:
             ranges: []
         - row_id: growth_water
           role: "Irrigation and process water"
-          name: "water"
+          name: "Supplied make-up water"
           flow_type: "product"
-          flow_ref:
-            uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Volume / m3"
-          description: "Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record recirculated water separately from make-up water and purge or discharge. Source basis — per viable batch transferred to grading."
+          description: "Use a volume-based product flow matching the actual supplier and treatment. Record direct abstraction separately as a resource input and count each intake once. Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record recirculated water separately from make-up water and purge or discharge. Source basis — per viable batch transferred to grading."
           amount:
-            expression: "Metered make-up water and other blue water use allocated to the declared crop or spawn batch"
+            expression: "Allocate metered deliveries to the crop or spawn batch, excluding recirculation and direct abstraction."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
@@ -955,7 +951,7 @@ data_sources:
     used_for: "Corroboration of nursery and greenhouse foreground stages and the material relevance of energy, substrate, containers, fertilizer, and route-specific production conditions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e13e285f068f413d7ada8195d7d4a1ef66ce619b53d1b894bc26045dd6f0d77c"
+  source_sha256: "sha256:a86392fb8a592de6c869d589823113b256ae78f760f84557a0484818543ff076"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_8010"
@@ -1006,16 +1002,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34543"
+    - unit_id: "normative_34834"
       family: "allocation"
       span:
         start:
-          offset: 34543
-          line: 570
+          offset: 34834
+          line: 574
           column: 1
         end:
-          offset: 36622
-          line: 580
+          offset: 36913
+          line: 584
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared production lines and operations | Subdivide processes and use meters, batch logs, material issues, or direct labour or equipment records before applying allocation. Keep nursery production, spawn production, and materially different protected, field, or laboratory routes separate where records permit. | `wur-floripefcr-2024` |\n| `allocation_shared_space_time` | Shared nursery, greenhouse, field, clean-room, incubator, and gate utilities | Allocate unmetered shared burdens using the closest causal driver: occupied area-time and plant density for nursery space; measured load, chamber volume-time, or cycle time for sterilizers and incubators; throughput mass or handling time for grading. Report the driver and sensitivity. | `wur-floripefcr-2024` |\n| `allocation_saleable_and_rejects` | Saleable product and non-saleable biological material | Treat rejects and contaminated material as waste when they have no intended product function or revenue. Do not assign an avoided-burden credit merely because they are composted, disinfected, reused, or sent to another treatment. | `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001` |\n| `allocation_multiple_saleable_products` | Multiple saleable species, grades, propagule types, or co-products | Prefer separate batch inventories or physical allocation by measured mass, occupied area-time, batch load, or another demonstrated causal relation. If no defensible physical relation exists, economic allocation may be used only with prices, period, currency, shares, and sensitivity disclosed. | `wur-floripefcr-2024` |\n| `allocation_mother_stock` | Mother plants, stock cultures, and reusable source systems | Allocate measured maintenance and renewal burdens across the propagules or spawn batches produced during the represented productive period. Do not allocate historic establishment burdens without a documented service life and output basis. | `ippc-ispm-36-2012` |\n\n"
       headings:
@@ -1034,12 +1030,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34543
-              line: 570
+              offset: 34834
+              line: 574
               column: 1
             end:
-              offset: 34583
-              line: 570
+              offset: 34874
+              line: 574
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1054,16 +1050,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49869"
+    - unit_id: "normative_50160"
       family: "validation"
       span:
         start:
-          offset: 49869
-          line: 620
+          offset: 50160
+          line: 624
           column: 1
         end:
-          offset: 53682
-          line: 637
+          offset: 53973
+          line: 641
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Product identity | Fail when the required qualifiers do not identify a homogeneous product, route, market state, and producer-gate point, or when food, cut flowers, seed, substrate-only, harvested mushroom, or downstream cultivation is included without separation. |  |\n| `validation_reference_mass` | Reference flow | Fail when net saleable mass cannot be reconciled to gross lot mass, included carrier or growing medium, detachable containers and packaging, and free water, or when count-to-mass conversion does not use the same representative lot. | `wur-floripefcr-2024` |\n| `validation_process_coverage` | Process inventory | Fail when any of `propagation_setup`, `growth_and_incubation`, or `grading_and_gate_preparation` is missing, or when route-conditional sterilization, incubation, protected-environment control, field operations, or phytosanitary treatment occurs but is omitted. | `fao-mushroom-cultivation-2001`; `ippc-ispm-36-2012`; `wur-floripefcr-2024` |\n| `validation_recursive_input` | Same-category inputs | Fail when a purchased same-category propagation input is neither linked to an upstream dataset nor disclosed as a proxy, or when its burdens are recursively reconstructed and double counted. |  |\n| `validation_water_energy` | Water and utilities | Fail when make-up water, recirculation, discharge, electricity, heat, steam, or fuels are silently netted, duplicated, or merged across carriers, or when shared-site allocation lacks a causal driver and shares summing to one. | `wur-floripefcr-2024` |\n| `validation_material_inputs` | Media, carriers, nutrients, treatments, containers, and packaging | Fail when formulation or material identity, gross quantity, unit, and allocation to the represented batch are missing, or when nutrient or active-ingredient mass substitutes for formulated-product mass. | `wur-floripefcr-2024` |\n| `validation_spawn_route` | Mushroom spawn | Fail when carrier identity and moisture, sterilization or pasteurization record, inoculation and incubation batch, contamination screening, rejects, or product strain and viability criterion are missing. | `fao-mushroom-cultivation-2001` |\n| `validation_plant_health` | Plants for planting | Fail when source and lot traceability, examinations, pest or disease findings, sanitation, treatment, and corrective-action records required by the declared production or trade context are absent. | `ippc-ispm-36-2012` |\n| `validation_yield_waste_balance` | Yield, rejects, wastewater, and emissions | Fail when saleable output, setup rejects, culls, contaminated material, wastewater, and other material outputs are not gross-reported and reconciled, or when treatment or recycling credits are silently netted. | `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001` |\n| `validation_allocation` | Shared or multi-output systems | Fail when subdivision was feasible but not attempted, the chosen driver is unrelated to burden causation, economic allocation lacks price basis and sensitivity, or mother-stock burdens lack a documented productive period and output basis. | `wur-floripefcr-2024` |\n| `validation_no_functional_equivalence` | Interpretation and comparison | Fail any claim that equal kg results establish functional equivalence among different species, grades, propagule types, count per kg, viability, establishment performance, or spawn formulations. |  |\n| `validation_tiangong_reference_identity` | Reference product flow | Validation remains inconclusive until a published Tiangong product flow semantically matching the declared planting or propagation material also carries a compatible mass flow property; do not substitute the CPC-matched CTUe-referenced generic flow. |  |\n\n"
       headings:
@@ -1082,12 +1078,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49869
-              line: 620
+              offset: 50160
+              line: 624
               column: 1
             end:
-              offset: 49891
-              line: 620
+              offset: 50182
+              line: 624
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1171,223 +1167,223 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 34656
-          line: 574
+          offset: 34947
+          line: 578
           column: 1
         end:
-          offset: 35026
-          line: 574
+          offset: 35317
+          line: 578
           column: 371
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_space_time"
       identity_kind: "explicit"
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 35027
-          line: 575
+          offset: 35318
+          line: 579
           column: 1
         end:
-          offset: 35452
-          line: 575
+          offset: 35743
+          line: 579
           column: 426
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_saleable_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 35453
-          line: 576
+          offset: 35744
+          line: 580
           column: 1
         end:
-          offset: 35833
-          line: 576
+          offset: 36124
+          line: 580
           column: 381
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_multiple_saleable_products"
       identity_kind: "explicit"
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 35834
-          line: 577
+          offset: 36125
+          line: 581
           column: 1
         end:
-          offset: 36266
-          line: 577
+          offset: 36557
+          line: 581
           column: 433
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_mother_stock"
       identity_kind: "explicit"
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 36267
-          line: 578
+          offset: 36558
+          line: 582
           column: 1
         end:
-          offset: 36620
-          line: 578
+          offset: 36911
+          line: 582
           column: 354
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 49964
-          line: 624
+          offset: 50255
+          line: 628
           column: 1
         end:
-          offset: 50259
-          line: 624
+          offset: 50550
+          line: 628
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 50260
-          line: 625
+          offset: 50551
+          line: 629
           column: 1
         end:
-          offset: 50566
-          line: 625
+          offset: 50857
+          line: 629
           column: 307
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 50567
-          line: 626
+          offset: 50858
+          line: 630
           column: 1
         end:
-          offset: 50961
-          line: 626
+          offset: 51252
+          line: 630
           column: 395
     - pointer: "/validation_rules/3"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 50962
-          line: 627
+          offset: 51253
+          line: 631
           column: 1
         end:
-          offset: 51213
-          line: 627
+          offset: 51504
+          line: 631
           column: 252
     - pointer: "/validation_rules/4"
       rule_id: "validation_water_energy"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 51214
-          line: 628
+          offset: 51505
+          line: 632
           column: 1
         end:
-          offset: 51517
-          line: 628
+          offset: 51808
+          line: 632
           column: 304
     - pointer: "/validation_rules/5"
       rule_id: "validation_material_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 51518
-          line: 629
+          offset: 51809
+          line: 633
           column: 1
         end:
-          offset: 51847
-          line: 629
+          offset: 52138
+          line: 633
           column: 330
     - pointer: "/validation_rules/6"
       rule_id: "validation_spawn_route"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 51848
-          line: 630
+          offset: 52139
+          line: 634
           column: 1
         end:
-          offset: 52133
-          line: 630
+          offset: 52424
+          line: 634
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validation_plant_health"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 52134
-          line: 631
+          offset: 52425
+          line: 635
           column: 1
         end:
-          offset: 52406
-          line: 631
+          offset: 52697
+          line: 635
           column: 273
     - pointer: "/validation_rules/8"
       rule_id: "validation_yield_waste_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 52407
-          line: 632
+          offset: 52698
+          line: 636
           column: 1
         end:
-          offset: 52754
-          line: 632
+          offset: 53045
+          line: 636
           column: 348
     - pointer: "/validation_rules/9"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 52755
-          line: 633
+          offset: 53046
+          line: 637
           column: 1
         end:
-          offset: 53080
-          line: 633
+          offset: 53371
+          line: 637
           column: 326
     - pointer: "/validation_rules/10"
       rule_id: "validation_no_functional_equivalence"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 53081
-          line: 634
+          offset: 53372
+          line: 638
           column: 1
         end:
-          offset: 53355
-          line: 634
+          offset: 53646
+          line: 638
           column: 275
     - pointer: "/validation_rules/11"
       rule_id: "validation_tiangong_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 53356
-          line: 635
+          offset: 53647
+          line: 639
           column: 1
         end:
-          offset: 53680
-          line: 635
+          offset: 53971
+          line: 639
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1416,27 +1412,27 @@ normative_context:
           column: 316
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34543"
+      unit_id: "normative_34834"
       source_span:
         start:
-          offset: 34543
-          line: 570
+          offset: 34834
+          line: 574
           column: 1
         end:
-          offset: 34583
-          line: 570
+          offset: 34874
+          line: 574
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49869"
+      unit_id: "normative_50160"
       source_span:
         start:
-          offset: 49869
-          line: 620
+          offset: 50160
+          line: 624
           column: 1
         end:
-          offset: 49891
-          line: 620
+          offset: 50182
+          line: 624
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1445,5 +1441,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e13e285f068f413d7ada8195d7d4a1ef66ce619b53d1b894bc26045dd6f0d77c"
-  generated_content_sha256: "sha256:0e57f6921916a557a9fb23e1bcaed151733781058f64774615581efab6fa2711"
+    sha256: "sha256:a86392fb8a592de6c869d589823113b256ae78f760f84557a0484818543ff076"
+  generated_content_sha256: "sha256:d70103515cbab5c524ef909f82b07965a2043dc4e9feae15b8b57ad9ab0d8716"

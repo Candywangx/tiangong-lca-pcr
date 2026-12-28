@@ -313,11 +313,13 @@ Source basis — per 1,000 kg accepted reference product.
 
 ###### Dust-removal ash from melting and treatment (`mm_captured_dust`)
 
+Use this flow for ash collected as waste during flue-gas cleaning. Account separately for any recovered material that meets product specifications.
+
 Record particulate captured by melting and treatment exhaust controls as a waste output.
 
 Source basis — per 1,000 kg accepted reference product.
 
-- Selected flow: Dust removal ash `a2bf9717-8d95-46fd-a485-6ecc0e32dfb6`
+- Selected flow: dust collector ash `2802116a-dd90-4bad-a456-5afe7d7fa1d6`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry or as-collected mass, with moisture basis and disposal or recycling route declared
 - Value mode: Foreground record (`foreground_record`)

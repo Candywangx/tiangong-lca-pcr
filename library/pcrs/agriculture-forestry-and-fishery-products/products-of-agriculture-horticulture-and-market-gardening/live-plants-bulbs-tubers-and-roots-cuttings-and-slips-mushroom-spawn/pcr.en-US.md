@@ -171,12 +171,14 @@ Source basis — per inoculated spawn batch.
 
 ###### Setup and sanitation water (`setup_water`)
 
+Use a volume-based product flow matching the actual supplier and treatment. Record direct abstraction separately as a resource input and count each intake once.
+
 Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is
 consumed within this process.
 
 Source basis — per established propagation batch.
 
-- Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
+- Selected flow: Supplied process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process volume or allocated supplier volume; separate water incorporated in product from cleaning discharge
 - Value mode: Foreground record (`foreground_record`)
@@ -269,14 +271,16 @@ Source basis — per growth or incubation batch.
 
 ###### Irrigation and process water (`growth_water`)
 
+Use a volume-based product flow matching the actual supplier and treatment. Record direct abstraction separately as a resource input and count each intake once.
+
 Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record
 recirculated water separately from make-up water and purge or discharge.
 
 Source basis — per viable batch transferred to grading.
 
-- Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
+- Selected flow: Supplied make-up water
 - Flow property / unit: Volume / m3
-- Amount rule: Metered make-up water and other blue water use allocated to the declared crop or spawn batch
+- Amount rule: Allocate metered deliveries to the crop or spawn batch, excluding recirculation and direct abstraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
 - Normalization basis: per 1 kg reference flow

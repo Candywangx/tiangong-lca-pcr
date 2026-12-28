@@ -302,6 +302,8 @@ Actual supplier-to-site tonne-km from cargo mass, distance and vehicle/load evid
 - Collection protocol: `cp_batch`
 - Sources: `jrc-glass-bref-2013`
 
+##### Elementary flows
+
 ###### Atmospheric argon entering combustion air (`argon_air_in`)
 
 Actual ordinary Ar, CAS7440-37-1, Resource from air. Independently measure actual gas quantity/composition at the intake; it is not purchased separated argon, a nitrogen blanket or an isotope gas. No fixed atmospheric fraction, density, oxygen-normalization recipe or equality to exhaust is assumed. Retain all real destinations and hold-up; source and receiver identities cannot be interchanged.
