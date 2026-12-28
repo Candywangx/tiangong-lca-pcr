@@ -26,6 +26,7 @@ function main(){
   if(!planFile||!output||process.argv.length!==4)throw new Error('Usage: ci-content.ts <plan.json> <new-report.json>');
   const plan=verifyCiPlan(process.cwd(),JSON.parse(readFileSync(planFile,'utf8')) as unknown,
     {event:process.env.CI_EVENT_NAME??'',reusable:isReusableContext(process.env.CI_WORKFLOW_INPUTS),
+      ...(process.env.CI_FORCE_FULL==='true'?{forceFull:true}:{}),
       ...(process.env.CI_BASE_SHA?{base:process.env.CI_BASE_SHA}:{}),head:process.env.CI_HEAD_SHA??''});
   const result=validateChangedContent(process.cwd(),plan);
   writeFileSync(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result));
